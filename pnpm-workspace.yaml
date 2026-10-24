@@ -1,0 +1,3 @@
+# 本项目不用 next/image,不需要 sharp 的原生构建
+allowBuilds:
+  sharp: false

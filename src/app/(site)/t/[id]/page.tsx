@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { TemplateDetail } from "@/components/template-detail";
+import { isAdmin } from "@/lib/auth";
+import { categoryLabel, messages } from "@/lib/i18n";
+import { getLocale } from "@/lib/locale";
+import { getItem } from "@/lib/store";
+import { fileUrl } from "@/lib/types";
+
+type Props = { params: Promise<{ id: string }> };
+
+/** 草稿只有站长能看,访客一律 404 */
+async function visibleItem(id: string) {
+  const item = await getItem(id);
+  if (!item || (item.status === "draft" && !(await isAdmin()))) return null;
+  return item;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const item = await visibleItem((await params).id);
+  if (!item) return {};
+  const locale = await getLocale();
+  const t = messages[locale];
+  const description = item.description || t.detail.metaFallback(t.scope[item.scope], categoryLabel(item.category, locale));
+  const image = item.cover && item.coverType === "image" ? fileUrl(item.id, item.cover) : undefined;
+  return {
+    title: item.title,
+    description,
+    robots: item.status === "draft" ? { index: false } : undefined,
+    openGraph: { title: item.title, description, images: image ? [image] : undefined },
+  };
+}
+
+export default async function TemplatePage({ params }: Props) {
+  const item = await visibleItem((await params).id);
+  if (!item) notFound();
+  return <TemplateDetail item={item} />;
+}

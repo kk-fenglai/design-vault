@@ -1,0 +1,76 @@
+import { ArrowRight, LayoutTemplate, PanelsTopLeft } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Gallery } from "@/components/gallery";
+import { categoryLabel, messages } from "@/lib/i18n";
+import { getLocale, getMessages } from "@/lib/locale";
+import { listItems } from "@/lib/store";
+import { categoriesOf, type Scope, SCOPE_PATH, summarize } from "@/lib/types";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getMessages()).nav.explore };
+}
+
+const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb" | "siteBlurb" }[] = [
+  { scope: "section", icon: PanelsTopLeft, blurb: "sectionBlurb" },
+  { scope: "site", icon: LayoutTemplate, blurb: "siteBlurb" },
+];
+
+/** 内容区首页:从落地页「开始进入」后来到这里 */
+export default async function ExplorePage() {
+  const [items, locale] = await Promise.all([listItems(), getLocale()]);
+  const { explore: t, scope: scopeLabel } = messages[locale];
+  const featured = items
+    .filter((i) => i.featured)
+    .concat(items.filter((i) => !i.featured))
+    .slice(0, 8)
+    .map(summarize);
+
+  return (
+    <>
+      <header className="pb-10 pt-12 sm:pt-16">
+        <h1 className="animate-fade-up text-4xl font-semibold tracking-tight text-white sm:text-6xl">{t.title}</h1>
+        <p className="mt-4 max-w-2xl animate-fade-up text-white/70" style={{ animationDelay: "80ms" }}>
+          {t.body}
+        </p>
+      </header>
+
+      <section className="grid animate-fade-up gap-4 md:grid-cols-2" style={{ animationDelay: "160ms" }}>
+        {ENTRIES.map(({ scope, icon: Icon, blurb }) => {
+          const count = items.filter((i) => i.scope === scope).length;
+          return (
+            <Link
+              key={scope}
+              href={SCOPE_PATH[scope]}
+              className="liquid-glass glass-dark card-lift group flex flex-col rounded-3xl p-6 md:p-8"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-7 text-white" />
+                <span className="text-[10px] uppercase tracking-widest text-white/50">{t.count(count)}</span>
+              </div>
+              <h2 className="mt-6 text-2xl font-semibold text-white">{scopeLabel[scope]}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{t[blurb]}</p>
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {categoriesOf(scope)
+                  .slice(0, 6)
+                  .map((c) => (
+                    <span key={c} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/70">
+                      {categoryLabel(c, locale)}
+                    </span>
+                  ))}
+              </div>
+              <span className="mt-6 flex items-center gap-1.5 text-sm text-white">
+                {t.browse} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          );
+        })}
+      </section>
+
+      <section className="mt-16">
+        <h2 className="mb-6 text-sm uppercase tracking-widest text-white/60">{t.featured}</h2>
+        <Gallery items={featured} emptyHint={t.empty} />
+      </section>
+    </>
+  );
+}

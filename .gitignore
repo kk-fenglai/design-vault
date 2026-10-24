@@ -1,0 +1,12 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+# 上传的作品(本地数据)
+storage
+
+# local secrets
+.env
+.env.local
+.env*.local
+.env.production

@@ -1,0 +1,243 @@
+"use client";
+
+import { Github, Instagram, LayoutDashboard, LogOut, Search, Twitter, Youtube } from "lucide-react";
+import { motion } from "motion/react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useContext, useEffect, useState } from "react";
+import { siteConfig } from "@/lib/site-config";
+import { Backdrop } from "./backdrop";
+import { LanguageSwitch, useT } from "./locale";
+import { SearchDialog } from "./search-dialog";
+
+const SOCIAL_ICON = { github: Github, twitter: Twitter, youtube: Youtube, instagram: Instagram };
+
+const AdminContext = createContext<{ isAdmin: boolean }>({ isAdmin: false });
+
+/** 子页面拿到站长状态 */
+export const useAdmin = () => useContext(AdminContext);
+
+export function SiteShell({ isAdmin, children }: { isAdmin: boolean; children: React.ReactNode }) {
+  // 首页是纯落地页:背景清晰、没有页脚;其余页面是内容区:背景虚化压暗
+  const isLanding = usePathname() === "/";
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Ctrl/⌘ + K 打开搜索
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <AdminContext.Provider value={{ isAdmin }}>
+      <main
+        className={`relative w-full ${isLanding ? "min-h-dvh" : "min-h-[115vh]"} overflow-x-hidden flex flex-col items-center font-sans selection:bg-white/20 selection:text-white`}
+      >
+        <Backdrop blurred={!isLanding} />
+
+        {/* 手机上顶栏下方多一行导航胶囊,需要更多顶部留白 */}
+        <div className="relative z-10 flex w-full max-w-7xl flex-1 flex-col px-4 pb-6 pt-30 sm:px-6 md:pt-18">
+          <Navbar isAdmin={isAdmin} onSearch={() => setSearchOpen(true)} />
+          {children}
+          {/* 页脚始终压在底部;落地页不显示 */}
+          {!isLanding && (
+            <div className="mt-auto">
+              <Footer />
+            </div>
+          )}
+        </div>
+
+        <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      </main>
+    </AdminContext.Provider>
+  );
+}
+
+export function Logo() {
+  const { t } = useT();
+  return (
+    <Link href="/" className="flex items-center gap-2" aria-label={`${siteConfig.name} ${t.site.home}`}>
+      <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
+        <defs>
+          <linearGradient id="dv-logo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#7cc4ff" />
+            <stop offset=".5" stopColor="#b18cff" />
+            <stop offset="1" stopColor="#ff8fb1" />
+          </linearGradient>
+        </defs>
+        <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#dv-logo)" />
+        <path d="M10 11l6 11 6-11" fill="none" stroke="#121212" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="text-xl font-semibold tracking-tight">{siteConfig.name}</span>
+    </Link>
+  );
+}
+
+// 导航两种语言都用英文标签,当前语言的说明放在 title 里悬停可见
+const NAV = [
+  { href: "/explore", label: "Explore", title: "explore" },
+  { href: "/sections", label: "Sections", title: "sections" },
+  { href: "/sites", label: "Industries", title: "sites" },
+] as const;
+
+function Navbar({ isAdmin, onSearch }: { isAdmin: boolean; onSearch: () => void }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { t } = useT();
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.refresh();
+  }
+
+  return (
+    // main 的 overflow-x-hidden 会让 sticky 失效,所以顶栏用 fixed;
+    // .liquid-glass 自带 position: relative 且优先级高于 Tailwind 工具类,fixed 只能放在外层
+    <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-[calc(80rem-3rem)] sm:inset-x-6">
+      <div className="liquid-glass flex h-14 items-center gap-8 rounded-full pl-5 pr-2">
+        <Logo />
+        <nav className="hidden items-center gap-7 md:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              title={t.nav[n.title]}
+              className={`text-sm tracking-wide transition-colors ${
+                pathname.startsWith(n.href) ? "text-white" : "text-white/60 hover:text-white"
+              }`}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <LanguageSwitch />
+          <button
+            type="button"
+            onClick={onSearch}
+            className="flex items-center gap-2 rounded-full p-2 text-white/60 transition-colors hover:text-white"
+            aria-label={t.nav.search}
+          >
+            <Search className="size-5" />
+            <kbd className="hidden rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[11px] lg:inline">Ctrl K</kbd>
+          </button>
+          {isAdmin ? (
+            <>
+              <button
+                type="button"
+                onClick={logout}
+                aria-label={t.nav.logout}
+                title={t.nav.logout}
+                className="rounded-full p-2 text-white/60 transition-colors hover:text-white"
+              >
+                <LogOut className="size-5" />
+              </button>
+              <Link
+                href="/admin"
+                className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
+              >
+                <LayoutDashboard className="size-4" /> Admin
+              </Link>
+            </>
+          ) : (
+            // 手机上下方导航胶囊已有 Explore,这里隐藏,给语言切换腾位置
+            <Link
+              href="/explore"
+              className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90 sm:block"
+            >
+              Explore
+            </Link>
+          )}
+        </div>
+      </div>
+      {/* 手机上的导航 */}
+      <nav className="mt-2 flex justify-center gap-2 md:hidden">
+        {NAV.map((n) => (
+          <Link
+            key={n.href}
+            href={n.href}
+            title={t.nav[n.title]}
+            className={`liquid-glass rounded-full px-4 py-1.5 text-sm ${pathname.startsWith(n.href) ? "text-white" : "text-white/60"}`}
+          >
+            {n.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+function Footer() {
+  const { locale, t } = useT();
+  const socials = siteConfig.socials.filter((s) => s.href);
+  return (
+    <motion.footer
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+      className="liquid-glass w-full rounded-3xl p-6 md:p-10 text-white/70 mt-32 md:mt-64"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 mb-10">
+        <div className="md:col-span-5">
+          <div className="mb-4 text-white">
+            <Logo />
+          </div>
+          <p className="text-sm leading-relaxed max-w-sm">{siteConfig.footerBlurb[locale]}</p>
+        </div>
+
+        <div className="md:col-span-7 grid grid-cols-3 gap-6">
+          {siteConfig.footerLinks.map((group) => (
+            <div key={group.title.zh}>
+              <h4 className="text-sm uppercase tracking-wider text-white font-medium mb-4">{group.title[locale]}</h4>
+              <ul className="text-xs space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                      className="hover:text-white transition-colors"
+                    >
+                      {link.label[locale]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
+        <p className="text-[10px] uppercase tracking-widest opacity-50">{siteConfig.copyright}</p>
+        {socials.length > 0 && (
+          <div className="flex items-center gap-4">
+            <span className="text-[10px] uppercase tracking-widest opacity-50">{t.site.follow}</span>
+            <div className="flex items-center gap-4">
+              {socials.map(({ kind, href }) => {
+                const Icon = SOCIAL_ICON[kind];
+                return (
+                  <a
+                    key={kind}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={kind}
+                    className="opacity-70 hover:opacity-100 transition-colors hover:text-white"
+                  >
+                    <Icon size={16} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </motion.footer>
+  );
+}

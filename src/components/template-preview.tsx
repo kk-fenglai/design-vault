@@ -1,0 +1,96 @@
+"use client";
+
+import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
+import { useState } from "react";
+import { fileUrl, type VaultItem } from "@/lib/types";
+import { ScaledFrame } from "./item-preview";
+import { useT } from "./locale";
+
+const DEVICES = [
+  { key: "desktop", icon: Monitor, label: "desktop", width: 1440, height: 900 },
+  { key: "tablet", icon: Tablet, label: "tablet", width: 834, height: 1112 },
+  { key: "mobile", icon: Smartphone, label: "mobile", width: 390, height: 844 },
+] as const;
+
+const action =
+  "flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-sm transition-colors hover:bg-white/10";
+
+/**
+ * 模板预览面板:HTML/整站可切换设备尺寸并交互,媒体直接展示。
+ * version 变化时给文件地址加查询参数,替换文件后强制刷新。
+ */
+export function TemplatePreview({
+  item,
+  version,
+  maxHeight = "calc(100dvh - 200px)",
+}: {
+  item: VaultItem;
+  version?: number;
+  maxHeight?: string;
+}) {
+  const { t } = useT();
+  const [device, setDevice] = useState<(typeof DEVICES)[number]>(DEVICES[0]);
+  const bust = (url: string) => (version ? `${url}?v=${version}` : url);
+  const pageUrl = item.entry ? bust(fileUrl(item.id, item.entry)) : null;
+  const coverUrl = item.cover ? bust(fileUrl(item.id, item.cover)) : null;
+
+  return (
+    <section className="liquid-glass glass-dark min-w-0 rounded-3xl p-3 sm:p-4">
+      {(pageUrl || item.file || item.model) && (
+        <div className="mb-3 flex items-center gap-2">
+          {pageUrl && (
+            <div className="flex rounded-full border border-white/10 p-1">
+              {DEVICES.map((d) => (
+                <button
+                  key={d.key}
+                  type="button"
+                  title={t.preview[d.label]}
+                  onClick={() => setDevice(d)}
+                  className={`rounded-full p-1.5 transition-colors ${
+                    device.key === d.key ? "bg-white/15" : "text-white/50 hover:text-white"
+                  }`}
+                >
+                  <d.icon className="size-4" />
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="ml-auto flex gap-2">
+            {(pageUrl || coverUrl) && (
+              <a href={pageUrl ?? coverUrl!} target="_blank" rel="noreferrer" className={action}>
+                <ExternalLink className="size-4" /> {t.preview.newWindow}
+              </a>
+            )}
+            {item.file && (
+              <a href={fileUrl(item.id, item.file)} download className={action}>
+                <Download className="size-4" /> {t.preview.download}
+              </a>
+            )}
+            {item.model && (
+              <a href={fileUrl(item.id, item.model)} download={item.modelName ?? true} title={item.modelName} className={action}>
+                <Box className="size-4" /> {t.preview.model}
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      {pageUrl ? (
+        <div
+          className="mx-auto overflow-hidden rounded-xl"
+          style={{ maxWidth: `min(100%, calc((${maxHeight}) * ${device.width / device.height}))` }}
+        >
+          <ScaledFrame key={`${device.key}-${version}`} src={pageUrl} width={device.width} height={device.height} interactive />
+        </div>
+      ) : coverUrl ? (
+        item.coverType === "video" ? (
+          <video src={coverUrl} controls autoPlay muted loop className="mx-auto w-full rounded-xl" />
+        ) : (
+          <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
+        )
+      ) : (
+        <p className="px-4 py-16 text-center text-sm text-white/50">{t.preview.none}</p>
+      )}
+    </section>
+  );
+}

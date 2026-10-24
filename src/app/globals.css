@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* 自托管的可商用字体,替代原主题外链的 Helvetica(商业授权) */
+@import "@fontsource-variable/inter";
+
+/* 暗色主题令牌(参照 motionsites 的配色体系) */
+:root {
+  --background: #121212;
+  --foreground: #f5f5f5;
+  --card: #292929;
+  --secondary: #303030;
+  --muted-foreground: #ababab;
+  --border: #303030;
+  --primary: #1a40ff;
+  --radius: 1rem;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  /* 中文字形回退到系统字体 */
+  --font-sans: "Inter Variable", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --animate-shimmer: shimmer 1.6s infinite;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+html,
+body {
+  /* 视频背景加载前的底色 */
+  background: #000;
+  color: var(--foreground);
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 发光渐变字:渐变中心点缓慢游走 */
+@property --gx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 44%;
+}
+@property --gy {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 35%;
+}
+@keyframes glow-shift {
+  0%,
+  100% {
+    --gx: 44%;
+    --gy: 35%;
+  }
+  33% {
+    --gx: 61%;
+    --gy: 50%;
+  }
+  66% {
+    --gx: 30%;
+    --gy: 60%;
+  }
+}
+
+.glow-text {
+  background-image: radial-gradient(
+    80% 110% at var(--gx) var(--gy),
+    #fff 0%,
+    #e8eef7 45%,
+    #9aa6b8 90%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgb(255 255 255 / 0.35));
+  animation: glow-shift 8s ease-in-out infinite;
+}
+
+/* 渐变描边胶囊 */
+.gradient-ring {
+  position: relative;
+}
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(80% 110% at 44% 35%, #ffd2b0 0%, #ff9a5c 45%, #e8562a 90%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 苹果 Liquid Glass 风格按钮:半透明 + 背景模糊增饱和 + 高光描边 + 顶部反光 */
+.apple-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 12px rgba(255, 255, 255, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+/* 渐变高光描边:上下亮、中间透 */
+.apple-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.15) 35%,
+    rgba(255, 255, 255, 0.05) 65%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* 上半部的镜面反光 */
+.apple-glass::after {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 50% 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.apple-glass:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 0 16px rgba(255, 255, 255, 0.12),
+    0 12px 40px rgba(0, 0, 0, 0.32);
+}
+.apple-glass:active {
+  transform: scale(0.97);
+}
+
+/* 内容面板用的深色变体:视频背景较亮时保证文字可读;须写在 .liquid-glass 之后才能覆盖 */
+.liquid-glass.glass-dark {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card-lift {
+  transition: transform 0.3s ease-out;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-text,
+  .animate-shimmer,
+  .animate-fade-up {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
