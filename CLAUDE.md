@@ -20,7 +20,7 @@
 - 分类表:`SECTION_TYPES`、`INDUSTRIES`,分类不在表里时 `normalizeCategory` 回退到最后一项
 - 交给 AI:`src/lib/handoff.ts` 组装构建包(Markdown),各目标的说明句和链接在 `TARGETS` 里。Claude、ChatGPT 的 `?q=` 不是官方参数,Cursor 用官方的 `cursor.com/link/prompt?text=`(上限 8000 字符),DeepSeek 不支持预填;所以按钮总是**先复制、再打开**
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
-- 中英双语(只覆盖前台,后台仍是中文):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错);分类按中文存储,显示时用 `categoryLabel()` 翻译。语言存在 cookie `lang`,没有时看 Accept-Language;服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`,顶栏 `LanguageSwitch` 写 cookie 后 `router.refresh()`。模板标题、简介、标签是上传内容,不翻译。新增前台文案时两种语言都要加
+- 中英双语(前台和后台,**默认英文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。语言存在 cookie `lang`,没有 cookie 就是英文(不看 Accept-Language);服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,写 cookie 后 `router.refresh()`。`ui.tsx` 的 `postForm/requestJson` 不是组件,兜底错误文案按 cookie 取语言;服务端 API 返回的错误信息仍是中文。模板标题、简介、标签、提示词、源码是上传内容,不翻译。新增文案时两种语言都要加
 
 ## 存储
 
@@ -29,7 +29,7 @@
 - `<STORAGE_DIR>/views.json`:浏览数;`addView()` 在内存里累加,最多每 5 秒落盘一次,不再每次访问都重写 db.json
 - `store.ts` 的 `saveUploads(item, { file, htmlCode, cover, clearCover, model, clearModel })` 负责把上传内容写进条目目录并更新 kind/entry/file/cover,新建和替换共用;`storageUsage()` 统计目录大小
 - `<STORAGE_DIR>/items/<id>/`:html → `index.html`;zip → `source.zip` + 解压到 `site/`;媒体 → `media.<ext>`;封面 → `cover-<时间>.<ext>`(每次换封面都换文件名,可长期缓存;旧数据是 `cover.<ext>`,`isOwnCover()` 两种都认);可下载的 3D 模型 → `model-<时间>.<ext>`(`VaultItem.model` / `modelName`,格式见 `mime.ts` 的 `MODEL_EXTS`,zip 原样保存不解压;替换预览不影响它)。详情页预览栏有「3D 模型」下载按钮,卡片显示「3D」徽章,构建包里附模型地址
-- 卡片有封面就显示封面图,没有才退回缩放 iframe(很重,一张卡就是一个完整网站)。封面用 `~/.claude/skills/site-to-template/scripts/make-cover.mjs <预览地址> <输出.webp>` 生成(固定 16:10):首屏照片 → 页面里最合适的图(人物优先)→ 首屏截图;卡片里的封面一律 `object-cover` 裁满 16:10
+- 卡片有封面就显示封面图,没有才退回缩放 iframe(很重,一张卡就是一个完整网站)。封面用 `~/.claude/skills/site-to-template/scripts/make-cover.mjs <预览地址> <输出.webp>` 生成(固定 16:10):默认截首屏整屏 1440×900,导航 + 标题 + 主图一起出现,不单独裁照片(`--photo` 才只截一张图);卡片里的封面一律 `object-cover` 裁满 16:10
 - `/files/<id>/…`:流式返回,带 ETag/Last-Modified(304);HTML `no-cache` + 沙箱 CSP,`cover-*` 缓存一年,其他 1 小时。上线后可交给 nginx 直接托管(见 `docs/deploy.md`)
 - 写操作在 `store.ts` 里串行化
 

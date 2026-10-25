@@ -66,11 +66,6 @@ export const INDUSTRIES = [
   "其他",
 ] as const;
 
-export const SCOPE_LABEL: Record<Scope, string> = {
-  section: "功能区模板",
-  site: "行业整站模板",
-};
-
 export const SCOPE_PATH: Record<Scope, string> = {
   section: "/sections",
   site: "/sites",

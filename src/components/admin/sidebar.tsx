@@ -3,15 +3,17 @@
 import { ArrowUpRight, LayoutDashboard, LayoutList, LogOut, UploadCloud } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { LanguageSwitch, useT } from "../locale";
 import { Logo } from "../site-shell";
 
 const NAV = [
-  { href: "/admin", label: "概览", icon: LayoutDashboard },
-  { href: "/admin/upload", label: "上传网站", icon: UploadCloud },
-  { href: "/admin/templates", label: "模板管理", icon: LayoutList },
-];
+  { href: "/admin", key: "overview", icon: LayoutDashboard },
+  { href: "/admin/upload", key: "upload", icon: UploadCloud },
+  { href: "/admin/templates", key: "templates", icon: LayoutList },
+] as const;
 
 export function AdminSidebar() {
+  const { t } = useT();
   const pathname = usePathname();
   const router = useRouter();
   const active = (href: string) => (href === "/admin" ? pathname === href : pathname.startsWith(href));
@@ -33,34 +35,37 @@ export function AdminSidebar() {
       <aside className="liquid-glass glass-dark flex h-full flex-col gap-4 rounded-3xl p-3 lg:p-4">
         <div className="flex items-center justify-between px-2 pt-1">
           <Logo />
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white/70">
-            Admin
-          </span>
+          <div className="flex items-center gap-1">
+            <LanguageSwitch />
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white/70">
+              Admin
+            </span>
+          </div>
         </div>
 
         <nav className="no-scrollbar flex gap-1 overflow-x-auto lg:flex-col">
-          {NAV.map(({ href, label, icon: Icon }) => (
+          {NAV.map(({ href, key, icon: Icon }) => (
             <Link key={href} href={href} className={item(active(href))}>
-              <Icon className="size-4" /> {label}
+              <Icon className="size-4" /> {t.admin.nav[key]}
             </Link>
           ))}
         </nav>
 
         <div className="mt-auto hidden flex-col gap-1 border-t border-white/10 pt-3 lg:flex">
           <Link href="/explore" className={item(false)}>
-            <ArrowUpRight className="size-4" /> 返回前台
+            <ArrowUpRight className="size-4" /> {t.admin.nav.backToSite}
           </Link>
           <button type="button" onClick={logout} className={item(false)}>
-            <LogOut className="size-4" /> 退出登录
+            <LogOut className="size-4" /> {t.admin.nav.logout}
           </button>
         </div>
         {/* 手机上的返回/退出 */}
         <div className="flex gap-1 lg:hidden">
           <Link href="/explore" className={item(false)}>
-            <ArrowUpRight className="size-4" /> 前台
+            <ArrowUpRight className="size-4" /> {t.admin.nav.backShort}
           </Link>
           <button type="button" onClick={logout} className={item(false)}>
-            <LogOut className="size-4" /> 退出
+            <LogOut className="size-4" /> {t.admin.nav.logoutShort}
           </button>
         </div>
       </aside>

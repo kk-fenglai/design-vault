@@ -1,7 +1,9 @@
 "use client";
 
-import { fileUrl, type ItemKind, type Status, type VaultItem } from "@/lib/types";
+import { LOCALE_COOKIE, messages, resolveLocale } from "@/lib/i18n";
+import { fileUrl, type Status, type VaultItem } from "@/lib/types";
 import { KIND_ICON } from "../item-card";
+import { useT } from "../locale";
 
 // 后台共用的小组件和样式
 
@@ -18,13 +20,6 @@ export const ghostButton =
 
 export const primaryButton =
   "apple-glass flex h-10 items-center justify-center gap-1.5 rounded-full px-5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50";
-
-export const KIND_LABEL: Record<ItemKind, string> = {
-  html: "单页 HTML",
-  site: "整站 zip",
-  media: "截图 / 录屏",
-  snippet: "无预览",
-};
 
 export function Panel({
   title,
@@ -107,13 +102,14 @@ export function Label({ children, hint, inline = false }: { children: React.Reac
 }
 
 export function StatusBadge({ status }: { status: Status }) {
+  const { t } = useT();
   return status === "published" ? (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-xs text-emerald-300">
-      <span className="size-1.5 rounded-full bg-emerald-400" /> 已发布
+      <span className="size-1.5 rounded-full bg-emerald-400" /> {t.admin.status.published}
     </span>
   ) : (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-2.5 py-0.5 text-xs text-amber-300">
-      <span className="size-1.5 rounded-full bg-amber-400" /> 草稿
+      <span className="size-1.5 rounded-full bg-amber-400" /> {t.admin.status.draft}
     </span>
   );
 }
@@ -152,6 +148,12 @@ export function ProgressBar({ ratio }: { ratio: number }) {
   );
 }
 
+/** 普通函数里用不了 useT(),直接按 cookie 取当前语言的后台文案 */
+function adminText() {
+  const value = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
+  return messages[resolveLocale(value)].admin;
+}
+
 /** 用 XHR 上传表单以拿到进度;返回解析后的 JSON,失败抛出服务端给的错误信息 */
 export function postForm<T>(url: string, form: FormData, onProgress?: (ratio: number) => void, method = "POST") {
   return new Promise<T>((resolve, reject) => {
@@ -164,9 +166,9 @@ export function postForm<T>(url: string, form: FormData, onProgress?: (ratio: nu
         data = JSON.parse(xhr.responseText);
       } catch {}
       if (xhr.status >= 200 && xhr.status < 300) resolve(data as T);
-      else reject(new Error(data.error ?? `上传失败(${xhr.status})`));
+      else reject(new Error(data.error ?? adminText().uploadFailedStatus(xhr.status)));
     };
-    xhr.onerror = () => reject(new Error("网络错误,上传失败"));
+    xhr.onerror = () => reject(new Error(adminText().networkError));
     xhr.send(form);
   });
 }
@@ -180,6 +182,6 @@ export async function requestJson<T>(url: string, method: string, body?: unknown
   });
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data as { error?: string }).error ?? `请求失败(${res.status})`);
+  if (!res.ok) throw new Error((data as { error?: string }).error ?? adminText().requestFailed(res.status));
   return data as T;
 }

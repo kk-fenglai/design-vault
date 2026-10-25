@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { UploadWizard } from "@/components/admin/upload-wizard";
 import { PageHeader } from "@/components/admin/ui";
+import { getMessages } from "@/lib/locale";
 
-export const metadata: Metadata = { title: "上传网站" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getMessages()).admin.nav.upload };
+}
 
-export default function UploadPage() {
+export default async function UploadPage() {
+  const t = (await getMessages()).admin;
   return (
     <>
-      <PageHeader
-        title="上传网站"
-        description="三步完成:选来源、填信息、补提示词与源码。整站包和文件夹上传后才能预览,可以先存为草稿检查效果。"
-      />
+      <PageHeader title={t.nav.upload} description={t.upload.body} />
       <UploadWizard />
     </>
   );

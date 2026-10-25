@@ -4,15 +4,20 @@ import { Box, Check, ExternalLink, ImagePlus, Loader2, RefreshCw, Save, Star, Tr
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { categoriesOf, type Scope, SCOPE_LABEL, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { categoryLabel } from "@/lib/i18n";
+import { categoriesOf, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { useT } from "../locale";
 import { TemplatePreview } from "../template-preview";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
-import { compactField, field, ghostButton, KIND_LABEL, Label, Panel, primaryButton, ProgressBar, Segmented, StatusBadge, postForm, requestJson } from "./ui";
+import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, StatusBadge, postForm, requestJson } from "./ui";
 
 type FileAction = "preview" | "cover" | "clearCover" | "model" | "clearModel";
 
 export function TemplateEditor({ item: initial }: { item: VaultItem }) {
+  const { locale, t: m } = useT();
+  const t = m.admin.editor;
+  const f = m.admin.form;
   const router = useRouter();
   const [item, setItem] = useState(initial);
   // 替换文件后递增,让预览的文件地址带上新的查询参数
@@ -53,7 +58,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
   }
 
   async function save() {
-    if (!title.trim()) return setError("标题不能为空");
+    if (!title.trim()) return setError(t.titleRequired);
     setSaving(true);
     setError("");
     try {
@@ -72,7 +77,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
       setTimeout(() => setSaved(false), 2000);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "保存失败");
+      setError(err instanceof Error ? err.message : t.saveFailed);
     } finally {
       setSaving(false);
     }
@@ -83,7 +88,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
       setItem(await requestJson<VaultItem>(`/api/items/${item.id}`, "PATCH", { featured: !item.featured }));
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "操作失败");
+      setError(err instanceof Error ? err.message : m.admin.actionFailed);
     }
   }
 
@@ -121,7 +126,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
       }
       router.refresh();
     } catch (err) {
-      setFileError(err instanceof Error ? err.message : "替换失败");
+      setFileError(err instanceof Error ? err.message : t.replaceFailed);
     } finally {
       setReplacing(null);
     }
@@ -134,7 +139,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
       router.push("/admin/templates");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "删除失败");
+      setError(err instanceof Error ? err.message : t.deleteFailed);
       setDeleting(false);
     }
   }
@@ -146,34 +151,34 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
         <StatusBadge status={item.status} />
         <button type="button" onClick={toggleFeatured} className={`${ghostButton} h-9`}>
           <Star className={`size-4 ${item.featured ? "fill-amber-400 text-amber-400" : ""}`} />
-          {item.featured ? "已精选" : "设为精选"}
+          {item.featured ? m.admin.featured : m.admin.feature}
         </button>
         <Link href={`/t/${item.id}`} target="_blank" className={`${ghostButton} h-9`}>
-          <ExternalLink className="size-4" /> 在前台查看
+          <ExternalLink className="size-4" /> {m.admin.viewOnSite}
         </Link>
       </header>
 
       <div className="grid items-start gap-5 xl:grid-cols-2">
         {/* 左列:元数据与内容 */}
         <div className="space-y-5">
-          <Panel title="基本信息">
+          <Panel title={t.basics}>
             <div className="space-y-4">
               <div className="flex flex-wrap gap-4">
                 <div>
-                  <Label>状态</Label>
+                  <Label>{f.status}</Label>
                   <Segmented
                     options={[
-                      { value: "published", label: "已发布" },
-                      { value: "draft", label: "草稿" },
+                      { value: "published", label: m.admin.status.published },
+                      { value: "draft", label: m.admin.status.draft },
                     ]}
                     value={status}
                     onChange={setStatus}
                   />
                 </div>
                 <div>
-                  <Label>类型</Label>
+                  <Label>{f.scope}</Label>
                   <Segmented
-                    options={(["section", "site"] as const).map((s) => ({ value: s, label: SCOPE_LABEL[s] }))}
+                    options={(["section", "site"] as const).map((s) => ({ value: s, label: m.scope[s] }))}
                     value={scope}
                     onChange={pickScope}
                   />
@@ -181,40 +186,40 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
               </div>
               <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
                 <div>
-                  <Label>标题</Label>
+                  <Label>{f.title}</Label>
                   <input value={title} onChange={(e) => setTitle(e.target.value)} className={field} />
                 </div>
                 <div>
-                  <Label>分类</Label>
+                  <Label>{f.category}</Label>
                   <select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
                     {categoriesOf(scope).map((c) => (
-                      <option key={c} className="bg-[#181818]">
-                        {c}
+                      <option key={c} value={c} className="bg-[#181818]">
+                        {categoryLabel(c, locale)}
                       </option>
                     ))}
                   </select>
                 </div>
               </div>
               <div>
-                <Label hint="用逗号分隔">标签</Label>
+                <Label hint={f.tagsHint}>{f.tags}</Label>
                 <input value={tags} onChange={(e) => setTags(e.target.value)} className={field} />
               </div>
               <div>
-                <Label hint="可选">简介</Label>
+                <Label hint={f.optional}>{f.description}</Label>
                 <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={field} />
               </div>
             </div>
           </Panel>
 
-          <Panel title="提示词与源码">
+          <Panel title={t.content}>
             <div className="space-y-4">
               <div>
-                <Label hint="按 docs/design-prompt-spec.md 规范">设计提示词</Label>
+                <Label hint={f.promptHint}>{f.prompt}</Label>
                 <textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={14} spellCheck={false} className={`${field} font-mono text-[12.5px]`} />
               </div>
               <div>
                 <div className="mb-1.5 flex items-center justify-between gap-2">
-                  <Label inline>源码</Label>
+                  <Label inline>{f.source}</Label>
                   <select value={lang} onChange={(e) => setLang(e.target.value as SourceLang)} className={`${compactField} w-28 py-1.5`}>
                     {SOURCE_LANGS.map((l) => (
                       <option key={l} className="bg-[#181818]">
@@ -232,9 +237,9 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={saving} onClick={save} className={primaryButton}>
               {saving ? <Loader2 className="size-4 animate-spin" /> : saved ? <Check className="size-4 text-emerald-300" /> : <Save className="size-4" />}
-              {saved ? "已保存" : "保存修改"}
+              {saved ? t.saved : t.save}
             </button>
-            <span className="text-xs text-white/45">保存会同时写入状态、类型、分类、标签、简介、提示词和源码</span>
+            <span className="text-xs text-white/45">{t.saveNote}</span>
           </div>
         </div>
 
@@ -243,15 +248,15 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
           <div>
             <div className="mb-2 flex items-center justify-between text-xs text-white/55">
               <span>
-                当前预览:{KIND_LABEL[item.kind]}
+                {t.currentPreview(m.admin.kind[item.kind])}
                 {item.file && ` · ${item.file}`}
               </span>
-              {item.cover && <span>封面:{ownCover ? item.cover : "使用媒体本身"}</span>}
+              {item.cover && <span>{t.cover(ownCover ? item.cover : t.coverIsMedia)}</span>}
             </div>
             <TemplatePreview item={item} version={version} maxHeight="60vh" />
           </div>
 
-          <Panel title="替换预览文件" description="上传新的文件夹 / zip / HTML / 截图,或粘贴 HTML;旧的预览文件会被删除">
+          <Panel title={t.replacePreview} description={t.replacePreviewBody}>
             <SourcePicker key={pickerKey} value={preview} onChange={setPreview} allowNone={false} />
             {replacing === "preview" && (
               <div className="mt-4">
@@ -260,14 +265,14 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
             )}
             <div className="mt-4 flex justify-end">
               <button type="button" disabled={preview.kind === "none" || Boolean(replacing)} onClick={() => putFiles("preview")} className={primaryButton}>
-                {replacing === "preview" ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />} 替换预览
+                {replacing === "preview" ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />} {t.replace}
               </button>
             </div>
           </Panel>
 
           {item.kind !== "media" && (
-            <Panel title="封面" description="卡片上展示的截图或录屏;不传则直接缩放预览页面">
-              <DropZone files={cover} onFiles={setCover} accept="image/*,video/mp4,video/webm" title="选择新封面" hint="png / jpg / webp / mp4 / webm" icon={ImagePlus} compact />
+            <Panel title={t.coverTitle} description={t.coverBody}>
+              <DropZone files={cover} onFiles={setCover} accept="image/*,video/mp4,video/webm" title={t.newCover} hint="png / jpg / webp / mp4 / webm" icon={ImagePlus} compact />
               {replacing === "cover" && (
                 <div className="mt-4">
                   <ProgressBar ratio={progress} />
@@ -276,23 +281,23 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
               <div className="mt-4 flex flex-wrap justify-end gap-2">
                 {ownCover && (
                   <button type="button" disabled={Boolean(replacing)} onClick={() => putFiles("clearCover")} className={ghostButton}>
-                    {replacing === "clearCover" ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />} 移除封面
+                    {replacing === "clearCover" ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />} {t.removeCover}
                   </button>
                 )}
                 <button type="button" disabled={cover.length === 0 || Boolean(replacing)} onClick={() => putFiles("cover")} className={primaryButton}>
-                  {replacing === "cover" ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />} 更新封面
+                  {replacing === "cover" ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />} {t.updateCover}
                 </button>
               </div>
             </Panel>
           )}
 
-          <Panel title="3D 模型" description="可选;访客在详情页可以下载。支持 glb / gltf / fbx / obj,带贴图的 gltf 打成 zip 上传">
+          <Panel title={t.modelTitle} description={t.modelBody}>
             {item.model && (
               <p className="mb-3 truncate text-xs text-white/55">
-                当前模型:{item.modelName ?? item.model}
+                {t.currentModel(item.modelName ?? item.model)}
               </p>
             )}
-            <DropZone files={model} onFiles={setModel} accept=".glb,.gltf,.fbx,.obj,.zip" title={item.model ? "选择新模型" : "选择 3D 模型"} hint="glb / gltf / fbx / obj / zip" icon={Box} compact />
+            <DropZone files={model} onFiles={setModel} accept=".glb,.gltf,.fbx,.obj,.zip" title={item.model ? t.newModel : t.pickModel} hint="glb / gltf / fbx / obj / zip" icon={Box} compact />
             {(replacing === "model" || replacing === "clearModel") && (
               <div className="mt-4">
                 <ProgressBar ratio={progress} />
@@ -301,11 +306,11 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
             <div className="mt-4 flex flex-wrap justify-end gap-2">
               {item.model && (
                 <button type="button" disabled={Boolean(replacing)} onClick={() => putFiles("clearModel")} className={ghostButton}>
-                  {replacing === "clearModel" ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />} 移除模型
+                  {replacing === "clearModel" ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />} {t.removeModel}
                 </button>
               )}
               <button type="button" disabled={model.length === 0 || Boolean(replacing)} onClick={() => putFiles("model")} className={primaryButton}>
-                {replacing === "model" ? <Loader2 className="size-4 animate-spin" /> : <Box className="size-4" />} {item.model ? "更新模型" : "上传模型"}
+                {replacing === "model" ? <Loader2 className="size-4 animate-spin" /> : <Box className="size-4" />} {item.model ? t.updateModel : t.uploadModel}
               </button>
             </div>
           </Panel>
@@ -317,17 +322,17 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/10 pt-5">
         {confirmDelete ? (
           <>
-            <span className="mr-auto text-sm text-white/60">删除后文件和数据都无法恢复。</span>
+            <span className="mr-auto text-sm text-white/60">{t.deleteWarning}</span>
             <button type="button" onClick={() => setConfirmDelete(false)} className={ghostButton}>
-              取消
+              {m.admin.cancel}
             </button>
             <button type="button" disabled={deleting} onClick={remove} className={`${ghostButton} border-red-400/40 text-red-300 hover:bg-red-500/20`}>
-              {deleting ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />} 确认删除
+              {deleting ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />} {t.confirmDelete}
             </button>
           </>
         ) : (
           <button type="button" onClick={() => setConfirmDelete(true)} className={`${ghostButton} text-red-300`}>
-            <Trash2 className="size-4" /> 删除模板
+            <Trash2 className="size-4" /> {t.deleteTemplate}
           </button>
         )}
       </div>

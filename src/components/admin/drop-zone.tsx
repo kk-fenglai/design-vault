@@ -3,6 +3,7 @@
 import { UploadCloud, X } from "lucide-react";
 import { useState } from "react";
 import { formatBytes } from "@/lib/format";
+import { useT } from "../locale";
 
 /** 拖拽 / 点击选择文件;directory 时选择整个文件夹(webkitdirectory) */
 export function DropZone({
@@ -26,6 +27,7 @@ export function DropZone({
   icon?: typeof UploadCloud;
   compact?: boolean;
 }) {
+  const { t } = useT();
   const [over, setOver] = useState(false);
   const total = files.reduce((n, f) => n + f.size, 0);
   const folderName = directory && files[0] ? files[0].webkitRelativePath.split("/")[0] : "";
@@ -62,12 +64,12 @@ export function DropZone({
       {files.length > 0 ? (
         <div className={`flex min-w-0 items-center gap-2 ${compact ? "flex-1" : "flex-col"}`}>
           <span className="truncate text-sm font-medium text-white">
-            {directory ? `📁 ${folderName}(${files.length} 个文件)` : files.length > 1 ? `已选 ${files.length} 个文件` : files[0].name}
+            {directory ? t.admin.dropZone.folder(folderName, files.length) : files.length > 1 ? t.admin.dropZone.files(files.length) : files[0].name}
           </span>
           <span className="shrink-0 text-xs text-white/50">{formatBytes(total)}</span>
           <button
             type="button"
-            aria-label="清除"
+            aria-label={t.admin.dropZone.clear}
             onClick={(e) => {
               e.preventDefault();
               onFiles([]);

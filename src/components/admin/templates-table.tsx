@@ -5,19 +5,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { formatCount, formatDate } from "@/lib/format";
-import { categoriesOf, type ItemSummary, type Scope, SCOPE_LABEL, type Status } from "@/lib/types";
+import { categoryLabel } from "@/lib/i18n";
+import { categoriesOf, type ItemSummary, type Scope, type Status } from "@/lib/types";
+import { useT } from "../locale";
 import { compactField, field, ghostButton, requestJson, StatusBadge, Thumb } from "./ui";
 
 type BulkAction = "publish" | "draft" | "feature" | "unfeature" | "delete";
 
-const BULK: { action: BulkAction; label: string }[] = [
-  { action: "publish", label: "发布" },
-  { action: "draft", label: "转草稿" },
-  { action: "feature", label: "设为精选" },
-  { action: "unfeature", label: "取消精选" },
-];
+// 删除单独走两步确认,不在这里
+const BULK: Exclude<BulkAction, "delete">[] = ["publish", "draft", "feature", "unfeature"];
 
 export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[]; initialStatus?: Status }) {
+  const { locale, t: m } = useT();
+  const t = m.admin.table;
+  const bulkLabel = { publish: t.publish, draft: t.toDraft, feature: m.admin.feature, unfeature: m.admin.unfeature };
   const router = useRouter();
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<"all" | Scope>("all");
@@ -68,7 +69,7 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
       setConfirmDelete(false);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "操作失败");
+      setError(err instanceof Error ? err.message : m.admin.actionFailed);
     } finally {
       setBusy(null);
     }
@@ -80,7 +81,7 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
       await requestJson(`/api/items/${item.id}`, "PATCH", { featured: !item.featured });
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "操作失败");
+      setError(err instanceof Error ? err.message : m.admin.actionFailed);
     } finally {
       setBusy(null);
     }
@@ -94,7 +95,7 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
       <div className="flex flex-wrap items-center gap-2">
         <label className="relative min-w-[220px] flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/40" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索标题、分类、标签" className={`${field} pl-9`} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} className={`${field} pl-9`} />
         </label>
         <select
           value={scope}
@@ -104,48 +105,48 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
           }}
           className={select}
         >
-          <option value="all" className="bg-[#181818]">全部类型</option>
-          <option value="section" className="bg-[#181818]">{SCOPE_LABEL.section}</option>
-          <option value="site" className="bg-[#181818]">{SCOPE_LABEL.site}</option>
+          <option value="all" className="bg-[#181818]">{t.allScopes}</option>
+          <option value="section" className="bg-[#181818]">{m.scope.section}</option>
+          <option value="site" className="bg-[#181818]">{m.scope.site}</option>
         </select>
         <select value={category} onChange={(e) => setCategory(e.target.value)} className={select}>
-          <option value="all" className="bg-[#181818]">全部分类</option>
+          <option value="all" className="bg-[#181818]">{t.allCategories}</option>
           {categories.map((c) => (
-            <option key={c} value={c} className="bg-[#181818]">{c}</option>
+            <option key={c} value={c} className="bg-[#181818]">{categoryLabel(c, locale)}</option>
           ))}
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value as "all" | Status)} className={select}>
-          <option value="all" className="bg-[#181818]">全部状态</option>
-          <option value="published" className="bg-[#181818]">已发布</option>
-          <option value="draft" className="bg-[#181818]">草稿</option>
+          <option value="all" className="bg-[#181818]">{t.allStatuses}</option>
+          <option value="published" className="bg-[#181818]">{m.admin.status.published}</option>
+          <option value="draft" className="bg-[#181818]">{m.admin.status.draft}</option>
         </select>
       </div>
 
       {/* 批量操作 */}
       {selected.size > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-white/5 px-4 py-2.5 text-sm">
-          <span className="mr-2 text-white/70">已选 {selected.size} 个</span>
-          {BULK.map((b) => (
-            <button key={b.action} type="button" disabled={Boolean(busy)} onClick={() => bulk(b.action)} className={`${ghostButton} h-8 px-3`}>
-              {busy === b.action && <Loader2 className="size-3.5 animate-spin" />} {b.label}
+          <span className="mr-2 text-white/70">{t.selected(selected.size)}</span>
+          {BULK.map((action) => (
+            <button key={action} type="button" disabled={Boolean(busy)} onClick={() => bulk(action)} className={`${ghostButton} h-8 px-3`}>
+              {busy === action && <Loader2 className="size-3.5 animate-spin" />} {bulkLabel[action]}
             </button>
           ))}
           {confirmDelete ? (
             <>
               <button type="button" disabled={Boolean(busy)} onClick={() => bulk("delete")} className={`${ghostButton} h-8 border-red-400/40 px-3 text-red-300 hover:bg-red-500/20`}>
-                {busy === "delete" && <Loader2 className="size-3.5 animate-spin" />} 确认删除 {selected.size} 个(不可恢复)
+                {busy === "delete" && <Loader2 className="size-3.5 animate-spin" />} {t.confirmDelete(selected.size)}
               </button>
               <button type="button" onClick={() => setConfirmDelete(false)} className={`${ghostButton} h-8 px-3`}>
-                取消
+                {m.admin.cancel}
               </button>
             </>
           ) : (
             <button type="button" disabled={Boolean(busy)} onClick={() => setConfirmDelete(true)} className={`${ghostButton} h-8 px-3 text-red-300`}>
-              <Trash2 className="size-3.5" /> 删除
+              <Trash2 className="size-3.5" /> {m.admin.delete}
             </button>
           )}
           <button type="button" onClick={() => setSelected(new Set())} className="ml-auto text-xs text-white/50 hover:text-white">
-            取消选择
+            {t.clearSelection}
           </button>
         </div>
       )}
@@ -157,15 +158,15 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
           <thead>
             <tr className="text-left text-xs uppercase tracking-wider text-white/50">
               <th className="w-10 pb-2 pl-2">
-                <input type="checkbox" checked={allShownSelected} onChange={toggleAll} aria-label="全选" className="accent-white" />
+                <input type="checkbox" checked={allShownSelected} onChange={toggleAll} aria-label={t.selectAll} className="accent-white" />
               </th>
-              <th className="pb-2">模板</th>
-              <th className="pb-2">类型 · 分类</th>
-              <th className="pb-2">状态</th>
-              <th className="pb-2">完整度</th>
-              <th className="pb-2 text-right">浏览</th>
-              <th className="pb-2 text-center">精选</th>
-              <th className="pb-2">上传</th>
+              <th className="pb-2">{t.colTemplate}</th>
+              <th className="pb-2">{t.colScope}</th>
+              <th className="pb-2">{t.colStatus}</th>
+              <th className="pb-2">{t.colCompleteness}</th>
+              <th className="pb-2 text-right">{t.colViews}</th>
+              <th className="pb-2 text-center">{t.colFeatured}</th>
+              <th className="pb-2">{t.colUploaded}</th>
               <th className="pb-2" />
             </tr>
           </thead>
@@ -173,7 +174,7 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
             {shown.map((item) => (
               <tr key={item.id} className={`transition-colors hover:bg-white/5 ${selected.has(item.id) ? "bg-white/5" : ""}`}>
                 <td className="py-2.5 pl-2">
-                  <input type="checkbox" checked={selected.has(item.id)} onChange={() => toggle(item.id)} aria-label={`选择 ${item.title}`} className="accent-white" />
+                  <input type="checkbox" checked={selected.has(item.id)} onChange={() => toggle(item.id)} aria-label={t.select(item.title)} className="accent-white" />
                 </td>
                 <td className="py-2.5 pr-4">
                   <div className="flex items-center gap-3">
@@ -187,25 +188,25 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
                   </div>
                 </td>
                 <td className="py-2.5 pr-4 text-white/75">
-                  <span className="text-white/50">{item.scope === "section" ? "功能区" : "整站"}</span> · {item.category}
+                  <span className="text-white/50">{t.scopeShort[item.scope]}</span> · {categoryLabel(item.category, locale)}
                 </td>
                 <td className="py-2.5 pr-4">
                   <StatusBadge status={item.status} />
                 </td>
                 <td className="py-2.5 pr-4">
                   <div className="flex gap-1.5">
-                    <Dot on={item.hasPrompt} label="提示词" />
-                    <Dot on={item.hasSource} label="源码" />
-                    <Dot on={Boolean(item.entry || item.cover)} label="预览" />
+                    <Dot on={item.hasPrompt} label={m.admin.parts.prompt} />
+                    <Dot on={item.hasSource} label={m.admin.parts.source} />
+                    <Dot on={Boolean(item.entry || item.cover)} label={m.admin.parts.preview} />
                   </div>
                 </td>
-                <td className="py-2.5 pr-4 text-right tabular-nums text-white/75">{formatCount(item.views)}</td>
+                <td className="py-2.5 pr-4 text-right tabular-nums text-white/75">{formatCount(item.views, locale)}</td>
                 <td className="py-2.5 text-center">
                   <button
                     type="button"
                     disabled={Boolean(busy)}
                     onClick={() => toggleFeatured(item)}
-                    aria-label={item.featured ? "取消精选" : "设为精选"}
+                    aria-label={item.featured ? m.admin.unfeature : m.admin.feature}
                     className="rounded-full p-1.5 transition-colors hover:bg-white/10"
                   >
                     {busy === `star:${item.id}` ? (
@@ -218,10 +219,10 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
                 <td className="py-2.5 pr-4 text-xs text-white/50">{formatDate(item.createdAt)}</td>
                 <td className="py-2.5 pr-2">
                   <div className="flex justify-end gap-1">
-                    <Link href={`/admin/templates/${item.id}`} aria-label="编辑" className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white">
+                    <Link href={`/admin/templates/${item.id}`} aria-label={t.edit} className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white">
                       <Pencil className="size-4" />
                     </Link>
-                    <Link href={`/t/${item.id}`} target="_blank" aria-label="在前台查看" className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white">
+                    <Link href={`/t/${item.id}`} target="_blank" aria-label={m.admin.viewOnSite} className="rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white">
                       <ExternalLink className="size-4" />
                     </Link>
                   </div>
@@ -232,21 +233,23 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
         </table>
         {shown.length === 0 && (
           <p className="py-12 text-center text-sm text-white/50">
-            {items.length === 0 ? "还没有模板,去「上传网站」添加第一个" : "没有符合条件的模板"}
+            {items.length === 0 ? t.noItemsYet : t.noMatch}
           </p>
         )}
       </div>
       <p className="mt-3 text-xs text-white/40">
-        共 {items.length} 个模板{shown.length !== items.length && `,显示 ${shown.length} 个`}
+        {t.total(items.length)}
+        {shown.length !== items.length && t.showing(shown.length)}
       </p>
     </div>
   );
 }
 
 function Dot({ on, label }: { on: boolean; label: string }) {
+  const { t } = useT();
   return (
     <span
-      title={on ? `有${label}` : `缺${label}`}
+      title={on ? t.admin.has(label) : t.admin.missing(label)}
       className={`rounded-full px-2 py-0.5 text-[11px] ${on ? "bg-emerald-400/15 text-emerald-300" : "bg-white/5 text-white/35 line-through"}`}
     >
       {label}
