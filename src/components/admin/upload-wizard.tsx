@@ -10,7 +10,8 @@ import { categoriesOf, hasBilingualText, type Scope, SOURCE_LANGS, type SourceLa
 import { useT } from "../locale";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
-import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, postForm } from "./ui";
+import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, requestJson } from "./ui";
+import { uploadDirect } from "./direct-upload";
 
 // 步骤名和检查清单(docs/design-prompt-spec.md 第五节的摘要)在 i18n 的 admin.upload 里
 
@@ -116,25 +117,35 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
     setBusy(status);
     setProgress(0);
     setError("");
-    const form = new FormData();
-    form.set("title", title.trim());
-    form.set("titleZh", titleZh.trim());
-    form.set("scope", scope);
-    form.set("category", category);
-    form.set("tags", tags);
-    form.set("tagsZh", tagsZh);
-    form.set("description", description);
-    form.set("descriptionZh", descriptionZh);
-    form.set("status", status);
-    form.set("prompt", prompt);
-    form.set("sourceCode", code);
-    form.set("sourceLang", lang);
-    if (preview.kind === "file") form.set("file", preview.file);
-    if (preview.kind === "html") form.set("htmlCode", preview.code);
-    if (cover[0] && !isMedia) form.set("cover", cover[0]);
-    if (model[0]) form.set("model", model[0]);
     try {
-      setDone(await postForm<VaultItem>("/api/items", form, setProgress));
+      const uploaded = await uploadDirect(
+        undefined,
+        {
+          preview: preview.kind === "file" ? preview.file : undefined,
+          cover: cover[0] && !isMedia ? cover[0] : undefined,
+          model: model[0],
+        },
+        setProgress,
+      );
+      setDone(
+        await requestJson<VaultItem>("/api/items", "POST", {
+          title: title.trim(),
+          titleZh: titleZh.trim(),
+          scope,
+          category,
+          tags,
+          tagsZh,
+          description,
+          descriptionZh,
+          status,
+          prompt,
+          sourceCode: code,
+          sourceLang: lang,
+          htmlCode: preview.kind === "html" ? preview.code : undefined,
+          itemId: uploaded?.itemId,
+          plan: uploaded?.plan,
+        }),
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : m.admin.uploadFailed);
     } finally {
@@ -380,15 +391,17 @@ function BatchUpload() {
     for (let i = 0; i < rows.length; i++) {
       if (rows[i].status === "done") continue;
       patch(i, { status: "uploading", progress: 0, error: undefined });
-      const form = new FormData();
-      form.set("title", rows[i].file.name.replace(/\.[^.]+$/, ""));
-      form.set("scope", scope);
-      form.set("category", category);
-      form.set("status", "draft");
-      form.set("batch", "1");
-      form.set("file", rows[i].file);
       try {
-        const item = await postForm<VaultItem>("/api/items", form, (ratio) => patch(i, { progress: ratio }));
+        const uploaded = await uploadDirect(undefined, { preview: rows[i].file }, (ratio) => patch(i, { progress: ratio }));
+        const item = await requestJson<VaultItem>("/api/items", "POST", {
+          title: rows[i].file.name.replace(/\.[^.]+$/, ""),
+          scope,
+          category,
+          status: "draft",
+          batch: true,
+          itemId: uploaded?.itemId,
+          plan: uploaded?.plan,
+        });
         patch(i, { status: "done", progress: 1, id: item.id });
       } catch (err) {
         patch(i, { status: "error", error: err instanceof Error ? err.message : m.admin.uploadFailed });

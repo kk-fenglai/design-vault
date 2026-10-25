@@ -148,29 +148,14 @@ export function ProgressBar({ ratio }: { ratio: number }) {
   );
 }
 
-/** 普通函数里用不了 useT(),直接按 cookie 取当前语言的后台文案 */
-function adminText() {
+/** 普通函数里用不了 useT(),直接按 cookie 取当前语言的文案 */
+export function clientMessages() {
   const value = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
-  return messages[resolveLocale(value)].admin;
+  return messages[resolveLocale(value)];
 }
 
-/** 用 XHR 上传表单以拿到进度;返回解析后的 JSON,失败抛出服务端给的错误信息 */
-export function postForm<T>(url: string, form: FormData, onProgress?: (ratio: number) => void, method = "POST") {
-  return new Promise<T>((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open(method, url);
-    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
-    xhr.onload = () => {
-      let data: { error?: string } = {};
-      try {
-        data = JSON.parse(xhr.responseText);
-      } catch {}
-      if (xhr.status >= 200 && xhr.status < 300) resolve(data as T);
-      else reject(new Error(data.error ?? adminText().uploadFailedStatus(xhr.status)));
-    };
-    xhr.onerror = () => reject(new Error(adminText().networkError));
-    xhr.send(form);
-  });
+function adminText() {
+  return clientMessages().admin;
 }
 
 /** JSON 请求,失败抛出服务端给的错误信息 */

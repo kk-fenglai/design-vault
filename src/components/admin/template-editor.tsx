@@ -10,7 +10,8 @@ import { useT } from "../locale";
 import { TemplatePreview } from "../template-preview";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
-import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, StatusBadge, postForm, requestJson } from "./ui";
+import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, StatusBadge, requestJson } from "./ui";
+import { uploadDirect } from "./direct-upload";
 
 type FileAction = "preview" | "cover" | "clearCover" | "model" | "clearModel";
 
@@ -100,27 +101,22 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
   }
 
   async function putFiles(kind: FileAction) {
-    const form = new FormData();
-    if (kind === "preview") {
-      if (preview.kind === "file") form.set("file", preview.file);
-      else if (preview.kind === "html") form.set("htmlCode", preview.code);
-      else return;
-    } else if (kind === "cover") {
-      if (!cover[0]) return;
-      form.set("cover", cover[0]);
-    } else if (kind === "model") {
-      if (!model[0]) return;
-      form.set("model", model[0]);
-    } else if (kind === "clearModel") {
-      form.set("clearModel", "1");
-    } else {
-      form.set("clearCover", "1");
-    }
+    if (kind === "preview" && preview.kind === "none") return;
+    if (kind === "cover" && !cover[0]) return;
+    if (kind === "model" && !model[0]) return;
     setReplacing(kind);
     setProgress(0);
     setFileError("");
     try {
-      const updated = await postForm<VaultItem>(`/api/items/${item.id}/files`, form, setProgress, "PUT");
+      let body: Record<string, unknown>;
+      if (kind === "preview" && preview.kind === "html") body = { htmlCode: preview.code };
+      else if (kind === "clearModel") body = { clearModel: true };
+      else if (kind === "clearCover") body = { clearCover: true };
+      else {
+        const inputs = kind === "preview" && preview.kind === "file" ? { preview: preview.file } : kind === "cover" ? { cover: cover[0] } : { model: model[0] };
+        body = { plan: (await uploadDirect(item.id, inputs, setProgress))?.plan };
+      }
+      const updated = await requestJson<VaultItem>(`/api/items/${item.id}/files`, "PUT", body);
       setItem(updated);
       setVersion((v) => v + 1);
       if (kind === "preview") {
