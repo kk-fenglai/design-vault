@@ -1,0 +1,5 @@
+# 不上传到 Vercel 的本地文件
+storage
+.env*
+.superpowers
+template-inbox
