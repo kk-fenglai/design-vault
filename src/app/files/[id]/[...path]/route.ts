@@ -75,6 +75,8 @@ export async function GET(req: Request, { params }: Ctx) {
       "access-control-allow-origin": "*",
       "content-security-policy": SANDBOX,
     };
+    // 预览用的模板 HTML 不进搜索结果(内容在 /t/<id> 详情页),避免重复的薄页面;图片等资源照常可抓
+    if (isHtml) headers["x-robots-tag"] = "noindex";
 
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, { status: 304, headers });

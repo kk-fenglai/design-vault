@@ -1,6 +1,14 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getMessages } from "@/lib/locale";
+import { getLocale, getMessages } from "@/lib/locale";
+import { pageMeta } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return pageMeta({ description: siteConfig.description[locale], path: "/", locale });
+}
 
 /** 纯落地页:只有 Hero 和「开始进入」,模板内容在 /explore */
 export default async function Landing() {

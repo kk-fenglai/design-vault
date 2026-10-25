@@ -1,0 +1,34 @@
+import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/seo";
+
+// AI 搜索 / 问答引擎的爬虫:显式放行(GEO 的前提是它们能抓到内容)。
+// robots.txt 里某个爬虫有专属规则时会忽略 * 规则,所以每组都要带上同样的 disallow。
+const AI_BOTS = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Bingbot",
+  "DuckAssistBot",
+  "meta-externalagent",
+  "Bytespider",
+  "Baiduspider",
+];
+
+const DISALLOW = ["/admin", "/api/"];
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: DISALLOW },
+      { userAgent: AI_BOTS, allow: "/", disallow: DISALLOW },
+    ],
+    sitemap: absoluteUrl("/sitemap.xml"),
+  };
+}

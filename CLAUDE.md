@@ -23,6 +23,13 @@
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
 - 中英双语(前台和后台,**默认英文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。语言存在 cookie `lang`,没有 cookie 就是英文(不看 Accept-Language);服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,写 cookie 后 `router.refresh()`。`ui.tsx` 的 `requestJson` 和 `direct-upload.ts` 不是组件,兜底错误文案按 cookie 取语言;服务端 API 的错误信息也按语言返回(`i18n.ts` 的 `errors` 块,接口里用 `locale.ts` 的 `apiError()` / `uploadError()`,`store.ts` 抛 `StoreError(key, param)`)。模板的标题、简介、标签存两套:`title` / `description` / `tags` 是英文,`titleZh` / `descriptionZh` / `tagsZh` 是中文(可选),显示时一律用 `i18n.ts` 的 `itemText(item, locale)` 取,中文界面没填中文就退回英文;上传向导和编辑页两套输入框:**标题中英文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上**(`types.ts` 的 `hasBilingualText()`,接口里也校验:新建、保存文字、发布都检查;只有「批量导入」可以先建草稿,发布前必须在编辑页补齐)。提示词、源码不翻译。新增文案时两种语言都要加
 
+## SEO / GEO
+
+- 公共工具在 `src/lib/seo.ts`:`siteUrl()`(`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost)、`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
+- 语言:地址 `?lang=zh|en` 优先于 cookie(`src/proxy.ts` 写 `x-lang` 请求头,`getLocale()` 先读它);中文版的 canonical 是 `?lang=zh`,英文是默认版本
+- `/robots.txt`(`app/robots.ts`)、`/sitemap.xml`(`app/sitemap.ts`)、`/llms.txt` 和 `/llms-full.txt`(`lib/llms.ts`)、默认分享图 `/og.png` 都从数据库现生成,新模板发布后自动出现
+- 新增前台页面时:用 `pageMeta()`,列表页加 `collectionLd()`;FAQ 文案在 `i18n.ts` 的 `faq`,详情页概要在 `about`
+
 ## 存储
 
 - 数据库(`src/lib/db.ts`,postgres.js,`db/schema.sql`):表 `items` 每个模板一行——`meta` jsonb(`ItemSummary` 去掉 views/hasPrompt/hasSource/excerpt)、`prompt`、`source`、`views`、`bytes`(该条目文件总字节数,后台「存储占用」求和)、`created_at`;表 `login_failures` 存登录失败计数。列表查询不取提示词和源码全文(`hasPrompt/hasSource/excerpt` 在 SQL 里现算);`updateItem`/`updateItems` 用事务 + `for update`,只改目标行;浏览数 `update … views = views + 1`

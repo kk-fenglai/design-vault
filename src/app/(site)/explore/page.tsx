@@ -2,13 +2,17 @@ import { ArrowRight, LayoutTemplate, PanelsTopLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gallery } from "@/components/gallery";
+import { JsonLd } from "@/components/json-ld";
 import { categoryLabel, messages } from "@/lib/i18n";
-import { getLocale, getMessages } from "@/lib/locale";
+import { getLocale } from "@/lib/locale";
+import { collectionLd, faqLd, pageMeta } from "@/lib/seo";
 import { listItems } from "@/lib/store";
 import { categoriesOf, type Scope, SCOPE_PATH, summarize } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getMessages()).nav.explore };
+  const locale = await getLocale();
+  const t = messages[locale];
+  return pageMeta({ title: t.nav.explore, description: `${t.explore.body} ${t.explore.sectionBlurb} ${t.explore.siteBlurb}`, path: "/explore", locale });
 }
 
 const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb" | "siteBlurb" }[] = [
@@ -19,7 +23,7 @@ const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb"
 /** 内容区首页:从落地页「开始进入」后来到这里 */
 export default async function ExplorePage() {
   const [items, locale] = await Promise.all([listItems(), getLocale()]);
-  const { explore: t, scope: scopeLabel } = messages[locale];
+  const { explore: t, scope: scopeLabel, faq, nav } = messages[locale];
   const featured = items
     .filter((i) => i.featured)
     .concat(items.filter((i) => !i.featured))
@@ -28,6 +32,8 @@ export default async function ExplorePage() {
 
   return (
     <>
+      <JsonLd data={collectionLd({ name: nav.explore, description: t.body, path: "/explore", items, locale })} />
+      <JsonLd data={faqLd(faq.items)} />
       <header className="pb-10 pt-12 sm:pt-16">
         <h1 className="animate-fade-up text-4xl font-semibold tracking-tight text-white sm:text-6xl">{t.title}</h1>
         <p className="mt-4 max-w-2xl animate-fade-up text-white/70" style={{ animationDelay: "80ms" }}>
@@ -70,6 +76,21 @@ export default async function ExplorePage() {
       <section className="mt-16">
         <h2 className="mb-6 text-sm uppercase tracking-widest text-white/60">{t.featured}</h2>
         <Gallery items={featured} emptyHint={t.empty} />
+      </section>
+
+      {/* FAQ:服务端渲染的问答,给搜索引擎和 AI 直接引用(同时输出 FAQPage 结构化数据) */}
+      <section className="mt-20" aria-labelledby="faq-title">
+        <h2 id="faq-title" className="mb-6 text-sm uppercase tracking-widest text-white/60">
+          {faq.title}
+        </h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {faq.items.map(({ q, a }) => (
+            <div key={q} className="liquid-glass glass-dark rounded-3xl p-6">
+              <h3 className="text-base font-semibold text-white">{q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{a}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </>
   );

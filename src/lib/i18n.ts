@@ -65,6 +65,49 @@ const zh = {
     loading: "加载中…",
     metaFallback: (scope: string, category: string) => `${scope} · ${category},附设计提示词与源码`,
   },
+  about: {
+    title: "关于这个模板",
+    summary: (title: string, scope: string, category: string, parts: string) =>
+      `「${title}」是 Design Vault 收录的${category}类${scope},包含${parts}。把设计提示词交给 Claude、Cursor、ChatGPT 或 DeepSeek,就能生成同样风格的页面。`,
+    parts: { preview: "在线预览", prompt: "设计提示词", source: "参考源码", html: "HTML 文件", zip: "整站 zip 包", model: "3D 模型" },
+    join: (list: string[]) => list.join("、"),
+    type: "类型",
+    category: "分类",
+    stack: "技术栈",
+    includes: "包含",
+    added: "收录时间",
+    howTitle: "怎么用",
+    how: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "复制「设计提示词」和源码,或点「交给 AI 构建」直接发送到 Claude、Cursor、ChatGPT、DeepSeek。",
+      "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
+    ],
+  },
+  faq: {
+    title: "常见问题",
+    items: [
+      {
+        q: "Design Vault 是什么?",
+        a: "Design Vault 是一个免费的中英双语前端模板库。每个模板都有在线预览、能让 AI 只凭文字还原页面的设计提示词,以及参考源码(默认 React + Tailwind CSS)。",
+      },
+      {
+        q: "每个模板里有什么?",
+        a: "实时预览(桌面 / 平板 / 手机)、按统一规范写的设计提示词、参考源码;单页模板可以直接复制 HTML,整站模板提供 zip 下载,部分模板还附 3D 模型。",
+      },
+      {
+        q: "怎么用 Claude、Cursor、ChatGPT 或 DeepSeek 复刻一个模板?",
+        a: "打开模板详情页,点「交给 AI 构建」,选择目标工具。网站会把提示词和源码打包成构建任务并复制到剪贴板,再打开对应工具,粘贴即可生成页面。",
+      },
+      {
+        q: "功能区模板和行业整站模板有什么区别?",
+        a: "功能区模板是单个页面区块(导航栏、Hero、价格表、FAQ、页脚等),用来拼装新页面;行业整站模板是按行业整理的完整网站,比如电商、AI、SaaS、作品集、餐饮、房地产。",
+      },
+      {
+        q: "需要付费或注册吗?",
+        a: "不需要。浏览、预览、复制提示词和源码都免费,也不用注册账号。",
+      },
+    ],
+  },
   preview: {
     desktop: "桌面",
     tablet: "平板",
@@ -402,6 +445,49 @@ const en: Messages = {
     siteZip: "This is a multi-file site template (CSS / JS / images). Use \"Download\" above to get the full zip.",
     loading: "Loading…",
     metaFallback: (scope: string, category: string) => `${scope} · ${category}, with design prompt and source code`,
+  },
+  about: {
+    title: "About this template",
+    summary: (title: string, scope: string, category: string, parts: string) =>
+      `${title} is a ${category} template in Design Vault's ${scope}. It includes ${parts}. Give the design prompt to Claude, Cursor, ChatGPT or DeepSeek to generate a page in the same style.`,
+    parts: { preview: "a live preview", prompt: "a design prompt", source: "reference source code", html: "the HTML file", zip: "a full-site zip", model: "a 3D model" },
+    join: (list: string[]) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`),
+    type: "Type",
+    category: "Category",
+    stack: "Stack",
+    includes: "Includes",
+    added: "Added",
+    howTitle: "How to use it",
+    how: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "Copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek.",
+      "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
+    ],
+  },
+  faq: {
+    title: "FAQ",
+    items: [
+      {
+        q: "What is Design Vault?",
+        a: "Design Vault is a free, bilingual (English / Chinese) library of front-end templates. Every template has a live preview, a design prompt detailed enough for an AI model to rebuild the page from text alone, and reference source code (React + Tailwind CSS by default).",
+      },
+      {
+        q: "What does each template include?",
+        a: "A live preview (desktop, tablet and mobile), a design prompt written to a consistent spec, and reference source code. Single-page templates let you copy the HTML, full-site templates come as a zip download, and some templates also include a 3D model.",
+      },
+      {
+        q: "How do I rebuild a template with Claude, Cursor, ChatGPT or DeepSeek?",
+        a: "Open a template, click \"Build with AI\" and pick a tool. Design Vault bundles the prompt and source into a build task, copies it to your clipboard and opens the tool, so you only need to paste it to generate the page.",
+      },
+      {
+        q: "What is the difference between section templates and industry site templates?",
+        a: "Section templates are single page sections (navbars, hero sections, pricing tables, FAQs, footers and more) that you combine into new pages. Industry site templates are complete websites grouped by industry, such as e-commerce, AI, SaaS, portfolio, food & drink and real estate.",
+      },
+      {
+        q: "Is it free? Do I need an account?",
+        a: "Yes, it is free, and no account is needed. Browsing, previewing and copying prompts and source code are all open to everyone.",
+      },
+    ],
   },
   preview: {
     desktop: "Desktop",

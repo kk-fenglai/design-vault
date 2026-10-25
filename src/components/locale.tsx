@@ -27,7 +27,14 @@ export function LanguageSwitch() {
     const next: Locale = locale === "zh" ? "en" : "zh";
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.lang = messages[next].htmlLang;
-    router.refresh();
+    // 地址里带 ?lang= 时它优先于 cookie,要一起改掉,否则切换不生效
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      router.replace(url.pathname + url.search + url.hash);
+    } else {
+      router.refresh();
+    }
   }
 
   return (

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { TemplateDetail } from "@/components/template-detail";
 import { isAdmin } from "@/lib/auth";
 import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { getItem } from "@/lib/store";
-import { fileUrl } from "@/lib/types";
+import { coverImage, pageMeta, templateLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,17 +24,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = messages[locale];
   const text = itemText(item, locale);
   const description = text.description || t.detail.metaFallback(t.scope[item.scope], categoryLabel(item.category, locale));
-  const image = item.cover && item.coverType === "image" ? fileUrl(item.id, item.cover) : undefined;
+  const meta = await pageMeta({ title: text.title, description, path: `/t/${item.id}`, image: coverImage(item), locale, type: "article" });
   return {
-    title: text.title,
-    description,
+    ...meta,
+    keywords: text.tags.length ? text.tags : undefined,
     robots: item.status === "draft" ? { index: false } : undefined,
-    openGraph: { title: text.title, description, images: image ? [image] : undefined },
   };
 }
 
 export default async function TemplatePage({ params }: Props) {
   const item = await visibleItem((await params).id);
   if (!item) notFound();
-  return <TemplateDetail item={item} />;
+  const locale = await getLocale();
+  return (
+    <>
+      {item.status === "published" && <JsonLd data={templateLd(item, locale)} />}
+      <TemplateDetail item={item} />
+    </>
+  );
 }

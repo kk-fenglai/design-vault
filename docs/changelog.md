@@ -1,5 +1,15 @@
 # 更改记录
 
+## 2026-10-26 · GEO / SEO 优化(让 AI 搜索和问答引擎能抓取、理解、引用)
+
+- 新增 `/robots.txt`(显式放行 GPTBot、ClaudeBot、PerplexityBot、Google-Extended 等 AI 爬虫,屏蔽 `/admin`、`/api/`)、动态 `/sitemap.xml`(含中英 hreflang 和封面图)
+- 新增 `/llms.txt`(站点说明 + 按分类列出全部已发布模板)和 `/llms-full.txt`(附每个模板的设计提示词全文)
+- `?lang=zh` / `?lang=en` 用地址指定语言(`src/proxy.ts` → `x-lang` 请求头,优先于 cookie):爬虫不带 cookie,以前只能看到英文;每页输出 canonical + hreflang(en / zh-CN / x-default)
+- 每页补齐 description、OG、Twitter 卡片;默认分享图 `/og.png`(`src/app/og.png/route.tsx` 生成);`metadataBase` 没有 `SITE_URL` 时用 Vercel 生产域名
+- JSON-LD:全站 WebSite;`/explore`、`/sites`、`/sections` 为 CollectionPage + ItemList;详情页 SoftwareSourceCode + BreadcrumbList;`/explore` 的 FAQPage
+- 页面内容:`/explore` 底部新增 FAQ(5 问);详情页新增「关于这个模板」(一段概要 + 类型/分类/技术栈/包含/收录时间 + 使用步骤),都是服务端渲染、中英双语
+- `/files/…` 的 HTML 预览加 `X-Robots-Tag: noindex`,避免模板预览页作为重复薄页面被收录
+
 ## 2026-10-26 · 防止意外扣费:检查套餐并设置 Cloudflare 提醒
 
 - 检查结果:Vercel 为 Hobby 免费版、Neon 为 Free 免费版(都不会扣费);R2 正式桶 57 个文件 11MB,远低于免费额度
