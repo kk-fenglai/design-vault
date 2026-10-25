@@ -339,6 +339,8 @@ const zh = {
     modelType: "3D 模型只支持 {0}",
     zipTooLarge: "zip 解压后超过 300MB",
     zipNoHtml: "zip 里没有找到 HTML 文件",
+    htmlTooLarge: "单个 HTML 文件不能超过 4MB:{0}",
+    uploadIncomplete: "有文件没有上传完整,请重试",
     bilingualRequired: "标题的英文和中文都必须填写;标签、简介填了一种语言,另一种也必须填写",
   },
 };
@@ -674,6 +676,8 @@ const en: Messages = {
     modelType: "3D models must be {0}",
     zipTooLarge: "The zip is larger than 300MB once extracted",
     zipNoHtml: "No HTML file found in the zip",
+    htmlTooLarge: "A single HTML file can't exceed 4MB: {0}",
+    uploadIncomplete: "Some files didn't finish uploading. Please try again",
     bilingualRequired: "The title is required in both English and Chinese; tags and description need both languages if either is filled in",
   },
 };
