@@ -3,6 +3,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { unzipSync } from "fflate";
 import { extOf, mediaTypeOf, MODEL_EXTS } from "./mime";
+import type { ErrorKey } from "./i18n";
 import { normalizeCategory, type ItemSummary, type Scope, type SourceLang, type VaultItem } from "./types";
 
 // 文件式存储:
@@ -17,6 +18,13 @@ const CONTENT_DIR = path.join(ROOT, "content");
 const ITEMS_DIR = path.join(ROOT, "items");
 const MAX_UNZIPPED_BYTES = 300 * 1024 * 1024;
 const VIEWS_FLUSH_MS = 5000;
+
+/** 上传/存储出错:带字典键,接口按访客语言翻译(errorText) */
+export class StoreError extends Error {
+  constructor(readonly key: ErrorKey, readonly param = "") {
+    super(key);
+  }
+}
 
 type Content = Pick<VaultItem, "prompt" | "source">;
 type LegacyItem = VaultItem & ItemSummary & { code?: string; codeLang?: string };
@@ -200,10 +208,10 @@ export async function searchItems(query: string, limit = 8) {
   // 空查询:最新的几个
   const hits = (await readDb()).filter((i) => {
     if (i.status !== "published") return false;
-    const hay = [i.title, i.description, i.category, ...i.tags].join(" ").toLowerCase();
+    const hay = [i.title, i.titleZh, i.description, i.descriptionZh, i.category, ...i.tags, ...(i.tagsZh ?? [])].join(" ").toLowerCase();
     return words.every((w) => hay.includes(w));
   });
-  return hits.slice(0, limit).map(({ id, title, category, scope, kind, tags }) => ({ id, title, category, scope, kind, tags }));
+  return hits.slice(0, limit).map(({ id, title, titleZh, category, scope, kind, tags, tagsZh }) => ({ id, title, titleZh, category, scope, kind, tags, tagsZh }));
 }
 
 export function addItem(item: VaultItem) {
@@ -298,7 +306,7 @@ export function resolveInItem(id: string, rel: string) {
 
 export async function writeItemFile(id: string, rel: string, data: Uint8Array) {
   const target = resolveInItem(id, rel);
-  if (!target) throw new Error(`非法路径:${rel}`);
+  if (!target) throw new StoreError("illegalPath", rel);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, data);
 }
@@ -372,7 +380,7 @@ export async function saveUploads(item: VaultItem, { file, htmlCode, cover, clea
           item.coverType = media;
         }
       } else {
-        throw new Error(`不支持的文件类型:.${ext}`);
+        throw new StoreError("unsupportedType", ext);
       }
     }
   }
@@ -380,7 +388,7 @@ export async function saveUploads(item: VaultItem, { file, htmlCode, cover, clea
   const ownCover = isOwnCover(item.cover) ? item.cover : undefined;
   if (cover) {
     const media = mediaTypeOf(cover.name);
-    if (!media) throw new Error("封面只支持图片或视频");
+    if (!media) throw new StoreError("coverType");
     if (ownCover) await removeItemFile(item.id, ownCover);
     // 每次换封面都用新文件名,浏览器可以长期缓存封面而不会看到旧图
     item.cover = `cover-${Date.now().toString(36)}.${extOf(cover.name)}`;
@@ -397,7 +405,7 @@ export async function saveUploads(item: VaultItem, { file, htmlCode, cover, clea
   // 3D 模型单独存成 model-<时间>.<ext>,不受替换预览影响;zip 原样保存,不解压
   if (model) {
     const ext = extOf(model.name);
-    if (!MODEL_EXTS.includes(ext)) throw new Error(`3D 模型只支持 ${MODEL_EXTS.join(" / ")}`);
+    if (!MODEL_EXTS.includes(ext)) throw new StoreError("modelType", MODEL_EXTS.join(" / "));
     if (item.model) await removeItemFile(item.id, item.model);
     item.model = `model-${Date.now().toString(36)}.${ext}`;
     item.modelName = model.name;
@@ -415,7 +423,7 @@ export async function extractZip(id: string, zip: Uint8Array, prefix: string) {
     filter: (f) => {
       if (f.name.endsWith("/") || f.name.startsWith("__MACOSX/")) return false;
       total += f.originalSize;
-      if (total > MAX_UNZIPPED_BYTES) throw new Error("zip 解压后超过 300MB");
+      if (total > MAX_UNZIPPED_BYTES) throw new StoreError("zipTooLarge");
       return true;
     },
   });
@@ -430,6 +438,6 @@ export async function extractZip(id: string, zip: Uint8Array, prefix: string) {
   const byDepth = (a: string, b: string) => depth(a) - depth(b);
   const htmls = names.filter((n) => /\.html?$/i.test(n)).sort(byDepth);
   const entry = htmls.find((n) => /(^|\/)index\.html?$/i.test(n)) ?? htmls[0];
-  if (!entry) throw new Error("zip 里没有找到 HTML 文件");
+  if (!entry) throw new StoreError("zipNoHtml");
   return `${prefix}/${entry}`;
 }

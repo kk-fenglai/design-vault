@@ -3,8 +3,9 @@ import { promises as fs } from "node:fs";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { MAX_UPLOAD_BYTES, parseLang, parseTags, text, upload } from "@/lib/form";
+import { apiError, uploadError } from "@/lib/locale";
 import { addItem, itemDir, listItems, saveUploads } from "@/lib/store";
-import { normalizeCategory, summarize, type VaultItem } from "@/lib/types";
+import { hasBilingualText, normalizeCategory, summarize, type VaultItem } from "@/lib/types";
 
 export async function GET() {
   return NextResponse.json((await listItems()).map(summarize));
@@ -17,11 +18,17 @@ export async function GET() {
  * 预览、提示词、源码至少提供一个。
  */
 export async function POST(req: Request) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "请先登录" }, { status: 401 });
+  if (!(await isAdmin())) return apiError("loginRequired", 401);
 
   const form = await req.formData();
+  const titleZh = text(form, "titleZh");
   const title = text(form, "title");
-  if (!title) return NextResponse.json({ error: "请填写标题" }, { status: 400 });
+  const tagsZh = parseTags(text(form, "tagsZh"));
+  if (!title) return apiError("titleRequired", 400);
+  // 批量导入只建草稿,中英文到编辑页补;其余上传标题、简介、标签的中英两版都必填
+  const batch = text(form, "batch") === "1";
+  const bilingual = { title, titleZh, description: text(form, "description"), descriptionZh: text(form, "descriptionZh"), tags: parseTags(text(form, "tags")), tagsZh };
+  if (!batch && !hasBilingualText(bilingual)) return apiError("bilingualRequired", 400);
 
   const file = upload(form, "file");
   const cover = upload(form, "cover");
@@ -30,10 +37,10 @@ export async function POST(req: Request) {
   const prompt = text(form, "prompt");
   const code = text(form, "sourceCode");
   if (!file && !htmlCode && !prompt && !code) {
-    return NextResponse.json({ error: "请提供预览(文件或 HTML 代码),或填写提示词/源码" }, { status: 400 });
+    return apiError("previewRequired", 400);
   }
   if ((file?.size ?? 0) + (cover?.size ?? 0) + (model?.size ?? 0) + htmlCode.length > MAX_UPLOAD_BYTES) {
-    return NextResponse.json({ error: "上传内容合计不能超过 100MB" }, { status: 413 });
+    return apiError("tooLarge", 413);
   }
 
   const scope = text(form, "scope") === "section" ? "section" : "site";
@@ -41,13 +48,16 @@ export async function POST(req: Request) {
     id: randomUUID().replace(/-/g, "").slice(0, 12),
     title,
     description: text(form, "description"),
+    titleZh: titleZh || undefined,
+    descriptionZh: text(form, "descriptionZh") || undefined,
+    tagsZh: tagsZh.length ? tagsZh : undefined,
     scope,
     category: normalizeCategory(scope, text(form, "category")),
     tags: parseTags(text(form, "tags")),
     kind: "snippet",
     prompt: prompt || undefined,
     source: code ? { code, lang: parseLang(text(form, "sourceLang")) } : undefined,
-    status: text(form, "status") === "draft" ? "draft" : "published",
+    status: batch || text(form, "status") === "draft" ? "draft" : "published",
     featured: false,
     views: 0,
     createdAt: new Date().toISOString(),
@@ -59,7 +69,6 @@ export async function POST(req: Request) {
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
     await fs.rm(itemDir(item.id), { recursive: true, force: true });
-    const message = err instanceof Error ? err.message : "上传失败";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return uploadError(err, "uploadFailed");
   }
 }

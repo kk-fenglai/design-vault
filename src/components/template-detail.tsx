@@ -3,7 +3,7 @@
 import { ChevronRight, Download, Pencil, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { categoryLabel } from "@/lib/i18n";
+import { categoryLabel, itemText } from "@/lib/i18n";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton } from "./item-card";
@@ -17,6 +17,7 @@ export function TemplateDetail({ item: initial }: { item: VaultItem }) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
   const [item, setItem] = useState(initial);
+  const text = itemText(item, locale);
   const counted = useRef(false);
 
   useEffect(() => setItem(initial), [initial]);
@@ -62,10 +63,10 @@ export function TemplateDetail({ item: initial }: { item: VaultItem }) {
 
       <header className="mt-3 flex flex-wrap items-end gap-4">
         <div className="mr-auto min-w-0">
-          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{item.title}</h1>
-          {item.description && <p className="mt-3 max-w-2xl text-white/70">{item.description}</p>}
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{text.title}</h1>
+          {text.description && <p className="mt-3 max-w-2xl text-white/70">{text.description}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-white/50">
-            {item.tags.map((t) => (
+            {text.tags.map((t) => (
               <span key={t} className="liquid-glass rounded-full px-3 py-1 text-white/80">
                 #{t}
               </span>

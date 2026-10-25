@@ -174,11 +174,18 @@ const zh = {
     },
     form: {
       scope: "类型",
-      title: "标题",
+      title: "标题(英文)",
+      titleZh: "标题(中文)",
+      bilingualHint: "必填,中英文都要写",
+      required: "必填",
+      pairedHint: "可选;填了一种语言,另一种也要填",
+      needBilingual: "标题的英文和中文都要填;标签、简介可以不填,但填了一种语言就要把另一种也填上",
       category: "分类",
-      tags: "标签",
-      tagsHint: "用逗号分隔",
-      description: "简介",
+      tags: "标签(英文)",
+      tagsZh: "标签(中文)",
+      tagsHint: "可选,用逗号分隔;中英文成对填写",
+      description: "简介(英文)",
+      descriptionZh: "简介(中文)",
       optional: "可选",
       prompt: "设计提示词",
       promptHint: "按 docs/design-prompt-spec.md 规范",
@@ -215,9 +222,12 @@ const zh = {
       back: "上一步",
       step2: "第 2 步 · 基本信息",
       step2Body: "标题必填,其余可以之后在编辑页补",
-      titlePlaceholder: "例如:Lumina 液态玻璃页脚",
-      tagsPlaceholder: "暗色, 玻璃拟态, 3D",
-      descriptionPlaceholder: "一句话说明这个模板",
+      titlePlaceholder: "例如:Lumina Liquid-Glass Footer",
+      titleZhPlaceholder: "例如:Lumina 液态玻璃页脚",
+      tagsPlaceholder: "Dark, Glassmorphism, 3D",
+      tagsZhPlaceholder: "暗色, 玻璃拟态, 3D",
+      descriptionPlaceholder: "用英文一句话说明这个模板",
+      descriptionZhPlaceholder: "用中文一句话说明这个模板",
       cover: "封面",
       coverHint: "可选;不传则卡片上直接缩放预览页面",
       coverTitle: "封面截图或录屏",
@@ -309,9 +319,32 @@ const zh = {
       deleteTemplate: "删除模板",
     },
   },
+  // 接口返回的错误提示;{0} 是要替换的参数
+  errors: {
+    tooManyAttempts: "尝试次数过多,请 15 分钟后再试",
+    wrongPassword: "密码错误",
+    loginRequired: "请先登录",
+    titleRequired: "请填写标题",
+    previewRequired: "请提供预览(文件或 HTML 代码),或填写提示词/源码",
+    tooLarge: "上传内容合计不能超过 100MB",
+    uploadFailed: "上传失败",
+    notFound: "模板不存在",
+    nothingToReplace: "没有要替换的内容",
+    replaceFailed: "替换失败",
+    selectItems: "请选择模板",
+    unknownAction: "未知操作",
+    illegalPath: "非法路径:{0}",
+    unsupportedType: "不支持的文件类型:.{0}",
+    coverType: "封面只支持图片或视频",
+    modelType: "3D 模型只支持 {0}",
+    zipTooLarge: "zip 解压后超过 300MB",
+    zipNoHtml: "zip 里没有找到 HTML 文件",
+    bilingualRequired: "标题的英文和中文都必须填写;标签、简介填了一种语言,另一种也必须填写",
+  },
 };
 
 export type Messages = typeof zh;
+export type ErrorKey = keyof Messages["errors"];
 
 const en: Messages = {
   htmlLang: "en",
@@ -477,11 +510,18 @@ const en: Messages = {
     },
     form: {
       scope: "Type",
-      title: "Title",
+      title: "Title (English)",
+      titleZh: "Title (Chinese)",
+      bilingualHint: "Required in both languages",
+      required: "Required",
+      pairedHint: "Optional; if you fill in one language, fill in the other too",
+      needBilingual: "The title is required in both English and Chinese; tags and description are optional, but if you fill in one language you must fill in the other",
       category: "Category",
-      tags: "Tags",
-      tagsHint: "Comma-separated",
-      description: "Description",
+      tags: "Tags (English)",
+      tagsZh: "Tags (Chinese)",
+      tagsHint: "Optional, comma-separated; fill in both languages or neither",
+      description: "Description (English)",
+      descriptionZh: "Description (Chinese)",
       optional: "Optional",
       prompt: "Design prompt",
       promptHint: "Follows docs/design-prompt-spec.md",
@@ -518,9 +558,12 @@ const en: Messages = {
       back: "Back",
       step2: "Step 2 · Details",
       step2Body: "Title is required; everything else can be added later on the edit page",
-      titlePlaceholder: "e.g. Lumina liquid-glass footer",
-      tagsPlaceholder: "dark, glassmorphism, 3D",
+      titlePlaceholder: "e.g. Lumina Liquid-Glass Footer",
+      titleZhPlaceholder: "e.g. Lumina 液态玻璃页脚",
+      tagsPlaceholder: "Dark, Glassmorphism, 3D",
+      tagsZhPlaceholder: "暗色, 玻璃拟态, 3D",
       descriptionPlaceholder: "One sentence about this template",
+      descriptionZhPlaceholder: "The same sentence in Chinese",
       cover: "Cover",
       coverHint: "Optional; without one, the card shows a scaled-down live preview",
       coverTitle: "Cover screenshot or recording",
@@ -612,6 +655,27 @@ const en: Messages = {
       deleteTemplate: "Delete template",
     },
   },
+  errors: {
+    tooManyAttempts: "Too many attempts. Try again in 15 minutes.",
+    wrongPassword: "Wrong password",
+    loginRequired: "Please log in first",
+    titleRequired: "Please enter a title",
+    previewRequired: "Add a preview (file or HTML code), or fill in the prompt / source code",
+    tooLarge: "Uploads can't exceed 100MB in total",
+    uploadFailed: "Upload failed",
+    notFound: "Template not found",
+    nothingToReplace: "Nothing to replace",
+    replaceFailed: "Replace failed",
+    selectItems: "Select at least one template",
+    unknownAction: "Unknown action",
+    illegalPath: "Invalid path: {0}",
+    unsupportedType: "Unsupported file type: .{0}",
+    coverType: "Covers must be an image or a video",
+    modelType: "3D models must be {0}",
+    zipTooLarge: "The zip is larger than 300MB once extracted",
+    zipNoHtml: "No HTML file found in the zip",
+    bilingualRequired: "The title is required in both English and Chinese; tags and description need both languages if either is filled in",
+  },
 };
 
 export const messages: Record<Locale, Messages> = { zh, en };
@@ -646,4 +710,16 @@ const CATEGORY_EN: Record<string, string> = {
 
 export function categoryLabel(category: string, locale: Locale) {
   return locale === "en" ? (CATEGORY_EN[category] ?? category) : category;
+}
+
+type ItemTextSource = { title: string; description?: string; tags?: string[]; titleZh?: string; descriptionZh?: string; tagsZh?: string[] };
+
+/** 模板的标题 / 简介 / 标签按语言取:中文界面优先用中文版,没填就退回英文 */
+export function itemText(item: ItemTextSource, locale: Locale) {
+  const zh = locale === "zh";
+  return {
+    title: (zh && item.titleZh) || item.title,
+    description: (zh && item.descriptionZh) || item.description || "",
+    tags: zh && item.tagsZh?.length ? item.tagsZh : item.tags ?? [],
+  };
 }

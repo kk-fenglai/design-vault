@@ -1,5 +1,98 @@
 # 更改记录
 
+## 2026-10-25 · Alderwood 模板:首屏加快 + 后备方案改用 thrine 的 ready 事件
+
+- 实测首屏(有缓存):0.5 秒只有绿底,1.0 秒标题淡入完 + thrine 转圈,约 1.5 秒出 3D;慢在 thrine 一环扣一环的约 40 个请求
+- 改动:标题去掉 0.2 秒延迟、淡入 1s → 0.5s;加 thrine.app / media.thrine.app 的 preconnect;后备照片的触发改成 thrine 的 `model-embed:ready` / `model-embed:error` / `model-embed:deleted` 事件 + 5 秒超时(原来用「画布是否存在」判断,但配置接口出错时画布照样存在、只会一直转圈,后备照片出不来);照片模式下隐藏 thrine 的转圈
+- 验证:正常 / 脚本被拦 / 配置接口 500 三种情况都对;`tsc --strict --noUnusedLocals` 通过
+- 已发布条目 4425cc4503ac:提示词和源码用 `PATCH` 更新成功;替换预览的 `PUT /api/items/[id]/files` 返回 500(开发服务器编译进程崩溃:「Jest worker encountered 2 child process exceptions」,用不存在的 id 请求也一样),所以直接把新 `preview.html` 覆盖到 `storage/items/4425cc4503ac/index.html`(和接口写的是同一个文件)。之后 `/t/[id]` 和 `/files/...` 也开始返回 500,需要用户重启开发服务器
+- 重启开发服务器(停掉旧的 `next dev --webpack` 进程树,用同样命令在后台重启,环境变量由 `.env.local` 自动读取,站长登录状态保留)后,`/`、`/t/4425cc4503ac`、`/files/...`、`/sites` 都恢复 200;再用 `PUT /api/items/4425cc4503ac/files` 正式上传一次新预览,返回 200(封面、已发布状态保留),详情页预览 3D 正常
+
+## 2026-10-25 · 新模板:Alderwood 3D 森林首屏住宅开发商(已发布)
+
+- 新增行业整站模板 Alderwood(房地产,id 4425cc4503ac,状态:已发布):整屏 thrine.app 3D 森林首屏 + 10 张楼盘卡片、数字滚动统计、服务手风琴、照片轮播、天空渐变页脚;默认英文、可切换中文;来源文件夹 `template-inbox/pinarlar.com.tr-20261025/`
+- 标题、简介、标签中英两套都已填写(取自 meta.json);封面 `cover.webp`;提示词和源码(tsx)已存
+- 上传方式:在已登录的后台页面里调用 `POST /api/items`(没有经手后台密码),文件由临时本地文件服务提供,用完已关闭
+- 验证:库里只有这一条;详情页 /t/4425cc4503ac 显示中文标题,预览里 3D 场景正常加载,提示词 / 源码 / HTML 三个标签页都在;/sites 列表里有这张卡片和封面
+
+## 2026-10-25 · Alderwood 模板:后备照片改成按需加载
+
+- thrine 正常时不再下载后备照片;只有 thrine 脚本加载失败(立即)或 4 秒内没有 3D 画布时才加载。修了 `onerror` 里 `dispatchEvent` 发到 `<script>` 元素上、监听收不到的问题(改成 `window.dispatchEvent`)
+- preview.html、App.tsx(脚本注入挪进 Hero,监听 `error` + 4 秒计时)、prompt.md、README.md 同步修改
+- 验证:正常 0 次照片请求;宕机约 0.5 秒出照片;慢网 4 秒出照片、3D 后来盖住;`tsc --strict` 通过;仍未上传
+
+## 2026-10-25 · Alderwood 模板:thrine 挂掉时的后备照片
+
+- 模拟 thrine.app 宕机后首屏只剩一块深绿色;在 3D 嵌入下面垫一张 Unsplash 森林照片(均匀压暗 62%),3D 正常时被画布盖住,挂掉时显示照片;标题右移改成只在 3D 画布出现后生效
+- preview.html、App.tsx(`HERO_FALLBACK`、`data-hero` 检测)、prompt.md、design-map.json、README.md 同步修改
+- 验证:拦截 thrine 请求时 1440 / 390 截图正常,放行时 3D 盖住照片;`tsc --strict` 通过;仍未上传
+
+## 2026-10-25 · Alderwood 模板:首屏标题右移,避开场景标注
+
+- 首屏大标题和 3D 场景背景图里的 "Small creatures" 标注重叠;新增 `.hero-shift`(`md` 以上按场景高度右移,1440×900 约 106px),preview.html、App.tsx、prompt.md(新增 2g)同步修改,重新生成 cover.webp
+- 验证:6 个屏幕尺寸截图确认不再重叠;`tsc --strict` 通过;仍未上传
+
+## 2026-10-25 · Alderwood 模板:顶部导航改成透明 + 深色胶囊
+
+- 顶部导航去掉白底和背景模糊,整条透明;链接和 EN / 中文 开关放进 45% 黑的纯色胶囊,手机端汉堡按钮用同色圆底(都没有模糊和渐变);preview.html、App.tsx、prompt.md(新增 2e 胶囊 CSS)、design-map.json、README.md 同步修改,重新生成 cover.webp
+- 验证:i18n-check 全部通过;`tsc --strict` 通过;compare.js 96 / 100,扣分来自用户要求去掉的导航模糊和手机导航检测波动;仍未上传
+
+## 2026-10-25 · Alderwood 模板:首屏去掉渐变
+
+- 按用户要求删掉 `template-inbox/pinarlar.com.tr-20261025/` 首屏的顶部黑色渐变和底部渐隐,preview.html、App.tsx、prompt.md(加了「首屏不加渐变」的约束)、design-map.json、README.md 同步修改;重新生成 cover.webp
+- 验证:compare.js 对编译后预览重新打分 100 / 100;仍未上传
+
+## 2026-10-25 · 新模板文件夹:Alderwood 3D 森林首屏住宅开发商(未上传)
+
+- 新增行业整站模板文件夹 `template-inbox/pinarlar.com.tr-20261025/`(分类:房地产):整屏 3D 森林首屏(用户提供的 thrine.app 嵌入,`code.txt`)+ 10 张楼盘卡片、数字滚动统计、服务手风琴、照片轮播、天空渐变页脚;默认英文、可切换中文
+- 产物:prompt.md、App.tsx、preview.html(已预编译 Tailwind)、cover.webp、design-map.json、meta.json(标题 / 简介 / 标签中英两版)、README.md
+- 验证:compare.js 对编译后预览打分 98 / 100(达标);i18n-check 全部通过;App.tsx `tsc --strict` 通过;预览不请求原站域名
+- 还没上传,等用户手动到 /admin/upload 上传
+
+## 2026-10-24 · 新模板:Ivo Marsh 3D 作品轮播作品集(草稿)
+
+- 新增行业整站模板 Ivo Marsh(作品集,id f1efefbfa0d8,状态:草稿):单屏 three.js 作品轮播,点击网点冲击波,点作品图放大;默认英文、可切换中文;来源文件夹 `template-inbox/carterogunsola.com-20261024/`
+- 标题、简介、标签中英两套都已填写;封面 `cover.webp`;提示词和源码已存
+- 验证:接口返回 201,详情页 /t/f1efefbfa0d8 预览里 3D 场景和作品照片都正常加载;简介随后用 PATCH 更新(去掉已删除的来访提示),返回 200
+
+## 2026-10-24 · 新模板:Sorrel 四季香水商店(已发布)
+
+- 新增行业整站模板 Sorrel(电商,id 7d68e4eae577,状态:已发布):左侧固定状态栏 + 分节吸顶标签条的香水商店首页,默认英文、可切换中文;来源文件夹 `template-inbox/ffern.co-20261024/`
+- 标题、简介、标签中英两套都已填写;封面 `cover.webp`;提示词和源码已存
+- 验证:后台接口返回 201,详情页 /t/7d68e4eae577 显示中文标题,预览正常加载
+
+## 2026-10-24 · 必填规则调整:标题必填,简介和标签成对选填
+
+- 标题的英文和中文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上(`hasBilingualText()` 改成这条规则,上传向导、编辑页、`POST` / `PATCH` / 批量发布接口共用)
+- 表单提示:标题(英文)标「必填」,简介标「可选;填了一种语言,另一种也要填」,标签标「可选,用逗号分隔;中英文成对填写」;报错文案同步更新
+- 验证:`tsc --noEmit` 通过;缺中文标题、只填英文简介、只填中文标签都被拒绝(400);只填两个标题、六项全填都能新建(201),两条测试草稿已删除
+
+## 2026-10-24 · 标题、简介、标签的中英两版改成必填
+
+- 上传向导和编辑页:英文 / 中文的标题、标签、简介六项都必填,少一项「下一步」按钮不可点(鼠标悬停有提示),编辑页保存时报错;简介不再是「可选」
+- 接口同样校验(`types.ts` 新增 `hasBilingualText()`,错误键 `bilingualRequired`):`POST /api/items` 新建要求六项齐全;`PATCH /api/items/[id]` 改文字时六项都要有,把草稿发布时条目必须齐全;批量「发布」里有不齐全的草稿就拒绝
+- 例外:「批量导入」只建草稿(表单带 `batch=1`,强制草稿),中英文到编辑页补齐后才能发布;只改「精选」之类不涉及文字的操作不受影响
+- Lumen(标题 chatgpt)没有中文版,已发布不受影响,但下次在编辑页保存时需要补上中文
+- 验证:`tsc --noEmit` 通过;缺中文的新建和修改都被拒绝,Lumen 切换精选正常;上传页第 2 步六项为空时「下一步」不可点
+
+## 2026-10-24 · 模板标题、简介、标签存中英两套
+
+- 数据:`VaultItem` 新增可选的 `titleZh` / `descriptionZh` / `tagsZh`;原来的 `title` / `description` / `tags` 存英文
+- 显示:`i18n.ts` 新增 `itemText(item, locale)`,中文界面优先显示中文版,没填就退回英文;卡片、详情页(含页面 meta)、搜索框、后台概览、模板表格、编辑页标题和浏览器标签页标题、交给 AI 的构建包都改用它;前台搜索和后台表格搜索两种语言都能搜到
+- 上传向导和编辑页:标题 / 标签 / 简介各有英文、中文两个输入框,至少填一种;接口 `POST /api/items` 收 `titleZh` / `descriptionZh` / `tagsZh`(只填中文时英文 `title` 用中文兜底),`PATCH /api/items/[id]` 同样能改
+- 数据回填:12 个模板补回原来的中文标题、简介、标签作为中文版;Lumen 的标题是站长自己起的 chatgpt,没有中文版
+- 新上传:Miette(法式面包店整站模板,id 4056c819a6d5,草稿),中英两套标题、简介、标签都已填
+- 规则:`CLAUDE.md` 新增「上传规则」:每次上传都要有中英两个版本
+- 验证:`tsc --noEmit` 通过;后台中文模式下编辑页标题显示中文;`/sites` 中文模式显示中文标题和标签、切到 EN 显示英文
+
+## 2026-10-24 · 接口错误提示跟随语言,模板标题/简介/标签改成英文
+
+- 接口错误提示按访客语言返回(默认英文,cookie `lang=zh` 时中文):`src/lib/i18n.ts` 两种语言各加一个 `errors` 块(18 条,原中文文案作为 `zh`),`src/lib/locale.ts` 新增 `errorText()` / `apiError()` / `uploadError()`;6 个接口(`auth/login`、`items`、`items/[id]`、`items/[id]/files`、`items/[id]/view`、`items/bulk`)改用 `apiError`
+- `src/lib/store.ts` 抛出的错误改成 `StoreError(key, param)`,由上传 / 替换接口按语言翻译;`auth.ts` 缺环境变量的报错是给运维看的,没改
+- 前台顶栏的 Explore / Sections / Industries 本来就是两种语言都显示英文,没改
+- 13 个模板的标题、简介、标签改成英文(`storage/db.json`,同步到各自 `template-inbox/<目录>/meta.json`),标签「中英双语」改成 `Bilingual EN/ZH`;Lumen 的标题 chatgpt 和标签 agent 是站长自己起的,本来就是英文,没动;分类仍是中文存储、按语言显示;提示词、源码、预览不变
+- 验证:`tsc --noEmit` 通过;`/api/items/bulk`、`/api/items/<不存在>/view` 默认返回英文、带 `lang=zh` 返回中文
+
 ## 2026-10-24 · 全站默认英文,后台加上中英双语
 
 - 默认语言改为英文:`resolveLocale()` 只认 cookie `lang`,没有 cookie(或值不是 `zh`)就是 `en`,不再看 Accept-Language;`locale.ts` 不再读 headers;`LocaleContext` 的默认值改为 `en`

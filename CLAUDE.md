@@ -20,7 +20,7 @@
 - 分类表:`SECTION_TYPES`、`INDUSTRIES`,分类不在表里时 `normalizeCategory` 回退到最后一项
 - 交给 AI:`src/lib/handoff.ts` 组装构建包(Markdown),各目标的说明句和链接在 `TARGETS` 里。Claude、ChatGPT 的 `?q=` 不是官方参数,Cursor 用官方的 `cursor.com/link/prompt?text=`(上限 8000 字符),DeepSeek 不支持预填;所以按钮总是**先复制、再打开**
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
-- 中英双语(前台和后台,**默认英文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。语言存在 cookie `lang`,没有 cookie 就是英文(不看 Accept-Language);服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,写 cookie 后 `router.refresh()`。`ui.tsx` 的 `postForm/requestJson` 不是组件,兜底错误文案按 cookie 取语言;服务端 API 返回的错误信息仍是中文。模板标题、简介、标签、提示词、源码是上传内容,不翻译。新增文案时两种语言都要加
+- 中英双语(前台和后台,**默认英文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。语言存在 cookie `lang`,没有 cookie 就是英文(不看 Accept-Language);服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,写 cookie 后 `router.refresh()`。`ui.tsx` 的 `postForm/requestJson` 不是组件,兜底错误文案按 cookie 取语言;服务端 API 的错误信息也按语言返回(`i18n.ts` 的 `errors` 块,接口里用 `locale.ts` 的 `apiError()` / `uploadError()`,`store.ts` 抛 `StoreError(key, param)`)。模板的标题、简介、标签存两套:`title` / `description` / `tags` 是英文,`titleZh` / `descriptionZh` / `tagsZh` 是中文(可选),显示时一律用 `i18n.ts` 的 `itemText(item, locale)` 取,中文界面没填中文就退回英文;上传向导和编辑页两套输入框:**标题中英文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上**(`types.ts` 的 `hasBilingualText()`,接口里也校验:新建、保存文字、发布都检查;只有「批量导入」可以先建草稿,发布前必须在编辑页补齐)。提示词、源码不翻译。新增文案时两种语言都要加
 
 ## 存储
 
@@ -42,6 +42,11 @@
 ## 主题
 
 全屏固定视频背景 + `.liquid-glass` 玻璃描边(`globals.css`),内容面板加 `.glass-dark` 变体提高可读性;字体为自托管的 Inter(`@fontsource-variable/inter`)。注意 `.liquid-glass` 不在 Tailwind 层里且自带 `position: relative`,会覆盖同元素上的 `fixed`/`sticky`/`absolute` 和 `bg-*`,需要这些时把 liquid-glass 放到内层元素。
+
+## 上传规则
+
+- **每次上传模板(包括用 API / 浏览器脚本代传),标题必须有中英文两个版本;简介、标签可以不填,填了就中英文都要填**(Claude 代传时简介和标签也照样两种语言都写):英文填 `title` / `description` / `tags`,中文填 `titleZh` / `descriptionZh` / `tagsZh`。中文按中文习惯写、用全角标点,不逐词直译;品牌名、人名保持英文。`template-inbox/<目录>/meta.json` 里也写这六个字段
+- 暂时没有自动翻译:两种语言都由上传的人(或 Claude)写好再提交
 
 ## 设计提示词
 

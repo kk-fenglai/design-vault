@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TemplateDetail } from "@/components/template-detail";
 import { isAdmin } from "@/lib/auth";
-import { categoryLabel, messages } from "@/lib/i18n";
+import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { getItem } from "@/lib/store";
 import { fileUrl } from "@/lib/types";
@@ -21,13 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return {};
   const locale = await getLocale();
   const t = messages[locale];
-  const description = item.description || t.detail.metaFallback(t.scope[item.scope], categoryLabel(item.category, locale));
+  const text = itemText(item, locale);
+  const description = text.description || t.detail.metaFallback(t.scope[item.scope], categoryLabel(item.category, locale));
   const image = item.cover && item.coverType === "image" ? fileUrl(item.id, item.cover) : undefined;
   return {
-    title: item.title,
+    title: text.title,
     description,
     robots: item.status === "draft" ? { index: false } : undefined,
-    openGraph: { title: item.title, description, images: image ? [image] : undefined },
+    openGraph: { title: text.title, description, images: image ? [image] : undefined },
   };
 }
 

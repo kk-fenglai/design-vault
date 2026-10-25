@@ -7,6 +7,10 @@ export interface VaultItem {
   id: string;
   title: string;
   description: string;
+  /** 中文版标题 / 简介 / 标签(可选):title、description、tags 存英文,中文界面优先显示这三项,没填就退回英文 */
+  titleZh?: string;
+  descriptionZh?: string;
+  tagsZh?: string[];
   /** 功能区模板 / 行业整站模板 */
   scope: Scope;
   /** scope=section 取 SECTION_TYPES,scope=site 取 INDUSTRIES */
@@ -83,6 +87,14 @@ export function normalizeCategory(scope: Scope, category: string) {
 
 export const SOURCE_LANGS: SourceLang[] = ["tsx", "jsx", "vue", "html"];
 
+/** 中英文是否填齐:标题两种语言都必填;简介、标签可以不填,但填了一种语言就要两种都填(发布和表单保存都检查) */
+export function hasBilingualText(i: { title: string; titleZh?: string; description: string; descriptionZh?: string; tags: string[]; tagsZh?: string[] }) {
+  const titles = Boolean(i.title.trim() && i.titleZh?.trim());
+  const descriptions = Boolean(i.description.trim()) === Boolean(i.descriptionZh?.trim());
+  const tags = i.tags.length > 0 === Boolean(i.tagsZh?.length);
+  return titles && descriptions && tags;
+}
+
 /** 条目内文件的访问地址 */
 export function fileUrl(id: string, rel: string) {
   return `/files/${id}/${rel.split("/").map(encodeURIComponent).join("/")}`;
@@ -111,4 +123,4 @@ export function summarize(item: VaultItem | ItemSummary): ItemSummary {
 }
 
 /** 搜索结果只需要这几个字段 */
-export type SearchHit = Pick<ItemSummary, "id" | "title" | "category" | "scope" | "kind" | "tags">;
+export type SearchHit = Pick<ItemSummary, "id" | "title" | "titleZh" | "category" | "scope" | "kind" | "tags" | "tagsZh">;

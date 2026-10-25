@@ -1,16 +1,17 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { MAX_UPLOAD_BYTES, text, upload } from "@/lib/form";
+import { apiError, uploadError } from "@/lib/locale";
 import { getItem, saveUploads, updateItem } from "@/lib/store";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 /** 替换预览文件、封面或 3D 模型(仅站长):multipart,file / htmlCode / cover / clearCover=1 / model / clearModel=1 */
 export async function PUT(req: Request, { params }: Ctx) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "请先登录" }, { status: 401 });
+  if (!(await isAdmin())) return apiError("loginRequired", 401);
   const { id } = await params;
   const current = await getItem(id);
-  if (!current) return NextResponse.json({ error: "模板不存在" }, { status: 404 });
+  if (!current) return apiError("notFound", 404);
 
   const form = await req.formData();
   const file = upload(form, "file");
@@ -20,10 +21,10 @@ export async function PUT(req: Request, { params }: Ctx) {
   const model = upload(form, "model");
   const clearModel = text(form, "clearModel") === "1";
   if (!file && !cover && !htmlCode && !clearCover && !model && !clearModel) {
-    return NextResponse.json({ error: "没有要替换的内容" }, { status: 400 });
+    return apiError("nothingToReplace", 400);
   }
   if ((file?.size ?? 0) + (cover?.size ?? 0) + (model?.size ?? 0) + htmlCode.length > MAX_UPLOAD_BYTES) {
-    return NextResponse.json({ error: "上传内容合计不能超过 100MB" }, { status: 413 });
+    return apiError("tooLarge", 413);
   }
 
   try {
@@ -41,7 +42,6 @@ export async function PUT(req: Request, { params }: Ctx) {
     });
     return NextResponse.json(item);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "替换失败";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return uploadError(err, "replaceFailed");
   }
 }

@@ -4,8 +4,8 @@ import { Box, Check, ExternalLink, ImagePlus, Loader2, RefreshCw, Save, Star, Tr
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { categoryLabel } from "@/lib/i18n";
-import { categoriesOf, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { categoryLabel, itemText } from "@/lib/i18n";
+import { categoriesOf, hasBilingualText, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
 import { useT } from "../locale";
 import { TemplatePreview } from "../template-preview";
 import { DropZone } from "./drop-zone";
@@ -25,10 +25,13 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
 
   // 元数据表单
   const [title, setTitle] = useState(initial.title);
+  const [titleZh, setTitleZh] = useState(initial.titleZh ?? "");
   const [scope, setScope] = useState<Scope>(initial.scope);
   const [category, setCategory] = useState(initial.category);
   const [tags, setTags] = useState(initial.tags.join(", "));
+  const [tagsZh, setTagsZh] = useState((initial.tagsZh ?? []).join(", "));
   const [description, setDescription] = useState(initial.description);
+  const [descriptionZh, setDescriptionZh] = useState(initial.descriptionZh ?? "");
   const [prompt, setPrompt] = useState(initial.prompt ?? "");
   const [code, setCode] = useState(initial.source?.code ?? "");
   const [lang, setLang] = useState<SourceLang>(initial.source?.lang ?? "tsx");
@@ -58,16 +61,20 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
   }
 
   async function save() {
-    if (!title.trim()) return setError(t.titleRequired);
+    const splitTags = (s: string) => s.split(/[,，]/).map((t) => t.trim()).filter(Boolean);
+    if (!hasBilingualText({ title, titleZh, description, descriptionZh, tags: splitTags(tags), tagsZh: splitTags(tagsZh) })) return setError(f.needBilingual);
     setSaving(true);
     setError("");
     try {
       const updated = await requestJson<VaultItem>(`/api/items/${item.id}`, "PATCH", {
         title: title.trim(),
+        titleZh: titleZh.trim(),
         scope,
         category,
         tags: tags.split(/[,，]/).map((t) => t.trim()).filter(Boolean),
+        tagsZh: tagsZh.split(/[,，]/).map((t) => t.trim()).filter(Boolean),
         description,
+        descriptionZh,
         prompt,
         source: code.trim() ? { code, lang } : null,
         status,
@@ -147,7 +154,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="mr-auto min-w-0 truncate text-2xl font-semibold tracking-tight text-white sm:text-3xl">{item.title}</h1>
+        <h1 className="mr-auto min-w-0 truncate text-2xl font-semibold tracking-tight text-white sm:text-3xl">{itemText(item, locale).title}</h1>
         <StatusBadge status={item.status} />
         <button type="button" onClick={toggleFeatured} className={`${ghostButton} h-9`}>
           <Star className={`size-4 ${item.featured ? "fill-amber-400 text-amber-400" : ""}`} />
@@ -186,7 +193,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
               </div>
               <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
                 <div>
-                  <Label>{f.title}</Label>
+                  <Label hint={f.required}>{f.title}</Label>
                   <input value={title} onChange={(e) => setTitle(e.target.value)} className={field} />
                 </div>
                 <div>
@@ -201,12 +208,28 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
                 </div>
               </div>
               <div>
-                <Label hint={f.tagsHint}>{f.tags}</Label>
-                <input value={tags} onChange={(e) => setTags(e.target.value)} className={field} />
+                <Label hint={f.bilingualHint}>{f.titleZh}</Label>
+                <input value={titleZh} onChange={(e) => setTitleZh(e.target.value)} className={field} />
               </div>
-              <div>
-                <Label hint={f.optional}>{f.description}</Label>
-                <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={field} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label hint={f.tagsHint}>{f.tags}</Label>
+                  <input value={tags} onChange={(e) => setTags(e.target.value)} className={field} />
+                </div>
+                <div>
+                  <Label hint={f.tagsHint}>{f.tagsZh}</Label>
+                  <input value={tagsZh} onChange={(e) => setTagsZh(e.target.value)} className={field} />
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <Label hint={f.pairedHint}>{f.description}</Label>
+                  <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} className={field} />
+                </div>
+                <div>
+                  <Label hint={f.pairedHint}>{f.descriptionZh}</Label>
+                  <textarea value={descriptionZh} onChange={(e) => setDescriptionZh(e.target.value)} rows={2} className={field} />
+                </div>
               </div>
             </div>
           </Panel>

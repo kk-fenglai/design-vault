@@ -1,4 +1,4 @@
-import { categoryLabel, type Locale, messages } from "./i18n";
+import { categoryLabel, itemText, type Locale, messages } from "./i18n";
 import { fileUrl, type VaultItem } from "./types";
 
 export type Target = "claude" | "cursor" | "chatgpt" | "deepseek";
@@ -92,10 +92,11 @@ const PACKAGE_TEXT = {
 export function buildPackage(item: VaultItem, target?: Target, locale: Locale = "zh") {
   const text = PACKAGE_TEXT[locale];
   const parts = [
-    text.heading(item.title, messages[locale].scope[item.scope], categoryLabel(item.category, locale)),
+    text.heading(itemText(item, locale).title, messages[locale].scope[item.scope], categoryLabel(item.category, locale)),
     target ? TARGETS[target].instruction(item)[locale] : text.generic,
   ];
-  if (item.description) parts.push(`> ${item.description}`);
+  const description = itemText(item, locale).description;
+  if (description) parts.push(`> ${description}`);
   if (item.model) {
     // 放在长提示词前面,预填地址被截断时也能保留
     const origin = typeof window !== "undefined" ? window.location.origin : "";

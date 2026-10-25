@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TemplateEditor } from "@/components/admin/template-editor";
-import { getMessages } from "@/lib/locale";
+import { itemText } from "@/lib/i18n";
+import { getLocale, getMessages } from "@/lib/locale";
 import { getItem } from "@/lib/store";
 
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const [item, m] = await Promise.all([getItem((await params).id), getMessages()]);
-  return { title: item ? m.admin.editor.metaTitle(item.title) : m.admin.editor.metaFallback };
+  const [item, m, locale] = await Promise.all([getItem((await params).id), getMessages(), getLocale()]);
+  return { title: item ? m.admin.editor.metaTitle(itemText(item, locale).title) : m.admin.editor.metaFallback };
 }
 
 export default async function EditTemplatePage({ params }: Props) {

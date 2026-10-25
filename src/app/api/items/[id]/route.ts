@@ -1,22 +1,42 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
-import { deleteItem, updateItem } from "@/lib/store";
+import { apiError } from "@/lib/locale";
+import { deleteItem, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
-import { normalizeCategory } from "@/lib/types";
+import { hasBilingualText, normalizeCategory } from "@/lib/types";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 /** 编辑元数据(仅站长):{ featured?, status?, title?, description?, scope?, category?, tags?, prompt?, source? } */
 export async function PATCH(req: Request, { params }: Ctx) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "请先登录" }, { status: 401 });
+  if (!(await isAdmin())) return apiError("loginRequired", 401);
   const { id } = await params;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+
+  // 改标题 / 简介 / 标签时中英两版都必填;发布时条目必须两版齐全
+  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const list = (v: unknown) => (Array.isArray(v) ? v.filter((t): t is string => typeof t === "string" && t.trim() !== "") : []);
+  const touchesText = ["title", "titleZh", "description", "descriptionZh", "tags", "tagsZh"].some((k) => k in body);
+  if (touchesText) {
+    const next = { title: str(body.title), titleZh: str(body.titleZh), description: str(body.description), descriptionZh: str(body.descriptionZh), tags: list(body.tags), tagsZh: list(body.tagsZh) };
+    if (!hasBilingualText(next)) return apiError("bilingualRequired", 400);
+  } else if (body.status === "published") {
+    const current = await getItem(id);
+    if (!current) return apiError("notFound", 404);
+    if (current.status !== "published" && !hasBilingualText(current)) return apiError("bilingualRequired", 400);
+  }
 
   const item = await updateItem(id, (it) => {
     if (typeof body.featured === "boolean") it.featured = body.featured;
     if (body.status === "published" || body.status === "draft") it.status = body.status;
     if (typeof body.title === "string" && body.title.trim()) it.title = body.title.trim();
     if (typeof body.description === "string") it.description = body.description.trim();
+    if (typeof body.titleZh === "string") it.titleZh = body.titleZh.trim() || undefined;
+    if (typeof body.descriptionZh === "string") it.descriptionZh = body.descriptionZh.trim() || undefined;
+    if (Array.isArray(body.tagsZh)) {
+      const zh = body.tagsZh.filter((t): t is string => typeof t === "string" && t.trim() !== "");
+      it.tagsZh = zh.length ? zh : undefined;
+    }
     if (body.scope === "section" || body.scope === "site") it.scope = body.scope;
     if (typeof body.category === "string" || body.scope) {
       it.category = normalizeCategory(it.scope, typeof body.category === "string" ? body.category : it.category);
@@ -39,15 +59,15 @@ export async function PATCH(req: Request, { params }: Ctx) {
     }
   });
 
-  if (!item) return NextResponse.json({ error: "模板不存在" }, { status: 404 });
+  if (!item) return apiError("notFound", 404);
   return NextResponse.json(item);
 }
 
 export async function DELETE(_req: Request, { params }: Ctx) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "请先登录" }, { status: 401 });
+  if (!(await isAdmin())) return apiError("loginRequired", 401);
   const { id } = await params;
   if (!(await deleteItem(id))) {
-    return NextResponse.json({ error: "模板不存在" }, { status: 404 });
+    return apiError("notFound", 404);
   }
   return new NextResponse(null, { status: 204 });
 }

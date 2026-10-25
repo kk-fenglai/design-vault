@@ -4,7 +4,7 @@ import Link from "next/link";
 import { StatCard } from "@/components/admin/stat-card";
 import { PageHeader, Panel, StatusBadge, Thumb } from "@/components/admin/ui";
 import { formatBytes, formatCount, formatDate } from "@/lib/format";
-import { categoryLabel, type Locale, type Messages, messages } from "@/lib/i18n";
+import { categoryLabel, itemText, type Locale, type Messages, messages } from "@/lib/i18n";
 import { getLocale, getMessages } from "@/lib/locale";
 import { listItems, storageUsage } from "@/lib/store";
 import type { ItemSummary } from "@/lib/types";
@@ -130,7 +130,7 @@ function Row({
       <Thumb item={item} className="size-11" />
       <div className="min-w-0 flex-1">
         <Link href={`/admin/templates/${item.id}`} className="block truncate text-sm font-medium text-white hover:underline">
-          {item.title}
+          {itemText(item, locale).title}
         </Link>
         <p className="truncate text-xs text-white/50">
           {scopeLabel[item.scope]} · {categoryLabel(item.category, locale)}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { formatCount, formatDate } from "@/lib/format";
-import { categoryLabel } from "@/lib/i18n";
+import { categoryLabel, itemText } from "@/lib/i18n";
 import { categoriesOf, type ItemSummary, type Scope, type Status } from "@/lib/types";
 import { useT } from "../locale";
 import { compactField, field, ghostButton, requestJson, StatusBadge, Thumb } from "./ui";
@@ -39,9 +39,9 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
         (category === "all" || i.category === category) &&
         (status === "all" || i.status === status) &&
         (!needle ||
-          i.title.toLowerCase().includes(needle) ||
+          [i.title, i.titleZh ?? ""].some((s) => s.toLowerCase().includes(needle)) ||
           i.category.toLowerCase().includes(needle) ||
-          i.tags.some((t) => t.toLowerCase().includes(needle))),
+          [...i.tags, ...(i.tagsZh ?? [])].some((t) => t.toLowerCase().includes(needle))),
     );
   }, [items, q, scope, category, status]);
 
@@ -181,9 +181,9 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
                     <Thumb item={item} className="size-11" />
                     <div className="min-w-0">
                       <Link href={`/admin/templates/${item.id}`} className="block max-w-[260px] truncate font-medium text-white hover:underline">
-                        {item.title}
+                        {itemText(item, locale).title}
                       </Link>
-                      {item.tags.length > 0 && <p className="max-w-[260px] truncate text-xs text-white/45">{item.tags.join(" / ")}</p>}
+                      {itemText(item, locale).tags.length > 0 && <p className="max-w-[260px] truncate text-xs text-white/45">{itemText(item, locale).tags.join(" / ")}</p>}
                     </div>
                   </div>
                 </td>

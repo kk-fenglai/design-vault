@@ -4,7 +4,7 @@ import { Check, Copy, FileCode2, Film, FolderArchive, Globe, Star } from "lucide
 import Link from "next/link";
 import { useState } from "react";
 import type { ItemKind, ItemSummary } from "@/lib/types";
-import { categoryLabel } from "@/lib/i18n";
+import { categoryLabel, itemText } from "@/lib/i18n";
 import { ItemPreview } from "./item-preview";
 import { useT } from "./locale";
 
@@ -70,10 +70,10 @@ export function ItemCard({ item, index }: { item: ItemSummary; index: number }) 
 
       {/* 视频背景可能很亮,标题加阴影保证可读 */}
       <div className="px-1 [text-shadow:0_1px_10px_rgb(0_0_0/0.7)]">
-        <h3 className="truncate text-lg font-medium leading-tight text-white">{item.title}</h3>
+        <h3 className="truncate text-lg font-medium leading-tight text-white">{itemText(item, locale).title}</h3>
         <p className="mt-0.5 truncate text-sm text-white/75">
           {categoryLabel(item.category, locale)}
-          {item.tags.length > 0 && ` · ${item.tags.slice(0, 3).join(" / ")}`}
+          {itemText(item, locale).tags.length > 0 && ` · ${itemText(item, locale).tags.slice(0, 3).join(" / ")}`}
         </p>
       </div>
     </Link>

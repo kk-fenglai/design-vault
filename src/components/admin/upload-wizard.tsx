@@ -6,7 +6,7 @@ import { useState } from "react";
 import { formatBytes } from "@/lib/format";
 import { categoryLabel } from "@/lib/i18n";
 import { extOf, mediaTypeOf } from "@/lib/mime";
-import { categoriesOf, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { categoriesOf, hasBilingualText, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
 import { useT } from "../locale";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
@@ -79,8 +79,11 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
   const [category, setCategory] = useState<string>(categoriesOf("site")[0]);
   const [title, setTitle] = useState("");
   const [titleTouched, setTitleTouched] = useState(false);
+  const [titleZh, setTitleZh] = useState("");
   const [tags, setTags] = useState("");
+  const [tagsZh, setTagsZh] = useState("");
   const [description, setDescription] = useState("");
+  const [descriptionZh, setDescriptionZh] = useState("");
   const [cover, setCover] = useState<File[]>([]);
   const [model, setModel] = useState<File[]>([]);
   const [prompt, setPrompt] = useState("");
@@ -93,6 +96,8 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
 
   const isMedia = preview.kind === "file" && mediaTypeOf(preview.file.name) !== null;
   const hasContent = preview.kind !== "none" || prompt.trim() || code.trim();
+  const splitTags = (s: string) => s.split(/[,，]/).map((t) => t.trim()).filter(Boolean);
+  const bilingualOk = hasBilingualText({ title, titleZh, description, descriptionZh, tags: splitTags(tags), tagsZh: splitTags(tagsZh) });
 
   function pickPreview(next: PreviewInput) {
     setPreview(next);
@@ -107,15 +112,19 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
 
   async function submit(status: Status) {
     if (!hasContent) return setError(t.needContent);
+    if (!bilingualOk) return setError(f.needBilingual);
     setBusy(status);
     setProgress(0);
     setError("");
     const form = new FormData();
     form.set("title", title.trim());
+    form.set("titleZh", titleZh.trim());
     form.set("scope", scope);
     form.set("category", category);
     form.set("tags", tags);
+    form.set("tagsZh", tagsZh);
     form.set("description", description);
+    form.set("descriptionZh", descriptionZh);
     form.set("status", status);
     form.set("prompt", prompt);
     form.set("sourceCode", code);
@@ -188,7 +197,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
             </div>
             <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
               <div>
-                <Label>{f.title}</Label>
+                <Label hint={f.required}>{f.title}</Label>
                 <input
                   value={title}
                   onChange={(e) => {
@@ -211,12 +220,28 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
               </div>
             </div>
             <div>
-              <Label hint={f.tagsHint}>{f.tags}</Label>
-              <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder={t.tagsPlaceholder} className={field} />
+              <Label hint={f.bilingualHint}>{f.titleZh}</Label>
+              <input value={titleZh} onChange={(e) => setTitleZh(e.target.value)} placeholder={t.titleZhPlaceholder} className={field} />
             </div>
-            <div>
-              <Label hint={f.optional}>{f.description}</Label>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder={t.descriptionPlaceholder} className={field} />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label hint={f.tagsHint}>{f.tags}</Label>
+                <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder={t.tagsPlaceholder} className={field} />
+              </div>
+              <div>
+                <Label hint={f.tagsHint}>{f.tagsZh}</Label>
+                <input value={tagsZh} onChange={(e) => setTagsZh(e.target.value)} placeholder={t.tagsZhPlaceholder} className={field} />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label hint={f.pairedHint}>{f.description}</Label>
+                <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder={t.descriptionPlaceholder} className={field} />
+              </div>
+              <div>
+                <Label hint={f.pairedHint}>{f.descriptionZh}</Label>
+                <textarea value={descriptionZh} onChange={(e) => setDescriptionZh(e.target.value)} rows={2} placeholder={t.descriptionZhPlaceholder} className={field} />
+              </div>
             </div>
             {!isMedia && (
               <div>
@@ -233,7 +258,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
             <button type="button" onClick={() => setStep(0)} className={ghostButton}>
               <ArrowLeft className="size-4" /> {t.back}
             </button>
-            <button type="button" disabled={!title.trim()} onClick={() => setStep(2)} className={primaryButton}>
+            <button type="button" disabled={!bilingualOk} title={bilingualOk ? undefined : f.needBilingual} onClick={() => setStep(2)} className={primaryButton}>
               {t.next} <ArrowRight className="size-4" />
             </button>
           </div>
@@ -360,6 +385,7 @@ function BatchUpload() {
       form.set("scope", scope);
       form.set("category", category);
       form.set("status", "draft");
+      form.set("batch", "1");
       form.set("file", rows[i].file);
       try {
         const item = await postForm<VaultItem>("/api/items", form, (ratio) => patch(i, { progress: ratio }));

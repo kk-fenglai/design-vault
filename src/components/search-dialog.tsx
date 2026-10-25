@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { categoryLabel } from "@/lib/i18n";
+import { categoryLabel, itemText } from "@/lib/i18n";
 import type { SearchHit } from "@/lib/types";
 import { KIND_ICON } from "./item-card";
 import { useT } from "./locale";
@@ -68,7 +68,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
                 className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/5"
               >
                 <Icon className="size-4 shrink-0 text-muted-foreground" />
-                <span className="truncate">{item.title}</span>
+                <span className="truncate">{itemText(item, locale).title}</span>
                 <span className="ml-auto shrink-0 text-xs text-muted-foreground">
                   {t.scope[item.scope]} · {categoryLabel(item.category, locale)}
                 </span>
