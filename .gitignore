@@ -10,3 +10,6 @@ storage
 .env.local
 .env*.local
 .env.production
+
+# superpowers 工作区
+.superpowers
