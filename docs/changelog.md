@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-10-26 · 防止意外扣费:检查套餐并设置 Cloudflare 提醒
+
+- 检查结果:Vercel 为 Hobby 免费版、Neon 为 Free 免费版(都不会扣费);R2 正式桶 57 个文件 11MB,远低于免费额度
+- Cloudflare 账单预算提醒从 $10 改为 $1;新建 3 个 R2 用量提醒(存储 7GB、A 类操作 70 万、B 类操作 700 万,均为免费额度的 70%),邮件发到 dengfenglai1210@gmail.com
+- `docs/deploy-vercel.md` 新增「费用」一节
+
 ## 2026-10-25 · Vercel 连接 GitHub 检查
 
 - Vercel 项目 `design-vault` 已连接 GitHub 仓库 `kk-fenglai/design-vault`,生产分支 `main`:推送 cb7634c 后 Vercel 自动构建并上线,GitHub 上该提交的 Vercel 状态为 success
