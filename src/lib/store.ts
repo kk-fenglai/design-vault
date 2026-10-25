@@ -158,15 +158,18 @@ async function removeItemFile(id: string, rel: string) {
   await deleteKeys([itemKey(id, rel)]);
 }
 
-/** 清掉旧的预览文件(替换预览时用);媒体本身兼任封面时一起清掉 */
-async function clearPreview(item: VaultItem) {
-  const keys = [itemKey(item.id, "index.html"), itemKey(item.id, "source.zip")];
+/**
+ * 清掉旧的预览文件(替换预览时用);媒体本身兼任封面时一起清掉。
+ * keep 是这次刚直传的路径:新旧文件可能同名(index.html、site/…),不能删
+ */
+async function clearPreview(item: VaultItem, keep: Set<string>) {
+  const rels = ["index.html", "source.zip"];
   if (item.kind === "media" && item.file) {
-    keys.push(itemKey(item.id, item.file));
+    rels.push(item.file);
     if (item.cover === item.file) item.cover = item.coverType = undefined;
   }
-  await deleteKeys(keys);
-  await deletePrefix(itemKey(item.id, "site/"));
+  const site = (await listPrefix(itemKey(item.id, "site/"))).map((o) => o.key.slice(itemPrefix(item.id).length));
+  await deleteKeys([...rels, ...site].filter((rel) => !keep.has(rel)).map((rel) => itemKey(item.id, rel)));
   item.kind = "snippet";
   item.entry = item.file = undefined;
 }
@@ -198,7 +201,7 @@ export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined
 
   const hasPreview = Boolean(plan?.kind);
   if (htmlCode || hasPreview) {
-    await clearPreview(item);
+    await clearPreview(item, new Set(plan?.files.map((f) => f.path)));
     if (htmlCode) {
       const data = new TextEncoder().encode(htmlCode);
       if (data.length > MAX_HTML_BYTES) throw new StoreError("htmlTooLarge", "index.html");
