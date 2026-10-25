@@ -9,6 +9,8 @@
 - 代码审阅后的修复:预览文件名带时间戳(`index-<t>.html`、`site-<t>/`、`source-<t>.zip`、`media-<t>.<ext>`),替换中途失败不会弄坏线上预览;旧文件改为写库成功后才删,粘贴超大 HTML 不再先删旧预览;新建失败只在没建成时清理文件;大文件 302 加 CORS 头(沙箱预览里加载大 3D 模型/脚本);所有 `/files` 响应都带沙箱 CSP(防 SVG 脚本);`checkPlan` 更严;上传向导/批量导入在创建失败时清理已传文件;数据库连接空闲 20 秒断开
 - 云资源:Vercel 项目 `design-vault`(正式地址 https://design-vault-chi.vercel.app,已上线);Neon 项目 `design-vault`(us-east-1,分支 main / dev);R2 桶 `design-vault` / `design-vault-dev`(CORS 已配);19 个模板已迁入正式库和开发库,条目数、浏览数(119)、字节数(11,025,300)与本地一致
 - 验证:上传规则 19 个单元测试通过;冒烟测试 17 项在本地(dev 库)和线上正式环境都通过(测试数据已删、浏览数已还原);浏览器实测 6MB 视频直传、上传向导 zip 存草稿
+- 账号:全部换成个人账号——git 提交身份 kk-fenglai <alzy1210@163.com>(未推送的提交已改写作者);Neon 改到个人账号 kk-fenglai(项目 gentle-bar-02585088,main/dev 分支,数据重新迁入并核对)
+- Neon 开发工具:装了 Neon CLI(全局 `neon`);项目级 Neon MCP(`.mcp.json`,OAuth,https://mcp.neon.tech/mcp);项目级 `neon` skill(`.claude/skills/neon/` + `skills-lock.json`)
 - 文档:新增 `docs/deploy-vercel.md`(含以后切 AWS 的步骤);`deploy-aws.md` 标为后续方案;项目 CLAUDE.md 更新存储、鉴权、部署说明
 
 ## 2026-10-25 · Alderwood 模板:首屏加快 + 后备方案改用 thrine 的 ready 事件
