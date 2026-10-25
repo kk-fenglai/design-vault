@@ -85,11 +85,15 @@ export async function searchItems(query: string, limit = 8) {
   return hits.slice(0, limit).map(({ id, title, titleZh, category, scope, kind, tags, tagsZh }) => ({ id, title, titleZh, category, scope, kind, tags, tagsZh }));
 }
 
+/** 新建;同 id 已存在时返回 false(不覆盖) */
 export async function addItem(item: VaultItem) {
-  await sql`insert into items (id, meta, prompt, source, views, created_at)
+  const inserted = await sql`insert into items (id, meta, prompt, source, views, created_at)
     values (${item.id}, ${sql.json(metaOf(item) as never)}, ${item.prompt ?? null}, ${item.source ? sql.json(item.source as never) : null},
-      0, ${item.createdAt})`;
-  await refreshBytes(item.id);
+      0, ${item.createdAt})
+    on conflict (id) do nothing returning id`;
+  if (!inserted.length) return false;
+  await refreshBytes(item.id).catch((err) => console.error("refreshBytes", item.id, err));
+  return true;
 }
 
 /** 改一个模板;patch 拿到的是含提示词和源码的完整对象 */
@@ -154,24 +158,33 @@ export function isOwnCover(rel?: string): rel is string {
   return Boolean(rel && /^cover[.-]/.test(rel));
 }
 
-async function removeItemFile(id: string, rel: string) {
-  await deleteKeys([itemKey(id, rel)]);
+/** 提交成功后要删掉的旧文件:单个文件的相对路径,以及整个目录(旧的 zip 解压目录) */
+export interface Stale {
+  files: string[];
+  dirs: string[];
 }
 
-/**
- * 清掉旧的预览文件(替换预览时用);媒体本身兼任封面时一起清掉。
- * keep 是这次刚直传的路径:新旧文件可能同名(index.html、site/…),不能删
- */
-async function clearPreview(item: VaultItem, keep: Set<string>) {
-  const rels = ["index.html", "source.zip"];
-  if (item.kind === "media" && item.file) {
-    rels.push(item.file);
-    if (item.cover === item.file) item.cover = item.coverType = undefined;
+/** 旧预览占用的文件;媒体本身兼任封面时把封面字段一起清掉 */
+function detachPreview(item: VaultItem, stale: Stale) {
+  if (item.file) stale.files.push(item.file);
+  if (item.entry && item.entry !== item.file) {
+    // zip 的入口在解压目录里(site/… 或 site-<时间>/…),整个目录都是旧预览
+    if (item.kind === "site" && item.entry.includes("/")) stale.dirs.push(`${item.entry.split("/")[0]}/`);
+    else stale.files.push(item.entry);
   }
-  const site = (await listPrefix(itemKey(item.id, "site/"))).map((o) => o.key.slice(itemPrefix(item.id).length));
-  await deleteKeys([...rels, ...site].filter((rel) => !keep.has(rel)).map((rel) => itemKey(item.id, rel)));
+  if (item.kind === "media" && item.cover === item.file) item.cover = item.coverType = undefined;
   item.kind = "snippet";
   item.entry = item.file = undefined;
+}
+
+/** 删除旧文件;数据库已经指向新文件之后再调用,删失败只留下孤儿文件,不影响页面 */
+export async function removeStale(id: string, stale: Stale) {
+  try {
+    await deleteKeys(stale.files.map((rel) => itemKey(id, rel)));
+    await Promise.all(stale.dirs.map((dir) => deletePrefix(itemKey(id, dir))));
+  } catch (err) {
+    console.error("removeStale", id, err);
+  }
 }
 
 export interface UploadOptions {
@@ -184,10 +197,14 @@ export interface UploadOptions {
 }
 
 /**
- * 把浏览器已直传的文件(plan)和粘贴的 HTML 落到 item 上:核对文件确实已上传、删掉被替换的旧文件、
- * 更新 kind/entry/file/cover/model 字段。新建和替换共用;出错抛 StoreError。
+ * 把浏览器已直传的文件(plan)和粘贴的 HTML 落到 item 上:先校验(计划合法、文件确实已上传、HTML 不超限),
+ * 再更新 kind/entry/file/cover/model 字段。不删任何文件:被替换的旧文件放进返回值,
+ * 调用方写库成功后交给 removeStale。新建和替换共用;出错抛 StoreError。
  */
-export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined, { htmlCode, clearCover, clearModel }: UploadOptions) {
+export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined, { htmlCode, clearCover, clearModel }: UploadOptions): Promise<Stale> {
+  const stale: Stale = { files: [], dirs: [] };
+  const html = htmlCode ? new TextEncoder().encode(htmlCode) : null;
+  if (html && html.length > MAX_HTML_BYTES) throw new StoreError("htmlTooLarge", "index.html");
   if (plan) {
     try {
       checkPlan(plan);
@@ -199,34 +216,32 @@ export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined
     if (heads.some((h, i) => !h || h.size !== plan.files[i].size)) throw new StoreError("uploadIncomplete");
   }
 
-  const hasPreview = Boolean(plan?.kind);
-  if (htmlCode || hasPreview) {
-    await clearPreview(item, new Set(plan?.files.map((f) => f.path)));
-    if (htmlCode) {
-      const data = new TextEncoder().encode(htmlCode);
-      if (data.length > MAX_HTML_BYTES) throw new StoreError("htmlTooLarge", "index.html");
-      await putObject(itemKey(item.id, "index.html"), data, "text/html; charset=utf-8");
-      item.kind = "html";
-      item.entry = item.file = "index.html";
-    } else if (plan?.kind) {
-      item.kind = plan.kind;
-      item.entry = plan.entry;
-      item.file = plan.file;
-      // 媒体兼任封面,但已有单独封面时保留单独封面
-      if (plan.kind === "media" && !isOwnCover(item.cover) && plan.cover === plan.file) {
-        item.cover = plan.cover;
-        item.coverType = plan.coverType;
-      }
+  if (html) {
+    detachPreview(item, stale);
+    // 新文件名带时间戳,不覆盖线上正在用的旧预览
+    const rel = `index-${Date.now().toString(36)}.html`;
+    await putObject(itemKey(item.id, rel), html, "text/html; charset=utf-8");
+    item.kind = "html";
+    item.entry = item.file = rel;
+  } else if (plan?.kind) {
+    detachPreview(item, stale);
+    item.kind = plan.kind;
+    item.entry = plan.entry;
+    item.file = plan.file;
+    // 媒体兼任封面,但已有单独封面时保留单独封面
+    if (plan.kind === "media" && !isOwnCover(item.cover) && plan.cover === plan.file) {
+      item.cover = plan.cover;
+      item.coverType = plan.coverType;
     }
   }
 
   const ownCover = isOwnCover(item.cover) ? item.cover : undefined;
   if (plan?.cover && plan.cover !== plan.file) {
-    if (ownCover) await removeItemFile(item.id, ownCover);
+    if (ownCover) stale.files.push(ownCover);
     item.cover = plan.cover;
     item.coverType = plan.coverType;
   } else if (clearCover && ownCover) {
-    await removeItemFile(item.id, ownCover);
+    stale.files.push(ownCover);
     // 媒体类模板退回用媒体本身当封面
     const media = item.kind === "media" && item.file ? mediaTypeOf(item.file) : null;
     item.cover = media ? item.file : undefined;
@@ -235,13 +250,14 @@ export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined
 
   // 3D 模型单独存成 model-<时间>.<ext>,不受替换预览影响;zip 原样保存,不解压
   if (plan?.model) {
-    if (item.model) await removeItemFile(item.id, item.model);
+    if (item.model) stale.files.push(item.model);
     item.model = plan.model;
     item.modelName = plan.modelName;
   } else if (clearModel && item.model) {
-    await removeItemFile(item.id, item.model);
+    stale.files.push(item.model);
     item.model = item.modelName = undefined;
   }
+  return stale;
 }
 
 /** 替换文件后重新统计字节数(新建时 addItem 已统计) */

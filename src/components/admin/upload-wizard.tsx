@@ -11,7 +11,7 @@ import { useT } from "../locale";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
 import { compactField, field, ghostButton, Label, Panel, primaryButton, ProgressBar, Segmented, requestJson } from "./ui";
-import { uploadDirect } from "./direct-upload";
+import { abortUpload, uploadDirect } from "./direct-upload";
 
 // 步骤名和检查清单(docs/design-prompt-spec.md 第五节的摘要)在 i18n 的 admin.upload 里
 
@@ -117,8 +117,9 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
     setBusy(status);
     setProgress(0);
     setError("");
+    let uploaded: Awaited<ReturnType<typeof uploadDirect>> = null;
     try {
-      const uploaded = await uploadDirect(
+      uploaded = await uploadDirect(
         undefined,
         {
           preview: preview.kind === "file" ? preview.file : undefined,
@@ -147,6 +148,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
         }),
       );
     } catch (err) {
+      if (uploaded) await abortUpload(uploaded.itemId);
       setError(err instanceof Error ? err.message : m.admin.uploadFailed);
     } finally {
       setBusy(null);
@@ -391,8 +393,9 @@ function BatchUpload() {
     for (let i = 0; i < rows.length; i++) {
       if (rows[i].status === "done") continue;
       patch(i, { status: "uploading", progress: 0, error: undefined });
+      let uploaded: Awaited<ReturnType<typeof uploadDirect>> = null;
       try {
-        const uploaded = await uploadDirect(undefined, { preview: rows[i].file }, (ratio) => patch(i, { progress: ratio }));
+        uploaded = await uploadDirect(undefined, { preview: rows[i].file }, (ratio) => patch(i, { progress: ratio }));
         const item = await requestJson<VaultItem>("/api/items", "POST", {
           title: rows[i].file.name.replace(/\.[^.]+$/, ""),
           scope,
@@ -404,6 +407,7 @@ function BatchUpload() {
         });
         patch(i, { status: "done", progress: 1, id: item.id });
       } catch (err) {
+        if (uploaded) await abortUpload(uploaded.itemId);
         patch(i, { status: "error", error: err instanceof Error ? err.message : m.admin.uploadFailed });
       }
     }

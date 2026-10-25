@@ -70,7 +70,8 @@ export async function uploadDirect(
 
   // 计划里每个路径对应的内容
   const bodyOf = (role: string, path: string): Blob => {
-    if (role === "site") return new Blob([entries[path.slice("site/".length)] as BlobPart]);
+    // site-<时间>/<zip 内路径>
+    if (role === "site") return new Blob([entries[path.slice(path.indexOf("/") + 1)] as BlobPart]);
     if (role === "cover") return cover!;
     if (role === "model") return model!;
     return preview!;
@@ -101,4 +102,9 @@ export async function uploadDirect(
     throw err;
   }
   return { itemId: signed.itemId, plan: signed.plan };
+}
+
+/** 新建模板时文件已传完、但创建失败(如校验没过):清掉这次传的文件 */
+export function abortUpload(itemId: string) {
+  return requestJson("/api/uploads/abort", "POST", { itemId }).catch(() => {});
 }

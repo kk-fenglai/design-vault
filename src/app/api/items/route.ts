@@ -48,7 +48,6 @@ export async function POST(req: Request) {
   }
 
   const id = itemId ?? randomUUID().replace(/-/g, "").slice(0, 12);
-  if (await getItem(id)) return apiError("uploadFailed", 400);
   const scope = text(body, "scope") === "section" ? "section" : "site";
   const item: VaultItem = {
     id,
@@ -69,12 +68,17 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   };
 
+  // 同 id 已存在(重复提交):不处理文件,也不清理,那些文件属于已有的模板
+  if (await getItem(id)) return apiError("uploadFailed", 400);
+  let inserted = false;
   try {
     await applyUploads(item, plan, { htmlCode });
-    await addItem(item);
+    inserted = await addItem(item);
+    if (!inserted) return apiError("uploadFailed", 400);
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
-    await deletePrefix(itemPrefix(item.id)).catch(() => {});
+    // 只有没建成时才清理这次上传的文件
+    if (!inserted) await deletePrefix(itemPrefix(item.id)).catch(() => {});
     return uploadError(err, "uploadFailed");
   }
 }

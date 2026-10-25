@@ -29,7 +29,10 @@ function cacheControl(rel: string, isHtml: boolean) {
   return "public, max-age=3600, stale-while-revalidate=86400";
 }
 
-/** 托管上传的文件;HTML 以沙箱方式返回,即使直接打开也拿不到本站的同源权限 */
+// 所有文件都带沙箱 CSP:HTML 和 SVG(可内嵌脚本)直接打开时也拿不到本站的同源权限;对图片、视频等无影响
+const SANDBOX = "sandbox allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock";
+
+/** 托管上传的文件 */
 export async function GET(req: Request, { params }: Ctx) {
   const { id, path: parts } = await params;
   let rel = safeRel(parts.map(decode).join("/"));
@@ -52,7 +55,12 @@ export async function GET(req: Request, { params }: Ctx) {
     if (!isHtml && head.size > PROXY_MAX_BYTES) {
       return new Response(null, {
         status: 302,
-        headers: { location: await presignGet(itemKey(id, rel), contentType), "cache-control": "private, max-age=300" },
+        headers: {
+          location: await presignGet(itemKey(id, rel), contentType),
+          "cache-control": "private, max-age=300",
+          // 沙箱预览页(origin null)用 fetch / 模块脚本加载大文件时,跳转这一步也要过 CORS 检查
+          "access-control-allow-origin": "*",
+        },
       });
     }
 
@@ -65,11 +73,8 @@ export async function GET(req: Request, { params }: Ctx) {
       "accept-ranges": "bytes",
       // 沙箱页面是 opaque origin,模块脚本/字体跨源加载需要 CORS
       "access-control-allow-origin": "*",
+      "content-security-policy": SANDBOX,
     };
-    if (isHtml) {
-      headers["content-security-policy"] =
-        "sandbox allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock";
-    }
 
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, { status: 304, headers });

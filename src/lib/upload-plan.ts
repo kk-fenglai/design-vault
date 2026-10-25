@@ -1,4 +1,6 @@
 // 上传计划:根据要上传的文件算出它们在对象存储里的路径和条目字段。
+// 每次上传的文件名都带时间戳(index-<t>.html、site-<t>/、media-<t>.<ext>、cover-<t>、model-<t>),
+// 替换时新文件不会覆盖线上正在用的旧文件;提交成功后才删旧文件。
 // 浏览器先拿计划去直传,提交时服务器用 checkPlan 重新校验客户端交回的计划。
 // 只用相对导入,方便单独测试。
 import type { ErrorKey } from "./i18n";
@@ -75,8 +77,8 @@ export function planUploads(req: UploadRequest, now = Date.now()): UploadPlan {
     const media = mediaTypeOf(preview.name);
     if (ext === "html" || ext === "htm") {
       plan.kind = "html";
-      plan.entry = plan.file = "index.html";
-      plan.files.push(file("preview", "index.html", preview.size));
+      plan.entry = plan.file = `index-${stamp}.html`;
+      plan.files.push(file("preview", plan.file, preview.size));
     } else if (ext === "zip") {
       const names: string[] = [];
       let total = 0;
@@ -86,17 +88,17 @@ export function planUploads(req: UploadRequest, now = Date.now()): UploadPlan {
         total += f.size;
         if (total > MAX_UNZIPPED_BYTES) throw new PlanError("zipTooLarge");
         names.push(rel);
-        plan.files.push(file("site", `site/${rel}`, f.size));
+        plan.files.push(file("site", `site-${stamp}/${rel}`, f.size));
       }
       const entry = pickEntry(names);
       if (!entry) throw new PlanError("zipNoHtml");
       plan.kind = "site";
-      plan.file = "source.zip";
-      plan.entry = `site/${entry}`;
-      plan.files.push(file("preview", "source.zip", preview.size));
+      plan.file = `source-${stamp}.zip`;
+      plan.entry = `site-${stamp}/${entry}`;
+      plan.files.push(file("preview", plan.file, preview.size));
     } else if (media) {
       plan.kind = "media";
-      plan.file = `media.${ext}`;
+      plan.file = `media-${stamp}.${ext}`;
       plan.files.push(file("preview", plan.file, preview.size));
       // 没有单独封面时,媒体本身就是封面
       plan.cover = plan.file;
@@ -126,7 +128,7 @@ export function planUploads(req: UploadRequest, now = Date.now()): UploadPlan {
 }
 
 const FIXED: Record<Exclude<PlannedFile["role"], "site">, RegExp> = {
-  preview: /^(index\.html|source\.zip|media\.[a-z0-9]+)$/,
+  preview: /^(index-[a-z0-9]+\.html|source-[a-z0-9]+\.zip|media-[a-z0-9]+\.[a-z0-9]+)$/,
   cover: /^cover-[a-z0-9]+\.[a-z0-9]+$/,
   model: /^model-[a-z0-9]+\.[a-z0-9]+$/,
 };
@@ -139,7 +141,7 @@ export function checkPlan(plan: UploadPlan): void {
   for (const f of plan.files) {
     const rel = safeRel(f.path);
     if (!rel) throw new PlanError("illegalPath", f.path);
-    const ok = f.role === "site" ? rel.startsWith("site/") : FIXED[f.role]?.test(rel);
+    const ok = f.role === "site" ? /^site-[a-z0-9]+\//.test(rel) : FIXED[f.role]?.test(rel);
     if (!ok) throw new PlanError("illegalPath", f.path);
     if (!Number.isFinite(f.size) || f.size < 0) throw new PlanError("illegalPath", f.path);
     if (isHtml(rel) && f.size > MAX_HTML_BYTES) throw new PlanError("htmlTooLarge", rel);
@@ -152,6 +154,12 @@ export function checkPlan(plan: UploadPlan): void {
   for (const ref of [plan.entry, plan.file, plan.cover, plan.model]) {
     if (ref !== undefined && !paths.has(ref)) throw new PlanError("illegalPath", ref);
   }
-  if (plan.kind === "site" && (!plan.entry?.startsWith("site/") || plan.file !== "source.zip")) throw new PlanError("illegalPath", plan.entry ?? "");
+  // 预览:kind、entry、file 的组合必须和 planUploads 的输出一致
+  const bad = () => new PlanError("illegalPath", plan.entry ?? plan.file ?? "");
+  if (plan.kind === "html" && !(plan.entry && plan.entry === plan.file && /^index-/.test(plan.entry))) throw bad();
+  if (plan.kind === "site" && !(plan.entry?.startsWith("site-") && /^source-/.test(plan.file ?? "") && isHtml(plan.entry))) throw bad();
+  if (plan.kind === "media" && !(plan.file && /^media-/.test(plan.file) && mediaTypeOf(plan.file) && !plan.entry)) throw bad();
+  if (plan.kind !== undefined && !["html", "site", "media"].includes(plan.kind)) throw bad();
+  if (plan.kind === undefined && (plan.entry || plan.file)) throw bad();
   if (plan.cover && plan.coverType !== "image" && plan.coverType !== "video") throw new PlanError("coverType");
 }

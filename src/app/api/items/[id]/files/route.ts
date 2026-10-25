@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { apiError, uploadError } from "@/lib/locale";
-import { applyUploads, getItem, updateItem, updateItemBytes } from "@/lib/store";
+import { applyUploads, getItem, removeStale, updateItem, updateItemBytes } from "@/lib/store";
 import type { UploadPlan } from "@/lib/upload-plan";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -23,9 +23,9 @@ export async function PUT(req: Request, { params }: Ctx) {
   }
 
   try {
-    // 先在副本上处理文件,成功后再把文件相关字段写回数据库
+    // 先在副本上处理文件,写回数据库成功后再删旧文件
     const draft = { ...current };
-    await applyUploads(draft, plan, { htmlCode, clearCover, clearModel });
+    const stale = await applyUploads(draft, plan, { htmlCode, clearCover, clearModel });
     const item = await updateItem(id, (it) => {
       it.kind = draft.kind;
       it.entry = draft.entry;
@@ -35,7 +35,8 @@ export async function PUT(req: Request, { params }: Ctx) {
       it.model = draft.model;
       it.modelName = draft.modelName;
     });
-    await updateItemBytes(id);
+    await removeStale(id, stale);
+    await updateItemBytes(id).catch((err) => console.error("updateItemBytes", id, err));
     return NextResponse.json(item);
   } catch (err) {
     return uploadError(err, "replaceFailed");
