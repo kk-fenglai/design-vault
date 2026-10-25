@@ -1,5 +1,15 @@
 # 更改记录
 
+## 2026-10-25 · 迁移到 Vercel + Neon + Cloudflare R2(分支 vercel-neon-r2)
+
+- 存储:模板元数据、提示词、源码、浏览数从本地 `storage/` 搬到 Neon Postgres(`items` 表);上传文件搬到 Cloudflare R2(`items/<id>/…`,私有桶,S3 接口);登录失败计数改存数据库。`store.ts` 对外函数签名不变
+- 上传改为浏览器直传 R2(绕开 Vercel 函数 4.5MB 上限,仍支持 100MB):新增 `/api/uploads`、`/api/uploads/abort`、`lib/upload-plan.ts`、`lib/zip-entry.ts`、`components/admin/direct-upload.ts`;zip 在浏览器里解压;`POST /api/items`、`PUT /api/items/[id]/files` 改收 JSON
+- `/files/<id>/…` 地址不变:≤4MB 由函数从 R2 返回(HTML 仍带沙箱 CSP),更大的文件 302 到签名下载地址
+- 修复:替换预览时不再删掉刚上传的同名文件(测试中发现)
+- 云资源:Vercel 项目 `design-vault`(正式地址 https://design-vault-chi.vercel.app,已上线);Neon 项目 `design-vault`(us-east-1,分支 main / dev);R2 桶 `design-vault` / `design-vault-dev`(CORS 已配);19 个模板已迁入正式库和开发库,条目数、浏览数(119)、字节数(11,025,300)与本地一致
+- 验证:上传规则 19 个单元测试通过;冒烟测试 17 项在本地(dev 库)和线上正式环境都通过(测试数据已删、浏览数已还原);浏览器实测 6MB 视频直传、上传向导 zip 存草稿
+- 文档:新增 `docs/deploy-vercel.md`(含以后切 AWS 的步骤);`deploy-aws.md` 标为后续方案;项目 CLAUDE.md 更新存储、鉴权、部署说明
+
 ## 2026-10-25 · Alderwood 模板:首屏加快 + 后备方案改用 thrine 的 ready 事件
 
 - 实测首屏(有缓存):0.5 秒只有绿底,1.0 秒标题淡入完 + thrine 转圈,约 1.5 秒出 3D;慢在 thrine 一环扣一环的约 40 个请求

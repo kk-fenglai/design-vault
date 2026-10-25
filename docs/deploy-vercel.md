@@ -1,0 +1,54 @@
+# 部署到 Vercel + Neon + Cloudflare R2
+
+当前的线上方案(2026-10-25 起)。设计见 `docs/specs/2026-10-25-vercel-neon-r2-design.md`。
+
+| 部分 | 服务 | 说明 |
+|---|---|---|
+| 网站 | Vercel(Hobby 免费版,项目 `design-vault`) | 正式地址 https://design-vault-chi.vercel.app |
+| 数据库 | Neon Postgres(项目 `design-vault`,us-east-1) | 分支 `main` = 正式,`dev` = 开发/预览 |
+| 文件 | Cloudflare R2 | 桶 `design-vault` = 正式,`design-vault-dev` = 开发/预览;都是私有桶 |
+
+免费版限制:Vercel 函数单次请求/响应最多 4.5MB(所以上传走浏览器直传,大文件走签名地址跳转);Neon 闲置会休眠,首次访问慢约 1 秒;R2 免费 10GB、无流量费。
+
+## 环境变量
+
+| 变量 | 说明 |
+|---|---|
+| `DATABASE_URL` | Neon 连接串(用 pooled 地址,带 `sslmode=require`) |
+| `S3_ENDPOINT` | `https://<Cloudflare 账号 ID>.r2.cloudflarestorage.com`;换 AWS S3 时留空 |
+| `S3_REGION` | R2 填 `auto` |
+| `S3_BUCKET` | 桶名 |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | R2 账号 API 令牌(Object Read & Write,只授权上面两个桶) |
+| `ADMIN_PASSWORD` / `SESSION_SECRET` | 后台密码和会话签名密钥 |
+
+- 本地开发:`.env.local`(连 `dev` 分支 + 开发桶)
+- 正式环境的值留底在 `.env.production.local`(不提交、不上传);Vercel 上 Production 用正式库和正式桶,Preview 用 `dev` 分支和开发桶
+- 改变量:`vercel env add <名字> production --force`,改完要重新部署才生效
+
+## 从零搭一遍
+
+1. 登录:`vercel login`、`npx neonctl auth`、`npx wrangler login`
+2. Neon:`npx neonctl projects create --name design-vault --region-id aws-us-east-1`,再 `npx neonctl branches create --name dev`;取连接串:`npx neonctl connection-string <分支> --pooled`
+3. R2:`npx wrangler r2 bucket create design-vault`(和 `design-vault-dev`);CORS(两个桶都设):
+   ```json
+   { "rules": [ { "allowed": { "origins": ["*"], "methods": ["GET", "PUT", "HEAD"], "headers": ["content-type", "range"] },
+                  "exposeHeaders": ["etag", "content-length", "content-range"], "maxAgeSeconds": 3600 } ] }
+   ```
+   `npx wrangler r2 bucket cors set <桶> --file cors.json`。允许任意来源是因为沙箱预览页的来源是 `null`;写入靠预签名地址鉴权,桶本身私有
+4. R2 访问密钥:Cloudflare 控制台 → R2 → Manage API Tokens → Create Account API token(Object Read & Write,指定两个桶)
+5. 建表:`node --env-file=<env 文件> scripts/db-init.mjs`(可重复执行)
+6. 把本地 `storage/` 搬上去:`node --env-file=<env 文件> scripts/migrate-to-cloud.mjs`(可重复执行,同 id 覆盖)
+7. Vercel:`vercel link --project design-vault`,按上表 `vercel env add`,然后部署
+
+## 日常发布
+
+- 预览:`vercel deploy`(用 dev 库和开发桶,不影响线上数据)
+- 正式:`vercel deploy --prod`;或在 Vercel 控制台把项目连上 GitHub 仓库 `kk-fenglai/design-vault`,之后推 `main` 自动上线
+
+## 以后切到 AWS
+
+代码不用改,只换数据和环境变量:
+
+1. 数据库:`pg_dump "<Neon 正式连接串>" > dv.sql`,导入 RDS 或 Lightsail 上的 Postgres,改 `DATABASE_URL`
+2. 文件:`rclone sync r2:design-vault s3:<新桶>`;S3 桶配同样的 CORS;改 `S3_*`(`S3_ENDPOINT` 留空、`S3_REGION` 填真实区域)
+3. 应用:留在 Vercel,或按 `docs/deploy-aws.md` 在 Lightsail 上 `pnpm build && pnpm start`(不再需要 `STORAGE_DIR`)

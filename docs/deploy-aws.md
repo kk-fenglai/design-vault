@@ -1,5 +1,7 @@
 # 部署到 AWS Lightsail
 
+> **后续方案,当前未使用。** 2026-10-25 起线上用 Vercel + Neon + Cloudflare R2(见 [deploy-vercel.md](deploy-vercel.md))。存储已改为 Postgres + S3 接口,下面「模板数据写在服务器硬盘」的说法和 `STORAGE_DIR` 已过时;切换步骤见 deploy-vercel.md 最后一节。
+
 访客主要在欧洲和北美。这里只写 AWS 特有的步骤;装 Node、pm2、Nginx、HTTPS、备份的通用步骤看 [deploy.md](deploy.md)。
 
 为什么用 Lightsail 而不是 Amplify / Lambda:模板数据写在服务器硬盘的 `STORAGE_DIR` 里,无服务器托管重启会丢文件。要用那些服务得先把存储改成 S3。
