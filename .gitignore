@@ -13,3 +13,6 @@ storage
 
 # superpowers 工作区
 .superpowers
+
+.vercel
+.env*
