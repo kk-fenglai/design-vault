@@ -24,5 +24,6 @@ export async function apiError(key: ErrorKey, status: number, param?: string) {
 /** 上传/替换失败:存储层的 StoreError 按语言翻译,其他异常用通用提示 */
 export async function uploadError(err: unknown, fallback: ErrorKey) {
   if (err instanceof StoreError) return apiError(err.key, 400, err.param);
+  console.error(err);
   return apiError(fallback, 400);
 }

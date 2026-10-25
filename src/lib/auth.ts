@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { sql } from "./db";
 
 // 单站长鉴权:密码来自 ADMIN_PASSWORD,会话为 HMAC 签名的 cookie,不落库
 const COOKIE = "dv_session";
@@ -52,26 +53,24 @@ export async function isAdmin() {
   return Number(expires) > Date.now() && safeEqual(signature ?? "", sign(expires));
 }
 
-// 登录失败计数(进程内存,单机部署足够)
-const failures = new Map<string, { count: number; until: number }>();
-
-export function isLocked(ip: string) {
-  const entry = failures.get(ip);
-  return Boolean(entry && entry.until > Date.now());
+// 登录失败计数(存数据库:无服务器环境下每次请求可能是不同的进程)
+export async function isLocked(ip: string) {
+  const [row] = await sql<{ locked: boolean }[]>`
+    select locked_until is not null and locked_until > now() as locked from login_failures where ip = ${ip}`;
+  return Boolean(row?.locked);
 }
 
-export function recordFailure(ip: string) {
-  const entry = failures.get(ip) ?? { count: 0, until: 0 };
-  entry.count += 1;
-  if (entry.count >= MAX_FAILS) {
-    entry.until = Date.now() + LOCK_MS;
-    entry.count = 0;
-  }
-  failures.set(ip, entry);
+export async function recordFailure(ip: string) {
+  // 第 MAX_FAILS 次失败时上锁并把计数清零
+  await sql`insert into login_failures (ip, count) values (${ip}, 1)
+    on conflict (ip) do update set
+      count = case when login_failures.count + 1 >= ${MAX_FAILS} then 0 else login_failures.count + 1 end,
+      locked_until = case when login_failures.count + 1 >= ${MAX_FAILS}
+        then now() + ${LOCK_MS / 1000} * interval '1 second' else login_failures.locked_until end`;
 }
 
-export function clearFailures(ip: string) {
-  failures.delete(ip);
+export async function clearFailures(ip: string) {
+  await sql`delete from login_failures where ip = ${ip}`;
 }
 
 export function clientIp(req: Request) {

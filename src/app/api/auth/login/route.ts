@@ -4,17 +4,17 @@ import { apiError } from "@/lib/locale";
 
 export async function POST(req: Request) {
   const ip = clientIp(req);
-  if (isLocked(ip)) {
+  if (await isLocked(ip)) {
     return apiError("tooManyAttempts", 429);
   }
 
   const { password } = (await req.json().catch(() => ({}))) as { password?: unknown };
   if (typeof password !== "string" || !checkPassword(password)) {
-    recordFailure(ip);
+    await recordFailure(ip);
     return apiError("wrongPassword", 401);
   }
 
-  clearFailures(ip);
+  await clearFailures(ip);
   await startSession();
   return NextResponse.json({ ok: true });
 }

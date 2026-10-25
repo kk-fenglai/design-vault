@@ -1,74 +1,80 @@
 import { randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
-import { MAX_UPLOAD_BYTES, parseLang, parseTags, text, upload } from "@/lib/form";
+import { deletePrefix, itemPrefix } from "@/lib/blob";
+import { parseLang, parseTags } from "@/lib/form";
 import { apiError, uploadError } from "@/lib/locale";
-import { addItem, itemDir, listItems, saveUploads } from "@/lib/store";
+import { addItem, applyUploads, getItem, listItems } from "@/lib/store";
 import { hasBilingualText, normalizeCategory, summarize, type VaultItem } from "@/lib/types";
+import type { UploadPlan } from "@/lib/upload-plan";
 
 export async function GET() {
   return NextResponse.json((await listItems()).map(summarize));
 }
 
+/** 取文本字段;textarea 的换行可能是 CRLF,统一成 LF */
+function text(body: Record<string, unknown>, key: string) {
+  const value = body[key];
+  return typeof value === "string" ? value.replace(/\r\n/g, "\n").trim() : "";
+}
+
 /**
- * 新建模板(仅站长),multipart 表单:
- * title、scope、category、tags、description、status(published|draft)、prompt、sourceCode、sourceLang、
- * file(html/zip/图片/视频)或 htmlCode(粘贴的 HTML)、cover、model(可下载的 3D 模型)。
+ * 新建模板(仅站长),JSON:
+ * title、titleZh、scope、category、tags、tagsZh、description、descriptionZh、status(published|draft)、batch、
+ * prompt、sourceCode、sourceLang、htmlCode(粘贴的 HTML),以及直传后的 itemId + plan(见 /api/uploads)。
  * 预览、提示词、源码至少提供一个。
  */
 export async function POST(req: Request) {
   if (!(await isAdmin())) return apiError("loginRequired", 401);
 
-  const form = await req.formData();
-  const titleZh = text(form, "titleZh");
-  const title = text(form, "title");
-  const tagsZh = parseTags(text(form, "tagsZh"));
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const titleZh = text(body, "titleZh");
+  const title = text(body, "title");
+  const tagsZh = parseTags(text(body, "tagsZh"));
   if (!title) return apiError("titleRequired", 400);
   // 批量导入只建草稿,中英文到编辑页补;其余上传标题、简介、标签的中英两版都必填
-  const batch = text(form, "batch") === "1";
-  const bilingual = { title, titleZh, description: text(form, "description"), descriptionZh: text(form, "descriptionZh"), tags: parseTags(text(form, "tags")), tagsZh };
+  const batch = body.batch === true;
+  const bilingual = { title, titleZh, description: text(body, "description"), descriptionZh: text(body, "descriptionZh"), tags: parseTags(text(body, "tags")), tagsZh };
   if (!batch && !hasBilingualText(bilingual)) return apiError("bilingualRequired", 400);
 
-  const file = upload(form, "file");
-  const cover = upload(form, "cover");
-  const model = upload(form, "model");
-  const htmlCode = text(form, "htmlCode");
-  const prompt = text(form, "prompt");
-  const code = text(form, "sourceCode");
-  if (!file && !htmlCode && !prompt && !code) {
+  const plan = body.plan && typeof body.plan === "object" ? (body.plan as UploadPlan) : undefined;
+  const itemId = typeof body.itemId === "string" && /^[a-zA-Z0-9_-]+$/.test(body.itemId) ? body.itemId : undefined;
+  if (plan && !itemId) return apiError("uploadFailed", 400);
+  const htmlCode = text(body, "htmlCode");
+  const prompt = text(body, "prompt");
+  const code = text(body, "sourceCode");
+  if (!plan?.kind && !htmlCode && !prompt && !code) {
     return apiError("previewRequired", 400);
   }
-  if ((file?.size ?? 0) + (cover?.size ?? 0) + (model?.size ?? 0) + htmlCode.length > MAX_UPLOAD_BYTES) {
-    return apiError("tooLarge", 413);
-  }
 
-  const scope = text(form, "scope") === "section" ? "section" : "site";
+  const id = itemId ?? randomUUID().replace(/-/g, "").slice(0, 12);
+  if (await getItem(id)) return apiError("uploadFailed", 400);
+  const scope = text(body, "scope") === "section" ? "section" : "site";
   const item: VaultItem = {
-    id: randomUUID().replace(/-/g, "").slice(0, 12),
+    id,
     title,
-    description: text(form, "description"),
+    description: text(body, "description"),
     titleZh: titleZh || undefined,
-    descriptionZh: text(form, "descriptionZh") || undefined,
+    descriptionZh: text(body, "descriptionZh") || undefined,
     tagsZh: tagsZh.length ? tagsZh : undefined,
     scope,
-    category: normalizeCategory(scope, text(form, "category")),
-    tags: parseTags(text(form, "tags")),
+    category: normalizeCategory(scope, text(body, "category")),
+    tags: parseTags(text(body, "tags")),
     kind: "snippet",
     prompt: prompt || undefined,
-    source: code ? { code, lang: parseLang(text(form, "sourceLang")) } : undefined,
-    status: batch || text(form, "status") === "draft" ? "draft" : "published",
+    source: code ? { code, lang: parseLang(text(body, "sourceLang")) } : undefined,
+    status: batch || text(body, "status") === "draft" ? "draft" : "published",
     featured: false,
     views: 0,
     createdAt: new Date().toISOString(),
   };
 
   try {
-    await saveUploads(item, { file, htmlCode, cover, model });
+    await applyUploads(item, plan, { htmlCode });
     await addItem(item);
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
-    await fs.rm(itemDir(item.id), { recursive: true, force: true });
+    await deletePrefix(itemPrefix(item.id)).catch(() => {});
     return uploadError(err, "uploadFailed");
   }
 }

@@ -1,9 +1,12 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
-import { isOwnCover, resolveInItem, streamItemFile } from "@/lib/store";
+import { isOwnCover } from "@/lib/store";
+import { safeRel } from "@/lib/upload-plan";
 
 type Ctx = { params: Promise<{ id: string; path: string[] }> };
+
+/** 超过这个大小的非 HTML 文件跳转到对象存储的签名地址(Vercel 函数响应不能超过 4.5MB) */
+const PROXY_MAX_BYTES = 4 * 1024 * 1024;
 
 function decode(segment: string) {
   try {
@@ -29,23 +32,36 @@ function cacheControl(rel: string, isHtml: boolean) {
 /** 托管上传的文件;HTML 以沙箱方式返回,即使直接打开也拿不到本站的同源权限 */
 export async function GET(req: Request, { params }: Ctx) {
   const { id, path: parts } = await params;
-  const rel = parts.map(decode).join("/");
-  let file = resolveInItem(id, rel);
-  if (!file) return new Response("Not found", { status: 404 });
+  let rel = safeRel(parts.map(decode).join("/"));
+  if (!rel || !/^[a-zA-Z0-9_-]+$/.test(id)) return new Response("Not found", { status: 404 });
 
   try {
-    let stat = await fs.stat(file);
-    if (stat.isDirectory()) {
-      file = `${file}/index.html`;
-      stat = await fs.stat(file);
+    let head = await headObject(itemKey(id, rel));
+    // 目录地址(如 site/about/)回退到其中的 index.html
+    if (!head && !/\.[a-z0-9]+$/i.test(rel)) {
+      rel = `${rel}/index.html`;
+      head = await headObject(itemKey(id, rel));
     }
-    const isHtml = /\.html?$/i.test(file);
-    const etag = `"${stat.size.toString(36)}-${Math.floor(stat.mtimeMs).toString(36)}"`;
+    if (!head) return new Response("Not found", { status: 404 });
+
+    const name = rel.split("/").pop()!;
+    const isHtml = /\.html?$/i.test(rel);
+    const contentType = mimeOf(rel);
+
+    // 大文件(视频、模型、大脚本)交给对象存储直接返回,Range 也由它处理
+    if (!isHtml && head.size > PROXY_MAX_BYTES) {
+      return new Response(null, {
+        status: 302,
+        headers: { location: await presignGet(itemKey(id, rel), contentType), "cache-control": "private, max-age=300" },
+      });
+    }
+
+    const etag = head.etag || `"${head.size.toString(36)}-${head.lastModified.getTime().toString(36)}"`;
     const headers: Record<string, string> = {
-      "content-type": mimeOf(file),
-      "cache-control": cacheControl(path.basename(rel), isHtml),
+      "content-type": contentType,
+      "cache-control": cacheControl(name, isHtml),
       etag,
-      "last-modified": stat.mtime.toUTCString(),
+      "last-modified": head.lastModified.toUTCString(),
       "accept-ranges": "bytes",
       // 沙箱页面是 opaque origin,模块脚本/字体跨源加载需要 CORS
       "access-control-allow-origin": "*",
@@ -59,8 +75,7 @@ export async function GET(req: Request, { params }: Ctx) {
       return new Response(null, { status: 304, headers });
     }
 
-    // 视频拖动进度需要 Range
-    const size = stat.size;
+    const size = head.size;
     const range = req.headers.get("range")?.match(/bytes=(\d*)-(\d*)/);
     if (range && (range[1] || range[2])) {
       const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
@@ -70,11 +85,11 @@ export async function GET(req: Request, { params }: Ctx) {
       }
       headers["content-range"] = `bytes ${start}-${end}/${size}`;
       headers["content-length"] = String(end - start + 1);
-      return new Response(streamItemFile(file, { start, end }), { status: 206, headers });
+      return new Response(await getObject(itemKey(id, rel), { start, end }), { status: 206, headers });
     }
 
     headers["content-length"] = String(size);
-    return new Response(streamItemFile(file), { headers });
+    return new Response(await getObject(itemKey(id, rel)), { headers });
   } catch {
     return new Response("Not found", { status: 404 });
   }
