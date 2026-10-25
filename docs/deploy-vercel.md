@@ -43,7 +43,8 @@
 ## 日常发布
 
 - 预览:`vercel deploy`(用 dev 库和开发桶,不影响线上数据)
-- 正式:`vercel deploy --prod`;或在 Vercel 控制台把项目连上 GitHub 仓库 `kk-fenglai/design-vault`,之后推 `main` 自动上线
+- 正式:推送到 GitHub `kk-fenglai/design-vault` 的 `main` 就自动上线(Vercel 项目已连接该仓库,生产分支 `main`);也可以手动 `vercel deploy --prod`
+- 推送其他分支会生成预览部署(用 dev 库和开发桶);提交作者必须是 Vercel 账号的邮箱 `alzy1210@163.com`,否则 Vercel 会拦下部署
 
 ## 以后切到 AWS
 

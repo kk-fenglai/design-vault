@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-10-25 · Vercel 连接 GitHub 检查
+
+- Vercel 项目 `design-vault` 已连接 GitHub 仓库 `kk-fenglai/design-vault`,生产分支 `main`:推送 cb7634c 后 Vercel 自动构建并上线,GitHub 上该提交的 Vercel 状态为 success
+- `docs/deploy-vercel.md` 的「日常发布」改成推 `main` 自动上线
+
 ## 2026-10-25 · 迁移到 Vercel + Neon + Cloudflare R2(分支 vercel-neon-r2)
 
 - 存储:模板元数据、提示词、源码、浏览数从本地 `storage/` 搬到 Neon Postgres(`items` 表);上传文件搬到 Cloudflare R2(`items/<id>/…`,私有桶,S3 接口);登录失败计数改存数据库。`store.ts` 对外函数签名不变
