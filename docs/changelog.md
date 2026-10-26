@@ -1,6 +1,13 @@
 # 更改记录
 
-## 2026-10-26 · 用户系统 + 邀请解锁(分支 invite-unlock,未上线)
+## 2026-10-26 · 合并 invite-unlock 和 geo-optimization 到 main
+
+- 两个分支都改了前台布局和模板详情页:布局同时输出全站 JSON-LD 并读取当前用户;详情页的 JSON-LD 只含标题、简介、源码语言等公开信息,解锁判断照旧
+- 按用户决定,`/llms-full.txt` 不再放提示词全文,改为写明「提示词和源码在模板页免费注册后获取」;`/llms.txt` 的站点介绍同步改掉
+- FAQ「需要付费或注册吗」和详情页「怎么用」第 2 步原来写着不用注册,改成注册解锁的说法(FAQ 也会进入 FAQPage 结构化数据)
+- 详情页「关于这个模板」在锁定时也会列出提示词、源码和技术栈(锁定时这两项内容不下发,改用锁定信息里的标记)
+
+## 2026-10-26 · 用户系统 + 邀请解锁(分支 invite-unlock)
 
 - 规则(/grill-me 两轮定下,设计文档 `docs/specs/2026-10-26-invite-unlock-design.md`):浏览和实时预览对所有人开放;提示词、源码、HTML、交给 AI、下载要解锁。注册送 1 次免费解锁(在详情页主动点按钮,永久);邀请 1 位新用户注册成功 → 永久解锁全部模板;被邀请人和普通新用户一样只有 1 次免费
 - 登录:邮箱 + 6 位验证码,新邮箱验证即注册;发信用 Gmail SMTP(`src/lib/mail.ts`)。站长并入用户系统:`ADMIN_EMAILS` 里的邮箱登录就是站长;**删除了 `ADMIN_PASSWORD` 密码登录**,`/admin/login` 改为跳到 `/login`
@@ -29,6 +36,16 @@
 - 对照得分 86 / 100(按区块对齐;剩余差异是测量方式造成的),用户确认按 86 分收尾
 - 已上传到线上 https://design-vault-chi.vercel.app,条目 5ea90f5fb8da,状态:草稿,分类:教育;标题、简介、标签中英两版齐全,封面 cover.webp,提示词和源码(tsx)已存
 - 上传方式:直接调用线上接口(浏览器直传 R2 + JSON 建条目),没有在网页上输入后台密码;来源文件夹 `template-inbox/edefy.framer.website-20261026/`
+
+## 2026-10-26 · GEO / SEO 优化(让 AI 搜索和问答引擎能抓取、理解、引用)
+
+- 新增 `/robots.txt`(显式放行 GPTBot、ClaudeBot、PerplexityBot、Google-Extended 等 AI 爬虫,屏蔽 `/admin`、`/api/`)、动态 `/sitemap.xml`(含中英 hreflang 和封面图)
+- 新增 `/llms.txt`(站点说明 + 按分类列出全部已发布模板)和 `/llms-full.txt`(附每个模板的设计提示词全文)
+- `?lang=zh` / `?lang=en` 用地址指定语言(`src/proxy.ts` → `x-lang` 请求头,优先于 cookie):爬虫不带 cookie,以前只能看到英文;每页输出 canonical + hreflang(en / zh-CN / x-default)
+- 每页补齐 description、OG、Twitter 卡片;默认分享图 `/og.png`(`src/app/og.png/route.tsx` 生成);`metadataBase` 没有 `SITE_URL` 时用 Vercel 生产域名
+- JSON-LD:全站 WebSite;`/explore`、`/sites`、`/sections` 为 CollectionPage + ItemList;详情页 SoftwareSourceCode + BreadcrumbList;`/explore` 的 FAQPage
+- 页面内容:`/explore` 底部新增 FAQ(5 问);详情页新增「关于这个模板」(一段概要 + 类型/分类/技术栈/包含/收录时间 + 使用步骤),都是服务端渲染、中英双语
+- `/files/…` 的 HTML 预览加 `X-Robots-Tag: noindex`,避免模板预览页作为重复薄页面被收录
 
 ## 2026-10-26 · 防止意外扣费:检查套餐并设置 Cloudflare 提醒
 

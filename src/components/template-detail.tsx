@@ -138,6 +138,8 @@ export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: Va
         </section>
       )}
 
+      <AboutTemplate item={item} lock={lock} />
+
     </article>
   );
 }
@@ -191,4 +193,64 @@ function HtmlSource({ item }: { item: VaultItem }) {
   }
   if (html === null) return <p className="text-sm text-white/50">{t.detail.loading}</p>;
   return <CodeBlock text={html} copyLabel={t.detail.copyHtml} filename={`${item.title}.html`} />;
+}
+
+const STACK: Record<string, string> = {
+  tsx: "React + TypeScript + Tailwind CSS",
+  jsx: "React + Tailwind CSS",
+  vue: "Vue",
+  html: "HTML + CSS",
+};
+
+/** 模板概要:一段可被直接引用的说明 + 事实列表 + 使用步骤(服务端渲染,给搜索引擎和 AI 读,也给访客看) */
+function AboutTemplate({ item, lock }: { item: VaultItem; lock?: Lock }) {
+  const { locale, t } = useT();
+  const a = t.about;
+  const text = itemText(item, locale);
+  const scope = t.scope[item.scope];
+  const category = categoryLabel(item.category, locale);
+  // 锁定时提示词和源码没下发,用 lock 里的标记
+  const lang = item.source?.lang ?? lock?.sourceLang;
+  const parts = [
+    item.kind !== "snippet" && a.parts.preview,
+    (item.prompt || lock?.hasPrompt) && a.parts.prompt,
+    (item.source || lock?.hasSource) && a.parts.source,
+    item.kind === "html" && a.parts.html,
+    item.kind === "site" && a.parts.zip,
+    item.model && a.parts.model,
+  ].filter((p): p is string => Boolean(p));
+  const facts: [string, string][] = [
+    [a.type, scope],
+    [a.category, category],
+    ...(lang ? [[a.stack, STACK[lang] ?? lang] as [string, string]] : []),
+    [a.includes, a.join(parts)],
+    [a.added, item.createdAt.slice(0, 10)],
+  ];
+
+  return (
+    <section className="liquid-glass glass-dark mt-6 grid gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-[1fr_360px]" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title" className="text-xl font-semibold text-white">
+          {a.title}
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+          {a.summary(text.title, scope, category, a.join(parts))}
+        </p>
+        <h3 className="mt-6 text-sm font-semibold text-white">{a.howTitle}</h3>
+        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
+          {a.how.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </div>
+      <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2.5 text-sm">
+        {facts.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-white/50">{k}</dt>
+            <dd className="text-white/85">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }

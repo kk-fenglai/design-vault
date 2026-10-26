@@ -23,13 +23,20 @@
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
 - 中英双语(前台和后台,**默认英文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。语言存在 cookie `lang`,没有 cookie 就是英文(不看 Accept-Language);服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,写 cookie 后 `router.refresh()`。`ui.tsx` 的 `requestJson` 和 `direct-upload.ts` 不是组件,兜底错误文案按 cookie 取语言;服务端 API 的错误信息也按语言返回(`i18n.ts` 的 `errors` 块,接口里用 `locale.ts` 的 `apiError()` / `uploadError()`,`store.ts` 抛 `StoreError(key, param)`)。模板的标题、简介、标签存两套:`title` / `description` / `tags` 是英文,`titleZh` / `descriptionZh` / `tagsZh` 是中文(可选),显示时一律用 `i18n.ts` 的 `itemText(item, locale)` 取,中文界面没填中文就退回英文;上传向导和编辑页两套输入框:**标题中英文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上**(`types.ts` 的 `hasBilingualText()`,接口里也校验:新建、保存文字、发布都检查;只有「批量导入」可以先建草稿,发布前必须在编辑页补齐)。提示词、源码不翻译。新增文案时两种语言都要加
 
+## SEO / GEO
+
+- 公共工具在 `src/lib/seo.ts`:`siteUrl()`(`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost)、`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
+- 语言:地址 `?lang=zh|en` 优先于 cookie(`src/proxy.ts` 写 `x-lang` 请求头,`getLocale()` 先读它);中文版的 canonical 是 `?lang=zh`,英文是默认版本
+- `/robots.txt`(`app/robots.ts`)、`/sitemap.xml`(`app/sitemap.ts`)、`/llms.txt` 和 `/llms-full.txt`(`lib/llms.ts`)、默认分享图 `/og.png` 都从数据库现生成,新模板发布后自动出现
+- 新增前台页面时:用 `pageMeta()`,列表页加 `collectionLd()`;FAQ 文案在 `i18n.ts` 的 `faq`,详情页概要在 `about`
+
 ## 存储
 
 - 数据库(`src/lib/db.ts`,postgres.js,`db/schema.sql`):表 `items` 每个模板一行——`meta` jsonb(`ItemSummary` 去掉 views/hasPrompt/hasSource/excerpt)、`prompt`、`source`、`views`、`bytes`(该条目文件总字节数,后台「存储占用」求和)、`created_at`;表 `login_failures` 存验证码错误计数;`users`(`email` 规范化后唯一、`email_display`、`invite_code`、`invited_by`、`unlocked_at`、`free_item_id`、`marketing_opt_in`、`signup_ip`)、`login_codes`(验证码 HMAC 哈希,10 分钟,最多试 5 次)、`code_sends`(按 IP 限制发码次数)。列表查询不取提示词和源码全文(`hasPrompt/hasSource/excerpt` 在 SQL 里现算);`updateItem`/`updateItems` 用事务 + `for update`,只改目标行;浏览数 `update … views = views + 1`
 - 对象存储(`src/lib/blob.ts`,S3 SDK 指向 R2):对象键 `items/<id>/<相对路径>`,桶私有。相对路径命名(每次上传都带时间戳,替换时不覆盖线上旧文件;迁移来的旧数据是不带时间戳的 `index.html`/`source.zip`/`site/`/`media.<ext>`,照样能用、替换时照样删):html → `index-<时间>.html`;zip → `source-<时间>.zip` + 解压到 `site-<时间>/`;媒体 → `media-<时间>.<ext>`;封面 → `cover-<时间>.<ext>`(每次换封面都换文件名,可长期缓存;旧数据是 `cover.<ext>`,`isOwnCover()` 两种都认);3D 模型 → `model-<时间>.<ext>`(`VaultItem.model` / `modelName`,格式见 `mime.ts` 的 `MODEL_EXTS`,zip 原样保存不解压;替换预览不影响它)。详情页预览栏有「3D 模型」下载按钮,卡片显示「3D」徽章,构建包里附模型地址
 - 上传 = 浏览器直传(Vercel 函数单次请求上限 4.5MB):`components/admin/direct-upload.ts` 的 `uploadDirect()` → `POST /api/uploads` 用 `lib/upload-plan.ts` 的 `planUploads()` 算出路径并返回预签名 PUT 地址 → 浏览器 PUT 到 R2(zip 在浏览器里用 fflate 解压,逐个上传,并发 6)→ 把 `plan` 随 JSON 交给 `POST /api/items` / `PUT /api/items/[id]/files` → `store.ts` 的 `applyUploads()` 用 `checkPlan()` 重新校验、`HeadObject` 核对文件已传完、算出被替换的旧文件;路由写库成功后才调用 `removeStale()` 删除。上限:合计 100MB,zip 解压 300MB,单个 HTML 4MB(HTML 一律经函数返回)。`upload-plan.ts`、`zip-entry.ts` 只用相对导入,浏览器和服务器共用
 - 卡片有封面就显示封面图,没有才退回缩放 iframe(很重,一张卡就是一个完整网站)。封面用 `~/.claude/skills/site-to-template/scripts/make-cover.mjs <预览地址> <输出.webp>` 生成(固定 16:10):默认截首屏整屏 1440×900,导航 + 标题 + 主图一起出现,不单独裁照片(`--photo` 才只截一张图);卡片里的封面一律 `object-cover` 裁满 16:10
-- `/files/<id>/…`:≤4MB 的文件由函数从 R2 流式返回,带 ETag(304)、Range;所有文件都带沙箱 CSP(防 SVG 内嵌脚本),HTML `no-cache`,`cover-*`/`model-*` 缓存一年,其他 1 小时;>4MB 的非 HTML 文件 302 到 R2 签名下载地址(1 小时有效,302 本身也带 `access-control-allow-origin: *`)
+- `/files/<id>/…`:≤4MB 的文件由函数从 R2 流式返回,带 ETag(304)、Range;所有文件都带沙箱 CSP(防 SVG 内嵌脚本),HTML `no-cache`(还带 `X-Robots-Tag: noindex`),`cover-*` 缓存一年,`source*.zip`/`model*` 要解锁、只让浏览器缓存(`private`),其他 1 小时;>4MB 的非 HTML 文件 302 到 R2 签名下载地址(1 小时有效,302 本身也带 `access-control-allow-origin: *`)
 - 本地 `storage/` 文件夹是迁移前的旧数据,网站已不再读写它
 
 ## 鉴权与安全

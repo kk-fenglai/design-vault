@@ -1,10 +1,12 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { type ErrorKey, LOCALE_COOKIE, type Locale, messages, resolveLocale } from "./i18n";
 import { StoreError } from "./store";
 
-/** 服务端读取当前语言(cookie → 英文) */
+/** 服务端读取当前语言(地址 ?lang= → cookie → 英文;?lang= 由 src/proxy.ts 转成 x-lang 请求头) */
 export async function getLocale(): Promise<Locale> {
+  const fromUrl = (await headers()).get("x-lang");
+  if (fromUrl === "zh" || fromUrl === "en") return fromUrl;
   return resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
 }
 

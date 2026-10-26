@@ -9,6 +9,8 @@ import { useT } from "./locale";
 export interface Lock {
   hasPrompt: boolean;
   hasSource: boolean;
+  /** 源码语言(锁定时源码不下发,模板概要仍要显示技术栈) */
+  sourceLang: string | null;
   loggedIn: boolean;
   /** 免费次数用在了哪个模板;null 表示还没用 */
   freeItemId: string | null;
