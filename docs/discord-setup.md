@@ -58,8 +58,9 @@
 
 ## 已建好的服务器(2026-10-26)
 
-- 服务器 `Design Vault`(ID 1564348912666550444),已启用社区,主要语言 English,有服务器简介;要求成员验证邮箱,扫描所有成员发的媒体
+- 服务器 `Design Vault`(ID 1564348912666550444),定位是**讨论前端设计、互相给作品提意见**;已启用社区,主要语言 English,简介「Front-end design community: share your work, get honest feedback, talk layout, type, color and motion.」(Discord 简介有字数上限,长了存不进去);要求成员验证邮箱,扫描所有成员发的媒体
 - 永久邀请:https://discord.gg/TUeQGNYGhZ(指向 `#welcome`,不过期、不限次数),已填进 `site-config.ts`
 - 频道:`#welcome` 🔒、`#rules` 🔒、`#announcements` 🔒(公告频道)、`#moderator-only`(仅管理员);**Templates**:`#new-templates` 🔒(Webhook「Design Vault」,地址已配到 Vercel 的 `DISCORD_WEBHOOK_URL`)、`#template-requests` 论坛(标签 Section / Industry site / Done,Done 只有管理员能打;默认 👍;发帖守则已写)、`#showcase` 论坛(默认 🔥;发帖守则已写);**Community**:`#general`、`#help` 论坛、`#feedback`、`#中文`;**Voice**:`Lounge`
 - AutoMod:提及刷屏、可疑垃圾内容、常用敏感词(侮辱和诽谤、色情内容)、自定义「Block scam phrases」(free nitro、steam gift、discord.gift、airdrop 等),都是拦截消息
-- 还没做:`#welcome` 和 `#rules` 的正文、新成员引导(Onboarding)、服务器头像;另有一个建服务器时自动生成的 30 天邀请 `EAGK6B326`,到期自动失效
+- `#welcome` 已发欢迎语(社区定位、各频道用途、网站链接、中文一句);`#rules` 已发 5 条中英对照规则(友善、意见要具体、围绕前端设计、只分享有权分享的内容、禁止刷屏)
+- 还没做:新成员引导(Onboarding)、服务器头像;另有一个建服务器时自动生成的 30 天邀请 `EAGK6B326`,到期自动失效
