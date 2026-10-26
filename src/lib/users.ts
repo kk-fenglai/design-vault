@@ -1,0 +1,201 @@
+import { randomBytes, randomInt } from "node:crypto";
+import { adminEmails, normalizeEmail, safeEqual, sign } from "./auth";
+import { sql } from "./db";
+import type { ErrorKey, Locale } from "./i18n";
+import { sendLoginCode } from "./mail";
+
+/** 登录/注册/解锁失败的原因,接口按语言翻译成提示 */
+export class AuthError extends Error {
+  constructor(public key: ErrorKey) {
+    super(key);
+  }
+}
+
+const CODE_TTL_S = 10 * 60;
+const CODE_MAX_ATTEMPTS = 5;
+const RESEND_COOLDOWN_S = 60;
+const CODES_PER_IP_HOUR = 10;
+const SIGNUPS_PER_IP_DAY = 3;
+
+// 常见一次性邮箱域名
+const DISPOSABLE = new Set([
+  "mailinator.com", "guerrillamail.com", "guerrillamail.net", "sharklasers.com", "10minutemail.com", "10minutemail.net",
+  "tempmail.com", "temp-mail.org", "temp-mail.io", "tempmail.dev", "tempmailo.com", "throwawaymail.com", "yopmail.com",
+  "yopmail.net", "getnada.com", "nada.email", "dispostable.com", "maildrop.cc", "mailnesia.com", "trashmail.com",
+  "fakeinbox.com", "emailondeck.com", "mintemail.com", "mohmal.com", "moakt.com", "mail.tm", "mail.gw", "burnermail.io",
+  "tempr.email", "discard.email", "spamgourmet.com", "mytemp.email", "inboxkitten.com", "1secmail.com", "1secmail.net",
+  "emailfake.com", "linshiyouxiang.net", "bccto.me", "chacuo.net", "027168.com",
+]);
+
+// 邀请码:去掉容易看错的 0/O/1/I
+const INVITE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function inviteCode() {
+  return Array.from(randomBytes(8), (b) => INVITE_ALPHABET[b % INVITE_ALPHABET.length]).join("");
+}
+
+function codeHash(email: string, code: string) {
+  return sign(`login-code:${email}:${code}`);
+}
+
+function parseEmail(input: unknown) {
+  const email = typeof input === "string" ? normalizeEmail(input) : null;
+  if (!email) throw new AuthError("invalidEmail");
+  return { email, display: (input as string).trim().toLowerCase() };
+}
+
+/** 发送登录验证码 */
+export async function requestCode(input: unknown, ip: string, locale: Locale) {
+  const { email, display } = parseEmail(input);
+  if (DISPOSABLE.has(email.split("@")[1])) throw new AuthError("disposableEmail");
+
+  const [recent] = await sql`select 1 from login_codes where email = ${email}
+    and created_at > now() - ${RESEND_COOLDOWN_S} * interval '1 second'`;
+  if (recent) throw new AuthError("codeCooldown");
+  const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from code_sends
+    where ip = ${ip} and created_at > now() - interval '1 hour'`;
+  if (count >= CODES_PER_IP_HOUR) throw new AuthError("tooManyCodes");
+
+  const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  await sql`insert into login_codes (email, code_hash, ip, attempts, expires_at, created_at)
+    values (${email}, ${codeHash(email, code)}, ${ip}, 0, now() + ${CODE_TTL_S} * interval '1 second', now())
+    on conflict (email) do update set code_hash = excluded.code_hash, ip = excluded.ip, attempts = 0,
+      expires_at = excluded.expires_at, created_at = excluded.created_at`;
+  await sql`insert into code_sends (ip) values (${ip})`;
+  await sql`delete from code_sends where created_at < now() - interval '1 day'`;
+
+  try {
+    await sendLoginCode(display, code, locale);
+  } catch (err) {
+    console.error(err);
+    await sql`delete from login_codes where email = ${email}`;
+    throw new AuthError("mailFailed");
+  }
+}
+
+/**
+ * 校验验证码:老用户直接登录,新邮箱建账号(= 注册完成)。
+ * 新账号带了有效邀请码时,邀请人永久解锁全部模板
+ */
+export async function verifyCode(
+  input: unknown,
+  code: unknown,
+  ip: string,
+  { invite, inviteFromCookie, marketing }: { invite?: string; inviteFromCookie?: string; marketing: boolean },
+) {
+  const { email, display } = parseEmail(input);
+
+  // 手动填的邀请码无效要提示;cookie 里的无效就忽略
+  let inviterId: string | null = null;
+  const typed = invite?.trim().toUpperCase();
+  if (typed) {
+    inviterId = await inviterOf(typed);
+    if (!inviterId) throw new AuthError("invalidInvite");
+  } else if (inviteFromCookie) {
+    inviterId = await inviterOf(inviteFromCookie.trim().toUpperCase());
+  }
+
+  const [row] = await sql<{ code_hash: string; attempts: number; expired: boolean }[]>`
+    select code_hash, attempts, expires_at < now() as expired from login_codes where email = ${email}`;
+  if (!row || row.expired || row.attempts >= CODE_MAX_ATTEMPTS) throw new AuthError("codeExpired");
+  if (typeof code !== "string" || !safeEqual(codeHash(email, code.trim()), row.code_hash)) {
+    await sql`update login_codes set attempts = attempts + 1 where email = ${email}`;
+    throw new AuthError("wrongCode");
+  }
+  await sql`delete from login_codes where email = ${email}`;
+
+  const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now() where email = ${email} returning id`;
+  if (existing) return { id: existing.id, isNew: false };
+
+  if (!adminEmails().includes(email)) {
+    const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users
+      where signup_ip = ${ip} and created_at > now() - interval '1 day'`;
+    if (count >= SIGNUPS_PER_IP_DAY) throw new AuthError("signupLimit");
+  }
+
+  const id = randomBytes(6).toString("hex");
+  return sql.begin(async (tx) => {
+    const [created] = await tx<{ id: string }[]>`
+      insert into users (id, email, email_display, invite_code, invited_by, marketing_opt_in, marketing_opt_in_at, signup_ip, last_login_at)
+      values (${id}, ${email}, ${display}, ${inviteCode()}, ${inviterId}, ${marketing}, ${marketing ? new Date() : null}, ${ip}, now())
+      on conflict (email) do nothing returning id`;
+    // 同一邮箱并发注册:另一个请求已经建好了,当作登录
+    if (!created) {
+      const [other] = await tx<{ id: string }[]>`select id from users where email = ${email}`;
+      return { id: other.id, isNew: false };
+    }
+    if (inviterId) await tx`update users set unlocked_at = coalesce(unlocked_at, now()) where id = ${inviterId}`;
+    return { id, isNew: true };
+  });
+}
+
+async function inviterOf(code: string) {
+  if (!/^[A-Z0-9]{8}$/.test(code)) return null;
+  const [row] = await sql<{ id: string }[]>`select id from users where invite_code = ${code}`;
+  return row?.id ?? null;
+}
+
+/** 用掉唯一一次免费解锁 */
+export async function spendFreeUnlock(userId: string, itemId: string) {
+  const [row] = await sql`update users set free_item_id = ${itemId}
+    where id = ${userId} and free_item_id is null and unlocked_at is null returning id`;
+  if (!row) throw new AuthError("freeUsed");
+}
+
+export async function setMarketing(userId: string, optIn: boolean) {
+  await sql`update users set marketing_opt_in = ${optIn}, marketing_opt_in_at = ${optIn ? new Date() : null} where id = ${userId}`;
+}
+
+export async function inviteCount(userId: string) {
+  const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users where invited_by = ${userId}`;
+  return count;
+}
+
+export interface UserRow {
+  id: string;
+  email: string;
+  createdAt: string;
+  invitedBy: string | null;
+  invites: number;
+  unlockedAt: string | null;
+  freeItemId: string | null;
+  marketingOptIn: boolean;
+}
+
+/** 后台用户列表(最近 500 个) */
+export async function listUsers(): Promise<UserRow[]> {
+  const rows = await sql<{ id: string; email_display: string; created_at: Date; inviter: string | null; invites: number; unlocked_at: Date | null; free_item_id: string | null; marketing_opt_in: boolean }[]>`
+    select u.id, u.email_display, u.created_at, i.email_display as inviter, u.unlocked_at, u.free_item_id, u.marketing_opt_in,
+      (select count(*)::int from users c where c.invited_by = u.id) as invites
+    from users u left join users i on i.id = u.invited_by
+    order by u.created_at desc limit 500`;
+  return rows.map((r) => ({
+    id: r.id,
+    email: r.email_display,
+    createdAt: r.created_at.toISOString(),
+    invitedBy: r.inviter,
+    invites: r.invites,
+    unlockedAt: r.unlocked_at?.toISOString() ?? null,
+    freeItemId: r.free_item_id,
+    marketingOptIn: r.marketing_opt_in,
+  }));
+}
+
+export async function userStats() {
+  const [s] = await sql<{ total: number; week: number; invited: number; unlocked: number; inviters: number; optIn: number }[]>`
+    select count(*)::int as total,
+      count(*) filter (where created_at > now() - interval '7 days')::int as week,
+      count(*) filter (where invited_by is not null)::int as invited,
+      count(*) filter (where unlocked_at is not null)::int as unlocked,
+      count(distinct invited_by)::int as inviters,
+      count(*) filter (where marketing_opt_in)::int as "optIn"
+    from users`;
+  return s;
+}
+
+/** 同意接收邮件的用户(导出 CSV 用) */
+export async function marketingList() {
+  return sql<{ email: string; opted_in_at: Date | null; created_at: Date }[]>`
+    select email_display as email, marketing_opt_in_at as opted_in_at, created_at from users
+    where marketing_opt_in order by created_at`;
+}

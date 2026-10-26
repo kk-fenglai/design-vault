@@ -5,14 +5,14 @@
 ## 运行
 
 - 开发:`pnpm dev`;本机 Turbopack 编译 CSS 时报 `0xc0000142`(PostCSS 子进程起不来)就改用 `npx next dev --webpack`(sharp 构建已在 `pnpm-workspace.yaml` 里用 `allowBuilds: sharp: false` 关掉,本项目不用 next/image)
-- 本地环境变量在 `.env.local`:`ADMIN_PASSWORD`、`SESSION_SECRET`,以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
+- 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAILS`(站长邮箱)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
 - 改完代码用 `npx tsc --noEmit` 快速检查,上线前跑 `pnpm build`
 
 ## 结构
 
-- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero 和「开始进入」)、`/explore` 内容区首页(两张入口卡片 + 精选模板)、`/sections` 功能区、`/sites` 行业(共用 `scope-page.tsx`)、`/t/[id]` 模板详情(草稿对访客 404)、`/admin/login` 登录(成功后跳 `/admin`);布局 `layout.tsx` 只读取站长状态传给 `SiteShell`
-- 后台路由(`src/app/(admin)/admin/`):`layout.tsx` 服务端 `isAdmin()` 守卫,未登录 `redirect("/admin/login")`(登录页在 `(site)` 组里,不会循环);`/admin` 概览(统计卡片、待完善、最近上传、浏览最多)、`/admin/upload` 上传向导、`/admin/templates` 模板表格(搜索、筛选、批量操作,`?status=draft` 预设筛选)、`/admin/templates/[id]` 编辑页(元数据 + 替换预览/封面 + 实时预览 + 删除)
+- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero 和「开始进入」)、`/explore` 内容区首页(两张入口卡片 + 精选模板)、`/sections` 功能区、`/sites` 行业(共用 `scope-page.tsx`)、`/t/[id]` 模板详情(草稿对访客 404,没解锁不下发提示词和源码)、`/login` 邮箱验证码登录/注册(`?next=` 只允许站内地址;`/admin/login` 跳到这里)、`/account` 我的账号(邀请链接、进度、免费次数、邮件开关、退出)、`/privacy` 隐私说明;布局 `layout.tsx` 读取当前用户传给 `SiteShell`
+- 后台路由(`src/app/(admin)/admin/`):`layout.tsx` 服务端守卫:未登录 `redirect("/login?next=/admin")`,已登录但不是站长 404(不能跳登录页,否则循环);`/admin/users` 用户与邀请(统计、用户表、导出同意接收邮件的 CSV);`/admin` 概览(统计卡片、待完善、最近上传、浏览最多)、`/admin/upload` 上传向导、`/admin/templates` 模板表格(搜索、筛选、批量操作,`?status=draft` 预设筛选)、`/admin/templates/[id]` 编辑页(元数据 + 替换预览/封面 + 实时预览 + 删除)
 - `SiteShell` 两种模式:落地页 `/` 背景清晰、无页脚、一屏高;其余页面为内容区,视频上叠 `backdrop-blur` 遮罩(淡入淡出)并显示页脚
 - 前台组件:`backdrop.tsx`(视频背景 + 可选虚化遮罩,前后台共用;先显示渐变/首帧图,空闲后才加载视频,手机和省流量模式不加载)、`site-shell.tsx`(顶栏、页脚,`useAdmin()` 取站长状态;站长按钮 Admin → `/admin`)、`gallery.tsx`(排序 + 分类胶囊 + 16:10 等大卡片网格,每次 24 张,滚到底部附近再加载下一批)、`template-detail.tsx`(标题 + `template-preview.tsx` 预览面板 + 提示词/源码/HTML 标签页;站长只有「设为精选」「在后台编辑」)、`ai-handoff.tsx`(交给 AI)
 - 后台组件(`src/components/admin/`):`ui.tsx`(Panel、Segmented、StatusBadge、Thumb、`requestJson`、`clientMessages()` 按 cookie 取文案)、`direct-upload.ts`(`uploadDirect()` 浏览器直传,带进度)、`sidebar.tsx`、`stat-card.tsx`、`drop-zone.tsx`(支持 `directory` 选整个文件夹)、`source-picker.tsx`(5 种来源:文件夹用 fflate 在浏览器打成 zip、zip、HTML 文件、粘贴 HTML 实时预览、截图/录屏;另有「暂不提供」)、`upload-wizard.tsx`(3 步向导 + 批量导入:多个 zip/html 各生成一个草稿)、`templates-table.tsx`、`template-editor.tsx`。删除用两步内联确认,不用 `confirm()`
@@ -25,7 +25,7 @@
 
 ## 存储
 
-- 数据库(`src/lib/db.ts`,postgres.js,`db/schema.sql`):表 `items` 每个模板一行——`meta` jsonb(`ItemSummary` 去掉 views/hasPrompt/hasSource/excerpt)、`prompt`、`source`、`views`、`bytes`(该条目文件总字节数,后台「存储占用」求和)、`created_at`;表 `login_failures` 存登录失败计数。列表查询不取提示词和源码全文(`hasPrompt/hasSource/excerpt` 在 SQL 里现算);`updateItem`/`updateItems` 用事务 + `for update`,只改目标行;浏览数 `update … views = views + 1`
+- 数据库(`src/lib/db.ts`,postgres.js,`db/schema.sql`):表 `items` 每个模板一行——`meta` jsonb(`ItemSummary` 去掉 views/hasPrompt/hasSource/excerpt)、`prompt`、`source`、`views`、`bytes`(该条目文件总字节数,后台「存储占用」求和)、`created_at`;表 `login_failures` 存验证码错误计数;`users`(`email` 规范化后唯一、`email_display`、`invite_code`、`invited_by`、`unlocked_at`、`free_item_id`、`marketing_opt_in`、`signup_ip`)、`login_codes`(验证码 HMAC 哈希,10 分钟,最多试 5 次)、`code_sends`(按 IP 限制发码次数)。列表查询不取提示词和源码全文(`hasPrompt/hasSource/excerpt` 在 SQL 里现算);`updateItem`/`updateItems` 用事务 + `for update`,只改目标行;浏览数 `update … views = views + 1`
 - 对象存储(`src/lib/blob.ts`,S3 SDK 指向 R2):对象键 `items/<id>/<相对路径>`,桶私有。相对路径命名(每次上传都带时间戳,替换时不覆盖线上旧文件;迁移来的旧数据是不带时间戳的 `index.html`/`source.zip`/`site/`/`media.<ext>`,照样能用、替换时照样删):html → `index-<时间>.html`;zip → `source-<时间>.zip` + 解压到 `site-<时间>/`;媒体 → `media-<时间>.<ext>`;封面 → `cover-<时间>.<ext>`(每次换封面都换文件名,可长期缓存;旧数据是 `cover.<ext>`,`isOwnCover()` 两种都认);3D 模型 → `model-<时间>.<ext>`(`VaultItem.model` / `modelName`,格式见 `mime.ts` 的 `MODEL_EXTS`,zip 原样保存不解压;替换预览不影响它)。详情页预览栏有「3D 模型」下载按钮,卡片显示「3D」徽章,构建包里附模型地址
 - 上传 = 浏览器直传(Vercel 函数单次请求上限 4.5MB):`components/admin/direct-upload.ts` 的 `uploadDirect()` → `POST /api/uploads` 用 `lib/upload-plan.ts` 的 `planUploads()` 算出路径并返回预签名 PUT 地址 → 浏览器 PUT 到 R2(zip 在浏览器里用 fflate 解压,逐个上传,并发 6)→ 把 `plan` 随 JSON 交给 `POST /api/items` / `PUT /api/items/[id]/files` → `store.ts` 的 `applyUploads()` 用 `checkPlan()` 重新校验、`HeadObject` 核对文件已传完、算出被替换的旧文件;路由写库成功后才调用 `removeStale()` 删除。上限:合计 100MB,zip 解压 300MB,单个 HTML 4MB(HTML 一律经函数返回)。`upload-plan.ts`、`zip-entry.ts` 只用相对导入,浏览器和服务器共用
 - 卡片有封面就显示封面图,没有才退回缩放 iframe(很重,一张卡就是一个完整网站)。封面用 `~/.claude/skills/site-to-template/scripts/make-cover.mjs <预览地址> <输出.webp>` 生成(固定 16:10):默认截首屏整屏 1440×900,导航 + 标题 + 主图一起出现,不单独裁照片(`--photo` 才只截一张图);卡片里的封面一律 `object-cover` 裁满 16:10
@@ -34,7 +34,9 @@
 
 ## 鉴权与安全
 
-- `src/lib/auth.ts`:单站长密码 + HMAC 签名 cookie(7 天);同 IP 连续失败 5 次锁 15 分钟(计数存在数据库 `login_failures`,无服务器环境不能用进程内存)
+- 用户系统(设计见 `docs/specs/2026-10-26-invite-unlock-design.md`):邮箱 + 6 位验证码登录,新邮箱验证即注册,没有密码。`src/lib/auth.ts`:会话 cookie `dv_session = <userId>.<过期>.<HMAC>`(30 天),`currentUser()`(React `cache`,一次请求只查一次库)、`isAdmin()`(邮箱在 `ADMIN_EMAILS` 里)、`canAccess(user, itemId)`、`normalizeEmail()`(Gmail 去点和 +后缀,其他域名去 +后缀);验证码错误同 IP 5 次锁 15 分钟(`login_failures`)。`src/lib/users.ts`:`requestCode`(同邮箱 60 秒冷却、同 IP 每小时 10 封、屏蔽临时邮箱)、`verifyCode`(同 IP 24 小时最多注册 3 个,站长邮箱除外;新账号带有效邀请码 → 邀请人 `unlocked_at`)、`spendFreeUnlock`(原子更新,只能一次)、后台统计。发信 `src/lib/mail.ts`(Gmail SMTP,开发环境没配就打印到日志)
+- 邀请与解锁:浏览公开;提示词、源码、HTML 标签页、交给 AI、下载要解锁(站长 / 邀请成功全部解锁 / 免费次数用在这个模板)。`/t/[id]` 服务端判断,没权限时去掉 `prompt`、`source` 再传给前端并显示 `unlock-card.tsx`;`/files` 对 `source*.zip`、`model*` 检查权限(403),缓存 `private`。邀请链接 `/?ref=<8 位码>`,`SiteShell` 写 cookie `dv_ref`(30 天),注册时也能手填。已知限制:单页 HTML 模板的预览文件本身公开
+- 用户相关 API:`POST /api/auth/code`、`POST /api/auth/verify`(`{ email, code, invite?, marketing? }`)、`POST /api/auth/logout`、`POST /api/unlock`(`{ itemId }`)、`PATCH /api/account`(`{ marketing }`)、`GET /api/admin/users-csv`(仅站长)
 - 需站长的 API:`POST /api/uploads`(申请直传地址)、`POST /api/uploads/abort`(新建失败时清理已传文件)、`POST /api/items`(JSON,支持 `status`、`htmlCode` 粘贴的 HTML、直传后的 `itemId` + `plan`)、`PATCH/DELETE /api/items/[id]`(PATCH 可改 `status`)、`PUT /api/items/[id]/files`(JSON:`plan` 替换预览文件 / 封面 / 3D 模型,`htmlCode`,`clearCover: true` 移除封面,`clearModel: true` 移除模型)、`POST /api/items/bulk`(`{ ids, action: delete | publish | draft | feature | unfeature }`);浏览计数走公开的 `POST /api/items/[id]/view`
 - `/files/<id>/<path>` 托管上传文件,HTML 带 `CSP: sandbox`,iframe 也加了 sandbox:上传的页面拿不到站长 cookie
 

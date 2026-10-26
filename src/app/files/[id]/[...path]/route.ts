@@ -1,3 +1,4 @@
+import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
 import { isOwnCover } from "@/lib/store";
@@ -16,16 +17,20 @@ function decode(segment: string) {
   }
 }
 
+/** 整站源码包和 3D 模型属于"拿走"的内容,要解锁才能下载;预览页面、站点资源、封面和媒体保持公开 */
+const LOCKED = /^(source(-[a-z0-9]+)?\.zip|model(-[a-z0-9]+)?\.[a-z0-9]+)$/i;
+
 /**
  * 缓存策略:
  * - HTML 每次都向服务器确认(ETag 没变就回 304,几乎不传数据),替换预览后立刻生效
- * - 封面和 3D 模型每次上传都换新文件名,可以缓存一年
+ * - 封面每次上传都换新文件名,可以缓存一年
+ * - 需要解锁的文件(源码包、3D 模型)只让浏览器缓存(private),不能让 CDN 缓存后发给没解锁的人
  * - 其他资源(站点里的图片、脚本、视频)缓存 1 小时,过期后再用 ETag 确认
  */
 function cacheControl(rel: string, isHtml: boolean) {
   if (isHtml) return "no-cache";
   if (isOwnCover(rel) && rel.startsWith("cover-")) return "public, max-age=31536000, immutable";
-  if (/^model-[a-z0-9]+\.[a-z0-9]+$/.test(rel)) return "public, max-age=31536000, immutable";
+  if (LOCKED.test(rel)) return "private, max-age=3600";
   return "public, max-age=3600, stale-while-revalidate=86400";
 }
 
@@ -37,6 +42,7 @@ export async function GET(req: Request, { params }: Ctx) {
   const { id, path: parts } = await params;
   let rel = safeRel(parts.map(decode).join("/"));
   if (!rel || !/^[a-zA-Z0-9_-]+$/.test(id)) return new Response("Not found", { status: 404 });
+  if (LOCKED.test(rel) && !canAccess(await currentUser(), id)) return new Response("Forbidden", { status: 403 });
 
   try {
     let head = await headObject(itemKey(id, rel));

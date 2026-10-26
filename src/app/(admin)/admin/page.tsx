@@ -45,7 +45,7 @@ export default async function AdminOverview() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         <StatCard label={t.total} value={items.length} hint={t.publishedCount(items.length - drafts)} icon={LayoutList} />
         <StatCard label={m.scope.section} value={sections} icon={PanelsTopLeft} />
         <StatCard label={m.scope.site} value={items.length - sections} icon={LayoutTemplate} />
@@ -97,7 +97,7 @@ export default async function AdminOverview() {
           {top.length === 0 ? (
             <Empty icon={TrendingUp} text={t.noViews} />
           ) : (
-            <ul className="grid gap-x-8 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
               {top.map((item, i) => (
                 <Row key={item.id} item={item} rank={i + 1} locale={locale} scopeLabel={m.scope}>
                   <span className="shrink-0 text-sm text-white/70">{t.viewCount(formatCount(item.views, locale))}</span>

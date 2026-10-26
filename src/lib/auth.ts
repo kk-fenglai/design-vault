@@ -1,10 +1,12 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { sql } from "./db";
 
-// 单站长鉴权:密码来自 ADMIN_PASSWORD,会话为 HMAC 签名的 cookie,不落库
+// 用户登录:邮箱验证码,会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
+// ADMIN_EMAILS 里的邮箱就是站长(逗号分隔,按规范化后的邮箱比较)
 const COOKIE = "dv_session";
-const MAX_AGE = 7 * 24 * 60 * 60;
+const MAX_AGE = 30 * 24 * 60 * 60;
 const MAX_FAILS = 5;
 const LOCK_MS = 15 * 60 * 1000;
 
@@ -14,26 +16,43 @@ function secret() {
   return value;
 }
 
-function sign(payload: string) {
+export function sign(payload: string) {
   return createHmac("sha256", secret()).update(payload).digest("base64url");
 }
 
-function safeEqual(a: string, b: string) {
+export function safeEqual(a: string, b: string) {
   const ab = Buffer.from(a);
   const bb = Buffer.from(b);
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }
 
-export function checkPassword(input: string) {
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) throw new Error("缺少环境变量 ADMIN_PASSWORD");
-  return safeEqual(input, expected);
+/**
+ * 规范化邮箱,防止用别名重复注册:小写;Gmail 去掉点和 +后缀;其他域名去掉 +后缀。
+ * 不合法返回 null
+ */
+export function normalizeEmail(input: string) {
+  const email = input.trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return null;
+  let [local, domain] = email.split("@");
+  local = local.split("+")[0];
+  if (domain === "gmail.com" || domain === "googlemail.com") {
+    local = local.replaceAll(".", "");
+    domain = "gmail.com";
+  }
+  return local ? `${local}@${domain}` : null;
 }
 
-export async function startSession() {
+export function adminEmails() {
+  return (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((e) => normalizeEmail(e))
+    .filter((e): e is string => Boolean(e));
+}
+
+export async function startSession(userId: string) {
   const expires = Date.now() + MAX_AGE * 1000;
-  const token = `${expires}.${sign(String(expires))}`;
-  (await cookies()).set(COOKIE, token, {
+  const payload = `${userId}.${expires}`;
+  (await cookies()).set(COOKIE, `${payload}.${sign(payload)}`, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
@@ -46,14 +65,50 @@ export async function endSession() {
   (await cookies()).delete(COOKIE);
 }
 
-export async function isAdmin() {
-  const token = (await cookies()).get(COOKIE)?.value;
-  if (!token || !process.env.SESSION_SECRET) return false;
-  const [expires, signature] = token.split(".");
-  return Number(expires) > Date.now() && safeEqual(signature ?? "", sign(expires));
+export interface SessionUser {
+  id: string;
+  email: string;
+  isAdmin: boolean;
+  /** 邀请成功,已全部解锁 */
+  unlockedAll: boolean;
+  /** 用免费次数解锁的模板 */
+  freeItemId: string | null;
+  inviteCode: string;
+  marketingOptIn: boolean;
 }
 
-// 登录失败计数(存数据库:无服务器环境下每次请求可能是不同的进程)
+/** 当前登录用户;同一次请求里只查一次数据库 */
+export const currentUser = cache(async (): Promise<SessionUser | null> => {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token || !process.env.SESSION_SECRET) return null;
+  const [id, expires, signature] = token.split(".");
+  if (!id || !(Number(expires) > Date.now()) || !safeEqual(signature ?? "", sign(`${id}.${expires}`))) return null;
+
+  const [row] = await sql<{ email: string; email_display: string; unlocked_at: Date | null; free_item_id: string | null; invite_code: string; marketing_opt_in: boolean }[]>`
+    select email, email_display, unlocked_at, free_item_id, invite_code, marketing_opt_in from users where id = ${id}`;
+  if (!row) return null;
+  const isAdmin = adminEmails().includes(row.email);
+  return {
+    id,
+    email: row.email_display,
+    isAdmin,
+    unlockedAll: isAdmin || Boolean(row.unlocked_at),
+    freeItemId: row.free_item_id,
+    inviteCode: row.invite_code,
+    marketingOptIn: row.marketing_opt_in,
+  };
+});
+
+export async function isAdmin() {
+  return Boolean((await currentUser())?.isAdmin);
+}
+
+/** 能不能拿走这个模板的提示词、源码和下载 */
+export function canAccess(user: SessionUser | null, itemId: string) {
+  return Boolean(user && (user.unlockedAll || user.freeItemId === itemId));
+}
+
+// 验证码校验失败计数(存数据库:无服务器环境下每次请求可能是不同的进程)
 export async function isLocked(ip: string) {
   const [row] = await sql<{ locked: boolean }[]>`
     select locked_until is not null and locked_until > now() as locked from login_failures where ip = ${ip}`;

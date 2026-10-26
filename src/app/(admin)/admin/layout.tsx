@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { Backdrop } from "@/components/backdrop";
 import { LocaleProvider } from "@/components/locale";
-import { isAdmin } from "@/lib/auth";
+import { currentUser } from "@/lib/auth";
 import { getLocale, getMessages } from "@/lib/locale";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,9 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { default: t.metaTitle, template: `%s · ${t.metaTitle}` }, robots: { index: false } };
 }
 
-// 登录页在 (site)/admin/login,不经过这个布局,不会循环跳转
+// 登录页 /login 在 (site) 组里,不经过这个布局;已登录但不是站长的用户看到 404,不跳登录页(否则会循环)
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  if (!(await isAdmin())) redirect("/admin/login");
+  const user = await currentUser();
+  if (!user) redirect("/login?next=/admin");
+  if (!user.isAdmin) notFound();
   const locale = await getLocale();
 
   return (

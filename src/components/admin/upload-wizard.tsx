@@ -39,7 +39,7 @@ export function UploadWizard() {
 function Steps({ current, onJump }: { current: number; onJump: (i: number) => void }) {
   const steps = useT().t.admin.upload.steps;
   return (
-    <ol className="flex flex-wrap items-center gap-2 text-sm">
+    <ol className="flex flex-wrap items-center gap-1 text-xs sm:gap-2 sm:text-sm">
       {steps.map((label, i) => {
         const done = i < current;
         const active = i === current;
@@ -49,7 +49,7 @@ function Steps({ current, onJump }: { current: number; onJump: (i: number) => vo
               type="button"
               disabled={!done}
               onClick={() => onJump(i)}
-              className={`flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors ${
+              className={`flex items-center gap-1.5 rounded-full px-2 py-1.5 transition-colors sm:gap-2 sm:px-3 ${
                 active ? "bg-white/15 text-white" : done ? "text-white/80 hover:bg-white/10" : "text-white/40"
               }`}
             >
@@ -62,7 +62,7 @@ function Steps({ current, onJump }: { current: number; onJump: (i: number) => vo
               </span>
               {label}
             </button>
-            {i < steps.length - 1 && <span className="h-px w-6 bg-white/15" />}
+            {i < steps.length - 1 && <span className="h-px w-2 bg-white/15 sm:w-6" />}
           </li>
         );
       })}

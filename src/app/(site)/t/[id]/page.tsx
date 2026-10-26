@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TemplateDetail } from "@/components/template-detail";
-import { isAdmin } from "@/lib/auth";
+import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { getItem } from "@/lib/store";
@@ -35,5 +35,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TemplatePage({ params }: Props) {
   const item = await visibleItem((await params).id);
   if (!item) notFound();
-  return <TemplateDetail item={item} />;
+  const user = await currentUser();
+  if (canAccess(user, item.id)) return <TemplateDetail item={item} freeUnlocked={!user!.unlockedAll} />;
+
+  // 没解锁:提示词和源码不发给浏览器,只告诉前端有哪些内容
+  const { prompt, source, ...rest } = item;
+  return (
+    <TemplateDetail
+      item={rest}
+      lock={{
+        hasPrompt: Boolean(prompt),
+        hasSource: Boolean(source),
+        loggedIn: Boolean(user),
+        freeItemId: user?.freeItemId ?? null,
+        inviteCode: user?.inviteCode ?? null,
+      }}
+    />
+  );
 }

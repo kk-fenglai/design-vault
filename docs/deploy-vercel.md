@@ -25,7 +25,14 @@
 | `S3_REGION` | R2 填 `auto` |
 | `S3_BUCKET` | 桶名 |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | R2 账号 API 令牌(Object Read & Write,只授权上面两个桶) |
-| `ADMIN_PASSWORD` / `SESSION_SECRET` | 后台密码和会话签名密钥 |
+| `SESSION_SECRET` | 会话 cookie 和验证码哈希的签名密钥 |
+| `ADMIN_EMAILS` | 站长邮箱(逗号分隔);用这些邮箱以验证码登录就是站长 |
+| `SMTP_USER` / `SMTP_PASS` | 发验证码的 Gmail 地址和它的「应用专用密码」(Google 账号 → 安全性 → 两步验证 → 应用专用密码);正式环境必填,没配好站长也收不到验证码、进不了后台 |
+| `MAIL_FROM` | 可选,发件人显示,默认 `Design Vault <SMTP_USER>`;`SMTP_HOST` / `SMTP_PORT` 可选,默认 Gmail 的 `smtp.gmail.com:465` |
+
+- 本地开发没配 `SMTP_*` 时,验证码打印在开发服务器的日志里(`[mail] 验证码 …`)
+- Gmail 每天大约能发 500 封;以后有了自己的域名可以换 Resend,只改 `src/lib/mail.ts`
+- 旧的 `ADMIN_PASSWORD` 已不再使用,上线新版本后可以从 Vercel 删掉
 
 - 本地开发:`.env.local`(连 `dev` 分支 + 开发桶)
 - 正式环境的值留底在 `.env.production.local`(不提交、不上传);Vercel 上 Production 用正式库和正式桶,Preview 用 `dev` 分支和开发桶

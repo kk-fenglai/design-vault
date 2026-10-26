@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Download, Pencil, Star } from "lucide-react";
+import { Check, ChevronRight, Download, Pencil, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { categoryLabel, itemText } from "@/lib/i18n";
@@ -10,10 +10,12 @@ import { CopyButton } from "./item-card";
 import { useT } from "./locale";
 import { useAdmin } from "./site-shell";
 import { TemplatePreview } from "./template-preview";
+import { type Lock, UnlockCard } from "./unlock-card";
 
 type Tab = "prompt" | "source" | "html";
 
-export function TemplateDetail({ item: initial }: { item: VaultItem }) {
+/** lock 存在表示没解锁:服务端已去掉提示词和源码,这里显示解锁卡片并隐藏下载 */
+export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: VaultItem; lock?: Lock; freeUnlocked?: boolean }) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
   const [item, setItem] = useState(initial);
@@ -34,7 +36,9 @@ export function TemplateDetail({ item: initial }: { item: VaultItem }) {
     ...(item.source ? [{ key: "source" as const, label: t.detail.tabSource(item.source.lang) }] : []),
     ...(item.kind === "html" || item.kind === "site" ? [{ key: "html" as const, label: "HTML" }] : []),
   ];
-  const [tab, setTab] = useState<Tab | undefined>(tabs[0]?.key);
+  const [picked, setTab] = useState<Tab | undefined>(lock ? undefined : tabs[0]?.key);
+  // 解锁后 router.refresh() 才带来提示词和源码,这时还没选过标签,默认第一个(提示词)
+  const tab = tabs.some((t) => t.key === picked) ? picked : tabs[0]?.key;
 
   async function toggleFeatured() {
     const res = await fetch(`/api/items/${item.id}`, {
@@ -89,15 +93,26 @@ export function TemplateDetail({ item: initial }: { item: VaultItem }) {
       </header>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
-        <TemplatePreview item={item} />
+        <TemplatePreview item={item} locked={Boolean(lock)} />
 
-        {/* 交给 AI */}
+        {/* 交给 AI;没解锁时换成解锁卡片 */}
         <aside className="space-y-6">
-          <AiHandoff item={item} />
+          {lock ? (
+            <UnlockCard itemId={item.id} lock={lock} />
+          ) : (
+            <>
+              <AiHandoff item={item} />
+              {freeUnlocked && (
+                <p className="flex items-center gap-1.5 px-2 text-xs text-emerald-300">
+                  <Check className="size-3.5" /> {t.unlock.unlockedFree}
+                </p>
+              )}
+            </>
+          )}
         </aside>
       </div>
 
-      {tab && (
+      {tab && !lock && (
         <section className="liquid-glass glass-dark mt-6 rounded-3xl p-4 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center gap-3">
             <div className="flex rounded-full border border-white/10 p-1">

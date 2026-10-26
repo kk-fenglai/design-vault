@@ -1,0 +1,159 @@
+"use client";
+
+import { Check, Copy, Gift, LayoutDashboard, LogOut, Unlock, Users } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useT } from "./locale";
+
+const panel = "liquid-glass glass-dark rounded-3xl p-5 sm:p-6";
+const label = "text-xs uppercase tracking-wider text-white/50";
+
+export function AccountPanel({
+  email,
+  isAdmin,
+  unlockedAll,
+  inviteCode,
+  invited,
+  freeItem,
+  marketing: initialMarketing,
+}: {
+  email: string;
+  isAdmin: boolean;
+  unlockedAll: boolean;
+  inviteCode: string;
+  invited: number;
+  freeItem: { id: string; title: string } | null;
+  marketing: boolean;
+}) {
+  const { t } = useT();
+  const router = useRouter();
+  const [link, setLink] = useState(`/?ref=${inviteCode}`);
+  const [copied, setCopied] = useState(false);
+  const [marketing, setMarketing] = useState(initialMarketing);
+  const [saved, setSaved] = useState(false);
+
+  // 完整地址要等到浏览器里才知道域名
+  useEffect(() => setLink(`${window.location.origin}/?ref=${inviteCode}`), [inviteCode]);
+
+  function copy() {
+    navigator.clipboard.writeText(link).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  }
+
+  async function toggleMarketing(value: boolean) {
+    setMarketing(value);
+    setSaved(false);
+    const res = await fetch("/api/account", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ marketing: value }),
+    }).catch(() => null);
+    if (res?.ok) setSaved(true);
+    else setMarketing(!value);
+  }
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/");
+    router.refresh();
+  }
+
+  return (
+    <div className="mx-auto mt-8 w-full max-w-2xl animate-fade-up space-y-4">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.account.title}</h1>
+          <p className="mt-1 truncate text-sm text-white/60">{email}</p>
+        </div>
+        <div className="flex gap-2">
+          {isAdmin && (
+            <Link href="/admin" className="flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-medium text-black hover:opacity-90">
+              <LayoutDashboard className="size-4" /> {t.account.admin}
+            </Link>
+          )}
+          <button type="button" onClick={logout} className="flex h-9 items-center gap-1.5 rounded-full border border-white/15 px-4 text-sm text-white hover:bg-white/10">
+            <LogOut className="size-4" /> {t.account.logout}
+          </button>
+        </div>
+      </header>
+
+      <section className={panel}>
+        <p className={label}>{t.account.status}</p>
+        <p className="mt-2 flex items-center gap-2 text-lg font-medium text-white">
+          <Unlock className={`size-5 ${unlockedAll ? "text-emerald-300" : "text-white/50"}`} />
+          {unlockedAll ? t.account.statusAll : freeItem ? t.account.statusFree : t.account.statusNone}
+        </p>
+      </section>
+
+      {!isAdmin && (
+        <section className={panel}>
+          <h2 className="flex items-center gap-2 text-base font-medium text-white">
+            <Users className="size-4" /> {t.account.inviteTitle}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-white/60">{t.account.inviteBody}</p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <input
+              readOnly
+              value={link}
+              onFocus={(e) => e.target.select()}
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-xs text-white/80 outline-none"
+            />
+            <button
+              type="button"
+              onClick={copy}
+              className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black hover:opacity-90"
+            >
+              {copied ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
+              {copied ? t.unlock.copied : t.unlock.copyLink}
+            </button>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-white/70">
+            <span>
+              {t.account.inviteCode}: <span className="font-mono tracking-widest text-white">{inviteCode}</span>
+            </span>
+            <span>{t.account.invited(invited)}</span>
+          </div>
+        </section>
+      )}
+
+      {!unlockedAll && (
+        <section className={panel}>
+          <h2 className="flex items-center gap-2 text-base font-medium text-white">
+            <Gift className="size-4" /> {t.account.freeTitle}
+          </h2>
+          <p className="mt-1 text-sm text-white/70">
+            {freeItem ? (
+              <>
+                {t.account.freeUsed}{" "}
+                <Link href={`/t/${freeItem.id}`} className="text-white underline">
+                  {freeItem.title}
+                </Link>
+              </>
+            ) : (
+              t.account.freeUnused
+            )}
+          </p>
+        </section>
+      )}
+
+      <section className={panel}>
+        <label className="flex cursor-pointer items-center justify-between gap-4 text-sm text-white">
+          {t.account.marketing}
+          <input
+            type="checkbox"
+            checked={marketing}
+            onChange={(e) => toggleMarketing(e.target.checked)}
+            className="size-4 shrink-0 accent-white"
+          />
+        </label>
+        {saved && <p className="mt-2 text-xs text-emerald-300">{t.account.saved}</p>}
+        <Link href="/privacy" className="mt-3 inline-block text-xs text-white/50 underline hover:text-white">
+          {t.login.privacy}
+        </Link>
+      </section>
+    </div>
+  );
+}

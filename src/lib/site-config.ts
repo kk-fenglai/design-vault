@@ -47,7 +47,10 @@ export const siteConfig = {
     },
     {
       title: { zh: "关于", en: "About" },
-      links: [{ label: { zh: "站长登录", en: "Admin login" }, href: "/admin/login" }],
+      links: [
+        { label: { zh: "我的账号", en: "My account" }, href: "/account" },
+        { label: { zh: "隐私说明", en: "Privacy" }, href: "/privacy" },
+      ],
     },
   ] as { title: Text; links: { label: Text; href: string }[] }[],
   /** 社交链接;href 留空的不显示 */

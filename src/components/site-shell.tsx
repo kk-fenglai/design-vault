@@ -1,9 +1,9 @@
 "use client";
 
-import { Github, Instagram, LayoutDashboard, LogOut, Search, Twitter, Youtube } from "lucide-react";
+import { Github, Instagram, LayoutDashboard, Search, Twitter, UserRound, Youtube } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { Backdrop } from "./backdrop";
@@ -17,10 +17,19 @@ const AdminContext = createContext<{ isAdmin: boolean }>({ isAdmin: false });
 /** 子页面拿到站长状态 */
 export const useAdmin = () => useContext(AdminContext);
 
-export function SiteShell({ isAdmin, children }: { isAdmin: boolean; children: React.ReactNode }) {
+export function SiteShell({ user, children }: { user: { isAdmin: boolean } | null; children: React.ReactNode }) {
   // 首页是纯落地页:背景清晰、没有页脚;其余页面是内容区:背景虚化压暗
   const isLanding = usePathname() === "/";
   const [searchOpen, setSearchOpen] = useState(false);
+  const isAdmin = Boolean(user?.isAdmin);
+
+  // 通过邀请链接(?ref=邀请码)进来的访客:记下邀请码 30 天,注册时算给邀请人
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref")?.toUpperCase();
+    if (!user && ref && /^[A-Z0-9]{8}$/.test(ref)) {
+      document.cookie = `dv_ref=${ref}; max-age=${30 * 24 * 60 * 60}; path=/; samesite=lax`;
+    }
+  }, [user]);
 
   // Ctrl/⌘ + K 打开搜索
   useEffect(() => {
@@ -43,7 +52,7 @@ export function SiteShell({ isAdmin, children }: { isAdmin: boolean; children: R
 
         {/* 手机上顶栏下方多一行导航胶囊,需要更多顶部留白 */}
         <div className="relative z-10 flex w-full max-w-7xl flex-1 flex-col px-4 pb-6 pt-30 sm:px-6 md:pt-18">
-          <Navbar isAdmin={isAdmin} onSearch={() => setSearchOpen(true)} />
+          <Navbar loggedIn={Boolean(user)} isAdmin={isAdmin} onSearch={() => setSearchOpen(true)} />
           {children}
           {/* 页脚始终压在底部;落地页不显示 */}
           {!isLanding && (
@@ -86,21 +95,15 @@ const NAV = [
   { href: "/sites", label: "Industries", title: "sites" },
 ] as const;
 
-function Navbar({ isAdmin, onSearch }: { isAdmin: boolean; onSearch: () => void }) {
+function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: boolean; onSearch: () => void }) {
   const pathname = usePathname();
-  const router = useRouter();
   const { t } = useT();
-
-  async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.refresh();
-  }
 
   return (
     // main 的 overflow-x-hidden 会让 sticky 失效,所以顶栏用 fixed;
     // .liquid-glass 自带 position: relative 且优先级高于 Tailwind 工具类,fixed 只能放在外层
     <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-[calc(80rem-3rem)] sm:inset-x-6">
-      <div className="liquid-glass flex h-14 items-center gap-8 rounded-full pl-5 pr-2">
+      <div className="liquid-glass flex h-14 items-center gap-3 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
         <Logo />
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
@@ -116,7 +119,7 @@ function Navbar({ isAdmin, onSearch }: { isAdmin: boolean; onSearch: () => void 
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <LanguageSwitch />
           <button
             type="button"
@@ -127,31 +130,34 @@ function Navbar({ isAdmin, onSearch }: { isAdmin: boolean; onSearch: () => void 
             <Search className="size-5" />
             <kbd className="hidden rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[11px] lg:inline">Ctrl K</kbd>
           </button>
-          {isAdmin ? (
+          {loggedIn ? (
             <>
-              <button
-                type="button"
-                onClick={logout}
-                aria-label={t.nav.logout}
-                title={t.nav.logout}
-                className="rounded-full p-2 text-white/60 transition-colors hover:text-white"
-              >
-                <LogOut className="size-5" />
-              </button>
+              {/* 退出登录在「我的账号」页 */}
               <Link
-                href="/admin"
-                className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
+                href="/account"
+                aria-label={t.nav.account}
+                title={t.nav.account}
+                className={`rounded-full p-2 transition-colors hover:text-white ${pathname === "/account" ? "text-white" : "text-white/60"}`}
               >
-                <LayoutDashboard className="size-4" /> Admin
+                <UserRound className="size-5" />
               </Link>
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  aria-label="Admin"
+                  className="flex items-center gap-1.5 rounded-full bg-white p-2.5 text-sm font-medium text-black transition-opacity hover:opacity-90 sm:px-4 sm:py-2"
+                >
+                  {/* 手机上只显示图标 */}
+                  <LayoutDashboard className="size-4" /> <span className="hidden sm:inline">Admin</span>
+                </Link>
+              )}
             </>
           ) : (
-            // 手机上下方导航胶囊已有 Explore,这里隐藏,给语言切换腾位置
             <Link
-              href="/explore"
-              className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90 sm:block"
+              href={`/login?next=${encodeURIComponent(pathname)}`}
+              className="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
             >
-              Explore
+              {t.nav.signIn}
             </Link>
           )}
         </div>

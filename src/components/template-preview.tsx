@@ -23,10 +23,13 @@ export function TemplatePreview({
   item,
   version,
   maxHeight = "calc(100dvh - 200px)",
+  locked = false,
 }: {
   item: VaultItem;
   version?: number;
   maxHeight?: string;
+  /** 没解锁:隐藏下载和 3D 模型按钮 */
+  locked?: boolean;
 }) {
   const { t } = useT();
   const [device, setDevice] = useState<(typeof DEVICES)[number]>(DEVICES[0]);
@@ -36,7 +39,7 @@ export function TemplatePreview({
 
   return (
     <section className="liquid-glass glass-dark min-w-0 rounded-3xl p-3 sm:p-4">
-      {(pageUrl || item.file || item.model) && (
+      {(pageUrl || (!locked && (item.file || item.model))) && (
         <div className="mb-3 flex items-center gap-2">
           {pageUrl && (
             <div className="flex rounded-full border border-white/10 p-1">
@@ -61,12 +64,12 @@ export function TemplatePreview({
                 <ExternalLink className="size-4" /> {t.preview.newWindow}
               </a>
             )}
-            {item.file && (
+            {!locked && item.file && (
               <a href={fileUrl(item.id, item.file)} download className={action}>
                 <Download className="size-4" /> {t.preview.download}
               </a>
             )}
-            {item.model && (
+            {!locked && item.model && (
               <a href={fileUrl(item.id, item.model)} download={item.modelName ?? true} title={item.modelName} className={action}>
                 <Box className="size-4" /> {t.preview.model}
               </a>
