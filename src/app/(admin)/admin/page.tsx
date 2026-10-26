@@ -1,5 +1,6 @@
 import { AlertCircle, Clock, Eye, FileEdit, HardDrive, LayoutList, LayoutTemplate, PanelsTopLeft, Plus, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { StatCard } from "@/components/admin/stat-card";
 import { PageHeader, Panel, StatusBadge, Thumb } from "@/components/admin/ui";
@@ -10,6 +11,7 @@ import { listItems, storageUsage } from "@/lib/store";
 import type { ItemSummary } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await requireAdmin();
   return { title: (await getMessages()).admin.nav.overview };
 }
 
@@ -23,6 +25,7 @@ function missingOf(item: ItemSummary, parts: Messages["admin"]["parts"]) {
 }
 
 export default async function AdminOverview() {
+  await requireAdmin();
   const [items, bytes, locale] = await Promise.all([listItems({ includeDrafts: true }), storageUsage(), getLocale()]);
   const m = messages[locale];
   const t = m.admin.overview;

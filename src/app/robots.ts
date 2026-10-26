@@ -21,7 +21,8 @@ const AI_BOTS = [
   "Baiduspider",
 ];
 
-const DISALLOW = ["/admin", "/api/"];
+// 不列出 /admin:robots.txt 是公开的,写上等于告诉别人后台在哪;后台对非站长一律 404,本来也抓不到
+const DISALLOW = ["/api/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {

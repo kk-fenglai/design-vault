@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TemplateEditor } from "@/components/admin/template-editor";
@@ -10,11 +11,13 @@ import { getItem } from "@/lib/store";
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await requireAdmin();
   const [item, m, locale] = await Promise.all([getItem((await params).id), getMessages(), getLocale()]);
   return { title: item ? m.admin.editor.metaTitle(itemText(item, locale).title) : m.admin.editor.metaFallback };
 }
 
 export default async function EditTemplatePage({ params }: Props) {
+  await requireAdmin();
   const item = await getItem((await params).id);
   if (!item) notFound();
   const t = (await getMessages()).admin.editor;

@@ -2,16 +2,18 @@ import { Download, Mail, Percent, Unlock, UserPlus, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { StatCard } from "@/components/admin/stat-card";
 import { PageHeader, Panel } from "@/components/admin/ui";
-import { adminEmail, normalizeEmail } from "@/lib/auth";
+import { adminEmail, normalizeEmail, requireAdmin } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { getMessages } from "@/lib/locale";
 import { listUsers, userStats } from "@/lib/users";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await requireAdmin();
   return { title: (await getMessages()).admin.nav.users };
 }
 
 export default async function UsersPage() {
+  await requireAdmin();
   const [users, stats, m] = await Promise.all([listUsers(), userStats(), getMessages()]);
   const t = m.admin.users;
   const admin = adminEmail();

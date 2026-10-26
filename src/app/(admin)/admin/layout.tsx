@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { Backdrop } from "@/components/backdrop";
 import { LocaleProvider } from "@/components/locale";
-import { currentUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getLocale, getMessages } from "@/lib/locale";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await requireAdmin();
   const t = (await getMessages()).admin;
   return { title: { default: t.metaTitle, template: `%s · ${t.metaTitle}` }, robots: { index: false } };
 }
 
-// 登录页 /login 在 (site) 组里,不经过这个布局;已登录但不是站长的用户看到 404,不跳登录页(否则会循环)
+// 不是站长一律 404(包括没登录):不跳登录页,访客无从知道这里有后台。站长在 /login 登录后会自动进入 /admin。
+// 每个后台页面和它的 generateMetadata 也都要先 requireAdmin()(见 lib/auth.ts)
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const user = await currentUser();
-  if (!user) redirect("/login?next=/admin");
-  if (!user.isAdmin) notFound();
+  await requireAdmin();
   const locale = await getLocale();
 
   return (

@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { sql } from "./db";
 
@@ -87,8 +88,14 @@ export interface SessionUser {
 }
 
 /** 当前登录用户;同一次请求里只查一次数据库 */
-export const currentUser = cache(async (): Promise<SessionUser | null> => {
-  const token = (await cookies()).get(COOKIE)?.value;
+export const currentUser = cache(async () => userFromToken((await cookies()).get(COOKIE)?.value));
+
+/** proxy.ts 用:请求进路由之前判断是不是站长(那里拿不到 next/headers 的 cookies()) */
+export async function isAdminRequest(req: { cookies: { get(name: string): { value: string } | undefined } }) {
+  return Boolean((await userFromToken(req.cookies.get(COOKIE)?.value))?.isAdmin);
+}
+
+async function userFromToken(token: string | undefined): Promise<SessionUser | null> {
   if (!token || !process.env.SESSION_SECRET) return null;
   const [id, expires, signature] = token.split(".");
   if (!id || !(Number(expires) > Date.now()) || !safeEqual(signature ?? "", sign(`${id}.${expires}`))) return null;
@@ -108,10 +115,18 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
     marketingOptIn: row.marketing_opt_in,
     hasPassword: row.has_password,
   };
-});
+}
 
 export async function isAdmin() {
   return Boolean((await currentUser())?.isAdmin);
+}
+
+/**
+ * 后台页面和它们的 generateMetadata 第一行都要调用:不是站长直接 404。
+ * 只在 layout 里判断不够——Next 会同时渲染 layout 和 page,page 的输出(数据、标题)会混进返回给访客的内容
+ */
+export async function requireAdmin() {
+  if (!(await isAdmin())) notFound();
 }
 
 /** 能不能拿走这个模板的提示词、源码和下载 */

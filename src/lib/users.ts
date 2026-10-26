@@ -48,7 +48,6 @@ function parseEmail(input: unknown) {
 /** 发送登录验证码 */
 export async function requestCode(input: unknown, ip: string, locale: Locale) {
   const { email, display } = parseEmail(input);
-  if (email === adminEmail()) throw new AuthError("useAdminPassword");
   if (DISPOSABLE.has(email.split("@")[1])) throw new AuthError("disposableEmail");
 
   const [recent] = await sql`select 1 from login_codes where email = ${email}
@@ -57,6 +56,12 @@ export async function requestCode(input: unknown, ip: string, locale: Locale) {
   const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from code_sends
     where ip = ${ip} and created_at > now() - interval '1 hour'`;
   if (count >= CODES_PER_IP_HOUR) throw new AuthError("tooManyCodes");
+
+  // 站长只用密码登录:看起来和发码成功一样,但不存也不发,别人无法借此认出站长邮箱
+  if (email === adminEmail()) {
+    await sql`insert into code_sends (ip) values (${ip})`;
+    return;
+  }
 
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   await sql`insert into login_codes (email, code_hash, ip, attempts, expires_at, created_at)
@@ -87,8 +92,8 @@ export async function verifyCode(
   { invite, inviteFromCookie, marketing, password }: { invite?: string; inviteFromCookie?: string; marketing: boolean; password?: unknown },
 ) {
   const { email, display } = parseEmail(input);
-  // 站长只能用密码登录(配置之前留下的验证码也不认)
-  if (email === adminEmail()) throw new AuthError("useAdminPassword");
+  // 站长只能用密码登录(配置之前留下的验证码也不认);提示和验证码失效一样,不透露这是站长邮箱
+  if (email === adminEmail()) throw new AuthError("codeExpired");
   // 密码不合格要在用掉验证码之前提示
   if (password !== undefined && !validPassword(password)) throw new AuthError("passwordTooShort");
 
@@ -143,9 +148,13 @@ export async function verifyCode(
 export async function passwordLogin(input: unknown, password: unknown, ip: string) {
   const email = typeof input === "string" ? normalizeEmail(input) : null;
   if (!email || typeof password !== "string") return null;
-  if (email === adminEmail()) return checkAdminLogin(email, password) ? { id: await adminUserId(ip), isAdmin: true } : null;
 
+  // 站长和普通用户走一样的步骤(查一次库 + 算一遍哈希),响应时间相同,不让人从快慢认出站长邮箱
   const [row] = await sql<{ id: string; password_hash: string | null }[]>`select id, password_hash from users where email = ${email}`;
+  if (email === adminEmail()) {
+    await verifyPassword(password, null);
+    return checkAdminLogin(email, password) ? { id: await adminUserId(ip), isAdmin: true } : null;
+  }
   if (!(await verifyPassword(password, row?.password_hash ?? null))) return null;
   await sql`update users set last_login_at = now() where id = ${row.id}`;
   return { id: row.id, isAdmin: false };
