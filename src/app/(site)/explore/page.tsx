@@ -24,9 +24,10 @@ const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb"
 export default async function ExplorePage() {
   const [items, locale] = await Promise.all([listItems(), getLocale()]);
   const { explore: t, scope: scopeLabel, faq, nav } = messages[locale];
-  const featured = items
-    .filter((i) => i.featured)
-    .concat(items.filter((i) => !i.featured))
+  // 下方只放最新的行业整站模板(先在上面两张卡片里选功能区还是行业)
+  const latestSites = items
+    .filter((i) => i.scope === "site")
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 8)
     .map(summarize);
 
@@ -74,8 +75,8 @@ export default async function ExplorePage() {
       </section>
 
       <section className="mt-16">
-        <h2 className="mb-6 text-sm uppercase tracking-widest text-white/60">{t.featured}</h2>
-        <Gallery items={featured} emptyHint={t.empty} />
+        <h2 className="mb-6 text-sm uppercase tracking-widest text-white/60">{t.latestSites}</h2>
+        <Gallery items={latestSites} sortable={false} emptyHint={t.empty} />
       </section>
 
       {/* FAQ:服务端渲染的问答,给搜索引擎和 AI 直接引用(同时输出 FAQPage 结构化数据) */}

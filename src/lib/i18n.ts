@@ -31,7 +31,7 @@ const zh = {
     siteBlurb: "电商、AI、SaaS、作品集……各行业成熟的整站模板,一次拿到完整页面。",
     count: (n: number) => `${n} 个模板`,
     browse: "进入浏览",
-    featured: "精选与最新",
+    latestSites: "最新行业模板",
     empty: "模板库还是空的",
   },
   scopePage: {
@@ -520,7 +520,7 @@ const en: Messages = {
     siteBlurb: "E-commerce, AI, SaaS, portfolios… complete website templates from every industry, a full page in one go.",
     count: (n: number) => `${n} ${n === 1 ? "template" : "templates"}`,
     browse: "Browse",
-    featured: "Featured & latest",
+    latestSites: "Latest industry sites",
     empty: "The library is still empty",
   },
   scopePage: {

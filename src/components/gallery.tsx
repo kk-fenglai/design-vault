@@ -35,14 +35,17 @@ export function Gallery({
   categories,
   initialCategory = ALL,
   emptyHint,
+  sortable = true,
 }: {
   items: ItemSummary[];
   categories?: readonly string[];
   initialCategory?: string;
   emptyHint?: string;
+  /** false:不显示排序按钮,固定按上传时间从新到旧 */
+  sortable?: boolean;
 }) {
   const { locale, t } = useT();
-  const [sort, setSort] = useState<Sort>("featured");
+  const [sort, setSort] = useState<Sort>(sortable ? "featured" : "recent");
   const [category, setCategory] = useState(initialCategory);
   const scroller = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -73,14 +76,16 @@ export function Gallery({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-3 md:flex-nowrap md:gap-6">
-        <div className="liquid-glass inline-flex shrink-0 items-center rounded-full p-1">
-          {SORTS.map((s) => (
-            <button key={s} type="button" onClick={() => setSort(s)} className={pill(sort === s)}>
-              {t.gallery[s]}
-            </button>
-          ))}
-        </div>
+      <div className={`flex flex-wrap items-center gap-3 md:flex-nowrap md:gap-6 ${sortable || categories ? "mb-6" : ""}`}>
+        {sortable && (
+          <div className="liquid-glass inline-flex shrink-0 items-center rounded-full p-1">
+            {SORTS.map((s) => (
+              <button key={s} type="button" onClick={() => setSort(s)} className={pill(sort === s)}>
+                {t.gallery[s]}
+              </button>
+            ))}
+          </div>
+        )}
 
         {categories && (
           <div className="liquid-glass flex min-w-0 basis-full items-center rounded-full p-1 md:basis-auto md:flex-1">
