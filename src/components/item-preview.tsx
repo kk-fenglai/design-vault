@@ -48,8 +48,9 @@ export function ScaledFrame({
           sandbox="allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock"
           tabIndex={interactive ? 0 : -1}
           onLoad={() => setLoaded(true)}
-          className={`absolute left-0 top-0 origin-top-left border-0 ${interactive ? "" : "pointer-events-none"}`}
-          style={{ width, height, transform: `scale(${scale})` }}
+          className={`absolute left-0 top-0 border-0 ${interactive ? "" : "pointer-events-none"}`}
+          // 用 zoom 不用 transform: scale:缩放的 iframe 里 backdrop-filter 元素一单独成层,Chrome 会按未缩放尺寸画模糊区域
+          style={{ width, height, zoom: scale }}
         />
       )}
     </div>
