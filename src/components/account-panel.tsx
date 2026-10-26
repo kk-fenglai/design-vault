@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
+import { PasswordInput } from "./password-input";
 
 const panel = "liquid-glass glass-dark rounded-3xl p-5 sm:p-6";
 const label = "text-xs uppercase tracking-wider text-white/50";
@@ -170,15 +171,15 @@ export function AccountPanel({
           </h2>
           <p className="mt-1 text-sm text-white/60">{hasPassword ? t.account.passwordSet : t.account.passwordNone}</p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={PASSWORD_MIN}
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t.account.newPassword}
-              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm outline-none focus:border-white/30"
+              className="min-w-0 flex-1"
+              inputClassName="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm outline-none focus:border-white/30"
             />
             <button
               type="submit"

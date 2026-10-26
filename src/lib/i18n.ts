@@ -156,6 +156,8 @@ const zh = {
     privacy: "隐私说明",
     failed: "操作失败,请重试",
     forgot: "忘记密码?用验证码登录",
+    showPassword: "显示密码",
+    hidePassword: "隐藏密码",
     backToPassword: "用密码登录",
   },
   unlock: {
@@ -645,6 +647,8 @@ const en: Messages = {
     privacy: "privacy notice",
     failed: "Something went wrong. Please try again",
     forgot: "Forgot your password? Sign in with a code",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
     backToPassword: "Sign in with a password",
   },
   unlock: {

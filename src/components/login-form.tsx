@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
+import { PasswordInput } from "./password-input";
 
 const input =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-white/30";
@@ -127,15 +128,15 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
             className={`${input} mt-6`}
           />
           {mode !== "code" && (
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={mode === "signup" ? PASSWORD_MIN : undefined}
               autoComplete={mode === "signup" ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={mode === "signup" ? t.login.newPassword : t.login.password}
-              className={`${input} mt-3`}
+              className="mt-3"
+              inputClassName={input}
             />
           )}
           {mode === "signup" && (
