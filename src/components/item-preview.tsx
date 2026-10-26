@@ -49,12 +49,22 @@ export function ScaledFrame({
           tabIndex={interactive ? 0 : -1}
           onLoad={() => setLoaded(true)}
           className={`absolute left-0 top-0 border-0 ${interactive ? "" : "pointer-events-none"}`}
-          // 用 zoom 不用 transform: scale:缩放的 iframe 里 backdrop-filter 元素一单独成层,Chrome 会按未缩放尺寸画模糊区域
-          style={{ width, height, zoom: scale }}
+          style={zoomScalesFrames() ? { width, height, zoom: scale } : { width, height, transform: `scale(${scale})`, transformOrigin: "0 0" }}
         />
       )}
     </div>
   );
+}
+
+/**
+ * 缩放 iframe 用 zoom 还是 transform: scale:
+ * - Chromium 用 zoom:transform 缩放的 iframe 里 backdrop-filter 元素一单独成层,Chrome 会按未缩放尺寸画模糊区域
+ * - 其他内核(iPhone 上所有浏览器都是 WebKit,还有 Firefox)用 transform:WebKit 对 iframe 的 zoom 会把内容再缩一次,
+ *   页面只画在预览框左上角一小块,右边全是空白
+ */
+function zoomScalesFrames() {
+  const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData?.brands;
+  return Boolean(brands?.some((b) => b.brand === "Chromium"));
 }
 
 export function Shimmer() {

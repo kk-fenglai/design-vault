@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-10-26 · 修复 iPhone 上模板预览比例不对
+
+- 现象(用户 iPhone 截图):详情页预览选「大屏」时,模板只画在预览框左上角一小块,右边全是白的;中屏、小屏同样
+- 根因:c758292 为修 Chrome 毛玻璃模糊方块,把 iframe 缩放从 `transform: scale` 改成 CSS `zoom`。WebKit(iPhone 上所有浏览器都是这个内核)对 iframe 的 `zoom` 会把内容再缩一次:框是 334px,页面只画了 334 × 0.4 ≈ 134px。Chromium 只缩一次,所以安卓和电脑正常
+- 修复:`ScaledFrame`(`components/item-preview.tsx`)只在 Chromium 内核(`navigator.userAgentData.brands` 含 Chromium)用 `zoom`,保留毛玻璃修复;其他内核换回 `transform: scale` + `transform-origin: 0 0`。对详情页预览、卡片缩略图、后台上传预览都生效
+- 验证:写了像素测试(对预览框截图,看最右侧 10% 是否空白),修复前线上 Chromium 3/3 通过、WebKit 3/3 失败(右侧 100% 空白),修复后本地 6/6 通过;确认 Chromium 仍用 zoom、WebKit 用 transform;WebKit 截图大屏、中屏都铺满预览框。为复现下载了 Playwright WebKit(用户同意,约 59MB,在 `%LOCALAPPDATA%\ms-playwright\webkit-2248`)
+
 ## 2026-10-26 · Discord:欢迎语、社区规则,定位改为讨论前端设计
 
 - 用户明确社区主要用来**讨论前端设计**,大家可以发自己的作品,其他人多提意见
