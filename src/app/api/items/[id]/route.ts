@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
+import { announcePublished } from "@/lib/discord";
 import { apiError } from "@/lib/locale";
 import { deleteItem, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
@@ -26,7 +27,9 @@ export async function PATCH(req: Request, { params }: Ctx) {
     if (current.status !== "published" && !hasBilingualText(current)) return apiError("bilingualRequired", 400);
   }
 
+  let wasPublished = false;
   const item = await updateItem(id, (it) => {
+    wasPublished = it.status === "published";
     if (typeof body.featured === "boolean") it.featured = body.featured;
     if (body.status === "published" || body.status === "draft") it.status = body.status;
     if (typeof body.title === "string" && body.title.trim()) it.title = body.title.trim();
@@ -60,6 +63,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
   });
 
   if (!item) return apiError("notFound", 404);
+  // 只在草稿 → 已发布的那一次通知 Discord
+  if (!wasPublished && item.status === "published") after(() => announcePublished([item]));
   return NextResponse.json(item);
 }
 

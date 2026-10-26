@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PASSWORD_MIN } from "@/lib/password-rules";
+import { CommunityCard } from "./community-card";
 import { useT } from "./locale";
 import { PasswordInput } from "./password-input";
 
@@ -162,6 +163,8 @@ export function AccountPanel({
           </p>
         </section>
       )}
+
+      <CommunityCard title={t.community.accountTitle} body={t.community.accountBody} join={t.community.join} />
 
       {/* 站长的密码在 Vercel 环境变量里,不在这里改 */}
       {!isAdmin && (

@@ -1,6 +1,7 @@
 import { ArrowRight, LayoutTemplate, PanelsTopLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CommunityCard } from "@/components/community-card";
 import { Gallery } from "@/components/gallery";
 import { JsonLd } from "@/components/json-ld";
 import { categoryLabel, messages } from "@/lib/i18n";
@@ -23,7 +24,7 @@ const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb"
 /** 内容区首页:从落地页「开始进入」后来到这里 */
 export default async function ExplorePage() {
   const [items, locale] = await Promise.all([listItems(), getLocale()]);
-  const { explore: t, scope: scopeLabel, faq, nav } = messages[locale];
+  const { explore: t, scope: scopeLabel, faq, nav, community } = messages[locale];
   // 下方只放最新的行业整站模板(先在上面两张卡片里选功能区还是行业)
   const latestSites = items
     .filter((i) => i.scope === "site")
@@ -93,6 +94,8 @@ export default async function ExplorePage() {
           ))}
         </div>
       </section>
+
+      <CommunityCard title={community.title} body={community.body} join={community.join} className="mt-10" />
     </>
   );
 }

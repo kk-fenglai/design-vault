@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
+import { announcePublished } from "@/lib/discord";
 import { apiError } from "@/lib/locale";
 import { deleteItems, listItems, updateItems } from "@/lib/store";
 import { hasBilingualText, type ItemSummary } from "@/lib/types";
@@ -28,11 +29,16 @@ export async function POST(req: Request) {
   }
 
   if (action === "delete") return NextResponse.json({ count: await deleteItems(ids) });
+  // 这次真正从草稿变成已发布的模板,发布后通知 Discord
+  let newlyPublished: ItemSummary[] = [];
   if (action === "publish") {
     const items = await listItems({ includeDrafts: true });
-    if (items.some((i) => ids.includes(i.id) && i.status !== "published" && !hasBilingualText(i))) return apiError("bilingualRequired", 400);
+    newlyPublished = items.filter((i) => ids.includes(i.id) && i.status !== "published");
+    if (newlyPublished.some((i) => !hasBilingualText(i))) return apiError("bilingualRequired", 400);
   }
   const patch = typeof action === "string" ? ACTIONS[action] : undefined;
   if (!patch) return apiError("unknownAction", 400);
-  return NextResponse.json({ count: await updateItems(ids, patch) });
+  const count = await updateItems(ids, patch);
+  if (newlyPublished.length) after(() => announcePublished(newlyPublished));
+  return NextResponse.json({ count });
 }

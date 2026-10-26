@@ -202,6 +202,14 @@ const zh = {
     admin: "进入后台",
     logout: "退出登录",
   },
+  community: {
+    nav: "加入 Discord 社区",
+    title: "加入 Discord 社区",
+    body: "许愿你想要的模板、反馈问题、晒出你用模板做的网站,新模板上线也会第一时间在这里通知。",
+    join: "加入 Discord",
+    accountTitle: "来 Discord 一起玩",
+    accountBody: "分享你用模板做出来的作品、许愿下一批模板,或者直接找站长反馈。",
+  },
   privacy: {
     title: "隐私说明",
     updated: "更新于 2026-10-26",
@@ -691,6 +699,14 @@ const en: Messages = {
     passwordSaved: "Password saved",
     admin: "Open admin",
     logout: "Log out",
+  },
+  community: {
+    nav: "Join the Discord community",
+    title: "Join the Discord community",
+    body: "Request the templates you want, report issues, show off what you built, and hear about new templates first.",
+    join: "Join Discord",
+    accountTitle: "Hang out on Discord",
+    accountBody: "Share what you built with the templates, vote on the next ones, or send feedback straight to the site owner.",
   },
   privacy: {
     title: "Privacy notice",

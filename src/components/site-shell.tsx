@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { Backdrop } from "./backdrop";
+import { DiscordIcon } from "./discord-icon";
 import { LanguageSwitch, useT } from "./locale";
 import { SearchDialog } from "./search-dialog";
 
@@ -130,6 +131,19 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
             <Search className="size-5" />
             <kbd className="hidden rounded-md border border-white/10 px-1.5 py-0.5 font-mono text-[11px] lg:inline">Ctrl K</kbd>
           </button>
+          {/* 手机上顶栏太挤,Discord 只在电脑上显示(手机看页脚和 Explore 里的卡片) */}
+          {siteConfig.discordInvite && (
+            <a
+              href={siteConfig.discordInvite}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t.community.nav}
+              title={t.community.nav}
+              className="hidden rounded-full p-2 text-white/60 transition-colors hover:text-white md:block"
+            >
+              <DiscordIcon />
+            </a>
+          )}
           {loggedIn ? (
             <>
               {/* 退出登录在「我的账号」页 */}
@@ -221,10 +235,21 @@ function Footer() {
 
       <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4">
         <p className="text-[10px] uppercase tracking-widest opacity-50">{siteConfig.copyright}</p>
-        {socials.length > 0 && (
+        {(socials.length > 0 || siteConfig.discordInvite) && (
           <div className="flex items-center gap-4">
             <span className="text-[10px] uppercase tracking-widest opacity-50">{t.site.follow}</span>
             <div className="flex items-center gap-4">
+              {siteConfig.discordInvite && (
+                <a
+                  href={siteConfig.discordInvite}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Discord"
+                  className="opacity-70 hover:opacity-100 transition-colors hover:text-white"
+                >
+                  <DiscordIcon className="size-4" />
+                </a>
+              )}
               {socials.map(({ kind, href }) => {
                 const Icon = SOCIAL_ICON[kind];
                 return (

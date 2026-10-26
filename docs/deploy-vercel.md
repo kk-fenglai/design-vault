@@ -28,6 +28,7 @@
 | `SESSION_SECRET` | 会话 cookie 和验证码哈希的签名密钥 |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | 唯一的站长账号:邮箱 + 密码,在登录页底部「站长登录」使用;站长邮箱不能用验证码登录。密码由站长自己在 Vercel 里设置 |
 | `SMTP_USER` / `SMTP_PASS` | 发验证码的 Gmail 地址和它的「应用专用密码」(https://myaccount.google.com/apppasswords,需先开两步验证);正式环境必填,否则普通用户收不到验证码 |
+| `DISCORD_WEBHOOK_URL` | 可选,Discord `#new-templates` 频道的 Webhook 地址;模板发布时自动发通知,不配就不发(见 `docs/discord-setup.md`)。这个地址等于密码 |
 | `MAIL_FROM` | 可选,发件人显示,默认 `Design Vault <SMTP_USER>`;`SMTP_HOST` / `SMTP_PORT` 可选,默认 Gmail 的 `smtp.gmail.com:465` |
 
 - 本地开发没配 `SMTP_*` 时,验证码打印在开发服务器的日志里(`[mail] 验证码 …`)

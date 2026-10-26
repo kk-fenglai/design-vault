@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { deletePrefix, itemPrefix } from "@/lib/blob";
+import { announcePublished } from "@/lib/discord";
 import { parseLang, parseTags } from "@/lib/form";
 import { apiError, uploadError } from "@/lib/locale";
 import { addItem, applyUploads, getItem, listItems } from "@/lib/store";
@@ -75,6 +76,7 @@ export async function POST(req: Request) {
     await applyUploads(item, plan, { htmlCode });
     inserted = await addItem(item);
     if (!inserted) return apiError("uploadFailed", 400);
+    if (item.status === "published") after(() => announcePublished([item]));
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
     // 只有没建成时才清理这次上传的文件
