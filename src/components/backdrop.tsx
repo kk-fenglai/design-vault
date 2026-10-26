@@ -5,14 +5,10 @@ import { siteConfig } from "@/lib/site-config";
 
 const GRADIENT = "bg-[radial-gradient(ellipse_at_top,#1e293b_0%,#020617_70%)]";
 
-/** 手机、省流量模式、减少动态效果时不加载背景视频,只用渐变 */
+/** 省流量模式、减少动态效果时不加载背景视频,只用渐变(手机照常播放,视频约 2.6MB,页面空闲后才加载) */
 function shouldSkipVideo() {
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return (
-    window.matchMedia("(max-width: 767px)").matches ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    Boolean(conn?.saveData)
-  );
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(conn?.saveData);
 }
 
 /**
