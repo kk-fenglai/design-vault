@@ -55,3 +55,11 @@
 ## 5. 邀请链接
 
 服务器名旁的下拉 →「邀请其他人」→「编辑邀请链接」:过期时间选「永不」,最多使用次数选「无限」,邀请到 `#welcome`。把链接(形如 `https://discord.gg/xxxxxxx`)发给 Claude 填进 `site-config.ts` 的 `discordInvite`,推送后网站上的入口就会出现。
+
+## 已建好的服务器(2026-10-26)
+
+- 服务器 `Design Vault`(ID 1564348912666550444),已启用社区,主要语言 English,有服务器简介;要求成员验证邮箱,扫描所有成员发的媒体
+- 永久邀请:https://discord.gg/TUeQGNYGhZ(指向 `#welcome`,不过期、不限次数),已填进 `site-config.ts`
+- 频道:`#welcome` 🔒、`#rules` 🔒、`#announcements` 🔒(公告频道)、`#moderator-only`(仅管理员);**Templates**:`#new-templates` 🔒(Webhook「Design Vault」,地址已配到 Vercel 的 `DISCORD_WEBHOOK_URL`)、`#template-requests` 论坛(标签 Section / Industry site / Done,Done 只有管理员能打;默认 👍;发帖守则已写)、`#showcase` 论坛(默认 🔥;发帖守则已写);**Community**:`#general`、`#help` 论坛、`#feedback`、`#中文`;**Voice**:`Lounge`
+- AutoMod:提及刷屏、可疑垃圾内容、常用敏感词(侮辱和诽谤、色情内容)、自定义「Block scam phrases」(free nitro、steam gift、discord.gift、airdrop 等),都是拦截消息
+- 还没做:`#welcome` 和 `#rules` 的正文、新成员引导(Onboarding)、服务器头像;另有一个建服务器时自动生成的 30 天邀请 `EAGK6B326`,到期自动失效

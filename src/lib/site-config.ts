@@ -56,7 +56,7 @@ export const siteConfig = {
   /**
    * Discord 社区的邀请链接(在 Discord 里建「永不过期」的邀请);留空时页脚、顶栏、Explore、我的账号里的入口全部隐藏
    */
-  discordInvite: "" as string,
+  discordInvite: "https://discord.gg/TUeQGNYGhZ" as string,
   /** 社交链接;href 留空的不显示 */
   socials: [
     { kind: "github", href: "" },

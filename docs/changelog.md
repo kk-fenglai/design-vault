@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-10-26 · Discord 社区建好并接入网站
+
+- 在用户已登录的 Discord 网页版里建好英文社区服务器 `Design Vault`(启用社区、频道结构、论坛标签和守则、只读频道权限、AutoMod 四条规则),详情记在 `docs/discord-setup.md` 末尾
+- 永久邀请 https://discord.gg/TUeQGNYGhZ 填进 `site-config.ts` 的 `discordInvite`,网站上的四个入口(页脚、电脑版顶栏、Explore 卡片、我的账号卡片)随之出现
+- `#new-templates` 建了 Webhook,地址从本机剪贴板读取后直接配到 Vercel 的 `DISCORD_WEBHOOK_URL`(正式和预览),全程没有显示完整地址,之后清空了剪贴板;开启社区时的「同意社区政策」经用户确认后勾选
+- 验证:用 Discord 公开接口核对邀请码属于 Design Vault、指向 `#welcome`、`expires_at` 为空(永不过期);Webhook 地址格式校验通过
+
 ## 2026-10-26 · Discord 社区入口 + 新模板自动通知(等邀请链接)
 
 - 按 /grill-me 定下的方案:社区用来收反馈、许愿模板、晒作品、发新模板通知;以英文为主另开 `#中文`;不和解锁挂钩;先不加机器人
