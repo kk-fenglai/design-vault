@@ -1,5 +1,17 @@
 # 更改记录
 
+## 2026-10-26 · 站长改为唯一账号 hello@zolzy.dev,用密码登录
+
+- 按用户要求:只有一个站长,`ADMIN_EMAIL=hello@zolzy.dev`(取代可填多个的 `ADMIN_EMAILS`);站长用邮箱 + `ADMIN_PASSWORD` 登录(登录页底部「站长登录」,`POST /api/auth/password`),密码由用户自己在 Vercel 设置;站长邮箱(包括 +别名)发验证码会被拒,提示改用站长登录
+- 第一次密码登录时自动建站长账号;密码错误和验证码错误共用同 IP 5 次锁 15 分钟
+- `dengfenglai1210@gmail.com` 不再是站长,用验证码登录就是普通用户
+- 验证:本地 12 项检查全部通过(站长邮箱和别名不能发码、错误密码/错误邮箱被拒、站长登录进后台、用户页标出站长、重复登录不重复建号、旧站长邮箱进后台 404、连错 5 次锁定);登录页两种模式手机截图正常;`tsc --noEmit` 通过
+
+## 2026-10-26 · 上线:用户系统 + 邀请解锁 + GEO
+
+- 推送 main(3ee14cd),Vercel 自动部署成功;Vercel 配了 `SMTP_USER`、`SMTP_PASS`(Gmail 应用专用密码,本地验证过 SMTP 认证)和站长邮箱;正式库执行了 `scripts/db-init.mjs`,新表 `users`、`login_codes`、`code_sends` 已建,原有 21 个模板不变
+- 线上检查:首页、登录、隐私、robots、sitemap、llms-full 正常;访客详情页是解锁卡片;llms-full 不含提示词全文;未登录访问 `/admin` 跳登录页;真实验证码邮件发送成功
+
 ## 2026-10-26 · 合并 invite-unlock 和 geo-optimization 到 main
 
 - 两个分支都改了前台布局和模板详情页:布局同时输出全站 JSON-LD 并读取当前用户;详情页的 JSON-LD 只含标题、简介、源码语言等公开信息,解锁判断照旧

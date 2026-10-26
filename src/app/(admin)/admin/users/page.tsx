@@ -2,7 +2,7 @@ import { Download, Mail, Percent, Unlock, UserPlus, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { StatCard } from "@/components/admin/stat-card";
 import { PageHeader, Panel } from "@/components/admin/ui";
-import { adminEmails, normalizeEmail } from "@/lib/auth";
+import { adminEmail, normalizeEmail } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
 import { getMessages } from "@/lib/locale";
 import { listUsers, userStats } from "@/lib/users";
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function UsersPage() {
   const [users, stats, m] = await Promise.all([listUsers(), userStats(), getMessages()]);
   const t = m.admin.users;
-  const admins = adminEmails();
+  const admin = adminEmail();
   const conversion = stats.total ? Math.round((stats.inviters / stats.total) * 100) : 0;
 
   return (
@@ -58,7 +58,7 @@ export default async function UsersPage() {
                   <tr key={u.id} className="text-white/80">
                     <td className="max-w-[260px] truncate py-2.5 pr-4 text-white">
                       {u.email}
-                      {admins.includes(normalizeEmail(u.email) ?? "") && (
+                      {normalizeEmail(u.email) === admin && (
                         <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] uppercase tracking-widest text-white/70">{t.admin}</span>
                       )}
                     </td>

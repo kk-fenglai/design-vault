@@ -1,5 +1,5 @@
 import { randomBytes, randomInt } from "node:crypto";
-import { adminEmails, normalizeEmail, safeEqual, sign } from "./auth";
+import { adminEmail, normalizeEmail, safeEqual, sign } from "./auth";
 import { sql } from "./db";
 import type { ErrorKey, Locale } from "./i18n";
 import { sendLoginCode } from "./mail";
@@ -47,6 +47,7 @@ function parseEmail(input: unknown) {
 /** 发送登录验证码 */
 export async function requestCode(input: unknown, ip: string, locale: Locale) {
   const { email, display } = parseEmail(input);
+  if (email === adminEmail()) throw new AuthError("useAdminPassword");
   if (DISPOSABLE.has(email.split("@")[1])) throw new AuthError("disposableEmail");
 
   const [recent] = await sql`select 1 from login_codes where email = ${email}
@@ -84,6 +85,8 @@ export async function verifyCode(
   { invite, inviteFromCookie, marketing }: { invite?: string; inviteFromCookie?: string; marketing: boolean },
 ) {
   const { email, display } = parseEmail(input);
+  // 站长只能用密码登录(配置之前留下的验证码也不认)
+  if (email === adminEmail()) throw new AuthError("useAdminPassword");
 
   // 手动填的邀请码无效要提示;cookie 里的无效就忽略
   let inviterId: string | null = null;
@@ -107,11 +110,9 @@ export async function verifyCode(
   const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now() where email = ${email} returning id`;
   if (existing) return { id: existing.id, isNew: false };
 
-  if (!adminEmails().includes(email)) {
-    const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users
-      where signup_ip = ${ip} and created_at > now() - interval '1 day'`;
-    if (count >= SIGNUPS_PER_IP_DAY) throw new AuthError("signupLimit");
-  }
+  const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users
+    where signup_ip = ${ip} and created_at > now() - interval '1 day'`;
+  if (count >= SIGNUPS_PER_IP_DAY) throw new AuthError("signupLimit");
 
   const id = randomBytes(6).toString("hex");
   return sql.begin(async (tx) => {
@@ -127,6 +128,16 @@ export async function verifyCode(
     if (inviterId) await tx`update users set unlocked_at = coalesce(unlocked_at, now()) where id = ${inviterId}`;
     return { id, isNew: true };
   });
+}
+
+/** 站长密码登录成功后取站长账号,第一次登录时建好(邀请码等字段和普通用户一样) */
+export async function adminUserId(ip: string) {
+  const email = adminEmail()!;
+  const [row] = await sql<{ id: string }[]>`
+    insert into users (id, email, email_display, invite_code, signup_ip, last_login_at)
+    values (${randomBytes(6).toString("hex")}, ${email}, ${email}, ${inviteCode()}, ${ip}, now())
+    on conflict (email) do update set last_login_at = now() returning id`;
+  return row.id;
 }
 
 async function inviterOf(code: string) {

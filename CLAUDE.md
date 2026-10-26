@@ -5,7 +5,7 @@
 ## 运行
 
 - 开发:`pnpm dev`;本机 Turbopack 编译 CSS 时报 `0xc0000142`(PostCSS 子进程起不来)就改用 `npx next dev --webpack`(sharp 构建已在 `pnpm-workspace.yaml` 里用 `allowBuilds: sharp: false` 关掉,本项目不用 next/image)
-- 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAILS`(站长邮箱)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
+- 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAIL` + `ADMIN_PASSWORD`(唯一的站长账号,用密码登录)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
 - 改完代码用 `npx tsc --noEmit` 快速检查,上线前跑 `pnpm build`
 
@@ -41,9 +41,9 @@
 
 ## 鉴权与安全
 
-- 用户系统(设计见 `docs/specs/2026-10-26-invite-unlock-design.md`):邮箱 + 6 位验证码登录,新邮箱验证即注册,没有密码。`src/lib/auth.ts`:会话 cookie `dv_session = <userId>.<过期>.<HMAC>`(30 天),`currentUser()`(React `cache`,一次请求只查一次库)、`isAdmin()`(邮箱在 `ADMIN_EMAILS` 里)、`canAccess(user, itemId)`、`normalizeEmail()`(Gmail 去点和 +后缀,其他域名去 +后缀);验证码错误同 IP 5 次锁 15 分钟(`login_failures`)。`src/lib/users.ts`:`requestCode`(同邮箱 60 秒冷却、同 IP 每小时 10 封、屏蔽临时邮箱)、`verifyCode`(同 IP 24 小时最多注册 3 个,站长邮箱除外;新账号带有效邀请码 → 邀请人 `unlocked_at`)、`spendFreeUnlock`(原子更新,只能一次)、后台统计。发信 `src/lib/mail.ts`(Gmail SMTP,开发环境没配就打印到日志)
+- 用户系统(设计见 `docs/specs/2026-10-26-invite-unlock-design.md`):普通用户用邮箱 + 6 位验证码登录,新邮箱验证即注册,没有密码;**站长只有一个**(`ADMIN_EMAIL`),只能在登录页底部「站长登录」用邮箱 + `ADMIN_PASSWORD` 登录(`POST /api/auth/password`,第一次登录时自动建站长账号),站长邮箱发验证码会被拒。`src/lib/auth.ts`:会话 cookie `dv_session = <userId>.<过期>.<HMAC>`(30 天),`currentUser()`(React `cache`,一次请求只查一次库)、`isAdmin()`(邮箱等于 `ADMIN_EMAIL`)、`checkAdminLogin()`、`canAccess(user, itemId)`、`normalizeEmail()`(Gmail 去点和 +后缀,其他域名去 +后缀);验证码或站长密码错误同 IP 5 次锁 15 分钟(`login_failures`)。`src/lib/users.ts`:`requestCode`(同邮箱 60 秒冷却、同 IP 每小时 10 封、屏蔽临时邮箱)、`verifyCode`(同 IP 24 小时最多注册 3 个;新账号带有效邀请码 → 邀请人 `unlocked_at`)、`spendFreeUnlock`(原子更新,只能一次)、后台统计。发信 `src/lib/mail.ts`(Gmail SMTP,开发环境没配就打印到日志)
 - 邀请与解锁:浏览公开;提示词、源码、HTML 标签页、交给 AI、下载要解锁(站长 / 邀请成功全部解锁 / 免费次数用在这个模板)。`/t/[id]` 服务端判断,没权限时去掉 `prompt`、`source` 再传给前端并显示 `unlock-card.tsx`;`/files` 对 `source*.zip`、`model*` 检查权限(403),缓存 `private`。邀请链接 `/?ref=<8 位码>`,`SiteShell` 写 cookie `dv_ref`(30 天),注册时也能手填。已知限制:单页 HTML 模板的预览文件本身公开
-- 用户相关 API:`POST /api/auth/code`、`POST /api/auth/verify`(`{ email, code, invite?, marketing? }`)、`POST /api/auth/logout`、`POST /api/unlock`(`{ itemId }`)、`PATCH /api/account`(`{ marketing }`)、`GET /api/admin/users-csv`(仅站长)
+- 用户相关 API:`POST /api/auth/code`、`POST /api/auth/password`(站长)、`POST /api/auth/verify`(`{ email, code, invite?, marketing? }`)、`POST /api/auth/logout`、`POST /api/unlock`(`{ itemId }`)、`PATCH /api/account`(`{ marketing }`)、`GET /api/admin/users-csv`(仅站长)
 - 需站长的 API:`POST /api/uploads`(申请直传地址)、`POST /api/uploads/abort`(新建失败时清理已传文件)、`POST /api/items`(JSON,支持 `status`、`htmlCode` 粘贴的 HTML、直传后的 `itemId` + `plan`)、`PATCH/DELETE /api/items/[id]`(PATCH 可改 `status`)、`PUT /api/items/[id]/files`(JSON:`plan` 替换预览文件 / 封面 / 3D 模型,`htmlCode`,`clearCover: true` 移除封面,`clearModel: true` 移除模型)、`POST /api/items/bulk`(`{ ids, action: delete | publish | draft | feature | unfeature }`);浏览计数走公开的 `POST /api/items/[id]/view`
 - `/files/<id>/<path>` 托管上传文件,HTML 带 `CSP: sandbox`,iframe 也加了 sandbox:上传的页面拿不到站长 cookie
 

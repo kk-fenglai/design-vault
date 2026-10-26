@@ -9,7 +9,7 @@
 - 新用户注册后有 **1 次免费解锁**(在详情页主动点按钮,永久解锁该模板)
 - 邀请 **1 位新用户**完成注册 → 邀请人**永久解锁全部模板**(含以后新上传的)
 - 被邀请人和普通新用户一样,只有 1 次免费
-- 站长并入用户系统:`ADMIN_EMAILS` 里的邮箱登录即为站长,永远全部解锁;删除 `ADMIN_PASSWORD` 密码登录
+- 站长并入用户系统,永远全部解锁。2026-10-26 修订:站长只有一个(`ADMIN_EMAIL`),用邮箱 + `ADMIN_PASSWORD` 密码登录,不走验证码
 - 后台新增"用户与邀请"页:用户数、邀请数据、愿意接收邮件的名单(可导出 CSV)
 
 ## 注册与登录
@@ -64,6 +64,6 @@
 
 ## 上线前需要做(用户操作或确认)
 
-- Vercel 环境变量:`ADMIN_EMAILS`、`SMTP_USER`、`SMTP_PASS`(Gmail 应用专用密码),删除 `ADMIN_PASSWORD`
+- Vercel 环境变量:`ADMIN_EMAIL`、`ADMIN_PASSWORD`、`SMTP_USER`、`SMTP_PASS`(Gmail 应用专用密码)
 - 正式库执行 `scripts/db-init.mjs` 建新表
 - **SMTP 没配好前不要上线**:否则站长也收不到验证码,进不了后台

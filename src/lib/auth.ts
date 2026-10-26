@@ -4,7 +4,7 @@ import { cache } from "react";
 import { sql } from "./db";
 
 // 用户登录:邮箱验证码,会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
-// ADMIN_EMAILS 里的邮箱就是站长(逗号分隔,按规范化后的邮箱比较)
+// 站长只有一个:ADMIN_EMAIL,只能用 ADMIN_PASSWORD 密码登录(不走验证码,发信出问题也进得了后台)
 const COOKIE = "dv_session";
 const MAX_AGE = 30 * 24 * 60 * 60;
 const MAX_FAILS = 5;
@@ -42,11 +42,18 @@ export function normalizeEmail(input: string) {
   return local ? `${local}@${domain}` : null;
 }
 
-export function adminEmails() {
-  return (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((e) => normalizeEmail(e))
-    .filter((e): e is string => Boolean(e));
+/** 站长邮箱(规范化后);没配置时为 null,也就没有站长 */
+export function adminEmail() {
+  return normalizeEmail(process.env.ADMIN_EMAIL ?? "");
+}
+
+/** 站长邮箱 + 密码是否正确;邮箱或密码错都只返回 false,不区分 */
+export function checkAdminLogin(email: unknown, password: unknown) {
+  const admin = adminEmail();
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!admin || !expected || typeof email !== "string" || typeof password !== "string") return false;
+  const emailOk = normalizeEmail(email) === admin;
+  return safeEqual(password, expected) && emailOk;
 }
 
 export async function startSession(userId: string) {
@@ -87,7 +94,7 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
   const [row] = await sql<{ email: string; email_display: string; unlocked_at: Date | null; free_item_id: string | null; invite_code: string; marketing_opt_in: boolean }[]>`
     select email, email_display, unlocked_at, free_item_id, invite_code, marketing_opt_in from users where id = ${id}`;
   if (!row) return null;
-  const isAdmin = adminEmails().includes(row.email);
+  const isAdmin = row.email === adminEmail();
   return {
     id,
     email: row.email_display,
