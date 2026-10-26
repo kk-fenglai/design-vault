@@ -1,9 +1,10 @@
 "use client";
 
-import { Check, Copy, Gift, LayoutDashboard, LogOut, Unlock, Users } from "lucide-react";
+import { Check, Copy, Gift, KeyRound, LayoutDashboard, Loader2, LogOut, Unlock, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
 
 const panel = "liquid-glass glass-dark rounded-3xl p-5 sm:p-6";
@@ -17,6 +18,7 @@ export function AccountPanel({
   invited,
   freeItem,
   marketing: initialMarketing,
+  hasPassword: initialHasPassword,
 }: {
   email: string;
   isAdmin: boolean;
@@ -25,6 +27,7 @@ export function AccountPanel({
   invited: number;
   freeItem: { id: string; title: string } | null;
   marketing: boolean;
+  hasPassword: boolean;
 }) {
   const { t } = useT();
   const router = useRouter();
@@ -32,6 +35,9 @@ export function AccountPanel({
   const [copied, setCopied] = useState(false);
   const [marketing, setMarketing] = useState(initialMarketing);
   const [saved, setSaved] = useState(false);
+  const [hasPassword, setHasPassword] = useState(initialHasPassword);
+  const [password, setPassword] = useState("");
+  const [passwordState, setPasswordState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
 
   // 完整地址要等到浏览器里才知道域名
   useEffect(() => setLink(`${window.location.origin}/?ref=${inviteCode}`), [inviteCode]);
@@ -53,6 +59,23 @@ export function AccountPanel({
     }).catch(() => null);
     if (res?.ok) setSaved(true);
     else setMarketing(!value);
+  }
+
+  async function savePassword(e: React.FormEvent) {
+    e.preventDefault();
+    setPasswordState({ busy: true });
+    const res = await fetch("/api/account", {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ password }),
+    }).catch(() => null);
+    if (res?.ok) {
+      setHasPassword(true);
+      setPassword("");
+      setPasswordState({ done: true });
+    } else {
+      setPasswordState({ error: ((await res?.json().catch(() => ({}))) as { error?: string } | undefined)?.error || t.login.failed });
+    }
   }
 
   async function logout() {
@@ -137,6 +160,37 @@ export function AccountPanel({
             )}
           </p>
         </section>
+      )}
+
+      {/* 站长的密码在 Vercel 环境变量里,不在这里改 */}
+      {!isAdmin && (
+        <form onSubmit={savePassword} className={panel}>
+          <h2 className="flex items-center gap-2 text-base font-medium text-white">
+            <KeyRound className="size-4" /> {t.account.passwordTitle}
+          </h2>
+          <p className="mt-1 text-sm text-white/60">{hasPassword ? t.account.passwordSet : t.account.passwordNone}</p>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <input
+              type="password"
+              required
+              minLength={PASSWORD_MIN}
+              autoComplete="new-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={t.account.newPassword}
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm outline-none focus:border-white/30"
+            />
+            <button
+              type="submit"
+              disabled={passwordState.busy}
+              className="flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black hover:opacity-90 disabled:opacity-60"
+            >
+              {passwordState.busy && <Loader2 className="size-4 animate-spin" />} {t.account.savePassword}
+            </button>
+          </div>
+          {passwordState.done && <p className="mt-2 text-xs text-emerald-300">{t.account.passwordSaved}</p>}
+          {passwordState.error && <p className="mt-2 text-xs text-red-400">{passwordState.error}</p>}
+        </form>
       )}
 
       <section className={panel}>

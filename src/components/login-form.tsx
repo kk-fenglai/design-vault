@@ -4,16 +4,24 @@ import { Loader2, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
 
 const input =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-white/30";
 
-/** 邮箱验证码登录:第一步发验证码,第二步校验(新邮箱即注册);底部「站长登录」切到邮箱 + 密码 */
+type Mode = "signin" | "signup" | "code";
+
+/**
+ * 三种模式:登录(邮箱 + 密码,站长也用它)、注册(邮箱 + 密码,再用验证码确认邮箱)、
+ * 验证码登录(忘记密码或还没设密码时用)
+ */
 export function LoginForm({ next, fromInvite }: { next: string; fromInvite: boolean }) {
   const router = useRouter();
   const { t } = useT();
-  const [step, setStep] = useState<"email" | "code" | "admin">("email");
+  // 通过邀请链接来的多半是新用户,直接显示注册
+  const [mode, setMode] = useState<Mode>(fromInvite ? "signup" : "signin");
+  const [sent, setSent] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -29,101 +37,84 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
     return () => clearTimeout(timer);
   }, [cooldown]);
 
-  async function post(url: string, body: object) {
+  async function post(url: string, body: object): Promise<{ isAdmin?: boolean } | null> {
     setBusy(true);
     setError("");
     try {
       const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      if (res.ok) return true;
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) return data;
       // 服务端按当前语言返回错误文案
-      setError(((await res.json().catch(() => ({}))) as { error?: string }).error || t.login.failed);
+      setError((data as { error?: string }).error || t.login.failed);
     } catch {
       setError(t.login.failed);
     } finally {
       setBusy(false);
     }
-    return false;
+    return null;
   }
 
-  async function sendCode(e?: React.FormEvent) {
-    e?.preventDefault();
+  function done(isAdmin?: boolean) {
+    router.push(isAdmin && next === "/account" ? "/admin" : next);
+    router.refresh();
+  }
+
+  function switchMode(to: Mode) {
+    setMode(to);
+    setSent(false);
+    setCode("");
+    setError("");
+  }
+
+  async function sendCode() {
     if (await post("/api/auth/code", { email })) {
-      setStep("code");
+      setSent(true);
       setCode("");
       setCooldown(60);
     }
   }
 
-  async function verify(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (await post("/api/auth/verify", { email, code, invite, marketing })) {
-      router.push(next);
-      router.refresh();
+    if (mode === "signin") {
+      const res = await post("/api/auth/login", { email, password });
+      if (res) done(res.isAdmin);
+    } else if (!sent) {
+      await sendCode();
+    } else {
+      const extra = mode === "signup" ? { password, invite, marketing } : {};
+      if (await post("/api/auth/verify", { email, code, ...extra })) done();
     }
   }
 
-  async function adminLogin(e: React.FormEvent) {
-    e.preventDefault();
-    if (await post("/api/auth/password", { email, password })) {
-      router.push(next === "/account" ? "/admin" : next);
-      router.refresh();
-    }
-  }
+  const tab = (to: Mode, label: string) => (
+    <button
+      type="button"
+      onClick={() => switchMode(to)}
+      className={`flex-1 rounded-full py-1.5 text-sm transition-colors ${mode === to ? "bg-white/15 text-white" : "text-white/55 hover:text-white"}`}
+    >
+      {label}
+    </button>
+  );
 
-  function switchTo(mode: "email" | "admin") {
-    setStep(mode);
-    setError("");
-  }
-
-  // 站长:邮箱 + 密码,不走验证码
-  if (step === "admin") {
-    return (
-      <form onSubmit={adminLogin} className="liquid-glass glass-dark w-full max-w-sm rounded-3xl p-6 sm:p-8">
-        <Lock className="size-6 text-white" />
-        <h1 className="mt-4 text-2xl font-semibold text-white">{t.login.adminTitle}</h1>
-        <p className="mt-1 text-sm text-white/60">{t.login.adminBody}</p>
-        <input
-          type="email"
-          autoFocus
-          required
-          autoComplete="username"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder={t.login.email}
-          className={`${input} mt-6`}
-        />
-        <input
-          type="password"
-          required
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder={t.login.password}
-          className={`${input} mt-3`}
-        />
-        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-60"
-        >
-          {busy && <Loader2 className="size-4 animate-spin" />}
-          {t.login.submit}
-        </button>
-        <button type="button" onClick={() => switchTo("email")} className="mt-4 w-full text-center text-xs text-white/55 hover:text-white">
-          {t.login.backToCode}
-        </button>
-      </form>
-    );
-  }
+  const body =
+    sent ? t.login.codeSent(email) : mode === "signin" ? t.login.signInBody : mode === "signup" ? t.login.signUpBody : t.login.codeBody;
+  const button = mode === "signin" ? t.login.submit : !sent ? t.login.sendCode : mode === "signup" ? t.login.finishSignUp : t.login.submit;
 
   return (
-    <form onSubmit={step === "email" ? sendCode : verify} className="liquid-glass glass-dark w-full max-w-sm rounded-3xl p-6 sm:p-8">
-      <Mail className="size-6 text-white" />
-      <h1 className="mt-4 text-2xl font-semibold text-white">{t.login.title}</h1>
-      <p className="mt-1 text-sm text-white/60">{step === "email" ? t.login.body : t.login.codeSent(email)}</p>
+    <form onSubmit={submit} className="liquid-glass glass-dark w-full max-w-sm rounded-3xl p-6 sm:p-8">
+      {mode === "code" ? <Mail className="size-6 text-white" /> : <Lock className="size-6 text-white" />}
+      {mode === "code" ? (
+        <h1 className="mt-4 text-2xl font-semibold text-white">{t.login.codeTitle}</h1>
+      ) : (
+        <div className="mt-4 flex rounded-full border border-white/10 p-1">
+          {tab("signin", t.login.tabSignIn)}
+          {tab("signup", t.login.tabSignUp)}
+        </div>
+      )}
+      <p className="mt-3 text-sm text-white/60">{body}</p>
 
-      {step === "email" ? (
+      {!sent ? (
         <>
           <input
             type="email"
@@ -135,21 +126,37 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
             placeholder={t.login.email}
             className={`${input} mt-6`}
           />
-          {fromInvite ? (
-            <p className="mt-3 text-xs text-emerald-300">{t.login.inviteFromLink}</p>
-          ) : (
+          {mode !== "code" && (
             <input
-              value={invite}
-              onChange={(e) => setInvite(e.target.value.toUpperCase())}
-              maxLength={8}
-              placeholder={t.login.invite}
-              className={`${input} mt-3 font-mono tracking-widest placeholder:font-sans placeholder:tracking-normal`}
+              type="password"
+              required
+              minLength={mode === "signup" ? PASSWORD_MIN : undefined}
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={mode === "signup" ? t.login.newPassword : t.login.password}
+              className={`${input} mt-3`}
             />
           )}
-          <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-white/70">
-            <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 accent-white" />
-            {t.login.marketing}
-          </label>
+          {mode === "signup" && (
+            <>
+              {fromInvite ? (
+                <p className="mt-3 text-xs text-emerald-300">{t.login.inviteFromLink}</p>
+              ) : (
+                <input
+                  value={invite}
+                  onChange={(e) => setInvite(e.target.value.toUpperCase())}
+                  maxLength={8}
+                  placeholder={t.login.invite}
+                  className={`${input} mt-3 font-mono tracking-widest placeholder:font-sans placeholder:tracking-normal`}
+                />
+              )}
+              <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-white/70">
+                <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 accent-white" />
+                {t.login.marketing}
+              </label>
+            </>
+          )}
         </>
       ) : (
         <>
@@ -158,7 +165,6 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
             autoFocus
             required
             autoComplete="one-time-code"
-            pattern="[0-9]{6}"
             maxLength={6}
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
@@ -166,10 +172,10 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
             className={`${input} mt-6 text-center font-mono text-lg tracking-[0.5em] placeholder:font-sans placeholder:text-sm placeholder:tracking-normal`}
           />
           <div className="mt-3 flex justify-between text-xs text-white/60">
-            <button type="button" onClick={() => setStep("email")} className="hover:text-white">
+            <button type="button" onClick={() => setSent(false)} className="hover:text-white">
               {t.login.changeEmail}
             </button>
-            <button type="button" disabled={cooldown > 0 || busy} onClick={() => sendCode()} className="hover:text-white disabled:opacity-50">
+            <button type="button" disabled={cooldown > 0 || busy} onClick={sendCode} className="hover:text-white disabled:opacity-50">
               {cooldown > 0 ? t.login.resendIn(cooldown) : t.login.resend}
             </button>
           </div>
@@ -183,19 +189,24 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
         className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-medium text-black transition-opacity hover:opacity-90 disabled:opacity-60"
       >
         {busy && <Loader2 className="size-4 animate-spin" />}
-        {step === "email" ? t.login.sendCode : t.login.submit}
+        {button}
       </button>
-      <p className="mt-4 text-center text-[11px] text-white/45">
+
+      {mode !== "signup" && (
+        <button
+          type="button"
+          onClick={() => switchMode(mode === "code" ? "signin" : "code")}
+          className="mt-4 w-full text-center text-xs text-white/55 hover:text-white"
+        >
+          {mode === "code" ? t.login.backToPassword : t.login.forgot}
+        </button>
+      )}
+      <p className="mt-3 text-center text-[11px] text-white/45">
         {t.login.agree}{" "}
         <Link href="/privacy" className="underline hover:text-white">
           {t.login.privacy}
         </Link>
       </p>
-      {step === "email" && (
-        <button type="button" onClick={() => switchTo("admin")} className="mt-3 w-full text-center text-[11px] text-white/40 hover:text-white">
-          {t.login.adminLink}
-        </button>
-      )}
     </form>
   );
 }

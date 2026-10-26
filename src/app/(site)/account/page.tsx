@@ -28,6 +28,7 @@ export default async function AccountPage() {
       invited={invited}
       freeItem={freeItem && { id: freeItem.id, title: itemText(freeItem, locale).title }}
       marketing={user.marketingOptIn}
+      hasPassword={user.hasPassword}
     />
   );
 }

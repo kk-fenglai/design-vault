@@ -3,8 +3,8 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { sql } from "./db";
 
-// 用户登录:邮箱验证码,会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
-// 站长只有一个:ADMIN_EMAIL,只能用 ADMIN_PASSWORD 密码登录(不走验证码,发信出问题也进得了后台)
+// 用户登录:邮箱 + 密码(注册时验证一次邮箱),忘记密码用邮箱验证码;会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
+// 站长只有一个:ADMIN_EMAIL,密码是环境变量 ADMIN_PASSWORD(不走验证码,发信出问题也进得了后台)
 const COOKIE = "dv_session";
 const MAX_AGE = 30 * 24 * 60 * 60;
 const MAX_FAILS = 5;
@@ -82,6 +82,8 @@ export interface SessionUser {
   freeItemId: string | null;
   inviteCode: string;
   marketingOptIn: boolean;
+  /** 设置过登录密码(站长的密码在环境变量里,这里不算) */
+  hasPassword: boolean;
 }
 
 /** 当前登录用户;同一次请求里只查一次数据库 */
@@ -91,8 +93,9 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
   const [id, expires, signature] = token.split(".");
   if (!id || !(Number(expires) > Date.now()) || !safeEqual(signature ?? "", sign(`${id}.${expires}`))) return null;
 
-  const [row] = await sql<{ email: string; email_display: string; unlocked_at: Date | null; free_item_id: string | null; invite_code: string; marketing_opt_in: boolean }[]>`
-    select email, email_display, unlocked_at, free_item_id, invite_code, marketing_opt_in from users where id = ${id}`;
+  const [row] = await sql<{ email: string; email_display: string; unlocked_at: Date | null; free_item_id: string | null; invite_code: string; marketing_opt_in: boolean; has_password: boolean }[]>`
+    select email, email_display, unlocked_at, free_item_id, invite_code, marketing_opt_in, password_hash is not null as has_password
+    from users where id = ${id}`;
   if (!row) return null;
   const isAdmin = row.email === adminEmail();
   return {
@@ -103,6 +106,7 @@ export const currentUser = cache(async (): Promise<SessionUser | null> => {
     freeItemId: row.free_item_id,
     inviteCode: row.invite_code,
     marketingOptIn: row.marketing_opt_in,
+    hasPassword: row.has_password,
   };
 });
 

@@ -1,8 +1,9 @@
 import { randomBytes, randomInt } from "node:crypto";
-import { adminEmail, normalizeEmail, safeEqual, sign } from "./auth";
+import { adminEmail, checkAdminLogin, normalizeEmail, safeEqual, sign } from "./auth";
 import { sql } from "./db";
 import type { ErrorKey, Locale } from "./i18n";
 import { sendLoginCode } from "./mail";
+import { hashPassword, validPassword, verifyPassword } from "./password";
 
 /** 登录/注册/解锁失败的原因,接口按语言翻译成提示 */
 export class AuthError extends Error {
@@ -76,17 +77,20 @@ export async function requestCode(input: unknown, ip: string, locale: Locale) {
 
 /**
  * 校验验证码:老用户直接登录,新邮箱建账号(= 注册完成)。
+ * 注册时带着密码一起提交,验证码通过后才保存;老用户带了密码就是改密码(验证码已证明邮箱是本人的)。
  * 新账号带了有效邀请码时,邀请人永久解锁全部模板
  */
 export async function verifyCode(
   input: unknown,
   code: unknown,
   ip: string,
-  { invite, inviteFromCookie, marketing }: { invite?: string; inviteFromCookie?: string; marketing: boolean },
+  { invite, inviteFromCookie, marketing, password }: { invite?: string; inviteFromCookie?: string; marketing: boolean; password?: unknown },
 ) {
   const { email, display } = parseEmail(input);
   // 站长只能用密码登录(配置之前留下的验证码也不认)
   if (email === adminEmail()) throw new AuthError("useAdminPassword");
+  // 密码不合格要在用掉验证码之前提示
+  if (password !== undefined && !validPassword(password)) throw new AuthError("passwordTooShort");
 
   // 手动填的邀请码无效要提示;cookie 里的无效就忽略
   let inviterId: string | null = null;
@@ -107,7 +111,9 @@ export async function verifyCode(
   }
   await sql`delete from login_codes where email = ${email}`;
 
-  const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now() where email = ${email} returning id`;
+  const hash = password === undefined ? null : await hashPassword(password as string);
+  const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now(), password_hash = coalesce(${hash}, password_hash)
+    where email = ${email} returning id`;
   if (existing) return { id: existing.id, isNew: false };
 
   const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users
@@ -117,8 +123,8 @@ export async function verifyCode(
   const id = randomBytes(6).toString("hex");
   return sql.begin(async (tx) => {
     const [created] = await tx<{ id: string }[]>`
-      insert into users (id, email, email_display, invite_code, invited_by, marketing_opt_in, marketing_opt_in_at, signup_ip, last_login_at)
-      values (${id}, ${email}, ${display}, ${inviteCode()}, ${inviterId}, ${marketing}, ${marketing ? new Date() : null}, ${ip}, now())
+      insert into users (id, email, email_display, invite_code, invited_by, marketing_opt_in, marketing_opt_in_at, signup_ip, last_login_at, password_hash)
+      values (${id}, ${email}, ${display}, ${inviteCode()}, ${inviterId}, ${marketing}, ${marketing ? new Date() : null}, ${ip}, now(), ${hash})
       on conflict (email) do nothing returning id`;
     // 同一邮箱并发注册:另一个请求已经建好了,当作登录
     if (!created) {
@@ -130,8 +136,28 @@ export async function verifyCode(
   });
 }
 
+/**
+ * 邮箱 + 密码登录,成功返回用户 id 和是否站长;邮箱不存在、没设密码、密码错都返回 null,不区分。
+ * 站长的密码是环境变量 ADMIN_PASSWORD
+ */
+export async function passwordLogin(input: unknown, password: unknown, ip: string) {
+  const email = typeof input === "string" ? normalizeEmail(input) : null;
+  if (!email || typeof password !== "string") return null;
+  if (email === adminEmail()) return checkAdminLogin(email, password) ? { id: await adminUserId(ip), isAdmin: true } : null;
+
+  const [row] = await sql<{ id: string; password_hash: string | null }[]>`select id, password_hash from users where email = ${email}`;
+  if (!(await verifyPassword(password, row?.password_hash ?? null))) return null;
+  await sql`update users set last_login_at = now() where id = ${row.id}`;
+  return { id: row.id, isAdmin: false };
+}
+
+export async function setPassword(userId: string, password: unknown) {
+  if (!validPassword(password)) throw new AuthError("passwordTooShort");
+  await sql`update users set password_hash = ${await hashPassword(password)} where id = ${userId}`;
+}
+
 /** 站长密码登录成功后取站长账号,第一次登录时建好(邀请码等字段和普通用户一样) */
-export async function adminUserId(ip: string) {
+async function adminUserId(ip: string) {
   const email = adminEmail()!;
   const [row] = await sql<{ id: string }[]>`
     insert into users (id, email, email_display, invite_code, signup_ip, last_login_at)

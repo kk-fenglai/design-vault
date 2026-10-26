@@ -54,3 +54,6 @@ create table if not exists code_sends (
   created_at timestamptz not null default now()
 );
 create index if not exists code_sends_ip on code_sends (ip, created_at);
+
+-- 密码登录(2026-10-26):scrypt 哈希,格式 scrypt$<salt>$<key>;只用验证码注册、还没设密码的用户为空
+alter table users add column if not exists password_hash text;
