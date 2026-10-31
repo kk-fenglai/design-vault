@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
-import { siteConfig } from "./site-config";
+import { isFreeItem, siteConfig } from "./site-config";
 import { fileUrl, type ItemSummary, SCOPE_PATH, type VaultItem } from "./types";
 
 /** 站点对外地址:优先 SITE_URL,其次 Vercel 生产域名,本地开发退回 localhost */
@@ -132,7 +132,8 @@ export function templateLd(item: VaultItem, locale: Locale) {
       dateCreated: item.createdAt,
       datePublished: item.createdAt,
       inLanguage: t.htmlLang,
-      isAccessibleForFree: true,
+      // 只有免注册样板的源码是公开的;其余模板预览免费,提示词和源码仍要解锁
+      isAccessibleForFree: isFreeItem(item.id),
       publisher: PUBLISHER(),
       isPartOf: { "@type": "WebSite", name: "Design Vault", url: siteUrl() },
       interactionStatistic: {

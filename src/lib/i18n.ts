@@ -16,6 +16,7 @@ const zh = {
   switchTo: "Switch to English",
   switchLabel: "EN",
   site: { home: "首页", follow: "关注我们:" },
+  freeSample: "免费样板 · 无需注册",
   nav: { explore: "全部模板", sections: "功能区模板", sites: "行业整站模板", search: "搜索", logout: "退出登录", signIn: "登录", account: "我的账号" },
   scope: { section: "功能区模板", site: "行业整站模板" } as Record<Scope, string>,
   landing: {
@@ -82,6 +83,11 @@ const zh = {
       "用邮箱免费注册并解锁模板,然后复制「设计提示词」和源码,或点「交给 AI 构建」直接发送到 Claude、Cursor、ChatGPT、DeepSeek。",
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
+    howFree: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "这个样板无需注册:直接复制「设计提示词」和源码,或点「交给 AI 构建」发送到 Claude、Cursor、ChatGPT、DeepSeek。下载整站 zip 和 3D 模型也不用登录,而且不消耗免费解锁次数。",
+      "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
+    ],
   },
   faq: {
     title: "常见问题",
@@ -104,7 +110,7 @@ const zh = {
       },
       {
         q: "需要付费或注册吗?",
-        a: "不用付费。浏览和预览不用注册;用邮箱免费注册就能免费解锁 1 个模板的提示词和源码,邀请 1 位朋友注册后永久解锁全部模板。",
+        a: "不用付费。浏览和预览不用注册。其中一个样板的提示词、源码、整站 zip 和 3D 模型无需注册即可使用,打开它也不会消耗免费解锁次数。用邮箱免费注册还能再解锁 1 个其他模板,邀请 1 位朋友注册后永久解锁全部模板。",
       },
     ],
   },
@@ -154,6 +160,8 @@ const zh = {
     marketing: "有新模板时发邮件通知我(随时可以取消)",
     agree: "继续即表示你已阅读",
     privacy: "隐私说明",
+    and: "和",
+    terms: "使用条款",
     failed: "操作失败,请重试",
     forgot: "忘记密码?用验证码登录",
     showPassword: "显示密码",
@@ -163,7 +171,7 @@ const zh = {
   unlock: {
     title: "解锁提示词与源码",
     includes: "解锁后可以使用设计提示词、源码、HTML、交给 AI 构建和下载。",
-    guest: "用邮箱免费注册,就能免费解锁 1 个模板;邀请 1 位朋友注册,永久解锁全部模板。",
+    guest: "用邮箱免费注册,就能免费解锁 1 个模板;邀请 1 位朋友注册,永久解锁全部模板。另有一个样板无需注册,打开就能用,也不占这次免费机会。",
     signUp: "免费注册解锁",
     free: "你有 1 次免费解锁。用在这个模板上后永久有效,不能更换。",
     useFree: "用免费次数解锁",
@@ -189,7 +197,7 @@ const zh = {
     inviteCode: "邀请码",
     invited: (n: number) => `已成功邀请 ${n} 人`,
     freeTitle: "免费解锁",
-    freeUnused: "还没用。打开任意模板详情页就可以用。",
+    freeUnused: "还没用。免费样板不占这次机会;打开其他模板的详情页就可以用。",
     freeUsed: "已用在:",
     marketing: "有新模板时发邮件通知我",
     saved: "已保存",
@@ -212,13 +220,51 @@ const zh = {
   },
   privacy: {
     title: "隐私说明",
-    updated: "更新于 2026-10-26",
+    updated: "更新于 2026-10-31",
     sections: [
       { h: "我们收集什么", p: "注册时只收集你的邮箱地址;另外记录注册时间、注册时的 IP 地址(用于防止刷号)、邀请关系、解锁状态,以及你是否愿意接收新模板通知邮件。" },
       { h: "用来做什么", p: "邮箱用于发送登录验证码和识别你的账号;只有你主动勾选同意后,我们才会给你发新模板通知邮件。我们不出售、不出租你的信息。" },
       { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件;以后的每封通知邮件里也会有退订链接。" },
       { h: "保存与删除", p: "数据保存在我们使用的云数据库中。如果想删除账号和全部数据,请发邮件联系站长,我们会在收到后尽快处理。" },
-      { h: "Cookie", p: "我们只使用必要的 cookie:登录状态、界面语言,以及你通过邀请链接打开网站时记下的邀请码(30 天)。没有广告或跟踪 cookie。" },
+      { h: "Cookie", p: "我们只使用必要的 cookie:登录状态、界面语言,以及你通过邀请链接打开网站时记下的邀请码(30 天)。没有广告 cookie。访问统计不使用 cookie,见下一节。" },
+      { h: "访问统计", p: "我们使用 Vercel Web Analytics 统计页面访问,以及少量操作(注册、解锁模板、复制提示词、点击「交给 AI 构建」、下载源码或 3D 模型)。它不使用 cookie,也不收集邮箱、提示词、源码正文或邀请码;事件里只带模板编号、界面语言和所点工具的名称。数据由 Vercel 按其自身政策保存。除此之外没有别的跟踪。" },
+    ],
+  },
+  terms: {
+    title: "使用条款",
+    meta: "可将 Design Vault 的模板用于个人和商业最终项目(包括客户网站);不得把模板、模板包或 UI kit 再出售或公开再分发。",
+    effectiveKnown: (date: string) => `生效日期:${date}`,
+    effectivePlaceholder: "生效日期:[生效日期]",
+    contactLead: "如有许可、素材权利或账号问题,请通过",
+    contactOr: "或",
+    contactEnd: " 联系。",
+    contactPlaceholder: "[联系邮箱]",
+    discord: "Discord",
+    sections: [
+      {
+        h: "你可以怎么用",
+        p: "在站长有权授权的范围内,Design Vault 允许您将合法取得的模板源码、设计提示词、预览 HTML 和随附 3D 模型文件用于个人或商业最终项目,包括客户网站;您可复制、修改并部署这些内容。署名 Design Vault 值得感谢,但不是本许可的条件。免费样板或解锁访问都不改变这些使用限制。",
+      },
+      {
+        h: "不可以怎么用",
+        p: "您不得将上述内容原样或修改后作为模板、模板合集、UI kit 或可重复使用的设计资源进行出售、公开再分发或转授权;也不得将资源文件单独打包提供下载。向客户交付特定最终项目所需的代码和资源不受此限制,但不得借此提供模板再销售权。本条款不转让内容所有权。",
+      },
+      {
+        h: "第三方素材与关系声明",
+        p: "模板是对视觉语言的原创再创作,不表示与任何参考品牌、产品或设计师存在官方关系。模板中的第三方照片、字体、视频及其他资源受各自许可约束,不自动包含在上述授权中。站长须在发布前核实其来源以及商用、修改和再分发权,标明例外或替换为可授权资源;使用者应遵守已标示的第三方许可。3D 模型如含第三方内容,同样适用。未核实权利的资源不得被视为已获商用授权。",
+      },
+      {
+        h: "按现状提供",
+        p: "内容按「现状」和「可用状态」提供,在适用法律允许范围内不作适销性、特定用途适用性、不侵权、准确性或持续可用性的保证;站长不对使用内容产生的损失承担法律允许排除的责任。本条款不排除法律不得排除的权利或责任。",
+      },
+      {
+        h: "交给 AI 时",
+        p: "使用提示词或「交给 AI 构建」(Build with AI)时,您须自行审查 AI 输出的正确性、安全性、第三方权利及所选工具的条款。本站不保证生成结果与预览一致,也不保证输出具有独占性或可直接上线。",
+      },
+      {
+        h: "账号与访问",
+        p: "账号、免费解锁及邀请资格以网站公布的规则为准;不得通过虚假账号、自动化滥用或绕过访问控制取得受限内容。浏览、下载或取得访问资格不等于获得模板再分发权。",
+      },
     ],
   },
   admin: {
@@ -513,6 +559,7 @@ const en: Messages = {
   switchTo: "切换到中文",
   switchLabel: "中文",
   site: { home: "home", follow: "Follow us:" },
+  freeSample: "Free sample — no sign-up",
   nav: { explore: "All templates", sections: "Section templates", sites: "Industry site templates", search: "Search", logout: "Log out", signIn: "Sign in", account: "My account" },
   scope: { section: "Section Templates", site: "Industry Sites" },
   landing: {
@@ -580,6 +627,11 @@ const en: Messages = {
       "Sign up free with your email and unlock the template, then copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek.",
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
+    howFree: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "This sample needs no sign-up: copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek. The full-site zip and 3D model download without an account, and opening this page does not use a free unlock.",
+      "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
+    ],
   },
   faq: {
     title: "FAQ",
@@ -602,7 +654,7 @@ const en: Messages = {
       },
       {
         q: "Is it free? Do I need an account?",
-        a: "It is free. Browsing and previews need no account. Sign up free with your email to unlock the prompt and source of 1 template, and invite 1 friend to sign up to unlock every template for good.",
+        a: "It is free. Browsing and previews need no account. One sample template's prompt, source, full-site zip and 3D model are available with no sign-up, and opening it does not use a free unlock. Sign up free with your email to unlock 1 other template, and invite 1 friend to sign up to unlock every template for good.",
       },
     ],
   },
@@ -652,6 +704,8 @@ const en: Messages = {
     marketing: "Email me when new templates arrive (unsubscribe anytime)",
     agree: "By continuing you confirm you've read the",
     privacy: "privacy notice",
+    and: " and the ",
+    terms: "terms of use",
     failed: "Something went wrong. Please try again",
     forgot: "Forgot your password? Sign in with a code",
     showPassword: "Show password",
@@ -661,7 +715,7 @@ const en: Messages = {
   unlock: {
     title: "Unlock prompt & source",
     includes: "Unlocking gives you the design prompt, source code, HTML, Build with AI and downloads.",
-    guest: "Sign up free with your email to unlock 1 template. Invite 1 friend to sign up and unlock every template for good.",
+    guest: "Sign up free with your email to unlock 1 template. Invite 1 friend to sign up and unlock every template for good. One sample is open with no sign-up and does not use your free unlock.",
     signUp: "Sign up free to unlock",
     free: "You have 1 free unlock. Once used on this template it's permanent and can't be moved.",
     useFree: "Use my free unlock",
@@ -687,7 +741,7 @@ const en: Messages = {
     inviteCode: "Invite code",
     invited: (n: number) => `${n} ${n === 1 ? "friend" : "friends"} signed up`,
     freeTitle: "Free unlock",
-    freeUnused: "Not used yet. Open any template page to use it.",
+    freeUnused: "Not used yet. The free sample doesn't use it. Open any other template page to use it.",
     freeUsed: "Used on:",
     marketing: "Email me when new templates arrive",
     saved: "Saved",
@@ -710,13 +764,51 @@ const en: Messages = {
   },
   privacy: {
     title: "Privacy notice",
-    updated: "Updated 2026-10-26",
+    updated: "Updated 2026-10-31",
     sections: [
       { h: "What we collect", p: "When you sign up we only collect your email address. We also record when you signed up, the IP address used (to prevent fake accounts), who invited you, what you've unlocked, and whether you agreed to receive new-template emails." },
       { h: "How we use it", p: "Your email is used to send sign-in codes and identify your account. We only send new-template emails if you opted in. We never sell or rent your information." },
       { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time, and every such email will include an unsubscribe link." },
       { h: "Storage and deletion", p: "Data is stored in the cloud database we use. To delete your account and all of its data, email the site owner and we'll handle it as soon as possible." },
-      { h: "Cookies", p: "We only use necessary cookies: your sign-in session, your interface language, and the invite code remembered for 30 days when you open an invite link. No advertising or tracking cookies." },
+      { h: "Cookies", p: "We only use necessary cookies: your sign-in session, your interface language, and the invite code remembered for 30 days when you open an invite link. No advertising cookies. Visit statistics do not use cookies; see the next section." },
+      { h: "Analytics", p: "We use Vercel Web Analytics to count page views and a few actions (sign-up, unlocking a template, copying a prompt, clicking Build with AI, and downloading source or a 3D model). It does not use cookies, and it does not collect your email, prompt text, source code or invite code. An event carries only a template id, the interface language and the name of the tool you clicked. Vercel stores that data under its own policy. No other tracking is used." },
+    ],
+  },
+  terms: {
+    title: "Terms of use",
+    meta: "Use Design Vault templates in personal and commercial end products, including client sites. Do not resell or redistribute them as templates, template packs or UI kits.",
+    effectiveKnown: (date: string) => `Effective date: ${date}`,
+    effectivePlaceholder: "Effective date: [effective date]",
+    contactLead: "For licensing, asset-rights or account questions, contact",
+    contactOr: "or",
+    contactEnd: ".",
+    contactPlaceholder: "[contact email]",
+    discord: "Discord",
+    sections: [
+      {
+        h: "What you may do",
+        p: "To the extent the owner has the right to grant permission, Design Vault permits you to copy, modify and deploy lawfully obtained template source code, design prompts, preview HTML and included 3D model files in personal and commercial end products, including client websites. Attribution to Design Vault is appreciated but not required. Free access or unlocking does not change these restrictions.",
+      },
+      {
+        h: "What you may not do",
+        p: "You may not sell, publicly redistribute or sublicense these materials, unchanged or modified, as templates, template packs, UI kits or reusable design resources, or offer resource files as standalone downloads. Delivering code and assets needed for a specific client end product is permitted, without granting template resale rights. Ownership is not transferred.",
+      },
+      {
+        h: "Third-party assets and no affiliation",
+        p: "Templates are original recreations of visual language and imply no official affiliation with reference brands, products or designers. Third-party photos, fonts, videos and other assets remain subject to their own licenses and are not automatically covered by this permission. The owner must verify provenance and commercial, modification and redistribution rights before publication, identifying exceptions or replacing assets as necessary. Users must comply with disclosed third-party licenses. The same applies to third-party content within 3D models. Unverified assets must not be represented as cleared for commercial use.",
+      },
+      {
+        h: "Provided as is",
+        p: "Materials are provided “as is” and “as available.” To the extent permitted by applicable law, no warranties are given, including merchantability, fitness for a particular purpose, non-infringement, accuracy or continued availability; liability for losses is excluded only where legally permitted. These Terms do not exclude rights or liabilities that cannot lawfully be excluded.",
+      },
+      {
+        h: "Build with AI",
+        p: "When using prompts or “Build with AI,” you are responsible for reviewing AI output for correctness, security, third-party rights and compliance with the selected tool’s terms. Design Vault does not guarantee a match to the preview, exclusive output or production readiness.",
+      },
+      {
+        h: "Accounts and access",
+        p: "Accounts, free unlocks and invitations are subject to the rules published on the site. Do not use fake accounts, automated abuse or access-control circumvention to obtain restricted materials. Access and downloads do not grant template redistribution rights.",
+      },
     ],
   },
   admin: {

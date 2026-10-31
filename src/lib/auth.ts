@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { sql } from "./db";
+import { isFreeItem } from "./site-config";
 
 // 用户登录:邮箱 + 密码(注册时验证一次邮箱),忘记密码用邮箱验证码;会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
 // 站长只有一个:ADMIN_EMAIL,密码是环境变量 ADMIN_PASSWORD(不走验证码,发信出问题也进得了后台)
@@ -129,9 +130,12 @@ export async function requireAdmin() {
   if (!(await isAdmin())) notFound();
 }
 
-/** 能不能拿走这个模板的提示词、源码和下载 */
+/**
+ * 能不能拿走这个模板的提示词、源码和下载。
+ * 免费样板对未登录访客也开放,并且不要求、不消耗免费解锁次数。
+ */
 export function canAccess(user: SessionUser | null, itemId: string) {
-  return Boolean(user && (user.unlockedAll || user.freeItemId === itemId));
+  return isFreeItem(itemId) || Boolean(user && (user.unlockedAll || user.freeItemId === itemId));
 }
 
 // 验证码校验失败计数(存数据库:无服务器环境下每次请求可能是不同的进程)

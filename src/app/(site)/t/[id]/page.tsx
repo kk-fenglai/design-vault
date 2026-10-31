@@ -5,10 +5,14 @@ import { TemplateDetail } from "@/components/template-detail";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
-import { getItem } from "@/lib/store";
 import { coverImage, pageMeta, templateLd } from "@/lib/seo";
+import { isFreeItem } from "@/lib/site-config";
+import { getItem } from "@/lib/store";
 
 type Props = { params: Promise<{ id: string }> };
+
+// 提示词和源码按当前访客下发。布局已经是动态的;这里再声明一次,避免以后改布局时把详情页静态化,公共缓存把解锁内容发给别人
+export const dynamic = "force-dynamic";
 
 /** 草稿只有站长能看,访客一律 404 */
 async function visibleItem(id: string) {
@@ -38,11 +42,17 @@ export default async function TemplatePage({ params }: Props) {
   const [user, locale] = await Promise.all([currentUser(), getLocale()]);
   // 结构化数据只用标题、简介、源码语言等公开信息,不含提示词和源码
   const ld = item.status === "published" && <JsonLd data={templateLd(item, locale)} />;
+  const freeSample = isFreeItem(item.id);
   if (canAccess(user, item.id)) {
     return (
       <>
         {ld}
-        <TemplateDetail item={item} freeUnlocked={!user!.unlockedAll} />
+        <TemplateDetail
+          item={item}
+          freeSample={freeSample}
+          // 样板不占免费次数,也不要显示「已用免费次数解锁」
+          freeUnlocked={Boolean(user && !user.unlockedAll && !freeSample && user.freeItemId === item.id)}
+        />
       </>
     );
   }

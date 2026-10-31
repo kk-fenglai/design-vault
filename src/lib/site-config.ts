@@ -50,6 +50,7 @@ export const siteConfig = {
       links: [
         { label: { zh: "我的账号", en: "My account" }, href: "/account" },
         { label: { zh: "隐私说明", en: "Privacy" }, href: "/privacy" },
+        { label: { zh: "使用条款", en: "Terms" }, href: "/terms" },
       ],
     },
   ] as { title: Text; links: { label: Text; href: string }[] }[],
@@ -65,4 +66,25 @@ export const siteConfig = {
     { kind: "instagram", href: "" },
   ] as { kind: "github" | "twitter" | "youtube" | "instagram"; href: string }[],
   copyright: `© ${new Date().getFullYear()} Design Vault`,
+  /**
+   * 使用条款页上的生效日期和公开联系邮箱。仓库里没有可确定的公开联系邮箱
+   * (站长登录邮箱不是对外联络地址),所以上线前由站长填上。
+   * 留空时页面显示占位符 [生效日期] / [effective date]、[联系邮箱] / [contact email]。
+   * 日期用 ISO,如 2026-11-01;邮箱只填地址。
+   */
+  terms: {
+    effectiveDate: "",
+    contactEmail: "",
+  },
 };
+
+/**
+ * 免注册即可拿走提示词、源码、整站 zip 和 3D 模型的样板。
+ * 只在这里配置一份 id;服务端授权和前台徽章都用 isFreeItem()。
+ * 站长已确认该模板的 3D 模型可以公开分发。
+ */
+export const freeItemIds = ["31a668735cd9"] as const;
+
+export function isFreeItem(itemId: string) {
+  return (freeItemIds as readonly string[]).includes(itemId);
+}

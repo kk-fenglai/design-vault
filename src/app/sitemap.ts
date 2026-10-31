@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/explore", { changeFrequency: "daily", priority: 0.9, lastModified }),
     entry("/sites", { changeFrequency: "daily", priority: 0.8, lastModified }),
     entry("/sections", { changeFrequency: "daily", priority: 0.8, lastModified }),
+    entry("/terms", { changeFrequency: "yearly", priority: 0.3 }),
     ...items.map((item) => {
       const image = coverImage(item);
       return entry(`/t/${item.id}`, {

@@ -2,7 +2,7 @@
 // 固定用英文写,每个模板附中文标题,方便中文问答引擎也能匹配。
 import { categoryLabel, itemText, messages } from "./i18n";
 import { absoluteUrl, langName } from "./seo";
-import { siteConfig } from "./site-config";
+import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
 import { categoriesOf, type ItemSummary, type Scope } from "./types";
 
@@ -16,13 +16,18 @@ function line(item: ItemSummary) {
   return `- [${text.title}](${absoluteUrl(`/t/${item.id}`)})${zh}${desc}${tags}`;
 }
 
-function intro() {
+function intro(items: ItemSummary[]) {
+  const free = items.filter((item) => isFreeItem(item.id));
+  const freeLine = free.length
+    ? `Free sample, no sign-up required: ${free.map((item) => `[${itemText(item, "en").title}](${absoluteUrl(`/t/${item.id}`)})`).join(", ")}. Its design prompt, reference source, full-site download and 3D model are on that page. Opening it does not use a free unlock.`
+    : "";
   return [
     "# Design Vault",
     "",
     `> ${siteConfig.description.en}`,
     "",
-    "Design Vault is a free, bilingual (English / 中文) library of front-end website templates. Every template page shows a live preview, a design prompt written so an AI model can rebuild the page from text alone, and reference source code (React + Tailwind CSS by default). Browsing and previews are open to everyone; signing up free with an email unlocks the prompt and source of 1 template, and inviting 1 friend unlocks every template. Unlocked templates can be copied or sent with the \"Build with AI\" button to Claude, Cursor, ChatGPT or DeepSeek.",
+    "Design Vault is a free, bilingual (English / 中文) library of front-end website templates. Every template page shows a live preview, a design prompt written so an AI model can rebuild the page from text alone, and reference source code (React + Tailwind CSS by default). Browsing and previews are open to everyone. One sample template is fully open with no sign-up. Signing up free with an email unlocks the prompt and source of 1 other template, and inviting 1 friend unlocks every template. Unlocked templates can be copied or sent with the \"Build with AI\" button to Claude, Cursor, ChatGPT or DeepSeek.",
+    ...(freeLine ? ["", freeLine] : []),
     "",
     "Templates come in two scopes:",
     `- ${t.scope.section} (${absoluteUrl("/sections")}): single page sections such as navbars, hero sections, feature grids, pricing tables, FAQs and footers, to combine into new pages.`,
@@ -35,6 +40,7 @@ function intro() {
     `- [All templates](${absoluteUrl("/explore")}): featured and latest templates, plus an FAQ`,
     `- [Industry site templates](${absoluteUrl("/sites")})`,
     `- [Section templates](${absoluteUrl("/sections")})`,
+    `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not`,
     `- [Full text for LLMs](${absoluteUrl("/llms-full.txt")}): every template with its summary, tags and what it includes`,
     "",
   ];
@@ -59,10 +65,10 @@ function grouped(items: ItemSummary[], render: (item: ItemSummary) => string[]) 
 
 export async function llmsTxt() {
   const items = await listItems();
-  return [...intro(), ...grouped(items, (i) => [line(i)])].join("\n");
+  return [...intro(items), ...grouped(items, (i) => [line(i)])].join("\n");
 }
 
-/** 完整版:每个模板的简介、标签和包含内容;提示词和源码全文要在网站上注册解锁,这里不放 */
+/** 完整版:每个模板的简介、标签和包含内容。提示词和源码全文不放这里,免费样板也只注明页面上免注册可看 */
 export async function llmsFullTxt() {
   const summaries = await listItems();
   const full = new Map((await Promise.all(summaries.map((s) => getItem(s.id)))).filter(Boolean).map((i) => [i!.id, i!]));
@@ -73,12 +79,23 @@ export async function llmsFullTxt() {
     if (s.titleZh) out.push(`中文标题:${s.titleZh}`);
     if (text.description) out.push(`Summary: ${text.description}`);
     if (text.tags.length) out.push(`Tags: ${text.tags.join(", ")}`);
-    if (item?.prompt) out.push("Design prompt: available on the template page after a free sign-up");
-    if (item?.source) out.push(`Reference source: ${langName(item.source.lang)}, available on the template page after a free sign-up`);
+    const free = isFreeItem(s.id);
+    if (item?.prompt) {
+      out.push(free ? "Design prompt: on the template page, no sign-up required (free sample)" : "Design prompt: available on the template page after a free sign-up");
+    }
+    if (item?.source) {
+      out.push(
+        free
+          ? `Reference source: ${langName(item.source.lang)}, on the template page, no sign-up required (free sample)`
+          : `Reference source: ${langName(item.source.lang)}, available on the template page after a free sign-up`,
+      );
+    }
+    if (free && item?.file) out.push("Full-site download: on the template page, no sign-up required");
+    if (free && item?.model) out.push("3D model: on the template page, no sign-up required");
     out.push("");
     return out;
   });
-  return [...intro(), ...body].join("\n");
+  return [...intro(summaries), ...body].join("\n");
 }
 
 export function textResponse(body: string) {

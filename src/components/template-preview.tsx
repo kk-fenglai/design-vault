@@ -2,6 +2,7 @@
 
 import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { fileUrl, type VaultItem } from "@/lib/types";
 import { ScaledFrame } from "./item-preview";
 import { useT } from "./locale";
@@ -31,7 +32,7 @@ export function TemplatePreview({
   /** 没解锁:隐藏下载和 3D 模型按钮 */
   locked?: boolean;
 }) {
-  const { t } = useT();
+  const { locale, t } = useT();
   const [device, setDevice] = useState<(typeof DEVICES)[number]>(DEVICES[0]);
   const bust = (url: string) => (version ? `${url}?v=${version}` : url);
   const pageUrl = item.entry ? bust(fileUrl(item.id, item.entry)) : null;
@@ -65,12 +66,23 @@ export function TemplatePreview({
               </a>
             )}
             {!locked && item.file && (
-              <a href={fileUrl(item.id, item.file)} download className={action}>
+              <a
+                href={fileUrl(item.id, item.file)}
+                download
+                className={action}
+                onClick={() => trackEvent("source_download", { item: item.id, kind: "file", lang: locale })}
+              >
                 <Download className="size-4" /> {t.preview.download}
               </a>
             )}
             {!locked && item.model && (
-              <a href={fileUrl(item.id, item.model)} download={item.modelName ?? true} title={item.modelName} className={action}>
+              <a
+                href={fileUrl(item.id, item.model)}
+                download={item.modelName ?? true}
+                title={item.modelName}
+                className={action}
+                onClick={() => trackEvent("model_download", { item: item.id, lang: locale })}
+              >
                 <Box className="size-4" /> {t.preview.model}
               </a>
             )}

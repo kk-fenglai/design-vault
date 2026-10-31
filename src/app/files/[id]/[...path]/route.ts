@@ -1,7 +1,8 @@
 import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
-import { isOwnCover } from "@/lib/store";
+import { isFreeItem } from "@/lib/site-config";
+import { getItem, isOwnCover } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
 
 type Ctx = { params: Promise<{ id: string; path: string[] }> };
@@ -42,7 +43,18 @@ export async function GET(req: Request, { params }: Ctx) {
   const { id, path: parts } = await params;
   let rel = safeRel(parts.map(decode).join("/"));
   if (!rel || !/^[a-zA-Z0-9_-]+$/.test(id)) return new Response("Not found", { status: 404 });
-  if (LOCKED.test(rel) && !canAccess(await currentUser(), id)) return new Response("Forbidden", { status: 403 });
+  // 拒绝也必须是 private / no-store:公共缓存把 200 或 302 存下来再发给别人,就会把源码包和模型漏出去
+  const lockedFile = LOCKED.test(rel);
+  if (lockedFile) {
+    const user = await currentUser();
+    const privateNoStore = { "cache-control": "private, no-store", vary: "cookie" };
+    if (!canAccess(user, id)) return new Response("Forbidden", { status: 403, headers: privateNoStore });
+    // 样板 id 写在配置里就会放行。下架成草稿后,除站长外不再提供 zip / 模型(和详情页一样)
+    if (isFreeItem(id) && !user?.isAdmin) {
+      const item = await getItem(id);
+      if (!item || item.status !== "published") return new Response("Not found", { status: 404, headers: privateNoStore });
+    }
+  }
 
   try {
     let head = await headObject(itemKey(id, rel));
@@ -59,15 +71,15 @@ export async function GET(req: Request, { params }: Ctx) {
 
     // 大文件(视频、模型、大脚本)交给对象存储直接返回,Range 也由它处理
     if (!isHtml && head.size > PROXY_MAX_BYTES) {
-      return new Response(null, {
-        status: 302,
-        headers: {
-          location: await presignGet(itemKey(id, rel), contentType),
-          "cache-control": "private, max-age=300",
-          // 沙箱预览页(origin null)用 fetch / 模块脚本加载大文件时,跳转这一步也要过 CORS 检查
-          "access-control-allow-origin": "*",
-        },
-      });
+      const redirectHeaders: Record<string, string> = {
+        location: await presignGet(itemKey(id, rel), contentType),
+        // 源码包和模型的跳转不能进共享缓存;签名地址本身一小时过期
+        "cache-control": lockedFile ? "private, no-store" : "private, max-age=300",
+        // 沙箱预览页(origin null)用 fetch / 模块脚本加载大文件时,跳转这一步也要过 CORS 检查
+        "access-control-allow-origin": "*",
+      };
+      if (lockedFile) redirectHeaders.vary = "cookie";
+      return new Response(null, { status: 302, headers: redirectHeaders });
     }
 
     const etag = head.etag || `"${head.size.toString(36)}-${head.lastModified.getTime().toString(36)}"`;
@@ -83,6 +95,7 @@ export async function GET(req: Request, { params }: Ctx) {
     };
     // 预览用的模板 HTML 不进搜索结果(内容在 /t/<id> 详情页),避免重复的薄页面;图片等资源照常可抓
     if (isHtml) headers["x-robots-tag"] = "noindex";
+    if (LOCKED.test(name)) headers.vary = "cookie";
 
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, { status: 304, headers });

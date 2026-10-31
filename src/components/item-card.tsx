@@ -3,8 +3,9 @@
 import { Check, Copy, FileCode2, Film, FolderArchive, Globe, Star } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import type { ItemKind, ItemSummary } from "@/lib/types";
 import { categoryLabel, itemText } from "@/lib/i18n";
+import { isFreeItem } from "@/lib/site-config";
+import type { ItemKind, ItemSummary } from "@/lib/types";
 import { ItemPreview } from "./item-preview";
 import { useT } from "./locale";
 
@@ -15,7 +16,7 @@ export const KIND_ICON: Record<ItemKind, typeof Globe> = {
   snippet: FileCode2,
 };
 
-export function CopyButton({ text, label }: { text: string; label: string }) {
+export function CopyButton({ text, label, onCopied }: { text: string; label: string; onCopied?: () => void }) {
   const [done, setDone] = useState(false);
   const { t } = useT();
   return (
@@ -25,6 +26,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
         e.preventDefault();
         e.stopPropagation();
         navigator.clipboard.writeText(text).then(() => {
+          onCopied?.();
           setDone(true);
           setTimeout(() => setDone(false), 1500);
         });
@@ -75,6 +77,7 @@ export function ItemCard({ item, index }: { item: ItemSummary; index: number }) 
           {categoryLabel(item.category, locale)}
           {itemText(item, locale).tags.length > 0 && ` · ${itemText(item, locale).tags.slice(0, 3).join(" / ")}`}
         </p>
+        {isFreeItem(item.id) && <p className="mt-1 text-[11px] font-medium leading-snug text-emerald-300">{t.freeSample}</p>}
       </div>
     </Link>
   );
