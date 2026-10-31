@@ -234,11 +234,9 @@ const zh = {
     title: "使用条款",
     meta: "可将 Design Vault 的模板用于个人和商业最终项目(包括客户网站);不得把模板、模板包或 UI kit 再出售或公开再分发。",
     effectiveKnown: (date: string) => `生效日期:${date}`,
-    effectivePlaceholder: "生效日期:[生效日期]",
     contactLead: "如有许可、素材权利或账号问题,请通过",
     contactOr: "或",
     contactEnd: " 联系。",
-    contactPlaceholder: "[联系邮箱]",
     discord: "Discord",
     sections: [
       {
@@ -778,11 +776,9 @@ const en: Messages = {
     title: "Terms of use",
     meta: "Use Design Vault templates in personal and commercial end products, including client sites. Do not resell or redistribute them as templates, template packs or UI kits.",
     effectiveKnown: (date: string) => `Effective date: ${date}`,
-    effectivePlaceholder: "Effective date: [effective date]",
     contactLead: "For licensing, asset-rights or account questions, contact",
     contactOr: "or",
     contactEnd: ".",
-    contactPlaceholder: "[contact email]",
     discord: "Discord",
     sections: [
       {

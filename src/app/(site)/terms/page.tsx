@@ -20,7 +20,7 @@ export default async function TermsPage() {
   return (
     <article className="liquid-glass glass-dark mx-auto mt-8 w-full max-w-2xl animate-fade-up rounded-3xl p-6 sm:p-10">
       <h1 className="text-3xl font-semibold tracking-tight text-white">{t.title}</h1>
-      <p className="mt-1 text-xs text-white/50">{date ? t.effectiveKnown(date) : t.effectivePlaceholder}</p>
+      <p className="mt-1 text-xs text-white/50">{t.effectiveKnown(date)}</p>
       {t.sections.map((s) => (
         <section key={s.h} className="mt-6">
           <h2 className="text-base font-medium text-white">{s.h}</h2>
@@ -38,13 +38,9 @@ export default async function TermsPage() {
               {t.contactOr}{" "}
             </>
           ) : null}
-          {email ? (
-            <a href={`mailto:${email}`} className="underline hover:text-white">
-              {email}
-            </a>
-          ) : (
-            t.contactPlaceholder
-          )}
+          <a href={`mailto:${email}`} className="underline hover:text-white">
+            {email}
+          </a>
           {t.contactEnd}
         </p>
       </section>

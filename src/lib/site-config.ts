@@ -66,15 +66,10 @@ export const siteConfig = {
     { kind: "instagram", href: "" },
   ] as { kind: "github" | "twitter" | "youtube" | "instagram"; href: string }[],
   copyright: `© ${new Date().getFullYear()} Design Vault`,
-  /**
-   * 使用条款页上的生效日期和公开联系邮箱。仓库里没有可确定的公开联系邮箱
-   * (站长登录邮箱不是对外联络地址),所以上线前由站长填上。
-   * 留空时页面显示占位符 [生效日期] / [effective date]、[联系邮箱] / [contact email]。
-   * 日期用 ISO,如 2026-11-01;邮箱只填地址。
-   */
+  /** 使用条款的生效日期(ISO)和公开联系邮箱。页面直接显示这两个值。 */
   terms: {
-    effectiveDate: "",
-    contactEmail: "",
+    effectiveDate: "2026-10-31",
+    contactEmail: "hello@zolzy.com",
   },
 };
 
