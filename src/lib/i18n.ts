@@ -17,6 +17,14 @@ const zh = {
   switchLabel: "EN",
   site: { home: "首页", follow: "关注我们:" },
   freeSample: "免费样板 · 无需注册",
+  license: {
+    title: "许可例外",
+    body: "这个模板不适用本站的通用许可,以下面的限制为准;3D 模型是原作者本人的形象,保留所有权利。",
+    files: "许可文件",
+    terms: "使用条款",
+    termsHeading: "个别模板的例外",
+    termsSource: "原项目",
+  },
   nav: { explore: "全部模板", sections: "功能区模板", sites: "行业整站模板", search: "搜索", logout: "退出登录", signIn: "登录", account: "我的账号" },
   scope: { section: "功能区模板", site: "行业整站模板" } as Record<Scope, string>,
   landing: {
@@ -558,6 +566,14 @@ const en: Messages = {
   switchLabel: "中文",
   site: { home: "home", follow: "Follow us:" },
   freeSample: "Free sample — no sign-up",
+  license: {
+    title: "License exception",
+    body: "This template is not covered by the site's general license; the restriction below applies. The 3D model is the original author's likeness, all rights reserved.",
+    files: "License files",
+    terms: "Terms of use",
+    termsHeading: "Template-specific exceptions",
+    termsSource: "Original project",
+  },
   nav: { explore: "All templates", sections: "Section templates", sites: "Industry site templates", search: "Search", logout: "Log out", signIn: "Sign in", account: "My account" },
   scope: { section: "Section Templates", site: "Industry Sites" },
   landing: {

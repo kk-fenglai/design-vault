@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { pageMeta } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { licenseExceptions, siteConfig } from "@/lib/site-config";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -16,6 +17,8 @@ export default async function TermsPage() {
   const date = siteConfig.terms.effectiveDate.trim();
   const email = siteConfig.terms.contactEmail.trim();
   const discord = siteConfig.discordInvite;
+  // 个别模板的许可例外(数据在 site-config.ts),通用条款不变
+  const exceptions = Object.entries(licenseExceptions);
 
   return (
     <article className="liquid-glass glass-dark mx-auto mt-8 w-full max-w-2xl animate-fade-up rounded-3xl p-6 sm:p-10">
@@ -27,6 +30,28 @@ export default async function TermsPage() {
           <p className="mt-1.5 text-sm leading-relaxed text-white/70">{s.p}</p>
         </section>
       ))}
+      {exceptions.length > 0 && (
+        <section id="license-exceptions" className="mt-6 scroll-mt-24">
+          <h2 className="text-base font-medium text-white">{messages[locale].license.termsHeading}</h2>
+          {exceptions.map(([id, ex]) => (
+            <div key={id} className="mt-1.5 text-sm leading-relaxed text-white/70">
+              <p className="font-medium text-white/85">
+                <Link href={`/t/${id}`} className="underline hover:text-white">
+                  {ex.restriction.zh} / {ex.restriction.en}
+                </Link>
+              </p>
+              <p className="mt-1">{ex.terms[locale]}</p>
+              <p className="mt-1">
+                {messages[locale].license.termsSource}: {ex.author} —{" "}
+                <a href={ex.sourceUrl} target="_blank" rel="noopener noreferrer" className="break-all underline hover:text-white">
+                  {ex.sourceUrl}
+                </a>{" "}
+                (code {ex.codeLicense}; {ex.copyright})
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
       <section className="mt-6">
         <p className="text-sm leading-relaxed text-white/70">
           {t.contactLead}{" "}

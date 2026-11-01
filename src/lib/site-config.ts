@@ -83,3 +83,50 @@ export const freeItemIds = ["31a668735cd9"] as const;
 export function isFreeItem(itemId: string) {
   return (freeItemIds as readonly string[]).includes(itemId);
 }
+
+/**
+ * 个别模板的许可例外:这些模板不适用站点的通用许可(个人 + 商用),以这里写的限制为准。
+ * 详情页提示、/terms 例外条款、交给 AI 的构建包、提示词 / 源码下载、整站 zip 里的 LICENSE / NOTICE
+ * 都从这里生成(文本拼装见 lib/license.ts),新增例外只改这一处。
+ */
+export interface LicenseException {
+  /** 限制说明,详情页把两种语言并排显示 */
+  restriction: Text;
+  /** 原作者与原项目 */
+  author: string;
+  sourceUrl: string;
+  /** 代码的开源许可(目前只支持 MIT,LICENSE 文件按它生成) */
+  codeLicense: "MIT";
+  /** 写进 LICENSE 的版权行 */
+  copyright: string;
+  /** 不在 MIT 范围内、保留所有权利的素材(文件名)及其说明 */
+  reservedAsset: { file: string; what: Text };
+  /** /terms 里的例外条款正文 */
+  terms: Text;
+}
+
+export const licenseExceptions: Record<string, LicenseException> = {
+  // 3D Character Résumé:3D 人物模型来自 Sen Zheng 的开源项目,模型是他本人的形象
+  "31a668735cd9": {
+    restriction: {
+      zh: "仅限个人学习使用，不得商用",
+      en: "Personal & learning use only — no commercial use",
+    },
+    author: "Sen Zheng",
+    sourceUrl: "https://github.com/dayinji/sen-3d-resume",
+    codeLicense: "MIT",
+    copyright: "Copyright (c) 2026 Sen Zheng (SEN)",
+    reservedAsset: {
+      file: "me.glb",
+      what: { zh: "3D 人物模型", en: "3D character model" },
+    },
+    terms: {
+      zh: "「3D Character Résumé」模板不适用上面的通用许可:它仅限个人学习使用,不得用于任何商业用途(包括客户项目和商业网站)。模板中的 3D 人物模型(me.glb)是 Sen Zheng 本人的形象,他保留所有权利,未经他许可不得商用或再分发;代码部分来自他的开源项目,按 MIT 许可提供,使用时须保留其版权与许可声明。",
+      en: "The “3D Character Résumé” template is not covered by the general permission above: it is for personal and learning use only, and may not be used commercially (including client projects and commercial websites). Its 3D character model (me.glb) is a likeness of Sen Zheng, who reserves all rights; it may not be used commercially or redistributed without his permission. The code comes from his open-source project and is provided under the MIT License; keep its copyright and license notice when you use it.",
+    },
+  },
+};
+
+export function licenseException(itemId: string): LicenseException | undefined {
+  return Object.hasOwn(licenseExceptions, itemId) ? licenseExceptions[itemId] : undefined;
+}

@@ -1,4 +1,5 @@
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
+import { codeWithLicense, licenseMarkdown } from "./license";
 import { fileUrl, type VaultItem } from "./types";
 
 export type Target = "claude" | "cursor" | "chatgpt" | "deepseek";
@@ -97,6 +98,9 @@ export function buildPackage(item: VaultItem, target?: Target, locale: Locale = 
   ];
   const description = itemText(item, locale).description;
   if (description) parts.push(`> ${description}`);
+  // 许可例外(仅限个人学习使用等)放在最前面,预填地址被截断时也能保留
+  const license = licenseMarkdown(item.id, locale);
+  if (license) parts.push(license);
   if (item.model) {
     // 放在长提示词前面,预填地址被截断时也能保留
     const origin = typeof window !== "undefined" ? window.location.origin : "";
@@ -104,7 +108,7 @@ export function buildPackage(item: VaultItem, target?: Target, locale: Locale = 
   }
   if (item.prompt) parts.push(`${text.prompt}\n\n${item.prompt}`);
   if (item.source) {
-    parts.push(`${text.source}\n\n\`\`\`${item.source.lang}\n${item.source.code}\n\`\`\``);
+    parts.push(`${text.source}\n\n\`\`\`${item.source.lang}\n${codeWithLicense(item.id, item.source.code, item.source.lang)}\n\`\`\``);
   }
   return parts.join("\n\n");
 }

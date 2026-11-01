@@ -1,9 +1,10 @@
 import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
-import { isFreeItem } from "@/lib/site-config";
+import { isFreeItem, licenseException } from "@/lib/site-config";
 import { getItem, isOwnCover } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
+import { withLicenseFiles } from "@/lib/zip-license";
 
 type Ctx = { params: Promise<{ id: string; path: string[] }> };
 
@@ -68,6 +69,28 @@ export async function GET(req: Request, { params }: Ctx) {
     const name = rel.split("/").pop()!;
     const isHtml = /\.html?$/i.test(rel);
     const contentType = mimeOf(rel);
+
+    // 有许可例外的模板(如仅限个人学习使用):整站 zip 现场加入 LICENSE / NOTICE 再返回。
+    // 超过函数响应上限的 zip 只能走下面的跳转,拿到的是原包;详情页的许可说明里另有 LICENSE / NOTICE 单独下载
+    if (/^source(-[a-z0-9]+)?\.zip$/i.test(name) && licenseException(id) && head.size <= PROXY_MAX_BYTES) {
+      const original = new Uint8Array(await new Response(await getObject(itemKey(id, rel))).arrayBuffer());
+      const zip = withLicenseFiles(id, original);
+      if (zip) {
+        const etag = `W/"lic-${(head.etag || `${head.size.toString(36)}-${head.lastModified.getTime().toString(36)}`).replace(/"/g, "")}"`;
+        const headers: Record<string, string> = {
+          "content-type": contentType,
+          "cache-control": cacheControl(name, false),
+          vary: "cookie",
+          etag,
+          "last-modified": head.lastModified.toUTCString(),
+          "access-control-allow-origin": "*",
+          "content-security-policy": SANDBOX,
+        };
+        if (req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
+        headers["content-length"] = String(zip.byteLength);
+        return new Response(new Blob([zip]), { headers });
+      }
+    }
 
     // 大文件(视频、模型、大脚本)交给对象存储直接返回,Range 也由它处理
     if (!isHtml && head.size > PROXY_MAX_BYTES) {

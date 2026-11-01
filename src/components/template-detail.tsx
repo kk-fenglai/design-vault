@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { categoryLabel, itemText } from "@/lib/i18n";
+import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton } from "./item-card";
+import { LicenseBadge, LicenseNotice } from "./license-notice";
 import { useT } from "./locale";
 import { useAdmin } from "./site-shell";
 import { TemplatePreview } from "./template-preview";
@@ -33,6 +35,8 @@ export function TemplateDetail({
   const [item, setItem] = useState(initial);
   const text = itemText(item, locale);
   const counted = useRef(false);
+  // 许可例外(如仅限个人学习使用):详情页提示,复制 / 下载的提示词和源码也附上限制与署名
+  const hasException = Boolean(licenseException(item.id));
 
   useEffect(() => setItem(initial), [initial]);
 
@@ -80,11 +84,14 @@ export function TemplateDetail({
       <header className="mt-3 flex flex-wrap items-end gap-4">
         <div className="mr-auto min-w-0">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{text.title}</h1>
-          {freeSample && (
-            <p className="mt-3">
-              <span className="inline-flex items-center rounded-full border border-emerald-300/40 bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">
-                {t.freeSample}
-              </span>
+          {(freeSample || hasException) && (
+            <p className="mt-3 flex flex-wrap gap-2">
+              {freeSample && (
+                <span className="inline-flex items-center rounded-full border border-emerald-300/40 bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">
+                  {t.freeSample}
+                </span>
+              )}
+              <LicenseBadge itemId={item.id} />
             </p>
           )}
           {text.description && <p className="mt-3 max-w-2xl text-white/70">{text.description}</p>}
@@ -116,6 +123,7 @@ export function TemplateDetail({
 
         {/* 交给 AI;没解锁时换成解锁卡片 */}
         <aside className="space-y-6">
+          <LicenseNotice itemId={item.id} />
           {lock ? (
             <UnlockCard itemId={item.id} lock={lock} />
           ) : (
@@ -151,7 +159,7 @@ export function TemplateDetail({
           </div>
           {tab === "prompt" && item.prompt && (
             <CodeBlock
-              text={item.prompt}
+              text={promptWithLicense(item.id, item.prompt, locale)}
               copyLabel={t.detail.copyPrompt}
               filename={`${item.title}-prompt.md`}
               onCopy={() => trackEvent("copy_prompt", { item: item.id, lang: locale })}
@@ -159,7 +167,7 @@ export function TemplateDetail({
           )}
           {tab === "source" && item.source && (
             <CodeBlock
-              text={item.source.code}
+              text={codeWithLicense(item.id, item.source.code, item.source.lang)}
               copyLabel={t.detail.copySource}
               filename={`${item.title}.${item.source.lang}`}
               onDownload={() => trackEvent("source_download", { item: item.id, kind: "source", lang: locale })}
@@ -240,7 +248,7 @@ function HtmlSource({ item }: { item: VaultItem }) {
   if (html === null) return <p className="text-sm text-white/50">{t.detail.loading}</p>;
   return (
     <CodeBlock
-      text={html}
+      text={codeWithLicense(item.id, html, "html")}
       copyLabel={t.detail.copyHtml}
       filename={`${item.title}.html`}
       onDownload={() => trackEvent("source_download", { item: item.id, kind: "html", lang: locale })}

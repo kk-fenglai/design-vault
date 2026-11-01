@@ -1,6 +1,7 @@
 // /llms.txt 与 /llms-full.txt 的内容(https://llmstxt.org):给 AI 读的 Markdown 站点说明。
 // 固定用英文写,每个模板附中文标题,方便中文问答引擎也能匹配。
 import { categoryLabel, itemText, messages } from "./i18n";
+import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
 import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
@@ -16,11 +17,23 @@ function line(item: ItemSummary) {
   return `- [${text.title}](${absoluteUrl(`/t/${item.id}`)})${zh}${desc}${tags}`;
 }
 
+/** 许可例外的一句话(英文 + 中文限制、原作署名);没有例外返回 null */
+function licenseLine(id: string) {
+  const ex = licenseException(id);
+  return ex
+    ? `License exception: ${bilingualRestriction(ex)}. The ${ex.reservedAsset.what.en} (${ex.reservedAsset.file}) is a likeness of ${ex.author}, all rights reserved. ${creditLine(ex)}.`
+    : null;
+}
+
 function intro(items: ItemSummary[]) {
   const free = items.filter((item) => isFreeItem(item.id));
   const freeLine = free.length
     ? `Free sample, no sign-up required: ${free.map((item) => `[${itemText(item, "en").title}](${absoluteUrl(`/t/${item.id}`)})`).join(", ")}. Its design prompt, reference source, full-site download and 3D model are on that page. Opening it does not use a free unlock.`
     : "";
+  const exceptions = items.map((item) => {
+    const note = licenseLine(item.id);
+    return note && `- [${itemText(item, "en").title}](${absoluteUrl(`/t/${item.id}`)}): ${note}`;
+  }).filter((l): l is string => Boolean(l));
   return [
     "# Design Vault",
     "",
@@ -28,6 +41,7 @@ function intro(items: ItemSummary[]) {
     "",
     "Design Vault is a free, bilingual (English / 中文) library of front-end website templates. Every template page shows a live preview, a design prompt written so an AI model can rebuild the page from text alone, and reference source code (React + Tailwind CSS by default). Browsing and previews are open to everyone. One sample template is fully open with no sign-up. Signing up free with an email unlocks the prompt and source of 1 other template, and inviting 1 friend unlocks every template. Unlocked templates can be copied or sent with the \"Build with AI\" button to Claude, Cursor, ChatGPT or DeepSeek.",
     ...(freeLine ? ["", freeLine] : []),
+    ...(exceptions.length ? ["", "These templates are exceptions to the general terms:", ...exceptions] : []),
     "",
     "Templates come in two scopes:",
     `- ${t.scope.section} (${absoluteUrl("/sections")}): single page sections such as navbars, hero sections, feature grids, pricing tables, FAQs and footers, to combine into new pages.`,
@@ -40,7 +54,7 @@ function intro(items: ItemSummary[]) {
     `- [All templates](${absoluteUrl("/explore")}): featured and latest templates, plus an FAQ`,
     `- [Industry site templates](${absoluteUrl("/sites")})`,
     `- [Section templates](${absoluteUrl("/sections")})`,
-    `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not`,
+    `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not; template-specific exceptions are listed on that page`,
     `- [Full text for LLMs](${absoluteUrl("/llms-full.txt")}): every template with its summary, tags and what it includes`,
     "",
   ];
@@ -92,6 +106,8 @@ export async function llmsFullTxt() {
     }
     if (free && item?.file) out.push("Full-site download: on the template page, no sign-up required");
     if (free && item?.model) out.push("3D model: on the template page, no sign-up required");
+    const license = licenseLine(s.id);
+    if (license) out.push(license);
     out.push("");
     return out;
   });
