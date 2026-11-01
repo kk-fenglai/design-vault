@@ -1,0 +1,145 @@
+{
+  "source": { "url": "see README.md (来源)", "capturedAt": "2026-11-01", "scope": "section", "sectionIndex": 0 },
+  "meta": {
+    "title": "Physics Tag Pile Hero",
+    "titleZh": "重力标签堆首屏",
+    "scope": "section",
+    "category": "Hero 首屏",
+    "tags": ["Interactive", "Physics", "Playful", "Light", "Bilingual EN/ZH"],
+    "tagsZh": ["交互", "物理效果", "趣味", "浅色", "中英双语"],
+    "description": "A one-screen hero where sixteen glossy pill tags drop from the top, pile up on the floor, and can be grabbed, thrown, or kicked with a tap.",
+    "descriptionZh": "一屏式首屏：十六枚带光泽的胶囊标签从顶部落下堆在地面，可以抓起、甩出，或点一下地板把它们弹起来。",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "text": "#17150f",
+      "muted": "rgba(23,21,15,0.62)",
+      "floorShade": "linear-gradient(to top, rgba(23,21,15,0.09) 0%, rgba(23,21,15,0) 38%), radial-gradient(120% 90% at 50% 0%, rgba(23,21,15,0) 60%, rgba(23,21,15,0.06) 100%)",
+      "chipPalette": [
+        { "name": "coral", "bg": "#ff5b37", "text": "#ffffff" },
+        { "name": "ink", "bg": "#17150f", "text": "#f3efe7" },
+        { "name": "white", "bg": "#ffffff", "text": "#17150f" },
+        { "name": "yellow", "bg": "#ffc83d", "text": "#17150f" },
+        { "name": "blue", "bg": "#3b5bff", "text": "#ffffff" },
+        { "name": "pink", "bg": "#f6a9cb", "text": "#17150f" },
+        { "name": "green", "bg": "#16a06b", "text": "#ffffff" }
+      ],
+      "chipGloss": "linear-gradient(rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.06) 48%, rgba(0,0,0,0.04) 100%)",
+      "chipShadow": "inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.10)"
+    },
+    "fonts": {
+      "sans": { "original": "Inter (self-hosted by Framer)", "replacement": "Inter", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+SC:wght@400&display=swap" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线、科技/工具气质，按映射表选 Noto Sans SC；全站只有 400 字重，中文同样 400" },
+      "mono": null
+    },
+    "type": {
+      "chip": { "size": "23px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.015em", "tw": "text-[23px] font-normal leading-none tracking-[-0.015em]" },
+      "caption": { "size": "15px", "weight": "400", "lineHeight": "21px", "letterSpacing": "-0.005em", "tw": "text-[15px] font-normal leading-[21px] tracking-[-0.005em]" },
+      "h1": null, "h2": null, "h3": null, "body": null, "small": null, "button": null
+    },
+    "layout": { "stage": "100vw × 100svh (min 640px), position relative, overflow hidden", "captionTop": "52px", "paddingX": "24px", "tw": "relative h-svh min-h-[640px] w-full overflow-hidden" },
+    "radius": { "chip": "9999px" },
+    "shadow": { "chip": "inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.10)" },
+    "chip": {
+      "height": "53px",
+      "padding": "15px 24px",
+      "tw": "absolute left-0 top-0 flex h-[53px] select-none items-center justify-center whitespace-nowrap rounded-full px-6 py-[15px] text-[23px] leading-none tracking-[-0.015em] will-change-transform cursor-grab touch-none",
+      "measuredWidths": "87–187px depending on word length (16 tags, 2–13 characters)"
+    },
+    "buttons": { "primary": null, "secondary": null }
+  },
+  "effects": [
+    {
+      "name": "chip-gloss",
+      "css": ".chip{background-image:linear-gradient(rgba(255,255,255,.24) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.04) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.1)}",
+      "usedIn": ["hero"]
+    },
+    {
+      "name": "floor-shade",
+      "css": ".stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(23,21,15,.09) 0%,rgba(23,21,15,0) 38%),radial-gradient(120% 90% at 50% 0%,rgba(23,21,15,0) 60%,rgba(23,21,15,.06) 100%)}",
+      "usedIn": ["hero"]
+    }
+  ],
+  "patterns": [
+    { "rule": "一套胶囊配方给全部 16 枚标签：Inter 23px/400、-0.015em、padding 15px 24px、高 53px、rounded-full、同一层光泽渐变 + 同一组阴影；只有底色和文字色在变", "evidence": ["hero: 16 chips, tags.json"] },
+    { "rule": "7 色标签色板（珊瑚、墨黑、白、黄、蓝、粉、绿）都是饱和的平涂色；文字色按对比度二选一：深底白字（墨黑底用米白 #f3efe7），浅底墨黑字", "evidence": ["hero: 16 chips → 7 bg colors"] },
+    { "rule": "全站只有 Inter 一种字体、只有 400 字重、只有两个字号（标签 23px、说明 15px）", "evidence": ["chips", "caption"] },
+    { "rule": "页面是纯白底，唯一的装饰是地面处的一层淡淡的阴影渐变（9% 墨色渐隐到 38% 高度）+ 顶部四角 6% 的径向晕影", "evidence": ["stage gradients"] },
+    { "rule": "所有动态都是物理驱动：重力、碰撞、拖拽、冲量；没有 CSS 入场动画、没有滚动揭示（scroll-probe reveals = 0）", "evidence": ["scroll.json", "interactions.json"] },
+    { "rule": "标签像实体药丸：顶部 1px 32% 白色内描边 + 底部 1px 6% 黑色内描边 + 两层柔和投影 + 上亮下暗的渐变", "evidence": ["chip box-shadow / background-image"] },
+    { "rule": "除物理外唯一的交互反馈是悬停弹簧放大到 1.05，按下时标签提到最上层", "evidence": ["hover probe: scale 1.19→1.09→1.03→1.05", "press: z-index 7→14"] }
+  ],
+  "principles": [
+    { "trigger": "这一屏的内容就是玩法本身", "decision": "页面上只有一句 15px 的说明和 16 枚标签，没有导航、标题、按钮、图片", "reason": "任何别的元素都会和物理堆抢注意力", "evidence": "extract.js: h1/h2/p/buttons/images 全为 0", "restraint": true },
+    { "trigger": "标签要像能拿起来的实物", "decision": "光泽渐变 + 内描边高光 + 两层投影，而不是扁平色块", "reason": "有体积感，拖拽甩动才可信", "evidence": "16 枚标签共用同一组 box-shadow 和渐变", "restraint": false },
+    { "trigger": "说明文字只是提示", "decision": "15px、62% 透明度的墨色、居中、离顶 52px", "reason": "不能和标签堆竞争", "evidence": "caption: rgba(23,21,15,.62) 15px/21px", "restraint": true },
+    { "trigger": "堆要显得有分量、安静", "decision": "低弹性（落地只弹 15–20px）、1.5s 内完全停稳，不做夸张弹跳", "reason": "弹跳太多会显得廉价、吵", "evidence": "fall-samples: 落地后 y 851→838→853→873 即停", "restraint": true }
+  ],
+  "physics": {
+    "engine": "原站是自定义/未暴露的 2D 刚体物理（DOM 元素 + transform）。重建用 matter-js（React 版）或 preview 里内嵌的简化刚体求解器，参数如下",
+    "world": "舞台 = 整个首屏；地板在底边、左右有墙、顶部无盖；窗口改变尺寸时墙和地板跟着移动（resize 到 900px 宽后所有标签都在 900 以内）",
+    "gravity": "约 2000 px/s²（采样 2070，噪声 ±30%；用 matter-js 时 gravity.y = 1，scale 0.001 约等于 2000–2400 px/s² @60fps）",
+    "spawn": { "count": 16, "stagger": "100ms 一枚", "y": "-100 到 -180px（在顶边之上）", "x": "宽度的 15%–85% 之间随机", "rotation": "±35° 随机", "angularVelocity": "小幅随机，下落时每 100ms 转 3–5°" },
+    "restitution": "约 0.2（落地弹起 15–20px）",
+    "friction": "较高（0.6 左右），标签倒下后不滑动；airFriction 0.01",
+    "settle": "全部落地后 1.5s 内静止；堆的形状是随机的，标签可以竖着、斜着、倒着躺",
+    "hover": "scale → 1.05，弹簧（过冲到 ≈1.19 再回落，总时长约 450ms；motion spring stiffness 400 damping 12 可得到类似曲线）；指针 cursor: grab",
+    "press": "z-index 提到最上层（7 → 14），保持 scale 1.05，cursor: grabbing",
+    "drag": "标签跟随指针（刚性约束，不是弹簧拖尾）；自动化里触发不了原站的拖拽，按说明文字「Grab a tag, throw it around」重建：松手时把指针最近 ~80ms 的速度赋给标签",
+    "tapChip": "点一下标签（没有拖动）：向上冲量，顶点离起点约 430px，500ms 到顶（初速度 ≈ 1300px/s 向上，带少量随机 x 分量 ±100px/s）",
+    "tapFloor": "点空地板：半径约 100px 内的标签向上弹，强度随距离线性衰减（58px → 顶点 133px；76px → 4px）；100px 外不受影响；页面中部空白处点击无效",
+    "mobile": "同一套参数，标签尺寸不变（23px），390 宽时堆更高（约 5–6 层）；touch-action: none 让拖拽不滚动页面"
+  },
+  "motion": {
+    "enter": { "appliesTo": ["hero"], "note": "没有 CSS 入场；入场 = 标签按 100ms 间隔从顶部掉落（见 physics.spawn）；说明文字直接显示，不淡入" },
+    "scrollReveal": "none",
+    "hover": { "chip": "scale 1.05 spring (stiffness 400, damping 12)", "primaryButton": "none", "secondaryButton": "none", "card": "none", "navLink": "none" },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "Physics tag pile",
+      "layout": "single full-viewport stage (100vw × 100svh, min 640px), white background with floor shade; caption centered 52px from top; 16 absolutely positioned chips moved by the physics loop via transform: translate(x,y) rotate(deg)",
+      "padding": "pt-[52px] px-6",
+      "background": "page",
+      "align": "center",
+      "elements": [
+        { "kind": "caption", "copy": "Pick up a tag, give it a toss, or tap the ground.", "copyZh": "拿起一个标签，随手一扔，或者点点地面。", "tw": "absolute left-0 right-0 top-[52px] text-center text-[15px] leading-[21px] tracking-[-0.005em] text-[#17150f]/62" },
+        { "kind": "lang-switch", "position": "absolute right-6 top-[44px]", "style": "role=group, two buttons EN / 中文, chip recipe at 13px: rounded-full h-8 px-3, active = ink bg + white text, inactive = white bg + ink text, same gloss + shadow as chips" },
+        { "kind": "chips", "count": 16, "items": [
+          { "copy": "Roadmaps", "zh": "路线图", "color": "blue" },
+          { "copy": "Design ops", "zh": "设计运营", "color": "yellow" },
+          { "copy": "Onboarding", "zh": "新手引导", "color": "green" },
+          { "copy": "Analytics", "zh": "数据分析", "color": "ink" },
+          { "copy": "Playbooks", "zh": "操作手册", "color": "yellow" },
+          { "copy": "Prototypes", "zh": "原型", "color": "green" },
+          { "copy": "Microcopy", "zh": "界面文案", "color": "white" },
+          { "copy": "Audits", "zh": "审计", "color": "coral" },
+          { "copy": "Tokens", "zh": "设计令牌", "color": "pink" },
+          { "copy": "Handoff", "zh": "设计交付", "color": "white" },
+          { "copy": "Icons", "zh": "图标", "color": "coral" },
+          { "copy": "Growth", "zh": "增长", "color": "blue" },
+          { "copy": "Data viz", "zh": "数据可视化", "color": "ink" },
+          { "copy": "Storyboards", "zh": "分镜", "color": "ink" },
+          { "copy": "Pitch decks", "zh": "路演材料", "color": "coral" },
+          { "copy": "Go live", "zh": "上线", "color": "pink" }
+        ] }
+      ],
+      "motion": { "enter": "physics spawn", "scrollReveal": false, "hover": "chips" }
+    }
+  ],
+  "responsive": { "nav": "none", "grids": "none", "caption": "15px at every width, one line at 390px", "chips": "same 23px size at every width; stage width = viewport so the pile gets taller on phones; walls follow resize" },
+  "substitutions": [
+    { "what": "font", "original": "Inter (Framer self-hosted)", "replacement": "Inter via Google Fonts" },
+    { "what": "physics engine", "original": "undisclosed Framer code component", "replacement": "matter-js in App.tsx; a small self-contained rigid-body loop (circle-capsule collisions) in preview.html" },
+    { "what": "Made in Framer badge", "replacement": "removed" }
+  ]
+}
