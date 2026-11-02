@@ -1,0 +1,205 @@
+{
+  "source": { "url": "see README.md (来源)", "capturedAt": "2026-11-01", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Fieldnote · Editorial Creative Studio Portfolio",
+    "titleZh": "Fieldnote · 编辑感创意工作室作品集",
+    "scope": "site",
+    "category": "作品集",
+    "tags": ["Light", "Editorial", "Monospace", "Script accents", "Image reel", "Card stack", "Bilingual EN/ZH"],
+    "tagsZh": ["浅色", "编辑感", "等宽字体", "手写体点缀", "图片走带", "卡片堆叠", "中英双语"],
+    "description": "Cream-paper creative studio site: uppercase monospace copy, small sans headings, script call-to-actions, a pointer-driven image reel, a three-column work grid with ruled captions, a draggable testimonial card stack and a dark textured footer.",
+    "descriptionZh": "米纸色的创意工作室官网：全大写等宽正文、小号无衬线标题、手写体行动按钮，首屏随指针漂移的图片走带、带分隔线说明的三栏作品网格、可拖拽的客户评价卡片堆，以及深色纹理页脚。",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f0e9dd",
+      "text": "#363636",
+      "ink": "#212121",
+      "cream": "#f6efe7",
+      "card1": "#c3c5ba",
+      "card2": "#0e5767",
+      "card3": "#a7a595",
+      "card4": "#333333",
+      "footerOverlay": "rgba(33,33,33,0.82)",
+      "rule": "#212121"
+    },
+    "fonts": {
+      "heading": { "original": "Plus Jakarta Sans", "replacement": "Plus Jakarta Sans", "weight": "500", "note": "原站就在 Google Fonts" },
+      "body": { "original": "Lekton", "replacement": "Lekton", "weight": "400 / 700", "note": "等宽感无衬线,原站就在 Google Fonts;全站正文、导航、说明都用它并全大写" },
+      "script": { "original": "Pinyon Script", "replacement": "Pinyon Script", "weight": "400", "note": "只用于行动链接(start a project / view project / read case study)" },
+      "zh": { "heading": "Noto Serif SC 500", "body": "Noto Sans SC 400", "reason": "编辑感、画廊气质 → 标题用 Noto Serif SC;英文正文是等宽无衬线 → 中文正文 Noto Sans SC;中文下大写等宽的字距感用 0.08em 字距模拟" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&family=Lekton:wght@400;700&family=Pinyon+Script&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400&display=swap"
+    },
+    "type": {
+      "h1": { "size": "17.28px", "weight": "500", "lineHeight": "1", "letterSpacing": "normal", "transform": "uppercase", "tw": "font-heading text-[17.28px] font-medium uppercase leading-none" },
+      "h2": { "size": "17.28px", "weight": "500", "lineHeight": "1", "transform": "uppercase", "tw": "font-heading text-[17.28px] font-medium uppercase leading-none" },
+      "h3": { "size": "15.84px", "weight": "500", "lineHeight": "1", "transform": "uppercase", "tw": "font-heading text-[15.84px] font-medium uppercase leading-none" },
+      "body": { "size": "16px", "weight": "400", "lineHeight": "1", "transform": "uppercase", "tw": "font-mono text-[16px] uppercase leading-none" },
+      "nav": { "size": "14px", "weight": "400", "transform": "uppercase", "tw": "font-mono text-[14px] uppercase leading-none" },
+      "caption": { "size": "14px / 12px", "weight": "400", "transform": "uppercase", "tw": "font-mono text-[14px] uppercase leading-none / text-[12px]" },
+      "script": { "size": "20px (hero) / 18px (nav, cards)", "weight": "400", "letterSpacing": "0.5px", "transform": "lowercase", "tw": "font-script text-[20px] lowercase tracking-[0.5px]" },
+      "logo": { "size": "20px", "weight": "700", "family": "Lekton", "transform": "lowercase" }
+    },
+    "layout": { "containerMaxWidth": "1296px", "tw": "mx-auto max-w-[1296px] px-[72px] max-md:px-6", "sectionPaddingY": "108px (studio section 144px, footer 99px)", "navHeight": "75px below a 32px ticker" },
+    "radius": { "card": "0px", "image": "0px", "stamp": "50%" },
+    "shadow": { "all": "none" },
+    "buttons": {
+      "script": { "tw": "inline-flex items-center gap-[10px] font-script text-[20px] lowercase tracking-[0.5px] text-text", "dot": "5px × 5px circle in #0e5767 before the text" },
+      "nav-cta": "same recipe at 18px"
+    }
+  },
+  "effects": [
+    { "name": "ticker", "css": "@keyframes ticker { to { transform: translateX(-50%) } } .ticker-track { animation: ticker 28s linear infinite }", "usedIn": ["nav"] },
+    { "name": "doodle-marquee", "css": "@keyframes doodles { to { transform: translateX(-50%) } } .doodle-track { animation: doodles 40s linear infinite }", "usedIn": ["cta"] },
+    { "name": "rule", "css": "border-bottom: 1px solid #212121 under every caption line / service label", "usedIn": ["work", "services"] },
+    { "name": "footer-texture", "css": "grayscale photo at 100% behind rgba(33,33,33,.82) overlay", "usedIn": ["footer"] },
+    { "name": "fade-in", "css": "@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } } 1s ease, triggered on enter", "usedIn": ["work", "services", "studio", "testimonials", "case", "cta"] }
+  ],
+  "patterns": [
+    { "rule": "三套字体各司其职:标题 Plus Jakarta Sans 500 全大写 17.28px(h3 15.84px),正文 / 导航 / 说明 Lekton 等宽全大写 16 / 14 / 12px,行动链接 Pinyon Script 手写体小写 18–20px;全站没有更大的字号", "evidence": ["hero h1 17.28px", "every h2 17.28px", "nav 14px", "captions 14/12px"] },
+    { "rule": "段落正文两端对齐(text-align: justify)且行高 1,形成报纸排版感", "evidence": ["hero paragraph", "intro paragraph", "studio columns"] },
+    { "rule": "行动按钮没有底色、没有边框:一个 5px 的墨绿小圆点 + 手写体文字", "evidence": ["nav CTA", "hero CTA", "testimonial view project", "cta start a project"] },
+    { "rule": "所有图片直角、无阴影;说明文字靠 1px #212121 的下划线分隔(标题行、分类行、服务行各一条)", "evidence": ["work grid captions", "services labels"] },
+    { "rule": "整站只有一种底色 #f0e9dd,区块之间没有分隔线和底色变化;只有页脚换成深色叠加纹理", "evidence": ["section backgrounds all transparent", "footer rgba(33,33,33,.82)"] },
+    { "rule": "横向运动的内容带:顶部预约滚动条、首屏图片走带、CTA 下方的插画走带", "evidence": ["ticker", "bc-reel", "doodle strip"] },
+    { "rule": "颜色克制:米纸底 + 墨色文字,只有评价卡片用四块实色(灰绿、墨绿、卡其、炭黑)", "evidence": ["testimonial cards #c3c5ba #0e5767 #a7a595 #333333"] }
+  ],
+  "principles": [
+    { "trigger": "标题需要层级", "decision": "全站标题只有 17.28px,靠字体差异(无衬线 vs 等宽)和全大写区分,不靠字号", "reason": "编辑感来自克制的字阶,而不是大标题", "evidence": "type.h1 = type.h2 = 17.28px", "restraint": true },
+    { "trigger": "按钮需要被看到", "decision": "用手写体 + 小圆点,不用底色、边框、圆角", "reason": "手写体本身就是视觉反差", "evidence": "buttons.primary = null(脚本找不到有底色的按钮)", "restraint": true },
+    { "trigger": "图片需要边界", "decision": "直角、无阴影、无圆角,用 1px 墨线分隔文字", "reason": "像印刷品的版面而不是卡片 UI", "evidence": "radii 只有 50%(图章)和 0", "restraint": true },
+    { "trigger": "页面需要动起来", "decision": "横向走带 + 平滑滚动 + 淡入,不用位移入场、不用视差", "reason": "运动都在水平方向,和阅读方向垂直,不打扰阅读", "evidence": "scroll reveals 全是 opacity 0→1 fadeIn 1s;grid 无视差", "restraint": false }
+  ],
+  "motion": {
+    "enter": { "appliesTo": ["hero"], "note": "首屏没有位移入场;走带一直在动" },
+    "scrollReveal": { "initial": { "opacity": 0 }, "animate": { "opacity": 1 }, "transition": { "duration": 1, "ease": "easeOut" }, "once": true, "appliesTo": ["intro", "work", "services", "studio", "testimonials", "case", "cta"] },
+    "hover": { "navLink": "none measured", "workCard": "400×400 image follower appears at the pointer (the project image), no change on the card itself", "scriptLink": "none", "card": "none" },
+    "sticky": ["nav (fixed, transparent, 75px)"],
+    "pointer": [
+      { "appliesTo": "hero image reel", "kind": "parallax-opposite", "layers": [{ "factor": -0.15 }], "maxShift": "≈480px", "ease": "lerp 0.08 per frame", "plus": "constant drift of about 72px/s to the right, looping (track duplicated)" },
+      { "appliesTo": "work grid", "kind": "cursor-media", "size": "400×400", "note": "follows the pointer with lerp 0.15; visible only while hovering a work card; shows that card's image" }
+    ],
+    "magnetic": [{ "appliesTo": "hero script CTA", "pull": "up to 56px toward the pointer within 120px, spring back" }],
+    "smoothScroll": { "lib": "lenis", "options": { "duration": 1.2, "lerp": 0.1 }, "note": "原站 html.lenis,参数读不到,用默认值" },
+    "drag": { "appliesTo": "testimonial card stack", "note": "top card draggable (cursor grab); release beyond 120px sends it to the back of the stack; cards behind are scaled 0.96 / 0.92 and rotated −3° / +3°" },
+    "marquee": ["ticker 28s", "doodle strip 40s"],
+    "clipReveals": [],
+    "parallax": false
+  },
+  "assets": [
+    { "slot": "work-1", "ratio": "3:4", "source": "picsum", "url": "https://picsum.photos/id/403/900/1200", "credit": "Photo by Sergey Zolkin on Unsplash — https://unsplash.com/photos/E0Spm6XXn2Y", "mood": "dark moody close-up of mechanical keys" },
+    { "slot": "work-2", "ratio": "4:3", "source": "picsum", "url": "https://picsum.photos/id/26/1200/900", "credit": "Photo by Vadim Sherbakov on Unsplash — https://unsplash.com/photos/tCICLJ5ktBE", "mood": "grey flat-lay of everyday objects" },
+    { "slot": "work-3", "ratio": "4:5", "source": "picsum", "url": "https://picsum.photos/id/78/960/1200", "credit": "Photo by Paul Evans on Unsplash — https://unsplash.com/photos/CtkDsu4w-Rs", "mood": "weathered facade with a wooden door" },
+    { "slot": "work-4", "ratio": "17:10", "source": "picsum", "url": "https://picsum.photos/id/63/1360/800", "credit": "Photo by Justin Leibow on Unsplash — https://unsplash.com/photos/ZJsseAxEcqM", "mood": "coffee cup on a bold red surface" },
+    { "slot": "work-5", "ratio": "8:7", "source": "picsum", "url": "https://picsum.photos/id/370/1200/1050", "credit": "Photo by Aleksi Tappura on Unsplash — https://unsplash.com/photos/PjH_BkzjxTA", "mood": "laptop on a pale desk, top-down" },
+    { "slot": "work-6", "ratio": "17:10", "source": "picsum", "url": "https://picsum.photos/id/195/1360/800", "credit": "Photo by Matthew Skinner on Unsplash — https://unsplash.com/photos/t05kfHeygbE", "mood": "night street with string lights" },
+    { "slot": "work-7", "ratio": "12:17", "source": "picsum", "url": "https://picsum.photos/id/239/960/1360", "credit": "Photo by Coley Christine on Unsplash — https://unsplash.com/photos/GyvMk5pPDXI", "mood": "hand holding a dandelion, dark greens" },
+    { "slot": "work-8", "ratio": "2:3", "source": "picsum", "url": "https://picsum.photos/id/326/900/1350", "credit": "Photo by Dominik Martin on Unsplash — https://unsplash.com/photos/JYFmYif4n70", "mood": "hands and a bowl on a pale table" },
+    { "slot": "work-9", "ratio": "6:5", "source": "picsum", "url": "https://picsum.photos/id/146/1200/1000", "credit": "Photo by Florian Klauer on Unsplash — https://unsplash.com/photos/GG0jOrmwqtw", "mood": "storefront step with a red tricycle" },
+    { "slot": "work-10", "ratio": "4:5", "source": "picsum", "url": "https://picsum.photos/id/123/960/1200", "credit": "Photo by Mark Doda on Unsplash — https://unsplash.com/photos/tS9hJOnmKK8", "mood": "dark droplets macro texture" },
+    { "slot": "work-11", "ratio": "2:3", "source": "picsum", "url": "https://picsum.photos/id/73/900/1350", "credit": "Photo by Jon Eckert on Unsplash — https://unsplash.com/photos/umLpP7uCZs0", "mood": "warm close-up of hands" },
+    { "slot": "work-12", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/384/1200/1200", "credit": "Photo by Griffin Keller on Unsplash — https://unsplash.com/photos/-mNvCsNlsSE", "mood": "deep blue water texture" },
+    { "slot": "service", "ratio": "4:5", "source": "picsum", "url": "https://picsum.photos/id/209/640/800?grayscale", "credit": "Photo by Martin Wessely on Unsplash — https://unsplash.com/photos/-FgZlbzZ0R8", "mood": "high-contrast black and white silhouettes" },
+    { "slot": "case", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/295/1300/1300", "credit": "Photo by Olivia Henry on Unsplash — https://unsplash.com/photos/-_rYK0egLWE", "mood": "dark blue waves over rocks, painterly" },
+    { "slot": "studio-video", "ratio": "16:9", "source": "picsum", "url": "https://picsum.photos/id/202/1200/675", "credit": "Photo by Glen Carrie on Unsplash — https://unsplash.com/photos/xlAmGyZE7Zg", "mood": "sunlit tree-lined street; used as a still in place of the original video, with a muted-speaker badge" },
+    { "slot": "footer-texture", "ratio": "16:4", "source": "picsum", "url": "https://picsum.photos/id/72/1920/480?grayscale", "credit": "Photo by Tyler Finck on Unsplash — https://unsplash.com/photos/Cs4QZdHrHt4", "mood": "grey dry-grass texture under a dark overlay" },
+    { "slot": "doodles", "source": "placeholder", "placeholder": "9 inline line-art SVGs drawn by hand (leaf, bottle, cup, sun, house, cactus, stamp, window, hand), 150×225 boxes, stroke #363636 / fills from the card palette" },
+    { "slot": "stamps", "source": "placeholder", "placeholder": "two 64px circular SVG stamps (leaf in a circle, sun in a circle), stroke #363636" }
+  ],
+  "sections": [
+    { "role": "nav", "name": "Ticker + navigation", "layout": "32px full-width ticker bar (ink text on background, marquee) then a fixed 75px transparent bar: wordmark left, 5 links + dropdown + script CTA right", "elements": [
+      { "kind": "ticker", "copy": "NOW BOOKING · 2 OPEN SLOTS THIS SEASON", "tw": "font-mono text-[14px] uppercase" },
+      { "kind": "logo", "copy": "fieldnote", "tw": "font-mono text-[20px] font-bold lowercase" },
+      { "kind": "links", "items": ["Home", "Work", "Studio", "Services", "Journal"], "tw": "font-mono text-[14px] uppercase text-ink" },
+      { "kind": "cta", "copy": "start a project", "tw": "script 18px" },
+      { "kind": "lang-switch", "position": "right of the CTA" }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "none" } },
+    { "role": "hero", "name": "Hero", "layout": "three text columns at 243px from top: h1 part 1 right-aligned in col 1 (160px wide), justified paragraph in col 2 (228px wide), h1 part 2 left-aligned in col 3; script CTA centered at 384px; image reel 526–873px full-bleed", "elements": [
+      { "kind": "h1a", "copy": "Every piece your brand needs" },
+      { "kind": "p", "copy": "Fieldnote is a small studio shaping brands from the first sketch and growing them through identity, web and content." },
+      { "kind": "h1b", "copy": "made properly." },
+      { "kind": "cta", "copy": "start a project", "magnetic": true },
+      { "kind": "reel", "items": 12, "itemWidth": "220px", "gap": "15px", "heights": [292, 165, 275, 130, 193, 130, 311, 330, 184, 280, 330, 275], "verticalAlign": "center of a 347px track" }
+    ], "motion": { "enter": "reel drifting", "scrollReveal": false, "hover": "none" } },
+    { "role": "intro", "name": "Intro strip", "layout": "two columns: h2 left, justified paragraph right (252px wide, right-aligned column)", "elements": [
+      { "kind": "h2", "copy": "We tell brands in pictures" },
+      { "kind": "p", "copy": "Every brand carries its own story, audience, character and ambition. Our job is to find what makes it distinct and build from there." }
+    ], "motion": { "scrollReveal": true } },
+    { "role": "grid", "name": "Work grid", "layout": "3 columns × 4 rows, column 363px, column gap 104px, row gap 135px; each item: image (own ratio) + caption line 'NAME ● YEAR' 14px with 1px rule, category line 12px with rule, services line 12px with rule", "elements": [
+      { "kind": "items", "count": 12, "copy": [
+        ["Ferrule", "2026", "Personal brand", "Brand identity, illustration, web"],
+        ["Mono Supply", "2026", "Interior design", "Brand identity, web design"],
+        ["Casa Vela", "2025", "Hospitality", "Brand identity, illustration"],
+        ["Ember Roasters", "2025", "Food & beverage", "Packaging, photography"],
+        ["Orchard Care", "2026", "Wellness", "Brand identity, web design & development"],
+        ["Night Market", "2026", "Communities", "Campaign, video, social"],
+        ["Seedhead", "2024", "Communities, wellness", "Brand identity, consulting, illustration"],
+        ["Hearth", "2024", "Food & beverage", "Brand identity, packaging, photography"],
+        ["Corner Shop", "2024", "Retail", "Brand identity, signage, web"],
+        ["Still Studio", "2026", "Photography", "Brand identity, print"],
+        ["Table & Co", "2025", "Restaurant", "Menus, brand identity, photography"],
+        ["Deep Water Foundation", "2025", "Arts & culture", "Brand identity, web design & development"]
+      ] }
+    ], "motion": { "scrollReveal": true, "hover": "cursor-media follower" } },
+    { "role": "features", "name": "Services", "layout": "three columns: left h2 (281px) + paragraph; center portrait image 216×270 vertically centered; right four groups each label 14px + 1px rule + items 14px joined by ' · '", "elements": [
+      { "kind": "h2", "copy": "From the first idea to everything after it." },
+      { "kind": "p", "copy": "We work across brand, digital and content, pulling everything together under one creative direction." },
+      { "kind": "image", "slot": "service" },
+      { "kind": "groups", "items": [
+        ["Brand", ["Strategy & positioning", "Naming", "Identity", "Art direction", "Packaging", "Guidelines"]],
+        ["Digital", ["Web design", "Web development", "E-commerce", "UX/UI", "Digital experiences", "Ongoing optimisation"]],
+        ["Content", ["Creative direction", "Photography", "Video", "Campaigns", "Social content", "Print collateral"]],
+        ["Ongoing", ["Creative support", "Brand management", "Web updates", "Campaign support", "Design & content", "Consulting"]]
+      ] }
+    ], "motion": { "scrollReveal": true } },
+    { "role": "content", "name": "Studio", "layout": "three columns: left narrow column (centered 14px text, 64px stamp, 14px text), center h2 + 583×328 media with a 40px round mute badge bottom-right, right narrow column (14px text + stamp); section padding 144px", "elements": [
+      { "kind": "p", "copy": "We're an independent studio bringing bold ideas to life for brands around the world." },
+      { "kind": "p", "copy": "We explore. We question. We make things, take them apart, and bring them to life." },
+      { "kind": "h2", "copy": "The studio" },
+      { "kind": "image", "slot": "studio-video" },
+      { "kind": "p", "copy": "We keep the team close to the work because the best ideas happen when strategy, design, technology and content aren't kept in separate rooms." }
+    ], "motion": { "scrollReveal": true } },
+    { "role": "testimonials", "name": "Testimonial stack", "layout": "centered h2 + justified paragraph (360px); below, a 671×338 card stack centered; cards padding 72px: h3 15.84px, paragraph 14px/1.4 (max 516px), script link 'view project'", "elements": [
+      { "kind": "h2", "copy": "Good work. Good people." },
+      { "kind": "p", "copy": "Every brand here started with a conversation. This is what the people behind them say about working with us." },
+      { "kind": "cards", "items": [
+        ["Mara Lindqvist – Orchard Care", "The team listened closely, brought ideas we hadn't considered, and turned our brand and website into something we're proud to send people to.", "#c3c5ba", "#000000"],
+        ["Tomas Reyes – Ember Roasters", "Fast, thoughtful and honest. Our packaging finally looks like the coffee tastes, and the launch ran without a hitch.", "#0e5767", "#f6efe7"],
+        ["Ines Duarte – Corner Shop", "From naming to signage they handled everything, and kept us in the loop the whole way. We'd do it again tomorrow.", "#a7a595", "#000000"],
+        ["Priya Nair – Still Studio", "They understood the quiet tone we wanted and built an identity that stays out of the way of the photographs.", "#333333", "#f6efe7"]
+      ] }
+    ], "motion": { "scrollReveal": true, "drag": true } },
+    { "role": "showcase", "name": "Case study", "layout": "two columns: left column has a 14px label 'CASE STUDIES', h2 below it, and a justified paragraph pinned to the bottom; right column has a title row (h3 left, h3 right-aligned category) then a 648×630 image", "elements": [
+      { "kind": "eyebrow", "copy": "Case studies" },
+      { "kind": "h2", "copy": "More than making things look good." },
+      { "kind": "p", "copy": "We help brands decide what to say, how to look, and how all of it should come together in the real world." },
+      { "kind": "h3", "copy": "Growing the Deep Water universe" },
+      { "kind": "h3b", "copy": "Brand identity, web design & development" },
+      { "kind": "image", "slot": "case" },
+      { "kind": "link", "copy": "read case study", "note": "script link under the image" }
+    ], "motion": { "scrollReveal": true } },
+    { "role": "cta", "name": "Contact CTA + doodle marquee", "layout": "centered h2 + justified paragraph (330px) + script CTA; below, a full-bleed marquee of 150×225 doodles with 15px gap; a half-hidden circular mark peeks up at the bottom center", "elements": [
+      { "kind": "h2", "copy": "Have something good in mind?" },
+      { "kind": "p", "copy": "Whether you're starting from scratch, changing direction, or ready to make something better, we'd love to hear about it." },
+      { "kind": "cta", "copy": "start a project" },
+      { "kind": "doodles", "count": 9 }
+    ], "motion": { "scrollReveal": true, "marquee": true } },
+    { "role": "footer", "name": "Footer", "layout": "dark overlay over grayscale texture, padding 99px, three columns: brand h2 + five social icons (Instagram, Pinterest, Linkedin, Dribbble, Globe, size 20) / 'Sitemap' h2 + two columns of 14px links / 'Get in touch' h2 + email", "elements": [
+      { "kind": "h2", "copy": "We tell brands in pictures" },
+      { "kind": "h2", "copy": "Sitemap" },
+      { "kind": "links", "items": ["Home", "Work", "Studio", "Services", "Case studies", "Journal", "Contact"] },
+      { "kind": "h2", "copy": "Get in touch" },
+      { "kind": "email", "copy": "hello@fieldnote.studio" }
+    ], "motion": { "scrollReveal": false } }
+  ],
+  "responsive": { "nav": "below md: ticker stays, links collapse to a Menu icon button; script CTA stays", "hero": "three text columns stack into one centered column; reel stays full-bleed", "grid": "3 → 1 column", "services": "3 → 1 column, image 216×270 centered", "studio": "3 → 1 column", "case": "2 → 1 column, image first then title row", "footer": "3 → 1 column", "headings": "17.28px → 19.5px below md (原站手机端 h2 19.5px)" },
+  "substitutions": [
+    { "what": "studio video", "original": "muted looping video", "replacement": "16:9 still (picsum id 202) with a muted-speaker badge" },
+    { "what": "hand-drawn doodles", "replacement": "9 original inline SVG line drawings" },
+    { "what": "footer etching", "replacement": "grayscale dry-grass photo under rgba(33,33,33,.82)" },
+    { "what": "stamp logos", "replacement": "two circular SVG stamps" },
+    { "what": "Font Awesome brand icons", "replacement": "lucide Instagram, Linkedin, Dribbble, Globe + an inline Pinterest-style 'P' SVG" },
+    { "what": "GSAP + mouse-follower libs", "replacement": "motion/react + requestAnimationFrame" }
+  ]
+}
