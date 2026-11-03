@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeward · Giant-Type Pinned Outerwear Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #ffffff; color: #10100f; -webkit-font-smoothing: antialiased; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .scene-title { font-weight: 700; line-height: 1.15; }
+  html[lang="zh-CN"] .scene-sub, html[lang="zh-CN"] .panel-label { font-weight: 700; }
+  .pin-track { position: relative; height: 177.78vw; }
+  @media (min-width: 1024px) { .pin-track { height: 200vh; } }
+  .pin-track.pin-track--video { height: auto; aspect-ratio: 16 / 9; }
+  .pin-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pin-overlay { position: absolute; top: 0; bottom: 0; left: 16px; right: 16px; }
+  .pin-stage { position: sticky; top: 0; z-index: 10; height: 100%; max-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 56px; }
+  @media (min-width: 1024px) { .pin-stage { padding-bottom: 64px; } }
+  .pill { background: rgba(227, 227, 227, 0.52); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 9999px; }
+  .reveal { opacity: 0; transition: opacity 1s ease; }
+  .reveal.in { opacity: 1; }
+  .rail { scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .rail::-webkit-scrollbar { display: none; }
+  .lang-group { display: inline-flex; height: 36px; align-items: center; padding: 0 4px; }
+  .lang-group button { height: 28px; padding: 0 8px; border-radius: 9999px; font: 600 12px/1 "Inter", "Noto Sans SC", sans-serif; color: #10100f; background: transparent; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+  .lang-group button[aria-pressed="true"] { background: #26292a; color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-4{bottom:1rem}.left-0{left:0}.left-4{left:1rem}.right-0{right:0}.top-0{top:0}.top-1\/2{top:50%}.top-14{top:3.5rem}.z-50{z-index:50}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[2\/3\]{aspect-ratio:2/3}.aspect-\[4\/5\]{aspect-ratio:4/5}.size-2\.5{width:.625rem;height:.625rem}.size-4{width:1rem;height:1rem}.size-9{width:2.25rem;height:2.25rem}.h-10{height:2.5rem}.h-9{height:2.25rem}.h-\[52px\]{height:52px}.h-\[540px\]{height:540px}.h-\[75vh\]{height:75vh}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-full{width:100%}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-start{scroll-snap-align:start}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-8{gap:2rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-2{row-gap:.5rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.bg-background{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-button{--tw-bg-opacity:1;background-color:rgb(38 41 42/var(--tw-bg-opacity,1))}.bg-foreground{--tw-bg-opacity:1;background-color:rgb(16 16 15/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-2{padding:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-8{padding-left:2rem;padding-right:2rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10\.2vw\]{font-size:10.2vw}.text-\[14\.1vw\]{font-size:14.1vw}.text-\[14\.9vw\]{font-size:14.9vw}.text-\[15\.4vw\]{font-size:15.4vw}.text-\[16vw\]{font-size:16vw}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[0\.8\]{line-height:.8}.leading-\[1\.02\]{line-height:1.02}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-tight{letter-spacing:-.025em}.text-foreground{--tw-text-opacity:1;color:rgb(16 16 15/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(85 85 84/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_0_0_1px_\#ffffff\2c 0_0_0_2px_rgba\(16\2c 16\2c 15\2c 0\.2\)\]{--tw-shadow:0 0 0 1px #fff,0 0 0 2px rgba(16,16,15,.2);--tw-shadow-colored:0 0 0 1px var(--tw-shadow-color),0 0 0 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-foreground:hover{--tw-text-opacity:1;color:rgb(16 16 15/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:underline-offset-2:hover{text-underline-offset:2px}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:block{display:block}.lg\:inline{display:inline}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-screen{height:100vh}.lg\:w-1\/4{width:25%}.lg\:w-auto{width:auto}.lg\:flex-1{flex:1 1 0%}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:gap-2{gap:.5rem}.lg\:gap-4{gap:1rem}.lg\:px-4{padding-left:1rem;padding-right:1rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-\[10\.9vw\]{font-size:10.9vw}.lg\:text-\[15\.9vw\]{font-size:15.9vw}.lg\:text-\[15vw\]{font-size:15vw}.lg\:text-\[17vw\]{font-size:17vw}}</style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+<header class="fixed inset-x-0 top-0 z-50 h-[52px] p-2">
+  <div class="flex w-full items-center justify-between gap-1 lg:gap-2">
+    <div class="flex items-center gap-1 lg:gap-2">
+      <a href="#" class="pill inline-flex h-9 items-center gap-1.5 px-3 lg:px-4">
+        <svg class="hidden size-4 lg:block" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 3 6.5v8h10v-8L8 1.5Z" stroke="#10100f" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 14.5v-4h5v4" stroke="#10100f" stroke-width="1.5"/></svg>
+        <span class="text-sm font-bold tracking-tight">GALEWARD</span>
+      </a>
+      <nav class="pill hidden h-9 items-center gap-8 px-4 lg:flex">
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">New In</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Women</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Men</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Bags</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Footwear</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Accessories</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Home</a>
+        <a href="#" class="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">Journal</a>
+      </nav>
+      <button type="button" class="pill inline-flex h-9 items-center px-3 text-sm uppercase lg:hidden">Menu</button>
+    </div>
+    <div class="flex items-center gap-1 lg:gap-2">
+      <button type="button" class="pill inline-flex h-9 items-center gap-2 px-3 text-base font-bold lg:px-4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="hidden lg:inline">Search</span>
+      </button>
+      <button type="button" class="pill inline-flex h-9 items-center gap-2 px-3 text-base font-bold lg:px-4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="hidden lg:inline">Cart (0)</span>
+      </button>
+      <div role="group" aria-label="Language" class="pill lang-group">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="relative min-h-screen bg-background text-foreground font-sans">
+
+  <!-- Scene 1 -->
+  <section class="pin-track">
+    <img class="pin-media" src="https://picsum.photos/id/550/1440/1800" alt="Figure looking over a city at dusk" loading="eager">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h1 class="scene-title text-[14.1vw] lg:text-[15vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Storm Season</h1>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">A collection built for whatever the weather brings.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Women's Shell Jackets</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Men's Shell Jackets</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Product rail -->
+  <section class="relative py-14">
+    <div class="rail flex overflow-x-auto">
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/758/600/900" alt="Fjord Puffer Jacket" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Fjord Puffer Jacket</span><span>€389</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#26292a"></span><span class="size-2.5 rounded-full" style="background:#283344"></span><span class="size-2.5 rounded-full" style="background:#3d4a3a"></span><span class="size-2.5 rounded-full" style="background:#0a7a5a"></span></div>
+      </div>
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/260/600/900" alt="Fjord Puffer W Jacket" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Fjord Puffer W Jacket</span><span>€389</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#6b4a4d"></span><span class="size-2.5 rounded-full" style="background:#bca596"></span></div>
+      </div>
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/591/600/900" alt="Dune Bomber Puffer" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Dune Bomber Puffer</span><span>€369</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#bca596"></span><span class="size-2.5 rounded-full" style="background:#26292a"></span></div>
+      </div>
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/607/600/900" alt="Dune Long Puffer" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Dune Long Puffer</span><span>€399</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#6b4a4d"></span><span class="size-2.5 rounded-full" style="background:#26292a"></span><span class="size-2.5 rounded-full" style="background:#283344"></span><span class="size-2.5 rounded-full" style="background:#3d4a3a"></span><span class="size-2.5 rounded-full" style="background:#bca596"></span></div>
+      </div>
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/806/600/900" alt="Vale Rain Parka" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Vale Rain Parka</span><span>€259</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#283344"></span><span class="size-2.5 rounded-full" style="background:#26292a"></span><span class="size-2.5 rounded-full" style="background:#bca596"></span></div>
+      </div>
+      <div class="w-1/2 shrink-0 snap-start lg:w-1/4">
+        <img class="reveal aspect-[2/3] w-full object-cover" src="https://picsum.photos/id/873/600/900" alt="Vale Rain Parka W" loading="lazy">
+        <div class="flex items-center justify-between px-4 pt-4 text-base font-semibold"><span>Vale Rain Parka W</span><span>€259</span></div>
+        <div class="flex gap-2 px-4 pt-2"><span class="size-2.5 rounded-full shadow-[0_0_0_1px_#ffffff,0_0_0_2px_rgba(16,16,15,0.2)]" style="background:#3d4a3a"></span><span class="size-2.5 rounded-full" style="background:#26292a"></span></div>
+      </div>
+    </div>
+    <div class="pointer-events-none absolute left-0 right-0 top-14 flex h-[540px] items-center justify-between px-4">
+      <button type="button" aria-label="Previous products" class="pointer-events-auto flex size-9 items-center justify-center rounded-full bg-white/80 text-foreground"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" aria-label="Next products" class="pointer-events-auto flex size-9 items-center justify-center rounded-full bg-white/80 text-foreground"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Two-up categories -->
+  <section class="py-14">
+    <div class="flex flex-wrap">
+      <a href="#" class="relative block h-[75vh] w-full lg:h-screen lg:flex-1">
+        <img class="reveal absolute inset-0 h-full w-full object-cover" src="https://picsum.photos/id/978/700/900" alt="Woman behind a rain-streaked window" loading="lazy">
+        <span class="panel-label absolute left-4 top-1/2 -translate-y-1/2 text-5xl font-semibold text-white">Shop Women</span>
+      </a>
+      <a href="#" class="relative block h-[75vh] w-full lg:h-screen lg:flex-1">
+        <img class="reveal absolute inset-0 h-full w-full object-cover" src="https://picsum.photos/id/1009/700/900" alt="Man facing the sea" loading="lazy">
+        <span class="panel-label absolute left-4 top-1/2 -translate-y-1/2 text-5xl font-semibold text-white">Shop Men</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Scene 2 -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/842/1440/1800" alt="Wooden pier in rain and fog" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Raincoats</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">Where the story began.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Women's Raincoats</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Men's Raincoats</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Scene 3 -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/735/1440/1800" alt="Mist in a mountain gorge" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Daypacks</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">Carry the city, rain or shine.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop All Daypacks</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Bags two-up -->
+  <section class="px-4 py-14">
+    <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+      <a href="#" class="relative block">
+        <img class="reveal aspect-[4/5] w-full object-cover" src="https://picsum.photos/id/682/700/875" alt="Concrete curves against the sky" loading="lazy">
+        <span class="absolute bottom-4 left-4 text-base font-bold text-white">Shop Weekend Bags</span>
+      </a>
+      <a href="#" class="relative block">
+        <img class="reveal aspect-[4/5] w-full object-cover" src="https://picsum.photos/id/1042/700/875" alt="Long-exposure night sky" loading="lazy">
+        <span class="absolute bottom-4 left-4 text-base font-bold text-white">Shop Cabin Luggage</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Video scene -->
+  <section class="pin-track pin-track--video bg-foreground">
+    <video class="pin-media" autoplay loop muted playsinline poster="https://assets.mixkit.co/videos/2846/2846-thumb-1080-0.jpg">
+      <source src="https://assets.mixkit.co/videos/2846/2846-720.mp4" type="video/mp4">
+    </video>
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[10.2vw] lg:text-[10.9vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Harbour Sessions</h2>
+      <p class="scene-sub mt-4 text-2xl lg:text-5xl font-semibold leading-none text-white">Featuring Elin Mørk &amp; The Quiet Tide.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Watch the campaign</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop the look</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Scene 4 -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/57/1440/1800" alt="Wet cobblestone street between brick buildings" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Rain Boots</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">The boot after the rain.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Women's Boots</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Men's Boots</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Scene 5 -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/1027/1440/1800" alt="Portrait of a woman in soft light" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[14.9vw] lg:text-[15.9vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Layering</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">For the days in between.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Women's Everyday</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop Men's Everyday</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Scene 6 (dark type) -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/728/1440/1800" alt="Small house under an overcast sky" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02] text-foreground whitespace-nowrap">AT HOME</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-foreground">The kitchen, the Galeward way.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Explore the campaign</a>
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Shop the collection</a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Scene 7 -->
+  <section class="pin-track">
+    <img class="pin-media reveal" src="https://picsum.photos/id/1065/1440/1800" alt="Narrow alley opening onto the sea" loading="lazy">
+    <div class="pin-overlay"><div class="pin-stage">
+      <h2 class="scene-title text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02] text-white whitespace-nowrap">Our Stores</h2>
+      <p class="scene-sub mt-5 text-2xl lg:text-5xl font-semibold leading-none text-white">Step into the urban outdoors.</p>
+      <div class="mt-6 flex flex-col gap-2 lg:flex-row lg:gap-4">
+        <a href="#" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground lg:w-auto">Find a store near you</a>
+      </div>
+    </div></div>
+  </section>
+
+  <footer class="mt-20 px-4 pb-4">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-3">
+      <div>
+        <p class="text-xl font-semibold leading-tight">All orders ship within 24 hours.</p>
+        <p class="text-xl font-semibold leading-tight">2-year product warranty</p>
+        <p class="text-xl font-semibold leading-tight">30-day free returns</p>
+        <p class="mt-8 text-base font-semibold">Get the weekly Galeward letter.</p>
+        <p class="mt-2 max-w-md text-sm text-muted">Early access, new drops, member offers and store events, straight to your inbox.</p>
+        <a href="#" class="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-button px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-foreground">Sign up</a>
+      </div>
+      <div class="grid grid-cols-2 gap-8 lg:col-span-2 lg:grid-cols-4">
+        <div>
+          <p class="text-sm font-semibold">Service</p>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Contact</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Shipping</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Returns</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Warranty</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Store locator</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Size guide</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Gift cards</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold">Company</p>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">About</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Careers</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Press</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold">Social</p>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Instagram</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Facebook</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">Pinterest</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">TikTok</a></li>
+            <li><a href="#" class="transition-all duration-200 hover:underline hover:underline-offset-2">YouTube</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold">Shipping to</p>
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            <li><a href="#" class="inline-flex items-center gap-1.5 underline underline-offset-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Rest of the World</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+      <span class="text-xs text-muted">© 2026 Galeward ApS. All rights reserved.</span>
+      <a href="#" class="text-xs text-muted">Terms &amp; Conditions</a>
+      <a href="#" class="text-xs text-muted">Privacy Policy</a>
+      <a href="#" class="text-xs text-muted">Cookie Policy</a>
+      <a href="#" class="text-xs text-muted">Accessibility</a>
+      <a href="#" class="text-xs text-muted">Sitemap</a>
+      <a href="#" class="text-xs text-muted">Support</a>
+    </div>
+    <div class="mt-6 overflow-hidden whitespace-nowrap text-[16vw] lg:text-[17vw] font-bold leading-[0.8] tracking-[-0.04em] text-foreground" aria-hidden="true">GALEWARD</div>
+  </footer>
+</main>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  function fitTitles() {
+    document.querySelectorAll(".scene-title").forEach((el) => {
+      el.style.fontSize = "";
+      const cap = parseFloat(getComputedStyle(el).fontSize);
+      const w = el.parentElement.clientWidth;
+      const tw = el.scrollWidth;
+      if (tw > w) el.style.fontSize = Math.floor((cap * w / tw) * 100) / 100 + "px";
+    });
+  }
+  fitTitles();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
+  window.addEventListener("resize", fitTitles);
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setTimeout(fitTitles, 0)));
+</script>
+<script>
+const I18N = { zh: {
+  "Galeward · Giant-Type Pinned Outerwear Store": "Galeward · 巨型字钉屏外套商店",
+  "New In": "新品",
+  "Women": "女装",
+  "Men": "男装",
+  "Bags": "包袋",
+  "Footwear": "鞋履",
+  "Accessories": "配饰",
+  "Home": "家居",
+  "Journal": "日志",
+  "Menu": "菜单",
+  "Search": "搜索",
+  "Cart (0)": "购物袋（0）",
+  "Language": "语言",
+  "Figure looking over a city at dusk": "黄昏时俯瞰城市的身影",
+  "Storm Season": "风暴季",
+  "A collection built for whatever the weather brings.": "为天气而生的系列。",
+  "Shop Women's Shell Jackets": "选购女款硬壳夹克",
+  "Shop Men's Shell Jackets": "选购男款硬壳夹克",
+  "Previous products": "上一组",
+  "Next products": "下一组",
+  "Fjord Puffer Jacket": "Fjord 羽绒夹克",
+  "Fjord Puffer W Jacket": "Fjord 女款羽绒夹克",
+  "Dune Bomber Puffer": "Dune 飞行员羽绒服",
+  "Dune Long Puffer": "Dune 长款羽绒服",
+  "Vale Rain Parka": "Vale 防雨派克",
+  "Vale Rain Parka W": "Vale 女款防雨派克",
+  "Woman behind a rain-streaked window": "雨痕玻璃后的女子",
+  "Man facing the sea": "面向大海的男子",
+  "Shop Women": "女装专区",
+  "Shop Men": "男装专区",
+  "Wooden pier in rain and fog": "雨雾中的木栈桥",
+  "Raincoats": "雨衣",
+  "Where the story began.": "一切从这里开始。",
+  "Shop Women's Raincoats": "选购女款雨衣",
+  "Shop Men's Raincoats": "选购男款雨衣",
+  "Mist in a mountain gorge": "山谷里的雾气",
+  "Daypacks": "日用背包",
+  "Carry the city, rain or shine.": "晴雨无阻，装下整座城。",
+  "Shop All Daypacks": "选购全部背包",
+  "Concrete curves against the sky": "天空下的混凝土弧线",
+  "Long-exposure night sky": "长曝光的夜空",
+  "Shop Weekend Bags": "选购周末旅行包",
+  "Shop Cabin Luggage": "选购登机箱",
+  "Harbour Sessions": "港口现场",
+  "Featuring Elin Mørk & The Quiet Tide.": "主演 Elin Mørk 与 The Quiet Tide 乐队。",
+  "Watch the campaign": "观看大片",
+  "Shop the look": "选购同款",
+  "Wet cobblestone street between brick buildings": "砖楼之间湿漉漉的石板街",
+  "Rain Boots": "雨靴",
+  "The boot after the rain.": "雨后登场的靴子。",
+  "Shop Women's Boots": "选购女款靴子",
+  "Shop Men's Boots": "选购男款靴子",
+  "Portrait of a woman in soft light": "柔光里的女子肖像",
+  "Layering": "叠穿",
+  "For the days in between.": "给寻常的每一天。",
+  "Shop Women's Everyday": "选购女款日常系列",
+  "Shop Men's Everyday": "选购男款日常系列",
+  "Small house under an overcast sky": "阴天下的小屋",
+  "AT HOME": "居家",
+  "The kitchen, the Galeward way.": "Galeward 式的厨房日常。",
+  "Explore the campaign": "探索企划",
+  "Shop the collection": "选购系列",
+  "Narrow alley opening onto the sea": "通向大海的窄巷",
+  "Our Stores": "门店",
+  "Step into the urban outdoors.": "走进城市里的户外。",
+  "Find a store near you": "查找附近门店",
+  "All orders ship within 24 hours.": "所有订单 24 小时内发货。",
+  "2-year product warranty": "两年产品质保",
+  "30-day free returns": "30 天免费退货",
+  "Get the weekly Galeward letter.": "订阅 Galeward 每周来信。",
+  "Early access, new drops, member offers and store events, straight to your inbox.": "抢先购买、新品上架、会员优惠与门店活动，直接送到你的收件箱。",
+  "Sign up": "订阅",
+  "Service": "服务",
+  "Contact": "联系我们",
+  "Shipping": "配送",
+  "Returns": "退货",
+  "Warranty": "质保",
+  "Store locator": "门店查询",
+  "Size guide": "尺码指南",
+  "Gift cards": "礼品卡",
+  "Company": "公司",
+  "About": "关于",
+  "Careers": "招聘",
+  "Press": "媒体",
+  "Sustainability": "可持续",
+  "Social": "社交媒体",
+  "Shipping to": "配送至",
+  "Rest of the World": "其他国家与地区",
+  "© 2026 Galeward ApS. All rights reserved.": "© 2026 Galeward ApS 版权所有。",
+  "Terms & Conditions": "条款与条件",
+  "Privacy Policy": "隐私政策",
+  "Cookie Policy": "Cookie 政策",
+  "Accessibility": "无障碍",
+  "Sitemap": "网站地图",
+  "Support": "帮助"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

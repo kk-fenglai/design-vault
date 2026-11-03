@@ -1,0 +1,756 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-03",
+    "scope": "site",
+    "sectionIndex": null,
+    "pinned": true,
+    "pageHeight": 16987,
+    "sections": 12,
+    "mobileSections": 14
+  },
+  "meta": {
+    "title": "Galeward · Giant-Type Pinned Outerwear Store",
+    "scope": "site",
+    "category": "电商",
+    "tags": [
+      "Black & white",
+      "245px display type",
+      "Pinned hero scenes",
+      "Full-bleed photos",
+      "Pill nav",
+      "Giant footer wordmark",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Outerwear storefront: seven pinned full-bleed photo scenes with 17vw headlines, a four-card product rail, two two-up category panels, a campaign video and a footer ending in a viewport-wide wordmark.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "surface": "#efefef",
+      "text": "#10100f",
+      "muted": "#555554",
+      "button": "#26292a",
+      "pill": "rgba(227,227,227,0.52)",
+      "white": "#ffffff",
+      "decor": [
+        "#283344",
+        "#bca596"
+      ]
+    },
+    "fonts": {
+      "sans": {
+        "original": "Europa Grotesk Nr2 SH / SB (commercial)",
+        "replacement": "Inter",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap",
+        "reason": "neo-grotesque, Inter is the neutral sans in the mapping table"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 700",
+        "body": "Noto Sans SC 400",
+        "reason": "bold poster display type (245px grotesk) → table row 粗体展示; English 600 → Chinese 700"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "245px (17vw) / long titles 216px (15vw) / video scene 156px (10.9vw)",
+        "weight": "600",
+        "lineHeight": "1.02",
+        "letterSpacing": "normal",
+        "tw": "text-[15.4vw] lg:text-[17vw] font-semibold leading-[1.02]"
+      },
+      "sub": {
+        "size": "48px",
+        "weight": "600",
+        "lineHeight": "1",
+        "tw": "text-2xl lg:text-5xl font-semibold leading-none"
+      },
+      "label": {
+        "size": "48px",
+        "weight": "600",
+        "tw": "text-5xl font-semibold"
+      },
+      "body": {
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "1.25",
+        "tw": "text-base"
+      },
+      "small": {
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "14.4px",
+        "tw": "text-xs leading-[1.2]"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "700",
+        "tw": "text-base font-bold"
+      },
+      "footerBold": {
+        "size": "20px",
+        "weight": "600",
+        "tw": "text-xl font-semibold leading-tight"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1408px (100% − 32px)",
+      "tw": "px-4",
+      "paddingX": "16px",
+      "sectionGap": "56px between non-hero blocks (py-14)",
+      "heroTrack": "200vh desktop / 177.78vw mobile",
+      "videoTrack": "aspect 16:9 (811px at 1440)"
+    },
+    "radius": {
+      "button": "9999px",
+      "pill": "9999px",
+      "image": "0"
+    },
+    "shadow": {
+      "focus": "0 0 0 1px #fff, 0 0 0 2px rgba(16,16,15,.2) (focus ring only)",
+      "card": "none"
+    },
+    "buttons": {
+      "primary": {
+        "height": 40,
+        "tw": "inline-flex h-10 items-center justify-center rounded-full bg-[#26292a] px-8 text-base font-bold text-white transition-colors duration-200 hover:bg-white hover:text-[#10100f]"
+      },
+      "secondary": {
+        "height": 36,
+        "tw": "inline-flex h-9 items-center rounded-full bg-[#e3e3e3]/50 px-4 text-sm text-[#10100f] backdrop-blur-xl transition-all duration-500"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "pin-track",
+      "css": ".pin-track{position:relative;height:177.78vw}@media(min-width:1024px){.pin-track{height:200vh}} .pin-track>.pin-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover} .pin-overlay{position:absolute;inset:0 16px} .pin-overlay>.pin-stage{position:sticky;top:0;z-index:10;height:100%;max-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}",
+      "usedIn": [
+        "hero scenes 1–7",
+        "video scene"
+      ]
+    },
+    {
+      "name": "pill",
+      "css": "backdrop-filter: blur(12px); background: rgba(227,227,227,.52); border-radius: 9999px",
+      "usedIn": [
+        "nav"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "Only black / white / grey: page #ffffff, text #10100f, button #26292a, pill rgba(227,227,227,.52); no accent colour",
+      "evidence": [
+        "nav",
+        "every scene",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Every rounded element is a full pill (9999px); images and panels have 0 radius",
+      "evidence": [
+        "nav pills",
+        "buttons",
+        "product images",
+        "category panels"
+      ]
+    },
+    {
+      "rule": "Scene headline = 17vw / 600 / line-height 1.02, white, bottom-left, full-bleed photo behind",
+      "evidence": [
+        "scenes 1–7 (245px / 216px)",
+        "video scene 156px"
+      ]
+    },
+    {
+      "rule": "Scene text is pinned (sticky 100vh) inside a 200vh track while the tall photo scrolls behind it",
+      "evidence": [
+        "8 sticky elements of 900px",
+        "tracks of 1799–1801px"
+      ]
+    },
+    {
+      "rule": "Weights only 400 / 600 / 700: 600 headlines and labels, 700 buttons, 400 body",
+      "evidence": [
+        "type tokens"
+      ]
+    },
+    {
+      "rule": "Non-hero blocks sit 56px apart with 16px side gutters; hero scenes are edge-to-edge",
+      "evidence": [
+        "product rail",
+        "two-up panels",
+        "bags grid"
+      ]
+    },
+    {
+      "rule": "No shadows, no gradients, no overlays on photos; text sits directly on the image",
+      "evidence": [
+        "0 gradients",
+        "only a focus-ring shadow"
+      ]
+    },
+    {
+      "rule": "Only motion: images fade in 0→1 over 1s on load; primary button inverts to white on hover (0.2s); nav links underline",
+      "evidence": [
+        "scroll probe reveals = img only",
+        "stylesheet :hover rules"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Headline must read over a photo",
+      "decision": "Make it 17vw and white, no scrim, no shadow",
+      "reason": "the type is large enough to be legible on its own; a scrim would dull the photo",
+      "evidence": "0 gradient overlays on 8 scenes",
+      "restraint": true
+    },
+    {
+      "trigger": "Nav over changing photos",
+      "decision": "Frosted grey pills (rgba(227,227,227,.52) + blur 12px) instead of a solid bar",
+      "reason": "pills stay legible on light and dark scenes without a bar",
+      "evidence": "nav background transparent, 4 pills",
+      "restraint": false
+    },
+    {
+      "trigger": "Product cards need structure",
+      "decision": "No card background, no border, no radius: image + one text row + swatch dots",
+      "reason": "the photo edge is the card edge",
+      "evidence": "cards null, radii only 9999px",
+      "restraint": true
+    },
+    {
+      "trigger": "Page is 17,000px tall",
+      "decision": "Only one colour accent per scene comes from the photo; UI stays monochrome",
+      "reason": "keeps 8 scenes feeling like one campaign",
+      "evidence": "accent colours #283344/#bca596 occupy <5% and are photo-derived",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "appliesTo": [],
+      "note": "none measured; nav and hero text render without entrance animation"
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0
+      },
+      "animate": {
+        "opacity": 1
+      },
+      "transition": {
+        "duration": 1,
+        "ease": "ease"
+      },
+      "once": true,
+      "appliesTo": [
+        "every image below the fold (product rail, two-up panels, bags grid, hero photos 2–7)"
+      ]
+    },
+    "pinned": {
+      "track": "200vh desktop / 177.78vw mobile",
+      "stage": "sticky top-0 h-full max-h-screen",
+      "wipe": null,
+      "scenes": 8,
+      "note": "video scene stage = section height so its track resolves to <main>"
+    },
+    "hover": {
+      "primaryButton": "background → #ffffff, color → #10100f, 200ms",
+      "secondaryButton": "none (transition 500ms present)",
+      "navLink": "underline, underline-offset 2px",
+      "card": "none"
+    },
+    "sticky": [
+      "nav (fixed top-0, 52px)",
+      "scene stages"
+    ],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "name": "Nav",
+      "layout": "fixed top-0 inset-x-0 z-50 h-[52px] p-2 flex items-center justify-between; left: logo pill + links pill; right: Search pill + Cart pill + EN/中文 pill",
+      "elements": [
+        {
+          "kind": "logo",
+          "copy": "GALEWARD"
+        },
+        {
+          "kind": "links",
+          "items": [
+            "New In",
+            "Women",
+            "Men",
+            "Bags",
+            "Footwear",
+            "Accessories",
+            "Home",
+            "Journal"
+          ]
+        },
+        {
+          "kind": "pill",
+          "copy": "Search"
+        },
+        {
+          "kind": "pill",
+          "copy": "Cart (0)"
+        }
+      ],
+      "mobile": "logo, search icon pill, bag icon pill, EN/中文, MENU pill"
+    },
+    {
+      "role": "hero",
+      "name": "Scene 1",
+      "track": "200vh",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Storm Season",
+          "size": "15vw"
+        },
+        {
+          "kind": "p",
+          "copy": "A collection built for the weather."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Shop Women's Shell Jackets",
+            "Shop Men's Shell Jackets"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-1",
+          "ratio": "0.8:1"
+        }
+      ],
+      "motion": {
+        "scrollReveal": false,
+        "hover": "buttons"
+      }
+    },
+    {
+      "role": "grid",
+      "name": "Product rail",
+      "layout": "py-14; flex 6 cards (4 visible, horizontal scroll), each w-1/4 (mobile w-1/2) overflow-x-auto; image 0.67:1; name + price row; swatch dots; prev/next arrow buttons",
+      "elements": [
+        {
+          "kind": "cards",
+          "count": 6,
+          "visible": 4
+        }
+      ],
+      "height": 648,
+      "motion": {
+        "scrollReveal": "images",
+        "hover": "none"
+      }
+    },
+    {
+      "role": "showcase",
+      "name": "Two-up categories",
+      "layout": "py-14; two panels h-screen (mobile h-[75vh]) side by side, label 48px white at left middle",
+      "elements": [
+        {
+          "kind": "image",
+          "slot": "cat-women",
+          "ratio": "0.78:1"
+        },
+        {
+          "kind": "image",
+          "slot": "cat-men",
+          "ratio": "0.78:1"
+        }
+      ],
+      "height": 900
+    },
+    {
+      "role": "hero",
+      "name": "Scene 2",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Raincoats"
+        },
+        {
+          "kind": "p",
+          "copy": "Where the story began."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Shop Women's Raincoats",
+            "Shop Men's Raincoats"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-2"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Scene 3",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Daypacks"
+        },
+        {
+          "kind": "p",
+          "copy": "Carry the city, rain or shine."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Shop All Daypacks"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-3"
+        }
+      ]
+    },
+    {
+      "role": "showcase",
+      "name": "Bags two-up",
+      "layout": "py-14 px-4; grid lg:grid-cols-2 gap-2; each 0.8:1 image with a 16px bold label bottom-left",
+      "elements": [
+        {
+          "kind": "image",
+          "slot": "bags-1"
+        },
+        {
+          "kind": "image",
+          "slot": "bags-2"
+        }
+      ],
+      "height": 875
+    },
+    {
+      "role": "hero",
+      "name": "Video scene",
+      "track": "aspect-video (811px)",
+      "elements": [
+        {
+          "kind": "video",
+          "slot": "campaign-video",
+          "ratio": "16:9"
+        },
+        {
+          "kind": "h1",
+          "copy": "Harbour Sessions",
+          "size": "10.9vw"
+        },
+        {
+          "kind": "p",
+          "copy": "Featuring Elin Mørk & The Quiet Tide."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Watch the campaign",
+            "Shop the look"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Scene 4",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Rain Boots"
+        },
+        {
+          "kind": "p",
+          "copy": "The boot after the rain."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Shop Women's Boots",
+            "Shop Men's Boots"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-4"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Scene 5",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Everyday Wear",
+          "size": "15.9vw"
+        },
+        {
+          "kind": "p",
+          "copy": "For the days in between."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Shop Women's Everyday",
+            "Shop Men's Everyday"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-5"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Scene 6 (dark text on light photo)",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "HOMEWARES",
+          "color": "#10100f"
+        },
+        {
+          "kind": "p",
+          "copy": "The kitchen, the Galeward way."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Explore the campaign",
+            "Shop the collection"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-6"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Scene 7",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Our Stores"
+        },
+        {
+          "kind": "p",
+          "copy": "Step into the urban outdoors."
+        },
+        {
+          "kind": "buttons",
+          "items": [
+            "Find a store near you"
+          ]
+        },
+        {
+          "kind": "image",
+          "slot": "hero-7"
+        }
+      ]
+    },
+    {
+      "role": "footer",
+      "name": "Footer",
+      "layout": "mt-20 px-4; grid lg:grid-cols-3 gap-12 (col 1 newsletter, cols 2–3 four link columns + Shipping to); bottom bar text-xs; giant wordmark ~23vw",
+      "elements": [
+        {
+          "kind": "p",
+          "copy": "All orders ship within 24 hours. / 2-year product warranty / 30-day free returns"
+        },
+        {
+          "kind": "newsletter",
+          "copy": "Get the weekly Galeward letter."
+        },
+        {
+          "kind": "links",
+          "count": 22
+        },
+        {
+          "kind": "wordmark",
+          "copy": "GALEWARD"
+        }
+      ],
+      "height": 777
+    }
+  ],
+  "responsive": {
+    "nav": "below lg the link pill is replaced by a MENU pill; Search and Cart become icon-only pills",
+    "scenes": "track 177.78vw, headline 15.4vw (60px at 390), sub text-2xl, buttons stack full-width",
+    "rail": "2 cards visible, horizontal scroll",
+    "twoUp": "panels stack, each 75vh",
+    "footer": "columns stack; wordmark stays full-width"
+  },
+  "assets": [
+    {
+      "slot": "hero-1",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/550/1440/1800",
+      "credit": "Christopher Sardegna — https://unsplash.com/photos/CMOa3H1SXG0"
+    },
+    {
+      "slot": "hero-2",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/842/1440/1800",
+      "credit": "Joe Beck — https://unsplash.com/photos/NbUokuw0BQI"
+    },
+    {
+      "slot": "hero-3",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/735/1440/1800",
+      "credit": "wyman H — https://unsplash.com/photos/ZQeRH1XD4Tc"
+    },
+    {
+      "slot": "hero-4",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/57/1440/1800",
+      "credit": "Nicholas Swanson — https://unsplash.com/photos/SyBYM8R6VU4"
+    },
+    {
+      "slot": "hero-5",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1027/1440/1800",
+      "credit": "Roksolana Zasiadko — https://unsplash.com/photos/LyeduBb2Auk"
+    },
+    {
+      "slot": "hero-6",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/728/1440/1800",
+      "credit": "elizabeth lies — https://unsplash.com/photos/M3mxw-vol0o"
+    },
+    {
+      "slot": "hero-7",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1065/1440/1800",
+      "credit": "Bertrand Zuchuat — https://unsplash.com/photos/Uax2bg5EizU"
+    },
+    {
+      "slot": "product-1",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/758/600/900",
+      "credit": "Eli DeFaria — https://unsplash.com/photos/IN6KPUe8j04"
+    },
+    {
+      "slot": "product-2",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/260/600/900",
+      "credit": "Sylwia Bartyzel — https://unsplash.com/photos/OdAqbedkfiA"
+    },
+    {
+      "slot": "product-3",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/591/600/900",
+      "credit": "Billy Onjea — https://unsplash.com/photos/_qGq1Z2Bk6c"
+    },
+    {
+      "slot": "product-4",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/607/600/900",
+      "credit": "Grégoire Hervé-Bazin — https://unsplash.com/photos/_LLcIlMoUaE"
+    },
+    {
+      "slot": "cat-women",
+      "ratio": "0.78:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/978/700/900",
+      "credit": "María Victoria Heredia Reyes — https://unsplash.com/photos/0Hvh69RZjXs"
+    },
+    {
+      "slot": "cat-men",
+      "ratio": "0.78:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1009/700/900",
+      "credit": "Christopher Campbell — https://unsplash.com/photos/CMWRIzyMKZk"
+    },
+    {
+      "slot": "bags-1",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/682/700/875",
+      "credit": "Logan Troxell — https://unsplash.com/photos/DsQmBlbywJ8"
+    },
+    {
+      "slot": "bags-2",
+      "ratio": "0.8:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1042/700/875",
+      "credit": "Jeremy Thomas — https://unsplash.com/photos/rMmibFe4czY"
+    },
+    {
+      "slot": "campaign-video",
+      "ratio": "16:9",
+      "source": "mixkit",
+      "url": "https://assets.mixkit.co/videos/2846/2846-720.mp4",
+      "poster": "https://assets.mixkit.co/videos/2846/2846-thumb-1080-0.jpg",
+      "credit": "Mixkit free license — https://mixkit.co/free-stock-video/window-on-a-rainy-day-2846/"
+    },
+    {
+      "slot": "product-5",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/806/600/900",
+      "credit": "Giovanni Corte — https://unsplash.com/photos/n9SLYuyyZhQ"
+    },
+    {
+      "slot": "product-6",
+      "ratio": "0.67:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/873/600/900",
+      "credit": "Daniel Roe — https://unsplash.com/photos/lpjb_UMOyx8"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Europa Grotesk Nr2 SH/SB",
+      "replacement": "Inter 400/600/700 (+ Noto Sans SC for Chinese)"
+    },
+    {
+      "what": "fashion photography (8 scenes, 4 products, 4 panels)",
+      "replacement": "Lorem Picsum photos (Unsplash authors credited)"
+    },
+    {
+      "what": "campaign video",
+      "replacement": "Mixkit 2846 window on a rainy day, 720p 7.9MB"
+    },
+    {
+      "what": "region-select modal, Shopify carousel (Splide), lazysizes",
+      "replacement": "not rebuilt / native horizontal scroll / IntersectionObserver fade"
+    },
+    {
+      "what": "logo",
+      "replacement": "text wordmark GALEWARD + small SVG mark"
+    }
+  ]
+}
