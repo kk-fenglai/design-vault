@@ -41,6 +41,14 @@ node compare.js desktop.json preview-desktop.json --mobile mobile.json preview-m
 
 功能区模式下原站 JSON 里有整页的区块,预览只有一块:把 `desktop.json` 的 `sections` 先裁成目标那一块再比(用 python 或手工改 JSON)。
 
+**钉屏站加 `--pinned`**:第 1 步跑过 pinned-probe.js 的站,对 preview.html 也跑一次(`__URL__` 换成 file:// 地址,存成 `preview-pinned.json`),然后:
+
+```bash
+node compare.js desktop.json preview-desktop.json --mobile mobile.json preview-mobile.json --pinned desktop-pinned.json preview-pinned.json
+```
+
+「区块」组换成「幕」组:幕数、每幕的轨道高度(±20%)、底色、文字色、最大标题字号字重、擦除多边形的顶点数 / 方向 / 擦完进度(±0.2)、可见列数、滚动驱动元素、图片和按钮有无;手机端只比导航折叠和 h1 字号。幕数是关键项。两边有一边不是钉屏站(少于 3 幕)时自动退回按区块计分并打印 NOTE。
+
 ## 3. 怎么读结果
 
 - **得分 ≥ 98 且 WARN 里没有色板、字号、区块数量**:量化达标,还要过第 7 节

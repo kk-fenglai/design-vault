@@ -75,6 +75,8 @@ mcp__playwright__browser_evaluate  function=<hover-probe.js 全文>  element="�
 
 读结果的要点:`pointer.screens[].groups` 就是视差层数和每层倍数;`listeners` 里有 wheel + `smoothScroll.lib` 就要做平滑滚动;`clipReveals` 每条都要在第 2 步写进 design-map。
 
+**9. 钉屏探针(只在 `scrollData.sticky` 里有 ≥ 3 个高度 ≈ 视口的元素时跑)**:这种站每一幕 `position: sticky` 钉在视口里,下一幕用 clip-path 多边形随滚动擦进来,extract.js 的区块切分量到的是叠在底下的隐藏层。把 `references/pinned-probe.js` 的 `__URL__` 换成网址,存到 `front_end/.playwright-mcp/pinned-probe.js`,用 `browser_run_code_unsafe` 的 `filename` 运行,返回的 JSON 用 Write 存成 `<scratchpad>/site-capture/{domain}/desktop-pinned.json`。它按幕记录:轨道高度、擦除多边形的顶点数 / 方向 / 擦完进度、钉住后视口里看得见的底色、文字色、最大标题、列数、随滚动位移的元素。第 2 步的 design-map 按它的 `scenes[]` 写每一幕;第 5 步 compare.js 加 `--pinned` 按幕计分。
+
 ## 手机采集(390×844)
 
 ```
