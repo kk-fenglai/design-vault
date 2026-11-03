@@ -1,0 +1,118 @@
+{
+  "source": { "url": "见 README 来源行", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Keel · Dark Business Banking Landing Page",
+    "scope": "site",
+    "category": "金融科技",
+    "tags": ["Dark", "Light-weight type", "Cream panels", "Bottom dock nav", "Sticky product panel", "Faux product UI", "Bilingual EN/ZH"],
+    "description": "Dark fintech landing page with a floating bottom dock, 90px light headlines, cream product panels built from CSS fake UI, a sticky four-step feature walkthrough, three founder video cards and a 522px coral circle CTA.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#040503",
+      "black": "#000000",
+      "surface": "#efece6",
+      "surfaceDeep": "#e9e6e0",
+      "foreground": "#efece6",
+      "body": "#bfbcb7",
+      "muted": "#8e8c87",
+      "ink": "#1a1a1a",
+      "inkDeep": "#161616",
+      "accent": "#ed5145",
+      "accentGlow": "#ff7a70",
+      "mint": "#a5efd9",
+      "line": "#302f2f",
+      "lineLight": "rgba(255,255,255,0.2)",
+      "pill": "#bfbcb7"
+    },
+    "fonts": {
+      "sans": { "original": "Muoto (self-hosted)", "replacement": "Inter", "reason": "商业字体;中性 grotesk、细字重为主,Inter 300/400/500 最接近", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@300;400;500&display=swap" },
+      "mono": { "original": "GT America Mono", "replacement": "JetBrains Mono", "reason": "商业等宽字体;只用于全大写小标签" },
+      "zh": { "heading": "Noto Sans SC 300", "body": "Noto Sans SC 300/400", "reason": "中性无衬线、金融科技气质 → 映射表第二行;英文标题 300,中文同样 300(不低于 300)" }
+    },
+    "type": {
+      "h1": { "size": "16px", "weight": "500", "lineHeight": "1.15", "letterSpacing": "-0.02em", "note": "顶栏 wordmark 是 h1;手机 13.75px", "tw": "text-[16px] font-medium leading-[1.15] tracking-[-0.02em] max-md:text-[13.75px]" },
+      "display": { "size": "90px", "weight": "300", "lineHeight": "1.15", "letterSpacing": "-0.01em", "note": "首屏大标题(第二个 h1)、各 h2 和 Join 圆按钮文字;手机 48px", "tw": "text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]" },
+      "h2": { "size": "90px", "weight": "300", "lineHeight": "1.15", "letterSpacing": "-0.01em", "tw": "text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]" },
+      "h3": { "size": "72px", "weight": "300", "lineHeight": "1.15", "letterSpacing": "-0.01em", "tw": "text-[72px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[40px]" },
+      "h4": { "size": "32px", "weight": "300", "lineHeight": "1.4", "letterSpacing": "-0.01em", "tw": "text-[32px] font-light leading-[1.4] tracking-[-0.01em] max-md:text-[24px]" },
+      "body": { "size": "20px", "weight": "300", "lineHeight": "28px", "tw": "text-[20px] font-light leading-7 max-md:text-[16px]" },
+      "small": { "size": "12px", "weight": "400", "tw": "text-[12px] font-normal" },
+      "eyebrow": { "size": "12px", "weight": "400", "family": "mono", "letterSpacing": "0.08em", "tw": "font-mono text-[12px] uppercase tracking-[0.08em]" },
+      "button": { "size": "16px", "weight": "400", "tw": "text-[16px] font-normal" }
+    },
+    "layout": { "containerMaxWidth": "1328px", "tw": "mx-auto w-full max-w-[1328px] px-16 max-md:px-6", "paddingX": "64px", "sectionPaddingY": "90px–120px", "navHeight": "108px (py-10 + 28px logo)", "stepsGrid": "grid-cols-[576px_minmax(0,1fr)_minmax(0,1fr)] gap-16, panel in col 1, copy in cols 2–3 with 80px left padding" },
+    "radius": { "dockItem": "8px", "panel": "16px", "pill": "24px", "card": "12px", "circle": "50%" },
+    "shadow": { "dock": "0 8px 24px rgba(26,26,26,0.4)", "panelButton": "0 6px 20px rgba(0,0,0,0.2)", "circle": "0 4px 4px rgba(0,0,0,0.05), inset 0 0 20px -1px rgba(255,122,112,0.5), inset 0 4px 20px -1px #ff7a70" },
+    "buttons": {
+      "primary": { "note": "分段开关胶囊(Founders / Investors):透明底 + 1px #bfbcb7 描边", "tw": "h-[41px] rounded-[24px] border border-[#bfbcb7] bg-transparent px-6 text-[16px] font-normal text-ink transition-[opacity,border-color] duration-[400ms] ease-[cubic-bezier(0.33,1,0.68,1)] hover:opacity-[0.76] hover:border-[#8e8c87]" },
+      "secondary": { "note": "底栏 Get started", "tw": "h-10 rounded-lg bg-accent px-6 text-[16px] font-medium text-white transition-transform duration-200 hover:scale-[1.03]" },
+      "dockIcon": { "tw": "flex size-10 items-center justify-center rounded-lg bg-ink text-foreground" },
+      "circle": { "tw": "size-[522px] rounded-full bg-accent text-[90px] font-light text-foreground transition-transform duration-200 hover:scale-[1.03]" }
+    }
+  },
+  "effects": [
+    { "name": "dock", "css": ".dock{background:linear-gradient(270deg,rgba(26,26,26,.8),rgba(10,10,10,.8));backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(26,26,26,.4)}", "usedIn": ["dock"] },
+    { "name": "circle-glow", "css": ".glow{box-shadow:0 4px 4px rgba(0,0,0,.05),inset 0 0 20px -1px rgba(255,122,112,.5),inset 0 4px 20px -1px #ff7a70} .glow-ring{background:conic-gradient(from 0deg,rgba(255,122,112,0),rgba(255,122,112,.35),rgba(255,122,112,0));animation:glow-rotate 4s linear infinite;filter:blur(25px)}", "usedIn": ["cta"] },
+    { "name": "reveal", "css": ".reveal{opacity:0;transform:translateY(104px);transition:transform .8s cubic-bezier(.33,1,.68,1),opacity .4s cubic-bezier(.33,1,.68,1)} .reveal.in{opacity:1;transform:none}", "usedIn": ["intro", "steps", "anywhere", "founders", "cta"] }
+  ],
+  "patterns": [
+    { "rule": "标题一律 300 字重、行高 1.15、字距 -0.01em;只有三个尺寸 90 / 72 / 32,手机 48 / 40 / 24", "evidence": ["hero", "intro", "steps", "anywhere", "founders", "cta"] },
+    { "rule": "深浅交替:页面底 #040503 / #000000,产品面板和两段整幅区块用米白 #efece6;米白面板上的假界面只用 #1a1a1a 墨色 + 白色卡片", "evidence": ["hero", "intro", "steps", "anywhere"] },
+    { "rule": "唯一强调色 #ed5145 只出现在两处:底栏按钮和 522px 圆形 CTA;薄荷绿 #a5efd9 只用于顶部公告胶囊", "evidence": ["dock", "hero", "cta"] },
+    { "rule": "圆角阶梯 8 / 16 / 24:底栏图标和按钮 8px,米白面板 16px,胶囊开关 24px;照片卡片 0 圆角", "evidence": ["dock", "steps", "founders"] },
+    { "rule": "小标签全部等宽字体、全大写、12px、字距 0.08em、颜色 #8e8c87", "evidence": ["hero", "intro", "founders", "steps mock"] },
+    { "rule": "所有滚动揭示同一组参数:y 104px → 0,transform 0.8s + opacity 0.4s,cubic-bezier(0.33,1,0.68,1)", "evidence": ["intro", "steps", "founders"] },
+    { "rule": "真正的导航是固定在底部的 dock(1328px 宽、半透明深灰 + 10px 模糊),顶栏只有居中的 wordmark", "evidence": ["nav", "dock"] }
+  ],
+  "principles": [
+    { "trigger": "首屏要立刻看到产品", "decision": "大标题下直接放一块占 92% 宽的平板框,里面是产品界面;不放段落、不放按钮", "reason": "标题 + 界面就说明了产品,CTA 交给底栏", "evidence": "首屏 0 个按钮、0 段正文,底栏常驻 Get started", "restraint": true },
+    { "trigger": "四个功能要逐个讲", "decision": "左侧 576×720 的米白面板吸顶,右侧四段文字滚过,面板里的界面随之切换", "reason": "一个面板换四次内容比四张截图更省空间", "evidence": "steps 区块 2250px 高、grid 3 列、只有 1 个面板", "restraint": false },
+    { "trigger": "深色页面需要层次", "decision": "不用描边卡片、不用玻璃;只有底栏一处阴影 + 圆按钮一处内发光", "reason": "米白面板本身就是对比,再加阴影会脏", "evidence": "全页只有 dock 和 circle 两处 box-shadow,照片卡 0 圆角 0 阴影", "restraint": true },
+    { "trigger": "标题要有分量但不喊", "decision": "90px 但只用 300 字重;不用渐变字、不用大写标题", "reason": "细字重 + 大字号 = 金融的克制", "evidence": "全站标题没有 ≥ 400 的字重,没有 gradient text", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "initial": { "opacity": 0, "y": 16 }, "animate": { "opacity": 1, "y": 0 }, "transition": { "duration": 0.6, "ease": [0.33, 1, 0.68, 1] }, "stagger": 0.1, "appliesTo": ["hero headline", "badge", "device"] },
+    "dockEnter": { "initial": { "opacity": 0, "y": 24 }, "animate": { "opacity": 1, "y": 0 }, "transition": { "duration": 0.8, "delay": 0.4, "ease": [0.33, 1, 0.68, 1] } },
+    "scrollReveal": { "initial": { "opacity": 0, "y": 104 }, "transition": { "opacity": { "duration": 0.4 }, "y": { "duration": 0.8 }, "ease": [0.33, 1, 0.68, 1] }, "once": true, "appliesTo": ["intro", "steps copy", "anywhere", "founders", "cta"] },
+    "stickyPanel": { "note": "面板 sticky top-[68px] h-[720px];四层界面绝对叠放,当前步骤 opacity 1 其余 0,过渡 0.6s;底栏对应图标下面出现 2px 下划线", "transition": "opacity 0.6s cubic-bezier(0.33,1,0.68,1)" },
+    "hover": {
+      "primaryButton": "opacity → 0.76, border-color → #8e8c87, 400ms cubic-bezier(0.33,1,0.68,1)",
+      "secondaryButton": "scale 1.03, 200ms",
+      "circle": "scale 1.03, 200ms",
+      "dockLink": "color #bfbcb7 → #efece6, 600ms",
+      "card": "none"
+    },
+    "loop": { "name": "glow-rotate", "duration": "4s linear infinite", "appliesTo": "conic ring behind the circle CTA" },
+    "sticky": ["dock (fixed bottom)", "steps panel"],
+    "pointer": [], "smoothScroll": null, "clipReveals": [], "marquee": false, "parallax": false
+  },
+  "sections": [
+    { "index": 0, "role": "nav", "name": "Top bar", "height": 108, "layout": "centered wordmark only; mobile: wordmark left + (EN/中文 + burger) right", "background": "#000000", "elements": [ { "kind": "h1 wordmark", "copy": "Keel" } ], "motion": { "enter": false, "scrollReveal": false, "hover": "none" } },
+    { "index": 1, "role": "hero headline", "name": "Hero", "height": 265, "layout": "badge pill then centered 2-line h1 at 90px", "elements": [ { "kind": "badge", "copy": "KEEL NOW SUPPORTS MULTI-ENTITY · READ MORE ↗" }, { "kind": "h1", "copy": "Run your company on a better bank" }, { "kind": "mobile-only buttons", "items": ["Open an account", "See how it works"] } ], "motion": { "enter": true, "scrollReveal": false, "hover": "none" } },
+    { "index": 2, "role": "hero device", "name": "Device", "height": 1000, "layout": "92%-wide tablet frame, 16px radius, cropped at the bottom; inside a CSS banking dashboard (sidebar + Getting started bar + Balance card + Transactions)", "elements": [ { "kind": "faux-ui", "placeholder": "css-dashboard" } ], "motion": { "enter": true, "scrollReveal": false, "hover": "none" } },
+    { "index": 3, "role": "intro", "name": "Intro + logos", "height": 630, "background": "#efece6", "layout": "centered: h2 90px (2 lines), h4 32px (2 lines), 5 fictional wordmarks, mono caption", "elements": [ { "kind": "h2", "copy": "Put idle cash to work from day one" }, { "kind": "h4", "copy": "No fees, no minimums, and fundraising tools built into the same account." }, { "kind": "logos", "items": ["Northwind", "Glyph", "ORBITAL LABS", "JUNE & CO", "Pattern"] }, { "kind": "caption", "copy": "TRUSTED BY 2,400+ COMPANIES" } ], "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "index": 4, "role": "steps", "name": "Four steps", "height": 2250, "layout": "grid 3 cols gap 64; col 1 sticky cream panel 576×720 radius 16; cols 2–3 four 560px-tall blocks, copy aligned to the bottom", "elements": [ { "kind": "step", "h2": "Raise", "p1": "Open a round, collect signed SAFEs and watch the money land in the same account.", "p2": "Set the round size, the cap and the discount once. Investors sign and wire in a few taps, and every dollar shows up next to your operating balance.", "mock": "segmented Founders / Investors + round card" }, { "kind": "step", "h2": "Hold", "p1": "Park operating cash and reserves in one account that pays yield from day one.", "p2": "Balances are swept into treasury funds every evening and back before you need them. No tiers, no lock-ups, and a single statement at month end.", "mock": "available-now balance + Account details + Move money" }, { "kind": "step", "h2": "Spend", "p1": "Issue a team card in a tap and spend the money as soon as it arrives.", "p2": "Create virtual cards for each vendor, freeze any of them from your phone and add them to your wallet for contactless payments. Spending has never been this easy to see.", "mock": "dark debit card + Freeze card + Add to wallet" }, { "kind": "step", "h2": "Pay", "p1": "Pay contractors and vendors straight from your balance without a third-party tool.", "p2": "Enter the recipient once, choose an amount and send a domestic wire or an ACH transfer for free. Recurring payments run themselves.", "mock": "Choose an amount form + arrow button" } ], "motion": { "enter": false, "scrollReveal": true, "hover": "primary pills" } },
+    { "index": 5, "role": "anywhere", "name": "Anywhere", "height": 1700, "background": "#efece6 block inside transparent wrapper", "layout": "flex: copy column 40% (3-line display heading, body line, iOS app button) + device column 60% (phone mock in front, tablet mock overflowing right)", "elements": [ { "kind": "display", "copy": "Keel wherever you work" }, { "kind": "p", "copy": "Your account on iOS and the web." }, { "kind": "button", "copy": "Get the iOS app" }, { "kind": "faux-ui", "placeholder": "css-phone + css-dashboard" } ], "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "index": 6, "role": "founders heading", "name": "Founders heading", "height": 166, "layout": "mono eyebrow pill + centered 2-line h3 72px", "elements": [ { "kind": "eyebrow", "copy": "KEEL FOUNDER SERIES →" }, { "kind": "h3", "copy": "Built around the way founders actually work" } ], "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "index": 7, "role": "founders grid", "name": "Founders", "height": 576, "layout": "flex 3 equal columns gap 5%, max-w 1400; each a 0.69:1 portrait video, 0 radius, name + role caption; mobile 2-column grid", "elements": [ { "kind": "video", "slot": "founder-1" }, { "kind": "video", "slot": "founder-2" }, { "kind": "video", "slot": "founder-3" } ], "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "index": 8, "role": "cta + footer", "name": "CTA", "height": 766, "background": "#000000", "layout": "centered 522px coral circle with 90px 'Join', then 5-item link row (links + separators) and a 12px disclaimer", "elements": [ { "kind": "circle", "copy": "Join" }, { "kind": "links", "items": ["Terms", "Privacy", "Contact"] }, { "kind": "small", "copy": "Keel Financial Inc. is a financial technology company, not a bank. Banking services are provided by partner banks." } ], "motion": { "enter": false, "scrollReveal": true, "hover": "circle scale" } }
+  ],
+  "responsive": { "nav": "手机:顶栏 wordmark 左、EN/中文 + 汉堡按钮右(汉堡展开 4 个链接);底栏 dock 隐藏,右下角固定一颗 #ed5145 的 Get started 胶囊", "hero": "手机加一行两颗等宽按钮(Open an account / See how it works);平板框换成手机框", "steps": "手机:左侧吸顶面板隐藏,每一步自带一块米白面板", "grids": "logos 5 等分;founders 2 列;anywhere 上下堆叠", "headings": "90 → 48,72 → 40,32 → 24,正文 20 → 16,wordmark 16 → 13.75" },
+  "assets": [
+    { "slot": "founder-1", "ratio": "0.69:1 (portrait crop of a 16:9 clip)", "kind": "video", "source": "mixkit", "url": "https://assets.mixkit.co/videos/4801/4801-720.mp4", "size": "4.9MB", "credit": "Mixkit — Young man sitting scrolling on his cell phone (id 4801), Mixkit Stock Video Free License — https://mixkit.co/free-stock-video/young-man-sitting-scrolling-on-his-cell-phone-4801/" },
+    { "slot": "founder-2", "ratio": "0.69:1", "kind": "video", "source": "mixkit", "url": "https://assets.mixkit.co/videos/13218/13218-720.mp4", "size": "4.7MB", "credit": "Mixkit — Silhouette of business people talking by highrise window (id 13218), Mixkit Stock Video Free License — https://mixkit.co/free-stock-video/silhouette-of-business-people-talking-by-highrise-window-13218/" },
+    { "slot": "founder-3", "ratio": "0.69:1", "kind": "video", "source": "mixkit", "url": "https://assets.mixkit.co/videos/4813/4813-720.mp4", "size": "5.8MB", "credit": "Mixkit — Business partners meeting (id 4813), Mixkit Stock Video Free License — https://mixkit.co/free-stock-video/business-partners-meeting-4813/" },
+    { "slot": "hero-device, step mocks ×4, anywhere phone + tablet", "kind": "faux-ui", "source": "placeholder", "placeholder": "原站是产品演示视频;这里用 CSS/HTML 自己写的假界面(卡片、列表、按钮)代替" }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "Muoto", "replacement": "Inter 300/400/500" },
+    { "what": "font", "original": "GT America Mono", "replacement": "JetBrains Mono 400" },
+    { "what": "zh font", "replacement": "Noto Sans SC 300/400/500" },
+    { "what": "product demo videos (hero, 4 steps, anywhere)", "replacement": "CSS faux UI" },
+    { "what": "founder portrait videos", "replacement": "Mixkit clips 4801 / 13218 / 4813, object-cover portrait crop" },
+    { "what": "customer logo wall", "replacement": "5 fictional wordmarks" },
+    { "what": "App Store badge", "replacement": "black 'Get the iOS app' button with lucide Smartphone" }
+  ]
+}

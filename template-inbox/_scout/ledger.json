@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "httpster",
+    "url": "https://capital.xyz/",
+    "domain": "capital.xyz",
+    "dir": "template-inbox/capital.xyz-20261103",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Keel · Dark Business Banking Landing Page",
+    "titleZh": "Keel · 暗色企业银行账户落地页",
+    "score": 96,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "区块 #4(四步讲解)卡片数 0 vs 4:原站是产品演示 video,本模板按要求用 CSS 仿制界面,里面的卡片被脚本计成卡片(判定假象,未改结构凑分)",
+      "区块 #5(wherever)卡片数 0 vs 2:同上,手机框 + Balance 子面板被计成卡片",
+      "手机端导航折叠 1 个链接 vs 菜单按钮:原站汉堡是无 aria-label 的 div 脚本认不出,本模板用真正的 button(判定假象)"
+    ],
+    "substitutions": [
+      "字体 Muoto → Inter 300/400/500;GT America Mono → JetBrains Mono;中文 Noto Sans SC 300/400/500",
+      "首屏平板 / 四步面板 / 手机+平板的产品演示视频 → CSS/HTML 仿制界面(金额用 USD 标签代替 $)",
+      "三段创始人竖版视频 → Mixkit 4801 / 13218 / 4813(720p,各 <6MB,object-cover 裁 0.69:1)",
+      "客户 logo 墙 → 5 个虚构 wordmark;App Store 徽章 → 黑色 Get the iOS app 按钮",
+      "原站汉堡 div → 可访问的 button;dock 固定底部、手机端隐藏改右下角胶囊"
+    ],
+    "notes": "76/79 项通过,3 条脚本假象 WARN;i18n 全通过"
+  }
+]
