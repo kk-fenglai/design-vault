@@ -105,12 +105,12 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
 - Headline block (`<div className="px-6">`): `<h1 className="display mx-auto max-w-[1120px] text-center text-[min(8vw,120px)] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]">Run your company on a better bank</h1>` (8vw capped at 120px: 115.2px at 1440, two lines). Below `md` only, add a `<div className="mt-6 flex gap-2 md:hidden">` with two equal buttons `flex-1 h-11 rounded-lg text-[16px]`: "Open an account" (`bg-foreground text-ink font-medium`) and "See how it works" (`border border-line text-foreground`).
   - Animation: wrapper `initial="hidden" animate="show"` with `variants={{ show: { transition: { staggerChildren: 0.1 } } }}`; badge, h1 and device each `variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] } } }}`.
 - Device block (`<div className="relative mx-auto mt-14 h-[980px] w-[92%] overflow-hidden max-md:mt-10 max-md:h-[692px] max-md:w-full max-md:px-6">`), two desktop layers drawn as siblings so the bezel sits on top of the screen:
-  - Screen (`hidden md:block absolute left-[10px] right-[10px] top-[10px] h-[1080px] rounded-[30px] bg-ink-deep p-8`) holding the "dashboard" fake UI from section 8 at 100% width.
+  - Screen (`hidden md:block absolute left-[10px] right-[10px] top-[10px] h-[1080px] overflow-hidden rounded-[30px] bg-ink-deep`) holding a `<video autoPlay loop muted playsInline preload="metadata" className="h-full w-full object-cover">` whose `src` must be exactly this URL: `https://assets.mixkit.co/videos/9035/9035-720.mp4` (a person using a banking app on a phone in a café; the video is cropped by the screen's rounded corners, no controls, no overlay).
   - Bezel (`hidden md:block pointer-events-none absolute inset-x-0 top-0 h-[1100px] rounded-[40px] border-[10px] border-[#2a2a2a] shadow-[inset_0_0_0_2px_#3a3a3a]`, `aria-hidden`); the 1100px frame inside the 980px block is cropped at the bottom by the block's `overflow-hidden`.
-  - Mobile phone frame (`md:hidden`): `relative mx-auto h-[692px] w-[320px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-4` holding the "phone" fake UI from section 10.
+  - Mobile phone frame (`md:hidden`): `relative mx-auto h-[692px] w-[320px] overflow-hidden rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep` holding the same `<video>` element (same URL, same classes) cropped to the portrait frame.
   - Animation: part of the hero stagger above; no scroll reveal; no hover.
 
-8. The "dashboard" fake UI (used inside the hero tablet and inside the Anywhere tablet; `role="presentation"`, all text in `div`/`span`):
+8. The "dashboard" fake UI (used inside the Anywhere tablet; `role="presentation"`, all text in `div`/`span`):
 - Root: `flex h-full w-full overflow-hidden rounded-2xl bg-ink-deep text-foreground`.
 - Sidebar (`flex w-[72px] flex-col items-center gap-3 border-r border-line py-5`): the logo square `size-7 rounded-md bg-foreground p-[6px] text-ink`, then four `size-9 rounded-lg bg-ink` icon tiles with lucide `Landmark`, `CreditCard`, `Rocket`, `Settings` at size 16 (first tile `bg-[#2a2a2a]`).
 - Content column (`flex min-w-0 flex-1 flex-col`):
@@ -131,7 +131,7 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
   - Logo row: `<div className="mx-auto mt-16 flex max-w-[640px] items-center justify-center gap-10 text-[#9a9892] max-md:mt-10 max-md:gap-0">` with five `<span className="flex items-center justify-center max-md:flex-1">` wordmarks: 1) a `size-7` lucide `CircleHalf`-style mark drawn as this SVG `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2a10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>`; 2) lucide `Hexagon size={24}`; 3) "ORBITAL LABS" (`text-[18px] font-medium tracking-[0.04em]`); 4) "JUNE & CO" (`font-mono text-[13px] tracking-[0.12em]`); 5) lucide `Fingerprint size={26}`. Wordmarks 3 and 4 carry `max-md:hidden` text and `max-md:block` lucide `Hexagon size={20}` replacements so that all five cells are equal on mobile.
   - Caption: `<span className="mt-10 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#9a9892]">Trusted by 2,400+ companies</span>`
 
-10. The "phone" fake UI (used inside the hero on mobile and inside the Anywhere block; `role="presentation"`):
+10. The "phone" fake UI (used inside the Anywhere block; `role="presentation"`):
 - Root: `flex h-full w-full flex-col overflow-hidden rounded-[32px] bg-surface p-4 text-ink`.
 - Status row (`flex items-center justify-between font-mono text-[11px] text-muted`): "9:41" and lucide `Wifi size={12}`.
 - Title row (`mt-6 flex items-center justify-between`): `<span className="text-[28px] font-light">Raise</span>` and a `size-9 rounded-full bg-ink` dot.
@@ -284,7 +284,7 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
 ```
 
 16. Responsive Notes:
-- Below `md`: the dock is hidden and the corner "Get started" pill appears; the top bar shows the wordmark left and the language switch + menu button right; the hero gets the two-button row and swaps the tablet for the phone frame; the intro logo row becomes five equal cells; the steps hide the sticky panel and each step shows its own 420px panel; the Anywhere block stacks (copy, then phone; the tablet is hidden); the founders row becomes a two-column grid; the circle is 300px.
+- Below `md`: the dock is hidden and the corner "Get started" pill appears; the top bar shows the wordmark left and the language switch + menu button right; the hero gets the two-button row and swaps the tablet for the phone frame (same video inside); the intro logo row becomes five equal cells; the steps hide the sticky panel and each step shows its own 420px panel; the Anywhere block stacks (copy, then phone; the tablet is hidden); the founders row becomes a two-column grid; the circle is 300px.
 - Headline sizes below `md`: 90px → 48px, 72px → 40px, 32px → 24px, body 20px → 16px, wordmark 16px → 13.75px.
 - Respect `prefers-reduced-motion`: disable the hero stagger, the dock entrance, the reveal and the halo rotation.
 

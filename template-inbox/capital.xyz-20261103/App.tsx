@@ -407,9 +407,13 @@ function Hero() {
         </div>
       </div>
       <motion.div variants={rise} className="relative mx-auto mt-14 h-[980px] w-[92%] overflow-hidden max-md:mt-10 max-md:h-[692px] max-md:w-full max-md:px-6">
-        <div className="absolute left-[10px] right-[10px] top-[10px] hidden h-[1080px] rounded-[30px] bg-ink-deep p-8 md:block"><Dashboard /></div>
+        <div className="absolute left-[10px] right-[10px] top-[10px] hidden h-[1080px] overflow-hidden rounded-[30px] bg-ink-deep md:block">
+          <video className="h-full w-full object-cover" autoPlay={!reduce} loop muted playsInline preload="metadata" src="https://assets.mixkit.co/videos/9035/9035-720.mp4" />
+        </div>
         <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[1100px] rounded-[40px] border-[10px] border-[#2a2a2a] shadow-[inset_0_0_0_2px_#3a3a3a] md:block" aria-hidden="true" />
-        <div className="relative mx-auto h-[692px] w-[320px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-4 md:hidden"><Phone /></div>
+        <div className="relative mx-auto h-[692px] w-[320px] overflow-hidden rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep md:hidden">
+          <video className="h-full w-full object-cover" autoPlay={!reduce} loop muted playsInline preload="metadata" src="https://assets.mixkit.co/videos/9035/9035-720.mp4" />
+        </div>
       </motion.div>
     </motion.div>
   );
