@@ -1,0 +1,183 @@
+{
+  "source": { "url": "见 README 来源行", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null, "pinned": false },
+  "meta": {
+    "title": "Fernglass · Cream & Forest-Green Natural Wine Club Site",
+    "scope": "site",
+    "category": "餐饮",
+    "tags": ["Cream background", "Forest green", "Serif display", "Mono labels", "Elliptical buttons", "Video hero", "Age gate", "Bilingual EN/ZH"],
+    "description": "Natural wine and botanical drinks shop: full-bleed vineyard video hero with a 64px serif headline, outlined product cards on blob illustrations, a sand wine-club panel, four portrait collection cards, a standards accordion, a journal grid, a newsletter footer and an age-confirmation dialog.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f9f5ee",
+      "sand": "#f4ebde",
+      "foreground": "#3a6443",
+      "accent": "#29a45a",
+      "rose": "#f8d1b2",
+      "sunshine": "#f1e776",
+      "tea": "#a5e4be",
+      "sky": "#c0e9ec",
+      "white": "#ffffff",
+      "overlay": "rgba(42,64,46,0.78)"
+    },
+    "fonts": {
+      "display": { "original": "swear-display (Adobe Fonts, commercial)", "replacement": "Fraunces", "reason": "商业字体;高反差编辑感衬线 → 映射表 Fraunces", "weights": "500" },
+      "serif": { "original": "swear-text (Adobe Fonts, commercial)", "replacement": "Newsreader", "reason": "商业正文衬线 → Google Fonts 的 Newsreader", "weights": "500;600" },
+      "mono": { "original": "DM Mono", "replacement": "DM Mono", "reason": "本身在 Google Fonts", "weights": "500" },
+      "zh": { "heading": "LXGW WenKai 500", "body": "LXGW WenKai 400", "reason": "餐饮 / 生活方式、手作感的自然酒品牌 → 映射表第四行;一款中文字体,标题正文共用;中文大标题行高 1.3" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=DM+Mono:wght@500&display=swap",
+      "zhUrl": "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css"
+    },
+    "type": {
+      "h1": { "size": "64px", "weight": "500", "lineHeight": "0.9", "letterSpacing": "-0.02em", "family": "display", "note": "Hero、Wine club、Journal 的大标题;手机 44px", "tw": "font-display text-[44px] font-medium leading-[0.9] tracking-[-0.02em] md:text-[64px]" },
+      "h2": { "size": "32px", "weight": "500", "lineHeight": "0.9", "letterSpacing": "-0.02em", "family": "display", "note": "区块标题(Our favourites、A sip for every occasion)、Journal 卡片标题", "tw": "font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em]" },
+      "h3": { "size": "44px", "weight": "500", "lineHeight": "0.9", "letterSpacing": "-0.02em", "family": "display", "note": "Collection 卡片上的白色标题", "tw": "font-display text-[44px] font-medium leading-[0.9] tracking-[-0.02em] text-background" },
+      "cardTitle": { "size": "24px", "weight": "600", "lineHeight": "0.95", "letterSpacing": "-0.02em", "family": "serif", "note": "产品卡名称", "tw": "font-serif text-2xl font-semibold leading-[0.95] tracking-[-0.02em]" },
+      "accordion": { "size": "32px", "weight": "500", "lineHeight": "0.9", "letterSpacing": "-0.02em", "family": "display", "tw": "font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em]" },
+      "body": { "size": "24px", "weight": "500", "lineHeight": "1.14", "letterSpacing": "-0.02em", "family": "serif", "note": "Wine club 段落;手机 16px", "tw": "font-serif text-base font-medium leading-[1.14] tracking-[-0.02em] md:text-2xl" },
+      "bodySm": { "size": "16px", "weight": "500", "lineHeight": "1.14", "letterSpacing": "-0.02em", "family": "serif", "note": "产品卡副标题、年龄弹窗问题", "tw": "font-serif text-base font-medium leading-[1.14] tracking-[-0.02em]" },
+      "small": { "size": "12px", "weight": "500", "lineHeight": "1", "letterSpacing": "0.02em", "family": "mono", "note": "眉题、页脚、标签、价格,全大写", "tw": "font-mono text-xs font-medium uppercase leading-none tracking-[0.02em]" },
+      "button": { "size": "14px", "weight": "500", "lineHeight": "1", "letterSpacing": "0.02em", "family": "mono", "note": "全大写", "tw": "font-mono text-sm font-medium uppercase leading-none tracking-[0.02em]" }
+    },
+    "layout": { "containerMaxWidth": "none (full width)", "gutter": "14px", "tw": "px-[14px]", "gridGap": "16px", "sectionGap": "60–100px", "mobileGutter": "14px" },
+    "radius": { "card": "20px", "button": "8px", "pillButton": "100% (ellipse)", "input": "8px", "panel": "20px", "circleButton": "9999px" },
+    "shadow": { "card": "none" },
+    "border": { "card": "1px solid #3a6443", "input": "1px solid #3a6443", "accordionRow": "1px solid #3a6443 bottom" },
+    "buttons": {
+      "primary": { "height": "60px", "paddingX": "20px", "radius": "8px", "bg": "#29a45a", "color": "#f9f5ee", "border": "1px #29a45a", "hover": "bg #f9f5ee / color #3a6443 / border #3a6443, 0.3s ease-in-out", "tw": "inline-flex h-[60px] w-full items-center justify-center rounded-lg border border-accent bg-accent px-5 font-mono text-sm font-medium uppercase tracking-[0.02em] text-background transition-[background-color,color,border-color] duration-300 ease-in-out hover:border-foreground hover:bg-background hover:text-foreground" },
+      "pillPrimary": { "height": "80px", "paddingX": "44px", "radius": "100%", "bg": "#29a45a", "color": "#f9f5ee", "hover": "bg #f9f5ee / color #3a6443 / border #3a6443, 0.3s", "tw": "inline-flex h-20 items-center justify-center rounded-[100%] border border-accent bg-accent px-11 font-mono text-sm font-medium uppercase tracking-[0.02em] text-background transition-[background-color,color,border-color] duration-300 ease-in-out hover:border-foreground hover:bg-background hover:text-foreground" },
+      "pillSecondary": { "height": "80px", "paddingX": "44px", "radius": "100%", "bg": "#f9f5ee", "color": "#3a6443", "border": "1px #3a6443", "hover": "bg #29a45a / color #f9f5ee / border #29a45a, 0.3s", "tw": "inline-flex h-20 items-center justify-center rounded-[100%] border border-foreground bg-background px-11 font-mono text-sm font-medium uppercase tracking-[0.02em] text-foreground transition-[background-color,color,border-color] duration-300 ease-in-out hover:border-accent hover:bg-accent hover:text-background" },
+      "pillOutline": { "height": "60px", "paddingX": "44px", "radius": "100%", "bg": "transparent", "color": "#3a6443", "border": "1px #3a6443", "hover": "bg #3a6443 / color #f9f5ee, 0.3s", "tw": "inline-flex h-[60px] items-center justify-center rounded-[100%] border border-foreground bg-transparent px-11 font-mono text-sm font-medium uppercase tracking-[0.02em] text-foreground transition-[background-color,color] duration-300 ease-in-out hover:bg-foreground hover:text-background" },
+      "circle": { "size": "40px", "bg": "#29a45a", "color": "#f9f5ee", "tw": "grid size-10 place-items-center rounded-full bg-accent text-background transition-colors duration-300 hover:bg-foreground" },
+      "ageGate": { "height": "40px", "width": "157px", "bg": "#ffffff", "color": "#3a6443", "border": "1px #3a6443", "radius": "0", "tw": "h-10 w-[157px] border border-foreground bg-white font-serif text-base font-medium text-foreground transition-colors duration-300 hover:bg-foreground hover:text-white" }
+    }
+  },
+  "effects": [
+    { "name": "hero-tint", "css": ".hero-tint { position:absolute; inset:0; background: rgba(58,100,67,0.35); mix-blend-mode: multiply; }", "usedIn": ["hero"] },
+    { "name": "header-scrolled", "css": ".site-header { background: transparent; color: #f9f5ee; transition: background-color .3s ease-in-out, color .3s ease-in-out; } .site-header.is-scrolled { background: #f9f5ee; color: #3a6443; }", "usedIn": ["nav"] }
+  ],
+  "patterns": [
+    { "rule": "全站只有三种颜色关系:米白底 #f9f5ee、深绿文字/描边 #3a6443、翠绿按钮 #29a45a;沙色 #f4ebde 只做面板底,桃色/柠檬黄只做标签和装饰", "evidence": ["hero", "favourites", "club", "standards", "journal", "footer"] },
+  { "rule": "所有卡片和面板:20px 圆角,要么 1px #3a6443 描边(产品卡、测验横幅),要么沙色实底(club、collection 占位、standards 图),0 处阴影", "evidence": ["favourites", "quiz", "club", "collections", "standards", "journal"] },
+    { "rule": "展示字只用 Fraunces 500,行高 0.9、字距 -0.02em;正文 Newsreader 500;所有小字和按钮一律 DM Mono 500 全大写 +0.02em", "evidence": ["hero", "favourites", "club", "footer"] },
+    { "rule": "按钮三种形态:卡片内 60px 直角 8px 翠绿实心;独立 CTA 80px 椭圆(border-radius 100%);区块尾部 60px 椭圆描边。悬停都是底色与文字色互换,0.3s ease-in-out", "evidence": ["hero", "favourites", "club", "standards", "journal"] },
+    { "rule": "每个区块的眉题都是 12px mono 全大写,区块标题在眉题下方;横向滚动区块右上角有两个 40px 圆形描边箭头", "evidence": ["favourites", "club", "collections", "standards", "journal"] },
+    { "rule": "页面没有容器上限:内容贴到左右 14px 边沟,网格 gap 16px", "evidence": ["favourites", "collections", "standards", "journal", "footer"] },
+    { "rule": "滚动动画只有图片淡入(opacity 0→1, 0.3s ease-in-out),文字不位移不淡入", "evidence": ["favourites", "club", "collections", "standards", "journal"] }
+  ],
+  "principles": [
+    { "trigger": "卡片需要层次", "decision": "1px 深绿描边或沙色实底,不用阴影", "reason": "米白底上阴影显脏,描边和实底更像纸张印刷", "evidence": "全站 0 处 box-shadow", "restraint": true },
+    { "trigger": "要让照片与品牌调性一致", "decision": "视频上叠一层深绿 multiply 遮罩,照片不加滤镜", "reason": "米白 + 深绿的色板靠遮罩把视频拉进同一色域", "evidence": "hero 视频整体偏绿,标题与按钮仍是米白", "restraint": false },
+    { "trigger": "希望页面有动感", "decision": "只做图片淡入和按钮颜色互换,不做文字位移、视差、渐变", "reason": "编辑感靠字体和留白,不靠动画", "evidence": "scroll-probe 5 组揭示全部是 img 的 opacity;0 处 gradient、0 处 backdrop-filter", "restraint": true },
+    { "trigger": "需要区分 CTA 等级", "decision": "形状区分(椭圆 / 直角 / 椭圆描边)而不是多一种颜色", "reason": "色板只保留一种强调色", "evidence": "翠绿 #29a45a 是唯一按钮色,桃色 / 柠檬黄只出现在 Journal 标签", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "appliesTo": [], "note": "没有入场动画;Hero 文字直接显示" },
+    "scrollReveal": { "initial": { "opacity": 0 }, "animate": { "opacity": 1 }, "transition": { "duration": 0.3, "ease": "easeInOut" }, "once": true, "appliesTo": ["favourites images", "club illustration", "collections images", "standards image", "journal images"], "note": "原站 5 组揭示都是 img 淡入,无位移" },
+    "hover": {
+      "primaryButton": "bg #29a45a → #f9f5ee, color → #3a6443, border → #3a6443, 0.3s ease-in-out",
+      "secondaryButton": "bg #f9f5ee → #29a45a, color → #f9f5ee, 0.3s ease-in-out",
+      "outlineButton": "bg transparent → #3a6443, color → #f9f5ee, 0.3s ease-in-out",
+      "navLink": "color transition 0.3s(无明显变化)",
+      "card": "none"
+    },
+    "sticky": ["nav (80px, top 0; transparent over hero, cloud background after 40px scroll)"],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false,
+    "accordion": "grid-template-rows 0fr → 1fr, 0.3s ease-in-out; plus icon rotates 45°"
+  },
+  "sections": [
+    { "role": "nav", "name": "Header", "layout": "sticky top-0 h-20, logo left / 4 mono links centered / Cart right; mobile h-[60px]: menu button left, logo centered, cart right", "background": "transparent over hero → #f9f5ee when scrolled", "elements": [
+      { "kind": "logo", "copy": "Fernglass", "note": "12-petal asterisk mark SVG 32px + wordmark Fraunces 500 28px italic" },
+      { "kind": "links", "items": ["Wine clubs", "Bottle shop", "About", "Journal"] },
+      { "kind": "lang", "items": ["EN", "中文"] },
+      { "kind": "cart", "copy": "Cart (0)" }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "navLink" } },
+    { "role": "hero", "name": "Hero", "height": "100vh (900)", "layout": "full-bleed video, centered text column max-w-[900px]", "background": "video + hero-tint", "elements": [
+      { "kind": "video", "ratio": "16:9", "slot": "hero-video" },
+      { "kind": "eyebrow", "copy": "Welcome to Fernglass" },
+      { "kind": "h1", "copy": "Natural wine and botanical drinks that are kind to the land and kinder to you", "len": 75 },
+      { "kind": "buttons", "items": ["Shop bottles", "Shop clubs"], "shape": "pillPrimary + pillSecondary, h-20" }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "buttons" } },
+    { "role": "grid", "name": "Favourites", "top": 1054, "height": 500, "layout": "eyebrow + h2 left, two 40px circle arrows right; 4 cards in a horizontal scroll row (8 in DOM, 4 visible), gap 16px", "background": "page", "elements": [
+      { "kind": "eyebrow", "copy": "Bottle shop" },
+      { "kind": "h2", "copy": "What we are pouring this week" },
+      { "kind": "cards", "count": 8, "card": "border 1px #3a6443, rounded-[20px], p-[18px_16px], image 0.9:1 rounded-[20px], name 24px serif 600, maker 16px serif, price 12px mono bold, full-width 60px primary button" },
+      { "kind": "image", "slot": "club-card", "ratio": "0.9:1" },
+      { "kind": "illustration", "note": "cards 2–4: own SVG bottle silhouette over organic blob (rose #f8d1b2 / accent #29a45a) on sand #f4ebde" }
+    ], "motion": { "enter": false, "scrollReveal": "images fade", "hover": "primaryButton" } },
+    { "role": "cta", "name": "Quiz banner", "top": 1610, "height": 60, "layout": "full-width 1px bordered rounded-[20px] row, h2 32px left, 40px circle arrow right, px-6", "elements": [
+      { "kind": "h2", "copy": "Not sure where to begin? Take the taste quiz" }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "arrow bg → accent" } },
+    { "role": "content", "name": "Wine club panel", "top": 1771, "height": 812, "layout": "sand #f4ebde rounded-[20px] panel, py-[100px], centered column max-w-[520px]", "elements": [
+      { "kind": "eyebrow", "copy": "Wine club" },
+      { "kind": "h1", "copy": "Chosen by hand, shipped every month", "len": 36 },
+      { "kind": "illustration", "note": "three accent-green organic SVG glyphs in a row (sprout / bottle / leaf-bird), total 390×180" },
+      { "kind": "p", "copy": "Every month we pick three bottles from growers we have visited ourselves, pack them with tasting notes, a recipe and one idea for a slow evening.", "len": 140 },
+      { "kind": "button", "copy": "Join the club", "shape": "pillPrimary h-20" }
+    ], "motion": { "enter": false, "scrollReveal": "illustration fade", "hover": "primaryButton" } },
+    { "role": "grid", "name": "Collections", "top": 2768, "height": 520, "layout": "eyebrow + h2 left, two circle arrows right; 4 portrait cards 0.72:1 rounded-[20px], gap 16px; title 44px display white centered + 12px mono caption", "elements": [
+      { "kind": "eyebrow", "copy": "Browse collections" },
+      { "kind": "h2", "copy": "A bottle for every evening" },
+      { "kind": "cards", "count": 4, "items": [["Slow Sunday", "Soft reds and gentle finishes"], ["Garden Party", "Bright whites and cool coolers"], ["Long Table", "Earthy reds for sharing plates"], ["Golden Hour", "Herbal tonics and low-alcohol sips"]] },
+      { "kind": "image", "slot": "collection-1..4", "ratio": "0.72:1" }
+    ], "motion": { "enter": false, "scrollReveal": "images fade", "hover": "none" } },
+    { "role": "faq", "name": "Standards", "top": 3345, "height": 702, "layout": "grid lg:grid-cols-[1fr_1fr] gap-16; left column px-[100px] py-[60px]: eyebrow, h1-size 64px headline, 4 accordion rows (32px display, 36px circle plus), outline pill button; right: image 0.79:1 rounded-[20px] on sand", "elements": [
+      { "kind": "eyebrow", "copy": "Our standards" },
+      { "kind": "h1", "copy": "Low intervention. High spirits.", "len": 31 },
+      { "kind": "accordion", "items": [["Nothing added", "No commercial yeasts, no fining agents, no added sulphur beyond a trace at bottling."], ["Family growers", "Every bottle comes from a farm we have walked, run by people we can call."], ["Organic fruit", "Vineyards farmed without synthetic sprays, most of them certified organic or biodynamic."], ["Made slowly", "Wild ferments, long lees ageing and bottling when the wine says so."]] },
+      { "kind": "button", "copy": "Learn more", "shape": "pillOutline h-[60px]" },
+      { "kind": "image", "slot": "standards", "ratio": "0.79:1" }
+    ], "motion": { "enter": false, "scrollReveal": "image fade", "hover": "outlineButton", "accordion": true } },
+    { "role": "grid", "name": "Journal", "top": 4175, "height": 702, "layout": "centered eyebrow + h1-size 64px headline; grid md:grid-cols-3 gap-8 with 2 posts (image 1.47:1 rounded-[20px], tag chip + read time, 32px display title); centered outline pill button", "elements": [
+      { "kind": "eyebrow", "copy": "The journal" },
+      { "kind": "h1", "copy": "New reads and recipes", "len": 21 },
+      { "kind": "cards", "count": 2, "items": [["Grower spotlight", "1 min read", "Meet the two sisters farming our favourite hillside"], ["News & updates", "2 min read", "Introducing the Low & No club"]] },
+      { "kind": "image", "slot": "journal-1..2", "ratio": "1.47:1" },
+      { "kind": "button", "copy": "Read more", "shape": "pillOutline h-[60px]" }
+    ], "motion": { "enter": false, "scrollReveal": "images fade", "hover": "outlineButton" } },
+    { "role": "footer", "name": "Footer", "top": 4953, "height": 341, "layout": "py-[72px]; centered logo mark 80px; grid md:grid-cols-12: col 1–3 email + Instagram icon; col 5–8 two mono link columns; col 10–12 newsletter label + input (h-12, 1px border, rounded-lg) + 40px circle arrow; bottom bar border-t with copyright + 4 legal links, 12px mono", "elements": [
+      { "kind": "email", "copy": "hello@fernglass.example" },
+      { "kind": "links", "items": ["The journal", "About", "FAQ", "Bottle shop", "People"] },
+      { "kind": "input", "placeholder": "name@email.com", "label": "Subscribe to our newsletter" },
+      { "kind": "copyright", "copy": "© 2026 Fernglass. All rights reserved." },
+      { "kind": "legal", "items": ["Privacy policy", "Terms of service", "Shipping policy", "Manage subscription"] }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "circle button bg → foreground" } },
+    { "role": "dialog", "name": "Age gate", "layout": "fixed inset-0 overlay rgba(42,64,46,.78); centered white card w-[400px] p-8; 300px accent square with cream logo mark; 16px serif question; two 157×40 outlined buttons Yes / No; 11px serif legal line", "elements": [
+      { "kind": "p", "copy": "Are you 21 years of age or older?" },
+      { "kind": "buttons", "items": ["Yes", "No"] },
+      { "kind": "small", "copy": "By entering this site you are agreeing to the Terms of Use and Privacy Policy." }
+    ], "motion": { "enter": false, "scrollReveal": false, "hover": "ageGate button bg → foreground", "note": "Yes closes the dialog; No keeps it open and shows a one-line note" } }
+  ],
+  "responsive": {
+    "nav": "below md: 60px bar with Menu (hamburger) button left, logo centered, Cart right; links in a cream full-screen panel",
+    "hero": "video block inset by the 14px gutter, h-[80vh]; h1 44px; two pill buttons side by side h-[80px]",
+    "grids": "favourites and collections stay a horizontal scroll row (card width 80vw); standards stacks to one column; journal 1 column; footer stacks to 4 rows",
+    "h1": "64px → 44px",
+    "body": "24px → 16px"
+  },
+  "assets": [
+    { "slot": "hero-video", "kind": "video", "ratio": "16:9", "source": "mixkit", "url": "https://assets.mixkit.co/videos/8292/8292-720.mp4", "poster": "https://assets.mixkit.co/videos/8292/8292-thumb-720-0.jpg", "size": "7.6MB 720p", "credit": "Mixkit「Drone flying across a vineyard」(id 8292),Mixkit Stock Video Free License — https://mixkit.co/free-stock-video/drone-flying-across-a-vineyard-8292/" },
+    { "slot": "club-card", "kind": "image", "ratio": "0.9:1", "source": "picsum", "url": "https://picsum.photos/id/674/540/600", "credit": "Picsum #674 — Maja Petric(Unsplash)" },
+    { "slot": "collection-1", "kind": "image", "ratio": "0.72:1", "source": "picsum", "url": "https://picsum.photos/id/835/520/720", "credit": "Picsum #835 — Olenka Kotyk(Unsplash)" },
+    { "slot": "collection-2", "kind": "image", "ratio": "0.72:1", "source": "picsum", "url": "https://picsum.photos/id/225/520/720", "credit": "Picsum #225 — Vee O(Unsplash)" },
+    { "slot": "collection-3", "kind": "image", "ratio": "0.72:1", "source": "picsum", "url": "https://picsum.photos/id/292/520/720", "credit": "Picsum #292 — Webvilla(Unsplash)" },
+    { "slot": "collection-4", "kind": "image", "ratio": "0.72:1", "source": "picsum", "url": "https://picsum.photos/id/102/520/720", "credit": "Picsum #102 — Ben Moore(Unsplash)" },
+    { "slot": "standards", "kind": "image", "ratio": "0.79:1", "source": "picsum", "url": "https://picsum.photos/id/429/560/710", "credit": "Picsum #429 — Glen Carrie(Unsplash)" },
+    { "slot": "journal-1", "kind": "image", "ratio": "1.47:1", "source": "picsum", "url": "https://picsum.photos/id/493/660/450", "credit": "Picsum #493 — Jeffrey Deng(Unsplash)" },
+    { "slot": "journal-2", "kind": "image", "ratio": "1.47:1", "source": "picsum", "url": "https://picsum.photos/id/312/660/450", "credit": "Picsum #312 — Sonja Langford(Unsplash)" }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "swear-display", "replacement": "Fraunces" },
+    { "what": "font", "original": "swear-text", "replacement": "Newsreader" },
+    { "what": "font", "original": "DM Mono", "replacement": "DM Mono (Google Fonts)" },
+    { "what": "hero video", "original": "picnic table footage", "replacement": "Mixkit 8292 vineyard drone, 720p" },
+    { "what": "illustrations", "original": "plant / bottle / bird cut-outs, blob shapes behind bottles", "replacement": "own SVG organic shapes in the same colours and positions" },
+    { "what": "product photos", "original": "bottle photos", "replacement": "own SVG bottle silhouettes; club card uses Picsum #674" },
+    { "what": "logo", "original": "asterisk mark + script wordmark", "replacement": "own 12-petal asterisk SVG + Fraunces italic wordmark" }
+  ]
+}

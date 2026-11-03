@@ -106,5 +106,45 @@
       "文案重写为虚构产品 Lanternloop(品牌名从 Keel 改来,避免和 capital.xyz 模板重名)"
     ],
     "notes": "初筛报的钉屏在正式采集里不存在,按普通区块做;100/100(86/86),i18n 全过"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "csswinner",
+    "url": "https://dirtyvine.com/",
+    "domain": "dirtyvine.com",
+    "dir": "template-inbox/dirtyvine.com-20261103",
+    "scope": "site",
+    "category": "餐饮",
+    "title": "Fernglass · Cream & Forest-Green Natural Wine Club Site",
+    "titleZh": "Fernglass · 米白深绿自然酒俱乐部官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 15,
+        "B": 15,
+        "C": 15,
+        "D": 16,
+        "E": 16
+      },
+      "note": "衬线展示字 + 绿/米色板;插画可 CSS 重画"
+    },
+    "score": 85,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "导航高度 / 定位 / 区块 #0 高度:原站 <header> 把整页包在里面(5374px absolute),模板是 80px sticky 顶栏(判定假象)",
+      "secondary 按钮圆角 8px vs 100%:原站第二组按钮页面上找不到,模板用截图里的椭圆描边",
+      "手机导航折叠:原站汉堡是 <span>,模板用真正的 button(可访问性)",
+      "手机 7 条列数:原站手机端第 0 块仍是 header 包裹层,整体错位一格;--mobile-map 核对 9 个列数全部一致(整体 94,不作报分)"
+    ],
+    "substitutions": [
+      "swear-display → Fraunces 500;swear-text → Newsreader 500/600;DM Mono 同名;中文 LXGW WenKai",
+      "视频 → Mixkit 8292 vineyard drone 720p + 绿色 multiply 遮罩",
+      "酒瓶照片 / blob / 植物·酒瓶·鸟形插画 / 星芒 logo → 自写 SVG",
+      "照片 → Picsum ×10(README 署名)",
+      "年龄弹窗 → role=dialog 组件"
+    ],
+    "notes": "不是钉屏站(只有 80px sticky 顶栏);连续三轮停在 85;i18n 全过;用 --mobile-map 核对为 94"
   }
 ]
