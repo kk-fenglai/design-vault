@@ -2,7 +2,10 @@
 // 量化验收:对比「原站」和「preview.html」两份 extract.js 的输出,打印差异表和得分。
 //
 // 用法:node compare.js <original.json> <preview.json> [--mobile <original-390.json> <preview-390.json>]
-//          [--map "1:0,2:1,3:2"] [--mobile-map "…"]
+//          [--map "1:0,2:1,3:2"] [--mobile-map "…"] [--pinned <original-pinned.json> <preview-pinned.json>]
+// --pinned:钉屏站(每一幕 sticky 钉在视口里、下一幕用 clip-path 擦进来)用 pinned-probe.js 按幕采集的两份结果。
+//          给了它且两边都 pinned: true 时,「区块」组改成按幕比(幕数、轨道高度、底色、文字色、标题、擦除形状 / 方向 / 进度、
+//          可见列数、滚动驱动元素),手机端只比导航折叠和 h1 字号;extract.js 的区块切分在这种站上量到的是隐藏层,不再计分。
 // --map:两边区块切分不一样时(原站把导航算一块、把 Hero 和下一屏合成一块……),按序号比较会整体错位。
 //        看着两边的 section-<i>.jpeg 写「原站序号:预览序号」对照表,只比较对上的区块;原站没对上的区块记一条 WARN。
 //        给了 --map 时不再比 roleGuess(角色已经由人看图对齐)。
@@ -15,7 +18,7 @@ const fs = require("node:fs");
 
 const args = process.argv.slice(2);
 if (args.length < 2) {
-  console.error("用法:node compare.js <original.json> <preview.json> [--mobile <orig-390.json> <preview-390.json>]");
+  console.error("用法:node compare.js <original.json> <preview.json> [--mobile <orig-390.json> <preview-390.json>] [--pinned <orig-pinned.json> <preview-pinned.json>]");
   process.exit(0);
 }
 const load = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
@@ -40,6 +43,11 @@ const realMap = (map, flag, lenA, lenB) => {
   return map;
 };
 const MAP = realMap(parseMap("--map"), "--map", (A.sections || []).length, (B.sections || []).length);
+const pi = args.indexOf("--pinned");
+const AP = pi > -1 && args[pi + 1] ? load(args[pi + 1]) : null;
+const BP = pi > -1 && args[pi + 2] ? load(args[pi + 2]) : null;
+const PINNED = Boolean(AP?.pinned && BP?.pinned);
+if (AP && !PINNED) notes.push(`--pinned 给了但 ${AP.pinned ? "预览" : "原站"} 不是钉屏站(少于 3 幕),按区块计分`);
 const MMAP = realMap(parseMap("--mobile-map"), "--mobile-map", (AM?.sections || []).length, (BM?.sections || []).length);
 
 // ---------- helpers ----------
@@ -121,7 +129,31 @@ if (A.nav?.present) {
   add("导航", "背景模糊", blurA ? "有" : "无", blurB ? "有" : "无", blurA === blurB);
 }
 
-// ---------- 区块 ----------
+// ---------- 区块 / 幕 ----------
+if (PINNED) {
+  const sa = AP.scenes || [], sb = BP.scenes || [];
+  add("幕", "幕数", sa.length, sb.length, Math.abs(sa.length - sb.length) <= 1);
+  for (let i = 0; i < Math.min(sa.length, sb.length); i++) {
+    const a = sa[i], b = sb[i];
+    add("幕", `#${i} 轨道高度`, a.trackHeight, b.trackHeight, within(a.trackHeight, b.trackHeight, 0.2), "含和下一幕重叠的钉住时间");
+    if (a.background) { const { best, dist } = nearest(a.background, [b.background].filter(Boolean)); add("幕", `#${i} 底色`, a.background, best, dist < 40, dist >= 40 && best ? `色差 ${Math.round(dist)}` : ""); }
+    if (a.textColors?.[0]) { const { best, dist } = nearest(a.textColors[0], b.textColors || []); add("幕", `#${i} 文字色`, a.textColors[0], best, dist < 40, dist >= 40 && best ? `色差 ${Math.round(dist)}` : ""); }
+    if (a.heading) {
+      add("幕", `#${i} 标题字号`, a.heading.size, b.heading?.size, b.heading && within(num(a.heading.size), num(b.heading.size), 0.12));
+      if (b.heading) add("幕", `#${i} 标题字重`, a.heading.weight, b.heading.weight, Math.abs(num(a.heading.weight) - num(b.heading.weight)) <= 100);
+    }
+    if (a.wipe) {
+      add("幕", `#${i} 擦除顶点`, a.wipe.vertices, b.wipe?.vertices, b.wipe && a.wipe.vertices === b.wipe.vertices, "多边形顶点数 = 擦除形状");
+      add("幕", `#${i} 擦除方向`, a.wipe.direction, b.wipe?.direction, b.wipe && a.wipe.direction === b.wipe.direction);
+      add("幕", `#${i} 擦完进度`, a.wipe.doneAt, b.wipe?.doneAt, b.wipe && Math.abs(a.wipe.doneAt - b.wipe.doneAt) <= 0.2, "占轨道的比例");
+    } else if (b.wipe) add("幕", `#${i} 擦除`, "无", "有", false, "原站这一幕没有擦除");
+    add("幕", `#${i} 可见列数`, a.columns, b.columns, a.columns === b.columns);
+    if (a.scrollDriven > 0) add("幕", `#${i} 滚动驱动`, `${a.scrollDriven} 个`, `${b.scrollDriven} 个`, b.scrollDriven > 0, "走马灯 / 滚入的内容");
+    const imgA = (a.counts?.images || 0) + (a.counts?.videos || 0) > 0, imgB = (b.counts?.images || 0) + (b.counts?.videos || 0) > 0;
+    if (imgA) add("幕", `#${i} 图片 / 视频`, "有", imgB ? "有" : "无", imgB);
+    if ((a.counts?.buttons || 0) > 0) add("幕", `#${i} 按钮`, a.counts.buttons, b.counts?.buttons, (b.counts?.buttons || 0) > 0);
+  }
+} else {
 const secA = A.sections || [], secB = B.sections || [];
 const pairs = MAP || Array.from({ length: Math.min(secA.length, secB.length) }, (_, i) => [i, i]);
 if (MAP) {
@@ -142,6 +174,8 @@ for (const [ia, ib] of pairs) {
   if (cardsA >= 2 || cardsB >= 2) add("区块", `#${i} 卡片数`, cardsA, cardsB, cardsA === cardsB);
   const animA = Boolean(a.effects?.animated), animB = Boolean(b.effects?.animated);
   if (animA) add("区块", `#${i} 动效`, "有", animB ? "有" : "无", animB);
+}
+
 }
 
 // ---------- 按钮与圆角 ----------
@@ -168,7 +202,7 @@ add("渐变", "是否使用", gradA ? "有" : "无", gradB ? "有" : "无", grad
 // ---------- 手机端 ----------
 if (AM && BM) {
   add("手机", "导航折叠", AM.nav?.hasMenuButton ? "菜单按钮" : `${AM.nav?.visibleLinks ?? 0} 个链接`, BM.nav?.hasMenuButton ? "菜单按钮" : `${BM.nav?.visibleLinks ?? 0} 个链接`, Boolean(AM.nav?.hasMenuButton) === Boolean(BM.nav?.hasMenuButton));
-  const mpairs = MMAP || Array.from({ length: Math.min((AM.sections || []).length, (BM.sections || []).length) }, (_, i) => [i, i]);
+  const mpairs = PINNED ? [] : MMAP || Array.from({ length: Math.min((AM.sections || []).length, (BM.sections || []).length) }, (_, i) => [i, i]);
   for (const [ia, ib] of mpairs) {
     const ca = AM.sections[ia]?.layout?.columns, cb = BM.sections[ib]?.layout?.columns;
     if (ca == null || cb == null) continue;
@@ -197,13 +231,13 @@ for (const n of notes) console.log(`NOTE   ${n}`);
 for (const n of skipped) console.log(`SKIP   ${n}`);
 if (MAP) notCompared.push("区块角色(用了 --map)");
 if (notCompared.length) console.log(`未比较 ${notCompared.join("、")}。这些项不进分数,要按 verify.md 第 7 节手量或看图补上`);
-console.log(`得分 ${score} / 100(${passed} / ${rows.length} 项通过,计分方式:${MAP ? "--map 人工对齐" : "按序号"})。WARN 项逐个回看,不是每项都必须一致。`);
+console.log(`得分 ${score} / 100(${passed} / ${rows.length} 项通过,计分方式:${PINNED ? "钉屏模式(按幕)" : MAP ? "--map 人工对齐" : "按序号"})。WARN 项逐个回看,不是每项都必须一致。`);
 
 // 上传门槛(用户 2026-10-24 定):得分 ≥ 98,且色板、字号、区块数量没有 WARN。按未四舍五入的分数判断
 const MIN_SCORE = 98;
 const exact = rows.length ? (passed / rows.length) * 100 : 0;
 const blocking = rows.filter(
-  (r) => !r.ok && (r.group === "色板" || (r.group === "字体" && r.item.endsWith("字号")) || (r.group === "区块" && r.item === "数量")),
+  (r) => !r.ok && (r.group === "色板" || (r.group === "字体" && r.item.endsWith("字号")) || (r.group === "区块" && r.item === "数量") || (r.group === "幕" && r.item === "幕数")),
 );
 const reasons = [];
 if (exact < MIN_SCORE) reasons.push(`得分 ${exact.toFixed(1)} < ${MIN_SCORE}`);

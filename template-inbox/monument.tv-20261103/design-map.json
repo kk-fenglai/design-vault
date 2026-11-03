@@ -1,0 +1,166 @@
+{
+  "source": { "url": "see README.md (来源)", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Vistareel · Pinned-Scene Production Company Site",
+    "titleZh": "Vistareel · 钉屏叙事式影视制作公司官网",
+    "scope": "site",
+    "category": "作品集",
+    "tags": ["Dark", "Poster type", "Pinned scenes", "Clip-path wipes", "Video hero", "Side rail nav", "Bilingual EN/ZH"],
+    "tagsZh": ["深色", "海报字", "钉屏场景", "切角擦除", "视频首屏", "侧栏导航", "中英双语"],
+    "description": "Oxblood, orange and cream production-company site: every scene pins to the viewport and the next one wipes in with slanted clip-path polygons as you scroll; 180px condensed headlines, a full-bleed video hero split by diagonal color panels, a scroll-driven logo reel, a team list with hover portraits, a press card rail, stacked contact bands and a pinstriped footer.",
+    "descriptionZh": "酒红、橙、米色三色的影视制作公司官网：每一幕钉在视口里，滚动时下一幕用斜切多边形擦进来；180px 窄体大标题、被斜切色块分割的全屏视频首屏、随滚动平移的客户标志带、悬停出人像的团队名单、新闻卡片横列、三条堆叠的联系色带和细条纹页脚。",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "oxblood": "#760000",
+      "black": "#020202",
+      "cream": "#eee3d1",
+      "orange": "#f85e34",
+      "teal": "#3b758b",
+      "amber": "#f8a351",
+      "rust": "#bd6623",
+      "railRed": "#ce1f1a"
+    },
+    "fonts": {
+      "display": { "original": "Obviously Narrow 470", "replacement": "Anton", "googleUrl": "Anton", "note": "商业字体;Anton 是 Google Fonts 里最接近的重型窄体,字距要收紧到 -0.02em" },
+      "serif": { "original": "Larken 500", "replacement": "Fraunces 500", "note": "软衬线、球形终端 → Fraunces(光学尺寸 opsz 72)" },
+      "sans": { "original": "Neue Haas Grotesk Text", "replacement": "Inter", "note": "按映射表" },
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400", "reason": "粗体展示 / 海报气质 → Noto Sans SC 900 做标题,正文 Noto Sans SC 400;衬线引言用 Noto Serif SC 500" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;900&family=Noto+Serif+SC:wght@500&display=swap"
+    },
+    "type": {
+      "display": { "size": "180px", "weight": "400 (Anton)", "lineHeight": "0.85", "letterSpacing": "-0.02em", "transform": "uppercase", "tw": "font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]" },
+      "displayMobile": "72px",
+      "serifLead": { "size": "39px", "weight": "500", "lineHeight": "1", "letterSpacing": "-0.02em", "tw": "font-serif text-[39px] font-medium leading-none tracking-[-0.02em]" },
+      "cardTitle": { "size": "27px", "lineHeight": "0.85", "transform": "uppercase", "tw": "font-display text-[27px] uppercase leading-[0.85] tracking-[-0.02em]" },
+      "body": { "size": "16.5px", "lineHeight": "1.2", "letterSpacing": "-0.02em", "tw": "font-sans text-[16.5px] leading-[1.2] tracking-[-0.02em]" },
+      "list": { "size": "24px", "tw": "font-sans text-[24px] leading-none tracking-[-0.02em]" },
+      "button": { "size": "18px", "transform": "uppercase", "tw": "font-display text-[18px] uppercase tracking-[-0.02em]" },
+      "rail": { "size": "12px", "transform": "uppercase", "tw": "font-display text-[12px] uppercase" },
+      "timezone": { "size": "16.5px", "tw": "font-serif text-[16.5px]" },
+      "footerLink": { "size": "27px", "tw": "font-display text-[27px] uppercase leading-[0.85]" },
+      "email": { "size": "54px", "tw": "font-display text-[54px] uppercase leading-[0.85]" },
+      "menuLink": { "size": "105px", "tw": "font-display text-[105px] uppercase leading-[0.85]" }
+    },
+    "layout": { "scene": "100vw × 100vh pinned (position: sticky; top: 0) inside a tall scroll track; content inset 102px left / 75px right at 1440 (rail 66px + 21px), 15px top", "stickyTracks": "hero 1575px, clients 3600px, about 3240px, team 2574px, stories 2133px, contact 1575px, footer 2025px (page 16722px)", "containerPaddingX": "102px", "tw": "px-[102px] max-md:px-6" },
+    "radius": { "all": "0px" },
+    "shadow": { "all": "none" },
+    "buttons": { "rect": { "height": "50px", "paddingX": "24px", "tw": "inline-flex h-[50px] items-center gap-3 px-6 font-display text-[18px] uppercase tracking-[-0.02em]", "variants": { "orange": "bg-orange text-cream", "cream": "bg-cream text-black", "black": "bg-black text-cream", "teal": "bg-teal text-cream" }, "arrow": "chunky right arrow SVG 18px after the label" } }
+  },
+  "effects": [
+    { "name": "pinstripe", "css": "repeating-linear-gradient(115deg, transparent 0 38px, rgba(2,2,2,0.35) 38px 39px) — thin dark diagonal lines on the orange hero panel; footer uses the same with rgba(238,227,209,0.12) on black", "usedIn": ["hero", "footer"] },
+    { "name": "scene wipe", "css": "clip-path polygon driven by scroll progress: hero red panel polygon(0 0, 35% 0, 33% 30%, 54% 100%, 0 100%) → collapses to x=0; orange panel polygon(60% 0, 100% 0, 100% 100%, 80% 100%) → collapses to x=100%; clients wipes in from the right with a slanted edge; about rises with a 3-point jagged top; stories rises as 4 slats; contact rises flat; footer rises as 3 slats", "usedIn": ["all scenes"] },
+    { "name": "tri-color headline", "css": "three copies of the same h1 stacked; the cream copy is unclipped over the video, the orange copy is clipped to the red panel polygon, the black copy to the orange panel polygon", "usedIn": ["hero"] },
+    { "name": "scroll-driven reel", "css": "logo track translateX from +1338px to −3702px across the clients track (13 slides, 382px square each, no gap)", "usedIn": ["clients"] }
+  ],
+  "patterns": [
+    { "rule": "一种展示字:所有大标题都是 180px 窄体全大写、行高 0.85、字距 -0.02em;次级标题 27px、按钮 18px、侧栏 12px 都是同一字体", "evidence": ["hero h1 180", "clients h2 193.5", "about/team/stories/contact h2 180", "footer links 27", "buttons 18"] },
+    { "rule": "每一幕一种底色,整站只用 oxblood / black / cream / orange / teal / amber 六色;文字色只在 cream / orange / black / rust 之间切换", "evidence": ["hero oxblood+orange", "clients oxblood", "team oxblood", "stories cream", "contact 3 bands", "footer black"] },
+    { "rule": "衬线引言 39px 永远跟着一段 16.5px 无衬线正文,放在标题旁边或对角", "evidence": ["hero", "clients", "about", "stories"] },
+    { "rule": "按钮是 50px 高的实色矩形 + 18px 窄体大写 + 右箭头,没有圆角、没有描边、没有悬停变色", "evidence": ["see our work", "about", "get to know the team", "major press", "contact buttons"] },
+    { "rule": "所有场景切换都是 clip-path 多边形擦除,没有淡入、没有位移入场", "evidence": ["interactions.json clipReveals ×5 + hero panels"] },
+    { "rule": "左侧 66px 红色竖栏固定:字标 / 汉堡 / 竖排 SCROLL FOR MORE;右侧 103px 竖排时区和口号", "evidence": ["navbar__togglebar", "timezone-bar"] },
+    { "rule": "没有圆角、没有阴影、没有渐变;图片直角,卡片靠切角 clip 做形状", "evidence": ["radii [] shadows []"] }
+  ],
+  "principles": [
+    { "trigger": "首屏要像海报", "decision": "180px 单一展示字 + 三色拼接标题,不用副标题堆叠", "reason": "一眼只记一句话", "evidence": "h1 三个同文副本分别剪裁", "restraint": true },
+    { "trigger": "场景之间要有节奏", "decision": "每幕钉住一屏,用滚动驱动的多边形擦除换场,不做淡入", "reason": "擦除像剪辑里的转场,和影视主题一致", "evidence": "5 处 clipReveals + hero 两块面板", "restraint": false },
+    { "trigger": "颜色要有冲击力", "decision": "每幕只用一种底色 + 一种文字色,不加渐变、阴影、描边", "reason": "大面积纯色才撑得起 180px 的字", "evidence": "gradients 只有 1px 分隔线,shadows 0", "restraint": true },
+    { "trigger": "导航不能抢戏", "decision": "导航缩成 66px 的侧栏,菜单在点击汉堡后全屏展开", "reason": "首屏留给海报字和视频", "evidence": "nav.present false(没有顶栏),navbar__togglebar fixed", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "appliesTo": ["hero"], "note": "视频自动播放;没有文字入场" },
+    "scrollReveal": "none (wipes instead)",
+    "scenes": [
+      { "name": "hero", "track": "0 → 1575", "progress": "0–60%: red panel's right edge slides to x=0 and orange panel's left edge slides to x=100% (both linear); the tri-color h1 copies follow their panels; after 60% the full video shows" },
+      { "name": "clients", "track": "1575 → 5175", "progress": "0–40%: wrapper clip-path from polygon(100% 0, 100% 0, 100% 100%, 100% 100%) to polygon(0 0, 100% 0, 100% 100%, 0 100%) with the left edge slanted (top point leads the bottom point by ~22%); 25–100%: logo track translateX 1338px → −3702px" },
+      { "name": "about", "track": "5175 → 8415", "progress": "0–65%: clip-path top edge rises from 100% to 0% as a jagged line (points at 0, 27.7%, 92.7%, 100%; the middle points lead); photo stays pinned" },
+      { "name": "team", "track": "8415 → 10989", "progress": "no wipe (it scrolls in under the about scene); the member list fades in at 55% (opacity 0.6 → 1)" },
+      { "name": "stories", "track": "10989 → 13122", "progress": "0–55%: four vertical slats (0–25–50–75–100%) rise with stagger, slat 2 first" },
+      { "name": "contact", "track": "13122 → 14697", "progress": "0–70%: flat top edge rises from 100% to 0%" },
+      { "name": "footer", "track": "14697 → 16722", "progress": "0–60%: three slats (0–33–66–100%) rise with stagger" }
+    ],
+    "hover": { "teamName": "the hovered row turns cream (others at 55% opacity) and a 180×225 portrait appears to the left of the names", "button": "none", "card": "none", "contactBand": "the band expands from 300px to 773px and reveals a second headline + a button", "navLink": "none" },
+    "sticky": ["every scene (sticky top 0)", "left rail (fixed)", "right timezone bar (sticky in each scene)"],
+    "pointer": [],
+    "smoothScroll": null,
+    "marquee": false,
+    "clock": "the right rail shows the live local time as h:mm AM/PM + a 2-letter zone"
+  },
+  "assets": [
+    { "slot": "hero-video", "kind": "video", "ratio": "16:9", "source": "mixkit", "url": "https://assets.mixkit.co/videos/2385/2385-720.mp4", "poster": "https://assets.mixkit.co/videos/2385/2385-thumb-1080-0.jpg", "credit": "Mixkit (free license, no attribution required) — https://mixkit.co/free-stock-video/man-enjoying-the-wind-2385/", "mood": "cinematic wide shot, person on a hill at golden hour" },
+    { "slot": "about-bg", "ratio": "4:3 (covers 1440×1080)", "source": "picsum", "url": "https://picsum.photos/id/247/1600/1200", "credit": "Photo by Georgia Dixon on Unsplash — https://unsplash.com/photos/wuHPFRWtDLI", "mood": "red desert rock, warm light" },
+    { "slot": "team-portrait", "ratio": "4:5", "source": "picsum", "url": "https://picsum.photos/id/91/480/600?grayscale", "credit": "Photo by Jennifer Trovato on Unsplash — https://unsplash.com/photos/baRYCsjO6z4", "mood": "black and white portrait with a camera" },
+    { "slot": "story-1", "ratio": "439:300", "source": "picsum", "url": "https://picsum.photos/id/319/878/600", "credit": "Photo by Kristian Karlsson on Unsplash — https://unsplash.com/photos/3V6ZTpZS-ag", "mood": "hands holding a camera" },
+    { "slot": "story-2", "ratio": "439:300", "source": "picsum", "url": "https://picsum.photos/id/355/878/600", "credit": "Photo by Mario Calvo on Unsplash — https://unsplash.com/photos/YOT6kS8YtEA", "mood": "vintage lenses, black and white" },
+    { "slot": "story-3", "ratio": "439:300", "source": "picsum", "url": "https://picsum.photos/id/342/878/600", "credit": "Photo by Steven Lewis on Unsplash — https://unsplash.com/photos/r4He4Btlsro", "mood": "street crowd, documentary feel" },
+    { "slot": "story-4", "ratio": "439:300", "source": "picsum", "url": "https://picsum.photos/id/367/878/600", "credit": "Photo by James Tarbotton on Unsplash — https://unsplash.com/photos/gm18kqu9TxQ", "mood": "reading outdoors, warm" },
+    { "slot": "client-logos", "source": "placeholder", "placeholder": "8 fictional network wordmarks set in the display font at 44px orange on transparent: NORTHCAST, RIVERLINE, PEAKVIEW, BLUEFORK, HOMEFRONT TV, ATLAS+, CANYON NETWORK, OPENAIR" },
+    { "slot": "wordmark", "source": "placeholder", "placeholder": "stacked two-line wordmark 'VISTA / REEL' in the display font, drawn as text; footer version 180px cream" },
+    { "slot": "marks", "source": "placeholder", "placeholder": "arrow (chunky right arrow), © badge (outlined rounded square with a C), eye (almond outline with a teal pupil) as inline SVGs" }
+  ],
+  "sections": [
+    { "role": "nav", "name": "Side rail + menu", "layout": "fixed left rail 66×870 at (15,15) in railRed: wordmark top (36×20), hamburger centered, vertical 'SCROLL FOR MORE' 12px at the bottom; clicking the hamburger opens a full-screen orange menu with five 105px links; right rail inside every scene: vertical time + zone at the top, vertical slogan at the bottom (serif 16.5px cream)", "elements": [
+      { "kind": "logo", "copy": "VISTA REEL" },
+      { "kind": "links", "items": ["Work", "About", "Team", "Casting", "Press"] },
+      { "kind": "social", "items": ["Instagram", "Vimeo", "LinkedIn"] },
+      { "kind": "rail-text", "copy": "Scroll for more" },
+      { "kind": "slogan", "copy": "Television that moves you" },
+      { "kind": "lang-switch", "position": "in the left rail under the hamburger: two stacked 12px buttons EN / 中文" }
+    ] },
+    { "role": "hero", "name": "Hero", "layout": "pinned scene; full-bleed muted looping video; red panel (left, slanted) and orange pinstriped panel (right, slanted) over it; h1 at (102,15) 1201px wide in three colored copies; chunky arrow 140×136 at (1091,359) black; serif lead 331px wide at (218,674) orange + 16.5px paragraph at (218,824)", "elements": [
+      { "kind": "h1", "copy": "Ready for television that lands?" },
+      { "kind": "lead", "copy": "Vistareel is where big stories meet careful storytelling." },
+      { "kind": "p", "copy": "From first pitch to final cut, we make television people remember." },
+      { "kind": "video", "slot": "hero-video" }
+    ] },
+    { "role": "content", "name": "Clients", "layout": "pinned scene, oxblood; h2 193.5px orange 791px wide at (102,15) with a © badge after the first word; serif lead 356px at (1009,36) orange; paragraph 295px at (1009,222); orange button 'See our work' at (1009,468); logo reel row at y=518, 382px squares", "elements": [
+      { "kind": "h2", "copy": "Major stories, properly told." },
+      { "kind": "lead", "copy": "We chase the stories that matter and shape them with care, craft and nerve." },
+      { "kind": "p", "copy": "From script to screen we believe storytelling is a force, not a format. Great stories change rooms, change minds and reach everyone." },
+      { "kind": "button", "copy": "See our work", "variant": "orange" },
+      { "kind": "logos", "slot": "client-logos" }
+    ] },
+    { "role": "showcase", "name": "About", "layout": "pinned scene over the about-bg photo (object-cover, 1440×1080 overscan); thin cream lines: one vertical at x=485 and one horizontal at y=468 (1px, 40% cream); vertical h2 180px cream rotated −90° at the left (96px from the left, 327px wide column); serif lead 590px at (485,305) cream; © badge 127×154 at (997,494); paragraph 296px at (997,725) cream; cream button 'About the studio' at (485,814)", "elements": [
+      { "kind": "h2", "copy": "Made in the high desert" },
+      { "kind": "lead", "copy": "Rooted in a landscape that outlasts trends, we make stories built to stay." },
+      { "kind": "p", "copy": "The desert isn't just where we live, it's how we think. Its contrast, scale and grit shape the way we tell stories: bold, direct and grounded in something real." },
+      { "kind": "button", "copy": "About the studio", "variant": "cream" },
+      { "kind": "image", "slot": "about-bg" }
+    ] },
+    { "role": "content", "name": "Team", "layout": "pinned scene, oxblood; h2 180px black 591px wide at (227,53) (4 lines); black button 'Get to know the team' at (734,821); member list 1248px wide at (117, 2363 from scene start → appears at the end of the track) 6 rows: number 24px left, name center-left, role right-aligned; hover shows a 180×225 portrait left of the names", "elements": [
+      { "kind": "h2", "copy": "Great stories require great teams" },
+      { "kind": "button", "copy": "Get to know the team", "variant": "black" },
+      { "kind": "members", "items": [["Mara Quill", "President"], ["Devin Okafor", "SVP, Development"], ["Lena Hartwell", "CFO"], ["Tomas Reyes", "VP, Production"], ["Priya Nair", "Post Production Supervisor"], ["Jonah Quill", "Co-founder"]] },
+      { "kind": "image", "slot": "team-portrait" }
+    ] },
+    { "role": "grid", "name": "Press", "layout": "pinned scene, cream; h2 180px black 1127px at (117,15) 'Big stories. Big buzz.' with the second line right-aligned; teal eye SVG 248×141 at (117,189); serif lead 295px at (117,443) black; paragraph at (117,557); teal button 'Major press' at (117,814); card rail starting at x=555 y=443: four 439px cards (image 439×300, 27px uppercase title, 16.5px date), 36px gap, scrollable horizontally", "elements": [
+      { "kind": "h2", "copy": "Big stories. Big buzz." },
+      { "kind": "lead", "copy": "The latest from Vistareel" },
+      { "kind": "p", "copy": "News, press and behind-the-scenes stories worth talking about." },
+      { "kind": "button", "copy": "Major press", "variant": "teal" },
+      { "kind": "cards", "items": [["Host Ada Lin on the season that changed everything", "07.10.2026", "story-1"], ["\"Second Chance Homes\" premieres this fall", "02.09.2026", "story-2"], ["Ready, set, serve: a kitchen show with heart", "01.09.2026", "story-3"], ["\"Stand Tall\" earns a daytime award nomination", "28.08.2026", "story-4"]] }
+    ] },
+    { "role": "cta", "name": "Contact bands", "layout": "pinned scene; three stacked 300px bands filling the width: CONTACT (oxblood, orange text), PITCH US (teal, cream text), CASTING (amber, rust text), each: 180px h2 at left + 140px arrow at right; hovering a band expands it to 773px and reveals a second 180px line + a black button", "elements": [
+      { "kind": "bands", "items": [["Contact", "Get in touch with us", "Send a note", "oxblood", "orange"], ["Pitch us", "Your ideas are welcome", "Pitch an idea", "teal", "cream"], ["Casting", "Want to be on television?", "Apply to cast", "amber", "rust"]] }
+    ] },
+    { "role": "footer", "name": "Footer", "layout": "pinned scene, black with cream pinstripes; 180px wordmark two lines cream at (102,55); right column at x=899: 'Address' 16.5px + address 27px display, 'Explore' + 'Follow us' link columns 27px display, 'Say hello' + 54px email; bottom-left 10.5px copyright + Privacy", "elements": [
+      { "kind": "logo", "copy": "VISTA REEL" },
+      { "kind": "address", "copy": "410 West Canyon Road, Suite 200, Moab, UT 84532" },
+      { "kind": "links", "items": ["Work", "About", "Team", "Casting", "Press"] },
+      { "kind": "social", "items": ["Instagram", "Vimeo", "LinkedIn"] },
+      { "kind": "email", "copy": "hello@vistareel.tv" },
+      { "kind": "copyright", "copy": "Copyright © Vistareel 2026" }
+    ] }
+  ],
+  "responsive": { "nav": "below md: 66px rail becomes a 60px top bar (logo left, hamburger right) and the right rail is hidden", "scenes": "below md: scenes are not pinned; they stack as normal sections (hero: orange pinstriped block with black 72px h1 + arrow, then the video 16:9 with a play badge, then the lead on oxblood; other scenes keep their colors, 72px headings, single column)", "headings": "180px → 72px", "grid": "cards scroll horizontally on every width" },
+  "substitutions": [
+    { "what": "fonts", "original": "Obviously Narrow / Larken / Neue Haas Grotesk Text", "replacement": "Anton / Fraunces / Inter" },
+    { "what": "hero video", "original": "studio sizzle reel", "replacement": "Mixkit clip 2385 (free license)" },
+    { "what": "client logos", "replacement": "8 fictional network wordmarks in text" },
+    { "what": "pinstripe canvases", "replacement": "CSS repeating-linear-gradient" },
+    { "what": "GSAP + Lenis + Swiper", "replacement": "scroll progress in requestAnimationFrame + motion/react; card rail is native horizontal scroll" },
+    { "what": "SVG marks (arrow, ©, eye, wordmark)", "replacement": "own inline SVGs / text wordmark" }
+  ]
+}
