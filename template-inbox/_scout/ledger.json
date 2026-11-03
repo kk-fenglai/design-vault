@@ -181,5 +181,41 @@
       "走马灯按轨道宽现算时长,悬停暂停"
     ],
     "notes": "100/100(82/82),i18n 全过,无图片素材"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "httpster(style)",
+    "url": "https://deonlibra.com/",
+    "domain": "deonlibra.com",
+    "dir": "template-inbox/deonlibra.com-20261103",
+    "scope": "site",
+    "category": "电商",
+    "title": "Noon Ritual · Red & Cream Candle Shop",
+    "titleZh": "Noon Ritual · 红米白香氛蜡烛商店",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 16,
+        "B": 15,
+        "C": 16,
+        "D": 15,
+        "E": 14
+      },
+      "note": "红黑米三色、条纹图案、粗体"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Anton + Inter 同款;中文 Noto Sans SC 900/400/700",
+      "字标图片 → 自绘 SVG + Anton 文字",
+      "产品照片 → CSS 纸盒 + 蜡烛罐;获奖格 / 条纹底图 → CSS 条纹 + 罐子",
+      "媒体 logo 墙 → 虚构刊物字标",
+      "照片 → Picsum 1060 / 835 / 823",
+      "评论组件 → 自写横向滑轨;订阅弹窗、无障碍浮标不做"
+    ],
+    "notes": "100/100(100 项无 WARN),i18n 全过"
   }
 ]
