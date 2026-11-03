@@ -217,5 +217,41 @@
       "评论组件 → 自写横向滑轨;订阅弹窗、无障碍浮标不做"
     ],
     "notes": "100/100(100 项无 WARN),i18n 全过"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "commerce.design",
+    "url": "https://www.rains.com/",
+    "domain": "rains.com",
+    "dir": "template-inbox/rains.com-20261103",
+    "scope": "site",
+    "category": "电商",
+    "title": "Galeward · Giant-Type Pinned Outerwear Store",
+    "titleZh": "Galeward · 巨型字钉屏外套商店",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 17,
+        "E": 11
+      },
+      "note": "245px 大字 + 钉屏;整站靠时装摄影"
+    },
+    "score": 100,
+    "mode": "钉屏模式",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Europa Grotesk → Inter;中文 Noto Sans SC",
+      "标题按宽度自适应(fitTitles)",
+      "8 幕时装摄影 / 产品图 / 分类图 → Picsum ×15",
+      "企划视频 → Mixkit 2846 雨窗 720p",
+      "Splide 走马灯 → 原生横向滚动 + IO 淡入",
+      "地区弹窗、cookie 条、mega menu 不做;logo → 文字字标 + 小房子 SVG"
+    ],
+    "notes": "pinned 8 幕,compare --pinned 100/100(83/83),i18n 全过"
   }
 ]
