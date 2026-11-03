@@ -4,7 +4,7 @@
 
 - `preview-webkit-scale`:只有 changelog 更新
 - `claude/serene-rubin-yanlai`:site-to-template skill 同步 pinned-scene 对比模式(新增 `references/pinned-probe.js`,compare.js / verify.md / capture.md 跟着改)
-- `claude/upbeat-rubin-95dh1x`:新增 site-scout skill,以及 `template-inbox/` 里 6 个新模板:Cook Forward(100)、Lanternloop(100)、Sotto Records(100)、Noon Ritual(100)、Keel(94,用了 --map)、Fernglass(85)。Keel 和 Fernglass 低于 98 分上传门槛,上传前要先补
+- `claude/upbeat-rubin-95dh1x`:新增 site-scout skill,以及 `template-inbox/` 里 6 个新模板:Cook Forward(100)、Lanternloop(100)、Sotto Records(100)、Noon Ritual(100)、Keel(94,用了 --map)、Fernglass(85),以及合并过程中新推上来的 Galeward(rains.com,100,pinned)。Keel 和 Fernglass 低于 98 分上传门槛,上传前要先补
 - `cursor/prelaunch-free-terms-analytics-bf28`:开放一个免费样例、加使用条款(生效日期和联系邮箱)、3D Character Résumé 标为仅限个人使用并注明作者 Sen Zheng、接入 Vercel Analytics(`@vercel/analytics`,Hobby 免费额度内)
 - 4 个分支都没有冲突;合并后 `tsc --noEmit` 中 `src/` 无错误(只有 template-inbox 里两个旧模板缺 matter-js / lenis 类型,与本次无关);pnpm-lock.yaml 已包含新依赖
 
