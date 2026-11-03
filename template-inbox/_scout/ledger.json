@@ -146,5 +146,40 @@
       "年龄弹窗 → role=dialog 组件"
     ],
     "notes": "不是钉屏站(只有 80px sticky 顶栏);连续三轮停在 85;i18n 全过;用 --mobile-map 核对为 94"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "httpster(style)",
+    "url": "https://gass.zone/",
+    "domain": "gass.zone",
+    "dir": "template-inbox/gass.zone-20261103",
+    "scope": "site",
+    "category": "其他",
+    "title": "Sotto Records · Marquee Release Board Label Site",
+    "titleZh": "Sotto Records · 走马灯发行榜厂牌站",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 14,
+        "E": 16
+      },
+      "note": "红绿撞色 + 巨型展示字 + 光栅图案 + 走马灯行"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Neue Haas Grotesk Display → Inter;中文 Noto Sans SC",
+      "Millionaire 花体字标 → Instrument Serif 斜体 SVG",
+      "徽章变形字 → Instrument Serif 斜体 / Anton + scaleX",
+      "光栅圆图片 → CSS 条纹 + radial mask;香烟照片 → CSS 渐变面板 + 胶囊;棋盘格 → repeating-conic-gradient",
+      "走马灯按轨道宽现算时长,悬停暂停"
+    ],
+    "notes": "100/100(82/82),i18n 全过,无图片素材"
   }
 ]

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sotto Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif:ital@1&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #00220b; color: #00220b; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  :root { --row-fs: 10vh; --row-h: 96px; }
+  @media (min-width: 1024px) { :root { --row-fs: min(9.375vw, 178px); --row-h: calc(var(--row-fs) + 15px); } }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .zh-heavy { font-weight: 700; }
+  html[lang="zh-CN"] .marquee-track > * { font-size: calc(var(--row-fs) * 0.77); line-height: 1; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation-play-state: paused; } }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .marquee-track { animation: marquee var(--marquee-dur, 14s) linear infinite; will-change: transform; }
+  .marquee-row:hover .marquee-track { animation-play-state: paused; }
+
+  .checker { background: repeating-conic-gradient(#00220b 0 25%, #afcdda 0 50%) 0 0 / 12px 12px; }
+
+  .opart { position: relative; isolation: isolate; overflow: hidden; background: #00220b; }
+  .opart::before, .opart::after { content: ""; position: absolute; inset: -20%; background: repeating-linear-gradient(180deg, #efc9e3 0 6px, transparent 6px 12px); }
+  .opart::before { -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 31%, #000 31.4%); mask: radial-gradient(circle at 50% 50%, transparent 0 31%, #000 31.4%); }
+  .opart::after { background: repeating-linear-gradient(180deg, #efc9e3 0 5px, transparent 5px 10px); background-position: 0 5px; -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 31%, transparent 31.4%); mask: radial-gradient(circle at 50% 50%, #000 0 31%, transparent 31.4%); }
+
+  .object-panel { background: linear-gradient(180deg, #ffffff 0%, #000000 100%); display: flex; justify-content: center; padding-top: 24px; }
+  .capsule { width: 26px; height: 330px; border-radius: 13px; border: 1px solid #00220b; background: linear-gradient(180deg, #ffffff 0 68%, #ff5500 68% 100%); }
+  @media (max-width: 1023px) { .object-panel { padding-top: 12px; } .capsule { width: 14px; height: 140px; border-radius: 7px; } }
+
+  .badge-link { font-family: "Instrument Serif", "Noto Sans SC", serif; font-style: italic; letter-spacing: -0.04em; }
+  .badge-release { font-family: "Anton", "Noto Sans SC", sans-serif; margin: 0 0.32em; transform: scaleX(1.2); }
+  html[lang="zh-CN"] .badge-link, html[lang="zh-CN"] .badge-release { font-family: "Noto Sans SC", sans-serif; font-weight: 700; font-style: normal; transform: none; margin: 0; letter-spacing: 0; }
+
+  .lang-group { display: inline-flex; height: 32px; padding: 2px; border-radius: 9999px; border: 1px solid #00220b; background: #afcdda; }
+  .lang-group button { height: 26px; padding: 0 12px; border-radius: 9999px; font: 600 11.6px/1 "Inter", "Noto Sans SC", sans-serif; color: #00220b; text-transform: uppercase; }
+  .lang-group button[aria-pressed="true"] { background: #00220b; color: #afcdda; }
+
+  #menu-btn .icon-x { display: none; }
+  #menu-btn[aria-expanded="true"] .icon-x { display: block; }
+  #menu-btn[aria-expanded="true"] .icon-menu { display: none; }
+  #menu-panel { display: none; }
+  #menu-panel.open { display: block; }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.top-0{top:0}.top-full{top:100%}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.mx-6{margin-left:1.5rem;margin-right:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-\[174px\]{height:174px}.h-\[46px\]{height:46px}.h-\[51px\]{height:51px}.h-\[78px\]{height:78px}.h-\[var\(--row-h\)\]{height:var(--row-h)}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-\[126px\]{width:126px}.w-\[56px\]{width:56px}.w-\[60px\]{width:60px}.w-auto{width:auto}.w-full{width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[auto_minmax\(0\2c 1fr\)\]{grid-template-columns:auto minmax(0,1fr)}.flex-col{flex-direction:column}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.gap-y-\[2px\]{row-gap:2px}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-t-xl{border-top-left-radius:.75rem;border-top-right-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-current{border-color:currentColor}.border-forest{--tw-border-opacity:1;border-color:rgb(0 34 11/var(--tw-border-opacity,1))}.border-powder{--tw-border-opacity:1;border-color:rgb(175 205 218/var(--tw-border-opacity,1))}.bg-forest{--tw-bg-opacity:1;background-color:rgb(0 34 11/var(--tw-bg-opacity,1))}.bg-lilac{--tw-bg-opacity:1;background-color:rgb(210 186 216/var(--tw-bg-opacity,1))}.bg-peach{--tw-bg-opacity:1;background-color:rgb(255 187 144/var(--tw-bg-opacity,1))}.bg-powder{--tw-bg-opacity:1;background-color:rgb(175 205 218/var(--tw-bg-opacity,1))}.bg-red{--tw-bg-opacity:1;background-color:rgb(255 0 0/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-4{padding:1rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-2{padding-left:.5rem}.pr-10{padding-right:2.5rem}.pt-4{padding-top:1rem}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[11\.6px\]{font-size:11.6px}.text-\[13px\]{font-size:13px}.text-\[24px\]{font-size:24px}.text-\[8px\]{font-size:8px}.text-\[length\:var\(--row-fs\)\]{font-size:var(--row-fs)}.text-base{font-size:1rem;line-height:1.5rem}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.1\]{line-height:1.1}.leading-none{line-height:1}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.05em\]{letter-spacing:-.05em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-forest{--tw-text-opacity:1;color:rgb(0 34 11/var(--tw-text-opacity,1))}.text-lilac{--tw-text-opacity:1;color:rgb(210 186 216/var(--tw-text-opacity,1))}.text-powder{--tw-text-opacity:1;color:rgb(175 205 218/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:border-forest:hover{--tw-border-opacity:1;border-color:rgb(0 34 11/var(--tw-border-opacity,1))}@media (min-width:768px){.md\:text-\[11\.6px\]{font-size:11.6px}.md\:text-\[66px\]{font-size:66px}}@media (min-width:1024px){.lg\:mx-10{margin-left:2.5rem;margin-right:2.5rem}.lg\:block{display:block}.lg\:grid{display:grid}.lg\:hidden{display:none}.lg\:h-20{height:5rem}.lg\:h-\[36\.67vw\]{height:36.67vw}.lg\:w-\[100px\]{width:100px}.lg\:w-\[120px\]{width:120px}.lg\:w-\[390px\]{width:390px}.lg\:flex-none{flex:none}.lg\:rounded-t-\[2rem\]{border-top-left-radius:2rem;border-top-right-radius:2rem}.lg\:p-4{padding:1rem}.lg\:px-10{padding-left:2.5rem;padding-right:2.5rem}.lg\:text-\[46\.7px\]{font-size:46.7px}.lg\:normal-case{text-transform:none}}</style>
+</head>
+<body class="min-h-screen bg-forest text-forest font-sans">
+<main class="relative min-h-screen bg-forest text-forest font-sans">
+
+  <header class="flex h-[174px] w-full border-b border-forest lg:h-[36.67vw]">
+    <div class="flex w-1/2 flex-col border-r border-forest">
+      <div class="flex-1 bg-red p-2 lg:p-4">
+          <svg viewBox="0 0 700 420" preserveAspectRatio="xMidYMid meet" class="h-full w-full" role="img" aria-label="Sotto"><text x="350" y="300" text-anchor="middle" textLength="600" lengthAdjust="spacingAndGlyphs" font-family="Instrument Serif, serif" font-style="italic" font-size="330" fill="#00220b">Sotto</text></svg>
+      </div>
+      <div class="flex h-11 items-center justify-center border-t border-forest p-2 text-[13px] font-semibold uppercase leading-none tracking-[-0.03em] text-lilac lg:h-20 lg:p-4 lg:text-[46.7px] lg:normal-case">small loud record label</div>
+    </div>
+    <div class="opart flex-1" aria-hidden="true"></div>
+    <div class="object-panel w-[60px] lg:w-[120px]" aria-hidden="true"><div class="capsule"></div></div>
+  </header>
+
+  <nav class="sticky top-0 z-20 flex h-[78px] w-full border-b border-forest bg-lilac">
+    <div class="flex w-auto flex-1 shrink-0 items-center gap-4 border-r border-forest px-4 lg:w-[390px] lg:flex-none">
+      <svg viewBox="0 0 100 46" fill="none" stroke="#00220b" stroke-width="1.5" class="h-[46px] w-[56px] shrink-0 lg:w-[100px]" aria-hidden="true"><line x1="0" y1="14" x2="60" y2="14"/><line x1="0" y1="32" x2="60" y2="32"/><line x1="14" y1="0" x2="14" y2="46"/><g fill="#00220b" stroke="none"><circle cx="40" cy="6" r="2"/><circle cx="60" cy="6" r="2"/><circle cx="80" cy="6" r="2"/><circle cx="40" cy="40" r="2"/><circle cx="60" cy="40" r="2"/><circle cx="80" cy="40" r="2"/><circle cx="90" cy="23" r="2"/></g></svg>
+      <div class="hidden grid-cols-2 gap-x-6 gap-y-[2px] text-[11.6px] font-semibold leading-[1.1] text-forest lg:grid">
+            <a href="#">Sotto Records</a>
+            <a href="#">Bandcamp</a>
+            <a href="#">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Vimeo</a>
+      </div>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" class="flex h-[51px] flex-1 items-center justify-center gap-2 rounded-full border border-forest bg-powder text-base font-semibold uppercase text-forest lg:hidden">Menu <svg class="icon-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg><svg class="icon-x" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="checker hidden flex-1 lg:block" aria-hidden="true"></div>
+    <div class="flex items-center border-l border-forest px-3">
+      <div role="group" aria-label="Language" class="lang-group">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div id="menu-panel" class="absolute inset-x-0 top-full border-b border-forest bg-lilac p-4 lg:hidden">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-[11.6px] font-semibold uppercase text-forest">
+            <a href="#">Sotto Records</a>
+            <a href="#">Bandcamp</a>
+            <a href="#">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Vimeo</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="w-full">
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">LINK</span>
+        <span class="truncate border-l border-current pl-2">Mara Veil — Night Kiosk Residency</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Mara Veil — Night Kiosk Residency</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Mara Veil — Night Kiosk Residency</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-forest bg-red text-forest transition-colors duration-200">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">LINK</span>
+        <span class="truncate border-l border-current pl-2">Mara Veil — Radio Hour — Sundown Festival</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Mara Veil — Radio Hour — Sundown Festival</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Mara Veil — Radio Hour — Sundown Festival</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Lowtide — Tangle</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Tangle</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Tangle</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-forest bg-red text-forest transition-colors duration-200">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">LINK</span>
+        <span class="truncate border-l border-current pl-2">Lowtide — Harbour Press Review</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Harbour Press Review</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Harbour Press Review</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">LINK</span>
+        <span class="truncate border-l border-current pl-2">Lowtide — Static Garden Premiere</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Static Garden Premiere</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Lowtide — Static Garden Premiere</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-forest bg-red text-forest transition-colors duration-200">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">LINK</span>
+        <span class="truncate border-l border-current pl-2">Premiere: Lowtide&#39;s Hush</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Premiere: Lowtide&#39;s Hush</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-link inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">LINK</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Premiere: Lowtide&#39;s Hush</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Perrin Oak — Paper Bridge</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Perrin Oak — Paper Bridge</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Perrin Oak — Paper Bridge</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-forest bg-red text-forest transition-colors duration-200">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Soft Machinist — You Could</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Soft Machinist — You Could</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Soft Machinist — You Could</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Dreamline — Open Signal</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Dreamline — Open Signal</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Dreamline — Open Signal</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-forest bg-red text-forest transition-colors duration-200">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Blanca Starr — Keep Her Lease Her</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Blanca Starr — Keep Her Lease Her</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Blanca Starr — Keep Her Lease Her</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-row relative h-[var(--row-h)] w-full cursor-pointer select-none overflow-hidden border-b border-powder bg-forest text-powder transition-colors duration-200 hover:border-forest">
+      <div class="absolute inset-x-0 top-0 z-10 flex h-4 items-center text-[11.6px] font-semibold uppercase leading-none">
+        <span class="w-[126px] shrink-0 pl-2">RELEASE</span>
+        <span class="truncate border-l border-current pl-2">Soft Machinist — Technomance</span>
+      </div>
+      <div class="flex h-full w-full items-center pt-4">
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Soft Machinist — Technomance</a>
+        </div>
+        <div class="marquee-track flex shrink-0 items-baseline gap-10 pr-10 whitespace-nowrap">
+          <span class="badge-release inline-block rounded-t-xl border border-black bg-peach px-6 text-[length:var(--row-fs)] leading-none text-black lg:rounded-t-[2rem] lg:px-10">RELEASE</span>
+          <a href="#" class="mx-6 px-6 text-[length:var(--row-fs)] font-normal uppercase leading-[0.9] tracking-[-0.05em] lg:mx-10 lg:px-10">Soft Machinist — Technomance</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="w-full bg-powder text-forest">
+    <div class="checker h-5 w-full" aria-hidden="true"></div>
+    <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-forest">
+      <a href="mailto:hello@sotto.rec" class="flex pl-2 text-[24px] uppercase leading-none tracking-[-0.05em] md:text-[66px]">hello@sotto.rec</a>
+      <div class="flex items-baseline gap-1 border-l border-forest px-4 py-4 text-[8px] font-semibold uppercase leading-[1.1] md:text-[11.6px]">
+        <span>©</span>
+        <div>
+          <span class="block">2026 Sotto Records. Design and development by Studio Pale.</span>
+          <span class="block">Wordmark set in Instrument Serif, published by Indian Type Foundry.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+<script>
+  // constant marquee speed: duration = track width / 190 px per second
+  function setMarqueeSpeed() {
+    document.querySelectorAll(".marquee-row").forEach(function (row) {
+      var track = row.querySelector(".marquee-track");
+      var w = track ? track.getBoundingClientRect().width : 0;
+      row.style.setProperty("--marquee-dur", (w > 0 ? w / 190 : 14) + "s");
+    });
+  }
+  setMarqueeSpeed();
+  window.addEventListener("resize", setMarqueeSpeed);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setMarqueeSpeed);
+  // mobile menu
+  var menuBtn = document.getElementById("menu-btn"), menuPanel = document.getElementById("menu-panel");
+  menuBtn.addEventListener("click", function () {
+    var open = menuBtn.getAttribute("aria-expanded") !== "true";
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuPanel.classList.toggle("open", open);
+  });
+</script>
+<script>const I18N = { zh: {
+  "small loud record label": "小而响亮的唱片厂牌",
+  "Menu": "菜单",
+  "LINK": "链接",
+  "RELEASE": "发行",
+  "Mara Veil — Night Kiosk Residency": "Mara Veil — 夜间报亭驻场",
+  "Mara Veil — Radio Hour — Sundown Festival": "Mara Veil — 电台时段 — 落日音乐节",
+  "Lowtide — Tangle": "Lowtide — 缠结",
+  "Lowtide — Harbour Press Review": "Lowtide — 《港报》乐评",
+  "Lowtide — Static Garden Premiere": "Lowtide — Static Garden 首播",
+  "Premiere: Lowtide's Hush": "首播：Lowtide 的《噤声》",
+  "Perrin Oak — Paper Bridge": "Perrin Oak — 纸桥",
+  "Soft Machinist — You Could": "Soft Machinist — 你可以",
+  "Dreamline — Open Signal": "Dreamline — 开放信号",
+  "Blanca Starr — Keep Her Lease Her": "Blanca Starr — 留她租她",
+  "Soft Machinist — Technomance": "Soft Machinist — 电子浪漫",
+  "2026 Sotto Records. Design and development by Studio Pale.": "2026 Sotto Records。设计与开发：Studio Pale。",
+  "Wordmark set in Instrument Serif, published by Indian Type Foundry.": "字标使用 Instrument Serif 排版，由 Indian Type Foundry 发行。",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
