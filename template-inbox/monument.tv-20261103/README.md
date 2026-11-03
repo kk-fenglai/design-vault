@@ -1,0 +1,79 @@
+# Vistareel · Pinned-Scene Production Company Site
+
+来源:https://monument.tv/(仅记录出处;本模板为按其视觉语言重建的原创实现,不含对方的代码、文案或素材)
+生成:2026-11-03,site-to-template(云端会话,Playwright 库直跑探针脚本代替 Playwright MCP)
+
+## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
+
+1. 第 1 步「网站来源」选 **HTML 文件**,选 `preview.html`(或选「粘贴代码」把 preview.html 内容贴进去,能实时预览)
+2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **作品集**,标题 `Vistareel · Pinned-Scene Production Company Site` / `Vistareel · 钉屏叙事式影视制作公司官网`,标签见 meta.json,简介见 meta.json;封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
+3. 第 3 步「提示词与源码」:把 `prompt.md` 贴进「设计提示词」,`App.tsx` 贴进「源码」,语言选 tsx;点 **存为草稿**
+4. 到 /admin/templates 打开草稿,看预览、提示词、源码三个标签页都正常再发布
+
+## 页面结构(桌面端每一幕钉在视口里,滚动驱动切角擦除;手机端按普通区块堆叠)
+
+左侧 66px 红色竖栏(字标 / 汉堡 / 语言开关 / 竖排「Scroll for more」)→ 首屏:全屏视频 + 酒红、橙两块斜切色板 + 三色拼接的 180px 标题 + 衬线引言 → 客户:斜边擦入的酒红幕 + 193.5px 标题 + 随滚动平移的标志带 → 关于:锯齿顶边升起的荒漠照片幕 + 竖排标题 → 团队:黑字标题 + 从底部滚入的 6 人名单(悬停出人像)→ 新闻:四条竖板升起的米色幕 + 眼睛标记 + 横向卡片列 → 联系:三条堆叠色带,悬停展开 → 页脚:黑底细条纹 + 180px 字标 + 三栏信息,三块板升起。
+
+## 替代说明
+
+| 原站 | 本模板 |
+|---|---|
+| 字体 Obviously Narrow / Larken / Neue Haas Grotesk Text(商业字体) | Anton / Fraunces / Inter(Google Fonts);中文标题 Noto Sans SC 900,正文 Noto Sans SC 400,衬线引言 Noto Serif SC 500 |
+| 首屏 15 秒工作室 sizzle 视频 | Mixkit 免费视频 2385「man enjoying the wind」720p(7MB;1080p 有 78MB,太重),海报图取其 1080 缩略图 |
+| 犹他州风景照 | Picsum #247(Georgia Dixon,Unsplash)红色岩壁 |
+| 团队成员人像 | Picsum #91 灰度(Jennifer Trovato,Unsplash),六个人共用一张 |
+| 四张新闻图 | Picsum #319 / #355 / #342 / #367 |
+| 13 个电视网标志(图片) | 8 个虚构电视网字标,用展示字排成 382px 方格 |
+| 斜条纹(canvas 绘制) | CSS repeating-linear-gradient |
+| GSAP + Lenis + Swiper + Locomotive | requestAnimationFrame 读滚动进度写 clip-path;菜单、色带、人像用 motion/react(preview 用 CSS 过渡);卡片列是原生横向滚动 |
+| 箭头、© 标、眼睛、字标等 SVG | 自绘内联 SVG / 文字字标 |
+| 时区栏「2:19 AM MT」 | 浏览器本地时间 + 时区缩写,每分钟刷新 |
+| 文案 | 全部重写(虚构公司 Vistareel、虚构人名和节目名),中文另写 |
+
+注意:原站手机端在云端浏览器里时常返回「We couldn't verify the security of your connection」的拦截页,手机版版式是用真实手机 UA 的上下文二次采集到的(首屏橙色块 + 黑字标题、视频带播放钮、后续区块堆叠),模板照此做。
+
+## 素材来源
+
+| 槽位 | 地址 | 作者 / 许可 |
+|---|---|---|
+| hero-video | https://assets.mixkit.co/videos/2385/2385-720.mp4 (poster …/2385-thumb-1080-0.jpg) | Mixkit 免费许可(可商用、无需署名)— https://mixkit.co/free-stock-video/man-enjoying-the-wind-2385/ |
+| about-bg | https://picsum.photos/id/247/1600/1200 | Georgia Dixon — https://unsplash.com/photos/wuHPFRWtDLI |
+| team-portrait | https://picsum.photos/id/91/480/600?grayscale | Jennifer Trovato — https://unsplash.com/photos/baRYCsjO6z4 |
+| story-1 | https://picsum.photos/id/319/878/600 | Kristian Karlsson — https://unsplash.com/photos/3V6ZTpZS-ag |
+| story-2 | https://picsum.photos/id/355/878/600 | Mario Calvo — https://unsplash.com/photos/YOT6kS8YtEA |
+| story-3 | https://picsum.photos/id/342/878/600 | Steven Lewis — https://unsplash.com/photos/r4He4Btlsro |
+| story-4 | https://picsum.photos/id/367/878/600 | James Tarbotton — https://unsplash.com/photos/gm18kqu9TxQ |
+| 标志、箭头、© 标、眼睛、字标 | 内联 SVG / 文字 | 自绘 |
+
+Unsplash 和 Pexels、Pixabay 都拦截云端浏览器,Coverr 的 CDN 不允许外链;Mixkit 的视频页面有频率限制,但 assets.mixkit.co 的直链可用。所有图片都在约 600px 宽下逐张看过:没有品牌标志和可读文字(story-2 的老相机镜头上有细小铭文,不构成品牌)。
+
+## 检查清单
+
+- [x] 开场列出了全部依赖库(React、Tailwind CSS v4、motion/react、lucide-react)
+- [x] 字体有 Google Fonts 链接,并指定了 Tailwind 变量(`--font-display` / `--font-serif` / `--font-sans`)
+- [x] 每个特殊视觉效果都有可直接粘贴的 CSS(斜条纹、钉屏轨道、竖排标题)并给出每一幕擦除多边形的起止值和进度区间
+- [x] 每个素材位置都有完整地址("must be exactly this URL")或明确的占位说明(标志为文字方格)
+- [x] 每个区块都有容器类名、布局(像素坐标)、内容原文
+- [x] 所有动画都有具体参数(每幕的 clip-path 进度区间、标志带位移范围、菜单 0.5s cubic-bezier、色带 300→773px、人像 0.25s)
+- [x] 所有图标都写了 lucide 组件名和尺寸(Play 28);其余标记给完整 SVG
+- [x] logo 是完整 SVG 代码 / 文字字标(字标用展示字两行)
+- [x] 全文没有形容词式描述、没有相对引用、没有二选一(禁用词计数 0)
+- [x] 不看任何截图,仅凭文字就能还原页面(App.tsx 和 preview.html 都只按 prompt.md 写)
+
+## 验收记录
+
+- compare.js 最终得分(编译后的 preview.html,按序号):**68 / 100(38 / 56 项通过),结论:未达标(严格分)**。三轮分别为 53 → 68 → 68,第二轮后把轨道改成和原站一样的重叠式(每一幕钉住时下一幕从上面擦入)、团队名单改成流式滚入,区块数从 7 对齐到 8;剩余项都是脚本在钉屏布局上的判定假象:
+  1. 色板全部通过;h1 180px / h2 h3 39px / 正文 16.5px / 字重全部通过;`small 字号` 12px vs 10.5px:原站的 12px 是 cookie 弹窗文字,模板没有弹窗,10.5px 是和原站一样的版权行
+  2. 容器宽度 808.5px vs 1248px:原站的 808.5px 是某个弹层的 max-width,模板的 1248px 是团队名单宽度;两边都没有真正的居中容器
+  3. 各幕「列数」:脚本在钉屏场景里取到的第一个多列容器两边不同(原站取到的是 Swiper 的隐藏结构),版式一致;角色 content vs features 是 h3 计数造成的(新闻卡标题、色带副标题都是 h3,原站只渲染第一张卡)
+  4. 区块 #3 高度 5472 vs 900:脚本把模板的团队轨道拆成了钉住的场景(900)和名单两块;原站同一处判成整条轨道
+  5. 区块 #5 动效 有 vs 无:原站卡片带 hover 过渡,模板卡片按原站「无悬停变化」的克制项不加
+  - 未比较项手量:按钮 18px 展示字大写 / 50px 高两边一致;原站没有带底色的「主次按钮」概念,所有按钮都是实色矩形
+- 动效:原站 5 处 clip-path 揭示 + 首屏两块色板擦出 → 模板 7 幕全部按原站实测的多边形起止值和滚动区间重建(hero 0–900px、clients 1575–3000、about 5175–7300、stories 10989–13000、contact 13122–14697、footer 14697–16722);标志带 translateX 1338 → −3702 对应 −1800(8 格 × 382);人像悬停 实测出现;色带悬停 实测 300 → 773px;菜单 实测 clip-path inset 展开;语言切换 实测
+- i18n-check:1440 / 390 × en / zh 全部通过(品牌名、人名、平台名、地址放行)
+- 肉眼对照:桌面 28 个滚动位置的拼图与原站逐幕对照,首屏两行标题、客户幕三行标题、关于幕两行竖排标题、团队名单滚入、新闻四板升起、色带、页脚都对上;手机 8 个位置拼图与原站手机版对照一致
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos(+ fastly.picsum.photos 跳转)、assets.mixkit.co;编译后已无 cdn.tailwindcss.com;无控制台错误
+- 禁用词计数:0;域名命中:仅本文件
+- 封面:原站首屏是视频被色板切开的那一帧,模板同规格(1440×900、2 倍、1200×750 webp)在视频加载 5s 后截取
+
+**严格分 68 < 98,剩余 WARN 为脚本在钉屏布局上的判定假象,未按「达标」处理;上传前由用户决定是否例外。**
