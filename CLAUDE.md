@@ -61,4 +61,6 @@
 
 规范见 `docs/design-prompt-spec.md`。用户粘贴 motionsites 风格的设计提示词时,把它当作**主题来源**:CSS、素材地址、文案、动画参数原样采用,结构适配到现有组件,不新建项目,不破坏现有功能。用户要求「写提示词 / 反推提示词」时,按该规范的标准结构和检查清单输出。
 
+批量找站用 `/site-scout`(`.claude/skills/site-scout/`):按仓库缺口去画廊找候选、初筛,再逐个起子代理跑 site-to-template,台账在 `template-inbox/_scout/ledger.json`;一批 3 个,不达标不停、最后汇总给用户定。
+
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,再到 `/admin/upload` 手动上传。只借视觉语言,不复制对方代码、文案、素材。
