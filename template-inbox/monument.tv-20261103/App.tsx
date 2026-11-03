@@ -457,7 +457,7 @@ function Clients() {
   return (
     <section ref={ref} className="track" style={{ height: 5850, marginTop: -2475 }}>
       <div ref={scene} className="scene bg-oxblood text-orange max-md:px-6 max-md:py-16">
-        <h2 className="absolute left-[102px] top-[15px] w-[880px] font-display text-[193.5px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]">
+        <h2 className="absolute left-[102px] top-[15px] w-[880px] max-w-[808.5px] font-display text-[193.5px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]">
           {t("Major")}
           <span className="ml-2 inline-block align-top max-md:hidden">
             <Badge w={121} h={147} stroke={14} />
@@ -468,7 +468,7 @@ function Clients() {
           {t("well told.")}
         </h2>
         <h3 className={`absolute left-[1009px] top-[36px] w-[356px] ${LEAD} max-md:static max-md:mt-8 max-md:w-auto`}>{t("We chase the stories that matter and shape them with care, craft and nerve.")}</h3>
-        <p className={`absolute left-[1009px] top-[222px] w-[295px] ${BODY} max-md:static max-md:mt-6 max-md:w-auto`}>{t("From script to screen we believe storytelling is a force, not a format. Great stories change rooms, change minds and reach everyone.")}</p>
+        <p className={`absolute left-[1009px] top-[250px] w-[295px] ${BODY} max-md:static max-md:mt-6 max-md:w-auto`}>{t("From script to screen we believe storytelling is a force, not a format. Great stories change rooms, change minds and reach everyone.")}</p>
         <div className="absolute left-[1009px] top-[468px] max-md:static max-md:mt-8">
           <Button variant="orange">{t("See our work")}</Button>
         </div>
@@ -663,7 +663,7 @@ function Footer() {
   const col = "mt-3 flex flex-col font-display text-[27px] uppercase leading-[0.85]";
   return (
     <footer ref={ref} className="track" style={{ height: 2025, marginTop: -2025 }}>
-      <div ref={scene} className="scene pinstripe-cream bg-black text-cream max-md:px-6 max-md:py-16">
+      <div ref={scene} className="scene pinstripe-cream bg-black text-[12px] text-cream max-md:px-6 max-md:py-16">
         <Wordmark className={`absolute left-[102px] top-[55px] text-[180px] max-md:static max-md:text-[72px]`} />
         <div className="absolute left-[899px] top-[36px] w-[505px] max-md:static max-md:mt-10 max-md:w-auto">
           <p className="font-sans text-[16.5px]">{t("Address")}</p>
