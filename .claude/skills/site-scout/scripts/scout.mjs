@@ -1,6 +1,6 @@
 // 从创意网站画廊里找候选网站
 //
-// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
+// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--style typographic,interactive](httpster 风格页) [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
 //   默认来源按「出好看站的概率」排:typewolf(排版)、hoverstates(编辑感)、dark、curated、sitesee、csswinner、httpster(按行业)、saas;commerce / ecomm 是电商专站,brutalist 失效链接多,都要显式加
 //                     [--exclude <gap.json>](跳过 done 里的域名)[--keyword "coffee,bakery"]
 //
@@ -17,6 +17,8 @@ const want = opt("--industry", "").split(",").map((s) => s.trim()).filter(Boolea
 const limit = Number(opt("--limit", 40));
 const sources = opt("--source", "typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas").split(",").map((s) => s.trim());
 const keywords = opt("--keyword", "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+// httpster 的 /style/ 分类页(typographic、non-standard-layout、interactive、scrolling-behaviour、brutalist、print、retro……)比行业页更容易出高分站
+const styles = opt("--style", "").split(",").map((s) => s.trim()).filter(Boolean);
 const exclude = new Set();
 const ex = opt("--exclude", "");
 if (ex) { try { for (const d of JSON.parse(readFileSync(ex, "utf8")).done || []) exclude.add(d); } catch { console.error("读不到 --exclude 文件,忽略"); } }
@@ -60,7 +62,7 @@ for (const s of sources) {
   const before = found.size;
   if (s === "httpster") {
     // 有 /websites.json 索引;按行业用 /type/<x>/ 列表页(前 2 页),没指定行业时用首页
-    const lists = want.length ? want.flatMap((w) => (HTTPSTER_TYPES[w] || []).flatMap((t) => [`https://httpster.net/type/${t}/`, `https://httpster.net/type/${t}/page/2/`])) : ["https://httpster.net/", "https://httpster.net/page/2/"];
+    const lists = styles.length ? styles.flatMap((t) => [`https://httpster.net/style/${t}/`, `https://httpster.net/style/${t}/page/2/`]) : want.length ? want.flatMap((w) => (HTTPSTER_TYPES[w] || []).flatMap((t) => [`https://httpster.net/type/${t}/`, `https://httpster.net/type/${t}/page/2/`])) : ["https://httpster.net/", "https://httpster.net/page/2/"];
     // 记住每个详情页是从哪个行业的 /type/ 列表来的,比标题关键词可靠
     const pages = new Map();
     for (const l of [...new Set(lists)]) {
