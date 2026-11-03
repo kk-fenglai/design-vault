@@ -1,0 +1,103 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null, "pageHeight": 5899, "mobilePageHeight": 5023 },
+  "meta": { "title": "Noon Ritual · Red & Cream Candle Shop", "scope": "site", "category": "电商", "tags": ["Red, black & cream", "Anton condensed display", "Marquee slogan bars", "Full-bleed hero photo", "Striped pattern", "CSS product renders", "Bilingual EN/ZH"], "description": "Candle and ritual-goods storefront: full-bleed hero photo with a 60px condensed headline, two scrolling slogan bars, cream product cards with CSS candle renders, a dark pick-your-reset accordion, a 16-card review rail, a wordmark press marquee, striped award tiles, a red story panel and a vertical-stripe pattern above the black footer.", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#fff8e7", "ink": "#000000", "accent": "#c00121", "cream": "#fff8e7", "muted": "rgba(0,0,0,0.6)", "line": "rgba(0,0,0,0.08)", "creamSoft": "rgba(255,248,231,0.8)" },
+    "fonts": {
+      "display": { "original": "Anton", "replacement": "Anton", "weight": "400", "transform": "uppercase", "letterSpacing": "-0.04em", "note": "本身就在 Google Fonts" },
+      "sans": { "original": "Inter", "replacement": "Inter", "weights": ["400", "700", "800"] },
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400 / 700", "reason": "粗体展示 / 海报式窄长大写字(Anton)→ 映射表第三行 Noto Sans SC 700–900;先试了 ZCOOL QingKe HuangYou,它的笔画缺口在 48px 叠在首屏照片上发虚、不好认,换成 Noto Sans SC 900" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&family=Noto+Sans+SC:wght@400;700;900&display=swap"
+    },
+    "type": {
+      "h1": { "size": "40px", "weight": "400", "lineHeight": "48px", "letterSpacing": "-1.6px", "family": "Anton", "use": "logo wordmark wrapper in header", "mobile": "32px" },
+      "h2": { "size": "60px", "weight": "400", "lineHeight": "72px", "letterSpacing": "-2.4px", "family": "Anton", "use": "hero headline, section titles, slogan bands", "mobile": "48px", "tw": "font-display text-[60px] leading-[1.2] tracking-[-0.04em] uppercase max-md:text-[48px]" },
+      "h2-small": { "size": "48px", "lineHeight": "57.6px", "use": "story panel title", "mobile": "38.4px" },
+      "h3": { "size": "17.92px", "weight": "700", "lineHeight": "27.92px", "letterSpacing": "-0.72px", "family": "Anton", "use": "product titles" },
+      "h3-award": { "size": "28px", "family": "Anton", "use": "award captions", "mobile": "22.4px" },
+      "h3-footer": { "size": "40px", "family": "Anton", "use": "footer column headings", "mobile": "32px" },
+      "body": { "size": "19.2px", "weight": "400", "lineHeight": "30px", "family": "Inter" },
+      "nav": { "size": "15px", "weight": "400", "family": "Anton", "transform": "uppercase" },
+      "button": { "size": "16px", "weight": "800", "family": "Inter", "transform": "capitalize" },
+      "marquee": { "size": "28px", "weight": "400", "family": "Anton", "use": "top announcement bar" },
+      "marquee-red": { "size": "32px", "weight": "800", "family": "Inter", "use": "red slogan bar under hero" }
+    },
+    "layout": { "containerMaxWidth": "1340px", "tw": "max-w-[1340px]", "paddingX": "50px", "paddingXMobile": "15px", "sectionPaddingY": "60–100px" },
+    "radius": { "card": "20px", "button": "24px (pill)", "reviewCard": "8px", "jar": "20px" },
+    "shadow": { "none": true },
+    "buttons": {
+      "primary": { "height": "48px", "paddingX": "40px", "radius": "24px", "background": "#c00121", "color": "#fff8e7", "font": "Inter 16px 800 capitalize", "hover": "none captured", "transition": "color, background-color, border-color 0.3s", "tw": "inline-flex h-12 items-center rounded-[24px] bg-accent px-10 font-sans text-[16px] font-extrabold text-cream transition-colors duration-300" },
+      "secondary": { "height": "48px", "paddingX": "40px", "radius": "24px", "background": "#000000", "color": "#fff8e7", "tw": "inline-flex h-12 items-center rounded-[24px] bg-ink px-10 font-sans text-[16px] font-extrabold text-cream transition-colors duration-300" }
+    }
+  },
+  "effects": [
+    { "name": "marquee", "css": "@keyframes scrolling-left { from { transform: translateX(0) } to { transform: translateX(-100%) } } .marquee { display:flex; overflow:hidden; white-space:nowrap } .marquee > * { flex: 0 0 auto; display:flex; animation: scrolling-left var(--marquee-dur, 20s) linear infinite }", "usedIn": ["announcement", "red-marquee", "press-marquee"] },
+    { "name": "stripes", "css": "repeating-linear-gradient(180deg, #fff8e7 0 26px, #000 26px 52px) for award tiles; repeating-linear-gradient(90deg, #fff8e7 0 60px, #000 60px 120px) + two black ellipses for the footer pattern band", "usedIn": ["awards", "stripe-band"] },
+    { "name": "css-product", "css": "cream jar body (border 2px #000, radius 20px) with a black label frame + Anton name; black carton (square, radius 0) with cream label; red knob circle on award jars", "usedIn": ["products", "awards"] },
+    { "name": "reveal", "css": ".reveal { opacity: 0; transform: translateY(25px); transition: opacity .5s cubic-bezier(.3,1,.3,1), transform .5s cubic-bezier(.3,1,.3,1) } .reveal.in { opacity: 1; transform: none }", "usedIn": ["products", "pick", "reviews", "press", "awards", "story", "footer"] },
+    { "name": "zoom-fade", "css": ".zoom { opacity: 0; transform: scale(1.3); transition: opacity .5s cubic-bezier(.3,1,.3,1), transform .5s cubic-bezier(.3,1,.3,1) } .zoom.in { opacity: 1; transform: scale(1) }", "usedIn": ["story image"] }
+  ],
+  "patterns": [
+    { "rule": "只有三种颜色:黑 #000000、米白 #fff8e7、正红 #c00121;灰度只用黑或米白的透明度(60% / 80% / 8%)", "evidence": ["all sections"] },
+    { "rule": "所有标题都是 Anton 400 大写、字距 -0.04em;正文、按钮、评论全部 Inter;按钮 800、评论标题 700", "evidence": ["hero", "bands", "pick", "awards", "footer"] },
+    { "rule": "卡片和图片容器统一 20px 圆角,按钮统一 24px 胶囊;评论卡 8px;没有任何 box-shadow", "evidence": ["products", "pick", "awards", "story", "reviews"] },
+    { "rule": "区块交替黑 / 米白 / 红三种满宽底色,相邻区块之间没有分隔线,靠底色切换分段", "evidence": ["hero→red marquee→black products→red band→black pick→cream reviews→red band→cream press→black awards"] },
+    { "rule": "满宽口号条反复出现(顶部米白、首屏下方红、中段两条红),文字 28–60px 居中或走马灯", "evidence": ["announcement", "red-marquee", "band-1", "band-2"] },
+    { "rule": "滚动揭示统一 opacity 0 → 1 + translateY 25px → 0,0.5s cubic-bezier(.3,1,.3,1);首屏不做入场动画", "evidence": ["scroll-probe: 7 组,全部 from opacity .01 / translateY 25"] },
+    { "rule": "内容左右内边距 50px(手机 15px),内容最宽 1340px;首屏图、口号条、条纹带满宽到边", "evidence": ["nav", "products", "pick", "awards", "story", "footer"] }
+  ],
+  "principles": [
+    { "trigger": "品牌要有主角感", "decision": "只用正红做强调,其余全是黑和米白", "reason": "红只出现在按钮、口号条和标签字,面积小但每屏都有", "evidence": "accentColors 只有 #c00121 和 #000000", "restraint": true },
+    { "trigger": "卡片需要层次", "decision": "靠底色反差(米白卡在黑底上、黑卡在米白底上),不用阴影也不用描边", "reason": "高反差配色下阴影看不见", "evidence": "shadows: [] 全站 0 处;评论卡只有 1px 8% 黑描边", "restraint": true },
+    { "trigger": "标题要有海报感", "decision": "窄粗体 Anton 大写 + 负字距,字号最大 60px,不用渐变字、不用描边字、不用发光", "reason": "窄字本身就够响,再加装饰会吵", "evidence": "h2 60px/-2.4px;gradients 只有 to right 同色的无效渐变", "restraint": true },
+    { "trigger": "节奏要有起伏", "decision": "每两个内容区块之间插一条 80–140px 的满宽口号条 / 走马灯", "reason": "口号条把长页面切成短段,也反复念品牌态度", "evidence": "sections 2 / 5 / 8 / 9 / 12 都是满宽条", "restraint": false }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": { "initial": { "opacity": 0, "y": 25 }, "transition": { "duration": 0.5, "ease": [0.3, 1, 0.3, 1] }, "once": true, "appliesTo": ["products", "pick", "reviews", "press", "awards", "story", "footer"], "note": "原站 7 组,全部 opacity .01 + translateY(25px)" },
+    "hover": { "primaryButton": "none captured (transition colors 0.3s present)", "secondaryButton": "none captured", "card": "review cards: transition transform .2s, box-shadow .2s, no captured change", "navLink": "transition all, no captured change" },
+    "sticky": ["header wrapper 84px top 0"],
+    "marquee": { "announcement": "scrolling-left 20s linear infinite", "red": "scrolling-left 20s linear infinite", "press": "scrolling-left 30s linear infinite" },
+    "zoomFade": { "appliesTo": "story image", "from": "opacity 0, scale 1.3", "to": "opacity 1, scale 1", "transition": "0.5s cubic-bezier(.3,1,.3,1)" },
+    "pointer": "none (interaction-probe 的 parallax 条目全是走马灯自身位移造成的误报;document 上的 mousemove 没有可见效果)",
+    "smoothScroll": null,
+    "clipReveals": [],
+    "parallax": false
+  },
+  "sections": [
+    { "index": 0, "role": "announcement+nav", "name": "Announcement bar + sticky header", "height": 56, "navHeight": 84, "layout": "bar: marquee 28px Anton cream on black; header: grid [1fr_auto_1fr], px-[50px], h-[84px], cream bg", "elements": [ { "kind": "marquee", "copy": "REST ROOTED IN SCENT, SOUND & SLOWNESS." }, { "kind": "logo", "copy": "NOON RITUAL", "h1": true }, { "kind": "links", "items": ["Shop", "About", "The Studio", "Journal", "Account", "Search"] }, { "kind": "icons", "items": ["Search", "User", "ShoppingBag"] }, { "kind": "lang-switch" } ], "motion": { "enter": false, "scrollReveal": false, "hover": "nav links: color → #c00121 150ms" }, "mobile": "menu button left, logo center 30px, icons right; links hidden" },
+    { "index": 1, "role": "hero", "name": "Hero", "height": 650, "layout": "full-bleed photo 2.22:1, text bottom-left px-[50px] pb-[50px]", "elements": [ { "kind": "image", "ratio": "2.22:1", "slot": "hero" }, { "kind": "h2", "copy": "SMALL RITUALS FOR THE DAYS THAT ASK TOO MUCH OF YOU.", "size": "60px", "color": "#fff8e7" }, { "kind": "button", "copy": "Start your ritual", "style": "primary" } ], "motion": { "enter": false, "scrollReveal": false, "hover": "button transition-colors" }, "mobile": "height 340 (image 1.15:1), h2 48px" },
+    { "index": 2, "role": "red-marquee", "name": "Red slogan marquee", "height": 82, "layout": "flex, 2 track copies, bg #c00121", "elements": [ { "kind": "marquee", "copy": "THIS IS NOT A WELLNESS BRAND.", "badge": "NOON RITUAL wordmark in black Anton between repeats" } ], "motion": { "marquee": "20s" }, "mobile": "height 102" },
+    { "index": "2b", "role": "tabs-row", "name": "Collection tabs (not a measured section, <80px)", "height": 62, "elements": [ { "kind": "tabs", "items": ["Rest by flame", "Rest by steam", "Rest by hand"], "active": 0, "inactiveColor": "rgba(255,248,231,0.33)" }, { "kind": "link", "copy": "Shop all", "underline": true } ] },
+    { "index": 3, "role": "pricing (product grid)", "name": "Product grid", "height": 775, "layout": "grid grid-cols-2 gap-[10px], px-[50px], bg black; cards cream rounded-[20px] h-[775px]", "elements": [ { "kind": "product", "name": "Slow Sunday", "price": "$42.00", "render": "css carton + jar" }, { "kind": "product", "name": "Loud Quiet", "price": "$42.00", "render": "css carton + jar" }, { "kind": "h3", "size": "17.92px/700 Anton" }, { "kind": "buttons", "count": 4, "note": "quick-add pill per card + card link" } ], "motion": { "scrollReveal": true }, "mobile": "flex row 3 equal cards (2 products + 'View all' card), horizontal scroll, height 430" },
+    { "index": 4, "role": "spacer", "name": "Black spacer", "height": 100, "mobile": 132 },
+    { "index": 5, "role": "red-band", "name": "Red slogan band", "height": 120, "layout": "py-[30px], centered h2 60px cream", "elements": [ { "kind": "text", "copy": "THIS IS DOWNTIME, TURNED ALL THE WAY UP." } ], "motion": { "scrollReveal": false }, "mobile": "height 294, 48px wraps" },
+    { "index": 6, "role": "faq (pick accordion)", "name": "Choose your pause", "height": 601, "layout": "grid lg:grid-cols-[1fr_440px_1fr] gap-[60px], px-[50px] pt-[60px] pb-[100px], bg black; mobile grid-cols-2 with col-span-2 children", "elements": [ { "kind": "h2", "copy": "CHOOSE YOUR PAUSE", "size": "60px" }, { "kind": "p", "copy": "There is more than one way to come down from a day. Pick the ritual that fits the room you are in, or the one you wish you were in." }, { "kind": "button", "copy": "Browse the rituals", "style": "primary" }, { "kind": "image", "ratio": "1:1", "slot": "pick", "radius": "20px" }, { "kind": "accordion", "items": [ ["By flame", "Flame", "Strike a match. Let the room change before you do."], ["By steam", "Coffee", "A cup that takes ten minutes to drink, on purpose."], ["By hand", "Hand", "Oils and balms for the parts of you that carry the day."] ], "open": 0, "openStyle": "bg #fff8e7 text black rounded-[20px] p-6", "closedStyle": "transparent, cream text, px-6 py-5", "titleSize": "18px Anton" } ], "motion": { "scrollReveal": true, "hover": "accordion title color → #c00121" }, "mobile": "stack, height 734" },
+    { "index": 7, "role": "features (review rail)", "name": "Reviews", "height": 499, "layout": "bg cream; centered heading + rating; flex row 16 cards w-[275px] gap-[16px] overflow hidden, prev/next chevrons", "elements": [ { "kind": "heading", "copy": "QUIET PRAISE", "style": "Inter 24px 700 uppercase, not a heading tag" }, { "kind": "rating", "copy": "4.9 ★ | 128 reviews" }, { "kind": "cards", "count": 16, "style": "bg black text cream rounded-[8px] border border-black/8 px-4 py-6 text-center; 5 red stars; title Inter 18px 700; body 16px; name 700; 'Review for …' 13px" }, { "kind": "caption", "copy": "Collected in-store and online" } ], "motion": { "scrollReveal": true, "hover": "card transition transform .2s (no change)" }, "mobile": "same height; rating line 2 equal columns" },
+    { "index": 8, "role": "red-band", "name": "Featured-in band", "height": 132, "layout": "py-[30px] centered h2 60px", "elements": [ { "kind": "text", "copy": "FEATURED IN" } ], "motion": { "scrollReveal": false }, "mobile": "height 94" },
+    { "index": 9, "role": "press-marquee", "name": "Press wordmark marquee", "height": 140, "layout": "flex 3 track copies (2 on mobile), bg cream, items 8 fictional wordmarks ~180px apart", "elements": [ { "kind": "wordmarks", "items": ["The Hush", "VELLUM", "Night Shift", "PARLOR", "Dusk & Dawn", "STILL LIFE", "Candlewick Quarterly", "Small Hours"] } ], "motion": { "marquee": "30s", "scrollReveal": true }, "mobile": "height 110" },
+    { "index": 10, "role": "features (awards)", "name": "Accolades", "height": 632, "layout": "bg black, px-[50px], text-center; h2 60px; grid grid-cols-4 gap-[20px]; tiles aspect 0.8:1 rounded-[20px] striped with css jar; h3 28px Anton captions", "elements": [ { "kind": "h2", "copy": "ACCOLADES" }, { "kind": "tiles", "items": ["3 Packaging Design Awards", "Best Of The Shelf 2025", "Editors' Pick For Scent", "2 Indie Maker Awards"], "pattern": ["horizontal stripes", "horizontal stripes", "horizontal stripes", "diagonal stripes 45deg"] } ], "motion": { "scrollReveal": true }, "mobile": "grid-cols-[repeat(4,42%)] horizontal scroll, height 375, h3 22.4px" },
+    { "index": 11, "role": "content (story)", "name": "Story panel", "height": 750, "layout": "bg black py-[100px] px-[50px]; wrapper rounded-[20px] overflow-hidden grid md:grid-cols-2; left red panel p-20, right photo 1.22:1", "elements": [ { "kind": "eyebrow", "copy": "OUR WHY", "style": "Inter 16px uppercase cream" }, { "kind": "h2", "copy": "WHY NOON?", "size": "48px" }, { "kind": "p", "copy": "NOON RITUAL BEGAN WITH A BURNOUT—AND A QUESTION ABOUT WHAT THE RUSH IS REALLY COSTING US.", "style": "Inter 16px uppercase" }, { "kind": "button", "copy": "Read our story", "style": "secondary (black)" }, { "kind": "image", "ratio": "1.22:1", "slot": "story", "motion": "zoom-fade on reveal" } ], "motion": { "scrollReveal": true }, "mobile": "stack, height 746" },
+    { "index": 12, "role": "stripe-band", "name": "Vertical stripe pattern", "height": 323, "layout": "full-bleed; repeating vertical 60px cream / black bars; two black ellipses (top-left wedge, bottom-right sweep) cut into the stripes", "motion": { "scrollReveal": true }, "mobile": "height 88" },
+    { "index": 13, "role": "footer", "name": "Footer", "height": 526, "layout": "bg black pt-[78px] pb-[70px] px-[50px]; md:flex with unequal columns (465 / 343 / 260); mobile grid-cols-3 with col-span-3 children", "elements": [ { "kind": "h3", "copy": "JOIN THE SLOW LIST:", "size": "40px" }, { "kind": "p", "copy": "TAKE 10% OFF YOUR FIRST ORDER WHEN YOU SIGN UP FOR SLOW MAIL." }, { "kind": "input", "placeholder": "Email", "style": "red pill h-12 with ChevronRight button" }, { "kind": "p", "copy": "By signing up you agree to our Terms & Privacy Policy." }, { "kind": "h3", "copy": "ABOUT" }, { "kind": "p", "copy": "REST ROOTED IN SCENT, SOUND & SLOWNESS." }, { "kind": "link", "copy": "Learn more", "underline": true }, { "kind": "h3", "copy": "QUICK LINKS" }, { "kind": "links", "items": ["About", "FAQ", "Contact", "Shipping", "Terms of Service", "Privacy Policy"] }, { "kind": "icons", "items": ["Facebook", "Twitter", "Instagram", "Youtube", "Music2"] }, { "kind": "copyright", "copy": "© 2026 Noon Ritual." } ], "motion": { "scrollReveal": true, "hover": "links: color → #c00121" }, "mobile": "stack, height 541, h3 32px" }
+  ],
+  "assets": [
+    { "slot": "hero", "ratio": "2.22:1", "source": "picsum", "url": "https://picsum.photos/id/1060/1440/650", "credit": "Photo by Karl Fredrickson on Unsplash (via Lorem Picsum) — https://unsplash.com/photos/TYIzeCiZ_60", "mood": "dark café counter, kettle pouring into a glass brewer, steam — moody still life, no readable text (id 225 was dropped: a brand mark is legible on the teapot)" },
+    { "slot": "pick", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/835/880/880", "credit": "Photo by Olenka Kotyk on Unsplash (via Lorem Picsum) — https://unsplash.com/photos/eqsEZNCm4-c", "mood": "dark table, daffodils, lemon slices, bowl of biscuits — flat-lay ritual table" },
+    { "slot": "story", "ratio": "1.22:1", "source": "picsum", "url": "https://picsum.photos/id/823/1340/1100", "credit": "Photo by Benjamin Combs on Unsplash (via Lorem Picsum) — https://unsplash.com/photos/hiAdjnXZxl8", "mood": "person in a red beanie holding a film camera against dark pines — red accent matches the palette" },
+    { "slot": "products", "source": "css", "note": "cream jar + black carton drawn with CSS; no product photos" },
+    { "slot": "awards", "source": "css", "note": "stripe gradients + css jar with red knob" },
+    { "slot": "press logos", "source": "text", "note": "8 fictional publication wordmarks set in Anton / Inter" },
+    { "slot": "stripe band", "source": "css", "note": "repeating-linear-gradient + black ellipses" }
+  ],
+  "responsive": { "nav": "below md: Menu button left, logo centered (h1 32px), 3 icon links right; EN / 中文 switch stays visible", "grids": "products 2 → 3-card horizontal rail; pick 3 cols → 1; awards 4 cols → 4 × 42% horizontal scroll; story 2 → 1; footer flex → stack", "h2": "60px → 48px; story 48 → 38.4; footer h3 40 → 32; award h3 28 → 22.4" },
+  "substitutions": [
+    { "what": "font", "original": "Anton + Inter", "replacement": "Anton + Inter (same, Google Fonts); Chinese Noto Sans SC 900 (headings) + Noto Sans SC 400 / 700 (body)" },
+    { "what": "product photos / renders", "replacement": "CSS carton + jar (cream body, black label frame, Anton name)" },
+    { "what": "award product photos", "replacement": "CSS stripes + CSS jar with red knob" },
+    { "what": "press logos", "replacement": "fictional wordmarks as text" },
+    { "what": "hero / candle / person photos", "replacement": "Lorem Picsum ids 1060 / 835 / 823" },
+    { "what": "stripe pattern image", "replacement": "CSS repeating-linear-gradient + ellipses" },
+    { "what": "subscribe popup, accessibility widget, cart drawer", "replacement": "not built" }
+  ]
+}

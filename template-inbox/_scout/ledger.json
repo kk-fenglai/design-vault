@@ -1,0 +1,221 @@
+[
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "httpster",
+    "url": "https://capital.xyz/",
+    "domain": "capital.xyz",
+    "dir": "template-inbox/capital.xyz-20261103",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Keel · Dark Business Banking Landing Page",
+    "titleZh": "Keel · 暗色企业银行账户落地页",
+    "score": 94,
+    "mode": "--map(首屏换真实视频后重打)",
+    "status": "未达标",
+    "warns": [
+      "区块 #4(四步讲解)卡片数 0 vs 4:原站是产品演示 video,本模板按要求用 CSS 仿制界面,里面的卡片被脚本计成卡片(判定假象,未改结构凑分)",
+      "区块 #5(wherever)卡片数 0 vs 2:同上,手机框 + Balance 子面板被计成卡片",
+      "手机端导航折叠 1 个链接 vs 菜单按钮:原站汉堡是无 aria-label 的 div 脚本认不出,本模板用真正的 button(判定假象)"
+    ],
+    "substitutions": [
+      "字体 Muoto → Inter 300/400/500;GT America Mono → JetBrains Mono;中文 Noto Sans SC 300/400/500",
+      "首屏平板 / 手机框 → Mixkit 9035 真实视频(用户要求);四步面板 / wherever 的产品演示 → CSS/HTML 仿制界面",
+      "三段创始人竖版视频 → Mixkit 4801 / 13218 / 4813(720p,各 <6MB,object-cover 裁 0.69:1)",
+      "客户 logo 墙 → 5 个虚构 wordmark;App Store 徽章 → 黑色 Get the iOS app 按钮",
+      "原站汉堡 div → 可访问的 button;dock 固定底部、手机端隐藏改右下角胶囊"
+    ],
+    "notes": "76/79 项通过,3 条脚本假象 WARN;i18n 全通过;2026-11-03 首屏仿制界面 → Mixkit 9035 真实视频,重打 94(--map),i18n 全过",
+    "taste": {
+      "total": 57,
+      "scores": {
+        "A": 11,
+        "B": 9,
+        "C": 10,
+        "D": 15,
+        "E": 12
+      },
+      "note": "标准深色 SaaS,靠产品视频"
+    }
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "httpster",
+    "url": "https://menudurable.ca/",
+    "domain": "menudurable.ca",
+    "dir": "template-inbox/menudurable.ca-20261103",
+    "scope": "site",
+    "category": "教育",
+    "title": "Cook Forward · Geometric Education Guide Landing Page",
+    "titleZh": "Cook Forward · 几何色块教育指南落地页",
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "字体 Basier Circle → Plus Jakarta Sans 400/500/700 + 中文 Noto Sans SC 400/500/700",
+      "首屏与数据块的几何插画 → 自己写的 CSS 形状(同色板同布局,鼠标视差 + 倾斜用 pointermove + rAF 重写)",
+      "logo / 合作方 logo / 章节图标 / 圆形文字徽章 → 自绘内联 SVG",
+      "语言链接 Fr → EN / 中文 切换",
+      "文案全部重写为虚构校园餐饮低浪费指南(Cook Forward / Acre Lab),未用任何图片或视频"
+    ],
+    "notes": "100/100(58/58,无 WARN),i18n 全通过,人工检查已做",
+    "taste": {
+      "total": 68,
+      "scores": {
+        "A": 14,
+        "B": 11,
+        "C": 13,
+        "D": 15,
+        "E": 15
+      },
+      "note": "色块有记忆点,版式标准"
+    }
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "dark.design",
+    "url": "https://rig.ai/",
+    "domain": "rig.ai",
+    "dir": "template-inbox/rig.ai-20261103",
+    "scope": "site",
+    "category": "AI",
+    "title": "Lanternloop · Scanline Terminal AI Security Landing Page",
+    "titleZh": "Lanternloop · 扫描线终端风 AI 安全落地页",
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 16,
+        "C": 13,
+        "D": 14,
+        "E": 12
+      },
+      "note": "钉屏 + 蓝色;内容区常规"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "字体 Chalet → Plus Jakarta Sans 700(中文 Noto Sans SC);Instrument Sans、Chivo Mono 保留;像素字 logo → 自绘 SVG 标记",
+      "产品界面 / 图表 → 自写内联 SVG / CSS 仿制,无照片无视频",
+      "技术栈品牌 logo 墙 → lucide 图标 + 虚构名称",
+      "文案重写为虚构产品 Lanternloop(品牌名从 Keel 改来,避免和 capital.xyz 模板重名)"
+    ],
+    "notes": "初筛报的钉屏在正式采集里不存在,按普通区块做;100/100(86/86),i18n 全过"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "csswinner",
+    "url": "https://dirtyvine.com/",
+    "domain": "dirtyvine.com",
+    "dir": "template-inbox/dirtyvine.com-20261103",
+    "scope": "site",
+    "category": "餐饮",
+    "title": "Fernglass · Cream & Forest-Green Natural Wine Club Site",
+    "titleZh": "Fernglass · 米白深绿自然酒俱乐部官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 15,
+        "B": 15,
+        "C": 15,
+        "D": 16,
+        "E": 16
+      },
+      "note": "衬线展示字 + 绿/米色板;插画可 CSS 重画"
+    },
+    "score": 85,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "导航高度 / 定位 / 区块 #0 高度:原站 <header> 把整页包在里面(5374px absolute),模板是 80px sticky 顶栏(判定假象)",
+      "secondary 按钮圆角 8px vs 100%:原站第二组按钮页面上找不到,模板用截图里的椭圆描边",
+      "手机导航折叠:原站汉堡是 <span>,模板用真正的 button(可访问性)",
+      "手机 7 条列数:原站手机端第 0 块仍是 header 包裹层,整体错位一格;--mobile-map 核对 9 个列数全部一致(整体 94,不作报分)"
+    ],
+    "substitutions": [
+      "swear-display → Fraunces 500;swear-text → Newsreader 500/600;DM Mono 同名;中文 LXGW WenKai",
+      "视频 → Mixkit 8292 vineyard drone 720p + 绿色 multiply 遮罩",
+      "酒瓶照片 / blob / 植物·酒瓶·鸟形插画 / 星芒 logo → 自写 SVG",
+      "照片 → Picsum ×10(README 署名)",
+      "年龄弹窗 → role=dialog 组件"
+    ],
+    "notes": "不是钉屏站(只有 80px sticky 顶栏);连续三轮停在 85;i18n 全过;用 --mobile-map 核对为 94"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "httpster(style)",
+    "url": "https://gass.zone/",
+    "domain": "gass.zone",
+    "dir": "template-inbox/gass.zone-20261103",
+    "scope": "site",
+    "category": "其他",
+    "title": "Sotto Records · Marquee Release Board Label Site",
+    "titleZh": "Sotto Records · 走马灯发行榜厂牌站",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 14,
+        "E": 16
+      },
+      "note": "红绿撞色 + 巨型展示字 + 光栅图案 + 走马灯行"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Neue Haas Grotesk Display → Inter;中文 Noto Sans SC",
+      "Millionaire 花体字标 → Instrument Serif 斜体 SVG",
+      "徽章变形字 → Instrument Serif 斜体 / Anton + scaleX",
+      "光栅圆图片 → CSS 条纹 + radial mask;香烟照片 → CSS 渐变面板 + 胶囊;棋盘格 → repeating-conic-gradient",
+      "走马灯按轨道宽现算时长,悬停暂停"
+    ],
+    "notes": "100/100(82/82),i18n 全过,无图片素材"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 2,
+    "source": "httpster(style)",
+    "url": "https://deonlibra.com/",
+    "domain": "deonlibra.com",
+    "dir": "template-inbox/deonlibra.com-20261103",
+    "scope": "site",
+    "category": "电商",
+    "title": "Noon Ritual · Red & Cream Candle Shop",
+    "titleZh": "Noon Ritual · 红米白香氛蜡烛商店",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 16,
+        "B": 15,
+        "C": 16,
+        "D": 15,
+        "E": 14
+      },
+      "note": "红黑米三色、条纹图案、粗体"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Anton + Inter 同款;中文 Noto Sans SC 900/400/700",
+      "字标图片 → 自绘 SVG + Anton 文字",
+      "产品照片 → CSS 纸盒 + 蜡烛罐;获奖格 / 条纹底图 → CSS 条纹 + 罐子",
+      "媒体 logo 墙 → 虚构刊物字标",
+      "照片 → Picsum 1060 / 835 / 823",
+      "评论组件 → 自写横向滑轨;订阅弹窗、无障碍浮标不做"
+    ],
+    "notes": "100/100(100 项无 WARN),i18n 全过"
+  }
+]

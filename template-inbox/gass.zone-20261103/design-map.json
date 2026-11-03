@@ -1,0 +1,146 @@
+{
+  "source": { "url": "见 README 来源行", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Sotto Records · Marquee Release Board Label Site",
+    "scope": "site",
+    "category": "其他",
+    "tags": ["Red & forest green", "Full-bleed marquee rows", "Oversized uppercase type", "Script wordmark", "Op-art pattern", "Checkerboard bands", "Bilingual EN/ZH"],
+    "description": "Single-page record-label site: script wordmark on a red panel next to a CSS op-art circle, a lilac link strip with checkerboard band, then eleven full-width 135px uppercase marquee rows alternating forest green and red with peach LINK / RELEASE badges, and a powder-blue footer.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#00220b",
+      "red": "#ff0000",
+      "powder": "#afcdda",
+      "lilac": "#d2bad8",
+      "peach": "#ffbb90",
+      "orange": "#ff5500",
+      "white": "#ffffff",
+      "black": "#000000",
+      "text": "#00220b",
+      "textOnGreen": "#afcdda",
+      "note": "Four big fields: red / forest green / lilac / powder blue. Peach only on badges, orange + white only on the small object panel, black only on badge borders."
+    },
+    "fonts": {
+      "sans": { "original": "Neue Haas Grotesk Display (Adobe Fonts)", "replacement": "Inter", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap", "reason": "商业字体;映射表 Helvetica Now 一行 → Inter" },
+      "script": { "original": "Millionaire (手绘花体字标,SVG path)", "replacement": "Instrument Serif italic", "reason": "Google Fonts 里气质最接近的高对比花体 / 斜体衬线;字标用文字排,不复制 SVG 路径" },
+      "display": { "original": "hwt-bulletin / Koobz / Perfetto (走马灯徽章里的变形 LINK / RELEASE 字)", "replacement": "Anton + CSS transform(scaleX / skewX)", "reason": "木活字式粗展示字;Anton 为 Google Fonts 里最接近的窄粗体,变形用 transform 做" },
+      "zh": { "heading": "Noto Sans SC 400 / 600 / 700", "body": "Noto Sans SC 400 / 600", "reason": "粗体展示 / 海报式大写字 → 映射表第三行;走马灯英文 400 → 中文 400,标签 600 → 600,字标保持英文" }
+    },
+    "type": {
+      "marquee": { "size": "135px (15vh at 900; 10vh below lg)", "weight": "400", "lineHeight": "0.9", "letterSpacing": "-0.05em", "transform": "uppercase", "tw": "text-[10vh] lg:text-[15vh] font-normal uppercase leading-[0.9] tracking-[-0.05em]" },
+      "tagline": { "size": "46.7px", "weight": "600", "lineHeight": "1", "letterSpacing": "-0.03em", "tw": "text-[46.7px] font-semibold leading-none tracking-[-0.03em] uppercase lg:normal-case" },
+      "footerEmail": { "size": "66px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.05em", "tw": "text-[34px] md:text-[66px] uppercase leading-none tracking-[-0.05em]" },
+      "small": { "size": "11.6px", "weight": "600", "lineHeight": "1.1", "letterSpacing": "normal", "tw": "text-[11.6px] font-semibold leading-[1.1]" },
+      "badge": { "size": "134px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.07em", "tw": "text-[10vh] lg:text-[15vh] leading-none" },
+      "mobileButton": { "size": "16px", "weight": "600", "height": "51px", "tw": "h-[51px] rounded-full border border-[#00220b] bg-[#afcdda] text-base font-semibold" }
+    },
+    "layout": { "containerMaxWidth": "none", "tw": "w-full", "paddingX": "0", "sectionPaddingY": "0", "note": "No container: every block is full-bleed, edge to edge; blocks touch with 1px borders" },
+    "radius": { "badge": "32px 32px 0 0 (12px 12px 0 0 below lg)", "pill": "9999px" },
+    "shadow": {},
+    "buttons": { "pill": { "tw": "h-[51px] rounded-full border border-[#00220b] bg-[#afcdda] px-4 text-base font-semibold text-[#00220b]" } }
+  },
+  "effects": [
+    { "name": "marquee", "css": "@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-100%) } } .marquee-track { animation: marquee var(--marquee-dur, 14s) linear infinite; } .marquee-row:hover .marquee-track { animation-play-state: paused; }", "usedIn": ["rows"] },
+    { "name": "checker", "css": ".checker { background: repeating-conic-gradient(#00220b 0 25%, #afcdda 0 50%) 0 0 / 12px 12px; }", "usedIn": ["nav", "footer"] },
+    { "name": "op-art circle", "css": ".opart { background: #00220b } .opart::before (stripes outside circle) .opart::after (phase-shifted stripes inside circle via radial mask)", "usedIn": ["header"] },
+    { "name": "badge-link", "css": ".badge-link { font-family: Instrument Serif; font-style: italic; transform: skewX(-12deg) scaleY(1.15) }", "usedIn": ["rows"] },
+    { "name": "badge-release", "css": ".badge-release { font-family: Anton; transform: scaleX(1.25) }", "usedIn": ["rows"] }
+  ],
+  "patterns": [
+    { "rule": "全站没有容器:每一块都是满宽、顶到边,区块之间只用 1px 实线分隔(#afcdda 或 #00220b)", "evidence": ["header", "nav", "rows", "footer"] },
+    { "rule": "大字只有一种:Inter 400 大写、行高 0.9、字距 −0.05em,字号按视口高度(15vh / 10vh)走", "evidence": ["rows", "footer email"] },
+    { "rule": "小字只有一种:11.6px / 600 大写;出现在导航链接、行标签、页脚说明", "evidence": ["nav", "rows", "footer"] },
+    { "rule": "走马灯行红 / 绿交替:绿底配粉蓝字 #afcdda,红底配墨绿字 #00220b,每行 150px,文字 + 徽章两份内容首尾相接循环", "evidence": ["rows 1–11"] },
+    { "rule": "徽章只有一种形态:桃色 #ffbb90 底、1px 黑描边、只圆上面两角 32px,内放展示字", "evidence": ["rows"] },
+    { "rule": "棋盘格带状装饰(#00220b / #afcdda 12px 方格)只用在导航条和页脚顶部", "evidence": ["nav", "footer"] },
+    { "rule": "没有阴影、没有圆角卡片、没有渐变(除小物件面板的白→黑背景)", "evidence": ["all"] },
+    { "rule": "没有滚动揭示动画:唯一的运动是走马灯 linear 无限循环,悬停暂停并把行边框变成墨绿", "evidence": ["scroll-probe: reveals 1 (marquee 本身), marquee 22"] }
+  ],
+  "principles": [
+    { "trigger": "一页要放十几条发行 / 链接", "decision": "每条一行满宽走马灯,不做卡片网格", "reason": "大字横向滚动让标题本身成为画面,信息密度靠行数不靠缩小字号", "evidence": "11 行 × 150px,占页面 70% 高度", "restraint": false },
+    { "trigger": "红绿强对比容易脏", "decision": "每种底色只配一种字色(绿 → 粉蓝,红 → 墨绿),徽章一律桃色", "reason": "两组固定配对让交替行有节奏而不是杂色", "evidence": "文字色只有 #afcdda / #00220b / #000000 三种", "restraint": true },
+    { "trigger": "需要层次", "decision": "只用 1px 实线和整块底色,不用阴影、圆角卡片、模糊", "reason": "海报式平面,立体感会破坏纸感", "evidence": "全站 0 处 box-shadow、0 处 backdrop-filter", "restraint": true },
+    { "trigger": "需要动态", "decision": "只有走马灯 linear 循环,没有入场 / 滚动揭示 / 视差", "reason": "页面一直在动,再加动画就乱", "evidence": "scroll-probe reveals 仅走马灯自身;interactions 无库、无指针效果", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "row": "border-bottom color → #00220b, cursor pointer, marquee animation-play-state paused",
+      "navLink": "none captured",
+      "pill": "none captured"
+    },
+    "sticky": ["nav strip (78px, top 0)"],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": { "keyframes": "translateX(0) → translateX(-100%)", "duration": "9.7s–20s linear infinite, two identical copies side by side, duration ∝ content width (constant speed ≈ 160px/s)", "pauseOnHover": true },
+    "parallax": false,
+    "note": "interactions.json 报的 magnetic pull 是走马灯移动造成的误报,原站没有磁吸"
+  },
+  "sections": [
+    { "role": "header", "name": "Wordmark header", "height": 528, "layout": "flex: left 50% (red wordmark panel 447px + tagline box 80px), right: op-art panel 600px + object panel 120px; border-r between halves", "background": "page #00220b",
+      "elements": [
+        { "kind": "wordmark", "copy": "Sotto", "tw": "Instrument Serif italic as SVG text filling 720×447 red panel p-4, fill #00220b" },
+        { "kind": "tagline", "copy": "small loud record label", "tw": "border-t border-[#00220b] p-4 h-20 flex items-center justify-center text-[46.7px] font-semibold tracking-[-0.03em] text-[#d2bad8] uppercase lg:normal-case" },
+        { "kind": "pattern", "placeholder": "CSS op-art: horizontal 6px/12px stripes #efc9e3 on #00220b, inner circle (r 38%) phase-shifted by 6px, mix-blend-mode difference", "ratio": "600:528" },
+        { "kind": "object", "placeholder": "panel linear-gradient(#ffffff, #000000) 120px wide with a vertical capsule 26×330: top 68% #ffffff, bottom 32% #ff5500, 1px #00220b border", "ratio": "120:528" }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "none" } },
+    { "role": "nav", "name": "Link strip", "height": 78, "layout": "sticky top-0 flex h-[78px]: lilac block (logo mark 100px + two 11.6px link columns) + checker band flex-1 + EN/中文 pill group at right", "background": "#d2bad8 + checker",
+      "elements": [
+        { "kind": "logo", "placeholder": "SVG 100×46 line-art: 2 horizontal lines, 1 vertical, 6 dots, stroke #00220b" },
+        { "kind": "links", "copy": ["Sotto Records", "Bandcamp", "YouTube", "Instagram", "Facebook", "Twitter", "Vimeo"], "tw": "text-[11.6px] font-semibold leading-[1.1] text-[#00220b] grid grid-cols-2 gap-x-4" },
+        { "kind": "lang", "copy": ["EN", "中文"], "tw": "pill group h-[32px] rounded-full border border-[#00220b] bg-[#afcdda] text-[11.6px] font-semibold" },
+        { "kind": "menu", "copy": "Menu", "tw": "lg:hidden h-[51px] w-full rounded-full border border-[#00220b] bg-[#afcdda] text-base font-semibold uppercase" }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "none" } },
+    { "role": "rows", "name": "Eleven marquee rows", "height": "150 each (11 rows)", "layout": "section relative h-[150px] border-b overflow-hidden; absolute label row (LINK | Artist — Title) top-0 text-[11.6px] font-semibold uppercase; marquee: flex, two copies of [badge + text]", "background": "alternating #00220b (text #afcdda, border #afcdda) and #ff0000 (text #00220b, border #00220b)",
+      "copy": [
+        ["LINK", "Mara Veil — Night Kiosk Residency"],
+        ["LINK", "Mara Veil — Radio Hour — Sundown Festival"],
+        ["RELEASE", "Lowtide — Tangle"],
+        ["LINK", "Lowtide — Harbour Press Review"],
+        ["LINK", "Lowtide — Static Garden Premiere"],
+        ["LINK", "Premiere: Lowtide's Hush"],
+        ["RELEASE", "Perrin Oak — Paper Bridge"],
+        ["RELEASE", "Soft Machinist — You Could"],
+        ["RELEASE", "Dreamline — Open Signal"],
+        ["RELEASE", "Blanca Starr — Keep Her Lease Her"],
+        ["RELEASE", "Soft Machinist — Technomance"]
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "border → #00220b, marquee paused", "marquee": true } },
+    { "role": "footer", "name": "Footer", "height": 93, "layout": "checker band 20px + flex row: email link (66px uppercase, pl-2) | border-l meta block (11.6px 600 uppercase, two lines, px-4 py-4)", "background": "#afcdda", "color": "#00220b",
+      "elements": [
+        { "kind": "link", "copy": "hello@sotto.rec", "tw": "text-[34px] md:text-[66px] uppercase leading-none tracking-[-0.05em]" },
+        { "kind": "small", "copy": "© 2026 Sotto Records. Design and development by Studio Pale. / Wordmark set in Instrument Serif, published by Indian Type Foundry.", "tw": "text-[11.6px] font-semibold uppercase leading-[1.1]" }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "none" } }
+  ],
+  "responsive": {
+    "nav": "below lg the link columns are replaced by a full-width MENU pill (51px) that toggles a lilac list of the seven links; EN/中文 group stays visible",
+    "header": "two columns kept below lg (wordmark 50% / pattern + object 50%), height ≈ 250; tagline uppercase 20px",
+    "rows": "row height 90px, text 10vh, badge radius 12px top corners, label stays",
+    "footer": "email 34px, meta 8px-ish two lines; still one row of two columns",
+    "pageHeight": "2395 desktop / 1431 mobile"
+  },
+  "assets": [
+    { "slot": "header op-art circle", "kind": "css", "source": "CSS repeating-linear-gradient + radial mask (自绘)" },
+    { "slot": "header object panel (原站香烟照片)", "kind": "css", "source": "CSS capsule on white→black gradient (自绘)" },
+    { "slot": "wordmark", "kind": "text", "source": "Instrument Serif italic SVG text (自排)" },
+    { "slot": "nav logo mark", "kind": "svg", "source": "inline line-art SVG (自绘)" },
+    { "slot": "checkerboard bands", "kind": "css", "source": "repeating-conic-gradient (自绘)" },
+    { "slot": "LINK / RELEASE badges", "kind": "text", "source": "Instrument Serif italic + skew / Anton + scaleX (自排)" }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "Neue Haas Grotesk Display", "replacement": "Inter 400 / 600" },
+    { "what": "wordmark", "original": "hand-drawn Millionaire script SVG", "replacement": "Instrument Serif italic text set as SVG <text>" },
+    { "what": "badge display type", "original": "hwt-bulletin / Koobz warped glyphs", "replacement": "Anton + scaleX(1.25); Instrument Serif italic + skewX(-12deg) scaleY(1.15)" },
+    { "what": "op-art raster image", "original": "pink striped circle image", "replacement": "CSS stripes + radial mask, mix-blend-mode difference" },
+    { "what": "cigarette photo", "original": "photo on white→black gradient", "replacement": "CSS capsule (white / orange) on the same gradient" },
+    { "what": "checker.svg", "original": "SVG tile", "replacement": "repeating-conic-gradient" },
+    { "what": "copy", "original": "label name, releases, artists", "replacement": "fictional Sotto Records and fictional artists / releases, EN + ZH" }
+  ]
+}

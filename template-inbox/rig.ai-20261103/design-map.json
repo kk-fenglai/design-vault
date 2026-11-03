@@ -1,0 +1,199 @@
+{
+  "source": { "url": "see README.md (来源)", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Lanternloop · Scanline Terminal AI Security Landing Page",
+    "titleZh": "Lanternloop · 扫描线终端风 AI 安全落地页",
+    "scope": "site",
+    "category": "AI",
+    "tags": ["Dark", "Electric blue hero", "Scanline overlay", "Chamfered buttons", "Mono labels", "CSS mock UI", "Bilingual EN/ZH"],
+    "tagsZh": ["深色", "电光蓝首屏", "扫描线叠层", "切角按钮", "等宽小标", "CSS 仿界面", "中英双语"],
+    "description": "AI agent security landing page in a terminal / CRT register: an electric-blue hero with a 112px headline and a news ticker, then ink-dark sections ruled by 1px hairlines — a 2×2 problem grid beside an animated funnel diagram, a CSS-built editor + agent-chat demo with step tabs, a static-vs-runtime comparison, a three-step accordion with a code-path map, benefits, setup steps with a stack icon row, a FAQ accordion, a wireframe-wave CTA and a near-black footer.",
+    "descriptionZh": "终端 / CRT 气质的 AI Agent 安全产品落地页：电光蓝首屏 + 112px 大标题 + 新闻走马灯，之后是墨黑底、1px 细线分格的内容区——动画漏斗图旁的 2×2 问题格、纯 CSS 仿制的编辑器 + Agent 对话演示（带步骤标签）、静态扫描 vs 运行时对比、三步手风琴 + 代码路径图、收益、三步接入 + 技术栈图标行、FAQ 手风琴、线框波浪 CTA 和近黑页脚。",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "ink": "#151e1d",
+      "blue": "#2981e0",
+      "paper": "#e0dcd1",
+      "paperDim": "rgba(224,220,209,0.75)",
+      "paperMuted": "rgba(240,237,230,0.4)",
+      "paperFaint": "rgba(240,237,230,0.25)",
+      "line": "rgba(224,220,209,0.18)",
+      "lineDim": "rgba(224,220,209,0.14)",
+      "panel": "#101214",
+      "panelAlt": "#15181b",
+      "footer": "#0a0a0a",
+      "amber": "#d6a24a",
+      "red": "#e5553a",
+      "green": "#7fe0a0"
+    },
+    "fonts": {
+      "display": { "original": "Chalet (commercial)", "replacement": "Plus Jakarta Sans 700", "reason": "几何感无衬线展示字,映射表「圆润几何」一行" },
+      "sans": { "original": "Instrument Sans", "replacement": "Instrument Sans", "reason": "本身在 Google Fonts" },
+      "mono": { "original": "Chivo Mono / Geist Pixel Square", "replacement": "Chivo Mono", "reason": "Chivo Mono 在 Google Fonts;像素字只用于原站 logo,不替换" },
+      "zh": { "heading": "Noto Sans SC 700", "body": "Noto Sans SC 400 / 500", "reason": "中性无衬线、科技 / 安全 SaaS → 映射表第二行;标题字重跟英文 700;中文大标题行高 1.3" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    },
+    "type": {
+      "h1": { "size": "112px", "weight": "700", "lineHeight": "0.88", "letterSpacing": "0", "family": "display", "tw": "font-display text-[112px] font-bold leading-[0.88]" },
+      "h2": { "size": "72px", "weight": "700", "lineHeight": "0.92", "letterSpacing": "-0.03em", "family": "display", "tw": "font-display text-[72px] font-bold leading-[0.92] tracking-[-0.03em]" },
+      "h2Small": { "size": "56px", "weight": "700", "lineHeight": "0.95", "letterSpacing": "-0.02em", "tw": "font-display text-[56px] font-bold leading-[0.95] tracking-[-0.02em]" },
+      "h2Cta": { "size": "112px", "tw": "font-display text-[112px] font-bold leading-[0.88]" },
+      "h3": { "size": "21.6px", "weight": "700", "lineHeight": "1.05", "letterSpacing": "-0.02em", "family": "display", "tw": "font-display text-[21.6px] font-bold leading-[1.05] tracking-[-0.02em]" },
+      "h3Large": { "size": "32px", "weight": "700", "lineHeight": "1.05", "tw": "font-display text-[32px] font-bold leading-[1.05] tracking-[-0.02em]" },
+      "body": { "size": "24px", "weight": "600", "lineHeight": "1.6", "family": "sans", "tw": "font-sans text-2xl font-semibold leading-[1.6]", "note": "首屏副标题" },
+      "bodyRegular": { "size": "16px", "weight": "400", "lineHeight": "1.6", "tw": "text-base leading-[1.6] text-paper/75" },
+      "small": { "size": "12px", "weight": "700", "lineHeight": "normal", "letterSpacing": "0.15em", "family": "mono", "tw": "font-mono text-xs font-bold uppercase tracking-[0.15em]" },
+      "button": { "size": "12px", "weight": "700", "letterSpacing": "0.05em", "family": "mono", "tw": "font-mono text-xs font-bold tracking-[0.05em]" },
+      "label": { "size": "10.4px", "weight": "400", "letterSpacing": "0.08em", "family": "mono", "tw": "font-mono text-[10.4px] uppercase tracking-[0.08em]" }
+    },
+    "layout": { "containerMaxWidth": "1200px", "tw": "max-w-[1200px]", "paddingX": "48px", "sectionPaddingY": "112px", "sectionGap": "128px between ruled blocks", "rails": "1px vertical hairlines at the container edges (x = 112 / 1312 at 1440) run through every dark section" },
+    "radius": { "card": "0px", "button": "0px (chamfered corners via clip-path, 14px)", "dot": "50%", "badge": "0px" },
+    "shadow": { "window": "0 24px 70px rgba(0,0,0,0.13)", "buttonHover": "4px 4px 0 #2981e0" },
+    "buttons": {
+      "tab": { "tw": "h-[41px] border-t-2 border-paper/15 bg-transparent font-mono text-[10.4px] uppercase tracking-[0.08em] text-paper/40 flex items-end justify-between pb-2 transition-colors", "active": "border-blue text-paper", "hover": "background rgba(41,129,224,0.08)", "count": 5 },
+      "dark": { "tw": "chamfer inline-flex h-[46px] items-center bg-ink px-8 font-mono text-xs font-bold tracking-[0.05em] text-paper", "hover": "box-shadow 4px 4px 0 #2981e0 + text-shadow glitch, 0.2s cubic-bezier(0.25,1,0.5,1)", "count": 2 },
+      "blueLarge": { "tw": "chamfer-lg inline-flex h-[89px] w-[498px] items-center justify-center bg-blue font-mono text-xl font-bold text-ink", "hover": "box-shadow 6px 6px 0 #e0dcd1" }
+    }
+  },
+  "effects": [
+    { "name": "scanlines", "css": "body::after { content:''; position:fixed; inset:0; z-index:60; pointer-events:none; background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.08) 2px 4px); }", "usedIn": ["whole page"] },
+    { "name": "chamfer", "css": ".chamfer { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); } .chamfer-lg { clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }", "usedIn": ["nav CTA", "hero CTA", "cta"] },
+    { "name": "rails", "css": ".ruled { position:relative } .ruled::before, .ruled::after { content:''; position:absolute; top:0; bottom:0; width:1px; background: rgba(224,220,209,0.14); } .ruled::before { left: max(0px, calc(50% - 600px)); } .ruled::after { right: max(0px, calc(50% - 600px)); }", "usedIn": ["problem", "intro", "difference", "how", "benefits", "setup", "faq", "cta"] },
+    { "name": "hairline grid", "css": "1px rgba(224,220,209,0.18) borders between cells; cells have no radius, no shadow, no background", "usedIn": ["problem", "benefits", "footer"] },
+    { "name": "label badge", "css": ".badge { display:inline-flex; align-items:center; gap:10px; height:32px; padding:0 14px; background:#0a0a0a; border:1px solid rgba(224,220,209,0.14); color:#2981e0; font: 700 12px/1 Chivo Mono; letter-spacing:.15em; text-transform:uppercase }", "usedIn": ["every dark section header"] },
+    { "name": "ticker", "css": "@keyframes ticker { to { transform: translateX(-50%) } } .ticker { animation: ticker 40s linear infinite }", "usedIn": ["hero"] },
+    { "name": "btn-glitch hover", "css": ".btn-dark { transition: all .2s cubic-bezier(.25,1,.5,1) } .btn-dark:hover { box-shadow: 4px 4px 0 #2981e0; text-shadow: -1px 0 rgba(43,79,255,.35), 1px 0 rgba(237,70,45,.35); animation: btn-glitch .3s ease-in-out } @keyframes btn-glitch { 20% { transform: translate(-1px, 1px) } 40% { transform: translate(1px,-1px) } 60% { transform: translate(-1px,0) } }", "usedIn": ["nav CTA", "hero CTA"] },
+    { "name": "wire wave", "css": "SVG of 12 horizontal sine paths + 24 vertical lines, stroke #2981e0 at 0.55 opacity, masked by radial-gradient(#151e1d 25%, transparent 60%) so the center is dark behind the headline; @keyframes wave-drift translates the group 0 → -80px over 14s linear infinite", "usedIn": ["cta"] },
+    { "name": "funnel diagram", "css": "SVG 360×360: corner brackets, PRs label at top, two slanted lines forming a funnel, 5 code-bracket tiles (24×24, stroke paper/60), a blue REVIEW bar, dashed red REWORK spine, SHIP chevron at bottom; @keyframes queue-build cycles tile opacity 0.3 → 1 over 12s", "usedIn": ["problem", "benefits"] },
+    { "name": "thinking dots", "css": "@keyframes thinking-dot { 0%,80%,100% { opacity:.25 } 40% { opacity:1 } } three 4px circles with delays 0 / .2s / .4s", "usedIn": ["intro demo"] },
+    { "name": "accordion", "css": ".acc-body { display:grid; grid-template-rows: 0fr; opacity:0; transition: grid-template-rows .4s ease, opacity .3s ease } .acc[aria-expanded=true] + .acc-body { grid-template-rows: 1fr; opacity:1 }", "usedIn": ["how steps", "faq"] }
+  ],
+  "patterns": [
+    { "rule": "全站只有一种强调色 #2981e0:首屏整块底色、小标签文字、激活标签的顶边、图表线条、最后的大按钮;其余全是墨黑与纸白", "evidence": ["hero", "every badge", "tabs", "diagrams", "cta"] },
+    { "rule": "所有标题 700 字重展示字、负字距(-0.02 ~ -0.03em)、行高 < 1;正文 Instrument Sans 400,纸白 75% 透明", "evidence": ["hero", "problem", "difference", "faq"] },
+    { "rule": "所有小标 / 按钮 / 编号用 Chivo Mono 大写 + 0.15em 字距,10.4–12px", "evidence": ["badges", "card labels", "tabs", "footer headings", "ticker"] },
+    { "rule": "卡片和面板没有圆角、没有底色、没有阴影:只有 1px 纸白 18% 的细线分格,整页像一张图纸", "evidence": ["problem grid", "benefits row", "setup columns", "footer"] },
+    { "rule": "按钮不用圆角,用 14px 切角(左上、右下)做形状;悬停是 4px 实色偏移阴影 + 一次 0.3s 故障抖动", "evidence": ["nav CTA", "hero CTA", "cta button"] },
+    { "rule": "每个内容区的开头都是:居中小标签(图标 + 大写等宽字,黑底细边框)→ 56–72px 标题 → 一句 18px 说明", "evidence": ["problem", "intro", "difference", "how", "setup", "faq"] },
+    { "rule": "产品界面全部用线框 SVG / CSS 画,不放截图;线条纸白 60%,高亮用蓝、告警用红、待定用琥珀", "evidence": ["funnel", "demo window", "static vs runtime", "code-path map"] },
+    { "rule": "整页罩一层 2px 扫描线;容器两侧有贯穿所有深色区块的 1px 竖线", "evidence": ["whole page"] }
+  ],
+  "principles": [
+    { "trigger": "深色界面需要层次", "decision": "1px 细线分格,不用卡片底色、圆角和阴影", "reason": "像工程图纸,和线框图表统一", "evidence": "全站卡片 0 圆角、0 阴影;唯一的阴影在演示窗口和按钮悬停", "restraint": true },
+    { "trigger": "首屏要有冲击力", "decision": "整块电光蓝 + 112px 标题,右侧只放一个 8% 透明的几何标记", "reason": "一种强调色铺满首屏,之后全部收回到墨黑,对比最大", "evidence": "首屏之后蓝色只占小标签、线条和最后一个按钮", "restraint": false },
+    { "trigger": "想表达终端 / 硬件气质", "decision": "切角按钮、等宽大写小标、扫描线、故障抖动悬停", "reason": "用形状和纹理代替渐变和发光", "evidence": "全站没有渐变文字、没有发光、没有玻璃模糊", "restraint": true },
+    { "trigger": "要展示产品界面", "decision": "全部用 CSS / SVG 线框重画,线条纸白 60%", "reason": "和图纸风格一致,也不依赖截图", "evidence": "5 张图表 / 界面都是矢量", "restraint": true },
+    { "trigger": "不做滚动入场动画", "decision": "区块直接出现,动态只在图表循环、走马灯和悬停", "reason": "内容密、图表本身在动,再加揭示会乱", "evidence": "scroll-probe 没有 opacity / transform 揭示;只有 SVG 循环动画", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "appliesTo": ["hero"], "initial": { "opacity": 0, "y": 16 }, "animate": { "opacity": 1, "y": 0 }, "transition": { "duration": 0.5, "ease": "easeOut" }, "stagger": 0.06 },
+    "scrollReveal": "none (原站没有滚动揭示)",
+    "loops": [
+      { "appliesTo": "hero ticker", "css": "ticker 40s linear infinite" },
+      { "appliesTo": "problem / benefits funnel tiles", "css": "queue-build 12s ease infinite" },
+      { "appliesTo": "demo window thinking dots", "css": "thinking-dot 1.1s ease-in-out infinite" },
+      { "appliesTo": "demo progress bar", "css": "chat-progress 6s linear infinite (width 0 → 100%)" },
+      { "appliesTo": "code-path map", "css": "map-route 3s ease-in-out infinite (stroke-dashoffset)" },
+      { "appliesTo": "cta wire wave", "css": "wave-drift 14s linear infinite" },
+      { "appliesTo": "footer status dot", "css": "blink 2s steps(2) infinite" }
+    ],
+    "hover": {
+      "darkButton": "box-shadow 4px 4px 0 #2981e0 + text-shadow glitch + btn-glitch 0.3s, transition 0.2s cubic-bezier(0.25,1,0.5,1)",
+      "tab": "background rgba(41,129,224,0.08), transition all 0.2s",
+      "blueLargeButton": "box-shadow 6px 6px 0 #e0dcd1, 0.2s",
+      "link": "color #e0dcd1, 0.2s ease",
+      "card": "none",
+      "stackIcon": "color paper → paper/100, 0.3s"
+    },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": true,
+    "parallax": false,
+    "accordion": "grid-template-rows 0fr → 1fr 0.4s ease, opacity 0.3s ease"
+  },
+  "sections": [
+    { "role": "hero", "name": "Nav + Hero (blue)", "height": 648, "background": "#2981e0", "layout": "nav row 94px inside the section; below it flex two equal columns: copy left, geometric mark right (8% paper); ticker strip pinned to the bottom", "elements": [
+      { "kind": "nav", "copy": "wordmark Lanternloop (SVG mark + text) · EN/中文 switch · Book a demo (dark chamfer button)" },
+      { "kind": "h1", "copy": "Put Guardrails In The Agent Loop", "chars": 32, "tw": "text-[112px] text-paper" },
+      { "kind": "p", "copy": "Catch exploitable flaws while coding agents work, steer them to a fix and confirm the patch, before anything turns into a ticket.", "chars": 128, "tw": "text-2xl font-semibold text-paper/75 max-w-[600px]" },
+      { "kind": "button", "copy": "Book a demo", "tw": "dark chamfer h-[46px]" },
+      { "kind": "mark", "copy": "nested-bracket SVG 520×520 at 8% opacity, right column" },
+      { "kind": "ticker", "copy": "7 uppercase mono headlines separated by · dots, dark ink text on blue, 17px tall strip, 40s loop" }
+    ], "motion": { "enter": true, "loops": ["ticker"], "hover": "dark button" } },
+    { "role": "features", "name": "Problem", "height": 642, "marginTop": 65, "background": "page", "layout": "header (badge + h2) then grid 3 columns: funnel figure spans 2 rows, four cards 2×2, hairline borders", "elements": [
+      { "kind": "badge", "copy": "X icon · THE PROBLEM" },
+      { "kind": "h2", "copy": "AI Moves Faster Than Review", "chars": 27, "tw": "text-[72px]" },
+      { "kind": "figure", "copy": "funnel SVG (PRs → REVIEW → SHIP, REWORK spine)" },
+      { "kind": "cards", "items": [["QUEUE", "001", "More Code to Read", "Agents open pull requests faster than any team can read them, so review becomes the choke point."], ["EXPOSURE", "002", "Attackers Use Agents Too", "The same tooling lets bad actors find and exploit a weak endpoint in minutes instead of weeks."], ["BACKLOG", "003", "Findings Pile Up Unread", "Dozens of static scanners feed a backlog that grows faster than anyone can triage it."], ["NOISE", "004", "False Alarms Hide Real Ones", "Yesterday's tools flag the wrong things, burn developer hours and train everyone to ignore alerts."]], "tw": "card: p-8 h3 21.6px p 15px text-paper/60" }
+    ], "motion": { "enter": false, "loops": ["queue-build"], "hover": "none" } },
+    { "role": "pricing-by-rule (intro + demo)", "name": "Introducing + live demo", "height": 980, "marginTop": 130, "background": "page", "layout": "centered header; demo window 1104×500 grid 2 columns (editor 50% / agent chat 50%); below it a row of 4 step tabs + prev / next / pause; then THE LOOP caption two columns", "elements": [
+      { "kind": "badge", "copy": "Terminal icon · INTRODUCING LANTERNLOOP" },
+      { "kind": "h2", "copy": "Checks That Run Inside the Loop", "chars": 31 },
+      { "kind": "p", "copy": "Lanternloop runs the moment a coding agent finishes a task. Findings go straight back to the agent while the code and the context are still in memory.", "tw": "text-lg text-paper/75 max-w-[640px] mx-auto" },
+      { "kind": "mock-ui", "copy": "title bar (dot + workspace / search-api), editor pane with file tab and 8 numbered code lines, agent chat pane with a user bubble, 'Agent thinking…' dots, cost chips $0.04 / $0.12, message input with ↑ button, status bar LOCAL WORKSPACE / AGENT + LANTERNLOOP", "shadow": "0 24px 70px rgba(0,0,0,.13)" },
+      { "kind": "tabs", "items": ["01 Hook", "02 Test", "03 Fix", "04 Retest"], "tw": "h-[41px] border-t-2" },
+      { "kind": "h3", "copy": "The agent finishes a change. Lanternloop starts a check before anyone asks.", "chars": 66, "tw": "text-[32px]" },
+      { "kind": "p", "copy": "Lanternloop hooks the agent's completion event. The check starts on its own, without a developer remembering to run a scan.", "chars": 115 }
+    ], "motion": { "enter": false, "loops": ["thinking-dot", "chat-progress"], "hover": "tabs" } },
+    { "role": "features", "name": "The difference", "height": 980, "marginTop": 129, "background": "page", "layout": "centered header; two panels grid 2 columns (static analysis / runtime testing, hairline borders, right panel has a 2px blue top edge); three text columns", "elements": [
+      { "kind": "badge", "copy": "Scan icon · THE DIFFERENCE" },
+      { "kind": "h2", "copy": "Scanners read the source. Lanternloop runs the request.", "chars": 48, "tw": "text-[57.6px]" },
+      { "kind": "p", "copy": "Static analysis lists what could go wrong in the code. Lanternloop adds evidence from the running application, separating what might happen from what did happen during a test." },
+      { "kind": "panels", "items": [["01 / STATIC ANALYSIS", "Source code", "3 code lines, line 14 amber with a diamond marker", "? A possible weakness", "Found by reading the code."], ["02 / LANTERNLOOP RUNTIME TEST", "■ Running app", "three boxes Test input → App code → Database joined by arrows, last box red", "✓ A confirmed path", "Observed while exercising the app."]] },
+      { "kind": "columns", "items": [["01", "Reachable, proven.", "A scanner can name a suspicious path. Lanternloop confirms the path actually executes in the running application before it reports anything."], ["02", "Runtime context, attached.", "Static tools model how code may behave. Lanternloop watches how it behaves with the inputs, configuration and dependencies present during the test."], ["03", "Evidence, ready to act on.", "A static finding leaves developers checking whether it matters. Lanternloop attaches the execution trace and the code location, so agents get a concrete fix."]], "tw": "h3 24px" }
+    ], "motion": { "enter": false, "loops": [], "hover": "none" } },
+    { "role": "features", "name": "How it works", "height": 887, "marginTop": 128, "background": "page", "layout": "centered header; grid 2 columns gap 0: left a 3-step accordion (button rows 167px, hairline dividers, 2px blue left edge on the active row), right a code-path map SVG", "elements": [
+      { "kind": "badge", "copy": "Cpu icon · HOW IT WORKS" },
+      { "kind": "h2", "copy": "Mapped, Then Proven", "chars": 19, "tw": "text-[56px]" },
+      { "kind": "p", "copy": "Lanternloop learns the shape of your application so it can test every path that matters." },
+      { "kind": "steps", "items": [["STEP 01", "Runtime Discovery", "Lanternloop builds a live map of the application: entry points, code paths and the sinks that touch data."], ["STEP 02", "Inline Tainting", "Test inputs are tagged at the entry and followed through every function they reach."], ["STEP 03", "Proven Exploitability", "A finding is reported only when a tagged input actually reaches a sink during the test."]], "tw": "h3 32px, inactive steps text-paper/35" },
+      { "kind": "figure", "copy": "map SVG: ENTRY / CODE PATHS / SINK column labels, tiles joined by blue polylines, one tile framed in red brackets, a database cylinder at the sink; map-route dash animation" }
+    ], "motion": { "enter": false, "loops": ["map-route"], "hover": "step rows" } },
+    { "role": "features", "name": "Benefits", "height": 747, "marginTop": 0, "background": "page", "layout": "grid 2 columns gap 64: funnel figure left, badge + h2 + p right (vertically centered); below a 3-column hairline row", "elements": [
+      { "kind": "badge", "copy": "Shield icon · BENEFITS" },
+      { "kind": "h2", "copy": "Fewer Flaws Reach the Reviewer", "chars": 30, "tw": "text-[56px]" },
+      { "kind": "p", "copy": "Find and fix exploitable issues while the agent is still working, in minutes rather than sprints." },
+      { "kind": "columns", "items": [["Catch More", "Stop vulnerabilities before they reach review or production."], ["Chase Less", "Spare developers the false positives so they stay on task."], ["Ship More", "Teams spend their time shipping, not managing finding queues."]], "tw": "h3 32px centered" }
+    ], "motion": { "enter": false, "loops": ["queue-build"], "hover": "none" } },
+    { "role": "features", "name": "Get started", "height": 940, "marginTop": 0, "background": "page", "layout": "centered header; 3 columns with a hairline top edge each; a note row between hairlines; 'Works with your stack.' + 4 icon groups (11 icons)", "elements": [
+      { "kind": "badge", "copy": "CornerDownRight icon · GET STARTED" },
+      { "kind": "h2", "copy": "Install it where the code is written.", "chars": 37, "tw": "text-[64px]" },
+      { "kind": "columns", "items": [["01 / INSTALL", "Install the CLI.", "Lanternloop runs on the developer's machine, next to the application under test."], ["02 / CONNECT", "Connect the coding agent.", "Point Lanternloop at the agent's completion hook so every finished task starts a check."], ["03 / CHECK", "Run the first check.", "Review the first result, then let Lanternloop verify every later change through the agent workflow."]], "tw": "h3 26.4px" },
+      { "kind": "note", "copy": "Need feedback outside an agent session? Developers can also start a check straight from the CLI." },
+      { "kind": "h3", "copy": "Works with your stack." },
+      { "kind": "icons", "items": ["AGENTS: Bot, Sparkles, Terminal", "EDITORS & TERMINAL: Code2, SquareTerminal", "LANGUAGES: Braces, FileCode, Cog", "CI / CD: GitBranch, Workflow, Boxes"], "tw": "lucide size 24 text-paper/70, captions 11px" }
+    ], "motion": { "enter": false, "loops": [], "hover": "icons" } },
+    { "role": "faq", "name": "FAQ", "height": 621, "marginTop": 129, "background": "page", "layout": "centered header; 6 rows, each a button (number · question · ChevronDown) with hairline dividers; answers collapse with grid-template-rows", "elements": [
+      { "kind": "badge", "copy": "HelpCircle icon · FAQ" },
+      { "kind": "h2", "copy": "Questions, answered plainly.", "chars": 28, "tw": "text-[56px]" },
+      { "kind": "faq", "items": [["Does Lanternloop work with the coding agents we already use?", "Yes. Lanternloop listens to the agent's completion hook, so any agent that exposes one can trigger a check without changing your workflow."], ["Who writes the fix for a reported finding?", "The agent does. Lanternloop returns the finding with the execution trace and the code location, and the agent applies the change as part of the same task."], ["Is Lanternloop watching every keystroke?", "No. Lanternloop runs only when a task finishes, or when a developer asks for a check from the CLI."], ["What happens when a fix does not hold?", "Lanternloop re-tests the same path after the change. If the input still reaches the sink, the finding stays open and goes back to the agent."], ["Does a clean check mean the whole application is safe?", "It means every path Lanternloop exercised during that run behaved. Coverage grows with every check, and the map shows what has and has not been tested."], ["Does Lanternloop send our code anywhere?", "No. Checks run on the developer's machine against the local workspace. Nothing leaves the laptop."]] }
+    ], "motion": { "enter": false, "loops": [], "hover": "rows", "accordion": true } },
+    { "role": "content", "name": "CTA", "height": 900, "marginTop": 66, "background": "page + wire wave", "layout": "centered column, py 192 / 256", "elements": [
+      { "kind": "mark", "copy": "nested-bracket SVG 64px, blue" },
+      { "kind": "h2", "copy": "Ship With Proof", "chars": 15, "tw": "text-[112px]" },
+      { "kind": "button", "copy": "Book a demo ↵", "tw": "blue chamfer-lg h-[89px] w-[498px] text-xl mono" },
+      { "kind": "figure", "copy": "wire wave SVG behind, masked radial" }
+    ], "motion": { "enter": false, "loops": ["wave-drift"], "hover": "blue button" } },
+    { "role": "footer", "name": "Footer", "height": 429, "background": "#0a0a0a", "layout": "grid 3 columns (brand 2fr / CONNECT 1fr / LEGAL 1fr) gap 32, hairline, bottom bar", "elements": [
+      { "kind": "brand", "copy": "wordmark + 'Runtime security checks for coding agents' (14px text-paper/50)" },
+      { "kind": "links", "items": ["CONNECT: Twitter, LinkedIn", "LEGAL: Terms of Service, Privacy Policy"], "tw": "h3 12px mono uppercase tracking .15em text-paper/40; links 15px text-paper/70 hover:text-paper" },
+      { "kind": "bottom", "copy": "© 2026 Lanternloop Labs Inc. All rights reserved. · ALL SYSTEMS LOCAL (blinking dot)" }
+    ], "motion": { "enter": false, "loops": ["blink"], "hover": "links" } }
+  ],
+  "responsive": { "nav": "no menu button on either side: logo + EN/中文 + CTA stay; nav 70px tall on mobile", "grids": "problem 3 → 1, demo window 2 → 1, panels 2 → 1, how 2 → 1, benefits 2 → 1, columns 3 → 1, footer 3 → 1", "h1": "112px → 56px", "h2": "72px → 48px, 56px → 40px", "ticker": "same strip, text 11px", "mobile sections": "the probe splits the problem / intro / difference blocks into header + figure + cards on 390" },
+  "assets": [
+    { "slot": "hero-mark", "kind": "svg", "source": "self-drawn", "note": "nested bracket mark; no photo in the original hero" },
+    { "slot": "diagrams", "kind": "svg", "source": "self-drawn", "note": "funnel, demo window, static/runtime panels, code-path map, wire wave: all CSS/SVG. No product screenshots, no Picsum / Mixkit needed — the original has no photos or video." }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "Chalet", "replacement": "Plus Jakarta Sans 700" },
+    { "what": "font", "original": "Geist Pixel Square (logo)", "replacement": "self-drawn SVG mark + Plus Jakarta Sans wordmark" },
+    { "what": "product UI screenshots / diagrams", "replacement": "CSS + inline SVG mock interfaces" },
+    { "what": "stack logos (real brands)", "replacement": "lucide icons with generic captions" },
+    { "what": "copy", "replacement": "fictional product Lanternloop, rewritten EN + ZH" }
+  ]
+}

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keel · Business banking for growing companies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #040503; color: #efece6; -webkit-font-smoothing: antialiased; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .display { line-height: 1.3; }
+  .dock { background: linear-gradient(270deg, rgba(26,26,26,0.8), rgba(10,10,10,0.8)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(26,26,26,0.4); }
+  .dock-link { color: #bfbcb7; transition: color 0.6s cubic-bezier(0.33,1,0.68,1); }
+  .dock-link:hover { color: #efece6; }
+  .dock-step { position: relative; }
+  .dock-step::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -8px; height: 2px; background: #efece6; opacity: 0; transition: opacity 0.4s cubic-bezier(0.33,1,0.68,1); }
+  .dock-step[aria-current="step"]::after { opacity: 1; }
+  .pill { height: 41px; padding: 0 24px; border-radius: 24px; border: 1px solid #bfbcb7; background: transparent; color: #1a1a1a; font-size: 16px; font-weight: 400; transition: opacity 0.4s cubic-bezier(0.33,1,0.68,1), border-color 0.4s cubic-bezier(0.33,1,0.68,1); }
+  .pill:hover { opacity: 0.76; border-color: #8e8c87; }
+  .pill[aria-pressed="true"] { border-color: #1a1a1a; }
+  @keyframes glow-rotate { to { transform: rotate(360deg); } }
+  .glow { box-shadow: 0 4px 4px rgba(0,0,0,0.05), inset 0 0 20px -1px rgba(255,122,112,0.5), inset 0 4px 20px -1px #ff7a70; transition: transform 0.2s; }
+  .glow:hover { transform: scale(1.03); }
+  .glow-ring { background: conic-gradient(from 0deg, rgba(255,122,112,0) 0deg, rgba(255,122,112,0.35) 120deg, rgba(255,122,112,0) 240deg); filter: blur(25px); animation: glow-rotate 4s linear infinite; }
+  .panel-shadow { box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .reveal { opacity: 0; transform: translateY(104px); transition: transform 0.8s cubic-bezier(0.33,1,0.68,1), opacity 0.4s cubic-bezier(0.33,1,0.68,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise 0.6s cubic-bezier(0.33,1,0.68,1) both; }
+  @keyframes dock-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .dock-in { animation: dock-in 0.8s cubic-bezier(0.33,1,0.68,1) 0.4s both; }
+  .layer { transition: opacity 0.6s cubic-bezier(0.33,1,0.68,1); }
+  [data-lang][aria-pressed="true"] { background: #efece6; color: #1a1a1a; }
+  @media (prefers-reduced-motion: reduce) { .glow-ring, .rise, .dock-in { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-\[-48px\]{inset:-48px}.inset-x-0{left:0;right:0}.inset-x-6{left:1.5rem;right:1.5rem}.bottom-5{bottom:1.25rem}.bottom-6{bottom:1.5rem}.bottom-\[120px\]{bottom:120px}.left-0{left:0}.left-\[10px\]{left:10px}.left-\[200px\]{left:200px}.right-0{right:0}.right-5{right:1.25rem}.right-\[10px\]{right:10px}.top-0{top:0}.top-1\/2{top:50%}.top-\[10px\]{top:10px}.top-\[160px\]{top:160px}.top-\[7\.5vh\]{top:7.5vh}.top-full{top:100%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-3{margin-left:.75rem}.mr-1{margin-right:.25rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[0\.69\/1\]{aspect-ratio:.69/1}.size-10{width:2.5rem;height:2.5rem}.size-12{width:3rem;height:3rem}.size-2{width:.5rem;height:.5rem}.size-7{width:1.75rem;height:1.75rem}.size-8{width:2rem;height:2rem}.size-9{width:2.25rem;height:2.25rem}.size-\[522px\]{width:522px;height:522px}.size-full{width:100%;height:100%}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[1000px\]{height:1000px}.h-\[1080px\]{height:1080px}.h-\[1100px\]{height:1100px}.h-\[420px\]{height:420px}.h-\[560px\]{height:560px}.h-\[60px\]{height:60px}.h-\[692px\]{height:692px}.h-\[80vh\]{height:80vh}.h-\[980px\]{height:980px}.h-full{height:100%}.h-px{height:1px}.min-h-\[1200px\]{min-height:1200px}.min-h-\[560px\]{min-height:560px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-\[1000px\]{width:1000px}.w-\[150px\]{width:150px}.w-\[172px\]{width:172px}.w-\[300px\]{width:300px}.w-\[320px\]{width:320px}.w-\[40\%\]{width:40%}.w-\[42\%\]{width:42%}.w-\[72px\]{width:72px}.w-\[88px\]{width:88px}.w-\[92\%\]{width:92%}.w-\[calc\(100\%-112px\)\]{width:calc(100% - 112px)}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.w-px{width:1px}.min-w-0{min-width:0}.max-w-\[1120px\]{max-width:1120px}.max-w-\[1328px\]{max-width:1328px}.max-w-\[1400px\]{max-width:1400px}.max-w-\[320px\]{max-width:320px}.max-w-\[328px\]{max-width:328px}.max-w-\[368px\]{max-width:368px}.max-w-\[440px\]{max-width:440px}.max-w-\[460px\]{max-width:460px}.max-w-\[620px\]{max-width:620px}.max-w-\[640px\]{max-width:640px}.max-w-\[820px\]{max-width:820px}.max-w-\[880px\]{max-width:880px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.rotate-90{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-90{--tw-rotate:90deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-\[min\(40vw\2c 800px\)_minmax\(0\2c 1fr\)_minmax\(0\2c 1fr\)\]{grid-template-columns:min(40vw,800px) minmax(0,1fr) minmax(0,1fr)}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-16{gap:4rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[14px\]{gap:14px}.gap-\[5\%\]{gap:5%}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[30px\]{border-radius:30px}.rounded-\[32px\]{border-radius:32px}.rounded-\[40px\]{border-radius:40px}.rounded-\[44px\]{border-radius:44px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-2xl{border-top-left-radius:1rem;border-top-right-radius:1rem}.border{border-width:1px}.border-\[10px\]{border-width:10px}.border-\[8px\]{border-width:8px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#2a2a2a\]{--tw-border-opacity:1;border-color:rgb(42 42 42/var(--tw-border-opacity,1))}.border-\[\#d6d3cc\]{--tw-border-opacity:1;border-color:rgb(214 211 204/var(--tw-border-opacity,1))}.border-\[\#dcd9d2\]{--tw-border-opacity:1;border-color:rgb(220 217 210/var(--tw-border-opacity,1))}.border-\[\#e0ddd6\]{--tw-border-opacity:1;border-color:rgb(224 221 214/var(--tw-border-opacity,1))}.border-ink{--tw-border-opacity:1;border-color:rgb(26 26 26/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(48 47 47/var(--tw-border-opacity,1))}.border-mint{--tw-border-opacity:1;border-color:rgb(165 239 217/var(--tw-border-opacity,1))}.bg-\[\#2a2a2a\]{--tw-bg-opacity:1;background-color:rgb(42 42 42/var(--tw-bg-opacity,1))}.bg-\[\#d6d3cc\]{--tw-bg-opacity:1;background-color:rgb(214 211 204/var(--tw-bg-opacity,1))}.bg-\[\#e4e1da\]{--tw-bg-opacity:1;background-color:rgb(228 225 218/var(--tw-bg-opacity,1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(237 81 69/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(4 5 3/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-foreground{--tw-bg-opacity:1;background-color:rgb(239 236 230/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(26 26 26/var(--tw-bg-opacity,1))}.bg-ink-deep{--tw-bg-opacity:1;background-color:rgb(22 22 22/var(--tw-bg-opacity,1))}.bg-mint{--tw-bg-opacity:1;background-color:rgb(165 239 217/var(--tw-bg-opacity,1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(239 236 230/var(--tw-bg-opacity,1))}.bg-surface-deep{--tw-bg-opacity:1;background-color:rgb(233 230 224/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-\[6px\]{padding:6px}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-16{padding-left:4rem;padding-right:4rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-\[120px\]{padding-top:120px;padding-bottom:120px}.py-\[90px\]{padding-top:90px;padding-bottom:90px}.pb-0{padding-bottom:0}.pb-10{padding-bottom:2.5rem}.pb-8{padding-bottom:2rem}.pb-\[112px\]{padding-bottom:112px}.pb-\[120px\]{padding-bottom:120px}.pb-\[150px\]{padding-bottom:150px}.pl-20{padding-left:5rem}.pl-\[72px\]{padding-left:72px}.pr-6{padding-right:1.5rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-\[140px\]{padding-top:140px}.pt-\[60px\]{padding-top:60px}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[32px\]{font-size:32px}.text-\[36px\]{font-size:36px}.text-\[72px\]{font-size:72px}.text-\[90px\]{font-size:90px}.text-\[min\(8vw\2c 120px\)\]{font-size:min(8vw,120px)}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-7{line-height:1.75rem}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.12em\]{letter-spacing:.12em}.text-\[\#1f6f58\]{--tw-text-opacity:1;color:rgb(31 111 88/var(--tw-text-opacity,1))}.text-\[\#5c5a56\]{--tw-text-opacity:1;color:rgb(92 90 86/var(--tw-text-opacity,1))}.text-\[\#8e8c87\]{--tw-text-opacity:1;color:rgb(142 140 135/var(--tw-text-opacity,1))}.text-\[\#9a9892\]{--tw-text-opacity:1;color:rgb(154 152 146/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-body{--tw-text-opacity:1;color:rgb(191 188 183/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(239 236 230/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(26 26 26/var(--tw-text-opacity,1))}.text-mint{--tw-text-opacity:1;color:rgb(165 239 217/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(142 140 135/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow-\[0_6px_20px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 6px 20px rgba(0,0,0,.08);--tw-shadow-colored:0 6px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_20px_rgba\(0\2c 0\2c 0\2c 0\.2\)\]{--tw-shadow:0 6px 20px rgba(0,0,0,.2);--tw-shadow-colored:0 6px 20px var(--tw-shadow-color)}.shadow-\[0_6px_20px_rgba\(0\2c 0\2c 0\2c 0\.2\)\],.shadow-\[inset_0_0_0_2px_\#3a3a3a\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[inset_0_0_0_2px_\#3a3a3a\]{--tw-shadow:inset 0 0 0 2px #3a3a3a;--tw-shadow-colored:inset 0 0 0 2px var(--tw-shadow-color)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.hover\:scale-\[1\.03\]:hover{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}@media not all and (min-width:768px){.max-md\:static{position:static}.max-md\:col-span-1{grid-column:span 1/span 1}.max-md\:mx-auto{margin-left:auto}.max-md\:mr-auto,.max-md\:mx-auto{margin-right:auto}.max-md\:mt-0{margin-top:0}.max-md\:mt-10{margin-top:2.5rem}.max-md\:mt-4{margin-top:1rem}.max-md\:mt-5{margin-top:1.25rem}.max-md\:mt-6{margin-top:1.5rem}.max-md\:mt-8{margin-top:2rem}.max-md\:block{display:block}.max-md\:grid{display:grid}.max-md\:hidden{display:none}.max-md\:size-\[300px\]{width:300px;height:300px}.max-md\:h-\[440px\]{height:440px}.max-md\:h-\[692px\]{height:692px}.max-md\:min-h-0{min-height:0}.max-md\:min-h-\[440px\]{min-height:440px}.max-md\:w-full{width:100%}.max-md\:flex-1{flex:1 1 0%}.max-md\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.max-md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.max-md\:flex-col{flex-direction:column}.max-md\:gap-0{gap:0}.max-md\:gap-4{gap:1rem}.max-md\:px-3{padding-left:.75rem;padding-right:.75rem}.max-md\:px-4{padding-left:1rem;padding-right:1rem}.max-md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.max-md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.max-md\:py-16{padding-top:4rem;padding-bottom:4rem}.max-md\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.max-md\:py-8{padding-top:2rem;padding-bottom:2rem}.max-md\:py-\[50px\]{padding-top:50px;padding-bottom:50px}.max-md\:pb-16{padding-bottom:4rem}.max-md\:pl-0{padding-left:0}.max-md\:text-\[10px\]{font-size:10px}.max-md\:text-\[13\.75px\]{font-size:13.75px}.max-md\:text-\[16px\]{font-size:16px}.max-md\:text-\[24px\]{font-size:24px}.max-md\:text-\[40px\]{font-size:40px}.max-md\:text-\[48px\]{font-size:48px}}@media (min-width:768px){.md\:block{display:block}.md\:hidden{display:none}}</style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+
+<template id="tpl-dashboard">
+  <div role="presentation" class="flex h-full w-full overflow-hidden rounded-2xl bg-ink-deep text-foreground">
+    <div class="flex w-[72px] shrink-0 flex-col items-center gap-3 border-r border-line py-5">
+      <span class="block size-7 rounded-md bg-foreground p-[6px] text-ink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span>
+      <span class="mt-2 flex size-9 items-center justify-center rounded-lg bg-[#2a2a2a]"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+      <span class="flex size-9 items-center justify-center rounded-lg bg-ink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>
+      <span class="flex size-9 items-center justify-center rounded-lg bg-ink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+      <span class="flex size-9 items-center justify-center rounded-lg bg-ink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
+    </div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div class="flex items-center justify-between gap-4 bg-ink px-8 py-5">
+        <div class="flex-1">
+          <span class="block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Getting started</span>
+          <span class="mt-1 block text-[16px] text-foreground">Welcome to your new Keel business account</span>
+        </div>
+        <span class="flex h-9 w-[150px] shrink-0 items-center justify-center gap-2 rounded-lg border border-line text-[13px] text-foreground">Show suggestions <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </div>
+      <div class="mt-4 flex-1 rounded-t-2xl bg-surface px-10 py-8 text-ink">
+        <div class="flex items-center justify-between">
+          <span class="flex-1 text-[26px] font-light">Balance</span>
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-[88px] items-center justify-center rounded-lg border border-[#d6d3cc] text-[13px]">Options</span>
+            <span class="panel-shadow flex h-10 w-[172px] items-center justify-center gap-2 rounded-lg bg-ink text-[13px] text-foreground"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Send a payment</span>
+          </div>
+        </div>
+        <div class="my-6 h-px bg-[#d6d3cc]"></div>
+        <div class="flex gap-8">
+          <div class="w-[42%] shrink-0 rounded-xl bg-surface-deep p-6">
+            <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Available now</span>
+            <span class="ml-3 inline-flex h-6 items-center rounded border border-mint px-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#1f6f58]">Earning 4.1% APY</span>
+            <span class="mt-3 block text-[36px] font-medium leading-none"><span class="mr-1 text-[14px] font-normal text-muted">USD</span>1,284,920.40</span>
+            <span class="mt-5 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">On its way</span>
+            <span class="mt-1 block text-[22px] font-medium">36,000.00</span>
+          </div>
+          <div class="flex-1 p-2">
+            <span class="flex items-center gap-2 text-[16px]"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Account details</span>
+            <div class="mt-5 flex items-center justify-between text-[13px]"><span class="flex-1">Routing number</span><span class="font-mono">•••• •••• 2210</span></div>
+            <div class="mt-4 flex items-center justify-between text-[13px]"><span class="flex-1">Account number</span><span class="font-mono">•••• •••• 3844</span></div>
+          </div>
+        </div>
+        <span class="mt-8 block text-[20px] font-light">Transactions</span>
+        <span class="mt-3 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Today</span>
+        <div class="flex items-center justify-between border-b border-[#e0ddd6] py-3 text-[13px]"><div class="flex flex-1 items-center gap-3"><span class="size-8 shrink-0 rounded-full bg-ink"></span><div class="flex-1"><span class="block">Harbor Ventures</span><span class="block text-muted">Investor · SAFE</span></div></div><span class="font-mono">+ 25,000.00</span></div>
+        <div class="flex items-center justify-between border-b border-[#e0ddd6] py-3 text-[13px]"><div class="flex flex-1 items-center gap-3"><span class="size-8 shrink-0 rounded-full bg-ink"></span><div class="flex-1"><span class="block">Lumen Studio</span><span class="block text-muted">Vendor · Design</span></div></div><span class="font-mono">− 4,200.00</span></div>
+        <div class="flex items-center justify-between border-b border-[#e0ddd6] py-3 text-[13px]"><div class="flex flex-1 items-center gap-3"><span class="size-8 shrink-0 rounded-full bg-ink"></span><div class="flex-1"><span class="block">Arlo Benítez</span><span class="block text-muted">Contractor · Engineering</span></div></div><span class="font-mono">− 8,750.00</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-phone">
+  <div role="presentation" class="flex h-full w-full flex-col overflow-hidden rounded-[32px] bg-surface p-4 text-ink">
+    <div class="flex items-center justify-between font-mono text-[11px] text-muted"><span class="flex-1">9:41</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></div>
+    <div class="mt-6 flex items-center justify-between"><span class="flex-1 text-[28px] font-light">Raise</span><span class="size-9 shrink-0 rounded-full bg-ink"></span></div>
+    <div class="mt-5 flex flex-col gap-2">
+      <span class="panel-shadow flex h-11 items-center justify-center gap-2 rounded-lg bg-ink text-[13px] text-foreground"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Create a SAFE</span>
+      <span class="flex h-11 items-center justify-center gap-2 rounded-lg border border-[#d6d3cc] text-[13px]"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Invite investor</span>
+    </div>
+    <div class="mt-5 flex h-10 items-center gap-2 rounded-lg bg-surface-deep px-3 text-[13px] text-muted"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="flex-1">Search</span></div>
+    <div class="mt-5 rounded-xl bg-white p-4">
+      <div class="flex items-center gap-2 text-[11px] text-muted"><span class="size-2 rounded-full bg-mint"></span><span>Active</span><span>·</span><span class="flex-1">3 investors</span></div>
+      <span class="mt-2 block text-[13px]">Post-money, 8M cap, 20% discount</span>
+    </div>
+    <div class="mt-3 flex items-center gap-3 rounded-xl bg-white p-4 text-[13px]"><span class="flex-1">Noor Haddad</span><span class="rounded bg-mint px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#1f6f58]">Done</span></div>
+  </div>
+</template>
+
+<template id="tpl-raise">
+  <div role="presentation" class="w-full max-w-[320px]">
+    <div class="flex w-full gap-2">
+      <button type="button" class="pill flex-1" aria-pressed="true" data-pill>Founders</button>
+      <button type="button" class="pill flex-1" aria-pressed="false" data-pill>Investors</button>
+    </div>
+    <div class="mt-6 w-full rounded-xl bg-surface-deep p-6">
+      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Round size · USD</span>
+      <span class="mt-2 block text-[36px] font-medium leading-none text-ink">30,000</span>
+      <div class="mt-4 flex items-center justify-between border-t border-[#dcd9d2] pt-3 text-[13px] text-ink"><span class="flex-1 text-muted">SAFE · post-money</span><span>—</span></div>
+      <div class="mt-3 flex items-center justify-between border-t border-[#dcd9d2] pt-3 text-[13px] text-ink"><span class="flex-1 text-muted">Valuation cap</span><span>8,000,000</span></div>
+      <div class="mt-3 flex items-center justify-between border-t border-[#dcd9d2] pt-3 text-[13px] text-ink"><span class="flex-1 text-muted">Discount</span><span>20%</span></div>
+      <span class="panel-shadow mt-5 flex h-11 items-center justify-center gap-2 rounded-lg bg-ink text-[13px] text-foreground">Share round link</span>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-hold">
+  <div role="presentation" class="w-full max-w-[328px] rounded-2xl border border-[#dcd9d2] bg-surface-deep p-5">
+    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Available now</span>
+    <span class="mt-2 block text-[36px] font-medium leading-none text-ink"><span class="mr-1 text-[14px] font-normal text-muted">USD</span>1,284,920.40</span>
+    <div class="mt-6 flex flex-col gap-3">
+      <span class="flex h-11 items-center justify-center rounded-lg border border-[#d6d3cc] text-[13px] text-ink">Account details</span>
+      <span class="panel-shadow flex h-11 items-center justify-center gap-2 rounded-lg bg-ink text-[13px] text-foreground">Move money</span>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-spend">
+  <div role="presentation" class="flex w-full max-w-[320px] flex-col items-center">
+    <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rotate-90 text-muted" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>
+    <div class="mt-4 w-full rounded-xl bg-ink p-5 text-foreground shadow-[0_6px_20px_rgba(0,0,0,0.2)]">
+      <div class="flex items-start justify-between">
+        <div class="flex-1"><span class="block font-mono text-[11px] uppercase tracking-[0.08em] text-mint">Active</span><span class="mt-1 block text-[16px]">Team card</span></div>
+        
+      </div>
+      <span class="mt-8 block font-mono text-[15px] tracking-[0.12em]">4021 7733 0190 2286</span>
+      <div class="mt-4 flex items-center gap-6 font-mono text-[12px] text-body"><span class="w-[150px]">Expires 09 / 2029</span><span>CVV 381</span></div>
+    </div>
+    <div class="mt-5 flex w-full flex-col gap-3">
+      <span class="flex h-11 items-center justify-center gap-2 rounded-lg bg-white text-[13px] text-ink shadow-[0_6px_20px_rgba(0,0,0,0.08)]">Freeze card</span>
+      <span class="flex h-11 items-center justify-center gap-2 rounded-lg bg-white text-[13px] text-ink shadow-[0_6px_20px_rgba(0,0,0,0.08)]">Add to wallet</span>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-pay">
+  <div role="presentation" class="w-full max-w-[368px] rounded-2xl border border-[#dcd9d2] bg-surface-deep">
+    <div class="rounded-t-2xl bg-[#e4e1da] px-6 py-5 text-[16px] text-ink">Choose an amount</div>
+    <div class="p-5">
+      <div class="rounded-lg border border-ink bg-surface px-4 py-3"><span class="block text-[11px] text-ink">Amount (USD)</span><span class="block text-[15px] font-medium text-ink">12,500</span></div>
+      <div class="mt-3 rounded-lg border border-[#dcd9d2] px-4 py-4 text-[13px] text-muted">Memo</div>
+      <div class="mt-5 flex justify-end"><span class="panel-shadow flex size-12 items-center justify-center rounded-full bg-ink text-foreground" aria-label="Continue"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
+    </div>
+  </div>
+</template>
+
+<main class="relative min-h-screen bg-background text-foreground font-sans">
+
+  <!-- Dock -->
+  <nav aria-label="Primary" class="dock dock-in fixed inset-x-0 bottom-6 z-50 mx-auto flex h-[60px] w-[calc(100%-112px)] max-w-[1328px] items-center justify-between rounded-xl px-[10px] max-md:hidden">
+    <div class="flex items-center gap-[14px]">
+      <span class="block size-10 rounded-lg bg-foreground p-2 text-ink"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span>
+      <span class="h-5 w-px bg-white/20"></span>
+      <button type="button" class="dock-step flex size-10 items-center justify-center rounded-lg bg-ink text-[16px] font-normal text-foreground" aria-label="Raise" data-step-btn="0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></button>
+      <button type="button" class="dock-step flex size-10 items-center justify-center rounded-lg bg-ink text-[16px] font-normal text-foreground" aria-label="Hold" data-step-btn="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></button>
+      <button type="button" class="dock-step flex size-10 items-center justify-center rounded-lg bg-ink text-[16px] font-normal text-foreground" aria-label="Spend" data-step-btn="2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></button>
+      <button type="button" class="dock-step flex size-10 items-center justify-center rounded-lg bg-ink text-[16px] font-normal text-foreground" aria-label="Pay" data-step-btn="3"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+    </div>
+    <div class="flex items-center gap-8">
+      <a href="#" class="dock-link text-[16px] font-normal">Blog</a>
+      <a href="#" class="dock-link text-[16px] font-normal">Stories</a>
+      <a href="#" class="dock-link text-[16px] font-normal">Company</a>
+      <a href="#" class="dock-link text-[16px] font-normal">Help</a>
+      <div role="group" aria-label="Language" class="flex items-center gap-1">
+        <button type="button" data-lang="en" class="flex h-10 w-11 items-center justify-center rounded-lg bg-ink text-[13px] font-normal text-body transition-colors duration-300">EN</button>
+        <button type="button" data-lang="zh" class="flex h-10 w-11 items-center justify-center rounded-lg bg-ink text-[13px] font-normal text-body transition-colors duration-300">中文</button>
+      </div>
+      <a href="#join" class="flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white transition-transform duration-200 hover:scale-[1.03]">Get started</a>
+    </div>
+  </nav>
+  <a href="#join" class="fixed bottom-5 right-5 z-50 flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white md:hidden">Get started</a>
+
+  <!-- Top bar -->
+  <header class="relative z-40 bg-black px-16 py-10 max-md:px-6 max-md:py-7">
+    <div class="relative flex items-center justify-center">
+      <a href="#" class="flex items-center gap-2 max-md:mr-auto">
+        <span class="block size-7 rounded-md bg-foreground p-[6px] text-ink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span>
+        <h1 class="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground max-md:text-[13.75px]">Keel</h1>
+      </a>
+      <div class="absolute right-0 top-1/2 flex -translate-y-1/2 items-center gap-2 md:hidden">
+        <div role="group" aria-label="Language" class="flex items-center gap-1">
+          <button type="button" data-lang="en" class="flex h-10 w-11 items-center justify-center rounded-lg bg-ink text-[13px] font-normal text-body transition-colors duration-300">EN</button>
+          <button type="button" data-lang="zh" class="flex h-10 w-11 items-center justify-center rounded-lg bg-ink text-[13px] font-normal text-body transition-colors duration-300">中文</button>
+        </div>
+        <button type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" class="flex size-10 items-center justify-center rounded-lg bg-ink text-foreground">
+          <svg id="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <svg id="icon-x" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="menu-panel" class="absolute inset-x-6 top-full z-40 mt-2 hidden flex-col gap-1 rounded-xl bg-ink p-2 md:hidden">
+      <a href="#" class="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">Blog</a>
+      <a href="#" class="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">Stories</a>
+      <a href="#" class="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">Company</a>
+      <a href="#" class="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">Help</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="relative pb-0">
+    <div class="rise flex justify-center px-6 pb-8 pt-1">
+      <a href="#" class="inline-flex h-8 items-center gap-2 rounded-lg bg-mint px-4 font-mono text-[12px] uppercase tracking-[0.08em] text-ink max-md:px-3 max-md:text-[10px]">Keel now supports multi-entity · Read more <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+    <div class="px-6">
+      <h1 class="display rise mx-auto max-w-[1120px] text-center text-[min(8vw,120px)] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]" style="animation-delay:.1s">Run your company on a better bank</h1>
+      <div class="mt-6 flex gap-2 md:hidden">
+        <a href="#join" class="flex h-11 flex-1 items-center justify-center rounded-lg bg-foreground text-[16px] font-medium text-ink">Open an account</a>
+        <a href="#" class="flex h-11 flex-1 items-center justify-center rounded-lg border border-line text-[16px] text-foreground">See how it works</a>
+      </div>
+    </div>
+    <div class="rise relative mx-auto mt-14 h-[980px] w-[92%] overflow-hidden max-md:mt-10 max-md:h-[692px] max-md:w-full max-md:px-6" style="animation-delay:.2s">
+      <div class="absolute left-[10px] right-[10px] top-[10px] hidden h-[1080px] overflow-hidden rounded-[30px] bg-ink-deep md:block"><video autoplay loop muted playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/9035/9035-720.mp4"></video></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 hidden h-[1100px] rounded-[40px] border-[10px] border-[#2a2a2a] shadow-[inset_0_0_0_2px_#3a3a3a] md:block" aria-hidden="true"></div>
+      <div class="relative mx-auto h-[692px] w-[320px] overflow-hidden rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep md:hidden"><video autoplay loop muted playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/9035/9035-720.mp4"></video></div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="bg-surface px-6 py-[90px] text-black max-md:py-[50px]">
+    <div class="reveal mx-auto w-full max-w-[1328px] px-16 text-center max-md:px-4">
+      <h2 class="display mx-auto max-w-[820px] text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-ink max-md:text-[48px]">Put idle cash to work from day one</h2>
+      <h4 class="mx-auto mt-6 max-w-[620px] text-[32px] font-light leading-[1.4] tracking-[-0.01em] text-[#5c5a56] max-md:text-[24px]">No fees, no minimums, and fundraising tools built into the same account.</h4>
+      <div class="mx-auto mt-16 flex max-w-[640px] items-center justify-center gap-10 text-[#9a9892] max-md:mt-10 max-md:gap-0">
+        <span class="flex items-center justify-center max-md:flex-1" aria-label="Northwind"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 1 0 20z"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span class="flex items-center justify-center max-md:flex-1" aria-label="Glyph"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+        <span class="flex items-center justify-center max-md:flex-1"><span class="text-[18px] font-medium tracking-[0.04em] max-md:hidden">ORBITAL LABS</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+        <span class="flex items-center justify-center max-md:flex-1"><span class="font-mono text-[13px] tracking-[0.12em] max-md:hidden">JUNE &amp; CO</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>
+        <span class="flex items-center justify-center max-md:flex-1" aria-label="Pattern"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+      </div>
+      <span class="mt-10 block font-mono text-[11px] uppercase tracking-[0.12em] text-[#9a9892]">Trusted by 2,400+ companies</span>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="px-16 py-[120px] max-md:px-6 max-md:py-16">
+    <div class="mx-auto grid w-full max-w-[1328px] grid-cols-[min(40vw,800px)_minmax(0,1fr)_minmax(0,1fr)] gap-16 max-md:grid-cols-1 max-md:gap-0">
+      <div class="hidden md:block">
+        <div class="sticky top-[7.5vh] h-[80vh] w-full overflow-hidden rounded-2xl bg-surface" id="sticky-panel">
+          <div class="layer absolute inset-0 flex items-center justify-center p-10 opacity-100" data-layer="0" data-tpl="raise"></div>
+          <div class="layer pointer-events-none absolute inset-0 flex items-center justify-center p-10 opacity-0" data-layer="1" data-tpl="hold"></div>
+          <div class="layer pointer-events-none absolute inset-0 flex items-center justify-center p-10 opacity-0" data-layer="2" data-tpl="spend"></div>
+          <div class="layer pointer-events-none absolute inset-0 flex items-center justify-center p-10 opacity-0" data-layer="3" data-tpl="pay"></div>
+        </div>
+      </div>
+      <div class="col-span-2 pl-20 max-md:col-span-1 max-md:pl-0">
+        <div class="flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16" data-step="0">
+          <div class="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 md:hidden" data-tpl="raise"></div>
+          <div class="reveal">
+            <h2 class="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">Raise</h2>
+            <p class="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">Open a round, collect signed SAFEs and watch the money land in the same account.</p>
+            <p class="mt-5 max-w-[460px] text-[20px] font-light leading-7 text-body max-md:text-[16px]">Set the round size, the cap and the discount once. Investors sign and wire in a few taps, and every dollar shows up next to your operating balance.</p>
+          </div>
+        </div>
+        <div class="flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16" data-step="1">
+          <div class="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 md:hidden" data-tpl="hold"></div>
+          <div class="reveal">
+            <h2 class="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">Hold</h2>
+            <p class="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">Park operating cash and reserves in one account that pays yield from day one.</p>
+            <p class="mt-5 max-w-[460px] text-[20px] font-light leading-7 text-body max-md:text-[16px]">Balances are swept into treasury funds every evening and back before you need them. No tiers, no lock-ups, and a single statement at month end.</p>
+          </div>
+        </div>
+        <div class="flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16" data-step="2">
+          <div class="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 md:hidden" data-tpl="spend"></div>
+          <div class="reveal">
+            <h2 class="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">Spend</h2>
+            <p class="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">Issue a team card in a tap and spend the money as soon as it arrives.</p>
+            <p class="mt-5 max-w-[460px] text-[20px] font-light leading-7 text-body max-md:text-[16px]">Create virtual cards for each vendor, freeze any of them from your phone and add them to your wallet for contactless payments. Spending has never been this easy to see.</p>
+          </div>
+        </div>
+        <div class="flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16" data-step="3">
+          <div class="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 md:hidden" data-tpl="pay"></div>
+          <div class="reveal">
+            <h2 class="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">Pay</h2>
+            <p class="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">Pay contractors and vendors straight from your balance without a third-party tool.</p>
+            <p class="mt-5 max-w-[460px] text-[20px] font-light leading-7 text-body max-md:text-[16px]">Enter the recipient once, choose an amount and send a domestic wire or an ACH transfer for free. Recurring payments run themselves.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anywhere -->
+  <section class="px-16 pb-[150px] max-md:px-6 max-md:pb-16">
+    <div class="mx-auto flex min-h-[1200px] w-full max-w-[1328px] overflow-hidden rounded-2xl bg-surface text-ink max-md:min-h-0 max-md:flex-col">
+      <div class="reveal w-[40%] shrink-0 py-[120px] pl-[72px] pr-6 max-md:w-full max-md:px-6 max-md:py-10">
+        <div role="heading" aria-level="2" class="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]">Keel wherever you work</div>
+        <p class="mt-10 text-[20px] font-light leading-7 text-[#8e8c87] max-md:mt-6 max-md:text-[16px]">Your account on iOS and the web.</p>
+        <a href="#" class="mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-medium text-foreground"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Get the iOS app</a>
+      </div>
+      <div class="relative min-h-[1200px] flex-1 max-md:min-h-[440px]">
+        <div class="absolute bottom-[120px] left-0 z-10 h-[560px] w-[300px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-3 max-md:static max-md:mx-auto max-md:mt-0 max-md:h-[440px]" data-tpl="phone"></div>
+        <div class="absolute left-[200px] top-[160px] h-[1000px] w-[1000px] rounded-[40px] border-[10px] border-[#2a2a2a] bg-ink-deep p-8 max-md:hidden" data-tpl="dashboard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section class="px-16 pb-[120px] pt-[140px] max-md:px-6 max-md:py-8">
+    <div class="text-center">
+      <a href="#" class="inline-flex h-7 items-center gap-2 rounded border border-line px-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Keel founder series <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <h3 class="display reveal mx-auto mt-6 w-full max-w-[880px] text-center text-[72px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:mt-4 max-md:text-[40px]">Built around the way founders actually work</h3>
+    <div class="mx-auto mt-16 flex w-full max-w-[1400px] gap-[5%] max-md:mt-8 max-md:grid max-md:grid-cols-2 max-md:gap-4">
+      <div class="reveal min-w-0 flex-1">
+        <video autoplay loop muted playsinline preload="metadata" class="block aspect-[0.69/1] w-full bg-ink object-cover" src="https://assets.mixkit.co/videos/4801/4801-720.mp4"></video>
+        <span class="mt-4 block text-[14px] text-foreground">Mara Lindqvist</span>
+        <span class="mt-1 block text-[14px] text-body">Co-founder of Alder</span>
+      </div>
+      <div class="reveal min-w-0 flex-1" style="transition-delay:.1s">
+        <video autoplay loop muted playsinline preload="metadata" class="block aspect-[0.69/1] w-full bg-ink object-cover" src="https://assets.mixkit.co/videos/13218/13218-720.mp4"></video>
+        <span class="mt-4 block text-[14px] text-foreground">Theo Okafor</span>
+        <span class="mt-1 block text-[14px] text-body">Co-founder of Strand</span>
+      </div>
+      <div class="reveal min-w-0 flex-1" style="transition-delay:.2s">
+        <video autoplay loop muted playsinline preload="metadata" class="block aspect-[0.69/1] w-full bg-ink object-cover" src="https://assets.mixkit.co/videos/4813/4813-720.mp4"></video>
+        <span class="mt-4 block text-[14px] text-foreground">Ines Moreau</span>
+        <span class="mt-1 block text-[14px] text-body">Co-founder of Plinth</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" class="bg-black px-6 pb-[112px] pt-[60px] text-center max-md:py-16">
+    <div class="reveal relative mx-auto flex size-[522px] items-center justify-center max-md:size-[300px]">
+      <div class="glow-ring absolute inset-[-48px] rounded-full" aria-hidden="true"></div>
+      <a href="#" class="glow display relative flex size-full items-center justify-center rounded-full bg-accent text-[90px] font-light leading-none tracking-[-0.01em] text-foreground max-md:text-[48px]"><h2 class="font-light">Join</h2></a>
+    </div>
+    <div class="mx-auto mt-16 flex w-max items-center text-[12px] font-normal text-body">
+      <a href="#"><small class="text-[12px]">Terms</small></a>
+      <span class="px-4 text-muted">|</span>
+      <a href="#"><small class="text-[12px]">Privacy</small></a>
+      <span class="px-4 text-muted">|</span>
+      <a href="#"><small class="text-[12px]">Contact</small></a>
+    </div>
+    <small class="mx-auto mt-4 block max-w-[640px] text-[12px] font-normal text-muted">Keel Financial Inc. is a financial technology company, not a bank. Banking services are provided by partner banks.</small>
+  </section>
+
+</main>
+
+<script>
+  // Fill the fake-UI slots from the templates (same markup in the hero, the sticky panel and the mobile panels)
+  document.querySelectorAll("[data-tpl]").forEach((slot) => {
+    const tpl = document.getElementById("tpl-" + slot.dataset.tpl);
+    if (tpl) slot.appendChild(tpl.content.cloneNode(true));
+  });
+  // Founders / Investors switch
+  document.querySelectorAll("[data-pill]").forEach((b) => b.addEventListener("click", () => {
+    b.parentElement.querySelectorAll("[data-pill]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+  }));
+  // Scroll reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Active step → sticky panel layer + dock underline
+  const steps = [...document.querySelectorAll("[data-step]")];
+  const setStep = (i) => {
+    document.querySelectorAll("[data-layer]").forEach((l) => { l.classList.toggle("opacity-100", Number(l.dataset.layer) === i); l.classList.toggle("opacity-0", Number(l.dataset.layer) !== i); l.classList.toggle("pointer-events-none", Number(l.dataset.layer) !== i); });
+    document.querySelectorAll("[data-step-btn]").forEach((b) => { if (Number(b.dataset.stepBtn) === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  };
+  const so = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setStep(Number(e.target.dataset.step))), { threshold: 0.5 });
+  steps.forEach((s) => so.observe(s));
+  document.querySelectorAll("[data-step-btn]").forEach((b) => b.addEventListener("click", () => steps[Number(b.dataset.stepBtn)].scrollIntoView({ behavior: "smooth", block: "center" })));
+  // Mobile menu
+  const menuBtn = document.getElementById("menu-btn"), menuPanel = document.getElementById("menu-panel");
+  menuBtn.addEventListener("click", () => {
+    const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuPanel.classList.toggle("hidden", !open); menuPanel.classList.toggle("flex", open);
+    document.getElementById("icon-menu").classList.toggle("hidden", open); document.getElementById("icon-x").classList.toggle("hidden", !open);
+  });
+</script>
+<script>
+const I18N = { zh: {
+  "Keel · Business banking for growing companies": "Keel · 成长型公司的企业银行账户",
+  "Blog": "博客",
+  "Stories": "创始人故事",
+  "Company": "公司",
+  "Help": "帮助",
+  "Get started": "立即开户",
+  "Open menu": "打开菜单",
+  "Close menu": "关闭菜单",
+  "Primary": "主导航",
+  "Language": "语言",
+  "Raise": "融资",
+  "Hold": "存放",
+  "Spend": "消费",
+  "Pay": "付款",
+  "Keel now supports multi-entity · Read more": "Keel 现已支持多主体账户 · 了解更多",
+  "Run your company on a better bank": "让公司跑在更好的银行账户上",
+  "Open an account": "开设账户",
+  "See how it works": "看看怎么用",
+  "Getting started": "开始使用",
+  "Welcome to your new Keel business account": "欢迎使用你的 Keel 企业账户",
+  "Show suggestions": "查看建议",
+  "Balance": "余额",
+  "Options": "选项",
+  "Send a payment": "发起付款",
+  "Available now": "可用余额",
+  "Earning 4.1% APY": "年化收益 4.1%",
+  "On its way": "在途",
+  "Account details": "账户信息",
+  "Routing number": "路由号码",
+  "Account number": "账号",
+  "Transactions": "交易记录",
+  "Today": "今天",
+  "Investor · SAFE": "投资人 · SAFE",
+  "Vendor · Design": "供应商 · 设计",
+  "Contractor · Engineering": "承包商 · 工程",
+  "Put idle cash to work from day one": "从第一天起，让闲置资金产生收益",
+  "No fees, no minimums, and fundraising tools built into the same account.": "没有手续费、没有最低余额，融资工具也内置在同一个账户里。",
+  "Trusted by 2,400+ companies": "2,400 多家公司的选择",
+  "Create a SAFE": "创建 SAFE",
+  "Invite investor": "邀请投资人",
+  "Search": "搜索",
+  "Active": "已激活",
+  "3 investors": "3 位投资人",
+  "Post-money, 8M cap, 20% discount": "投后估值，上限 8M，折扣 20%",
+  "Done": "已完成",
+  "Open a round, collect signed SAFEs and watch the money land in the same account.": "开启一轮融资，收集签好的 SAFE，款项直接到同一个账户。",
+  "Set the round size, the cap and the discount once. Investors sign and wire in a few taps, and every dollar shows up next to your operating balance.": "本轮额度、估值上限和折扣只需设置一次。投资人几步就能签署并汇款，每一笔都显示在你的运营余额旁边。",
+  "Park operating cash and reserves in one account that pays yield from day one.": "把运营资金和储备金放在同一个账户里，从第一天起就有收益。",
+  "Balances are swept into treasury funds every evening and back before you need them. No tiers, no lock-ups, and a single statement at month end.": "余额每天傍晚自动转入货币基金，需要用时再转回来。没有分级、没有锁定期，月底只有一张对账单。",
+  "Issue a team card in a tap and spend the money as soon as it arrives.": "一键开出团队卡，资金到账即可使用。",
+  "Create virtual cards for each vendor, freeze any of them from your phone and add them to your wallet for contactless payments. Spending has never been this easy to see.": "为每家供应商创建虚拟卡，随时在手机上冻结，也可以加入钱包进行免接触支付。花出去的每一笔都看得清清楚楚。",
+  "Pay contractors and vendors straight from your balance without a third-party tool.": "直接从余额向承包商和供应商付款，不需要第三方工具。",
+  "Enter the recipient once, choose an amount and send a domestic wire or an ACH transfer for free. Recurring payments run themselves.": "收款人只需录入一次，选好金额就能免费发起本地电汇或 ACH 转账。定期付款会自动执行。",
+  "Founders": "创始人",
+  "Investors": "投资人",
+  "Round size · USD": "本轮融资额 · USD",
+  "SAFE · post-money": "SAFE · 投后估值",
+  "Valuation cap": "估值上限",
+  "Discount": "折扣",
+  "Share round link": "分享融资链接",
+  "Move money": "转账",
+  "Team card": "团队卡",
+  "Expires 09 / 2029": "有效期至 09 / 2029",
+  "CVV 381": "CVV 381",
+  "Freeze card": "冻结卡片",
+  "Add to wallet": "添加到钱包",
+  "Choose an amount": "选择金额",
+  "Amount (USD)": "金额（USD）",
+  "Memo": "备注",
+  "Continue": "继续",
+  "Keel wherever you work": "无论在哪里办公，Keel 都在",
+  "Your account on iOS and the web.": "在 iOS 和网页上随时查看账户。",
+  "Get the iOS app": "获取 iOS 应用",
+  "Keel founder series": "Keel 创始人系列",
+  "Built around the way founders actually work": "按创始人真实的工作方式打造",
+  "Co-founder of Alder": "Alder 联合创始人",
+  "Co-founder of Strand": "Strand 联合创始人",
+  "Co-founder of Plinth": "Plinth 联合创始人",
+  "Join": "加入",
+  "Terms": "条款",
+  "Privacy": "隐私",
+  "Contact": "联系我们",
+  "Keel Financial Inc. is a financial technology company, not a bank. Banking services are provided by partner banks.": "Keel Financial Inc. 是一家金融科技公司，不是银行。银行服务由合作银行提供。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
