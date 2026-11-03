@@ -72,5 +72,39 @@
       },
       "note": "色块有记忆点,版式标准"
     }
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "dark.design",
+    "url": "https://rig.ai/",
+    "domain": "rig.ai",
+    "dir": "template-inbox/rig.ai-20261103",
+    "scope": "site",
+    "category": "AI",
+    "title": "Lanternloop · Scanline Terminal AI Security Landing Page",
+    "titleZh": "Lanternloop · 扫描线终端风 AI 安全落地页",
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 16,
+        "C": 13,
+        "D": 14,
+        "E": 12
+      },
+      "note": "钉屏 + 蓝色;内容区常规"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "字体 Chalet → Plus Jakarta Sans 700(中文 Noto Sans SC);Instrument Sans、Chivo Mono 保留;像素字 logo → 自绘 SVG 标记",
+      "产品界面 / 图表 → 自写内联 SVG / CSS 仿制,无照片无视频",
+      "技术栈品牌 logo 墙 → lucide 图标 + 虚构名称",
+      "文案重写为虚构产品 Lanternloop(品牌名从 Keel 改来,避免和 capital.xyz 模板重名)"
+    ],
+    "notes": "初筛报的钉屏在正式采集里不存在,按普通区块做;100/100(86/86),i18n 全过"
   }
 ]
