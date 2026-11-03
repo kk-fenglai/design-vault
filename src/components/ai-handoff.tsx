@@ -2,6 +2,7 @@
 
 import { Check, Download, ExternalLink, Package } from "lucide-react";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { buildPackage, handoffUrl, type Target, TARGETS } from "@/lib/handoff";
 import type { VaultItem } from "@/lib/types";
 import { useT } from "./locale";
@@ -14,6 +15,7 @@ export function AiHandoff({ item }: { item: VaultItem }) {
   const { locale, t } = useT();
 
   function send(target: Target) {
+    trackEvent("build_with_ai", { item: item.id, target, lang: locale });
     const { text, url, prefilled } = handoffUrl(item, target, locale);
     // 先在用户手势内发起复制,再同步打开新窗口,避免被拦截;预填失效时用户可直接粘贴
     const copied = navigator.clipboard.writeText(text);

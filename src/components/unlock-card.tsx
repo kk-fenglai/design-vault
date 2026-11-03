@@ -4,6 +4,7 @@ import { Check, Copy, Gift, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { useT } from "./locale";
 
 export interface Lock {
@@ -24,7 +25,7 @@ const secondary =
 
 /** 没解锁时代替「交给 AI」:未登录去注册,有免费次数就用,用过了就去邀请 */
 export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
-  const { t } = useT();
+  const { locale, t } = useT();
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -40,6 +41,7 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
       body: JSON.stringify({ itemId }),
     }).catch(() => null);
     if (res?.ok) {
+      trackEvent("template_unlock", { item: itemId, lang: locale });
       router.refresh();
       return;
     }

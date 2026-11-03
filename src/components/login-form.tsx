@@ -4,6 +4,7 @@ import { Loader2, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
 import { PasswordInput } from "./password-input";
@@ -19,7 +20,7 @@ type Mode = "signin" | "signup" | "code";
  */
 export function LoginForm({ next, fromInvite }: { next: string; fromInvite: boolean }) {
   const router = useRouter();
-  const { t } = useT();
+  const { locale, t } = useT();
   // 通过邀请链接来的多半是新用户,直接显示注册
   const [mode, setMode] = useState<Mode>(fromInvite ? "signup" : "signin");
   const [sent, setSent] = useState(false);
@@ -38,7 +39,7 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
     return () => clearTimeout(timer);
   }, [cooldown]);
 
-  async function post(url: string, body: object): Promise<{ isAdmin?: boolean } | null> {
+  async function post(url: string, body: object): Promise<{ isAdmin?: boolean; isNew?: boolean } | null> {
     setBusy(true);
     setError("");
     try {
@@ -84,7 +85,11 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
       await sendCode();
     } else {
       const extra = mode === "signup" ? { password, invite, marketing } : {};
-      if (await post("/api/auth/verify", { email, code, ...extra })) done();
+      const res = await post("/api/auth/verify", { email, code, ...extra });
+      if (res) {
+        if (mode === "signup" && res.isNew) trackEvent("signup", { lang: locale });
+        done();
+      }
     }
   }
 
@@ -206,6 +211,10 @@ export function LoginForm({ next, fromInvite }: { next: string; fromInvite: bool
         {t.login.agree}{" "}
         <Link href="/privacy" className="underline hover:text-white">
           {t.login.privacy}
+        </Link>
+        {t.login.and}
+        <Link href="/terms" className="underline hover:text-white">
+          {t.login.terms}
         </Link>
       </p>
     </form>

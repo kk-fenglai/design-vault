@@ -3,10 +3,13 @@
 import { Check, ChevronRight, Download, Pencil, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { categoryLabel, itemText } from "@/lib/i18n";
+import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton } from "./item-card";
+import { LicenseBadge, LicenseNotice } from "./license-notice";
 import { useT } from "./locale";
 import { useAdmin } from "./site-shell";
 import { TemplatePreview } from "./template-preview";
@@ -15,12 +18,25 @@ import { type Lock, UnlockCard } from "./unlock-card";
 type Tab = "prompt" | "source" | "html";
 
 /** lock 存在表示没解锁:服务端已去掉提示词和源码,这里显示解锁卡片并隐藏下载 */
-export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: VaultItem; lock?: Lock; freeUnlocked?: boolean }) {
+export function TemplateDetail({
+  item: initial,
+  lock,
+  freeUnlocked,
+  freeSample = false,
+}: {
+  item: VaultItem;
+  lock?: Lock;
+  freeUnlocked?: boolean;
+  /** 免注册样板:显示徽章,不提示「已用免费次数」 */
+  freeSample?: boolean;
+}) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
   const [item, setItem] = useState(initial);
   const text = itemText(item, locale);
   const counted = useRef(false);
+  // 许可例外(如仅限个人学习使用):详情页提示,复制 / 下载的提示词和源码也附上限制与署名
+  const hasException = Boolean(licenseException(item.id));
 
   useEffect(() => setItem(initial), [initial]);
 
@@ -68,6 +84,16 @@ export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: Va
       <header className="mt-3 flex flex-wrap items-end gap-4">
         <div className="mr-auto min-w-0">
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">{text.title}</h1>
+          {(freeSample || hasException) && (
+            <p className="mt-3 flex flex-wrap gap-2">
+              {freeSample && (
+                <span className="inline-flex items-center rounded-full border border-emerald-300/40 bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">
+                  {t.freeSample}
+                </span>
+              )}
+              <LicenseBadge itemId={item.id} />
+            </p>
+          )}
           {text.description && <p className="mt-3 max-w-2xl text-white/70">{text.description}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-white/50">
             {text.tags.map((t) => (
@@ -97,12 +123,13 @@ export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: Va
 
         {/* 交给 AI;没解锁时换成解锁卡片 */}
         <aside className="space-y-6">
+          <LicenseNotice itemId={item.id} />
           {lock ? (
             <UnlockCard itemId={item.id} lock={lock} />
           ) : (
             <>
               <AiHandoff item={item} />
-              {freeUnlocked && (
+              {freeUnlocked && !freeSample && (
                 <p className="flex items-center gap-1.5 px-2 text-xs text-emerald-300">
                   <Check className="size-3.5" /> {t.unlock.unlockedFree}
                 </p>
@@ -130,15 +157,27 @@ export function TemplateDetail({ item: initial, lock, freeUnlocked }: { item: Va
               ))}
             </div>
           </div>
-          {tab === "prompt" && item.prompt && <CodeBlock text={item.prompt} copyLabel={t.detail.copyPrompt} filename={`${item.title}-prompt.md`} />}
+          {tab === "prompt" && item.prompt && (
+            <CodeBlock
+              text={promptWithLicense(item.id, item.prompt, locale)}
+              copyLabel={t.detail.copyPrompt}
+              filename={`${item.title}-prompt.md`}
+              onCopy={() => trackEvent("copy_prompt", { item: item.id, lang: locale })}
+            />
+          )}
           {tab === "source" && item.source && (
-            <CodeBlock text={item.source.code} copyLabel={t.detail.copySource} filename={`${item.title}.${item.source.lang}`} />
+            <CodeBlock
+              text={codeWithLicense(item.id, item.source.code, item.source.lang)}
+              copyLabel={t.detail.copySource}
+              filename={`${item.title}.${item.source.lang}`}
+              onDownload={() => trackEvent("source_download", { item: item.id, kind: "source", lang: locale })}
+            />
           )}
           {tab === "html" && <HtmlSource item={item} />}
         </section>
       )}
 
-      <AboutTemplate item={item} lock={lock} />
+      <AboutTemplate item={item} lock={lock} freeSample={freeSample} />
 
     </article>
   );
@@ -152,19 +191,34 @@ function download(text: string, filename: string) {
   URL.revokeObjectURL(a.href);
 }
 
-function CodeBlock({ text, copyLabel, filename }: { text: string; copyLabel: string; filename: string }) {
+function CodeBlock({
+  text,
+  copyLabel,
+  filename,
+  onCopy,
+  onDownload,
+}: {
+  text: string;
+  copyLabel: string;
+  filename: string;
+  onCopy?: () => void;
+  onDownload?: () => void;
+}) {
   const { t } = useT();
   return (
     <div>
       <div className="mb-2 flex justify-end gap-2">
         <button
           type="button"
-          onClick={() => download(text, filename)}
+          onClick={() => {
+            download(text, filename);
+            onDownload?.();
+          }}
           className="flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3 text-sm transition-colors hover:bg-white/20"
         >
           <Download className="size-4" /> {t.detail.download}
         </button>
-        <CopyButton text={text} label={copyLabel} />
+        <CopyButton text={text} label={copyLabel} onCopied={onCopy} />
       </div>
       <pre className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-black/50 p-5 font-mono text-[12.5px] leading-relaxed text-white/90">
         {text}
@@ -176,7 +230,7 @@ function CodeBlock({ text, copyLabel, filename }: { text: string; copyLabel: str
 /** 单页 HTML 直接拉取源码展示;整站 zip 只提供下载 */
 function HtmlSource({ item }: { item: VaultItem }) {
   const [html, setHtml] = useState<string | null>(null);
-  const { t } = useT();
+  const { locale, t } = useT();
 
   useEffect(() => {
     if (item.kind !== "html" || !item.entry) return;
@@ -192,7 +246,14 @@ function HtmlSource({ item }: { item: VaultItem }) {
     );
   }
   if (html === null) return <p className="text-sm text-white/50">{t.detail.loading}</p>;
-  return <CodeBlock text={html} copyLabel={t.detail.copyHtml} filename={`${item.title}.html`} />;
+  return (
+    <CodeBlock
+      text={codeWithLicense(item.id, html, "html")}
+      copyLabel={t.detail.copyHtml}
+      filename={`${item.title}.html`}
+      onDownload={() => trackEvent("source_download", { item: item.id, kind: "html", lang: locale })}
+    />
+  );
 }
 
 const STACK: Record<string, string> = {
@@ -203,7 +264,7 @@ const STACK: Record<string, string> = {
 };
 
 /** 模板概要:一段可被直接引用的说明 + 事实列表 + 使用步骤(服务端渲染,给搜索引擎和 AI 读,也给访客看) */
-function AboutTemplate({ item, lock }: { item: VaultItem; lock?: Lock }) {
+function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Lock; freeSample?: boolean }) {
   const { locale, t } = useT();
   const a = t.about;
   const text = itemText(item, locale);
@@ -238,7 +299,7 @@ function AboutTemplate({ item, lock }: { item: VaultItem; lock?: Lock }) {
         </p>
         <h3 className="mt-6 text-sm font-semibold text-white">{a.howTitle}</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
-          {a.how.map((step) => (
+          {(freeSample ? a.howFree : a.how).map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
