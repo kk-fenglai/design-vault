@@ -1,5 +1,23 @@
 # 更改记录
 
+## 2026-11-03 · 把 GitHub 上还没合并的 4 个分支全部合进 main
+
+- `preview-webkit-scale`:只有 changelog 更新
+- `claude/serene-rubin-yanlai`:site-to-template skill 同步 pinned-scene 对比模式(新增 `references/pinned-probe.js`,compare.js / verify.md / capture.md 跟着改)
+- `claude/upbeat-rubin-95dh1x`:新增 site-scout skill,以及 `template-inbox/` 里 6 个新模板:Cook Forward(100)、Lanternloop(100)、Sotto Records(100)、Noon Ritual(100)、Keel(94,用了 --map)、Fernglass(85)。Keel 和 Fernglass 低于 98 分上传门槛,上传前要先补
+- `cursor/prelaunch-free-terms-analytics-bf28`:开放一个免费样例、加使用条款(生效日期和联系邮箱)、3D Character Résumé 标为仅限个人使用并注明作者 Sen Zheng、接入 Vercel Analytics(`@vercel/analytics`,Hobby 免费额度内)
+- 4 个分支都没有冲突;合并后 `tsc --noEmit` 中 `src/` 无错误(只有 template-inbox 里两个旧模板缺 matter-js / lenis 类型,与本次无关);pnpm-lock.yaml 已包含新依赖
+
+## 2026-10-31 · 新模板:Nordic Atelier 森林绿全屋定制网站(已发布)
+
+- 已发布到线上 https://design-vault-chi.vercel.app/t/600c3222f269,分类:房地产(网站没有「家居」分类,用户选的)
+- 来源是用户自己的项目 `桌面\家居定制\cabinet-site` 的首页,用户确认可以公开,所以沿用原有设计和英文文案;全栈项目带不过来,只做成单页模板,后台、表单提交和详情页都不包含
+- 新增中文版和 EN / 中文 切换;表单改成前端确认文字;Cookie 弹窗移除
+- 换了 2 张图:一张书脊有 CLOTHING,一张烤箱有品牌铭牌;新图冰箱上的 Whirlpool 用地址里的焦点裁切去掉
+- 修了原站两个问题:表单选项白字配浅底看不见,手机上提交按钮文字折行。这两处只改在模板里,`cabinet-site` 本身没改
+- 严格分 99 / 100(编译后的 preview.html,按序号,没用 --map);唯一 WARN 是手机导航多了语言切换。Tailwind v4 实际编译 App.tsx 同样 99;逐元素样式比对 273 个元素;1920 / 2560 与原站数值相同;i18n-check 全部通过;图片、中文、手机、交互都人工检查过
+- 产物在 `template-inbox/nordic-atelier-20261031/`
+
 ## 2026-10-27 · Halvard Studio 首页和联系页合并成一个两页模板
 
 - 已上传并发布到线上 https://design-vault-chi.vercel.app,条目 7e15941ada73(kind: site,入口 site-…/index.html,含 contact.html);上传 preview.zip + 解压后的两个页面 + 封面,标题、简介、标签中英两版齐全,提示词和源码(tsx)已存;方式同前:Chrome 里已登录的站长会话直传 R2 + JSON 建条目。核对:不登录访问 /t/7e15941ada73 返回 200,两个页面和封面 200,首页 → 联系页、联系页 → 首页的链接都在
