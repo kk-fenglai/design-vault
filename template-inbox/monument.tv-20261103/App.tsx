@@ -25,7 +25,7 @@ html[lang="zh-CN"] .font-serif { line-height: 1.3; }
 
 .track { position: relative; }
 .track + .track { z-index: 1; }
-.track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; }
+.track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
 .scene { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
@@ -371,12 +371,16 @@ function Hero() {
   const redText = useRef<HTMLDivElement>(null);
   const orange = useRef<HTMLDivElement>(null);
   const orangeText = useRef<HTMLDivElement>(null);
+  const sceneEl = useRef<HTMLDivElement>(null);
   const ref = useTrack((p) => {
     const els = [red.current, redText.current, orange.current, orangeText.current];
+    const titles = sceneEl.current ? Array.from(sceneEl.current.querySelectorAll<HTMLElement>("h1")) : [];
     if (p < 0) {
       els.forEach((e) => e && (e.style.clipPath = ""));
+      titles.forEach((h) => (h.style.transform = ""));
       return;
     }
+    titles.forEach((h) => (h.style.transform = `translateY(${-p * 945}px)`));
     const k = seg(p, 0, 0.29);
     const redClip = poly([[0, 0], [lerp(35, 0, k), 0], [lerp(33, 0, k), 30], [lerp(54, 0, k), 100], [0, 100]]);
     const orangeClip = poly([[lerp(60, 100, k), 0], [100, 0], [100, 100], [lerp(80, 100, k), 100]]);
@@ -389,7 +393,7 @@ function Hero() {
   const h1 = "absolute left-[102px] top-[15px] w-[1201px] " + H;
   return (
     <section ref={ref} className="track" style={{ height: 4050 }}>
-      <div className="scene bg-oxblood max-md:hidden">
+      <div ref={sceneEl} className="scene bg-oxblood max-md:hidden">
         <video className="absolute inset-0 h-full w-full object-cover" autoPlay={!reduce} muted loop playsInline poster="https://assets.mixkit.co/videos/2385/2385-thumb-1080-0.jpg">
           <source src="https://assets.mixkit.co/videos/2385/2385-720.mp4" type="video/mp4" />
         </video>
@@ -443,9 +447,8 @@ function Clients() {
       if (reel.current) reel.current.style.transform = "";
       return;
     }
-    const k = seg(p, 0, 0.29);
-    const l1 = lerp(100, 0, k);
-    const l2 = Math.min(100, l1 + 22);
+    const l1 = lerp(100, 0, seg(p, 0, 0.27));
+    const l2 = lerp(100, 0, seg(p, 0, 0.3));
     if (scene.current) scene.current.style.clipPath = poly([[l1, 0], [100, 0], [100, 100], [l2, 100]]);
     if (reel.current) reel.current.style.transform = `translateX(${lerp(1338, -1800, seg(p, 0.15, 0.73))}px)`;
   });
@@ -486,20 +489,24 @@ function Clients() {
 function AboutScene() {
   const t = useT();
   const scene = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
   const ref = useTrack((p) => {
     if (!scene.current) return;
     if (p < 0) {
       scene.current.style.clipPath = "";
+      if (photo.current) photo.current.style.transform = "";
       return;
     }
-    const t0 = lerp(100, 0, seg(p, 0, 0.46));
-    const t1 = lerp(100, 0, seg(p, 0, 0.31));
-    scene.current.style.clipPath = poly([[0, t0], [27.7, t1], [92.7, t1], [100, t0], [100, 100], [0, 100]]);
+    const t0 = lerp(100, 0, seg(p, 0, 0.3));
+    const t1 = lerp(100, 0, seg(p, 0, 0.25));
+    const k = seg(p, 0, 0.3);
+    scene.current.style.clipPath = poly([[0, t0], [lerp(27.7, 10, k), t1], [lerp(92.7, 75, k), t1], [100, t0], [100, 100], [0, 100]]);
+    if (photo.current) photo.current.style.transform = `translateY(${-p * 225}px)`;
   });
   return (
     <section ref={ref} className="track" style={{ height: 5490, marginTop: -2250 }}>
       <div ref={scene} className="scene bg-black text-cream max-md:min-h-[640px] max-md:px-6 max-md:py-16">
-        <div className="absolute left-0 top-[-90px] h-[1080px] w-full max-md:top-0 max-md:h-full">
+        <div ref={photo} className="absolute left-0 top-[-90px] h-[1080px] w-full max-md:top-0 max-md:h-full">
           <img src="https://picsum.photos/id/247/1600/1200" alt="" loading="lazy" className="block h-full w-full object-cover" />
         </div>
         <div className="absolute left-[485px] top-0 h-full w-px bg-cream/40 max-md:hidden" />
@@ -522,10 +529,21 @@ function AboutScene() {
 function TeamScene() {
   const t = useT();
   const [hovered, setHovered] = useState<number | null>(null);
-  const ref = useTrack(() => {});
+  const scene = useRef<HTMLDivElement>(null);
+  const ref = useTrack((p) => {
+    if (!scene.current) return;
+    if (p < 0) {
+      scene.current.style.clipPath = "";
+      return;
+    }
+    const k = seg(p, 0, 0.3);
+    const u = lerp(50.7, 0, k);
+    const v = lerp(50.7, 100, k);
+    scene.current.style.clipPath = poly([[0, u], [lerp(45.6, 35, k), u], [100, u], [100, v], [lerp(43, 30, k), v], [0, v]]);
+  });
   return (
     <section ref={ref} className="track" style={{ height: 5472, marginTop: -2250 }}>
-      <div className="scene bg-oxblood text-cream max-md:px-6 max-md:py-16">
+      <div ref={scene} className="scene bg-oxblood text-cream max-md:px-6 max-md:py-16">
         <h2 className={`absolute left-[227px] top-[53px] w-[591px] ${H} text-black max-md:static max-md:w-auto`}>{t("Great stories require great teams")}</h2>
         <div className="absolute left-[734px] top-[821px] max-md:static max-md:mt-10">
           <Button variant="black">{t("Get to know the team")}</Button>
@@ -563,11 +581,12 @@ function PressScene() {
       scene.current.style.clipPath = "";
       return;
     }
-    const s1 = lerp(100, 0, seg(p, 0.1, 0.44));
-    const s2 = lerp(100, 0, seg(p, 0, 0.34));
-    const s3 = lerp(100, 0, seg(p, 0.15, 0.49));
-    const s4 = lerp(100, 0, seg(p, 0.2, 0.54));
-    scene.current.style.clipPath = poly([[0, s1], [25, s1], [25, s2], [50, s2], [50, s3], [75, s3], [75, s4], [100, s4], [100, 100], [0, 100]]);
+    const s0 = lerp(100, 0, seg(p, 0.15, 0.45));
+    const s1 = lerp(100, 0, seg(p, 0.12, 0.42));
+    const s2 = lerp(100, 0, seg(p, 0.18, 0.48));
+    const s3 = lerp(100, 0, seg(p, 0.14, 0.47));
+    const s4 = lerp(100, 0, seg(p, 0.2, 0.5));
+    scene.current.style.clipPath = poly([[0, s0], [25, s1], [50, s2], [75, s3], [100, s4], [100, 100], [0, 100]]);
   });
   return (
     <section ref={ref} className="track" style={{ height: 4608, marginTop: -2898 }}>
@@ -605,20 +624,24 @@ function PressScene() {
 function ContactScene() {
   const t = useT();
   const scene = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
   const ref = useTrack((p) => {
     if (!scene.current) return;
     if (p < 0) {
       scene.current.style.clipPath = "";
+      if (content.current) content.current.style.transform = "";
       return;
     }
     const f = lerp(100, 0, seg(p, 0, 0.58));
+    const k = seg(p, 0.58, 1) ** 2;
+    if (content.current) content.current.style.transform = `translateY(${-360 * k}px) scale(${1 - 0.15 * k})`;
     scene.current.style.clipPath = poly([[0, f], [100, f], [100, 100], [0, 100]]);
   });
   return (
     <section ref={ref} className="track" style={{ height: 3600, marginTop: -2475 }}>
       <div ref={scene} className="scene">
-        <div className="flex h-full flex-col max-md:h-auto" onMouseLeave={() => setExpanded(null)}>
+        <div ref={content} className="flex h-full origin-center flex-col max-md:h-auto" onMouseLeave={() => setExpanded(null)}>
           {BANDS.map((b, i) => (
             <motion.div
               key={b.line1}
@@ -649,28 +672,33 @@ function ContactScene() {
 function Footer() {
   const t = useT();
   const scene = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const ref = useTrack((p) => {
     if (!scene.current) return;
     if (p < 0) {
       scene.current.style.clipPath = "";
+      if (content.current) content.current.style.transform = "";
       return;
     }
-    const g1 = lerp(100, 0, seg(p, 0.15, 0.8));
-    const g2 = lerp(100, 0, seg(p, 0, 0.6));
-    const g3 = lerp(100, 0, seg(p, 0.3, 1));
-    scene.current.style.clipPath = poly([[0, g1], [33, g1], [33, g2], [66, g2], [66, g3], [100, g3], [100, 100], [0, 100]]);
+    const g0 = lerp(100, 0, seg(p, 0.45, 1));
+    const g1 = lerp(100, 0, seg(p, 0.4, 0.95));
+    const g2 = lerp(100, 0, seg(p, 0.5, 1));
+    const g3 = lerp(100, 0, seg(p, 0.45, 1));
+    scene.current.style.clipPath = poly([[0, g0], [33, g1], [66, g2], [100, g3], [100, 100], [0, 100]]);
+    if (content.current) content.current.style.transform = `translateY(${g0 * 14.4}px)`;
   });
   const col = "mt-3 flex flex-col font-display text-[27px] uppercase leading-[0.85]";
   return (
     <footer ref={ref} className="track" style={{ height: 2025, marginTop: -2025 }}>
       <div ref={scene} className="scene pinstripe-cream bg-black text-[12px] text-cream max-md:px-6 max-md:py-16">
+        <div ref={content} className="absolute inset-0 max-md:static">
         <Wordmark className={`absolute left-[102px] top-[55px] text-[180px] max-md:static max-md:text-[72px]`} />
         <div className="absolute left-[899px] top-[36px] w-[505px] max-md:static max-md:mt-10 max-md:w-auto">
-          <p className="font-sans text-[16.5px]">{t("Address")}</p>
+          <h3 className="font-sans text-[16.5px] font-normal">{t("Address")}</h3>
           <p className="mt-3 font-display text-[27px] uppercase leading-[0.85] tracking-[-0.02em]">410 West Canyon Road, Suite 200, Moab, UT 84532</p>
           <div className="mt-[70px] grid grid-cols-[215px_1fr] max-md:mt-10 max-md:grid-cols-2">
             <div>
-              <p className="font-sans text-[16.5px]">{t("Explore")}</p>
+              <h3 className="font-sans text-[16.5px] font-normal">{t("Explore")}</h3>
               <div className={col}>
                 {NAV.map((l) => (
                   <a key={l} href="#">
@@ -680,7 +708,7 @@ function Footer() {
               </div>
             </div>
             <div>
-              <p className="font-sans text-[16.5px]">{t("Follow us")}</p>
+              <h3 className="font-sans text-[16.5px] font-normal">{t("Follow us")}</h3>
               <div className={col}>
                 {SOCIAL.map((s) => (
                   <a key={s} href="#">
@@ -692,7 +720,7 @@ function Footer() {
           </div>
         </div>
         <div className="absolute left-[985px] top-[793px] max-md:static max-md:mt-10">
-          <p className="font-sans text-[16.5px]">{t("Say hello")}</p>
+          <h3 className="font-sans text-[16.5px] font-normal">{t("Say hello")}</h3>
           <a href="#" className="font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[32px]">
             hello@vistareel.tv
           </a>
@@ -700,6 +728,7 @@ function Footer() {
         <div className="absolute bottom-[18px] left-[102px] flex gap-[75px] font-sans text-[10.5px] font-medium max-md:static max-md:mt-10 max-md:gap-8">
           <span>{t("Copyright © Vistareel 2026")}</span>
           <a href="#">{t("Privacy")}</a>
+        </div>
         </div>
         <RightRail />
       </div>

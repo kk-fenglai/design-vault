@@ -82,7 +82,7 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 touch "<scratchpad>/.s2t-run-{domain}"
 ```
 
-读 `references/capture.md`,照它的步骤做:1440×900 打开 → 关遮挡物 → `scroll-probe.js`(滚到底再回顶,记录滚动揭示动画、吸顶、走马灯)→ viewport 和 fullpage 截图 → `extract.js` 拿 `domData`(含样式表里读到的悬停变化,并给每个区块打上 `data-s2t`)→ **逐区块截图** → 悬停兜底(样式表读不到时用 `hover-probe.js` + `browser_hover`)→ 390×844 再跑一次 extract.js 拿 `mobileData` → **交互探针** `interaction-probe.js`(鼠标视差 / 光标 / 磁吸、平滑滚动库、clip-path 揭示,存 `interactions.json`)。`domData`、`mobileData` 都用 Write 存成 JSON,第 5 步要用。
+读 `references/capture.md`,照它的步骤做(滚动探针报出 ≥ 3 个整屏高的 sticky 元素时,多跑一个 `pinned-probe.js` 按幕采集,第 5 步 compare.js 加 `--pinned` 按幕计分):1440×900 打开 → 关遮挡物 → `scroll-probe.js`(滚到底再回顶,记录滚动揭示动画、吸顶、走马灯)→ viewport 和 fullpage 截图 → `extract.js` 拿 `domData`(含样式表里读到的悬停变化,并给每个区块打上 `data-s2t`)→ **逐区块截图** → 悬停兜底(样式表读不到时用 `hover-probe.js` + `browser_hover`)→ 390×844 再跑一次 extract.js 拿 `mobileData` → **交互探针** `interaction-probe.js`(鼠标视差 / 光标 / 磁吸、平滑滚动库、clip-path 揭示,存 `interactions.json`)。`domData`、`mobileData` 都用 Write 存成 JSON,第 5 步要用。
 
 功能区模式下,第 5 步验收和第 3 步写提示词都只看目标区块;但 extract.js 照常跑整页,因为色板和字体是全站共享的。
 

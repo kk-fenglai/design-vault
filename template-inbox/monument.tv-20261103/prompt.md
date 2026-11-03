@@ -40,7 +40,7 @@ The "scene" CSS (every scene is a 100vh block pinned inside a taller scroll trac
 ```css
 .track { position: relative; }
 .track + .track { z-index: 1; }
-.track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; }
+.track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
 .scene { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
@@ -80,14 +80,14 @@ There is no centered container. Scene content is positioned inside the 1440×900
   1. Video: `<video className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline poster="https://assets.mixkit.co/videos/2385/2385-thumb-1080-0.jpg"><source src="https://assets.mixkit.co/videos/2385/2385-720.mp4" type="video/mp4" /></video>`; both URLs must be exactly these.
   2. Red panel: `absolute inset-0 bg-oxblood` with `clip-path: polygon(0 0, A 0, B 30%, C 100%, 0 100%)` where at progress 0 `A = 35%`, `B = 33%`, `C = 54%` and all three go linearly to `0%` at progress 0.29 (stay 0 after). The scene's `--p` drives it.
   3. Orange panel: `absolute inset-0 bg-orange pinstripe-dark` with `clip-path: polygon(D 0, 100% 0, 100% 100%, E 100%)` where at progress 0 `D = 60%`, `E = 80%` and both go linearly to `100%` at progress 0.29.
-  4. Headline, three copies of the same `<h1>` text "Ready for TV that lands?" each `absolute left-[102px] top-[15px] w-[1201px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]`: copy A `text-cream` unclipped; copy B `text-orange` with the red panel's polygon as its own `clip-path` (same values, recomputed because the h1 box is not the scene box: use the scene-relative polygon converted with `clip-path` on a full-scene wrapper `absolute inset-0` that holds the copy); copy C `text-black` clipped to the orange panel's polygon the same way. Below `md` only copy C is rendered.
+  4. Headline, three copies of the same `<h1>` text "Ready for TV that lands?" each `absolute left-[102px] top-[15px] w-[1201px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]`: copy A `text-cream` unclipped; copy B `text-orange` with the red panel's polygon as its own `clip-path` (same values, recomputed because the h1 box is not the scene box: use the scene-relative polygon converted with `clip-path` on a full-scene wrapper `absolute inset-0` that holds the copy); copy C `text-black` clipped to the orange panel's polygon the same way. All three `<h1>` elements (not the clipped wrappers) get `transform: translateY(−Y)` where `Y = progress × 945px`, so the headline drifts up and out while the panels wipe. Below `md` only copy C is rendered, without the transform.
   5. Arrow: this exact SVG `<svg viewBox="0 0 187 181" width="140" height="136" fill="#020202"><path d="M98 0l89 90-89 91-29-30 38-39H0V69h107L69 30z"/></svg>` at `absolute left-[1091px] top-[359px]` (below `md`: static, 72px wide, right-aligned).
   6. Lead block at `absolute left-[218px] top-[674px] w-[331px]`: `<h2>` "Vistareel is where big stories meet careful storytelling." (`font-serif text-[39px] font-medium leading-none tracking-[-0.02em] text-orange`) then `<p className="mt-[33px] font-sans text-[16.5px] leading-[1.2] tracking-[-0.02em] text-orange">` "From first pitch to final cut, we make television people remember."
   7. The right rail from section 5.
 - Below `md` the hero is three stacked blocks: an orange pinstriped block (`px-6 pt-[84px] pb-10`) with the black 72px headline and the arrow; the video (`aspect-video`) with a 90px amber circle in the middle holding a `Play` icon (`lucide Play size={28}`, `text-black`); then an oxblood block with the lead and paragraph (`px-6 py-10`).
 
 8. The Clients scene (`<section className="track">`, track height 5850px, `margin-top: -2475px`):
-- Scene container: `scene bg-oxblood text-orange` with `clip-path: polygon(L1 0, 100% 0, 100% 100%, L2 100%)` where at progress 0 `L1 = L2 = 100%`, at progress 0.29 `L1 = L2 = 0%`, and in between `L2 = L1 + 22%` capped at 100% (the top point leads).
+- Scene container: `scene bg-oxblood text-orange` with `clip-path: polygon(L1 0, 100% 0, 100% 100%, L2 100%)` where at progress 0 `L1 = L2 = 100%`; `L1` goes linearly to `0%` at progress 0.27 and `L2` to `0%` at progress 0.3 (the top point leads); the finished shape is the full rectangle.
 - Content:
   - `<h2>` at `absolute left-[102px] top-[15px] w-[880px] max-w-[808.5px] font-display text-[193.5px] uppercase leading-[0.85] tracking-[-0.02em]`: "Major" followed by this exact © badge inline (`inline-block align-top ml-2`, 121×147): `<svg viewBox="0 0 162 196" width="121" height="147" fill="none" stroke="currentColor" stroke-width="14"><rect x="10" y="10" width="142" height="176" rx="40"/><path d="M112 70a34 34 0 1 0 0 56" stroke-linecap="round"/></svg>` then a line break, "stories" (line break) "well told."
   - Lead at `absolute left-[1009px] top-[36px] w-[356px] font-serif text-[39px] font-medium leading-none tracking-[-0.02em]`: "We chase the stories that matter and shape them with care, craft and nerve."
@@ -97,7 +97,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Below `md`: single column, `px-6 py-16`, h2 72px, lead, paragraph, button, then the logo cells in a horizontally scrollable row (`flex gap-6 overflow-x-auto`, each cell `h-[160px] w-[160px] text-[24px]`).
 
 9. The About scene (`<section className="track">`, track height 5490px, `margin-top: -2250px`):
-- Scene container: `scene bg-black text-cream` with `clip-path: polygon(0 T0, 27.7% T1, 92.7% T2, 100% T0, 100% 100%, 0 100%)` where at progress 0 every T is `100%`; `T1` and `T2` reach `0%` at progress 0.31, `T0` reaches `0%` at progress 0.46 (linear each).
+- Scene container: `scene bg-black text-cream` with `clip-path: polygon(0 T0, X1 T1, X2 T1, 100% T0, 100% 100%, 0 100%)` where at progress 0 every T is `100%`, `X1 = 27.7%`, `X2 = 92.7%`; `T1` reaches `0%` at progress 0.25, `T0` reaches `0%` at progress 0.3, and over 0–0.3 `X1` goes to `10%` and `X2` to `75%` (linear each). The photo wrapper (the `absolute left-0 top-[-90px] h-[1080px] w-full` block) gets `transform: translateY(−progress × 225px)`.
 - Content:
   - Background image `<img src="https://picsum.photos/id/247/1600/1200">` (must be exactly this URL) in an `absolute left-0 top-[-90px] h-[1080px] w-full` box, `object-cover`.
   - Two guide lines: `absolute left-[485px] top-0 h-full w-px bg-cream/40` and `absolute left-0 top-[468px] h-px w-full bg-cream/40`.
@@ -109,7 +109,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Below `md`: the image is a `relative` block with `min-h-[640px]` and the content stacked over it in `px-6 py-16` (headline horizontal 72px, lead, paragraph, button).
 
 10. The Team scene (`<section className="track">`, track height 5472px, `margin-top: -2250px`):
-- Scene container: `scene bg-oxblood text-cream` (no clip-path).
+- Scene container: `scene bg-oxblood text-cream` with `clip-path: polygon(0 U, X1 U, 100% U, 100% V, X2 V, 0 V)` where at progress 0 `U = V = 50.7%`, `X1 = 45.6%`, `X2 = 43%`, and at progress 0.3 `U = 0%`, `V = 100%`, `X1 = 35%`, `X2 = 30%` (linear each): the scene opens from a horizontal line just below the middle, upward and downward at once.
 - Content:
   - `<h2>` at `absolute left-[227px] top-[53px] w-[591px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] text-black`: "Great stories require great teams".
   - Button "Get to know the team" (black variant) at `absolute left-[734px] top-[821px]`.
@@ -117,7 +117,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Below `md`: `px-6 py-16`, headline 72px, the list (`text-[18px]`, number / name / role on one row), button.
 
 11. The Press scene (`<section className="track">`, track height 4608px, `margin-top: -2898px`):
-- Scene container: `scene bg-cream text-black` with `clip-path: polygon(0 S1, 25% S1, 25% S2, 50% S2, 50% S3, 75% S3, 75% S4, 100% S4, 100% 100%, 0 100%)` where each S starts at `100%` and reaches `0%` in this order: S2 over progress 0–0.34, S1 over 0.1–0.44, S3 over 0.15–0.49, S4 over 0.2–0.54 (linear each).
+- Scene container: `scene bg-cream text-black` with `clip-path: polygon(0 S0, 25% S1, 50% S2, 75% S3, 100% S4, 100% 100%, 0 100%)` (a 7-vertex shape whose top edge is a polyline through five x positions) where each S starts at `100%` and reaches `0%`: S1 over progress 0.12–0.42, S3 over 0.14–0.47, S0 over 0.15–0.45, S2 over 0.18–0.48, S4 over 0.2–0.5 (linear each).
 - Content:
   - `<h2>` at `absolute left-[117px] top-[15px] w-[1127px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]`: "Big stories." (line 1) then "Big buzz." as a second line with `text-right` (`block text-right`).
   - Eye mark at `absolute left-[117px] top-[189px]`, this exact SVG: `<svg viewBox="0 0 331 188" width="248" height="141" fill="none" stroke="#3b758b" stroke-width="16"><path d="M12 94c50-70 100-82 153-82s103 12 154 82c-51 70-101 82-154 82S62 164 12 94z"/><circle cx="165" cy="94" r="38" fill="#3b758b" stroke="none"/></svg>`.
@@ -132,7 +132,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Below `md`: `px-6 py-16`, headline 72px (second line still right-aligned), eye at 124×70, lead, paragraph, the card rail (`w-[300px]` cards, image `h-[205px]`), button.
 
 12. The Contact scene (`<section className="track">`, track height 3600px, `margin-top: -2475px`):
-- Scene container: `scene` with `clip-path: polygon(0 F, 100% F, 100% 100%, 0 100%)` where `F` goes from `100%` at progress 0 to `0%` at progress 0.58.
+- Scene container: `scene` with `clip-path: polygon(0 F, 100% F, 100% 100%, 0 100%)` where `F` goes from `100%` at progress 0 to `0%` at progress 0.58. The bands wrapper (the `flex h-full flex-col` block) gets `transform-origin: 50% 50%` and `transform: translateY(−360px × k) scale(1 − 0.15 × k)` where `k = (clamp((progress − 0.58) / 0.42, 0, 1))²`: while the footer rises over it the contact content shrinks toward the centre and lifts.
 - Layout: three stacked bands (`flex flex-col h-full`), each a `motion.div` with `animate={{ flexBasis: expanded ? "773px" : "300px" }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}` and `overflow-hidden`; the band whose pointer is over it is expanded (none expanded by default; below `md` every band is `min-h-[200px]` and the second line is always visible).
 - Bands, in this order (background / text color / line 1 / line 2 / button label):
   1. `bg-oxblood text-orange` — "Contact" — "Get in touch with us" — "Send a note"
@@ -141,7 +141,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Inside each band: a `relative h-[300px]` header row with the line-1 `<h2>` at `absolute left-[102px] top-[60px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:text-[72px]` and the 140×136 arrow SVG from section 7 (`fill="currentColor"`) at `absolute right-[102px] top-[82px] max-md:hidden`; under it, the expanded content `pl-[102px] pb-[60px] max-md:pl-6`: line 2 as `<h3 className="font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] w-[1058px] max-md:w-auto max-md:text-[56px]">` and the black-variant button with the band's button label (`mt-10`).
 
 13. The Footer (`<footer className="track">`, track height 2025px, `margin-top: -2025px`):
-- Scene container: `scene bg-black pinstripe-cream text-cream text-[12px]` (12px is the footer base size; every child sets its own) with `clip-path: polygon(0 G1, 33% G1, 33% G2, 66% G2, 66% G3, 100% G3, 100% 100%, 0 100%)` where G2 goes 100%→0% over progress 0–0.6, G1 over 0.15–0.8, G3 over 0.3–1.
+- Scene container: `scene bg-black pinstripe-cream text-cream text-[12px]` (12px is the footer base size; every child sets its own) with `clip-path: polygon(0 G0, 33% G1, 66% G2, 100% G3, 100% 100%, 0 100%)` (a 6-vertex shape whose top edge is a polyline through four x positions) where each G goes 100%→0%: G1 over progress 0.4–0.95, G0 over 0.45–1, G3 over 0.45–1, G2 over 0.5–1 (linear each). Everything inside the scene except the right rail sits in one `absolute inset-0` content block that gets `transform: translateY(G0 × 14.4px)` (G0 as the 0–100 number), so the content hangs below the rising edge and settles into place at progress 1. The four labels Address, Explore, Follow us, Say hello are `<h3>` elements (`font-sans text-[16.5px] font-normal`).
 - Content:
   - Wordmark `absolute left-[102px] top-[55px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]`: "Vista" (line break) "Reel".
   - Right column `absolute left-[899px] top-[36px] w-[505px]`: "Address" (`font-sans text-[16.5px]`), then "410 West Canyon Road, Suite 200, Moab, UT 84532" (`mt-3 font-display text-[27px] uppercase leading-[0.85] tracking-[-0.02em]`); `mt-[70px] grid grid-cols-[215px_1fr]`: column 1 "Explore" (`font-sans text-[16.5px]`) over Work, About, Team, Casting, Press (`mt-3 flex flex-col font-display text-[27px] uppercase leading-[0.85]`); column 2 "Follow us" over Instagram, Vimeo, LinkedIn (same classes).
