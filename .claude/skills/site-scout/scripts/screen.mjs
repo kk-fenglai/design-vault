@@ -1,6 +1,9 @@
 // 候选网站初筛:真的打开看一眼,判断能不能抽、适合整站还是首屏功能区
 //
-// 用法:node screen.mjs <candidates.json> <输出.json> [--max 8] [--shots <目录>] [--start 0]
+// 用法:node screen.mjs <candidates.json> <输出.json> [--max 8] [--shots <目录>] [--pages <目录>] [--start 0]
+//   --pages 给目录时另存整页长图(720px 宽,最高 6000px),给 references/rubric.md 的 C / D / E 看图打分用
+//   signals:rubric.md 里的量化信号(h1px、displayFont、palette、reveals、hoverTransitions、cursor、marquee、smoothScroll),
+//   signalScore 是按 rubric 算的 A + B 信号分(0–40),看图后再补 C / D / E
 //   逐个打开候选(1440×900),记录:能否打开(Cloudflare / 登录墙 / 骨架屏)、页面高度、大区块数、
 //   整屏 sticky 幕数(钉屏站)、WebGL 画布占比(3D)、视频、字体数、底色数、h1 字号,并给一个裁判:
 //   verdict: "site"(≥ 3 个区块 → 行业整站)| "hero"(单屏 / 区块少 → 只做首屏功能区)| "skip"(打不开)
@@ -19,8 +22,9 @@ const args = process.argv.slice(2);
 const inFile = args[0], out = args[1];
 if (!inFile || !out) { console.error("用法:node screen.mjs <candidates.json> <输出.json> [--max 8] [--shots 目录] [--start 0]"); process.exit(1); }
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 && args[i + 1] ? args[i + 1] : d; };
-const max = Number(opt("--max", 8)), start = Number(opt("--start", 0)), shots = opt("--shots", "");
+const max = Number(opt("--max", 8)), start = Number(opt("--start", 0)), shots = opt("--shots", ""), pages = opt("--pages", "");
 if (shots) mkdirSync(shots, { recursive: true });
+if (pages) mkdirSync(pages, { recursive: true });
 const candidates = JSON.parse(readFileSync(inFile, "utf8")).slice(start, start + max);
 
 const launchOpts = { args: ["--no-sandbox"] };
@@ -37,8 +41,17 @@ for (const c of candidates) {
     const t = (await page.title()) || "";
     if (/just a moment|attention required|verify you are|access denied|checking your browser/i.test(t) || r.status === 403 || r.status === 503) { r.reasons.push(`被拦截(${t || r.status})`); results.push(r); await page.close(); continue; }
     if (r.status >= 400) { r.reasons.push(`HTTP ${r.status}`); results.push(r); await page.close(); continue; }
-    // 轻滚一下触发懒加载,再回顶
-    await page.evaluate(async () => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 12000); y += 900) { scrollTo(0, y); await new Promise((res) => setTimeout(res, 120)); } scrollTo(0, 0); });
+    // 关掉 cookie 条 / 订阅弹窗 / 地区选择,不然缩略图全是弹窗(先 Esc,再点常见按钮,最后把还盖着视口中心的固定层藏掉)
+    await page.keyboard.press("Escape").catch(() => {});
+    for (const name of [/^(accept( all)?|accept all cookies|allow all|agree|i agree|got it|ok|okay|continue|yes|no thanks|no, thanks|close|×|✕|x)$/i, /^(decline|reject( all)?|deny)$/i, /accept|agree|continue/i]) {
+      const b = page.getByRole("button", { name }).first();
+      if (await b.isVisible().catch(() => false)) { await b.click({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(400); }
+    }
+    await page.evaluate(() => { const vw = innerWidth, vh = innerHeight; for (const h of document.elementsFromPoint(vw / 2, vh / 2)) { const s = getComputedStyle(h); const r = h.getBoundingClientRect(); if ((s.position === "fixed" || s.position === "absolute") && r.width < vw * 0.9 && r.width > 200 && r.height > 120 && r.height < vh * 0.9 && /dialog|modal|popup|newsletter|cookie|consent|overlay|klaviyo|gdpr|region|country/i.test((h.className || "") + " " + h.id + " " + (h.getAttribute("role") || "") + " " + (h.getAttribute("aria-label") || ""))) { h.style.display = "none"; } } for (const e of document.querySelectorAll('[class*="overlay"],[class*="backdrop"],[class*="modal-bg"]')) { const s = getComputedStyle(e); if (s.position === "fixed" && e.getBoundingClientRect().width >= vw * 0.9 && parseFloat(s.opacity) > 0) e.style.display = "none"; } });
+    // 滚之前记下「还没出现」的元素(opacity < 1 或带位移),滚完数有多少就位了 = 滚动揭示动画
+    await page.evaluate(() => { let k = 0; for (const e of document.querySelectorAll("*")) { if (k > 1500) break; const s = getComputedStyle(e); const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 20) continue; if (parseFloat(s.opacity) < 0.95 || (s.transform !== "none" && !/matrix\(1, 0, 0, 1, 0, 0\)/.test(s.transform))) { e.setAttribute("data-sc-pending", "1"); k++; } } });
+    // 慢滚一遍触发懒加载和揭示动画,再回顶
+    await page.evaluate(async () => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 12000); y += 600) { scrollTo(0, y); await new Promise((res) => setTimeout(res, 220)); } scrollTo(0, 0); });
     await page.waitForTimeout(800);
     const info = await page.evaluate(() => {
       const vh = innerHeight, vw = innerWidth, cs = (e) => getComputedStyle(e);
@@ -52,7 +65,28 @@ for (const c of candidates) {
       for (const e of document.querySelectorAll("h1,h2,h3,p,a,button,span,li,div")) { const s = cs(e); if (e.textContent.trim()) fonts.add(s.fontFamily.split(",")[0].replace(/"/g, "").trim()); const bg = s.backgroundColor; if (bg && !/rgba\(\d+, \d+, \d+, 0\)/.test(bg) && e.getBoundingClientRect().width > 200) bgs.add(bg); }
       const h1 = document.querySelector("h1");
       const loginWall = /\b(sign in|log in|login)\b/i.test(document.title) && document.querySelectorAll("input[type=password]").length > 0;
-      return { pageHeight: document.documentElement.scrollHeight, sections: tops.length, sticky, webgl: Math.max(0, ...canvas.filter((c) => c.ctx === "webgl" || c.ctx === "webgpu").map((c) => c.coverage)), video: document.querySelectorAll("video").length, fonts: fonts.size, backgrounds: bgs.size, h1: h1 ? cs(h1).fontSize : null, textLength: text.length, loginWall, lang: document.documentElement.lang || "" };
+      // rubric.md 的量化信号
+      const SYSTEM = /^(inter|roboto|arial|helvetica|helvetica neue|system-ui|-apple-system|segoe ui|sans-serif|ui-sans-serif|open sans|lato)$/i;
+      const bigText = [...document.querySelectorAll("h1,h2,[class*=title],[class*=heading],[class*=display]")].map((e) => ({ e, px: parseFloat(cs(e).fontSize) })).filter((x) => x.e.textContent.trim() && x.e.getBoundingClientRect().width > 0).sort((a, b) => b.px - a.px);
+      const h1px = bigText[0] ? Math.round(bigText[0].px) : (h1 ? Math.round(parseFloat(cs(h1).fontSize)) : 0);
+      const displayFont = bigText[0] ? cs(bigText[0].e).fontFamily.split(",")[0].replace(/["']/g, "").trim() : "";
+      const reveals = [...document.querySelectorAll("[data-sc-pending]")].filter((e) => { const s = cs(e); return parseFloat(s.opacity) >= 0.95 && (s.transform === "none" || /matrix\(1, 0, 0, 1, 0, 0\)/.test(s.transform)); }).length;
+      const links = [...document.querySelectorAll("a,button")].filter((e) => e.getBoundingClientRect().width > 0).slice(0, 200);
+      const hoverTransitions = links.length ? links.filter((e) => { const t = cs(e).transition; return t && t !== "all 0s ease 0s" && !/^none/.test(t) && !/\b0s\b.*\b0s\b/.test(t.replace(/,/g, "")); }).length / links.length : 0;
+      const cursor = [...document.querySelectorAll("[class*=cursor],[id*=cursor]")].some((e) => { const s = cs(e); return (s.position === "fixed" || s.position === "absolute") && s.pointerEvents === "none"; }) || cs(document.body).cursor === "none";
+      const marquee = [...document.querySelectorAll("*")].slice(0, 2500).some((e) => /marquee|ticker/i.test(e.className?.toString() || "") || (cs(e).animationName && /marquee|scroll|ticker|slide/i.test(cs(e).animationName)));
+      const smoothScroll = !!(window.lenis || window.Lenis || document.documentElement.classList.contains("lenis") || document.querySelector("[data-scroll-container]") || cs(document.documentElement).scrollBehavior === "smooth");
+      const signals = { h1px, displayFont, systemFont: SYSTEM.test(displayFont), palette: bgs.size, reveals, hoverTransitions: +hoverTransitions.toFixed(2), cursor, marquee, smoothScroll, sticky };
+      let A = 0, B = 0;
+      A += h1px >= 96 ? 6 : h1px >= 64 ? 4 : h1px >= 40 ? 2 : 0;
+      A += displayFont && !signals.systemFont ? 6 : 0;
+      A += bgs.size >= 3 && bgs.size <= 6 ? 4 : bgs.size === 2 || (bgs.size >= 7 && bgs.size <= 8) ? 2 : 0;
+      B += reveals >= 8 ? 6 : reveals >= 1 ? 3 : 0;
+      B += sticky >= 3 ? 6 : 0;
+      B += hoverTransitions >= 0.6 ? 3 : hoverTransitions >= 0.3 ? 1 : 0;
+      B += (cursor ? 2 : 0) + (marquee ? 2 : 0) + (smoothScroll ? 2 : 0);
+      signals.signalScore = { A: Math.min(20, A), B: Math.min(20, B) };
+      return { pageHeight: document.documentElement.scrollHeight, sections: tops.length, sticky, webgl: Math.max(0, ...canvas.filter((c) => c.ctx === "webgl" || c.ctx === "webgpu").map((c) => c.coverage)), video: document.querySelectorAll("video").length, fonts: fonts.size, backgrounds: bgs.size, h1: h1 ? cs(h1).fontSize : null, textLength: text.length, loginWall, lang: document.documentElement.lang || "", signals };
     });
     Object.assign(r, info);
     if (info.loginWall) r.reasons.push("登录墙");
@@ -67,12 +101,14 @@ for (const c of candidates) {
       if (info.video) r.reasons.push(`${info.video} 个视频,素材要替换`);
     }
     if (shots && r.ok) { const f = join(shots, `${c.domain}.jpg`); await page.screenshot({ path: f, type: "jpeg", quality: 60, scale: "css" }); r.shot = f; }
+    if (pages && r.ok) { const f = join(pages, `${c.domain}.jpg`); await page.setViewportSize({ width: 1440, height: 900 }); await page.screenshot({ path: f, type: "jpeg", quality: 50, scale: "css", fullPage: true, clip: { x: 0, y: 0, width: 1440, height: Math.min(info.pageHeight, 6000) } }).catch(() => {}); r.page = f; }
   } catch (e) {
     r.reasons.push(`打不开:${String(e.message).split("\n")[0].slice(0, 80)}`);
   }
   await page.close();
   results.push(r);
-  console.log(`${r.ok ? "✓" : "✗"} ${c.domain.padEnd(30)} ${r.verdict.padEnd(5)} ${r.reasons.join(";")}`);
+  const sg = r.signals ? ` A${r.signals.signalScore.A}+B${r.signals.signalScore.B} h1=${r.signals.h1px}px ${r.signals.displayFont.slice(0, 18)} pal=${r.signals.palette} rev=${r.signals.reveals} hov=${r.signals.hoverTransitions}${r.signals.cursor ? " cursor" : ""}${r.signals.marquee ? " marquee" : ""}${r.signals.smoothScroll ? " smooth" : ""}` : "";
+  console.log(`${r.ok ? "✓" : "✗"} ${c.domain.padEnd(28)} ${r.verdict.padEnd(5)}${sg}  ${r.reasons.join(";")}`);
 }
 await browser.close();
 writeFileSync(out, JSON.stringify(results, null, 2));

@@ -1,6 +1,7 @@
 // 从创意网站画廊里找候选网站
 //
-// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--limit 40] [--source httpster,dark,curated,hoverstates,saas](brutalist 要显式加,失效链接多)
+// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
+//   默认来源按「出好看站的概率」排:typewolf(排版)、hoverstates(编辑感)、dark、curated、sitesee、csswinner、httpster(按行业)、saas;commerce / ecomm 是电商专站,brutalist 失效链接多,都要显式加
 //                     [--exclude <gap.json>](跳过 done 里的域名)[--keyword "coffee,bakery"]
 //
 // 每个来源只取外链和标题 / 标签,不下载对方的图片。来源说明见 references/sources.md。
@@ -14,14 +15,14 @@ if (!out || out.startsWith("--")) { console.error("用法:node scout.mjs <输出
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 && args[i + 1] ? args[i + 1] : d; };
 const want = opt("--industry", "").split(",").map((s) => s.trim()).filter(Boolean);
 const limit = Number(opt("--limit", 40));
-const sources = opt("--source", "httpster,dark,curated,hoverstates,saas").split(",").map((s) => s.trim());
+const sources = opt("--source", "typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas").split(",").map((s) => s.trim());
 const keywords = opt("--keyword", "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const exclude = new Set();
 const ex = opt("--exclude", "");
 if (ex) { try { for (const d of JSON.parse(readFileSync(ex, "utf8")).done || []) exclude.add(d); } catch { console.error("读不到 --exclude 文件,忽略"); } }
 
 // 画廊自己、建站平台、社交平台不算候选
-const SKIP = /(^|\.)(httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design)$/i;
+const SKIP = /(^|\.)(httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design|typewolf\.com|sitesee\.co|commerce\.design|ecomm\.design|csswinner\.com|jeremiahshoaf\.com)$/i;
 // Design Vault 行业 → httpster 的 /type/ 分类
 const HTTPSTER_TYPES = { 电商: ["online-store", "fashion", "beauty", "craft"], AI: ["application-or-software", "product"], SaaS: ["application-or-software", "product", "service"], 金融科技: ["finance"], 作品集: ["art-and-photography", "design-and-illustration", "showcase", "motion", "production", "architecture-and-industrial-design"], 教育: ["education"], 医疗健康: ["health", "beauty", "sport"], 旅行: ["travel"], 餐饮: ["food-drink"], 房地产: ["property", "architecture-and-industrial-design"], 游戏: ["product"], Web3: ["finance"] };
 
@@ -69,15 +70,16 @@ for (const s of sources) {
     await details("httpster", [...pages.keys()], /httpster\.net$/i, /href="\/(?:type|style)\/([a-z0-9-]+)\/"[^>]*class="[^"]*(?:WebsiteView|tag)[^"]*"/g);
     for (const e of found.values()) if (e.source === "httpster" && pages.get(e.via)?.length) e.industries = [...new Set([...pages.get(e.via), ...e.industries.filter((i) => i !== "其他")])];
   } else if (s === "dark") {
-    const r = get("https://www.dark.design/");
-    const pages = [...new Set([...r.body.matchAll(/href="(\/site\/[^"]+)"/g)].map((m) => `https://www.dark.design${m[1]}`))];
+    const pages = [];
+    for (const l of ["https://www.dark.design/", "https://www.dark.design/?page=2", "https://www.dark.design/templates"]) { const r = get(l); if (r.status === 200) for (const m of r.body.matchAll(/href="(\/site\/[^"]+)"/g)) { const u = `https://www.dark.design${m[1]}`; if (!pages.includes(u)) pages.push(u); } }
     await details("dark.design", pages.slice(0, limit), /dark\.design$/i, null);
   } else if (s === "curated") {
     const pages = new Set();
-    for (const p of ["https://www.curated.design/", "https://www.curated.design/sites/page/2/"]) { const r = get(p); if (r.status === 200) for (const m of r.body.matchAll(/href="(\/sites\/s\/\d+\/)"/g)) pages.add(`https://www.curated.design${m[1]}`); }
+    for (const p of ["https://www.curated.design/", "https://www.curated.design/sites/page/2/", "https://www.curated.design/sites/page/3/", "https://www.curated.design/sites/page/4/"]) { const r = get(p); if (r.status === 200) for (const m of r.body.matchAll(/href="(\/sites\/s\/\d+\/)"/g)) pages.add(`https://www.curated.design${m[1]}`); }
     await details("curated.design", [...pages].slice(0, limit), /curated\.design$/i, null);
   } else if (s === "hoverstates") {
-    const r = get("https://www.hoverstat.es/");
+    const r = get("https://www.hoverstat.es/"), r2 = get("https://www.hoverstat.es/archive/");
+    r.body += r2.status === 200 ? r2.body : "";
     if (r.status === 200) for (const m of [...r.body.matchAll(/<a [^>]*href="(https?:\/\/[^"]+)"[^>]*rel="noopener noreferrer"[^>]*>/g)].slice(0, limit)) add({ url: m[1], title: domainOf(m[1]), source: "hoverstates", tags: ["editorial", "experimental"] });
   } else if (s === "saas") {
     const pages = new Set();
@@ -87,6 +89,25 @@ for (const s of sources) {
   } else if (s === "brutalist") {
     const r = get("https://brutalistwebsites.com/");
     if (r.status === 200) { let n = 0; for (const m of r.body.matchAll(/<a [^>]*href="(https?:\/\/[^"]+)"[^>]*>/g)) { if (n >= limit) break; const before = found.size; add({ url: m[1], title: domainOf(m[1]), source: "brutalistwebsites", tags: ["brutalist"] }); if (found.size > before) n++; } }
+  } else if (s === "typewolf") {
+    // 每日一站,全是排版讲究的站(审美分高的概率大);详情页里 rel="nofollow" 的外链就是原站
+    const r = get("https://typewolf.com/site-of-the-day");
+    const pages = [...new Set([...r.body.matchAll(/href="(\/site-of-the-day\/[a-z0-9-]+)"/g)].map((m) => `https://typewolf.com${m[1]}`))];
+    await details("typewolf", pages.slice(0, limit), /typewolf\.com$/i, /class="highlight-color">([^<]{2,40})</g);
+  } else if (s === "sitesee") {
+    const r = get("https://sitesee.co/");
+    const pages = [...new Set([...r.body.matchAll(/href="(\/entry\/[a-z0-9-]+)"/g)].map((m) => `https://sitesee.co${m[1]}`))];
+    await details("sitesee", pages.slice(0, limit), /sitesee\.co$|do\.co$|openscreenshot\.app$/i, null);
+  } else if (s === "commerce") {
+    // 电商专站:列表链接本身就带原站域名 /websites/www.xxx.com
+    for (const l of ["https://commerce.design/", "https://commerce.design/websites?page=2"]) { const r = get(l); if (r.status !== 200) continue; for (const m of r.body.matchAll(/href="\/websites\/([a-z0-9.-]+\.[a-z]+)"/g)) add({ url: `https://${m[1]}/`, title: m[1].replace(/^www\./, ""), source: "commerce.design", tags: ["ecommerce"] }); }
+    for (const e of found.values()) if (e.source === "commerce.design" && !e.industries.includes("电商")) e.industries.unshift("电商");
+  } else if (s === "ecomm") {
+    const r = get("https://ecomm.design/");
+    if (r.status === 200) for (const m of [...r.body.matchAll(/<a href="(https?:\/\/[^"?]+)\?ref=ecommdesign"[^>]*class="[^"]*site-link/g)].slice(0, limit)) add({ url: m[1], title: domainOf(m[1]), source: "ecomm.design", tags: ["ecommerce"] });
+    for (const e of found.values()) if (e.source === "ecomm.design" && !e.industries.includes("电商")) e.industries.unshift("电商");
+  } else if (s === "csswinner") {
+    for (const l of ["https://www.csswinner.com/", "https://www.csswinner.com/winners", "https://www.csswinner.com/nominees"]) { const r = get(l); if (r.status !== 200) continue; for (const m of r.body.matchAll(/<a href="(https?:\/\/[^"]+)" class="view-site"/g)) add({ url: m[1], title: domainOf(m[1]), source: "csswinner", tags: [] }); }
   } else log(`未知来源 ${s},跳过`);
   log(`${s}: +${found.size - before}`);
 }

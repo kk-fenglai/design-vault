@@ -1,5 +1,642 @@
 [
   {
+    "url": "https://dirtyvine.com",
+    "title": "Dirty Vine &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/dirty-vine",
+    "domain": "dirtyvine.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,5374px → 行业整站",
+      "钉屏站(4 幕),site-to-template 走 pinned-probe + compare --pinned"
+    ],
+    "status": 200,
+    "pageHeight": 5374,
+    "sections": 6,
+    "sticky": 4,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 7,
+    "h1": "24px",
+    "textLength": 2640,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 64,
+      "displayFont": "swear-display",
+      "systemFont": false,
+      "palette": 7,
+      "reveals": 12,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 4,
+      "signalScore": {
+        "A": 12,
+        "B": 17
+      }
+    },
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 15,
+        "B": 15,
+        "C": 15,
+        "D": 16,
+        "E": 16
+      },
+      "note": "衬线展示字 + 绿/米色板,钉屏 4 幕;插画是色块,可 CSS 重画;餐饮/电商"
+    }
+  },
+  {
+    "url": "https://rains.com/",
+    "title": "rains.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "rains.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "11 个区块,16987px → 行业整站",
+      "钉屏站(10 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 16987,
+    "sections": 11,
+    "sticky": 10,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 2,
+    "backgrounds": 5,
+    "h1": "216.615px",
+    "textLength": 2192,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 245,
+      "displayFont": "EuropaGroNr2SH",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 12,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 10,
+      "signalScore": {
+        "A": 16,
+        "B": 15
+      }
+    },
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 17,
+        "E": 11
+      },
+      "note": "245px 大字 + 钉屏 10 幕;整站靠时装摄影,换图损失大"
+    }
+  },
+  {
+    "url": "https://www.ballet-de-marseille.com/",
+    "title": "ballet-de-marseille.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "ballet-de-marseille.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,7163px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 7163,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 0,
+    "h1": null,
+    "textLength": 10473,
+    "loginWall": false,
+    "lang": "fr",
+    "signals": {
+      "h1px": 164,
+      "displayFont": "__display_4e5b54",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 3
+      }
+    },
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 17,
+        "B": 10,
+        "C": 15,
+        "D": 15,
+        "E": 17
+      },
+      "note": "纯排版黑白粗体,版式单调但复刻价值高"
+    }
+  },
+  {
+    "url": "https://la29sofa.com/",
+    "title": "la29sofa.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "la29sofa.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,6960px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6960,
+    "sections": 7,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 4,
+    "h1": "28px",
+    "textLength": 4427,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 80,
+      "displayFont": "Sequel Sans",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 8,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 14,
+        "B": 15
+      }
+    },
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 15,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 12
+      },
+      "note": "黄色大字块 + 产品网格 + 自定义光标;产品照片多"
+    }
+  },
+  {
+    "url": "https://www.daylight-health.com/",
+    "title": "Daylight &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/daylight-health",
+    "domain": "daylight-health.com",
+    "industries": [
+      "医疗健康"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "8 个区块,8194px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8194,
+    "sections": 8,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 3,
+    "backgrounds": 9,
+    "h1": "51.2px",
+    "textLength": 4495,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 56,
+      "displayFont": "Grenette Pro",
+      "systemFont": false,
+      "palette": 9,
+      "reveals": 28,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 11
+      }
+    },
+    "taste": {
+      "total": 73,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 14,
+        "D": 15,
+        "E": 15
+      },
+      "note": "黄色渐变 + 衬线 + 线描图标;医疗健康"
+    }
+  },
+  {
+    "url": "https://damngoodbrands.com/",
+    "title": "Damn Good Brands",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/damn-good-brands-1779823860959",
+    "domain": "damngoodbrands.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,5260px → 行业整站",
+      "7 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 5260,
+    "sections": 7,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 7,
+    "fonts": 3,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 900,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 94,
+      "displayFont": "NeueMontreal",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 8,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    },
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 15,
+        "E": 11
+      },
+      "note": "大字首屏;靠 3D 渲染物件和照片"
+    }
+  },
+  {
+    "url": "https://board.fun",
+    "title": "Board &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/board",
+    "domain": "board.fun",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,8011px → 行业整站",
+      "钉屏站(8 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8011,
+    "sections": 7,
+    "sticky": 8,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 8,
+    "backgrounds": 13,
+    "h1": "16px",
+    "textLength": 9990,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 86,
+      "displayFont": "ITC Kabel Std",
+      "systemFont": false,
+      "palette": 13,
+      "reveals": 18,
+      "hoverTransitions": 0.98,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 8,
+      "signalScore": {
+        "A": 10,
+        "B": 15
+      }
+    },
+    "taste": {
+      "total": 71,
+      "scores": {
+        "A": 14,
+        "B": 16,
+        "C": 15,
+        "D": 14,
+        "E": 12
+      },
+      "note": "ITC Kabel + 多色;钉屏 8 幕;产品视频和游戏插画多"
+    }
+  },
+  {
+    "url": "https://www.francomariaricci.com/",
+    "title": "Franco Mariaricci",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/franco-mariaricci/",
+    "domain": "francomariaricci.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,6648px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6648,
+    "sections": 9,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 5,
+    "h1": "16px",
+    "textLength": 3802,
+    "loginWall": false,
+    "lang": "it",
+    "signals": {
+      "h1px": 42,
+      "displayFont": "BodoniSvntytwoITCStd-Book",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 12,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 12,
+        "B": 9
+      }
+    },
+    "taste": {
+      "total": 69,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 14,
+        "D": 15,
+        "E": 13
+      },
+      "note": "Bodoni 编辑感;产品摄影"
+    }
+  },
+  {
+    "url": "https://possiblemonuments.se/",
+    "title": "Possible Monuments",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/possible-monuments/",
+    "domain": "possiblemonuments.se",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "4 个区块,3108px → 行业整站",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 3108,
+    "sections": 4,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 3,
+    "backgrounds": 1,
+    "h1": "16px",
+    "textLength": 6017,
+    "loginWall": false,
+    "lang": "en-US",
+    "signals": {
+      "h1px": 120,
+      "displayFont": "font",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 1,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 12,
+        "B": 6
+      }
+    },
+    "taste": {
+      "total": 68,
+      "scores": {
+        "A": 15,
+        "B": 9,
+        "C": 16,
+        "D": 14,
+        "E": 14
+      },
+      "note": "编辑感网格 + 衬线人名"
+    }
+  },
+  {
+    "url": "https://www.studio-iron.com/",
+    "title": "studio-iron.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "studio-iron.com",
+    "industries": [
+      "电商",
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "4 个区块,5453px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5453,
+    "sections": 4,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 3,
+    "h1": "13px",
+    "textLength": 2130,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 101,
+      "displayFont": "bookish",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 5
+      }
+    },
+    "taste": {
+      "total": 68,
+      "scores": {
+        "A": 17,
+        "B": 8,
+        "C": 15,
+        "D": 16,
+        "E": 12
+      },
+      "note": "101px 衬线;动效少;产品摄影"
+    }
+  },
+  {
+    "url": "https://every.to",
+    "title": "Every &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/every-2025",
+    "domain": "every.to",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "10 个区块,8672px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8672,
+    "sections": 10,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 14,
+    "h1": null,
+    "textLength": 7867,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 64,
+      "displayFont": "Signifier",
+      "systemFont": false,
+      "palette": 14,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 1,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    },
+    "taste": {
+      "total": 63,
+      "scores": {
+        "A": 14,
+        "B": 7,
+        "C": 15,
+        "D": 16,
+        "E": 11
+      },
+      "note": "编辑感杂志;插画密集"
+    }
+  },
+  {
     "url": "https://ponder.ai/",
     "title": "Ponder",
     "source": "dark.design",
@@ -24,9 +661,25 @@
     "fonts": 3,
     "backgrounds": 22,
     "h1": "33.12px",
-    "textLength": 10519,
+    "textLength": 10526,
     "loginWall": false,
-    "lang": "en-US"
+    "lang": "en-US",
+    "signals": {
+      "h1px": 52,
+      "displayFont": "Lay Grotesk",
+      "systemFont": false,
+      "palette": 22,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 7
+      }
+    }
   },
   {
     "url": "https://cssstudio.ai/",
@@ -55,7 +708,23 @@
     "h1": "40px",
     "textLength": 3738,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 48,
+      "displayFont": "TASA Orbiter",
+      "systemFont": false,
+      "palette": 26,
+      "reveals": 1,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 6
+      }
+    }
   },
   {
     "url": "https://www.softlabor.biz/",
@@ -85,7 +754,23 @@
     "h1": null,
     "textLength": 17092,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 24,
+      "displayFont": "Times Seven",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 6,
+        "B": 3
+      }
+    }
   },
   {
     "url": "https://othermeans.us/",
@@ -116,7 +801,23 @@
     "h1": "27px",
     "textLength": 103,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 27,
+      "displayFont": "folio",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    }
   },
   {
     "url": "https://xk.studio/",
@@ -148,7 +849,23 @@
     "h1": null,
     "textLength": 249,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 3,
+      "signalScore": {
+        "A": 2,
+        "B": 9
+      }
+    }
   },
   {
     "url": "https://tiger.exposed/",
@@ -178,7 +895,23 @@
     "h1": null,
     "textLength": 1538,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
   },
   {
     "url": "https://www.oliverdupuy.com/",
@@ -208,7 +941,23 @@
     "h1": "14px",
     "textLength": 456,
     "loginWall": false,
-    "lang": "en-AU"
+    "lang": "en-AU",
+    "signals": {
+      "h1px": 14,
+      "displayFont": "__Korpus_ab44aa",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 9,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 6,
+        "B": 11
+      }
+    }
   },
   {
     "url": "https://andrewtrousdale.com/",
@@ -238,7 +987,23 @@
     "h1": null,
     "textLength": 691,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 13,
+      "displayFont": "Brunswick Grotesque",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 2,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 6,
+        "B": 6
+      }
+    }
   },
   {
     "url": "https://lonalih.com/",
@@ -268,7 +1033,23 @@
     "h1": null,
     "textLength": 983,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
   },
   {
     "url": "https://www.uspsdelivers.com/2020-2021-generational-research-report/",
@@ -292,11 +1073,27 @@
     "webgl": 0,
     "video": 0,
     "fonts": 2,
-    "backgrounds": 4,
+    "backgrounds": 5,
     "h1": "48px",
     "textLength": 8216,
     "loginWall": false,
-    "lang": "en-US"
+    "lang": "en-US",
+    "signals": {
+      "h1px": 48,
+      "displayFont": "Neue Helvetica",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 1,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
   },
   {
     "url": "https://www.index-space.org/",
@@ -324,36 +1121,23 @@
     "h1": "24px",
     "textLength": 8735,
     "loginWall": false,
-    "lang": "en"
-  },
-  {
-    "url": "https://possiblemonuments.se/",
-    "title": "Possible Monuments",
-    "source": "httpster",
-    "tags": [],
-    "via": "https://httpster.net/website/possible-monuments/",
-    "domain": "possiblemonuments.se",
-    "industries": [
-      "教育"
-    ],
-    "ok": true,
-    "verdict": "site",
-    "reasons": [
-      "4 个区块,3108px → 行业整站",
-      "3 个视频,素材要替换"
-    ],
-    "status": 200,
-    "pageHeight": 3108,
-    "sections": 4,
-    "sticky": 2,
-    "webgl": 0,
-    "video": 3,
-    "fonts": 3,
-    "backgrounds": 1,
-    "h1": "16px",
-    "textLength": 6017,
-    "loginWall": false,
-    "lang": "en-US"
+    "lang": "en",
+    "signals": {
+      "h1px": 32,
+      "displayFont": "kmrWaldenburg",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 3
+      }
+    }
   },
   {
     "url": "https://emergencemagazine.org/",
@@ -382,35 +1166,23 @@
     "h1": null,
     "textLength": 2072,
     "loginWall": false,
-    "lang": "en-US"
-  },
-  {
-    "url": "https://www.francomariaricci.com/",
-    "title": "Franco Mariaricci",
-    "source": "httpster",
-    "tags": [],
-    "via": "https://httpster.net/website/franco-mariaricci/",
-    "domain": "francomariaricci.com",
-    "industries": [
-      "教育"
-    ],
-    "ok": true,
-    "verdict": "site",
-    "reasons": [
-      "9 个区块,6648px → 行业整站"
-    ],
-    "status": 200,
-    "pageHeight": 6648,
-    "sections": 9,
-    "sticky": 1,
-    "webgl": 0,
-    "video": 0,
-    "fonts": 4,
-    "backgrounds": 5,
-    "h1": "16px",
-    "textLength": 3775,
-    "loginWall": false,
-    "lang": "it"
+    "lang": "en-US",
+    "signals": {
+      "h1px": 30,
+      "displayFont": "WindsorD-Bol",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 15,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    }
   },
   {
     "url": "https://howmanyplants.com/",
@@ -438,7 +1210,23 @@
     "h1": "28px",
     "textLength": 1273,
     "loginWall": false,
-    "lang": ""
+    "lang": "",
+    "signals": {
+      "h1px": 36,
+      "displayFont": "Hellenictypewriter",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    }
   },
   {
     "url": "https://platform-seven.com/",
@@ -467,7 +1255,23 @@
     "h1": "48px",
     "textLength": 7043,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 48,
+      "displayFont": "Merriweather",
+      "systemFont": false,
+      "palette": 8,
+      "reveals": 0,
+      "hoverTransitions": 0.97,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    }
   },
   {
     "url": "https://neuralink.com/",
@@ -494,8 +1298,1840 @@
     "fonts": 1,
     "backgrounds": 3,
     "h1": "48px",
-    "textLength": 1697,
+    "textLength": 1690,
     "loginWall": false,
-    "lang": "en"
+    "lang": "en",
+    "signals": {
+      "h1px": 48,
+      "displayFont": "UntitledSans",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 2,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 8
+      }
+    }
+  },
+  {
+    "url": "https://muda.co/",
+    "title": "muda.co",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "muda.co",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "0 个区块,19909px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 19909,
+    "sections": 0,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 0,
+    "h1": null,
+    "textLength": 2015,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.serenacongiu.com/",
+    "title": "serenacongiu.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "serenacongiu.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(2 块,900px)→ 只做 Hero 首屏功能区",
+      "4 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 4,
+    "fonts": 3,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 966,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://www.anygivenmoment.co/",
+    "title": "anygivenmoment.co",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "anygivenmoment.co",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+      "21 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 21,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 897,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.anaiis.world/",
+    "title": "anaiis.world",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "anaiis.world",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 1,
+    "webgl": 0.0020279947916666667,
+    "video": 3,
+    "fonts": 3,
+    "backgrounds": 5,
+    "h1": null,
+    "textLength": 42,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 4,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://lafour.com/",
+    "title": "lafour.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "lafour.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+      "钉屏站(4 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "8 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 4,
+    "webgl": 0,
+    "video": 8,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 340,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 12,
+      "displayFont": "ABC Monument Grotesk",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 4,
+      "signalScore": {
+        "A": 6,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://archiveforspace.com/",
+    "title": "archiveforspace.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "archiveforspace.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,38598px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 38598,
+    "sections": 1,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 0,
+    "h1": "14px",
+    "textLength": 9842,
+    "loginWall": false,
+    "lang": "en-US",
+    "signals": {
+      "h1px": 14,
+      "displayFont": "Suisse Intl",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 2,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 6,
+        "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://www.graduates.hfbk.net/25/",
+    "title": "graduates.hfbk.net",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "graduates.hfbk.net",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 2,
+    "h1": "17.28px",
+    "textLength": 3386,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 17,
+      "displayFont": "timezone",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 8,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.typohypergraphicobject.page/",
+    "title": "typohypergraphicobject.page",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "typohypergraphicobject.page",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "0 个区块,17762px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 17762,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 0,
+    "h1": "41.92px",
+    "textLength": 2713,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 42,
+      "displayFont": "cMuTyPoHyPeR",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 34,
+      "hoverTransitions": 0,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://threezerofive.studio/",
+    "title": "threezerofive.studio",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "threezerofive.studio",
+    "industries": [
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(2 块,1813px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 1813,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 0,
+    "h1": "75px",
+    "textLength": 334,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 75,
+      "displayFont": "Wind Variable",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.schemamagazine.com/",
+    "title": "schemamagazine.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "schemamagazine.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": "56px",
+    "textLength": 441,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 56,
+      "displayFont": "Neue Haas Grotesk Display Pro",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 7
+      }
+    }
+  },
+  {
+    "url": "https://anorakfilm.com/",
+    "title": "anorakfilm.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "anorakfilm.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 0,
+    "h1": null,
+    "textLength": 2470,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.age-hh.com/",
+    "title": "age-hh.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "age-hh.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+      "7 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 0,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 7,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 2114,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.becaneparis.com/",
+    "title": "becaneparis.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "becaneparis.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(2 块,1657px)→ 只做 Hero 首屏功能区",
+      "钉屏站(3 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 1657,
+    "sections": 2,
+    "sticky": 3,
+    "webgl": 1,
+    "video": 1,
+    "fonts": 1,
+    "backgrounds": 2,
+    "h1": "30px",
+    "textLength": 395,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 30,
+      "displayFont": "Eurostile Becane",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 3,
+      "signalScore": {
+        "A": 8,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://beckmans.college/2024/sv",
+    "title": "beckmans.college",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "beckmans.college",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,935px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 935,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 0,
+    "h1": "15.2px",
+    "textLength": 917,
+    "loginWall": false,
+    "lang": "sv-SE",
+    "signals": {
+      "h1px": 15,
+      "displayFont": "Helvetica Neue",
+      "systemFont": true,
+      "palette": 0,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.iubenda.com/privacy-policy/73367740",
+    "title": "iubenda.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "iubenda.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": "19px",
+    "textLength": 854,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 19,
+      "displayFont": "Helvetica Neue",
+      "systemFont": true,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://basement.studio/",
+    "title": "Basement",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/basement-1786786858853",
+    "domain": "basement.studio",
+    "industries": [
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,6714px → 行业整站",
+      "钉屏站(4 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "首屏 3D(WebGL 占 100%),走 three-hero 分支"
+    ],
+    "status": 200,
+    "pageHeight": 6714,
+    "sections": 2,
+    "sticky": 4,
+    "webgl": 1,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 3,
+    "h1": "87px",
+    "textLength": 2743,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 87,
+      "displayFont": "Geist",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 0.92,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 4,
+      "signalScore": {
+        "A": 14,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://www.v7labs.com/",
+    "title": "V7",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/v7-1786786685682",
+    "domain": "v7labs.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,6904px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6904,
+    "sections": 5,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 6,
+    "backgrounds": 8,
+    "h1": "54px",
+    "textLength": 8876,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 54,
+      "displayFont": "Martina Plantijn Light",
+      "systemFont": false,
+      "palette": 8,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://railway.com/",
+    "title": "Railway",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/railway-1786786455266",
+    "domain": "railway.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "8 个区块,12212px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 12212,
+    "sections": 8,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 5,
+    "backgrounds": 12,
+    "h1": "54px",
+    "textLength": 21421,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 54,
+      "displayFont": "IBM Plex Serif",
+      "systemFont": false,
+      "palette": 12,
+      "reveals": 10,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 8,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://pryzm.design/",
+    "title": "Pryzm",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/pryzm-1786785316458",
+    "domain": "pryzm.design",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,9360px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 9360,
+    "sections": 9,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 3,
+    "backgrounds": 8,
+    "h1": "48px",
+    "textLength": 6855,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 48,
+      "displayFont": "Poppins",
+      "systemFont": false,
+      "palette": 8,
+      "reveals": 30,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://108.supply/",
+    "title": "108™",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/108-1782376633087",
+    "domain": "108.supply",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,5036px → 行业整站",
+      "48 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 5036,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 48,
+    "fonts": 3,
+    "backgrounds": 3,
+    "h1": "56px",
+    "textLength": 2354,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 56,
+      "displayFont": "Gt Alpina Condensed",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 11,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://www.glyphsandgrids.com/",
+    "title": "Glyphs &amp; Grids",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/glyphs-grids-1782376531766",
+    "domain": "glyphsandgrids.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "3 个区块,4210px → 行业整站",
+      "2 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4210,
+    "sections": 3,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 2,
+    "fonts": 2,
+    "backgrounds": 4,
+    "h1": null,
+    "textLength": 1651,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 4,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://rectangles.fm/",
+    "title": "Rectangles",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/rectangles-1782376467025",
+    "domain": "rectangles.fm",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,13208px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 13208,
+    "sections": 6,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 8,
+    "h1": "64px",
+    "textLength": 912,
+    "loginWall": false,
+    "lang": "",
+    "signals": {
+      "h1px": 64,
+      "displayFont": "Perfume Sans 1",
+      "systemFont": false,
+      "palette": 8,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 1,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://trionn.com/",
+    "title": "TRIONN",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/trionn-1781790697533",
+    "domain": "trionn.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,24597px → 行业整站",
+      "钉屏站(7 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+      "6 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 24597,
+    "sections": 7,
+    "sticky": 7,
+    "webgl": 1,
+    "video": 6,
+    "fonts": 3,
+    "backgrounds": 12,
+    "h1": "90px",
+    "textLength": 3649,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 132,
+      "displayFont": "familjen",
+      "systemFont": false,
+      "palette": 12,
+      "reveals": 14,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 7,
+      "signalScore": {
+        "A": 12,
+        "B": 19
+      }
+    }
+  },
+  {
+    "url": "https://www.heartandsoilflowers.com/",
+    "title": "Heart & Soil &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/heart-and-soil",
+    "domain": "heartandsoilflowers.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "8 个区块,5678px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5678,
+    "sections": 8,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 5,
+    "h1": null,
+    "textLength": 2695,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 16,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 4,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://muse.paris/en/",
+    "title": "Muse &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/muse-paris",
+    "domain": "muse.paris",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,904px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 904,
+    "sections": 1,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 3,
+    "h1": "92px",
+    "textLength": 327,
+    "loginWall": false,
+    "lang": "en-US",
+    "signals": {
+      "h1px": 92,
+      "displayFont": "DaVinci",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 2,
+      "signalScore": {
+        "A": 14,
+        "B": 7
+      }
+    }
+  },
+  {
+    "url": "https://elenascott.co/",
+    "title": "Elena Scott &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/elena-scott",
+    "domain": "elenascott.co",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 430,
+    "loginWall": false,
+    "lang": "",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.speakeasy.com",
+    "title": "Speakeasy &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/speakeasy",
+    "domain": "speakeasy.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "10 个区块,11203px → 行业整站",
+      "首屏 3D(WebGL 占 100%),走 three-hero 分支"
+    ],
+    "status": 200,
+    "pageHeight": 11203,
+    "sections": 10,
+    "sticky": 0,
+    "webgl": 1,
+    "video": 0,
+    "fonts": 5,
+    "backgrounds": 11,
+    "h1": "79.2px",
+    "textLength": 10551,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 112,
+      "displayFont": "Tobias",
+      "systemFont": false,
+      "palette": 11,
+      "reveals": 1,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://trstudio.co.uk",
+    "title": "TR Studio &middot; Typewolf",
+    "source": "typewolf",
+    "tags": [
+      "&middot;",
+      "&nbsp;&mdash;&nbsp;",
+      "&hearts;"
+    ],
+    "via": "https://typewolf.com/site-of-the-day/tr-studio",
+    "domain": "trstudio.co.uk",
+    "industries": [
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,6149px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6149,
+    "sections": 2,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 5,
+    "h1": "40px",
+    "textLength": 945,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 40,
+      "displayFont": "Dia",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 12,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 1,
+      "signalScore": {
+        "A": 12,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://www.nickfouquet.com/",
+    "title": "nickfouquet.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "nickfouquet.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,10765px → 行业整站",
+      "7 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 10765,
+    "sections": 9,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 7,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 6399,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 12,
+      "displayFont": "Automatic Typewriter",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 6,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://ommage.com/",
+    "title": "ommage.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "ommage.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,3975px → 行业整站",
+      "钉屏站(3 幕),site-to-template 走 pinned-probe + compare --pinned"
+    ],
+    "status": 200,
+    "pageHeight": 3975,
+    "sections": 5,
+    "sticky": 3,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 3,
+    "h1": "14px",
+    "textLength": 766,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 24,
+      "displayFont": "ABCMarist",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 0.95,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 3,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://www.cocoonblanket.com/",
+    "title": "cocoonblanket.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "cocoonblanket.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "10 个区块,8057px → 行业整站",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8057,
+    "sections": 10,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 4,
+    "backgrounds": 6,
+    "h1": "80px",
+    "textLength": 3664,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 80,
+      "displayFont": "Marcellus",
+      "systemFont": false,
+      "palette": 6,
+      "reveals": 6,
+      "hoverTransitions": 0.97,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 2,
+      "signalScore": {
+        "A": 14,
+        "B": 8
+      }
+    }
+  },
+  {
+    "url": "https://www.yves-salomon.com/",
+    "title": "yves-salomon.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "yves-salomon.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,5918px → 行业整站",
+      "钉屏站(3 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "2 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 5918,
+    "sections": 6,
+    "sticky": 3,
+    "webgl": 0,
+    "video": 2,
+    "fonts": 5,
+    "backgrounds": 2,
+    "h1": "12px",
+    "textLength": 2598,
+    "loginWall": false,
+    "lang": "fr",
+    "signals": {
+      "h1px": 25,
+      "displayFont": "Symbols fallback",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 3,
+      "signalScore": {
+        "A": 8,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://tomo-clothing.com/",
+    "title": "tomo-clothing.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "tomo-clothing.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,4592px → 行业整站",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4592,
+    "sections": 5,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 6,
+    "backgrounds": 5,
+    "h1": "14px",
+    "textLength": 3766,
+    "loginWall": false,
+    "lang": "fr",
+    "signals": {
+      "h1px": 46,
+      "displayFont": "Archivo Black",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 0,
+      "hoverTransitions": 0.99,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 2,
+      "signalScore": {
+        "A": 12,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://k-way.fr/",
+    "title": "k-way.fr",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "k-way.fr",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,6838px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6838,
+    "sections": 7,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 8,
+    "h1": "56px",
+    "textLength": 2747,
+    "loginWall": false,
+    "lang": "fr",
+    "signals": {
+      "h1px": 72,
+      "displayFont": "arial-rounded-mt-pro",
+      "systemFont": false,
+      "palette": 8,
+      "reveals": 0,
+      "hoverTransitions": 0.98,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 2,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://fusalp.com/",
+    "title": "fusalp.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "fusalp.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,4734px → 行业整站",
+      "钉屏站(10 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "2 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4734,
+    "sections": 5,
+    "sticky": 10,
+    "webgl": 0,
+    "video": 2,
+    "fonts": 3,
+    "backgrounds": 6,
+    "h1": "35px",
+    "textLength": 4540,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 45,
+      "displayFont": "Anton",
+      "systemFont": false,
+      "palette": 6,
+      "reveals": 11,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 10,
+      "signalScore": {
+        "A": 12,
+        "B": 17
+      }
+    }
+  },
+  {
+    "url": "https://maticrobots.com/",
+    "title": "maticrobots.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "maticrobots.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "8 个区块,11876px → 行业整站",
+      "11 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 11876,
+    "sections": 8,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 11,
+    "fonts": 2,
+    "backgrounds": 7,
+    "h1": "80px",
+    "textLength": 3242,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 80,
+      "displayFont": "Mori Gothic",
+      "systemFont": false,
+      "palette": 7,
+      "reveals": 1,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 2,
+      "signalScore": {
+        "A": 12,
+        "B": 8
+      }
+    }
+  },
+  {
+    "url": "https://www.maisonlabiche.com/",
+    "title": "maisonlabiche.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "maisonlabiche.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 88,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.wolfcircus.com/",
+    "title": "wolfcircus.com",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "wolfcircus.com",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,4651px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 4651,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 2,
+    "h1": "26px",
+    "textLength": 1672,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 26,
+      "displayFont": "Gellix-Regular",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://wingonwoand.co/",
+    "title": "wingonwoand.co",
+    "source": "commerce.design",
+    "tags": [
+      "ecommerce"
+    ],
+    "domain": "wingonwoand.co",
+    "industries": [
+      "电商",
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,4031px → 行业整站",
+      "钉屏站(3 幕),site-to-template 走 pinned-probe + compare --pinned"
+    ],
+    "status": 200,
+    "pageHeight": 4031,
+    "sections": 5,
+    "sticky": 3,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 5,
+    "h1": "30px",
+    "textLength": 1875,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 60,
+      "displayFont": "gitan-latin",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 6,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 3,
+      "signalScore": {
+        "A": 12,
+        "B": 12
+      }
+    }
   }
 ]

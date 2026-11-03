@@ -38,9 +38,13 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 
 `scout.mjs` 从画廊取外链(来源和取法见 `references/sources.md`,约 2 分钟);`screen.mjs` 真的打开每个站(每个约 10 秒),给出 `ok`、`verdict`(site / hero / skip)和 `reasons`(区块数、钉屏幕数、3D、视频、拦截原因),`--shots` 存缩略图。
 
-**挑站**:把 `screen.json` 里 `ok: true` 的缩略图拼成一张(每行 3 张)看一眼,按 `references/sources.md` 的筛选标准选出本批的 N 个:视觉语言明确、行业对上缺口、风格和库里已有的不重复、一批最多 1 个钉屏 / 3D 站。不够 N 个就 `scout.mjs` 换行业或加 `--source` 再找一轮(最多两轮,还不够就有几个做几个,汇总里说明)。选剩的 `ok` 候选写进 `template-inbox/_scout/queue.json`(下一批先用)。
+`screen.mjs` 加 `--pages {sc}/pages` 会另存整页长图,`signals` 里是 `references/rubric.md` 的量化信号和 A / B 信号分。
 
-给用户一行:「本批 3 个:a.com(餐饮 · 整站)、b.com(旅行 · 整站 · 钉屏)、c.com(作品集 · 单屏 → Hero)。开始做,做完汇总。」然后直接开始。
+### 第 2.5 步 · 审美打分(用户 2026-11-03 定:不好看的不做)
+
+读 `references/rubric.md`。把 `ok: true` 的缩略图拼成一张(每行 3 张)看一遍,信号分高的再看整页长图,给每个候选打 A–E 五项(各 0–20),写进 `queue.json` 的 `taste`。**总分 ≥ 75 且没有一项 < 10 的才能进本批**;按总分排,同分优先缺口行业,一批最多 1 个钉屏 / 3D 站,风格不和库里已有的重复。不够 N 个就换来源(hoverstates、dark.design、curated.design 出高分站多)、翻第 2–3 页、换行业再找,最多两轮;还不够就有几个做几个,汇总里写「达标候选不足」,**不降线**。选剩的 `ok` 候选连同 `taste` 写进 `template-inbox/_scout/queue.json`(下一批先用)。
+
+给用户一行:「本批 3 个:a.com(餐饮 · 整站 · 82 分)、b.com(旅行 · 整站 · 钉屏 · 79 分)、c.com(作品集 · 单屏 → Hero · 77 分)。开始做,做完汇总。」然后直接开始。
 
 ## 第 3 步 · 逐个交给 site-to-template(子代理)
 
@@ -61,7 +65,7 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 
 ## 台账
 
-`template-inbox/_scout/ledger.json`:数组,每条 `{ date, batch, url, domain, source, scope, category, dir, title, titleZh, score, mode, status, warns[], substitutions[], notes }`,`status` ∈ 达标 / 未达标 / 失败 / 丢弃 / 已上传(用户上传后手动改)。`gap.mjs` 用它去重,所以失败和丢弃的也要记,免得下次又选到。`queue.json` 是初筛通过还没做的候选(screen.json 的条目原样)。
+`template-inbox/_scout/ledger.json`:数组,每条 `{ date, batch, url, domain, source, scope, category, dir, title, titleZh, taste, score, mode, status, warns[], substitutions[], notes }`(`taste` 是第 2.5 步的审美分 `{ total, scores, note }`),`status` ∈ 达标 / 未达标 / 失败 / 丢弃 / 已上传(用户上传后手动改)。`gap.mjs` 用它去重,所以失败和丢弃的也要记,免得下次又选到。`queue.json` 是初筛通过还没做的候选(screen.json 的条目原样)。
 
 ## 红线(和 site-to-template 一致)
 
