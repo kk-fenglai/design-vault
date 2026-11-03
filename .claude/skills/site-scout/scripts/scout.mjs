@@ -60,9 +60,14 @@ for (const s of sources) {
   if (s === "httpster") {
     // 有 /websites.json 索引;按行业用 /type/<x>/ 列表页(前 2 页),没指定行业时用首页
     const lists = want.length ? want.flatMap((w) => (HTTPSTER_TYPES[w] || []).flatMap((t) => [`https://httpster.net/type/${t}/`, `https://httpster.net/type/${t}/page/2/`])) : ["https://httpster.net/", "https://httpster.net/page/2/"];
-    const pages = new Set();
-    for (const l of [...new Set(lists)]) { const r = get(l); if (r.status === 200) for (const m of r.body.matchAll(/href="(\/website\/[^"]+)"/g)) pages.add(`https://httpster.net${m[1]}`); }
-    await details("httpster", [...pages], /httpster\.net$/i, /href="\/(?:type|style)\/([a-z0-9-]+)\/"[^>]*class="[^"]*(?:WebsiteView|tag)[^"]*"/g);
+    // 记住每个详情页是从哪个行业的 /type/ 列表来的,比标题关键词可靠
+    const pages = new Map();
+    for (const l of [...new Set(lists)]) {
+      const ind = want.filter((w) => (HTTPSTER_TYPES[w] || []).some((t) => l.includes(`/type/${t}/`)));
+      const r = get(l); if (r.status === 200) for (const m of r.body.matchAll(/href="(\/website\/[^"]+)"/g)) { const u = `https://httpster.net${m[1]}`; pages.set(u, [...new Set([...(pages.get(u) || []), ...ind])]); }
+    }
+    await details("httpster", [...pages.keys()], /httpster\.net$/i, /href="\/(?:type|style)\/([a-z0-9-]+)\/"[^>]*class="[^"]*(?:WebsiteView|tag)[^"]*"/g);
+    for (const e of found.values()) if (e.source === "httpster" && pages.get(e.via)?.length) e.industries = [...new Set([...pages.get(e.via), ...e.industries.filter((i) => i !== "其他")])];
   } else if (s === "dark") {
     const r = get("https://www.dark.design/");
     const pages = [...new Set([...r.body.matchAll(/href="(\/site\/[^"]+)"/g)].map((m) => `https://www.dark.design${m[1]}`))];

@@ -1,1 +1,501 @@
-[]
+[
+  {
+    "url": "https://ponder.ai/",
+    "title": "Ponder",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ponder-1782376605237",
+    "domain": "ponder.ai",
+    "industries": [
+      "AI"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,11689px → 行业整站",
+      "2 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 11689,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 2,
+    "fonts": 3,
+    "backgrounds": 22,
+    "h1": "33.12px",
+    "textLength": 10519,
+    "loginWall": false,
+    "lang": "en-US"
+  },
+  {
+    "url": "https://cssstudio.ai/",
+    "title": "CSS Studio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/css-studio-1778967216105",
+    "domain": "cssstudio.ai",
+    "industries": [
+      "AI",
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "8 个区块,9105px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 9105,
+    "sections": 8,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 26,
+    "h1": "40px",
+    "textLength": 3738,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://www.softlabor.biz/",
+    "title": "softlabor.biz",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "softlabor.biz",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,12316px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 12316,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 17092,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://othermeans.us/",
+    "title": "othermeans.us",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "othermeans.us",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+      "5 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 5,
+    "fonts": 1,
+    "backgrounds": 3,
+    "h1": "27px",
+    "textLength": 103,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://xk.studio/",
+    "title": "xk.studio",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "xk.studio",
+    "industries": [
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+      "钉屏站(3 幕),site-to-template 走 pinned-probe + compare --pinned",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 3,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 2,
+    "backgrounds": 2,
+    "h1": null,
+    "textLength": 249,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://tiger.exposed/",
+    "title": "tiger.exposed",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "tiger.exposed",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 0,
+    "h1": null,
+    "textLength": 1538,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://www.oliverdupuy.com/",
+    "title": "oliverdupuy.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "oliverdupuy.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,8100px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8100,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": "14px",
+    "textLength": 456,
+    "loginWall": false,
+    "lang": "en-AU"
+  },
+  {
+    "url": "https://andrewtrousdale.com/",
+    "title": "andrewtrousdale.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "andrewtrousdale.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 1,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 691,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://lonalih.com/",
+    "title": "lonalih.com",
+    "source": "hoverstates",
+    "tags": [
+      "editorial",
+      "experimental"
+    ],
+    "domain": "lonalih.com",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 1,
+    "h1": null,
+    "textLength": 983,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://www.uspsdelivers.com/2020-2021-generational-research-report/",
+    "title": "USPS Generational Study",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/uspsdelivers-2020-2021-generational-research-report/",
+    "domain": "uspsdelivers.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,7794px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 7794,
+    "sections": 2,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 4,
+    "h1": "48px",
+    "textLength": 8216,
+    "loginWall": false,
+    "lang": "en-US"
+  },
+  {
+    "url": "https://www.index-space.org/",
+    "title": "Index",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/index-space/",
+    "domain": "index-space.org",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,6713px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6713,
+    "sections": 5,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 2,
+    "h1": "24px",
+    "textLength": 8735,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://possiblemonuments.se/",
+    "title": "Possible Monuments",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/possible-monuments/",
+    "domain": "possiblemonuments.se",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "4 个区块,3108px → 行业整站",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 3108,
+    "sections": 4,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 3,
+    "backgrounds": 1,
+    "h1": "16px",
+    "textLength": 6017,
+    "loginWall": false,
+    "lang": "en-US"
+  },
+  {
+    "url": "https://emergencemagazine.org/",
+    "title": "Emergence Magazine",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/emergence-magazine/",
+    "domain": "emergencemagazine.org",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,8185px → 行业整站",
+      "4 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8185,
+    "sections": 6,
+    "sticky": 2,
+    "webgl": 0,
+    "video": 4,
+    "fonts": 3,
+    "backgrounds": 5,
+    "h1": null,
+    "textLength": 2072,
+    "loginWall": false,
+    "lang": "en-US"
+  },
+  {
+    "url": "https://www.francomariaricci.com/",
+    "title": "Franco Mariaricci",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/franco-mariaricci/",
+    "domain": "francomariaricci.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,6648px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 6648,
+    "sections": 9,
+    "sticky": 1,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 5,
+    "h1": "16px",
+    "textLength": 3775,
+    "loginWall": false,
+    "lang": "it"
+  },
+  {
+    "url": "https://howmanyplants.com/",
+    "title": "How Many Plants",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/how-many-plants/",
+    "domain": "howmanyplants.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,4804px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 4804,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 5,
+    "h1": "28px",
+    "textLength": 1273,
+    "loginWall": false,
+    "lang": ""
+  },
+  {
+    "url": "https://platform-seven.com/",
+    "title": "Platfrom Seven",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/platfrom-seven/",
+    "domain": "platform-seven.com",
+    "industries": [
+      "教育",
+      "SaaS"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "3 个区块,8107px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8107,
+    "sections": 3,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 6,
+    "backgrounds": 8,
+    "h1": "48px",
+    "textLength": 7043,
+    "loginWall": false,
+    "lang": "en"
+  },
+  {
+    "url": "https://neuralink.com/",
+    "title": "Neuralink",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/neuralink/",
+    "domain": "neuralink.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "4 个区块,4579px → 行业整站",
+      "6 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4579,
+    "sections": 4,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 6,
+    "fonts": 1,
+    "backgrounds": 3,
+    "h1": "48px",
+    "textLength": 1697,
+    "loginWall": false,
+    "lang": "en"
+  }
+]
