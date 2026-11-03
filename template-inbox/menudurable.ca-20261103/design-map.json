@@ -1,0 +1,153 @@
+{
+  "source": { "url": "见 README 来源行", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Cook Forward · Geometric Education Guide Landing Page",
+    "scope": "site",
+    "category": "教育",
+    "tags": ["Peach background", "Geometric shapes", "Full-bleed color blocks", "147px display headline", "Mouse parallax", "Chapter tile grid", "Bilingual EN/ZH"],
+    "description": "Education guide landing page on a peach background: 147px white display headline over CSS geometric shapes with mouse parallax, full-bleed red / blue / orange / green statement blocks, a ten-tile chapter grid with diagonal hover wipes and a dark footer with a rotating download badge.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#fee4d1",
+      "foreground": "#231f20",
+      "white": "#ffffff",
+      "coral": "#ff4d3c",
+      "orange": "#ff9f50",
+      "salmon": "#ef8187",
+      "lilac": "#c392ff",
+      "violet": "#956fde",
+      "periwinkle": "#7292f7",
+      "sky": "#40b5e0",
+      "aqua": "#77d7db",
+      "mint": "#44d19d",
+      "yellow": "#feda3c",
+      "amber": "#ffc120",
+      "muted": "#8c8688"
+    },
+    "fonts": {
+      "sans": { "original": "Basier Circle (self-hosted, commercial)", "replacement": "Plus Jakarta Sans", "reason": "商业字体;圆形几何无衬线(Circular 一类)→ 映射表 Plus Jakarta Sans", "googleUrl": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" },
+      "mono": null,
+      "zh": { "heading": "Noto Sans SC 700", "body": "Noto Sans SC 400 / 500", "reason": "粗体展示、海报式几何色块 → 映射表第三行;英文标题 700、中文同 700;中文大标题行高 1.3" }
+    },
+    "type": {
+      "h1": { "size": "147px", "weight": "700", "lineHeight": "1", "letterSpacing": "1.88px", "note": "手机 48px", "tw": "text-[147px] font-bold leading-none tracking-[1.88px] max-md:text-[48px]" },
+      "h2": { "size": "36px", "weight": "500", "lineHeight": "1.45", "letterSpacing": "1.38px", "note": "首屏副标题;手机 24px", "tw": "text-[36px] font-medium leading-[1.45] tracking-[1.38px] max-md:text-[24px]" },
+      "eyebrow": { "size": "18px", "weight": "500", "lineHeight": "1.4", "letterSpacing": "1.4px", "note": "h2,全大写小标题(区块 3、4)", "tw": "text-[18px] font-medium uppercase tracking-[1.4px]" },
+      "footerHeading": { "size": "26px", "weight": "500", "lineHeight": "1.4", "tw": "text-[26px] font-medium leading-[1.4]" },
+      "statement": { "size": "52px", "weight": "500", "lineHeight": "1.25", "note": "红色区块的大段落(脚本记为 body);手机 30px", "tw": "text-[52px] font-medium leading-[1.25] max-md:text-[30px]" },
+      "body": { "size": "30px", "weight": "500", "lineHeight": "1.33", "letterSpacing": "1.15px", "note": "区块 2–4 的段落;手机 22px", "tw": "text-[30px] font-medium leading-[1.33] tracking-[1.15px] max-md:text-[22px]" },
+      "tile": { "size": "26px", "weight": "500", "lineHeight": "1.4", "tw": "text-[26px] font-medium leading-[1.4]" },
+      "display": { "size": "52px", "weight": "500", "lineHeight": "1.25", "note": "页脚 Download the guide", "tw": "text-[52px] font-medium leading-[1.25]" },
+      "small": { "size": "13px", "weight": "400", "lineHeight": "1.5", "letterSpacing": "0.16px", "tw": "text-[13px] tracking-[0.16px]" },
+      "button": { "size": "16px", "weight": "500", "lineHeight": "1", "tw": "text-[16px] font-medium" },
+      "nav": { "size": "18px", "weight": "500", "letterSpacing": "0.5px", "tw": "text-[18px] font-medium tracking-[0.5px]" }
+    },
+    "layout": { "containerMaxWidth": "1100px", "tw": "max-w-[1100px]", "paddingX": "0px (120px side margins come from the container on 1440)", "sectionPaddingY": "288px top / 144px bottom on the statement blocks; the color blocks are full-bleed" },
+    "radius": { "card": "0px", "button": "0px", "image": "0px", "badge": "9999px (only the two circular badges and the circle shapes)" },
+    "shadow": { "card": "none" },
+    "buttons": {
+      "primary": { "tw": "inline-flex h-[60px] items-center gap-4 bg-yellow px-5 text-[16px] font-medium text-foreground", "note": "#feda3c, 60px, radius 0, paddingX 20" },
+      "secondary": { "tw": "inline-flex h-[57px] items-center gap-4 bg-amber px-[34px] text-[16px] font-medium text-foreground", "note": "#ffc120, 57px, radius 0, paddingX 34" }
+    }
+  },
+  "effects": [
+    { "name": "wedge-button", "css": "diagonal #ff4d3c wedge sweeping across the button on hover (clip-path polygon, 0.35s cubic-bezier(0.645,0.045,0.355,1))", "usedIn": ["howto", "footer"] },
+    { "name": "tile-wipe", "css": "skewed rgba(255,255,255,0.18) panel translating from -110% to 0 on hover + outline icon fading in, 0.5s cubic-bezier(0.645,0.045,0.355,1)", "usedIn": ["chapters"] },
+    { "name": "spin-badge", "css": "@keyframes spin 10s linear infinite on the circular text ring", "usedIn": ["nav", "footer"] },
+    { "name": "nav-shrink", "css": "after 120px of scroll the fixed header becomes a 74px #ffc120 bar with a 60px logo, transition 0.35s cubic-bezier(0.645,0.045,0.355,1)", "usedIn": ["nav"] }
+  ],
+  "patterns": [
+    { "rule": "没有圆角(按钮、色块、段落容器全是直角),圆形只出现在两枚旋转徽章和几何形状本身", "evidence": ["nav", "howto", "chapters", "footer"] },
+    { "rule": "没有阴影、没有渐变、没有描边:层次全靠整幅纯色块交替(米桃 → 珊瑚红 → 米桃 → 蓝 / 橙 → 薄荷绿 → 十色格 → 近黑)", "evidence": ["statement", "stat", "mission", "howto", "chapters", "footer"] },
+    { "rule": "字重只有 500 和 700:大标题 700,其余一律 500(正文、小标题、按钮、导航);400 只给 13px 版权行", "evidence": ["hero", "statement", "mission", "footer"] },
+    { "rule": "每个色块只放一段文字,文字块最宽 720px,靠左上;右下角留一枚线稿图形", "evidence": ["statement", "stat", "howto"] },
+    { "rule": "插画全部是纯色几何形(圆、三角、六边形、平行四边形、椭圆、长条),叠加处用 mix-blend-mode: multiply,跟随鼠标做轻微视差和倾斜", "evidence": ["hero", "stat"] },
+    { "rule": "全大写小标题 18px 字距 1.4px 放在段落上方 170px 处", "evidence": ["mission", "howto"] },
+    { "rule": "所有悬停都是斜切擦除(按钮红楔形、章节格浅色斜面),时长 0.35–0.5s,缓动 cubic-bezier(0.645,0.045,0.355,1)", "evidence": ["howto", "chapters", "footer"] }
+  ],
+  "principles": [
+    { "trigger": "首屏需要主视觉但没有照片", "decision": "用 7 个纯色几何形堆在标题下方,叠加处 multiply 混色,随鼠标视差", "reason": "教育类指南要亲和、不卖货,几何色块比照片更轻", "evidence": "整站 0 张照片,首屏和数据块都是几何形", "restraint": false },
+    { "trigger": "区块需要分隔", "decision": "整幅换底色,不加圆角、阴影、描边、分隔线", "reason": "底色本身就是分隔,再加装饰会和几何形打架", "evidence": "全站 radii 为空、box-shadow 为空、gradient 为空", "restraint": true },
+    { "trigger": "文字层级", "decision": "只用 500 / 700 两档字重,靠字号(147 / 52 / 36 / 30 / 26 / 18 / 13)拉开层级", "reason": "圆形几何字在 500 字重就有足够份量", "evidence": "h1 700,其余标题与正文全 500", "restraint": true },
+    { "trigger": "悬停反馈", "decision": "只做斜切擦除,不改颜色、不位移、不放大", "reason": "和几何形的语言一致", "evidence": "按钮红楔形、章节格斜面,无 translateY / scale", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "initial": { "opacity": 0, "y": 100 }, "animate": { "opacity": 1, "y": 0 }, "transition": { "duration": 0.8, "ease": [0.645, 0.045, 0.355, 1] }, "stagger": 0.06, "appliesTo": ["hero shapes", "hero headline"] },
+    "scrollReveal": { "initial": { "opacity": 0, "y": 100 }, "transition": { "duration": 0.8, "ease": [0.645, 0.045, 0.355, 1] }, "once": true, "appliesTo": ["statement", "stat", "mission", "howto", "chapters", "footer"], "note": "原站 2 组揭示:y 100 → 0;其余区块只记录到透明度 1 的空过渡" },
+    "hover": {
+      "primaryButton": "diagonal #ff4d3c wedge wipes across (clip-path polygon(0 0, 0 0, 0 100%) → polygon(0 0, 130% 0, 0 100%)), 0.35s cubic-bezier(0.645,0.045,0.355,1)",
+      "secondaryButton": "same wedge wipe",
+      "card": "chapter tile: skewed rgba(255,255,255,0.18) panel translateX(-110%) → 0 + outline icon opacity 0 → 1, 0.5s cubic-bezier(0.645,0.045,0.355,1)",
+      "navLink": "none"
+    },
+    "sticky": ["nav (fixed; shrinks to 74px #ffc120 bar after 120px scroll)"],
+    "pointer": [
+      { "appliesTo": "hero shapes", "kind": "parallax-same + tilt", "layers": [{ "factor": 0.008, "rotMax": 7 }, { "factor": 0.012, "rotMax": 4 }], "maxShift": "12px", "ease": "lerp 0.1 per frame" },
+      { "appliesTo": "stat seesaw shapes", "kind": "parallax + tilt", "layers": [{ "factor": 0.005, "rotMax": 4 }, { "factor": 0.012, "rotMax": 15 }, { "factor": -0.0024, "rotMax": 6 }], "maxShift": "40px", "ease": "lerp 0.1 per frame" }
+    ],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": true,
+    "loop": "badge text ring rotates 360° every 10s linear infinite (nav + footer)"
+  },
+  "sections": [
+    { "role": "nav", "name": "Navigation (fixed, not counted as a section)", "layout": "flex justify-between, 167px tall at top, 74px #ffc120 bar after scroll", "elements": [
+      { "kind": "logo", "copy": "FIELD GUIDE TO LOW-WASTE KITCHENS (3-line wordmark) + 87px circle mark SVG" },
+      { "kind": "links", "items": ["Chapters (with 3-bar icon)", "FAQ", "Resources", "About"] },
+      { "kind": "icon", "copy": "Search size 20" },
+      { "kind": "lang-switch", "copy": "EN / 中文, underline on active" },
+      { "kind": "badge", "copy": "143px black circle, rotating ring text GET THE GUIDE • GET THE GUIDE •, Download icon" },
+      { "kind": "menu-button", "copy": "below md: Menu button (lucide Menu size 28) opening a #231f20 full-screen list" } ],
+      "motion": { "enter": "none", "scrollReveal": false, "hover": "none" } },
+    { "role": "hero", "name": "Hero", "layout": "one column, centered, 900px tall", "padding": "pt-[335px]", "background": "page", "align": "center", "elements": [
+      { "kind": "h1", "copy": "Cook Forward", "tw": "text-[147px] font-bold leading-none tracking-[1.88px] text-white" },
+      { "kind": "h2", "copy": "A chapter-by-chapter path to low-waste meals", "tw": "text-[36px] font-medium tracking-[1.38px]" },
+      { "kind": "shapes", "copy": "7 CSS shapes: mint bar (rotated -7°), orange circle 310px, coral rotated square, periwinkle hexagon, yellow rectangle, lilac ellipse 430×200, mint parallelogram; multiply blend" } ],
+      "motion": { "enter": true, "scrollReveal": false, "hover": "none", "pointer": "parallax + tilt" } },
+    { "role": "other", "name": "Statement (coral)", "layout": "one column, 944px tall, pt-[288px]", "background": "#ff4d3c", "align": "left", "elements": [
+      { "kind": "p", "copy": "Every tray served in a campus dining hall shapes student health, the kitchen budget and the footprint of the whole community. This guide turns that into small, doable steps.", "tw": "max-w-[1180px] text-[52px] font-medium leading-[1.25]" },
+      { "kind": "icon", "copy": "145px outline logo mark bottom-right" } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "role": "other", "name": "Stat (peach, seesaw)", "layout": "one column, 931px tall, pt-[140px]", "background": "page", "align": "left", "elements": [
+      { "kind": "p", "copy": "Campus kitchens across the country prepare close to two million meals a day, and surveys of dining halls find that roughly a third of what is cooked never reaches a plate.", "tw": "max-w-[720px] text-[30px] font-medium leading-[1.33] tracking-[1.15px]" },
+      { "kind": "shapes", "copy": "seesaw: mint plank 1080×60 rotated -3°, orange hexagon pivot, periwinkle parallelogram left, coral rotated rectangle + yellow circle + lilac ellipse right; multiply blend; pointer tilt" } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "none", "pointer": "parallax + tilt" } },
+    { "role": "content", "name": "Mission (periwinkle / orange halves)", "layout": "two equal columns (flex), 720px tall", "background": "#7292f7 | #ff9f50", "align": "left", "elements": [
+      { "kind": "eyebrow", "copy": "WHAT THIS GUIDE DOES", "tw": "h2 text-[18px] font-medium uppercase tracking-[1.4px]" },
+      { "kind": "p", "copy": "Give kitchen teams practical tools to plan low-waste menus, cut the climate cost of every meal and keep local growers in the loop.", "tw": "text-[30px] font-medium leading-[1.33] tracking-[1.15px]" },
+      { "kind": "eyebrow", "copy": "WHO IT IS FOR" },
+      { "kind": "p", "copy": "Dining managers, campus dietitians and food educators who want to rethink their menu one course at a time." } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "none" } },
+    { "role": "content", "name": "How to use (mint)", "layout": "one column, 979px tall, pt-[288px] pb-[144px]", "background": "#44d19d", "align": "left", "elements": [
+      { "kind": "eyebrow", "copy": "HOW TO READ THIS GUIDE" },
+      { "kind": "p", "copy": "Each chapter stands on its own. Start with the course you serve most, try one change, measure it, and come back for the next." },
+      { "kind": "button", "copy": "Open chapter one", "tw": "primary (#feda3c, 60px)" },
+      { "kind": "icon", "copy": "white outline half-rings 125×245 with the words Start / small, bottom-right" } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "buttons" } },
+    { "role": "other", "name": "Chapters grid", "layout": "ul flex-wrap, 10 tiles × 20% width × 398px, 795px tall", "background": "ten colors", "align": "left", "elements": [
+      { "kind": "tiles", "items": ["Introduction", "Grains", "Produce", "Proteins", "Dairy and alternatives", "Beverages", "Snacks and desserts", "Sauces, seasonings and oils", "Waste and composting", "Download the guide"], "colors": ["#ff4d3c", "#ff9f50", "#ef8187", "#c392ff", "#956fde", "#7292f7", "#40b5e0", "#77d7db", "#44d19d", "#feda3c"], "tw": "text-[26px] font-medium, label at bottom-left (40px / 60px inset)" } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "tile-wipe" } },
+    { "role": "footer", "name": "Footer (near-black)", "layout": "two equal columns (flex), 571px tall, pt-[110px] pb-[82px]", "background": "#231f20", "align": "left", "elements": [
+      { "kind": "logos", "copy": "60px outline mark + 'an initiative led by' + partner wordmark ACRE LAB / Better food on campus" },
+      { "kind": "h2", "copy": "Get the latest updates about the guide", "tw": "text-[26px] font-medium" },
+      { "kind": "button", "copy": "Subscribe to updates →", "tw": "secondary (#ffc120, 57px, px-[34px])" },
+      { "kind": "h2", "copy": "Contacts" },
+      { "kind": "link", "copy": "hello@cookforward.example (underlined) + Facebook, Linkedin icons size 22" },
+      { "kind": "small", "copy": "© 2026 – Cook Forward", "tw": "text-[13px] text-muted" },
+      { "kind": "display", "copy": "Download the guide", "tw": "text-[52px] font-medium text-white" },
+      { "kind": "badge", "copy": "143px #feda3c circle with rotating ring text + Download icon; beside it two underlined 13px lines: Prefer a printed copy? / Email us!" } ],
+      "motion": { "enter": false, "scrollReveal": true, "hover": "buttons", "loop": "badge ring spin 10s" } }
+  ],
+  "assets": [],
+  "responsive": { "nav": "below md: 88px header with logo + Menu button + EN/中文; links move into a full-screen #231f20 panel", "grids": "mission halves stack (each full width); chapter tiles become full-width 96px rows with an ArrowRight icon; footer columns stack", "h1": "147px → 48px; statement 52 → 30px; body 30 → 22px; display 52 → 36px", "shapes": "hero shapes scale to 60% and sit at the bottom of the viewport" },
+  "substitutions": [
+    { "what": "font", "original": "Basier Circle", "replacement": "Plus Jakarta Sans (Google Fonts)" },
+    { "what": "zh font", "original": "—", "replacement": "Noto Sans SC 400 / 500 / 700" },
+    { "what": "hero and stat illustrations", "original": "SVG geometric shapes", "replacement": "own CSS shapes (border-radius, clip-path polygon, rotate), same palette and layout" },
+    { "what": "logo and partner logos", "original": "—", "replacement": "own inline SVG mark + fictional wordmark" },
+    { "what": "language link Fr", "original": "EN / FR site", "replacement": "EN / 中文 switch (template rule)" }
+  ]
+}

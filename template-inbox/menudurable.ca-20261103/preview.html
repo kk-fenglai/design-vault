@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cook Forward · Field guide to low-waste kitchens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #fee4d1; color: #231f20; -webkit-font-smoothing: antialiased; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .display { line-height: 1.3; }
+  .wedge { position: relative; overflow: hidden; isolation: isolate; }
+  .wedge::before { content: ""; position: absolute; inset: 0; background: #ff4d3c; clip-path: polygon(0 0, 0 0, 0 100%); transition: clip-path 0.35s cubic-bezier(0.645, 0.045, 0.355, 1); z-index: -1; }
+  .wedge:hover::before { clip-path: polygon(0 0, 130% 0, 0 100%); }
+  .tile { position: relative; overflow: hidden; }
+  .tile-wipe { position: absolute; inset: -10% -20%; background: rgba(255,255,255,0.18); transform: translateX(-110%) skewX(-12deg); transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1); pointer-events: none; }
+  .tile:hover .tile-wipe { transform: translateX(0) skewX(-12deg); }
+  .tile-mark { position: absolute; left: 40px; top: 36px; width: 64px; height: 64px; opacity: 0; transition: opacity 0.5s cubic-bezier(0.645, 0.045, 0.355, 1); color: rgba(255,255,255,0.55); }
+  .tile:hover .tile-mark { opacity: 1; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 10s linear infinite; transform-origin: 50% 50%; }
+  .shape { position: absolute; mix-blend-mode: multiply; }
+  .hexagon { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .parallelogram { clip-path: polygon(38% 0, 100% 0, 62% 100%, 0 100%); }
+  .rhombus { clip-path: polygon(22% 0, 100% 15%, 78% 100%, 0 85%); }
+  .site-header { transition: background-color 0.35s cubic-bezier(0.645, 0.045, 0.355, 1), height 0.35s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .site-header.is-scrolled { background-color: #ffc120; height: 74px; }
+  .site-header .logo-mark { transition: width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1), height 0.35s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .site-header.is-scrolled .logo-mark { width: 60px; height: 60px; }
+  .site-header.is-scrolled .wordmark { display: none; }
+  .site-header .badge { transition: width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1), height 0.35s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .site-header.is-scrolled .badge { width: 50px; height: 50px; }
+  .site-header.is-scrolled .badge-ring { display: none; }
+  .reveal { opacity: 0; transform: translateY(100px); transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1), transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(100px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise 0.8s cubic-bezier(0.645, 0.045, 0.355, 1) both; }
+  [data-lang][aria-pressed="true"] { border-color: #231f20; }
+  .menu-panel { display: none; }
+  .menu-panel.open { display: flex; }
+  @media (prefers-reduced-motion: reduce) { .spin, .rise { animation: none; } .shape { transform: none !important; translate: none !important; } .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Plus Jakarta Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-\[100px\]{bottom:100px}.left-0{left:0}.left-1\/2{left:50%}.left-\[1010px\]{left:1010px}.left-\[15px\]{left:15px}.left-\[22px\]{left:22px}.left-\[380px\]{left:380px}.left-\[455px\]{left:455px}.left-\[640px\]{left:640px}.left-\[698px\]{left:698px}.left-\[780px\]{left:780px}.left-\[880px\]{left:880px}.left-\[8px\]{left:8px}.left-\[950px\]{left:950px}.left-\[955px\]{left:955px}.right-\[120px\]{right:120px}.top-0{top:0}.top-1\/2{top:50%}.top-\[0px\]{top:0}.top-\[105px\]{top:105px}.top-\[150px\]{top:150px}.top-\[15px\]{top:15px}.top-\[180px\]{top:180px}.top-\[205px\]{top:205px}.top-\[210px\]{top:210px}.top-\[240px\]{top:240px}.top-\[315px\]{top:315px}.top-\[70px\]{top:70px}.isolate{isolation:isolate}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.ml-16{margin-left:4rem}.ml-4{margin-left:1rem}.ml-auto{margin-left:auto}.mr-3{margin-right:.75rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-24{margin-top:6rem}.mt-5{margin-top:1.25rem}.mt-9{margin-top:2.25rem}.mt-\[100px\]{margin-top:100px}.mt-\[110px\]{margin-top:110px}.mt-\[170px\]{margin-top:170px}.mt-\[220px\]{margin-top:220px}.mt-\[60px\]{margin-top:60px}.mt-\[70px\]{margin-top:70px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-14{width:3.5rem;height:3.5rem}.size-\[130px\]{width:130px;height:130px}.size-\[143px\]{width:143px;height:143px}.size-\[145px\]{width:145px;height:145px}.size-\[310px\]{width:310px;height:310px}.size-\[60px\]{width:60px;height:60px}.size-\[87px\]{width:87px;height:87px}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-\[105px\]{height:105px}.h-\[140px\]{height:140px}.h-\[150px\]{height:150px}.h-\[167px\]{height:167px}.h-\[185px\]{height:185px}.h-\[205px\]{height:205px}.h-\[215px\]{height:215px}.h-\[245px\]{height:245px}.h-\[330px\]{height:330px}.h-\[398px\]{height:398px}.h-\[420px\]{height:420px}.h-\[500px\]{height:500px}.h-\[57px\]{height:57px}.h-\[60px\]{height:60px}.h-\[62px\]{height:62px}.h-\[900px\]{height:900px}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-1\/5{width:20%}.w-9{width:2.25rem}.w-\[1085px\]{width:1085px}.w-\[120px\]{width:120px}.w-\[125px\]{width:125px}.w-\[1440px\]{width:1440px}.w-\[150px\]{width:150px}.w-\[235px\]{width:235px}.w-\[330px\]{width:330px}.w-\[425px\]{width:425px}.w-\[445px\]{width:445px}.w-\[450px\]{width:450px}.w-\[90px\]{width:90px}.w-\[935px\]{width:935px}.w-full{width:100%}.max-w-\[1100px\]{max-width:1100px}.max-w-\[1180px\]{max-width:1180px}.max-w-\[1200px\]{max-width:1200px}.max-w-\[320px\]{max-width:320px}.max-w-\[360px\]{max-width:360px}.max-w-\[480px\]{max-width:480px}.max-w-\[680px\]{max-width:680px}.max-w-\[720px\]{max-width:720px}.flex-1{flex:1 1 0%}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.origin-bottom{transform-origin:bottom}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-\[1fr_1fr\]{grid-template-columns:1fr 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[18px\]{gap:18px}.gap-\[64px\]{gap:64px}.gap-\[70px\]{gap:70px}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.border-b-2{border-bottom-width:2px}.border-transparent{border-color:transparent}.bg-amber{--tw-bg-opacity:1;background-color:rgb(255 193 32/var(--tw-bg-opacity,1))}.bg-aqua{--tw-bg-opacity:1;background-color:rgb(119 215 219/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(254 228 209/var(--tw-bg-opacity,1))}.bg-coral{--tw-bg-opacity:1;background-color:rgb(255 77 60/var(--tw-bg-opacity,1))}.bg-foreground{--tw-bg-opacity:1;background-color:rgb(35 31 32/var(--tw-bg-opacity,1))}.bg-lilac{--tw-bg-opacity:1;background-color:rgb(195 146 255/var(--tw-bg-opacity,1))}.bg-mint{--tw-bg-opacity:1;background-color:rgb(68 209 157/var(--tw-bg-opacity,1))}.bg-orange{--tw-bg-opacity:1;background-color:rgb(255 159 80/var(--tw-bg-opacity,1))}.bg-periwinkle{--tw-bg-opacity:1;background-color:rgb(114 146 247/var(--tw-bg-opacity,1))}.bg-salmon{--tw-bg-opacity:1;background-color:rgb(239 129 135/var(--tw-bg-opacity,1))}.bg-sky{--tw-bg-opacity:1;background-color:rgb(64 181 224/var(--tw-bg-opacity,1))}.bg-violet{--tw-bg-opacity:1;background-color:rgb(149 111 222/var(--tw-bg-opacity,1))}.bg-yellow{--tw-bg-opacity:1;background-color:rgb(254 218 60/var(--tw-bg-opacity,1))}.p-10{padding:2.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.px-\[120px\]{padding-left:120px;padding-right:120px}.px-\[34px\]{padding-left:34px;padding-right:34px}.px-\[55px\]{padding-left:55px;padding-right:55px}.pb-\[150px\]{padding-bottom:150px}.pb-\[160px\]{padding-bottom:160px}.pb-\[212px\]{padding-bottom:212px}.pb-\[60px\]{padding-bottom:60px}.pb-\[82px\]{padding-bottom:82px}.pl-\[100px\]{padding-left:100px}.pt-\[110px\]{padding-top:110px}.pt-\[130px\]{padding-top:130px}.pt-\[140px\]{padding-top:140px}.pt-\[240px\]{padding-top:240px}.pt-\[288px\]{padding-top:288px}.pt-\[335px\]{padding-top:335px}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-sans{font-family:Plus Jakarta Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10\.2vw\]{font-size:10.2vw}.text-\[13px\]{font-size:13px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[26px\]{font-size:26px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[36px\]{font-size:36px}.text-\[52px\]{font-size:52px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.33\]{line-height:1.33}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.tracking-\[0\.16px\]{letter-spacing:.16px}.tracking-\[0\.5px\]{letter-spacing:.5px}.tracking-\[0\.6px\]{letter-spacing:.6px}.tracking-\[1\.15px\]{letter-spacing:1.15px}.tracking-\[1\.38px\]{letter-spacing:1.38px}.tracking-\[1\.4px\]{letter-spacing:1.4px}.tracking-\[1\.88px\]{letter-spacing:1.88px}.tracking-\[1px\]{letter-spacing:1px}.text-foreground{--tw-text-opacity:1;color:rgb(35 31 32/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(140 134 136/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.\[rotate\:-3deg\]{rotate:-3deg}.\[rotate\:-7deg\]{rotate:-7deg}.\[rotate\:15deg\]{rotate:15deg}.\[rotate\:32deg\]{rotate:32deg}.\[rotate\:45deg\]{rotate:45deg}@media not all and (min-width:768px){.max-md\:ml-0{margin-left:0}.max-md\:mt-10{margin-top:2.5rem}.max-md\:mt-12{margin-top:3rem}.max-md\:mt-16{margin-top:4rem}.max-md\:mt-6{margin-top:1.5rem}.max-md\:block{display:block}.max-md\:hidden{display:none}.max-md\:size-\[60px\]{width:60px;height:60px}.max-md\:size-\[72px\]{width:72px;height:72px}.max-md\:h-24{height:6rem}.max-md\:h-\[260px\]{height:260px}.max-md\:h-\[844px\]{height:844px}.max-md\:h-\[88px\]{height:88px}.max-md\:w-full{width:100%}.max-md\:origin-top-left{transform-origin:top left}.max-md\:scale-\[0\.5\]{--tw-scale-x:0.5;--tw-scale-y:0.5}.max-md\:scale-\[0\.5\],.max-md\:scale-\[0\.6\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.max-md\:scale-\[0\.6\]{--tw-scale-x:0.6;--tw-scale-y:0.6}.max-md\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.max-md\:flex-row{flex-direction:row}.max-md\:flex-col{flex-direction:column}.max-md\:items-start{align-items:flex-start}.max-md\:items-center{align-items:center}.max-md\:justify-between{justify-content:space-between}.max-md\:gap-8{gap:2rem}.max-md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.max-md\:py-0{padding-top:0;padding-bottom:0}.max-md\:py-20{padding-top:5rem;padding-bottom:5rem}.max-md\:py-24{padding-top:6rem;padding-bottom:6rem}.max-md\:pb-12{padding-bottom:3rem}.max-md\:pl-0{padding-left:0}.max-md\:pt-16{padding-top:4rem}.max-md\:pt-20{padding-top:5rem}.max-md\:pt-\[300px\]{padding-top:300px}.max-md\:text-\[22px\]{font-size:22px}.max-md\:text-\[24px\]{font-size:24px}.max-md\:text-\[30px\]{font-size:30px}.max-md\:text-\[36px\]{font-size:36px}.max-md\:text-\[48px\]{font-size:48px}}@media (min-width:768px){.md\:flex{display:flex}.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:h-\[62\.5vw\]{height:62.5vw}.md\:pt-\[23\.26vw\]{padding-top:23.26vw}.md\:text-\[2\.5vw\]{font-size:2.5vw}.md\:\[scale\:calc\(100vw\/1440px\)\]{scale:calc(100vw / 1440px)}}@media (min-width:1024px){.lg\:px-0{padding-left:0;padding-right:0}}</style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+<main class="relative min-h-screen bg-background font-sans text-foreground">
+
+<header class="site-header fixed inset-x-0 top-0 z-50 flex h-[167px] items-center justify-between px-[55px] max-md:h-[88px] max-md:px-6">
+  <div class="flex items-center gap-[18px]">
+    <a href="#" class="flex items-center gap-[18px]" aria-label="Home">
+      <svg class="logo-mark size-[87px] max-md:size-[60px] text-foreground" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg>
+      <span class="wordmark flex flex-col text-[13px] font-bold uppercase leading-[1.1] tracking-[0.6px]"><span>Field guide</span><span>to low-waste</span><span>kitchens</span></span>
+    </a>
+  </div>
+  <nav aria-label="Primary" class="hidden items-center gap-[64px] md:flex">
+    <a href="#chapters" class="text-[18px] font-medium tracking-[0.5px] text-foreground"><svg class="mr-3 inline-block h-5 w-9 align-middle" viewBox="0 0 36 20" aria-hidden="true"><rect x="5" y="1" width="26" height="5" fill="#c392ff" transform="skewX(-14)"/><rect x="4" y="7.5" width="26" height="5" fill="#44d19d" transform="skewX(-14)"/><rect x="6" y="14" width="26" height="5" fill="#ff9f50" transform="skewX(-14)"/></svg>Chapters</a>
+    <a href="#" class="text-[18px] font-medium tracking-[0.5px] text-foreground">FAQ</a>
+    <a href="#" class="text-[18px] font-medium tracking-[0.5px] text-foreground">Resources</a>
+    <a href="#" class="text-[18px] font-medium tracking-[0.5px] text-foreground">About</a>
+  </nav>
+  <div class="flex items-center gap-8">
+    <button type="button" class="hidden text-[16px] font-medium text-foreground md:inline-flex" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <div role="group" aria-label="Language" class="flex items-center gap-4">
+      <button type="button" data-lang="en" class="h-9 border-b-2 border-transparent text-[16px] font-medium text-foreground transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" class="h-9 border-b-2 border-transparent text-[16px] font-medium text-foreground transition-colors duration-300">中文</button>
+    </div>
+    <a href="#" class="badge relative hidden size-[143px] items-center justify-center rounded-full bg-foreground text-white md:flex" aria-label="Download the guide">
+      <svg class="badge-ring spin absolute inset-0" viewBox="0 0 143 143" aria-hidden="true"><defs><path id="ring-nav" d="M71.5 14a57.5 57.5 0 1 1 0 115a57.5 57.5 0 1 1 0-115"/></defs><text fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="2.2"><textPath href="#ring-nav">Get the guide • Get the guide •</textPath></text></svg>
+      <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+    </a>
+    <button type="button" id="menu-btn" class="relative z-50 inline-flex text-foreground md:hidden" aria-label="Open menu" aria-expanded="false">
+      <svg class="icon-menu" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg class="icon-x hidden" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="menu-panel" class="menu-panel fixed inset-0 z-40 flex-col items-start justify-center gap-8 bg-foreground px-8 text-[36px] font-medium text-white">
+    <a href="#chapters">Chapters</a><a href="#">FAQ</a><a href="#">Resources</a><a href="#">About</a><a href="#">Download the guide</a>
+  </div>
+</header>
+
+<section class="relative h-[900px] overflow-hidden md:h-[62.5vw] max-md:h-[844px]">
+  <div class="rise relative z-10 mx-auto flex w-full flex-col items-center px-6 pt-[335px] text-center md:pt-[23.26vw] max-md:pt-[300px]">
+    <h1 class="display text-[10.2vw] font-bold leading-none tracking-[1.88px] text-white max-md:text-[48px]">Cook Forward</h1>
+    <h2 class="mt-5 text-[36px] font-medium leading-[1.45] tracking-[1.38px] text-foreground md:text-[2.5vw] max-md:text-[24px]">A chapter-by-chapter path to low-waste meals</h2>
+  </div>
+  <div class="absolute bottom-0 left-1/2 h-[420px] w-[1440px] origin-bottom -translate-x-1/2 md:[scale:calc(100vw/1440px)] max-md:scale-[0.6]" aria-hidden="true">
+    <div class="shape rise left-[8px] top-[150px] h-[60px] w-[935px] [rotate:-7deg] bg-mint" data-factor="0.008" data-rot="2" data-base="-7" data-max="12" style="animation-delay:.2s"></div>
+    <div class="shape rise left-0 top-[315px] h-[140px] w-[445px] bg-yellow" data-factor="0.005" data-rot="0" data-base="0" data-max="12" style="animation-delay:.26s"></div>
+    <div class="shape rise left-[380px] top-[105px] size-[310px] rounded-full bg-orange" data-factor="0.012" data-rot="0" data-base="0" data-max="12" style="animation-delay:.32s"></div>
+    <div class="shape rise left-[640px] top-[70px] h-[330px] w-[330px] [rotate:32deg] bg-coral" data-factor="0.008" data-rot="4" data-base="32" data-max="12" style="animation-delay:.38s"></div>
+    <div class="shape rise hexagon left-[698px] top-[210px] h-[215px] w-[235px] bg-periwinkle" data-factor="0.012" data-rot="0" data-base="0" data-max="12" style="animation-delay:.44s"></div>
+    <div class="shape rise parallelogram left-[955px] top-[205px] h-[215px] w-[450px] bg-mint" data-factor="0.005" data-rot="0" data-base="0" data-max="12" style="animation-delay:.5s"></div>
+    <div class="shape rise left-[1010px] top-[0px] h-[205px] w-[425px] rounded-full bg-lilac" data-factor="0.008" data-rot="3" data-base="0" data-max="12" style="animation-delay:.56s"></div>
+  </div>
+</section>
+
+<section class="relative overflow-hidden bg-coral">
+  <div class="reveal mx-auto w-full max-w-[1100px] px-6 pt-[240px] pb-[212px] lg:px-0 max-md:py-24">
+    <p class="max-w-[1180px] text-[52px] font-medium leading-[1.25] text-foreground max-md:text-[30px]">Every tray served in a campus dining hall shapes student health, the kitchen budget and the footprint of the whole community. This guide turns that into small, doable steps.</p>
+    <svg class="mt-24 ml-auto block size-[145px] text-foreground max-md:mt-10 max-md:size-[72px]" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg>
+  </div>
+</section>
+
+<section class="relative overflow-hidden bg-background">
+  <div class="reveal relative mx-auto w-full max-w-[1100px] px-6 pt-[140px] pb-[60px] lg:px-0 max-md:pt-20 max-md:pb-12">
+    <p class="max-w-[720px] text-[30px] font-medium leading-[1.33] tracking-[1.15px] text-foreground max-md:text-[22px]">Campus kitchens across the country prepare close to two million meals a day, and surveys of dining halls find that roughly a third of what is cooked never reaches a plate.</p>
+    <div class="relative mt-[60px] h-[500px] w-full max-md:mt-6 max-md:h-[260px] max-md:origin-top-left max-md:scale-[0.5]" aria-hidden="true">
+      <div class="shape rhombus left-[15px] top-[70px] h-[105px] w-[120px] bg-periwinkle" data-factor="0.012" data-rot="15" data-base="0" data-max="40"></div>
+      <div class="shape left-0 top-[180px] h-[62px] w-[1085px] [rotate:-3deg] bg-mint" data-factor="0.005" data-rot="1" data-base="-3" data-max="40"></div>
+      <div class="shape hexagon left-[455px] top-[240px] h-[150px] w-[150px] bg-orange" data-factor="0.005" data-rot="0" data-base="0" data-max="40"></div>
+      <div class="shape left-[780px] top-[15px] h-[185px] w-[90px] [rotate:45deg] bg-coral" data-factor="-0.0024" data-rot="6" data-base="45" data-max="40"></div>
+      <div class="shape left-[880px] top-[70px] size-[130px] rounded-full bg-yellow" data-factor="0.012" data-rot="0" data-base="0" data-max="40"></div>
+      <div class="shape left-[950px] top-[0px] h-[205px] w-[125px] [rotate:15deg] rounded-full bg-lilac" data-factor="0.0063" data-rot="10" data-base="15" data-max="40"></div>
+    </div>
+  </div>
+</section>
+
+<section class="flex w-full max-md:flex-col">
+  <div class="w-1/2 bg-periwinkle max-md:w-full">
+    <div class="reveal px-[120px] pt-[130px] pb-[150px] max-md:px-6 max-md:py-20">
+      <h2 class="text-[18px] font-medium uppercase tracking-[1.4px] text-foreground">What this guide does</h2>
+      <p class="mt-[170px] max-w-[480px] text-[30px] font-medium leading-[1.33] tracking-[1.15px] text-foreground max-md:mt-16 max-md:text-[22px]">Give kitchen teams practical tools to plan low-waste menus, cut the climate cost of every meal and keep local growers in the loop.</p>
+    </div>
+  </div>
+  <div class="w-1/2 bg-orange max-md:w-full">
+    <div class="reveal px-[120px] pt-[130px] pb-[150px] max-md:px-6 max-md:py-20">
+      <h2 class="text-[18px] font-medium uppercase tracking-[1.4px] text-foreground">Who it is for</h2>
+      <p class="mt-[220px] max-w-[480px] text-[30px] font-medium leading-[1.33] tracking-[1.15px] text-foreground max-md:mt-16 max-md:text-[22px]">Dining managers, campus dietitians and food educators who want to rethink their menu one course at a time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="relative overflow-hidden bg-mint">
+  <div class="reveal relative mx-auto w-full max-w-[1100px] px-6 pt-[288px] pb-[160px] lg:px-0 max-md:py-24">
+    <h2 class="text-[18px] font-medium uppercase tracking-[1.4px] text-foreground">How to read this guide</h2>
+    <p class="mt-[100px] max-w-[680px] text-[30px] font-medium leading-[1.33] tracking-[1.15px] text-foreground max-md:mt-12 max-md:text-[22px]">Each chapter stands on its own. Start with the course you serve most, try one change, measure it, and come back for the next.</p>
+    <a href="#chapters" class="wedge mt-16 inline-flex h-[60px] items-center gap-4 bg-yellow px-5 text-[16px] font-medium text-foreground"><span>Open chapter one</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <div class="absolute bottom-[100px] right-[120px] flex items-center gap-4 text-white max-md:hidden">
+      <span class="text-[32px] font-medium">Start</span>
+      <span class="relative block">
+        <svg class="h-[245px] w-[125px]" viewBox="0 0 125 245" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 2v241"/><path d="M2 2a120.5 120.5 0 0 1 0 241"/><path d="M2 62a60.5 60.5 0 0 1 0 121"/></svg>
+        <span class="absolute left-[22px] top-1/2 -translate-y-1/2 text-[32px] font-medium">small</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<ul id="chapters" aria-label="Chapters" class="reveal flex w-full flex-wrap max-md:flex-col">
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-coral p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Introduction</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-orange p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Grains</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-salmon p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Produce</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-lilac p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Proteins</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-violet p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Dairy and alternatives</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-periwinkle p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Beverages</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-sky p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Snacks and desserts</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-aqua p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Sauces, seasonings and oils</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-mint p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Waste and composting</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+  <li class="w-1/5 max-md:w-full"><a href="#" class="tile flex h-[398px] items-end bg-yellow p-10 max-md:h-24 max-md:flex-row max-md:items-center max-md:justify-between max-md:px-6 max-md:py-0"><span class="tile-wipe"></span><svg class="tile-mark max-md:hidden" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg><span class="relative flex-1 text-[26px] font-medium leading-[1.4] text-foreground max-md:text-[22px]">Download the guide</span><svg class="hidden max-md:block" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+</ul>
+
+<footer class="bg-foreground text-white">
+  <div class="reveal mx-auto flex w-full max-w-[1200px] px-6 pt-[110px] pb-[82px] lg:px-0 max-md:flex-col max-md:pt-16 max-md:pb-12">
+    <div class="w-1/2 max-md:w-full">
+      <div class="flex items-center gap-[70px] max-md:flex-col max-md:items-start max-md:gap-8">
+        <div class="flex items-center">
+          <svg class="size-[60px] shrink-0" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="44" cy="44" r="41"/><path d="M44 8v72"/><path d="M44 27a17 17 0 1 0 17 17"/><path d="M53 38l8 6 7-9"/></svg>
+          <span class="ml-4 inline-block w-[90px] text-[16px] font-medium leading-[1.3]">an initiative led by</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <svg class="size-14 shrink-0" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="17"/><circle cx="28" cy="28" r="8"/></svg>
+          <span class="flex flex-col"><span class="text-[16px] font-bold uppercase tracking-[1px]">Acre Lab</span><span class="text-[13px] font-normal">Better food on campus</span></span>
+        </div>
+      </div>
+      <div class="grid grid-cols-[1fr_1fr] gap-8 max-md:grid-cols-1">
+        <div>
+          <h2 class="mt-[110px] max-w-[360px] text-[26px] font-medium leading-[1.4] max-md:mt-12">Get the latest updates about the guide</h2>
+          <a href="#" class="wedge mt-9 inline-flex h-[57px] items-center gap-5 bg-amber px-[34px] text-[16px] font-medium text-foreground"><span>Subscribe to updates</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div>
+          <h2 class="mt-[110px] text-[26px] font-medium leading-[1.4] max-md:mt-10">Contacts</h2>
+          <div class="mt-16 flex items-center max-md:mt-6 max-md:flex-col max-md:items-start">
+            <a href="#" class="block text-[13px] underline underline-offset-4">hello@cookforward.example</a>
+            <span class="ml-16 inline-flex gap-10 max-md:ml-0 max-md:mt-6">
+              <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+              <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            </span>
+          </div>
+        </div>
+      </div>
+      <span class="mt-12 block text-[13px] tracking-[0.16px] text-muted max-md:mt-10">© 2026 – Cook Forward</span>
+    </div>
+    <div class="w-1/2 pl-[100px] max-md:mt-16 max-md:w-full max-md:pl-0">
+      <p class="display max-w-[320px] text-[52px] font-medium leading-[1.25] text-white max-md:text-[36px]">Download the guide</p>
+      <div class="mt-[70px] flex items-center gap-6 max-md:mt-10 max-md:flex-col max-md:items-start">
+        <a href="#" class="relative flex size-[143px] shrink-0 items-center justify-center rounded-full bg-yellow text-foreground" aria-label="Download the guide">
+          <svg class="spin absolute inset-0" viewBox="0 0 143 143" aria-hidden="true"><defs><path id="ring-footer" d="M71.5 14a57.5 57.5 0 1 1 0 115a57.5 57.5 0 1 1 0-115"/></defs><text fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="2.2"><textPath href="#ring-footer">Get the guide • Get the guide •</textPath></text></svg>
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </a>
+        <span class="flex flex-col gap-1"><a href="#" class="block text-[13px] underline underline-offset-4">Prefer a printed copy?</a><a href="#" class="block text-[13px] underline underline-offset-4">Email us!</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Nav shrink
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 120);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // Mobile menu
+  const btn = document.getElementById("menu-btn"), panel = document.getElementById("menu-panel");
+  btn.addEventListener("click", () => {
+    const open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? (document.documentElement.lang === "zh-CN" ? "关闭菜单" : "Close menu") : (document.documentElement.lang === "zh-CN" ? "打开菜单" : "Open menu"));
+    btn.classList.toggle("text-white", open);
+    btn.querySelector(".icon-menu").classList.toggle("hidden", open);
+    btn.querySelector(".icon-x").classList.toggle("hidden", !open);
+  });
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => btn.click()));
+  // Pointer parallax + tilt on .shape
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const shapes = [...document.querySelectorAll(".shape")].map((el) => ({ el, f: +el.dataset.factor, rot: +el.dataset.rot, base: +el.dataset.base || 0, max: +el.dataset.max || 12, x: 0, y: 0, r: 0 }));
+    let px = innerWidth / 2, py = innerHeight / 2;
+    window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const tick = () => {
+      const cx = innerWidth / 2, cy = innerHeight / 2, rr = (px - cx) / cx;
+      for (const s of shapes) {
+        s.x += (clamp((px - cx) * s.f, s.max) - s.x) * 0.1;
+        s.y += (clamp((py - cy) * s.f, s.max) - s.y) * 0.1;
+        s.r += (rr * s.rot - s.r) * 0.1;
+        s.el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`;
+        s.el.style.rotate = `${(s.base + s.r).toFixed(2)}deg`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+</script>
+<script>
+const I18N = { zh: {
+  "Cook Forward · Field guide to low-waste kitchens": "换个做法 · 低浪费厨房实用指南",
+  "Field guide": "低浪费厨房",
+  "to low-waste": "实用指南",
+  "kitchens": "分章手册",
+  "Home": "首页",
+  "Chapters": "章节",
+  "FAQ": "常见问题",
+  "Resources": "资源",
+  "About": "关于",
+  "Search": "搜索",
+  "Language": "语言",
+  "Get the guide • Get the guide •": "下载指南 • 下载指南 •",
+  "Download the guide": "下载指南",
+  "Open menu": "打开菜单",
+  "Close menu": "关闭菜单",
+  "Cook Forward": "换个做法",
+  "A chapter-by-chapter path to low-waste meals": "一章一步，减少每一餐的浪费",
+  "Every tray served in a campus dining hall shapes student health, the kitchen budget and the footprint of the whole community. This guide turns that into small, doable steps.": "食堂里端出的每一份餐，都关系到学生的健康、厨房的预算和整个社区的环境足迹。这本指南把这些大问题拆成一步步做得到的小改变。",
+  "Campus kitchens across the country prepare close to two million meals a day, and surveys of dining halls find that roughly a third of what is cooked never reaches a plate.": "全国的校园厨房每天要准备近两百万份餐食，而对各地食堂的调查发现，做出来的食物大约有三分之一从未上过餐盘。",
+  "What this guide does": "这本指南做什么",
+  "Give kitchen teams practical tools to plan low-waste menus, cut the climate cost of every meal and keep local growers in the loop.": "给厨房团队一套实用工具：规划低浪费菜单，降低每一餐的气候成本，并把本地种植者纳入供应。",
+  "Who it is for": "写给谁看",
+  "Dining managers, campus dietitians and food educators who want to rethink their menu one course at a time.": "食堂经理、校园营养师和食育老师——想一道菜一道菜地重新审视菜单的人。",
+  "How to read this guide": "怎么使用这本指南",
+  "Each chapter stands on its own. Start with the course you serve most, try one change, measure it, and come back for the next.": "每一章都可以单独阅读。从你最常供应的那道菜开始，试一个改变，量一量效果，再回来看下一章。",
+  "Open chapter one": "打开第一章",
+  "Start": "从小",
+  "small": "做起",
+  "Introduction": "导言",
+  "Grains": "谷物",
+  "Produce": "果蔬",
+  "Proteins": "蛋白质",
+  "Dairy and alternatives": "乳制品与替代品",
+  "Beverages": "饮品",
+  "Snacks and desserts": "零食与甜点",
+  "Sauces, seasonings and oils": "酱料、调味与油脂",
+  "Waste and composting": "厨余与堆肥",
+  "an initiative led by": "发起单位",
+  "Better food on campus": "让校园吃得更好",
+  "Get the latest updates about the guide": "订阅指南的最新动态",
+  "Subscribe to updates": "订阅更新",
+  "Contacts": "联系我们",
+  "Prefer a printed copy?": "想要纸质版？",
+  "Email us!": "给我们写邮件！"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

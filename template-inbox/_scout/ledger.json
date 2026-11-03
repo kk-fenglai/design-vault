@@ -26,5 +26,29 @@
       "原站汉堡 div → 可访问的 button;dock 固定底部、手机端隐藏改右下角胶囊"
     ],
     "notes": "76/79 项通过,3 条脚本假象 WARN;i18n 全通过"
+  },
+  {
+    "date": "2026-11-03",
+    "batch": 1,
+    "source": "httpster",
+    "url": "https://menudurable.ca/",
+    "domain": "menudurable.ca",
+    "dir": "template-inbox/menudurable.ca-20261103",
+    "scope": "site",
+    "category": "教育",
+    "title": "Cook Forward · Geometric Education Guide Landing Page",
+    "titleZh": "Cook Forward · 几何色块教育指南落地页",
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "字体 Basier Circle → Plus Jakarta Sans 400/500/700 + 中文 Noto Sans SC 400/500/700",
+      "首屏与数据块的几何插画 → 自己写的 CSS 形状(同色板同布局,鼠标视差 + 倾斜用 pointermove + rAF 重写)",
+      "logo / 合作方 logo / 章节图标 / 圆形文字徽章 → 自绘内联 SVG",
+      "语言链接 Fr → EN / 中文 切换",
+      "文案全部重写为虚构校园餐饮低浪费指南(Cook Forward / Acre Lab),未用任何图片或视频"
+    ],
+    "notes": "100/100(58/58,无 WARN),i18n 全通过,人工检查已做"
   }
 ]
