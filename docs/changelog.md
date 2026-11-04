@@ -1,15 +1,31 @@
 # 更改记录
 
+## 2026-11-04 · 上传并发布 Rooms of Rouge 粉与酒红室内设计工作室官网(houseofhoney.com)
+
+- 线上条目 id `3928a87d0697`,状态已发布,分类房地产;公开详情页 https://design-vault-chi.vercel.app/t/3928a87d0697 不登录返回 200;中英文标题、简介、标签(各 6 个)和封面都已核对
+- 严格分 100,量化达标;README 里记了第 7 节人工检查、i18n-check 和 1920 / 2560 宽屏对照。meta.json 的 status 改为 published
+
 ## 2026-11-04 · 删除模板 Sotto Records(gass.zone)
 
 - 用户看过后要求删除 `template-inbox/gass.zone-20261103/`;它还是草稿,线上没有发布过
 - `template-inbox/_scout/ledger.json` 里这条保留,状态改成「已删除」,以后找站不再复刻它
+
+## 2026-11-04 · 上传并发布 Afternow 深紫底点云字标节展站(futures.paris)
+
+- 线上条目 id `73ac1e1ebc5c`,状态已发布,分类其他;公开详情页 https://design-vault-chi.vercel.app/t/73ac1e1ebc5c 不登录返回 200;中英文标题、简介、标签(各 7 个)和封面都已核对
+- 严格分 100,量化达标;README 里记了 i18n-check 和 1920 / 2560 宽屏对照。meta.json 的 status 改为 published
 
 ## 2026-11-04 · Halbfett 发布到线上
 
 - 已发布:https://design-vault-chi.vercel.app/t/e5aad6b164a2(其他分类,字体厂牌不在行业表里;标题、简介、标签中英两版齐全,提示词和源码已存)
 - 严格分 100 / 100(按序号,没用 --map),最终打分后模板文件没改过;README 原来缺宽屏对照,发布前补测 1920 / 2560(页高、首张字样卡、头部都和原站基本一致,截图并排看过);页面全是字体,没有照片和视频;没有自定义光标
 - meta.json 的 status 改为 published;不登录访问详情页、封面、线上预览都是 200
+
+## 2026-11-04 · 上传并发布 Fernglass 米白深绿自然酒俱乐部官网(dirtyvine.com)
+
+- 线上条目 id `de11e9846322`，状态已发布，分类餐饮；公开详情页 https://design-vault-chi.vercel.app/t/de11e9846322 不登录返回 200；中英文标题、简介、标签（各 8 个）和封面都已核对
+- 严格分 85，低于 98 门槛，用户同意例外（看过换成真实酒瓶照片后的预览说「可以上传了」）
+- 上传前把 meta.json 简介里过时的「blob illustrations / 有机色块插画」改成「bottle photos / 真实酒瓶照片」，status 改为 published
 
 ## 2026-11-04 · Perigee 发布到线上
 

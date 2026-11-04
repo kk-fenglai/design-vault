@@ -89,3 +89,5 @@
 - App.tsx:临时目录装 react 18 / @types/react / motion / lucide-react 后 `tsc --noEmit --strict --jsx react-jsx` 0 错误;esbuild 打包后 `renderToString` 正常(684 个圆点)
 - 封面:make-cover.mjs 截 1440×900 首屏 → 1200×750 webp(头部 + 画框 + 点云字标 + 徽章),首屏没有照片,忠于设计
 - 临时文件清理:原站截图、预览截图和探针 JSON 都在会话 scratchpad 的 site-capture/<原站域名> 目录(41 个文件,约 6.3 MB),最终打分后整目录 `rm -rf`(按 brief 不用 cleanup-temp.py);输出目录里没有任何原站截图
+
+**上传(2026-11-04)**:严格分 100,已发布,线上条目 id `73ac1e1ebc5c`。

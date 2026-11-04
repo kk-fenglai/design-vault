@@ -3,10 +3,10 @@
   "titleZh": "Noon Ritual · 红米白香氛蜡烛商店",
   "scope": "site",
   "category": "电商",
-  "tags": ["Red, black & cream", "Anton condensed display", "Marquee slogan bars", "Full-bleed hero photo", "Striped pattern", "CSS product renders", "Bilingual EN/ZH"],
+  "tags": ["Red / black / cream", "Anton condensed display", "Marquee slogan bars", "Full-bleed hero photo", "Striped pattern", "CSS product renders", "Bilingual EN/ZH"],
   "tagsZh": ["正红黑米白", "Anton 窄粗体", "走马灯口号条", "满宽首屏照片", "黑白条纹图案", "CSS 画的产品", "中英双语"],
   "description": "Candle and ritual-goods storefront: full-bleed hero photo under a 60px Anton headline, two scrolling slogan bars, cream product cards with CSS candle renders, a dark pick-your-ritual accordion, a 16-card review rail, a wordmark press marquee, striped award tiles, a red story panel and a vertical-stripe band above the black footer.",
   "descriptionZh": "香氛蜡烛与身心仪式品牌的电商首页：满宽首屏照片叠 60px Anton 窄粗体标题，两条走马灯口号条，米白产品卡里是 CSS 画的蜡烛罐与纸盒，黑底「选择你的暂停」手风琴，16 张评论卡横向滑轨，虚构刊物字标走马灯，黑白条纹获奖格，正红品牌故事面板，页脚上方一条竖条纹图案带。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

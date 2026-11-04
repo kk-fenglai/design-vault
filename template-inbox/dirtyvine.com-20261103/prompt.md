@@ -82,7 +82,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
   - Cards, each `flex flex-col rounded-[20px] border border-foreground p-[18px_16px] text-center`:
     - Image box: `mx-auto aspect-[0.9/1] w-[80%] overflow-hidden rounded-[20px]`.
       Card 1 shows this exact photo: `<img src="https://picsum.photos/id/674/540/600" alt="Hands holding a bunch of dark grapes" class="size-full object-cover">` — must be exactly this URL.
-      Cards 2–8 show an inline SVG (`class="size-full"`, `viewBox="0 0 200 222"`) drawn on the sand box: a blob `<path d="M62 36c28-26 72-18 92 12 16 24 6 62-12 86-20 26-62 40-92 22C18 136 10 94 26 64c8-14 22-20 36-28Z" fill="#f8d1b2"/>` for cards 2, 4, 6, 8 and the same path with `fill="#29a45a"` for cards 3, 5, 7; on top of the blob a bottle silhouette `<path d="M92 24h16v30c0 6 4 10 8 16 6 8 8 16 8 26v88c0 8-6 14-14 14H90c-8 0-14-6-14-14V96c0-10 2-18 8-26 4-6 8-10 8-16Z" fill="#3a6443"/>` and a label rectangle `<rect x="84" y="118" width="32" height="40" rx="4" fill="#f9f5ee"/>`.
+      Cards 2–8 show these exact photos, each `<img … class="size-full object-cover">` with the given alt; each must be exactly this URL: card 2 `https://images.unsplash.com/photo-1616186560838-d08a27a023e7?w=540&h=600&fit=crop&q=80` alt "Two bottles of rosé on a concrete stool beside a palm"; card 3 `https://images.unsplash.com/photo-1592119748016-a61c40a44320?w=540&h=600&fit=crop&q=80` alt "Green wine bottle with a magenta label on a wooden table"; card 4 `https://images.unsplash.com/photo-1592361557595-f5f00f8e0ecb?w=540&h=600&fit=crop&q=80` alt "Wine bottle with a yellow label on a marble board"; card 5 `https://images.unsplash.com/photo-1676024461918-ecf0b55674c7?w=540&h=600&fit=crop&q=80` alt "Bottle of light red wine on a sandy rock by the sea"; card 6 `https://images.unsplash.com/photo-1577996947118-d820138a697e?w=540&h=600&fit=crop&q=80` alt "Dark bottle beside a stone cup and a glass of red"; card 7 `https://images.unsplash.com/photo-1553703189-2f8ce8a11bcc?w=540&h=600&fit=crop&q=80` alt "Close-up of a dark bottle with a white label"; card 8 `https://images.unsplash.com/photo-1786282667688-742dd35b3747?w=540&h=600&fit=crop&q=80` alt "Amber glass demijohn on a wooden shelf".
     - Name (`<h3>`, `font-serif mt-5 text-2xl font-semibold leading-[0.95] tracking-[-0.02em]`), maker (`font-serif mt-3 text-base font-medium leading-[1.14]`), price (`mt-1 font-mono text-xs font-medium uppercase tracking-[0.02em]`), and a full-width button "Add to cart" (`mt-5 inline-flex h-[60px] w-full items-center justify-center rounded-lg border border-accent bg-accent px-5 font-mono text-sm font-medium uppercase tracking-[0.02em] text-background transition-[background-color,color,border-color] duration-300 ease-in-out hover:border-foreground hover:bg-background hover:text-foreground`); card 1's button reads "Select options".
     - The eight cards, in order (name / maker / price): "The Low & No Club" / "Unwind without the hangover" / "$125.00"; "Pét-Nat Rosé 2024" / "Hillside Sisters" / "$54.00"; "Field Blend 2023" / "Stone Terrace" / "$87.00"; "Skin Contact 2023" / "Orchard Row" / "$44.00"; "Chilled Red 2024" / "River Bend" / "$39.00"; "Herbal Tonic No. 2" / "Fernglass Botanicals" / "$28.00"; "Village White 2023" / "Old Mill" / "$46.00"; "Amber Dry 2022" / "Quiet Vale" / "$61.00".
 
@@ -188,6 +188,13 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
   "Previous": "上一组",
   "Next": "下一组",
   "Hands holding a bunch of dark grapes": "双手捧着一串深色葡萄",
+  "Two bottles of rosé on a concrete stool beside a palm": "棕榈旁混凝土凳上的两瓶桃红酒",
+  "Green wine bottle with a magenta label on a wooden table": "木桌上贴着洋红标签的绿色酒瓶",
+  "Wine bottle with a yellow label on a marble board": "大理石托盘上贴黄色标签的酒瓶",
+  "Bottle of light red wine on a sandy rock by the sea": "海边沙石上的一瓶淡红酒",
+  "Dark bottle beside a stone cup and a glass of red": "深色酒瓶，旁边是石杯和一杯红酒",
+  "Close-up of a dark bottle with a white label": "贴白色标签的深色酒瓶特写",
+  "Amber glass demijohn on a wooden shelf": "木格架上的琥珀色大玻璃酒瓶",
   "The Low & No Club": "低酒精 & 无酒精俱乐部",
   "Unwind without the hangover": "放松，不留宿醉",
   "Pét-Nat Rosé 2024": "2024 自然起泡桃红",
@@ -272,7 +279,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 - Respect `prefers-reduced-motion`: the CSS in section 2 disables transitions and the image fades render fully opaque.
 
 17. Design Constraints (do not deviate):
-- Use exactly these colours and no others: `#f9f5ee` (background), `#f4ebde` (sand panels), `#3a6443` (text, borders), `#29a45a` (the only accent, used for filled buttons, the age-gate square and the green blobs / glyphs), `#f8d1b2` (rose blobs and the "News & updates" chip), `#f1e776` (the "Grower spotlight" chip), `#ffffff` (age-gate card only), plus the overlay `rgba(42,64,46,0.78)` and the tint `rgba(58,100,67,0.35)`. Do not introduce additional accent colours.
+- Use exactly these colours and no others: `#f9f5ee` (background), `#f4ebde` (sand panels), `#3a6443` (text, borders), `#29a45a` (the only accent, used for filled buttons, the age-gate square and the green glyphs), `#f8d1b2` (the "News & updates" chip), `#f1e776` (the "Grower spotlight" chip), `#ffffff` (age-gate card only), plus the overlay `rgba(42,64,46,0.78)` and the tint `rgba(58,100,67,0.35)`. Do not introduce additional accent colours.
 - Do not add box-shadows anywhere; depth comes only from 1px `#3a6443` borders and the sand `#f4ebde` fills.
 - Do not add gradients, blurs, glows, noise or background patterns; the only overlay is the `hero-tint` layer on the video.
 - Do not animate text: the only scroll animation is the 0.3s opacity fade on images and the club illustration; there is no enter animation, parallax, marquee or smooth-scroll library.

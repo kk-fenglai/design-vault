@@ -58,6 +58,13 @@ const ZH: Record<string, string> = {
   Previous: "上一组",
   Next: "下一组",
   "Hands holding a bunch of dark grapes": "双手捧着一串深色葡萄",
+  "Two bottles of rosé on a concrete stool beside a palm": "棕榈旁混凝土凳上的两瓶桃红酒",
+  "Green wine bottle with a magenta label on a wooden table": "木桌上贴着洋红标签的绿色酒瓶",
+  "Wine bottle with a yellow label on a marble board": "大理石托盘上贴黄色标签的酒瓶",
+  "Bottle of light red wine on a sandy rock by the sea": "海边沙石上的一瓶淡红酒",
+  "Dark bottle beside a stone cup and a glass of red": "深色酒瓶，旁边是石杯和一杯红酒",
+  "Close-up of a dark bottle with a white label": "贴白色标签的深色酒瓶特写",
+  "Amber glass demijohn on a wooden shelf": "木格架上的琥珀色大玻璃酒瓶",
   "The Low & No Club": "低酒精 & 无酒精俱乐部",
   "Unwind without the hangover": "放松，不留宿醉",
   "Pét-Nat Rosé 2024": "2024 自然起泡桃红",
@@ -171,14 +178,14 @@ function LangProvider({ children }: { children: ReactNode }) {
 const NAV_LINKS = ["Wine clubs", "Bottle shop", "About", "Journal"];
 
 const PRODUCTS = [
-  { name: "The Low & No Club", maker: "Unwind without the hangover", price: "$125.00", cta: "Select options", photo: true },
-  { name: "Pét-Nat Rosé 2024", maker: "Hillside Sisters", price: "$54.00", cta: "Add to cart" },
-  { name: "Field Blend 2023", maker: "Stone Terrace", price: "$87.00", cta: "Add to cart" },
-  { name: "Skin Contact 2023", maker: "Orchard Row", price: "$44.00", cta: "Add to cart" },
-  { name: "Chilled Red 2024", maker: "River Bend", price: "$39.00", cta: "Add to cart" },
-  { name: "Herbal Tonic No. 2", maker: "Fernglass Botanicals", price: "$28.00", cta: "Add to cart" },
-  { name: "Village White 2023", maker: "Old Mill", price: "$46.00", cta: "Add to cart" },
-  { name: "Amber Dry 2022", maker: "Quiet Vale", price: "$61.00", cta: "Add to cart" },
+  { name: "The Low & No Club", maker: "Unwind without the hangover", price: "$125.00", cta: "Select options", src: "https://picsum.photos/id/674/540/600", alt: "Hands holding a bunch of dark grapes" },
+  { name: "Pét-Nat Rosé 2024", maker: "Hillside Sisters", price: "$54.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1616186560838-d08a27a023e7?w=540&h=600&fit=crop&q=80", alt: "Two bottles of rosé on a concrete stool beside a palm" },
+  { name: "Field Blend 2023", maker: "Stone Terrace", price: "$87.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1592119748016-a61c40a44320?w=540&h=600&fit=crop&q=80", alt: "Green wine bottle with a magenta label on a wooden table" },
+  { name: "Skin Contact 2023", maker: "Orchard Row", price: "$44.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1592361557595-f5f00f8e0ecb?w=540&h=600&fit=crop&q=80", alt: "Wine bottle with a yellow label on a marble board" },
+  { name: "Chilled Red 2024", maker: "River Bend", price: "$39.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1676024461918-ecf0b55674c7?w=540&h=600&fit=crop&q=80", alt: "Bottle of light red wine on a sandy rock by the sea" },
+  { name: "Herbal Tonic No. 2", maker: "Fernglass Botanicals", price: "$28.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1577996947118-d820138a697e?w=540&h=600&fit=crop&q=80", alt: "Dark bottle beside a stone cup and a glass of red" },
+  { name: "Village White 2023", maker: "Old Mill", price: "$46.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1553703189-2f8ce8a11bcc?w=540&h=600&fit=crop&q=80", alt: "Close-up of a dark bottle with a white label" },
+  { name: "Amber Dry 2022", maker: "Quiet Vale", price: "$61.00", cta: "Add to cart", src: "https://images.unsplash.com/photo-1786282667688-742dd35b3747?w=540&h=600&fit=crop&q=80", alt: "Amber glass demijohn on a wooden shelf" },
 ];
 
 const COLLECTIONS = [
@@ -253,16 +260,6 @@ function CircleArrow({ dir }: { dir: "left" | "right" }) {
         </>
       )}
     </svg>
-  );
-}
-
-function BottleArt({ blob }: { blob: "rose" | "accent" }) {
-  return (
-    <motion.svg {...fade} className="size-full" viewBox="0 0 200 222" aria-hidden="true">
-      <path d="M62 36c28-26 72-18 92 12 16 24 6 62-12 86-20 26-62 40-92 22C18 136 10 94 26 64c8-14 22-20 36-28Z" fill={blob === "rose" ? "#f8d1b2" : "#29a45a"} />
-      <path d="M92 24h16v30c0 6 4 10 8 16 6 8 8 16 8 26v88c0 8-6 14-14 14H90c-8 0-14-6-14-14V96c0-10 2-18 8-26 4-6 8-10 8-16Z" fill="#3a6443" />
-      <rect x="84" y="118" width="32" height="40" rx="4" fill="#f9f5ee" />
-    </motion.svg>
   );
 }
 
@@ -443,14 +440,10 @@ function Favourites() {
       </div>
       <section className="px-[14px] pb-14">
         <div ref={row} className="flex snap-x gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]">
-          {PRODUCTS.map((p, i) => (
+          {PRODUCTS.map((p) => (
             <article key={p.name} className="flex w-[80vw] shrink-0 snap-start flex-col rounded-[20px] border border-foreground p-[18px_16px] text-center md:w-[calc((100vw-28px-48px)/4)]">
               <div className="mx-auto aspect-[0.9/1] w-[80%] overflow-hidden rounded-[20px]">
-                {p.photo ? (
-                  <motion.img {...fade} src="https://picsum.photos/id/674/540/600" alt={t("Hands holding a bunch of dark grapes")} className="size-full object-cover" />
-                ) : (
-                  <BottleArt blob={i % 2 === 1 ? "rose" : "accent"} />
-                )}
+                <motion.img {...fade} src={p.src} alt={t(p.alt)} className="size-full object-cover" />
               </div>
               <h3 className="font-serif mt-5 text-2xl font-semibold leading-[0.95] tracking-[-0.02em]">{t(p.name)}</h3>
               <p className="font-serif mt-3 text-base font-medium leading-[1.14]">{t(p.maker)}</p>

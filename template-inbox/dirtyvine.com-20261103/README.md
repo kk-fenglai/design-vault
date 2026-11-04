@@ -30,7 +30,7 @@
 | 字体 DM Mono | DM Mono 500（Google Fonts，同名） |
 | 中文字体 | **LXGW WenKai**（jsDelivr），标题正文共用一款：餐饮 / 生活方式、手作感的自然酒品牌 → 映射表第四行；中文大标题行高 1.3，`tracking-*` 字距归零 |
 | 首屏野餐桌视频 + 绿色遮罩 | Mixkit 8292「Drone flying across a vineyard」720p（7.6MB）+ 自己写的 `.hero-tint`（rgba(58,100,67,.35) multiply） |
-| 酒瓶照片 + 桃色 / 翠绿有机色块 | 自己写的 SVG：一条 blob 路径（桃色 #f8d1b2 / 翠绿 #29a45a 交替）+ 深绿酒瓶剪影 + 米白标签矩形 |
+| 酒瓶照片 + 桃色 / 翠绿有机色块 | Unsplash 真实酒瓶照片（产品卡 2–8，见素材来源；2026-11-04 用户指出「没有图片」后把原来的 SVG 色块 + 酒瓶剪影换掉） |
 | 植物 / 酒瓶 / 鸟形剪影插画（酒友会面板） | 自己写的三个翠绿 SVG 形状（嫩芽 / 瓶 / 叶鸟），同样位置、同样 180px 高 |
 | 星芒 logo + 手写体字标 | 自己画的 12 瓣椭圆星芒 SVG + Fraunces 斜体字标 |
 | 场合卡片、标准区、手记的照片 | Lorem Picsum（见素材来源） |
@@ -42,6 +42,13 @@
 |---|---|---|
 | hero-video | https://assets.mixkit.co/videos/8292/8292-720.mp4（poster …/8292-thumb-720-0.jpg） | Mixkit「Drone flying across a vineyard」(id 8292)，Mixkit Stock Video Free License — https://mixkit.co/free-stock-video/drone-flying-across-a-vineyard-8292/ |
 | club-card（产品卡 1，0.9:1） | https://picsum.photos/id/674/540/600 | Picsum #674 — Maja Petric（Unsplash，https://unsplash.com/photos/vGQ49l9I4EE） |
+| bottle-2 Pét-Nat Rosé（0.9:1） | https://images.unsplash.com/photo-1616186560838-d08a27a023e7?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（棕榈旁混凝土凳上的两瓶桃红酒） |
+| bottle-3 Field Blend（0.9:1） | https://images.unsplash.com/photo-1592119748016-a61c40a44320?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（木桌上贴洋红标签的绿色酒瓶） |
+| bottle-4 Skin Contact（0.9:1） | https://images.unsplash.com/photo-1592361557595-f5f00f8e0ecb?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（大理石托盘上贴黄色标签的酒瓶） |
+| bottle-5 Chilled Red（0.9:1） | https://images.unsplash.com/photo-1676024461918-ecf0b55674c7?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（海边沙石上的一瓶淡红酒） |
+| bottle-6 Herbal Tonic（0.9:1） | https://images.unsplash.com/photo-1577996947118-d820138a697e?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（深色酒瓶 + 石杯 + 一杯红酒） |
+| bottle-7 Village White（0.9:1） | https://images.unsplash.com/photo-1553703189-2f8ce8a11bcc?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（贴白标签的深色酒瓶特写） |
+| bottle-8 Amber Dry（0.9:1） | https://images.unsplash.com/photo-1786282667688-742dd35b3747?w=540&h=600&fit=crop&q=80 | Unsplash，Unsplash License（木格架上的琥珀色大玻璃酒瓶） |
 | collection-1（0.72:1） | https://picsum.photos/id/835/520/720 | Picsum #835 — Olenka Kotyk（Unsplash） |
 | collection-2 | https://picsum.photos/id/225/520/720 | Picsum #225 — Vee O（Unsplash） |
 | collection-3 | https://picsum.photos/id/292/520/720 | Picsum #292 — Webvilla（Unsplash） |
@@ -52,7 +59,7 @@
 | journal-1（1.47:1） | https://picsum.photos/id/493/660/450 | Picsum #493 — Jeffrey Deng（Unsplash） |
 | journal-2 | https://picsum.photos/id/312/660/450 | Picsum #312 — Sonja Langford（Unsplash） |
 
-Unsplash / Pexels / Pixabay 在这个环境打不开（403），Coverr 不许外链，所以照片全部用 Lorem Picsum、视频用 Mixkit 直链。所有照片都在约 600px 宽下逐张看过（Picsum 目录里挑出 11 张候选拼成对照表再看大图）：没有品牌标志、店招和可读文字；视频首帧也在 720 缩略图下看过，是纯葡萄园航拍。
+Unsplash / Pexels / Pixabay 在这个环境打不开（403），Coverr 不许外链，所以照片全部用 Lorem Picsum、视频用 Mixkit 直链。2026-11-04 在本机用有界面 Chrome 打开 Unsplash 搜索页（无头模式同样 403），补了产品卡 2–8 的七张酒瓶照片：从约 50 张候选里挑出，每张在 540px 宽下看过，没有可读的品牌名（Pét-Nat、Skin Contact 两张只有看不清的极小侧边字）。所有照片都在约 600px 宽下逐张看过（Picsum 目录里挑出 11 张候选拼成对照表再看大图）：没有品牌标志、店招和可读文字；视频首帧也在 720 缩略图下看过，是纯葡萄园航拍。
 
 ## 检查清单（spec 第五节）
 
@@ -85,3 +92,6 @@ Unsplash / Pexels / Pixabay 在这个环境打不开（403），Coverr 不许外
 - App.tsx：这个环境没有安装 react / motion / lucide-react 的类型，只用桩类型过了一遍 `tsc --strict`（语法和 JSX 结构无错；剩下的 4 条是桩类型推断不出 `useContext` 泛型和 `onSubmit` 事件类型造成的，真实类型下不存在）
 - 禁用词计数：0；域名命中：仅本文件
 - 清理：cleanup-temp.py 删除本次运行的临时图片 21 张 + `site-capture/<域名>/` 目录，约 8.6 MB
+- **2026-11-04 换图**：产品卡 2–8 的 SVG 换成 Unsplash 照片（App.tsx、preview.html、prompt.md 同步，删掉不再用的 BottleArt 组件，中文字典加了 7 条 alt）。实测 1440 / 390 / 1920 中文：8 张图全部加载，横向滑到底后都会淡入，无控制台错误。换图后没有重新跑 compare.js（原站采集已清理），严格分仍按 85 记，未达标。
+
+**严格分 85，用户同意例外**（2026-11-04）：用户看过换图后的预览说「可以上传了」，已发布，线上条目 id `de11e9846322`。meta.json 简介同步改成「产品卡配真实酒瓶照片」。

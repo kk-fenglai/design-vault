@@ -87,3 +87,5 @@
 - App.tsx:用 react / motion / lucide-react / lenis 的真实类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(顶栏 + 满宽字标 + 两角小字 + 阳台花瓶照片上半部),开场幕布已滑走
 - 临时文件清理:没有用 cleanup-temp.py(会误删 scratchpad/scout),直接 `rm -rf` 了 scratchpad 下的 site-capture/houseofhoney.com(原站截图、区块截图、探针 JSON、挑图和对照截图,54 个文件约 11MB)和本次的临时脚本目录;输出目录里没有任何原站截图
+
+**上传(2026-11-04)**:严格分 100,已发布,线上条目 id `3928a87d0697`。

@@ -6,7 +6,7 @@
 ## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
 1. 第 1 步「网站来源」选 **HTML 文件**,选 `preview.html`(或选「粘贴代码」把 preview.html 内容贴进去,能实时预览)
-2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **电商**,标题 `Noon Ritual · Red & Cream Candle Shop` / `Noon Ritual · 红米白香氛蜡烛商店`,标签 `Red, black & cream, Anton condensed display, Marquee slogan bars, Full-bleed hero photo, Striped pattern, CSS product renders, Bilingual EN/ZH` / `正红黑米白, Anton 窄粗体, 走马灯口号条, 满宽首屏照片, 黑白条纹图案, CSS 画的产品, 中英双语`,简介见 meta.json;封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
+2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **电商**,标题 `Noon Ritual · Red & Cream Candle Shop` / `Noon Ritual · 红米白香氛蜡烛商店`,标签 `Red / black / cream, Anton condensed display, Marquee slogan bars, Full-bleed hero photo, Striped pattern, CSS product renders, Bilingual EN/ZH` / `正红黑米白, Anton 窄粗体, 走马灯口号条, 满宽首屏照片, 黑白条纹图案, CSS 画的产品, 中英双语`,简介见 meta.json;封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
 3. 第 3 步「提示词与源码」:把 `prompt.md` 贴进「设计提示词」,`App.tsx` 贴进「源码」,语言选 tsx;点 **存为草稿**
 4. 到 /admin/templates 打开草稿,看预览、提示词、源码三个标签页都正常再发布
 
@@ -72,3 +72,5 @@
 - App.tsx:仓库没装 node_modules,用 react / motion / lucide 的类型 shim 跑 `tsc --strict --jsx react-jsx`(TypeScript 6.0.2),0 错误
 - 封面:make-cover.mjs 按 1440×900 → 1200×750 webp 截首屏(走马灯条 + 头部 + 首屏照片 + 标题 + 按钮 + 红色口号条),首屏照片是咖啡吧台静物,没有人物,忠于设计
 - 临时文件清理:cleanup-temp.py 删除整个 site-capture/<域名> 目录(原站截图、区块截图、预览截图、探针 JSON)和 assets-pick 里的 51 张候选图,共约 6.3 MB;输出目录里没有任何原站截图
+
+**上传(2026-11-04)**:严格分 100,已发布,线上条目 id `40ed7dfbd462`。
