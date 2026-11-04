@@ -45,6 +45,18 @@
     const r = rect(el);
     return r.width > 0 && r.height > 0;
   };
+  // 只给读屏器看的「视觉隐藏」元素(sr-only / visually-hidden / u-vhide:1px 大小、clip 成 0、挪到屏幕外)
+  // 不算进文字色和字体:它们常常没设样式,会带进浏览器默认的 #0000ee,页面上却看不到
+  const isVisuallyHidden = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const s = cs(e);
+      const r = rect(e);
+      if (r.width <= 2 && r.height <= 2) return true;
+      if (/rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(s.clip) || /inset\(50%\)/.test(s.clipPath)) return true;
+      if ((s.position === "absolute" || s.position === "fixed") && (r.right < -500 || r.bottom < -500)) return true;
+    }
+    return false;
+  };
   const bump = (map, key, n = 1) => {
     if (!key) return;
     map.set(key, (map.get(key) || 0) + n);
@@ -222,7 +234,7 @@
     const r = rect(el);
     const area = Math.max(0, r.width * r.height);
     if (!transparent(s.backgroundColor)) bump(bg, s.backgroundColor, area);
-    if (Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) {
+    if (Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim()) && !isVisuallyHidden(el)) {
       bump(fg, s.color, textLen(el));
       bump(families, family(s), textLen(el));
     }

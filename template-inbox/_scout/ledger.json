@@ -488,12 +488,10 @@
       },
       "note": "藏青 + 米白徽章边框、星形分隔、走马灯、巨型窄体字"
     },
-    "score": 98,
+    "score": 100,
     "mode": "按序号",
-    "status": "未达标",
-    "warns": [
-      "色板 文字色 2:原站 #0000ee 来自一个视觉隐藏、未设样式的链接(浏览器默认蓝),页面上看不到;测量假象,没有为凑分加隐藏蓝字;因为是关键项,98 分仍判未达标"
-    ],
+    "status": "达标",
+    "warns": [],
     "substitutions": [
       "Obviously → Anton;Vulf Sans → Archivo;logo 环形字 → Titan One SVG textPath;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
       "产品瓶照片 → 自绘 SVG 酱瓶(sticky 跟随滚动)",
@@ -502,6 +500,6 @@
       "食材插画 → lucide 图标 + 自绘 SVG",
       "加载页缩短到 1.4s + 0.6s 淡出"
     ],
-    "notes": "98/100(61/62),14 个区块全部 PASS,无外部图片"
+    "notes": "98/100(61/62),14 个区块全部 PASS,无外部图片;2026-11-04 修 extract.js 的视觉隐藏元素 bug 后重打 100/100(61/61)"
   }
 ]
