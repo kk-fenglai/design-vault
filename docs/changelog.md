@@ -1,5 +1,9 @@
 # 更改记录
 
+## 2026-11-04 · 删除模板 Saga Ivenholm(angelamilosevic.com)
+
+- 用户看过觉得不好看,删除 `template-inbox/angelamilosevic.com-20261104/`;仓库里没有其他地方引用它
+
 ## 2026-11-04 · 把 GitHub 上的 `claude/upbeat-rubin-95dh1x` 合进 main
 
 - 远程其余分支(serene-rubin-yanlai、cursor/prelaunch…、fix/preview-zoom、geo-optimization、invite-unlock、preview-webkit-scale)都已在 main 里,没有新提交
