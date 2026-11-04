@@ -1,0 +1,101 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-04", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Hotta Lotta · Badge-Grid Hot Sauce Brand Page",
+    "scope": "site",
+    "category": "餐饮",
+    "tags": ["Navy & cream two-color", "Outlined badge grid", "576px condensed display type", "Scroll-linked marquees", "Sticky product bottle", "Bilingual EN/ZH"],
+    "description": "Single-page hot sauce brand site tiled from outlined 72px-radius badges on deep navy.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#141329",
+      "surface": "#151329",
+      "cream": "#feeee2",
+      "muted": "#8b8ca6 (SVG illustration fills only)",
+      "sauce": "#c9542a (bottle SVG only)",
+      "border": "#feeee2"
+    },
+    "fonts": {
+      "display": { "original": "Obviously (condensed heavy, self-hosted)", "replacement": "Anton", "reason": "commercial font; Anton is the closest Google condensed heavy cap at matching width (EGG at 17vw ≈ 355px vs Anton ≈ 330px)" },
+      "sans": { "original": "Vulf Sans", "replacement": "Archivo 400/700", "reason": "commercial grotesk; set uppercase" },
+      "wordmark": { "original": "logo SVG (bubbly heavy serif)", "replacement": "Titan One", "reason": "logo is an image on the original; ring text and footer wordmark are typeset here" },
+      "zh": { "display": "ZCOOL QingKe HuangYou 400 (poster / bold display row of the table; tall condensed like Anton)", "body": "Noto Sans SC 400/700" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&family=Titan+One&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&display=swap"
+    },
+    "type": {
+      "note": "every size is viewport-relative (1vw = 14.4px at 1440), exactly like the original",
+      "h1": { "size": "3.5vw (50.4px)", "weight": "700 (font-synthesis: none, Anton has one weight)", "lineHeight": "3.3vw", "family": "Anton" },
+      "h2-label": { "size": "2.5vw (36px)", "weight": "700", "lineHeight": "1", "family": "Archivo uppercase" },
+      "shu": { "size": "4.5vw (64.8px)", "family": "Anton" },
+      "body": { "size": "2.5vw (36px)", "weight": "400", "lineHeight": "1.2", "family": "Archivo uppercase" },
+      "strip": { "size": "3.5vw", "family": "Anton" },
+      "frame-strip": { "size": "2vw (28.8px)", "family": "Archivo" },
+      "row-word": { "size": "17vw (244.8px)", "lineHeight": "14vw", "letterSpacing": "-0.5vw (-7.2px)", "family": "Anton" },
+      "box-title": { "size": "17vw / 13vw", "lineHeight": "14vw / 11vw", "letterSpacing": "-0.5vw" },
+      "giant": { "size": "40vw (576px)", "lineHeight": "20vw", "letterSpacing": "-0.5vw" },
+      "row-label": { "size": "2vw (28.8px) / 4vw (57.6px) beside the giant word", "lineHeight": "1" }
+    },
+    "layout": { "containerMaxWidth": "97vw (1397px)", "sideGutter": "1.5vw", "blockGap": "1vw", "trio": "22vw card / 47vw badge / 22vw card, h 54vw", "radius": "5vw (72px)", "border": "3px #feeee2" },
+    "shadow": "none",
+    "buttons": "none (no buttons on the page; marquee strips are links)"
+  },
+  "effects": [
+    { "name": "frame", "css": "outer rounded rect 5vw + inner square rect inset 4.7vw, both 3px cream, drawn as ::before/::after so they are not boxes", "usedIn": ["caldera box", "flavor box"] },
+    { "name": "badge ring", "css": "SVG 470×540: corner circles r40, side circles r36, double ellipse, textPath ring text", "usedIn": ["hero", "bottom"] }
+  ],
+  "patterns": [
+    { "rule": "Only two colors carry the page: #141329/#151329 navy and #feeee2 cream; illustration fills add one grey #8b8ca6", "evidence": ["all blocks"] },
+    { "rule": "Every box is a 3px cream outline with 5vw (72px) radius, no fill, no shadow", "evidence": ["hero cards", "family cards", "bottom cards", "frames", "footer"] },
+    { "rule": "A full-width 5vw marquee strip ('SHOP NOW ✦') sits between every block, 10 in total", "evidence": ["between all blocks"] },
+    { "rule": "Three-up trio rows repeat three times: 22vw text card / 47vw badge / 22vw split card", "evidence": ["hero", "family", "bottom"] },
+    { "rule": "Food rows: tiny 3-line caption + 17vw condensed word + 12vw icon, repeated past both edges", "evidence": ["good rows", "bad rows"] },
+    { "rule": "Body copy is always Archivo uppercase 2.5vw, centered", "evidence": ["cards", "frames"] },
+    { "rule": "Ornaments are filled cream glyphs in small circles: sparkle, star, flame, droplet, moon", "evidence": ["badges", "frame corners"] }
+  ],
+  "principles": [
+    { "trigger": "Boxes need structure", "decision": "3px cream outlines only", "reason": "reads like a printed label", "evidence": "0 box-shadows, 0 filled cards", "restraint": true },
+    { "trigger": "Product needs presence", "decision": "one bottle travels the whole page (sticky) instead of product grids", "reason": "single-SKU brand", "evidence": "sticky element 895px tall from top to the last badge", "restraint": false },
+    { "trigger": "Color", "decision": "no accent color; heat is said with words and flame glyphs", "reason": "label print look", "evidence": "only navy + cream in CSS", "restraint": true },
+    { "trigger": "Motion", "decision": "everything moves only with scroll; no fade-ins, no hover states", "reason": "scroll is the only input", "evidence": "scroll-probe: 0 opacity reveals, 0 transitions, 0 hover rules", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "loader": "fixed navy cover with flame + '900°F' + two caption lines, pulse, fades 0.6s after 1.4s" },
+    "scrollReveal": "none (no opacity reveals)",
+    "scrollLinked": {
+      "strips": "translateX = ±(scrollY × 0.085px) modulo half the track, alternating direction",
+      "rows": "translateX = −25vw ± progress × 20vw while the row crosses the viewport, alternating",
+      "bottomBadge": "scale 0.9 → 1 while entering",
+      "bottle": "sticky top 1vw, translateX path 0 → 34 → −30 → 26 → −34 → 0 → 0vw over page progress 0/.15/.35/.55/.75/.92/1, lands in the last badge"
+    },
+    "hover": "none",
+    "pointer": [{ "kind": "custom cursor", "size": "7.6vw disc", "follow": "lerp 0.18", "content": "5 rows of 'SHOP NOW ✦' looping" }],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": true,
+    "parallax": false
+  },
+  "sections": [
+    { "role": "hero", "name": "Hero trio", "layout": "flex 22vw/47vw/22vw, h 54vw; mobile: badge then 2-col cards", "elements": ["h1 THE HEAT OF HOTTA LOTTA + paragraph", "ring badge HOTTA LOTTA / BLAZING ISLAND PEPPER SAUCE", "ISLAND HOT SAUCE / flame / 3,100 SHU"] },
+    { "role": "other", "name": "Caldera frame title (h2 only)", "elements": ["A TASTE / OF CALDERA 17vw over grey island"] },
+    { "role": "other", "name": "Caldera frame copy", "elements": ["paragraph"] },
+    { "role": "other", "name": "Row EGGS" }, { "role": "other", "name": "Row WINGS" }, { "role": "other", "name": "Row BRISKET" },
+    { "role": "content", "name": "Family trio", "elements": ["THREE GENERATIONS DEEP card", "sun + chili badge", "STONE GROUND card + mortar"] },
+    { "role": "other", "name": "Giant row 1 FEARLESS" }, { "role": "other", "name": "Giant row 2 FEARLESS" },
+    { "role": "content", "name": "Flavor frame", "elements": ["SWEET MEETS / FIRE 13vw over grey chili", "paragraph"] },
+    { "role": "other", "name": "Row CANDY" }, { "role": "other", "name": "Row POPCORN" }, { "role": "other", "name": "Row SORBET" },
+    { "role": "content", "name": "Bottom trio", "elements": ["JUST GRAB A BOTTLE card", "ring badge (bottle lands here)", "FAIR WARNING / snake / IT BITES BACK"] },
+    { "role": "footer", "name": "Footer box", "elements": ["HOTTA LOTTA PEPPER SAUCE wordmark", "3 links"] }
+  ],
+  "responsive": { "below md": "trio rows become badge (95vw) + 2-column cards; strips 10vw/7vw text; rows 26vw high with 24vw words; frames grow to fit copy; bottle becomes static inside the two ring badges; cursor hidden on touch" },
+  "assets": [],
+  "substitutions": [
+    { "what": "font", "original": "Obviously", "replacement": "Anton" },
+    { "what": "font", "original": "Vulf Sans", "replacement": "Archivo" },
+    { "what": "product bottle photo", "replacement": "hand-drawn SVG bottle with a typeset label" },
+    { "what": "portrait illustration", "replacement": "decorative sun + chili SVG (no person)" },
+    { "what": "food / ornament illustrations", "replacement": "lucide Egg, Drumstick, Beef, Candy, Popcorn, IceCreamCone, Sparkle, Star, Flame, Droplet, Moon + hand-drawn flame, island, chili, mortar, snake" },
+    { "what": "map silhouette", "replacement": "fictional island shape" }
+  ]
+}

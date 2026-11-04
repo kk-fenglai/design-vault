@@ -1,0 +1,12 @@
+{
+  "title": "Hotta Lotta · Badge-Grid Hot Sauce Brand Page",
+  "titleZh": "Hotta Lotta · 徽章格子拼贴的辣酱品牌单页",
+  "scope": "site",
+  "category": "餐饮",
+  "tags": ["Navy & cream two-color", "Outlined 72px-radius badges", "576px condensed display type", "Scroll-linked marquee strips", "Sticky drawn bottle", "Bilingual EN/ZH"],
+  "tagsZh": ["藏青米白双色", "72px 圆角描边徽章", "576px 窄体粗大写", "随滚动走马灯条", "钉住的手绘酱瓶", "中英双语"],
+  "description": "Single-page hot sauce brand site tiled from 3px cream outlines on deep navy: three trio rows (text card / ring badge with textPath lettering / split card), ten scroll-linked “SHOP NOW ✦” strips, food rows of 17vw Anton words with lucide icons sliding sideways, a 40vw “FEARLESS” double row, two bordered frames with running bands and star seals, a hand-drawn SVG bottle that stays pinned and swings across the page until it lands in the last badge, a flame loader and a disc cursor.",
+  "descriptionZh": "深藏青底上用 3px 米白描边拼出来的辣酱品牌单页：三组「文字卡 + 环形字徽章 + 分栏卡」，十条随滚动横移的「立即选购 ✦」走马灯，17vw Anton 食材大字配 lucide 图标左右滑动，40vw「无畏的人」双行巨字，两块带滚动边条和星形印章的描边框；一只手绘 SVG 酱瓶全程钉在屏幕上左右摆动，最后落进末尾的徽章里；另有火焰加载页和圆盘光标。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
