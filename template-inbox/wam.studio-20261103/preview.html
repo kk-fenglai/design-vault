@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helm North — Architects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #000000; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; font-family: "Inter Tight", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .display { line-height: 1.3 !important; }
+  html[lang="zh-CN"] h2 { word-break: keep-all; }
+  .bar { grid-column: var(--mc, var(--c)); grid-row: var(--mr, var(--r)); }
+  @media (min-width: 768px) { .bar { grid-column: var(--c); grid-row: var(--r); } }
+  @keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .grow { transform-origin: top; animation: bar-grow 1s cubic-bezier(0.215, 0.61, 0.355, 1) both; }
+  .rise { transform-origin: top; transform: scaleY(0); transition: transform 1s cubic-bezier(0.215, 0.61, 0.355, 1); }
+  .rise.in { transform: scaleY(1); }
+  .fade { opacity: 0; transition: opacity 1s ease; }
+  .fade.in { opacity: 1; }
+  .slider-track { transition: transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1); }
+  .lang-btn { padding: 2px 6px; border-radius: 2px; font-size: 12px; line-height: 16px; color: #bebebe; transition: color 0.3s ease; }
+  .lang-btn[aria-pressed="true"] { color: #000000; }
+  .lang-btn:hover { color: #000000; }
+  @media (prefers-reduced-motion: reduce) {
+    .grow { animation: none; }
+    .rise, .rise.in { transform: none; transition: none; }
+    .fade { opacity: 1; transition: none; }
+    .slider-track { transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-24{bottom:6rem}.left-0{left:0}.left-\[17\.9\%\]{left:17.9%}.left-\[30\%\]{left:30%}.left-\[35\.9\%\]{left:35.9%}.left-\[41\.7\%\]{left:41.7%}.left-\[46\%\]{left:46%}.left-\[46\.4\%\]{left:46.4%}.left-\[53\.6\%\]{left:53.6%}.left-\[55\%\]{left:55%}.left-\[62\%\]{left:62%}.left-\[64\.1\%\]{left:64.1%}.left-\[70\.8\%\]{left:70.8%}.left-\[82\%\]{left:82%}.right-0{right:0}.right-4{right:1rem}.right-\[72px\]{right:72px}.top-0{top:0}.top-5{top:1.25rem}.top-8{top:2rem}.top-\[-32px\]{top:-32px}.top-\[180px\]{top:180px}.top-\[270px\]{top:270px}.top-\[360px\]{top:360px}.top-\[90px\]{top:90px}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.ml-\[16\%\]{margin-left:16%}.ml-\[18vw\]{margin-left:18vw}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[16\/9\]{aspect-ratio:16/9}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-16{height:4rem}.h-3{height:.75rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[144px\]{height:144px}.h-\[240px\]{height:240px}.h-\[300px\]{height:300px}.h-\[360px\]{height:360px}.h-\[420px\]{height:420px}.h-\[432px\]{height:432px}.h-\[520px\]{height:520px}.h-\[72px\]{height:72px}.h-full{height:100%}.w-\[10\%\]{width:10%}.w-\[10\.5\%\]{width:10.5%}.w-\[12\%\]{width:12%}.w-\[17\.9\%\]{width:17.9%}.w-\[18\%\]{width:18%}.w-\[22\.4\%\]{width:22.4%}.w-\[30\%\]{width:30%}.w-\[35\.9\%\]{width:35.9%}.w-\[38\%\]{width:38%}.w-\[39\.7\%\]{width:39.7%}.w-\[5\.8\%\]{width:5.8%}.w-full{width:100%}.max-w-\[1270px\]{max-width:1270px}.max-w-\[1290px\]{max-width:1290px}.max-w-\[1370px\]{max-width:1370px}.max-w-\[520px\]{max-width:520px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.grid-cols-\[repeat\(14\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(14,minmax(0,1fr))}.grid-cols-\[repeat\(30\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(30,minmax(0,1fr))}.grid-rows-6{grid-template-rows:repeat(6,minmax(0,1fr))}.grid-rows-8{grid-template-rows:repeat(8,minmax(0,1fr))}.grid-rows-\[repeat\(7\2c 40px\)\]{grid-template-rows:repeat(7,40px)}.grid-rows-\[repeat\(7\2c 56px\)\]{grid-template-rows:repeat(7,56px)}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-1{row-gap:.25rem}.overflow-hidden{overflow:hidden}.rounded-\[2px\]{border-radius:2px}.border-b{border-bottom-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-blush{--tw-bg-opacity:1;background-color:rgb(212 113 130/var(--tw-bg-opacity,1))}.bg-cobalt{--tw-bg-opacity:1;background-color:rgb(0 103 160/var(--tw-bg-opacity,1))}.bg-ember{--tw-bg-opacity:1;background-color:rgb(236 125 46/var(--tw-bg-opacity,1))}.bg-forest{--tw-bg-opacity:1;background-color:rgb(44 94 46/var(--tw-bg-opacity,1))}.bg-lagoon{--tw-bg-opacity:1;background-color:rgb(0 171 190/var(--tw-bg-opacity,1))}.bg-mist{--tw-bg-opacity:1;background-color:rgb(236 236 236/var(--tw-bg-opacity,1))}.bg-oxblood{--tw-bg-opacity:1;background-color:rgb(101 45 48/var(--tw-bg-opacity,1))}.bg-plum{--tw-bg-opacity:1;background-color:rgb(122 95 160/var(--tw-bg-opacity,1))}.bg-rust{--tw-bg-opacity:1;background-color:rgb(211 109 39/var(--tw-bg-opacity,1))}.bg-sage{--tw-bg-opacity:1;background-color:rgb(119 173 133/var(--tw-bg-opacity,1))}.bg-signal{--tw-bg-opacity:1;background-color:rgb(233 36 42/var(--tw-bg-opacity,1))}.bg-sun{--tw-bg-opacity:1;background-color:rgb(252 209 46/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.px-4{padding-left:1rem;padding-right:1rem}.py-\[60px\]{padding-top:60px;padding-bottom:60px}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pb-\[70px\]{padding-bottom:70px}.pb-\[96px\]{padding-bottom:96px}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-16{padding-top:4rem}.pt-24{padding-top:6rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.pt-\[18px\]{padding-top:18px}.pt-\[96px\]{padding-top:96px}.text-left{text-align:left}.font-sans{font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[40px\]{font-size:40px}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.leading-7{line-height:1.75rem}.leading-\[18px\]{line-height:18px}.leading-\[24px\]{line-height:24px}.leading-\[26px\]{line-height:26px}.leading-\[28px\]{line-height:28px}.leading-\[30px\]{line-height:30px}.leading-\[32px\]{line-height:32px}.leading-\[36px\]{line-height:36px}.leading-\[40px\]{line-height:40px}.leading-\[48px\]{line-height:48px}.leading-none{line-height:1}.tracking-\[0\.04em\]{letter-spacing:.04em}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(190 190 190/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-muted:hover{--tw-text-opacity:1;color:rgb(190 190 190/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-muted{--tw-text-opacity:1;color:rgb(190 190 190/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:absolute{position:absolute}.md\:bottom-\[260px\]{bottom:260px}.md\:left-\[17\.9\%\]{left:17.9%}.md\:left-\[29\%\]{left:29%}.md\:left-\[35\.9\%\]{left:35.9%}.md\:left-\[46\.4\%\]{left:46.4%}.md\:left-\[5\%\]{left:5%}.md\:right-0{right:0}.md\:right-\[35px\]{right:35px}.md\:top-0{top:0}.md\:top-\[-60px\]{top:-60px}.md\:top-\[630px\]{top:630px}.md\:top-\[72px\]{top:72px}.md\:top-\[calc\(72px\+633px\+20px\)\]{top:725px}.md\:col-\[21\/span_10\]{grid-column:21/span 10}.md\:row-\[1\/span_3\]{grid-row:1/span 3}.md\:row-\[5\]{grid-row:5}.md\:ml-\[17\.9\%\]{margin-left:17.9%}.md\:ml-\[300px\]{margin-left:300px}.md\:ml-\[57\.5\%\]{margin-left:57.5%}.md\:mt-0{margin-top:0}.md\:mt-20{margin-top:5rem}.md\:mt-6{margin-top:1.5rem}.md\:mt-\[108px\]{margin-top:108px}.md\:mt-\[150px\]{margin-top:150px}.md\:mt-\[260px\]{margin-top:260px}.md\:block{display:block}.md\:grid{display:grid}.md\:aspect-\[1125\/633\]{aspect-ratio:1125/633}.md\:aspect-\[1270\/714\]{aspect-ratio:1270/714}.md\:aspect-\[480\/360\]{aspect-ratio:480/360}.md\:h-\[120px\]{height:120px}.md\:h-\[26px\]{height:26px}.md\:h-\[432px\]{height:432px}.md\:h-\[46px\]{height:46px}.md\:h-\[60px\]{height:60px}.md\:h-\[700px\]{height:700px}.md\:h-\[72px\]{height:72px}.md\:h-\[821px\]{height:821px}.md\:h-\[906px\]{height:906px}.md\:min-h-\[900px\]{min-height:900px}.md\:w-\[10\.5\%\]{width:10.5%}.md\:w-\[17\.9\%\]{width:17.9%}.md\:w-\[32\.6\%\]{width:32.6%}.md\:w-\[34\.4\%\]{width:34.4%}.md\:w-\[480px\]{width:480px}.md\:w-\[5\.8\%\]{width:5.8%}.md\:w-\[53\.6\%\]{width:53.6%}.md\:w-\[92\.7\%\]{width:92.7%}.md\:max-w-\[1100px\]{max-width:1100px}.md\:max-w-\[580px\]{max-width:580px}.md\:grid-cols-\[repeat\(17\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(17,minmax(0,1fr))}.md\:grid-cols-\[repeat\(30\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(30,minmax(0,1fr))}.md\:grid-cols-\[repeat\(6\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(6,minmax(0,1fr))}.md\:grid-rows-\[72px_72px_120px_72px_72px\]{grid-template-rows:72px 72px 120px 72px 72px}.md\:grid-rows-\[repeat\(11\2c minmax\(0\2c 1fr\)\)\]{grid-template-rows:repeat(11,minmax(0,1fr))}.md\:grid-rows-\[repeat\(12\2c minmax\(0\2c 1fr\)\)\]{grid-template-rows:repeat(12,minmax(0,1fr))}.md\:grid-rows-\[repeat\(7\2c 100px\)\]{grid-template-rows:repeat(7,100px)}.md\:grid-rows-\[repeat\(7\2c 70px\)\]{grid-template-rows:repeat(7,70px)}.md\:self-start{align-self:flex-start}.md\:self-end{align-self:flex-end}.md\:px-0{padding-left:0;padding-right:0}.md\:pb-\[116px\]{padding-bottom:116px}.md\:pb-\[160px\]{padding-bottom:160px}.md\:pb-\[200px\]{padding-bottom:200px}.md\:pb-\[220px\]{padding-bottom:220px}.md\:pb-\[90px\]{padding-bottom:90px}.md\:pt-20{padding-top:5rem}.md\:pt-\[120px\]{padding-top:120px}.md\:pt-\[46px\]{padding-top:46px}.md\:pt-\[60px\]{padding-top:60px}.md\:pt-\[72px\]{padding-top:72px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[20px\]{font-size:20px}.md\:text-\[30px\]{font-size:30px}.md\:text-\[55px\]{font-size:55px}.md\:text-\[80px\]{font-size:80px}.md\:text-\[92px\]{font-size:92px}.md\:leading-\[22px\]{line-height:22px}.md\:leading-\[30px\]{line-height:30px}.md\:leading-\[33px\]{line-height:33px}.md\:leading-\[39px\]{line-height:39px}.md\:leading-\[60px\]{line-height:60px}.md\:leading-\[66px\]{line-height:66px}.md\:leading-\[80px\]{line-height:80px}.md\:leading-\[92px\]{line-height:92px}.md\:\[grid-area\:1\/1\]{grid-area:1/1}}@media (min-width:1536px){.min-\[1536px\]\:max-w-\[calc\(100\%-70px\)\]{max-width:calc(100% - 70px)}}</style>
+</head>
+<body>
+<header class="fixed inset-x-0 top-0 z-50 h-16 bg-background">
+  <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] flex h-16 items-center justify-between">
+    <a href="#top" aria-label="Helm North home" class="flex items-center gap-2"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x="0" y="0" width="3" height="16" fill="#000"/><rect x="3" y="6" width="3" height="4" fill="#000"/><rect x="6" y="0" width="3" height="16" fill="#000"/><rect x="11" y="0" width="3" height="16" fill="#000"/><rect x="14" y="2" width="1" height="7" fill="#000"/><rect x="15" y="7" width="1" height="7" fill="#000"/><rect x="16" y="0" width="3" height="16" fill="#000"/></svg><span class="text-[13px] font-semibold uppercase leading-none tracking-[0.04em]">HELM NORTH</span></a>
+    <div class="flex items-center gap-5">
+      <div role="group" aria-label="Language" class="flex items-center"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button></div>
+      <a href="#search" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></a>
+      <button type="button" aria-label="Studio index" id="index-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M3 18h18"/><path d="M3 6h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="index" class="fixed inset-0 z-[60] bg-background hidden">
+  <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pt-24">
+    <button type="button" aria-label="Close index" id="index-close" class="absolute right-4 top-5 md:right-[35px]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <nav class="flex flex-col gap-2">
+      <a href="#work" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">Work</a>
+      <a href="#practice" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">Practice</a>
+      <a href="#people" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">People</a>
+      <a href="#news" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">News</a>
+      <a href="#careers" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">Careers</a>
+      <a href="#contact" class="text-[40px] leading-[48px] md:text-[80px] md:leading-[80px] text-ink hover:text-muted transition-colors duration-300">Contact</a>
+    </nav>
+  </div>
+</div>
+<main class="relative bg-background pt-16 text-ink font-sans">
+  <section id="top" class="pt-4 pb-16">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] grid grid-cols-[repeat(30,minmax(0,1fr))] grid-rows-[repeat(7,40px)] md:grid-rows-[repeat(7,70px)]">
+      <div class="bar bg-sage grow" style="--c:1 / span 3;--r:1 / span 5;animation-delay:0.0s"></div>
+      <div class="bar bg-forest grow" style="--c:1 / span 3;--r:6 / span 2;animation-delay:0.06s"></div>
+      <div class="bar bg-lagoon grow" style="--c:4 / span 2;--r:3 / span 2;animation-delay:0.12s"></div>
+      <div class="bar bg-blush grow" style="--c:6 / span 3;--r:1 / span 2;animation-delay:0.18s"></div>
+      <div class="bar bg-signal grow" style="--c:6 / span 3;--r:3 / span 5;animation-delay:0.24s"></div>
+      <div class="bar bg-oxblood grow" style="--c:11 / span 3;--r:1 / span 7;animation-delay:0.3s"></div>
+      <div class="bar bg-rust grow" style="--c:14 / span 1;--r:2 / span 3;animation-delay:0.36s"></div>
+      <div class="bar bg-rust grow" style="--c:15 / span 1;--r:4 / span 3;animation-delay:0.42s"></div>
+      <div class="bar bg-sun grow" style="--c:16 / span 3;--r:1 / span 4;animation-delay:0.48s"></div>
+      <div class="bar bg-ember grow" style="--c:16 / span 3;--r:5 / span 3;animation-delay:0.54s"></div>
+      <div class="bar bg-blush grow" style="--c:21 / span 3;--r:1 / span 2;animation-delay:0.6s"></div>
+      <div class="bar bg-cobalt grow" style="--c:21 / span 3;--r:3 / span 5;animation-delay:0.66s"></div>
+      <div class="bar bg-lagoon grow" style="--c:26 / span 5;--r:1 / span 2;animation-delay:0.72s"></div>
+      <div class="bar bg-oxblood grow" style="--c:26 / span 5;--r:3 / span 5;animation-delay:0.78s"></div>
+    </div>
+  </section>
+  <section class="pt-[18px] pb-[70px]">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]">
+      <h1 class="display text-[30px] leading-[30px] md:text-[92px] md:leading-[92px] font-normal">Ground for what comes next</h1>
+      <div id="grey-mark" class="mt-5 grid grid-cols-[repeat(30,minmax(0,1fr))] grid-rows-[repeat(7,56px)] md:grid-rows-[repeat(7,100px)]" style="transform: translateY(0px); transition: transform 1.4s cubic-bezier(0.215, 0.61, 0.355, 1)">
+        <div class="bar bg-mist" style="--c:1 / span 3;--r:1 / span 7"></div>
+        <div class="bar bg-mist" style="--c:4 / span 2;--r:3 / span 2"></div>
+        <div class="bar bg-mist" style="--c:6 / span 3;--r:1 / span 7"></div>
+        <div class="bar bg-mist" style="--c:11 / span 3;--r:1 / span 7"></div>
+        <div class="bar bg-mist" style="--c:14 / span 1;--r:2 / span 3"></div>
+        <div class="bar bg-mist" style="--c:15 / span 1;--r:4 / span 3"></div>
+        <div class="bar bg-mist" style="--c:16 / span 3;--r:1 / span 7"></div>
+        <div class="bar bg-mist" style="--c:21 / span 3;--r:1 / span 7"></div>
+        <div class="bar bg-mist" style="--c:26 / span 5;--r:1 / span 7"></div>
+      </div>
+    </div>
+  </section>
+  <section class="pt-12 pb-16 md:pt-20 md:pb-[116px]">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]">
+      <div class="display text-[32px] leading-[36px] md:text-[55px] md:leading-[60px]">
+        <div>built on</div>
+        <div><span>Shared</span><span class="ml-[18vw] md:ml-[300px]">Ground</span></div>
+      </div>
+      <p class="mt-16 md:mt-20 max-w-[1290px] text-[24px] leading-[30px] md:text-[55px] md:leading-[66px]">Sixty years of practice have taught us that nothing worth building is built alone. Design is a conversation, not a handoff, and the best rooms come from many voices. Together, we make room.</p>
+    </div>
+  </section>
+  <section id="work" class="pt-8 md:pt-[60px]">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative">
+      <div class="absolute top-[-32px] h-8 md:top-[-60px] md:h-[60px] left-0 w-[35.9%] bg-lagoon"></div>
+      <div class="absolute top-[-32px] h-8 md:top-[-60px] md:h-[60px] left-[35.9%] w-[10.5%] bg-oxblood"></div>
+      <div class="absolute top-[-32px] h-8 md:top-[-60px] md:h-[60px] left-[53.6%] w-[10.5%] bg-blush"></div>
+      <div class="absolute top-[-32px] h-8 md:top-[-60px] md:h-[60px] left-[64.1%] w-[17.9%] bg-forest"></div>
+      <div class="overflow-hidden">
+        <div id="track" class="slider-track flex" style="transform: translateX(0%)">
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/1031/1600/820" alt="Tidewater Library"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/1048/1600/820" alt="Meridian Exchange Tower" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/1076/1600/820" alt="Copperline Offices" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/1081/1600/820" alt="Stepwell Gallery" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/508/1600/820" alt="Lantern Hall Chapel" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/620/1600/820" alt="Fjord Cycle Bridge" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/621/1600/820" alt="Southgate Interchange" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/622/1600/820" alt="Seabright Residences" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/887/1600/820" alt="Parkside Housing Block" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/893/1600/820" alt="Weave Pavilion" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/942/1600/820" alt="Sail Hall" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/948/1600/820" alt="Grid House Tower" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/949/1600/820" alt="Rotunda Museum" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/953/1600/820" alt="Courtyard Apartments" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/546/1600/820" alt="Old Granary Refit" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/983/1600/820" alt="Blackline Towers" loading="lazy"></div>
+          <div class="w-full shrink-0"><img class="fade block h-[240px] w-full object-cover md:h-[700px] cursor-pointer" src="https://picsum.photos/id/972/1600/820" alt="Fogbank Plaza" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="relative mt-3 h-7 text-[12px] leading-7">
+        <span class="slide-name">Tidewater Library</span>
+        <span class="slide-name hidden">Meridian Exchange Tower</span>
+        <span class="slide-name hidden">Copperline Offices</span>
+        <span class="slide-name hidden">Stepwell Gallery</span>
+        <span class="slide-name hidden">Lantern Hall Chapel</span>
+        <span class="slide-name hidden">Fjord Cycle Bridge</span>
+        <span class="slide-name hidden">Southgate Interchange</span>
+        <span class="slide-name hidden">Seabright Residences</span>
+        <span class="slide-name hidden">Parkside Housing Block</span>
+        <span class="slide-name hidden">Weave Pavilion</span>
+        <span class="slide-name hidden">Sail Hall</span>
+        <span class="slide-name hidden">Grid House Tower</span>
+        <span class="slide-name hidden">Rotunda Museum</span>
+        <span class="slide-name hidden">Courtyard Apartments</span>
+        <span class="slide-name hidden">Old Granary Refit</span>
+        <span class="slide-name hidden">Blackline Towers</span>
+        <span class="slide-name hidden">Fogbank Plaza</span>
+        <div class="absolute right-[72px] top-0 flex gap-1">
+          <button type="button" aria-label="Previous project" id="prev" class="rounded-[2px] p-1 text-ink hover:text-muted transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+          <button type="button" aria-label="Next project" id="next" class="rounded-[2px] p-1 text-ink hover:text-muted transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+        <small id="counter" class="absolute right-0 top-0 text-[12px]">01 / 17</small>
+      </div>
+    </div>
+  </section>
+  <section class="pt-10 pb-6">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]">
+      <p class="display text-[28px] leading-[32px] md:text-[55px] md:leading-[66px]">Buildings are the frame.<br>People are the picture.</p>
+      <a href="#work" class="mt-2 inline-block text-[20px] leading-[30px] text-muted hover:text-ink transition-colors duration-300">See all projects</a>
+    </div>
+  </section>
+  <section class="hidden md:block py-[60px]">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] text-[18px] leading-6 text-muted">02 — Practice</div>
+  </section>
+  <section class="hidden md:block">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative h-[432px]">
+      <div class="absolute h-[72px] bg-rust left-0 top-0 w-[10.5%]"></div>
+      <div class="absolute h-[72px] bg-lagoon left-[17.9%] top-[90px] w-[22.4%]"></div>
+      <div class="absolute h-[72px] bg-sun left-[46.4%] top-[180px] w-[10.5%]"></div>
+      <div class="absolute h-[72px] bg-blush left-[64.1%] top-[270px] w-[10.5%]"></div>
+      <div class="absolute h-[72px] bg-forest left-[82%] top-[360px] w-[18%]"></div>
+    </div>
+  </section>
+  <section id="practice" class="relative md:grid">
+    <div class="md:self-start md:[grid-area:1/1]">
+      <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] grid h-[420px] grid-cols-8 grid-rows-6 md:h-[821px] md:grid-cols-[repeat(17,minmax(0,1fr))] md:grid-rows-[repeat(11,minmax(0,1fr))]">
+        <div class="bar bg-rust rise" style="--c:1 / span 2;--r:1 / span 9;--mc:1 / span 2;--mr:1 / span 5;transition-delay:0.0s"></div>
+        <div class="bar bg-lagoon rise" style="--c:4 / span 3;--r:1 / span 2;--mc:4 / span 3;--mr:1 / span 1;transition-delay:0.1s"></div>
+        <div class="bar bg-sage rise" style="--c:4 / span 2;--r:3 / span 7;--mc:4 / span 2;--mr:2 / span 4;transition-delay:0.2s"></div>
+        <div class="bar bg-sun rise" style="--c:1 / span 6;--r:10 / span 2;--mc:1 / span 6;--mr:6 / span 1;transition-delay:0.3s"></div>
+      </div>
+    </div>
+    <div class="relative mt-12 md:mt-[108px] md:[grid-area:1/1]">
+      <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]">
+        <div class="md:ml-[57.5%] md:max-w-[580px] pb-10">
+          <h2 class="display text-[40px] leading-[40px] md:text-[80px] md:leading-[80px] font-normal">No room is drawn alone</h2>
+          <p class="mt-4 text-[18px] leading-[24px] md:mt-6 md:text-[30px] md:leading-[39px]">Design isn't a solo act. We sit with the people who will use a place long before we draw a single line.</p>
+          <a href="#studio" class="mt-1 inline-block text-[18px] leading-[24px] md:text-[30px] md:leading-[39px] text-muted hover:text-ink transition-colors duration-300">Meet the studio</a>
+          <div class="mt-20 md:mt-[150px]">
+            <h2 class="display text-[40px] leading-[40px] md:text-[80px] md:leading-[80px] font-normal">Where craft meets climate</h2>
+            <p class="mt-4 text-[18px] leading-[24px] md:mt-6 md:text-[30px] md:leading-[39px]">We work where culture, low-carbon construction and new tools overlap. Weaving them together, each project gives something back to the street, the city and the people around it.</p>
+            <a href="#approach" class="mt-1 inline-block text-[18px] leading-[24px] md:text-[30px] md:leading-[39px] text-muted hover:text-ink transition-colors duration-300">How we work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hidden md:block pt-[96px] pb-[96px]">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] text-[18px] leading-6 text-muted">03 — Projects</div>
+  </section>
+  <section class="hidden md:block">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative h-[360px]">
+      <div class="absolute bottom-0 h-[72px] bg-cobalt left-[35.9%] w-[5.8%]"></div>
+      <div class="absolute bottom-0 h-[72px] bg-forest left-[41.7%] w-[39.7%]"></div>
+      <div class="absolute bottom-0 bg-blush left-0 w-[10.5%] h-[144px]"></div>
+    </div>
+  </section>
+  <section class="relative md:grid">
+    <div class="md:self-start md:[grid-area:1/1]">
+      <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] grid h-[520px] grid-cols-[repeat(14,minmax(0,1fr))] grid-rows-8 md:h-[906px] md:grid-cols-[repeat(17,minmax(0,1fr))] md:grid-rows-[repeat(12,minmax(0,1fr))]">
+        <div class="bar bg-signal rise" style="--c:3 / span 2;--r:1 / span 1;--mc:1 / span 3;--mr:1 / span 2;transition-delay:0.0s"></div>
+        <div class="bar bg-rust rise" style="--c:8 / span 5;--r:1 / span 1;--mc:6 / span 6;--mr:1 / span 1;transition-delay:0.1s"></div>
+        <div class="bar bg-lagoon rise" style="--c:16 / span 2;--r:1 / span 6;--mc:12 / span 3;--mr:1 / span 6;transition-delay:0.2s"></div>
+        <div class="bar bg-cobalt rise" style="--c:8 / span 2;--r:10 / span 2;--mc:6 / span 3;--mr:5 / span 4;transition-delay:0.3s"></div>
+        <div class="bar bg-sun rise" style="--c:1 / span 2;--r:10 / span 3;--mc:1 / span 3;--mr:4 / span 5;transition-delay:0.4s"></div>
+      </div>
+    </div>
+    <a href="#saltmarsh" class="group relative block pt-6 pb-10 md:pt-[46px] md:pb-[90px] md:[grid-area:1/1]">
+      <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]">
+        <div class="overflow-hidden md:w-[92.7%] aspect-[4/3] md:aspect-[1270/714] bg-mist"><img class="fade h-full w-full object-cover" src="https://picsum.photos/id/951/1600/900" alt="Striped red and yellow facade" loading="lazy"></div>
+        <div class="display relative mt-6 text-[24px] leading-[28px] md:text-[55px] md:leading-[60px] max-w-[1270px]">Saltmarsh Commons is named Public Building of the Year at the Coastal Design Awards</div>
+        <span class="mt-2 block text-[18px] leading-6 md:text-[20px] md:leading-[30px] text-muted group-hover:text-ink transition-colors duration-300">Read more</span>
+      </div>
+    </a>
+  </section>
+  <section class="hidden md:block">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative h-[144px]">
+      <div class="absolute top-0 h-9 bg-signal left-[17.9%] w-[5.8%]"></div>
+      <div class="absolute top-0 h-9 bg-sun left-[46.4%] w-[5.8%]"></div>
+      <div class="absolute top-0 h-9 bg-oxblood left-[70.8%] w-[5.8%]"></div>
+    </div>
+  </section>
+  <section>
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pt-10 pb-24 md:pt-[72px] md:pb-[220px]">
+      <div class="absolute bg-blush left-0 top-0 h-8 w-[30%] md:h-[72px] md:w-[17.9%]"></div>
+      <div class="absolute bg-signal left-[30%] top-0 h-3 w-[10%] md:left-[17.9%] md:h-[26px] md:w-[5.8%]"></div>
+      <div class="absolute bg-rust left-[55%] top-0 h-3 w-[30%] md:left-[46.4%] md:h-[26px] md:w-[32.6%]"></div>
+      <div class="absolute bg-sun hidden md:block md:left-[17.9%] md:w-[5.8%] md:h-[120px] md:top-[calc(72px+633px+20px)]"></div>
+      <div class="absolute bg-blush hidden md:block md:left-[29%] md:w-[10.5%] md:h-[120px] md:top-[calc(72px+633px+20px)]"></div>
+      <a href="#kauri-lane" class="group relative block md:ml-[17.9%]">
+        <div class="overflow-hidden aspect-[4/3] md:aspect-[1125/633] bg-mist"><img class="fade h-full w-full object-cover" src="https://picsum.photos/id/625/1600/900" alt="Dining room with timber table" loading="lazy"></div>
+        <div class="display relative mt-6 text-[24px] leading-[28px] md:text-[55px] md:leading-[60px]">Rooted in place — the Kauri Lane co-op sets a new standard for shared courtyards, timber and quiet streets.</div>
+        <span class="mt-2 block text-[18px] leading-6 md:text-[20px] md:leading-[30px] text-muted group-hover:text-ink transition-colors duration-300">View project</span>
+      </a>
+    </div>
+  </section>
+  <section>
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pt-10 pb-24 md:pt-[46px] md:pb-[220px]">
+      <div class="absolute bg-blush left-[35.9%] top-0 h-3 w-[10%] md:h-[46px] md:w-[5.8%]"></div>
+      <a href="#hill-house" class="group relative block md:w-[92.7%]">
+        <div class="overflow-hidden aspect-[4/3] md:aspect-[1270/714] bg-mist"><img class="fade h-full w-full object-cover" src="https://picsum.photos/id/947/1600/900" alt="Whitewashed house above the sea" loading="lazy"></div>
+        <div class="display relative mt-6 text-[24px] leading-[28px] md:text-[55px] md:leading-[60px]">It had to belong to the hill — in conversation with Mara Ellis and Theo Brandt</div>
+        <span class="mt-2 block text-[18px] leading-6 md:text-[20px] md:leading-[30px] text-muted group-hover:text-ink transition-colors duration-300">Read more</span>
+      </a>
+    </div>
+  </section>
+  <section>
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pt-10 pb-24 md:pt-[72px] md:pb-[200px]">
+      <div class="absolute bg-plum left-0 top-0 h-8 w-[30%] md:h-[72px] md:w-[17.9%]"></div>
+      <div class="absolute bg-rust left-0 top-8 bottom-24 w-[12%] md:top-[72px] md:bottom-[260px] md:w-[10.5%]"></div>
+      <div class="absolute top-0 h-3 md:h-[26px] bg-sun left-[30%] w-[10%] md:left-[17.9%] md:w-[10.5%]"></div>
+      <div class="absolute top-0 h-3 md:h-[26px] bg-lagoon left-[46%] w-[10%] md:left-[35.9%] md:w-[10.5%]"></div>
+      <div class="absolute top-0 h-3 md:h-[26px] bg-ember left-[62%] w-[38%] md:left-[46.4%] md:w-[53.6%]"></div>
+      <a href="#light-touch" class="group relative block ml-[16%] md:ml-[17.9%]">
+        <div class="overflow-hidden aspect-[4/3] md:aspect-[1125/633] bg-mist"><img class="fade h-full w-full object-cover" src="https://picsum.photos/id/954/1600/900" alt="Stair seen through a slot window" loading="lazy"></div>
+        <div class="display relative mt-6 text-[24px] leading-[28px] md:text-[55px] md:leading-[60px]">Our ‘Light Touch’ handbook lays out a practical path to lower-carbon buildings, one decision at a time.</div>
+        <span class="mt-2 block text-[18px] leading-6 md:text-[20px] md:leading-[30px] text-muted group-hover:text-ink transition-colors duration-300">Read more</span>
+      </a>
+    </div>
+  </section>
+  <section id="subscribe">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] pt-6 pb-24 md:pb-[200px]">
+      <p class="display text-[32px] leading-[36px] md:text-[55px] md:leading-[60px]">Good news, once a month</p>
+      <button type="button" id="sub-open" class="display text-left text-[32px] leading-[36px] md:text-[55px] md:leading-[60px] text-muted hover:text-ink transition-colors duration-300">Subscribe</button>
+      <form id="sub-form" class="mt-4 hidden max-w-[520px] items-end gap-4 border-b border-ink pb-2">
+        <input type="email" required placeholder="Your email" class="flex-1 bg-transparent text-[20px] leading-[30px] outline-none rounded-[2px]">
+        <button type="submit" class="text-[20px] leading-[30px] hover:text-muted transition-colors">Send</button>
+      </form>
+      <p id="sub-done" class="mt-4 hidden text-[20px] leading-[30px] text-muted">Thanks — see you next month.</p>
+    </div>
+  </section>
+  <section class="relative">
+    <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pb-24 md:min-h-[900px] md:pb-[160px]">
+      <div class="grid h-[300px] grid-cols-8 grid-rows-6 md:mt-[260px] md:h-[432px] md:w-[34.4%] md:grid-cols-[repeat(6,minmax(0,1fr))]">
+        <div class="bar bg-blush rise" style="--c:1 / span 5;--r:1 / span 1;--mc:1 / span 6;--mr:1 / span 1;transition-delay:0.0s"></div>
+        <div class="bar bg-oxblood rise" style="--c:1 / span 2;--r:2 / span 5;--mc:1 / span 2;--mr:2 / span 5;transition-delay:0.1s"></div>
+        <div class="bar bg-lagoon rise" style="--c:4 / span 2;--r:2 / span 4;--mc:5 / span 2;--mr:2 / span 4;transition-delay:0.2s"></div>
+        <div class="bar bg-sun rise" style="--c:4 / span 3;--r:6 / span 1;--mc:5 / span 4;--mr:6 / span 1;transition-delay:0.3s"></div>
+      </div>
+      <p class="display relative mt-6 text-[28px] leading-[32px] md:absolute md:left-[5%] md:top-[630px] md:mt-0 md:max-w-[1100px] md:text-[55px] md:leading-[60px]">Named one of the ten most inventive studios in the region by Studio Quarterly.</p>
+      <a href="#harbour-pavilion" class="group mt-10 block md:absolute md:right-0 md:top-0 md:mt-0 md:w-[480px]">
+        <div class="overflow-hidden aspect-[16/9] md:aspect-[480/360] bg-mist"><img class="fade h-full w-full object-cover" src="https://picsum.photos/id/1054/960/720" alt="Weathered concrete facade with windows" loading="lazy"></div>
+        <h3 class="mt-4 text-[22px] leading-[28px] md:text-[30px] md:leading-[33px] font-normal group-hover:text-muted transition-colors duration-300">Harbour Pavilion takes gold at the Timber Design Awards</h3>
+        <p class="mt-3 text-[14px] leading-[18px] md:text-[18px] md:leading-[22px]">The pavilion was recognised for its glulam canopy and its open edge to the waterfront promenade, a first for the district.</p>
+      </a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)] relative pt-16 pb-6 md:pt-[120px] md:grid md:grid-cols-[repeat(30,minmax(0,1fr))] md:grid-rows-[72px_72px_120px_72px_72px]">
+    <div class="bar bg-mist hidden md:block" style="--c:1 / span 13;--r:1 / span 1"></div>
+    <div class="bar bg-mist hidden md:block" style="--c:1 / span 3;--r:4 / span 2"></div>
+    <div class="bar bg-mist hidden md:block" style="--c:6 / span 8;--r:4 / span 2"></div>
+    <div class="bar bg-mist hidden md:block" style="--c:16 / span 3;--r:4 / span 2"></div>
+    <div class="bar bg-mist hidden md:block" style="--c:21 / span 3;--r:4 / span 2"></div>
+    <div class="md:col-[21/span_10] md:row-[1/span_3] text-[24px] leading-[30px] md:text-[30px] md:leading-[39px]">
+      <div class="text-muted">Follow</div>
+      <a href="#instagram" class="block hover:text-muted transition-colors duration-300">Instagram</a>
+      <a href="#linkedin" class="block hover:text-muted transition-colors duration-300">LinkedIn</a>
+      <a href="#subscribe" class="mt-6 block hover:text-muted transition-colors duration-300">Subscribe for updates</a>
+    </div>
+    <div class="mt-12 md:mt-0 md:col-[21/span_10] md:row-[5] md:self-end flex flex-wrap gap-x-5 gap-y-1 text-[12px] leading-[26px]">
+      <a href="#privacy" class="hover:text-muted transition-colors">Privacy Statement</a>
+      <a href="#policies" class="hover:text-muted transition-colors">Studio Policies</a>
+      <span>© 2026 Helm North</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  // scroll reveal
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".rise, .fade").forEach(function (el) { io.observe(el); });
+  // grey mark drift
+  var grey = document.getElementById("grey-mark");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function drift() { if (!reduce) grey.style.transform = "translateY(" + (window.scrollY * -0.12).toFixed(1) + "px)"; }
+  window.addEventListener("scroll", drift, { passive: true });
+  // slider
+  var track = document.getElementById("track"), names = document.querySelectorAll(".slide-name"), counter = document.getElementById("counter"), idx = 0, n = names.length;
+  function go(i) {
+    idx = (i + n) % n;
+    track.style.transform = "translateX(" + (-idx * 100) + "%)";
+    names.forEach(function (el, k) { el.classList.toggle("hidden", k !== idx); });
+    counter.textContent = String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+  }
+  document.getElementById("prev").addEventListener("click", function () { go(idx - 1); });
+  document.getElementById("next").addEventListener("click", function () { go(idx + 1); });
+  track.addEventListener("click", function () { go(idx + 1); });
+  // index overlay
+  var overlay = document.getElementById("index");
+  function setIndex(open) { overlay.classList.toggle("hidden", !open); }
+  document.getElementById("index-open").addEventListener("click", function () { setIndex(true); });
+  document.getElementById("index-close").addEventListener("click", function () { setIndex(false); });
+  overlay.querySelectorAll("nav a").forEach(function (l) { l.addEventListener("click", function () { setIndex(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setIndex(false); });
+  // newsletter
+  var form = document.getElementById("sub-form"), openBtn = document.getElementById("sub-open"), done = document.getElementById("sub-done");
+  openBtn.addEventListener("click", function () { openBtn.classList.add("hidden"); form.classList.remove("hidden"); form.classList.add("flex"); form.querySelector("input").focus(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); form.classList.add("hidden"); form.classList.remove("flex"); done.classList.remove("hidden"); });
+})();
+</script>
+<script>const I18N = { zh: {"Helm North — Architects": "Helm North — 建筑事务所", "Helm North home": "Helm North 首页", "Language": "语言", "Search": "搜索", "Studio index": "工作室目录", "Close index": "关闭目录", "Work": "作品", "Practice": "实践", "People": "团队", "News": "新闻", "Careers": "招聘", "Contact": "联系", "Ground for what comes next": "为下一步留出地方", "built on": "建立在", "Shared": "共同的", "Ground": "地基上", "Sixty years of practice have taught us that nothing worth building is built alone. Design is a conversation, not a handoff, and the best rooms come from many voices. Together, we make room.": "六十年的实践让我们明白：值得建造的东西，从来不是一个人完成的。设计是一场对话，而不是一次交接；好的空间来自许多人的声音。我们一起，把地方留出来。", "Tidewater Library": "潮汐图书馆", "Meridian Exchange Tower": "子午交易大厦", "Copperline Offices": "铜线办公楼", "Stepwell Gallery": "阶井美术馆", "Lantern Hall Chapel": "灯笼厅礼拜堂", "Fjord Cycle Bridge": "峡湾自行车桥", "Southgate Interchange": "南门交通枢纽", "Seabright Residences": "海亮住宅", "Parkside Housing Block": "公园边住宅楼", "Weave Pavilion": "编织展亭", "Sail Hall": "风帆礼堂", "Grid House Tower": "方格塔楼", "Rotunda Museum": "圆厅博物馆", "Courtyard Apartments": "天井公寓", "Old Granary Refit": "老粮仓改造", "Blackline Towers": "黑线双塔", "Fogbank Plaza": "雾岸广场", "Previous project": "上一个项目", "Next project": "下一个项目", "Buildings are the frame.": "建筑只是画框，", "People are the picture.": "人才是画面。", "See all projects": "查看全部项目", "02 — Practice": "02 — 实践", "No room is drawn alone": "好空间，从不独自画成", "Design isn't a solo act. We sit with the people who will use a place long before we draw a single line.": "设计不是独角戏。在落下第一笔之前，我们先和将来使用这个地方的人坐在一起。", "Meet the studio": "认识工作室", "Where craft meets climate": "手艺与气候，在此交汇", "We work where culture, low-carbon construction and new tools overlap. Weaving them together, each project gives something back to the street, the city and the people around it.": "我们在文化、低碳建造与新工具的交叠处工作。把它们编织在一起，每个项目都能回馈街道、城市和身边的人。", "How we work": "我们的方法", "03 — Projects": "03 — 项目", "Striped red and yellow facade": "红黄条纹立面", "Saltmarsh Commons is named Public Building of the Year at the Coastal Design Awards": "盐沼公共中心获海岸设计奖「年度公共建筑」", "Read more": "阅读更多", "Dining room with timber table": "摆着木桌的餐厅", "Rooted in place — the Kauri Lane co-op sets a new standard for shared courtyards, timber and quiet streets.": "扎根于场地——考里巷合作住宅，为共享庭院、木结构和安静的街道立下新标准。", "View project": "查看项目", "Whitewashed house above the sea": "海边山坡上的白色房屋", "It had to belong to the hill — in conversation with Mara Ellis and Theo Brandt": "它必须属于这座山丘——对话 Mara Ellis 与 Theo Brandt", "Stair seen through a slot window": "从窄窗望见的楼梯", "Our ‘Light Touch’ handbook lays out a practical path to lower-carbon buildings, one decision at a time.": "我们的《轻触》手册，给出一条通往低碳建筑的务实路径：一次只做一个决定。", "Good news, once a month": "好消息，每月一封", "Subscribe": "订阅", "Your email": "你的邮箱", "Send": "发送", "Thanks — see you next month.": "谢谢，下个月见。", "Named one of the ten most inventive studios in the region by Studio Quarterly.": "被《工作室季刊》评为本地区最具创造力的十家事务所之一。", "Weathered concrete facade with windows": "布满窗洞的旧混凝土立面", "Harbour Pavilion takes gold at the Timber Design Awards": "海港展亭获木构设计奖金奖", "The pavilion was recognised for its glulam canopy and its open edge to the waterfront promenade, a first for the district.": "评委肯定了展亭的胶合木顶棚，以及向滨水步道完全敞开的边界，这在该区尚属首次。", "Follow": "关注", "Subscribe for updates": "订阅动态", "Privacy Statement": "隐私声明", "Studio Policies": "工作室政策"} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

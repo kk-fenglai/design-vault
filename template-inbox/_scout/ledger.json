@@ -323,5 +323,39 @@
       "投资方 → 虚构名单;条款弹窗、cookie 条不做"
     ],
     "notes": "Fable 额度中断后由 Opus 子代理接着完成;100/100(88/88),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 3,
+    "source": "httpster(style)",
+    "url": "https://wam.studio/",
+    "domain": "wam.studio",
+    "dir": "template-inbox/wam.studio-20261103",
+    "scope": "site",
+    "category": "房地产",
+    "title": "Helm North · Colour-Bar Architecture Studio Site",
+    "titleZh": "Helm North · 彩色竖条建筑事务所官网",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 15
+      },
+      "note": "彩色条块首屏(CSS 可画),建筑作品"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "die-grotesk → Inter Tight;中文 Noto Sans SC",
+      "字母色条图形 → 自绘 HN 色条字母(30 列 CSS 网格)",
+      "轮播视频 + 建筑摄影 → Picsum ×17",
+      "开场层不做;Swiper → 点击 / 箭头切换"
+    ],
+    "notes": "100/100(82/82),i18n 全过"
   }
 ]
