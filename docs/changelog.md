@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-04 · 删除模板 Sotto Records(gass.zone)
+
+- 用户看过后要求删除 `template-inbox/gass.zone-20261103/`;它还是草稿,线上没有发布过
+- `template-inbox/_scout/ledger.json` 里这条保留,状态改成「已删除」,以后找站不再复刻它
+
 ## 2026-11-04 · Halbfett 发布到线上
 
 - 已发布:https://design-vault-chi.vercel.app/t/e5aad6b164a2(其他分类,字体厂牌不在行业表里;标题、简介、标签中英两版齐全,提示词和源码已存)

@@ -171,7 +171,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [],
     "substitutions": [
       "Neue Haas Grotesk Display → Inter;中文 Noto Sans SC",
@@ -180,7 +180,8 @@
       "光栅圆图片 → CSS 条纹 + radial mask;香烟照片 → CSS 渐变面板 + 胶囊;棋盘格 → repeating-conic-gradient",
       "走马灯按轨道宽现算时长,悬停暂停"
     ],
-    "notes": "100/100(82/82),i18n 全过,无图片素材"
+    "notes": "100/100(82/82),i18n 全过,无图片素材",
+    "deleted": "2026-11-04 用户看过后要求删除,不要再复刻这个站"
   },
   {
     "date": "2026-11-03",
