@@ -1,0 +1,461 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Office of Fine Signals · Staggered Work Wall Studio Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": [
+      "Pale yellow header",
+      "Staggered square grid",
+      "CSS mock-ups",
+      "Neon highlight labels",
+      "Hiring ticker",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Design and technology studio site with a pale-yellow title block, a staggered seven-column wall of grey square cells holding CSS mock-ups, and a mint hiring ticker.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#dbdbdb",
+      "cell": "#f2f2f2",
+      "cream": "#f9ffc6",
+      "mint": "#28ffc0",
+      "lime": "#dbfe71",
+      "ink": "#33353a",
+      "button": "#000000",
+      "control": "#ffffff",
+      "mockText": "#333333"
+    },
+    "fonts": {
+      "sans": {
+        "original": "Saans / Saans Medium (commercial, Displaay)",
+        "replacement": "Inter",
+        "weights": [
+          400,
+          560
+        ],
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;560&display=swap",
+        "reason": "商业字体;中性无衬线按映射表第 1 行换成 Inter,原站 570 → 560、380 → 400"
+      },
+      "zh": {
+        "title": "Noto Sans SC 500",
+        "body": "Noto Sans SC 400",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap",
+        "reason": "英文是中性几何无衬线、工作室作品集版面 → 气质表「中性无衬线」行"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "138.5px",
+        "weight": "560",
+        "lineHeight": "0.96",
+        "letterSpacing": "-0.01em",
+        "tw": "text-[48px] md:text-[120px] xl:text-[138.5px] min-[1800px]:text-[200px] font-[560] leading-[0.96]"
+      },
+      "h2": {
+        "size": "18px",
+        "weight": "400",
+        "lineHeight": "1.4",
+        "letterSpacing": "0.03em",
+        "tw": "text-[18px] font-normal tracking-[0.03em]"
+      },
+      "body": {
+        "size": "27px",
+        "weight": "400",
+        "lineHeight": "1.2",
+        "tw": "text-[18px] md:text-[25px] xl:text-[27px] leading-[1.2]"
+      },
+      "caption": {
+        "size": "16px",
+        "lineHeight": "24px",
+        "tw": "text-base leading-6"
+      },
+      "label": {
+        "size": "18px",
+        "lineHeight": "1.4"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "400"
+      },
+      "ticker": {
+        "size": "100px",
+        "weight": "560",
+        "lineHeight": "0.93"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1080px (header intro)",
+      "paddingX": "40px (20px phone)",
+      "grid": "7 square columns ≥1280 (row = (100vw−8px)/7), 5 at 768, 1 on phones; 1px gaps show #dbdbdb",
+      "pagePadding": "1px"
+    },
+    "radius": {
+      "cell": "4px",
+      "media": "10px",
+      "button": "24px (48px tall pill)",
+      "control": "9999px"
+    },
+    "shadow": null,
+    "buttons": {
+      "primary": {
+        "tw": "inline-flex h-12 items-center rounded-[24px] bg-black px-[30px] text-base text-white"
+      },
+      "secondary": {
+        "tw": "skip links: absolute, translateX(-100%), bg-white border border-black px-[10px] py-[5px] text-[14px]"
+      },
+      "control": {
+        "tw": "size-12 rounded-full bg-white (menu) / h-12 rounded-full bg-white p-1 (language)"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "wall",
+      "css": "grid 1 → 5 → 7 square columns, explicit placements at xl, dense flow at md",
+      "usedIn": [
+        "work wall"
+      ]
+    },
+    {
+      "name": "mark",
+      "css": "lime #dbfe71 background-size 0% → 100% 100%, 0.3s ease-out, once in view",
+      "usedIn": [
+        "label cells"
+      ]
+    },
+    {
+      "name": "fade",
+      "css": "opacity 0 → 1, 0.3s ease, once in view",
+      "usedIn": [
+        "photos"
+      ]
+    },
+    {
+      "name": "mock",
+      "css": "container-type: inline-size; text in cqw",
+      "usedIn": [
+        "mock-ups"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "所有区块(标题区、作品格、页脚两块)都是 4px 圆角、无描边无阴影,彼此只靠 1px 的 #dbdbdb 缝隔开",
+      "evidence": [
+        "header",
+        "wall",
+        "footer"
+      ]
+    },
+    {
+      "rule": "作品墙是正方形单元网格:格子宽高都是整数个单元(2×3、4×3、3×2、5×2……),空着的单元露出灰底形成阶梯",
+      "evidence": [
+        "wall"
+      ]
+    },
+    {
+      "rule": "格内媒体统一 10px 圆角、水平居中、离顶 50px;贴边的宽图只在左下角留 10px 圆角",
+      "evidence": [
+        "cells 1–17"
+      ]
+    },
+    {
+      "rule": "说明文字一律两行 16px/24px:项目类型 + 客户名,贴格子左下角 40px",
+      "evidence": [
+        "cells"
+      ]
+    },
+    {
+      "rule": "唯一的行动按钮样式:48px 高黑色胶囊、30px 左右内边距、白字 16px;控件是白色 48px 圆",
+      "evidence": [
+        "label cells",
+        "ticker",
+        "header controls"
+      ]
+    },
+    {
+      "rule": "强调色只有两种:荧光绿 #dbfe71 只做标签高亮,薄荷绿 #28ffc0 只做招聘走马灯条",
+      "evidence": [
+        "labels",
+        "ticker"
+      ]
+    },
+    {
+      "rule": "字重只有两档:展示 560、其余 400",
+      "evidence": [
+        "h1",
+        "ticker",
+        "footer wordmark"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "作品要层次",
+      "decision": "靠格子大小错落和 1px 灰缝,不用阴影和描边",
+      "reason": "灰底上的浅灰格子本身就有层次,阴影会让墙变脏",
+      "evidence": "原站 0 处 box-shadow,格子无描边",
+      "restraint": true
+    },
+    {
+      "trigger": "强调招聘信息",
+      "decision": "用荧光绿高亮小标签 + 满宽薄荷绿走马灯,不加徽章或弹窗",
+      "reason": "让招聘融进作品墙的节奏里",
+      "evidence": "三处标签格 + 一条走马灯",
+      "restraint": false
+    },
+    {
+      "trigger": "作品图很多",
+      "decision": "悬停不做任何变化,只在进入视口时淡入",
+      "reason": "作品本身是主角,交互保持安静",
+      "evidence": "悬停探针:按钮、格子、图片悬停前后样式相同;图片 opacity 0.3s 淡入",
+      "restraint": true
+    },
+    {
+      "trigger": "排版",
+      "decision": "只用一款无衬线、两档字重,不用渐变字、发光",
+      "reason": "浅黄 + 灰 + 黑已足够",
+      "evidence": "Saans / Saans Medium 两款",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": null,
+    "scrollReveal": {
+      "photos": "opacity 0 → 1, 0.3s ease, once",
+      "labels": "background-size 0% → 100%, 0.3s ease-out, once",
+      "appliesTo": [
+        "wall"
+      ]
+    },
+    "hover": {
+      "primaryButton": "none",
+      "card": "none"
+    },
+    "sticky": [],
+    "fixed": [
+      "menu button + language switch (top-right, 40px inset)"
+    ],
+    "marquee": {
+      "appliesTo": "hiring ticker",
+      "duration": "100s",
+      "easing": "linear",
+      "distance": "-50%"
+    },
+    "loops": [
+      "cell 1 glyph sway ±8°, 4s ease-in-out alternate (stands in for the original looping video)",
+      "cell 17 flower spin 24s linear (stands in for the original looping video)"
+    ],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "Header",
+      "layout": "block; h1 two lines + two floated intro columns (max-w 1080px); fixed controls top-right",
+      "background": "#f9ffc6",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "Office of / Fine Signals"
+        },
+        {
+          "kind": "p",
+          "copy": "Office of Fine Signals is an independent design and technology studio."
+        },
+        {
+          "kind": "p",
+          "copy": "We shape useful, digitally native brands for culture and commerce."
+        },
+        {
+          "kind": "controls",
+          "items": [
+            "Home",
+            "Work",
+            "Jobs",
+            "About Us",
+            "EN / 中文",
+            "Menu"
+          ]
+        }
+      ],
+      "motion": {
+        "enter": false,
+        "scrollReveal": false,
+        "hover": "none"
+      }
+    },
+    {
+      "role": "grid",
+      "name": "Work wall",
+      "layout": "7-column square grid, 17 cells + ticker, explicit placements",
+      "background": "#dbdbdb gaps / #f2f2f2 cells",
+      "elements": [
+        {
+          "kind": "cells",
+          "count": 17,
+          "items": [
+            "glyph tile 2×3",
+            "photo 4×3",
+            "sculpture 4×4",
+            "label 3×2",
+            "website mock 3×4",
+            "phone mock 3×3",
+            "compliment slip 3×3",
+            "label 3×2",
+            "photo strip 5×2",
+            "announcement card 3×3",
+            "monogram tile 2×2",
+            "art foundation mock 3×4",
+            "lamp drawing 3×2",
+            "seat plan 3×4",
+            "phone mock 4×3",
+            "label 3×3",
+            "flower tile 3×3"
+          ]
+        }
+      ],
+      "motion": {
+        "scrollReveal": true,
+        "hover": "none"
+      }
+    },
+    {
+      "role": "cta",
+      "name": "Hiring ticker",
+      "layout": "full-width marquee, 153px",
+      "background": "#28ffc0",
+      "elements": [
+        {
+          "kind": "marquee",
+          "copy": "Motion designers wanted",
+          "button": "Apply here"
+        }
+      ],
+      "motion": {
+        "marquee": true
+      }
+    },
+    {
+      "role": "footer",
+      "name": "Footer",
+      "layout": "two rounded blocks; clients row + contact / newsletter / links",
+      "background": "#f2f2f2",
+      "elements": [
+        {
+          "kind": "h2",
+          "copy": "Clients span culture, craft and commerce"
+        },
+        {
+          "kind": "contact"
+        },
+        {
+          "kind": "newsletter"
+        },
+        {
+          "kind": "links"
+        },
+        {
+          "kind": "wordmark",
+          "copy": "FineSignals"
+        }
+      ],
+      "motion": {
+        "enter": false,
+        "scrollReveal": false,
+        "hover": "none"
+      }
+    }
+  ],
+  "responsive": {
+    "nav": "menu button + language switch at every width (fixed)",
+    "grids": "7 → 5 (768–1279, dense) → 1 column (<768)",
+    "h1": "138.5px → 120px → 48px; 200px from 1800px"
+  },
+  "assets": [
+    {
+      "slot": "cell 2 photo",
+      "kind": "image",
+      "url": "https://picsum.photos/id/40/1642/936",
+      "author": "Ryan Mcguire",
+      "source": "https://unsplash.com/photos/N-1XGL54pQg"
+    },
+    {
+      "slot": "cell 5 website mock photo",
+      "kind": "image",
+      "url": "https://picsum.photos/id/192/808/600",
+      "author": "Adam Przewoski",
+      "source": "https://unsplash.com/photos/umchkHwkdyM"
+    },
+    {
+      "slot": "cell 6 phone mock photo",
+      "kind": "image",
+      "url": "https://picsum.photos/id/64/440/400",
+      "author": "Alexander Shustov",
+      "source": "https://unsplash.com/photos/AHBiSKaENwc"
+    },
+    {
+      "slot": "cell 7 compliment slip photo",
+      "kind": "image",
+      "url": "https://picsum.photos/id/78/520/440",
+      "author": "Paul Evans",
+      "source": "https://unsplash.com/photos/CtkDsu4w-Rs"
+    },
+    {
+      "slot": "cell 9 strip (tiled ×3)",
+      "kind": "image",
+      "url": "https://picsum.photos/id/191/506/644",
+      "author": "Alex Talmon",
+      "source": "https://unsplash.com/photos/6iat9p85VnQ"
+    },
+    {
+      "slot": "cell 15 phone mock photo",
+      "kind": "image",
+      "url": "https://picsum.photos/id/312/440/460",
+      "author": "Sonja Langford",
+      "source": "https://unsplash.com/photos/RQHzRELE2Ss"
+    },
+    {
+      "slot": "glyph, sculpture, monogram, lamp, flower, art painting, seat plan",
+      "kind": "css/svg",
+      "url": null
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Saans / Saans Medium",
+      "replacement": "Inter 400 / 560"
+    },
+    {
+      "what": "5 looping videos",
+      "replacement": "CSS/SVG tiles (2 with slow CSS loops) and Lorem Picsum photos; no video"
+    },
+    {
+      "what": "website / phone screenshots",
+      "replacement": "CSS mock-ups (browser frame + colour blocks + text, sized in cqw)"
+    },
+    {
+      "what": "pigeon sculpture photo",
+      "replacement": "SVG glazed stone stack with radial gradients"
+    },
+    {
+      "what": "client logos / names",
+      "replacement": "fictional clients"
+    },
+    {
+      "what": "wide-screen 9-column wall",
+      "replacement": "stays 7 columns above 1280px"
+    }
+  ]
+}

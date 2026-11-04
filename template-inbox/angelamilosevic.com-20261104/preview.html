@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saga Ivenholm — Design &amp; Art Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Syne:wght@400&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #eeede9; color: #000000; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { font-optical-sizing: none; font-variation-settings: "opsz" 24; }
+  @media (pointer: fine) { html, body, a, button { cursor: none; } }
+  ::selection { background: #000000; color: #eeede9; }
+  .name-a { letter-spacing: -0.11em; }
+  .name-b { letter-spacing: -0.05em; }
+  .intro .word { margin-right: 0.26em; }
+  html[lang="zh-CN"] .intro .word { margin-right: 0; }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .reveal.in { opacity: 1; transform: none; }
+  .cursor { position: fixed; left: 0; top: 0; z-index: 9999; width: 15px; height: 15px; pointer-events: none; transform: translate3d(-100px, -100px, 0); }
+  .cursor-dot { width: 15px; height: 15px; border-radius: 50%; background: #000000; transition: transform 0.3s cubic-bezier(0.075, 0.82, 0.165, 1), background-color 1.2s cubic-bezier(0.075, 0.82, 0.165, 1); }
+  .cursor.is-link .cursor-dot { transform: scale(0.66); }
+  @media (pointer: coarse) { .cursor, .peek { display: none; } }
+  .proj { transition: color 1.2s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.1s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .proj:hover { opacity: 0; }
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 22vw; aspect-ratio: 4 / 5; pointer-events: none; opacity: 0; background: #000000; transition: opacity 0.3s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .peek.on { opacity: 1; }
+  .peek img { width: 100%; height: 100%; object-fit: cover; }
+  .lang button { opacity: 0.4; transition: opacity 0.3s cubic-bezier(0.645, 0.045, 0.355, 1); }
+  .lang button[aria-pressed="true"] { opacity: 1; }
+  html[lang="zh-CN"] { font-synthesis: none; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .intro, html[lang="zh-CN"] .projects-title { line-height: 1.3; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Syne,Noto Serif SC,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-4{right:1rem}.right-\[17px\]{right:17px}.top-4{top:1rem}.top-\[12px\]{top:12px}.z-30{z-index:30}.z-\[-1\]{z-index:-1}.z-\[1\]{z-index:1}.z-\[2\]{z-index:2}.-mt-2{margin-top:-.5rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.mt-\[23px\]{margin-top:23px}.mt-\[37px\]{margin-top:37px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.hidden{display:none}.aspect-\[150\/669\]{aspect-ratio:150/669}.aspect-square{aspect-ratio:1/1}.size-\[70px\]{width:70px;height:70px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-\[19\.2vw\]{width:19.2vw}.w-full{width:100%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-end{justify-content:flex-end}.gap-1{gap:.25rem}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.bg-ink{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(238 237 233/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-4{padding:1rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-\[2vw\]{padding-left:2vw;padding-right:2vw}.py-1{padding-top:.25rem;padding-bottom:.25rem}.pl-\[2vw\]{padding-left:2vw}.pr-\[2\.3vw\]{padding-right:2.3vw}.pt-1{padding-top:.25rem}.pt-\[27px\]{padding-top:27px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.font-display{font-family:Bodoni Moda,Noto Serif SC,serif}.font-sans{font-family:Syne,Noto Serif SC,sans-serif}.text-\[11px\]{font-size:11px}.text-\[15\.2vw\]{font-size:15.2vw}.text-\[16px\]{font-size:16px}.text-\[16vw\]{font-size:16vw}.text-\[28\.1vw\]{font-size:28.1vw}.text-\[3\.4vw\]{font-size:3.4vw}.text-\[33\.75vw\]{font-size:33.75vw}.text-\[6\.7vw\]{font-size:6.7vw}.text-\[6\.9vw\]{font-size:6.9vw}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.leading-6{line-height:1.5rem}.leading-\[0\.69\]{line-height:.69}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.23\]{line-height:1.23}.leading-\[1\.26\]{line-height:1.26}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.tracking-\[0\.03em\]{letter-spacing:.03em}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:768px){.md\:absolute{position:absolute}.md\:sticky{position:sticky}.md\:inset-x-0{left:0;right:0}.md\:bottom-0{bottom:0}.md\:left-\[calc\(50\%\+5\.2vw\+13px\)\]{left:calc(50% + 5.2vw + 13px)}.md\:right-\[104px\]{right:104px}.md\:top-0{top:0}.md\:top-\[40px\]{top:40px}.md\:mx-auto{margin-left:auto;margin-right:auto}.md\:mt-0{margin-top:0}.md\:mt-\[110px\]{margin-top:110px}.md\:mt-\[130px\]{margin-top:130px}.md\:mt-\[45px\]{margin-top:45px}.md\:mt-\[63px\]{margin-top:63px}.md\:block{display:block}.md\:flex{display:flex}.md\:h-\[200vh\]{height:200vh}.md\:h-screen{height:100vh}.md\:w-\[10\.4vw\]{width:10.4vw}.md\:w-\[47\.3vw\]{width:47.3vw}.md\:flex-col{flex-direction:column}.md\:items-center{align-items:center}.md\:justify-end{justify-content:flex-end}.md\:justify-center{justify-content:center}.md\:bg-transparent{background-color:transparent}.md\:p-0{padding:0}.md\:px-\[2vw\]{padding-left:2vw;padding-right:2vw}.md\:px-\[6\.5vw\]{padding-left:6.5vw;padding-right:6.5vw}.md\:pb-\[3vw\]{padding-bottom:3vw}.md\:pt-\[14px\]{padding-top:14px}.md\:text-left{text-align:left}.md\:text-\[0\.9vw\]{font-size:.9vw}.md\:text-\[11\.25vw\]{font-size:11.25vw}.md\:text-\[28\.9vw\]{font-size:28.9vw}.md\:text-\[5\.7vw\]{font-size:5.7vw}.md\:text-\[5vw\]{font-size:5vw}.md\:leading-\[0\.85\]{line-height:.85}.md\:leading-\[0\.8\]{line-height:.8}.md\:leading-\[0\.98\]{line-height:.98}}</style>
+</head>
+<body class="min-h-screen bg-paper font-display text-ink">
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div></div>
+<div class="peek" aria-hidden="true"><img alt="" src="https://picsum.photos/id/679/640/800?grayscale"></div>
+
+<div role="group" aria-label="Language" class="lang fixed right-4 top-4 z-30 flex items-center gap-1 bg-paper px-2 py-1 font-sans md:bg-transparent text-[11px] uppercase leading-none md:right-[104px] md:top-[40px]">
+  <button type="button" data-lang="en" aria-pressed="true" class="uppercase">EN</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+</div>
+
+<a href="#" aria-label="Studio mark 2026" class="fixed right-[17px] top-[12px] z-[2] hidden size-[70px] md:block">
+  <svg viewBox="0 0 70 70" width="70" height="70" fill="none" aria-hidden="true">
+    <text x="4" y="39" font-family="Syne, sans-serif" font-size="9" fill="#000000">20</text>
+    <text x="52" y="39" font-family="Syne, sans-serif" font-size="9" fill="#000000">26</text>
+    <circle cx="35" cy="24" r="8" fill="#000000"/>
+    <path d="M25 37h20M27 42h16M29 47h12" stroke="#000000" stroke-width="1.5"/>
+    <rect x="29" y="52" width="12" height="10" rx="2" fill="#000000"/>
+  </svg>
+</a>
+
+<main class="relative">
+  <div class="relative z-[1] md:h-[200vh]">
+    <div class="relative z-[2] p-4 md:absolute md:inset-x-0 md:top-0 md:flex md:h-screen md:items-center md:justify-center md:p-0">
+      <div class="relative aspect-square w-full bg-ink md:w-[47.3vw]">
+        <img class="absolute inset-0 h-full w-full object-cover" src="https://picsum.photos/id/891/1362/1362?grayscale" alt="A pale antler and a dark scarf drifting across a black starfield">
+      </div>
+    </div>
+    <h1 class="relative -mt-2 text-[16px] leading-none md:sticky md:top-0 md:mt-0 md:flex md:h-screen md:flex-col md:justify-end md:pb-[3vw]">
+      <span class="sr-only">Saga Ivenholm</span>
+      <span aria-hidden="true" class="name-a block pl-[2vw] text-[15.2vw] lowercase leading-none"><i>ĭv–</i>en</span>
+      <span aria-hidden="true" class="name-b flex justify-end pr-[2.3vw] text-[33.75vw] uppercase leading-[0.69]"><span class="block">h</span><span class="block">o</span><span class="block">l</span><span class="block">m</span></span>
+    </h1>
+  </div>
+
+  <div class="px-4 pt-1 md:px-[2vw] md:pt-[14px]">
+    <p class="intro text-[6.9vw] uppercase leading-[1.23] md:text-[5vw] md:leading-[0.98]"><span class="word reveal inline-block" style="transition-delay:0.00s" data-zh="以">Making</span><span class="word reveal inline-block" style="transition-delay:0.04s" data-zh="耐心">work</span><span class="word reveal inline-block" style="transition-delay:0.08s" data-zh="和">with</span><span class="word reveal inline-block" style="transition-delay:0.12s" data-zh="胆量">patience</span><span class="word reveal inline-block" style="transition-delay:0.16s" data-zh="做">and</span><span class="word reveal inline-block" style="transition-delay:0.20s" data-zh="设计">nerve</span><span class="word reveal inline-block" style="transition-delay:0.24s" data-zh="——">–</span><span class="word reveal inline-block" style="transition-delay:0.28s" data-zh="由">shaped</span><span class="word reveal inline-block" style="transition-delay:0.32s" data-zh="研究">by</span><span class="word reveal inline-block" style="transition-delay:0.36s" data-zh="与">research</span><span class="word reveal inline-block" style="transition-delay:0.40s" data-zh="手艺">and</span><span class="word reveal inline-block" style="transition-delay:0.44s" data-zh="塑造。">craft.</span><span class="word reveal inline-block" style="transition-delay:0.48s" data-zh="纽约">Queens,</span><span class="word reveal inline-block" style="transition-delay:0.52s" data-zh="皇后区。">New</span><span class="word reveal inline-block" style="transition-delay:0.56s" data-zh="">York.</span></p>
+  </div>
+
+  <div class="reveal hidden px-[2vw] pt-[27px] md:block">
+    <p class="text-[16px] uppercase leading-6">Awards &amp; features • <i class="lowercase">pressfold award winner 2025</i> – <span>Low Tide Grocery</span> • <i class="lowercase">gridlines</i> – Independent of the year nominee 2022 • <i class="lowercase">linework annual</i> – Digital craft – <span>Coastal Field Guide</span> • <i class="lowercase">type ledger</i> – Site of the day – <span>Halden Orchards</span> • <i class="lowercase">sightline mag</i> – Feature – <span>Marlow Website</span> • <i class="lowercase">open margin</i> – Honorable mention – <span>Gift Greetings</span> • <i class="lowercase">fold &amp; form</i> – Shortlist – <span>Editorial Work</span> • <i class="lowercase">kerning club</i> – Best typography – <span>Savings Rounds</span> • <i class="lowercase">pressfold honoree</i> – Interactive – <span>Dockside</span> • <i class="lowercase">gridlines</i> – Site of the day – <span>North Shore</span> • <i class="lowercase">foundry week</i> – Developer site – <span>Pay Cards</span> • <i class="lowercase">sightline mag</i> – Feature – <span>Open House</span> • <i class="lowercase">paper cut awards</i> – Honorable mention – <span>Slow Retail</span> • <i class="lowercase">linework annual</i> – Merit – <span>Chair Library</span> • <i class="lowercase">type ledger</i> – Website of the year finalist – <span>Low Tide Grocery</span> • <i class="lowercase">open margin</i> – Site of the day – <span>Poster Run</span> • <i class="lowercase">kerning club</i> – Jury pick – <span>Hold Steady</span> • <i class="lowercase">gridlines</i> – Honorable mention – <span>Coastal Field Guide</span> • <i class="lowercase">fold &amp; form</i> – Feature – <span>Halden Orchards</span> • <i class="lowercase">foundry week</i> – Site of the day – <span>Editorial Work</span> • <i class="lowercase">paper cut awards</i> – Developer site – <span>Marlow Website</span> • <i class="lowercase">sightline mag</i> – Editor's pick – <span>North Shore</span> • <i class="lowercase">gridlines</i> – Honorable mention – <span>Dockside</span> • <i class="lowercase">pressfold</i> – Shortlist – <span>Savings Rounds</span> • <i class="lowercase">type ledger</i> – Developer site – <span>Gift Greetings</span> • <i class="lowercase">kerning club</i> – Feature – <span>Open House</span> • <i class="lowercase">open margin</i> – Honorable mention – <span>Pay Cards</span> • <i class="lowercase">linework annual</i> – Site of the day – <span>Low Tide Grocery</span> • <i class="lowercase">foundry week</i> – Web picks – <span>Slow Retail</span> • <i class="lowercase">type ledger</i> – Honorable mention – <span>Hold Steady</span> • <i class="lowercase">fold &amp; form</i> – Site of the day – <span>Chair Library</span> • <i class="lowercase">kerning club</i> – Developer site – <span>Poster Run</span> • <i class="lowercase">sightline mag</i> – Feature – <span>Coastal Field Guide</span> • <i class="lowercase">open margin</i> – Best typography – <span>Editorial Work</span></p>
+  </div>
+
+  <div class="mt-8 px-4 md:mt-[110px] md:px-[6.5vw]">
+    <div class="relative flex flex-col items-center md:block">
+      <div class="mt-[37px] aspect-[150/669] w-[19.2vw] bg-ink md:mx-auto md:mt-0 md:w-[10.4vw]">
+        <img class="h-full w-full object-cover" loading="lazy" src="https://picsum.photos/id/809/300/1338?grayscale" alt="A cliff face rising out of thick white mist">
+      </div>
+      <div class="mt-6 self-end text-right font-sans text-[3.4vw] uppercase leading-[1.4] tracking-[0.03em] md:absolute md:bottom-0 md:left-[calc(50%+5.2vw+13px)] md:mt-0 md:text-left md:text-[0.9vw]">
+        <span class="reveal block"><a href="#">Say hello!</a></span>
+        <span class="reveal block"><a href="#">@sagaivenholm</a></span>
+        <span class="reveal block"><a href="#">@lowtidegrocery</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-9 px-4 md:mt-[130px] md:px-[2vw]">
+    <h2 class="projects-title text-[16vw] uppercase leading-[0.9] md:text-[11.25vw] md:leading-[0.8]">
+      <span class="reveal block">Selected</span>
+      <span class="reveal block text-right">Projects</span>
+    </h2>
+    <ol class="mt-[23px] leading-none md:mt-[63px]">
+      <li class="text-left"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/679/640/800?grayscale"><i class="lowercase">nyc</i> Low Tide Grocery</a></span></li>
+      <li class="text-center"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/983/640/800?grayscale"><i class="lowercase">vela</i> Coastal Field Guide</a></span></li>
+      <li class="text-right"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/546/640/800?grayscale"><i class="lowercase">collab</i> Halden Orchards</a></span></li>
+      <li class="text-left"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/828/640/800?grayscale"><i class="lowercase">vela</i> Marlow Website</a></span></li>
+      <li class="text-center"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/719/640/800?grayscale"><i class="lowercase">seasonal</i> Gift Greetings</a></span></li>
+      <li class="text-right"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/679/640/800?grayscale"><i class="lowercase">select</i> Editorial Work</a></span></li>
+      <li class="text-left"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/983/640/800?grayscale"><i class="lowercase">tally</i> Savings Rounds</a></span></li>
+      <li class="text-center"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/546/640/800?grayscale"><i class="lowercase">night owl</i> Dockside</a></span></li>
+      <li class="text-right"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/828/640/800?grayscale"><i class="lowercase">monoliths</i> North Shore</a></span></li>
+      <li class="text-left"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/719/640/800?grayscale"><i class="lowercase">tally app</i> Pay Cards</a></span></li>
+      <li class="text-center"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/679/640/800?grayscale"><i class="lowercase">first light</i> Open House</a></span></li>
+      <li class="text-right"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/983/640/800?grayscale"><i class="lowercase">vela</i> Slow Retail</a></span></li>
+      <li class="text-left"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/546/640/800?grayscale"><i class="lowercase">vela</i> Chair Library</a></span></li>
+      <li class="text-center"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/828/640/800?grayscale"><i class="lowercase">inkwell</i> Poster Run</a></span></li>
+      <li class="text-right"><span class="reveal inline-block align-top"><a href="#" class="proj block text-[6.7vw] leading-[1.26] uppercase md:text-[5.7vw]" data-img="https://picsum.photos/id/719/640/800?grayscale"><i class="lowercase">vela</i> Hold Steady</a></span></li>
+    </ol>
+  </div>
+
+  <footer class="relative z-[-1] overflow-hidden md:mt-[45px]">
+    <p class="whitespace-nowrap text-[28.1vw] leading-none md:text-[28.9vw] md:leading-[0.85]">
+      <span class="reveal inline-block">20<i>26</i>©</span>
+    </p>
+  </footer>
+</main>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -60px 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  const cursor = document.querySelector(".cursor");
+  const peek = document.querySelector(".peek");
+  const peekImg = peek.querySelector("img");
+  window.addEventListener("pointermove", (e) => {
+    cursor.style.transform = "translate3d(" + (e.clientX - 7.5) + "px," + (e.clientY - 7.5) + "px,0)";
+    peek.style.transform = "translate3d(calc(" + e.clientX + "px - 50%),calc(" + e.clientY + "px - 50%),0)";
+    cursor.classList.toggle("is-link", !!(e.target.closest && e.target.closest("a, button")));
+  });
+  document.querySelectorAll(".proj").forEach((a) => {
+    a.addEventListener("pointerenter", () => { peekImg.src = a.dataset.img; peek.classList.add("on"); });
+    a.addEventListener("pointerleave", () => peek.classList.remove("on"));
+    a.addEventListener("click", (e) => e.preventDefault());
+  });
+</script>
+<script>
+const I18N = { zh: {
+    "Saga Ivenholm — Design & Art Direction": "Saga Ivenholm — 设计与艺术指导",
+    "Language": "语言",
+    "Studio mark 2026": "工作室标记 2026",
+    "A pale antler and a dark scarf drifting across a black starfield": "黑色星空里飘过一支浅色鹿角和一条深色围巾",
+    "A cliff face rising out of thick white mist": "浓白雾气中升起的一面崖壁",
+    "Awards & features •": "奖项与报道 •",
+    "pressfold award winner 2025": "pressfold 2025 获奖",
+    "pressfold honoree": "pressfold 荣誉入选",
+    "– Independent of the year nominee 2022 •": "– 2022 年度独立设计师提名 •",
+    "– Digital craft –": "– 数字工艺 –",
+    "– Site of the day –": "– 每日最佳网站 –",
+    "– Feature –": "– 专题报道 –",
+    "– Honorable mention –": "– 荣誉提名 –",
+    "– Shortlist –": "– 入围 –",
+    "– Best typography –": "– 最佳字体设计 –",
+    "– Interactive –": "– 互动类 –",
+    "– Developer site –": "– 开发者网站 –",
+    "– Merit –": "– 优异奖 –",
+    "– Website of the year finalist –": "– 年度网站决选 –",
+    "– Jury pick –": "– 评审之选 –",
+    "– Editor's pick –": "– 编辑之选 –",
+    "– Web picks –": "– 网页精选 –",
+    "Say hello!": "打个招呼！",
+    "Selected": "精选",
+    "Projects": "项目",
+    "collab": "合作",
+    "seasonal": "节日",
+    "select": "精选",
+    "night owl": "夜猫",
+    "monoliths": "纪念碑",
+    "first light": "破晓"
+  } };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

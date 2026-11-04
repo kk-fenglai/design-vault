@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-11-04 · 把 GitHub 上的 `claude/upbeat-rubin-95dh1x` 合进 main
+
+- 远程其余分支(serene-rubin-yanlai、cursor/prelaunch…、fix/preview-zoom、geo-optimization、invite-unlock、preview-webkit-scale)都已在 main 里,没有新提交
+- `claude/upbeat-rubin-95dh1x` 新增 22 个提交,没有冲突:`template-inbox/` 里 12 个新模板:Popkern(100,pinned)、Rooms of Rouge(100)、Afternow(100)、Saga Ivenholm(98)、Halbfett(100)、Hotta Lotta(98)、Ember Reach(100)、Office of Fine Signals(100)、Orsa(97)、Helm North(100)、Perigee(100)、Grillfolk(100)。Orsa 低于 98 分上传门槛,上传前要先补
+- 另外 site-scout skill 增加 minimal.gallery 来源和各来源命中率(`sources.md`、`scout.mjs`),site-to-template 的 `extract.js` 小改
+- `src/` 没有改动
+
 ## 2026-11-03 · 把 GitHub 上还没合并的 4 个分支全部合进 main
 
 - `preview-webkit-scale`:只有 changelog 更新

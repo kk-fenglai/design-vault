@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orsa — Interior &amp; Architecture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+html { background: #e7e7e4; color: #000000; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: "Poppins", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="zh-CN"] .cta-title { line-height: 1.4; }
+.duo { position: relative; overflow: hidden; isolation: isolate; background: #424b9b; clip-path: inset(0 0 0 0); transition: clip-path 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+.duo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+.duo::after { content: ""; position: absolute; inset: 0; background: #424b9b; mix-blend-mode: lighten; pointer-events: none; transition: opacity 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+.cap { transition: transform 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+.cap > * { transition: color 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+@media (hover: hover) {
+  .card:hover .duo { clip-path: inset(0 0 16px 0); }
+  .card:hover .duo img { filter: none; }
+  .card:hover .duo::after { opacity: 0; }
+  .card:hover .cap { transform: translateY(-16px); }
+  .card:hover .cap > * { color: #000000; }
+}
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-h { transition-delay: 0.1s; }
+.line { transform: scaleX(0); transition: transform 2.6s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0.6s; }
+.line.in { transform: scaleX(1); }
+.slide { opacity: 0; transition: opacity 1s ease; }
+.slide.on { opacity: 1; }
+.menu { transform: translateY(-100%); visibility: hidden; transition: transform 0.6s cubic-bezier(0.5, 0.5, 0, 1), visibility 0s linear 0.6s; }
+.menu.open { transform: none; visibility: visible; transition: transform 0.6s cubic-bezier(0.5, 0.5, 0, 1), visibility 0s; }
+.float-logo { transform: translateY(-100%); opacity: 0; pointer-events: none; transition: transform 0.6s cubic-bezier(0.5, 0.5, 0, 1), opacity 0.6s cubic-bezier(0.5, 0.5, 0, 1); }
+.float-logo.show { transform: none; opacity: 1; pointer-events: auto; }
+.lang-btn { padding: 0 8px; font-size: 14px; line-height: 28px; color: #8b8b89; transition: color 0.3s cubic-bezier(0.5, 0.5, 0, 1); }
+.lang-btn[aria-pressed="true"] { color: #000000; }
+.lang-btn:hover { color: #000000; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .line { opacity: 1; transform: none; transition: none; }
+  .slide, .menu, .float-logo, .duo, .duo img, .duo::after, .cap, .cap > * { transition: none; }
+}
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Poppins,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-x-5{left:1.25rem;right:1.25rem}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.bottom-10{bottom:2.5rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-5{left:1.25rem}.right-0{right:0}.right-5{right:1.25rem}.right-\[88px\]{right:88px}.top-0{top:0}.top-1{top:.25rem}.top-10{top:2.5rem}.top-8{top:2rem}.top-\[35px\]{top:35px}.top-\[52px\]{top:52px}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.m-0{margin:0}.mx-5{margin-left:1.25rem;margin-right:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-16{margin-bottom:4rem}.mt-12{margin-top:3rem}.mt-20{margin-top:5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.mt-\[52px\]{margin-top:52px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[648\/488\]{aspect-ratio:648/488}.aspect-square{aspect-ratio:1/1}.size-12{width:3rem;height:3rem}.size-\[18px\]{width:18px;height:18px}.h-10{height:2.5rem}.h-\[208px\]{height:208px}.h-\[30px\]{height:30px}.h-\[39px\]{height:39px}.h-\[480px\]{height:480px}.h-\[49px\]{height:49px}.h-\[72px\]{height:72px}.h-auto{height:auto}.h-full{height:100%}.h-px{height:1px}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-11{width:2.75rem}.w-2\/3{width:66.666667%}.w-7{width:1.75rem}.w-\[120px\]{width:120px}.w-\[52px\]{width:52px}.w-\[90\%\]{width:90%}.w-\[calc\(100\%-40px\)\]{width:calc(100% - 40px)}.w-full{width:100%}.max-w-\[1536px\]{max-width:1536px}.max-w-\[1856px\]{max-width:1856px}.max-w-\[920px\]{max-width:920px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-10{-moz-column-gap:2.5rem;column-gap:2.5rem}.gap-x-16{-moz-column-gap:4rem;column-gap:4rem}.gap-y-12{row-gap:3rem}.gap-y-2{row-gap:.5rem}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[32px\]{border-radius:32px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-blue-soft{--tw-border-opacity:1;border-color:rgb(111 117 178/var(--tw-border-opacity,1))}.border-muted{--tw-border-opacity:1;border-color:rgb(139 139 137/var(--tw-border-opacity,1))}.border-silver{--tw-border-opacity:1;border-color:rgb(185 185 183/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(231 231 228/var(--tw-bg-opacity,1))}.bg-blue{--tw-bg-opacity:1;background-color:rgb(66 75 155/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-muted{--tw-bg-opacity:1;background-color:rgb(139 139 137/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-1{padding-left:.25rem;padding-right:.25rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-24{padding-bottom:6rem}.pb-8{padding-bottom:2rem}.pb-\[17px\]{padding-bottom:17px}.pl-2\.5{padding-left:.625rem}.pl-\[25\%\]{padding-left:25%}.pt-12{padding-top:3rem}.pt-24{padding-top:6rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Poppins,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[36px\]{font-size:36px}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-8{line-height:2rem}.leading-\[1\.6\]{line-height:1.6}.leading-\[15px\]{line-height:15px}.leading-\[18px\]{line-height:18px}.leading-\[21px\]{line-height:21px}.leading-\[27px\]{line-height:27px}.leading-\[36px\]{line-height:36px}.leading-\[60px\]{line-height:60px}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[1\.6px\]{letter-spacing:1.6px}.text-background{--tw-text-opacity:1;color:rgb(231 231 228/var(--tw-text-opacity,1))}.text-blue{--tw-text-opacity:1;color:rgb(66 75 155/var(--tw-text-opacity,1))}.text-blue-soft{--tw-text-opacity:1;color:rgb(111 117 178/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(139 139 137/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[color\2c background-color\2c transform\]{transition-property:color,background-color,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[color\2c border-color\2c transform\]{transition-property:color,border-color,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[color\2c opacity\2c transform\]{transition-property:color,opacity,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-\[600ms\]{transition-duration:.6s}.ease-\[cubic-bezier\(0\.5\2c 0\.5\2c 0\2c 1\)\]{transition-timing-function:cubic-bezier(.5,.5,0,1)}.hover\:border-ink:hover{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.hover\:bg-transparent:hover{background-color:transparent}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-80:hover{opacity:.8}@media (min-width:640px){.sm\:flex{display:flex}}@media (min-width:768px){.md\:absolute{position:absolute}.md\:inset-x-10{left:2.5rem;right:2.5rem}.md\:bottom-8{bottom:2rem}.md\:bottom-\[52px\]{bottom:52px}.md\:left-1\/2{left:50%}.md\:left-10{left:2.5rem}.md\:right-10{right:2.5rem}.md\:right-\[184px\]{right:184px}.md\:top-0{top:0}.md\:top-10{top:2.5rem}.md\:top-8{top:2rem}.md\:top-\[72px\]{top:72px}.md\:mx-10{margin-left:2.5rem;margin-right:2.5rem}.md\:mt-\[72px\]{margin-top:72px}.md\:mt-\[86px\]{margin-top:86px}.md\:aspect-auto{aspect-ratio:auto}.md\:size-20{width:5rem;height:5rem}.md\:h-\[488px\]{height:488px}.md\:h-\[720px\]{height:720px}.md\:h-\[88px\]{height:88px}.md\:h-\[calc\(100vh-88px\)\]{height:calc(100vh - 88px)}.md\:w-\[160px\]{width:160px}.md\:w-\[300px\]{width:300px}.md\:w-\[40\.2\%\]{width:40.2%}.md\:w-\[46px\]{width:46px}.md\:w-\[49\.2\%\]{width:49.2%}.md\:w-\[calc\(100\%-80px\)\]{width:calc(100% - 80px)}.md\:w-\[calc\(50\%-32px\)\]{width:calc(50% - 32px)}.md\:-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-nowrap{flex-wrap:nowrap}.md\:items-start{align-items:flex-start}.md\:justify-center{justify-content:center}.md\:justify-between{justify-content:space-between}.md\:gap-0{gap:0}.md\:gap-16{gap:4rem}.md\:gap-\[200px\]{gap:200px}.md\:gap-y-\[72px\]{row-gap:72px}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:py-32{padding-top:8rem;padding-bottom:8rem}.md\:pb-\[120px\]{padding-bottom:120px}.md\:pl-\[33\.333\%\]{padding-left:33.333%}.md\:pt-40{padding-top:10rem}.md\:text-right{text-align:right}.md\:text-\[18px\]{font-size:18px}.md\:text-\[36px\]{font-size:36px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[56px\]{font-size:56px}.md\:leading-\[57\.6px\]{line-height:57.6px}.md\:leading-\[80px\]{line-height:80px}}</style>
+</head>
+<body class="bg-background font-sans text-ink">
+<div class="min-h-screen bg-background font-sans text-ink">
+
+  <button type="button" id="menu-open" aria-label="Open menu" class="fixed right-5 top-[35px] z-50 grid size-12 text-[14px] place-items-center rounded-full bg-blue md:right-10 md:size-20"><svg viewBox="0 0 46 12" class="w-7 md:w-[46px]" fill="none" stroke="#e7e7e4" stroke-width="2"><line x1="0" y1="1" x2="46" y2="1"/><line x1="0" y1="11" x2="46" y2="11"/></svg></button>
+  <a href="#top" id="float-logo" aria-label="Orsa home" class="float-logo fixed left-5 top-[35px] z-40 block w-[120px] text-blue md:left-10 md:w-[300px]"><svg viewBox="0 0 1360 370" class="block h-auto w-full" aria-hidden="true"><text x="-19.5" y="360.5" fill="currentColor" font-family="Poppins, sans-serif" font-weight="600" font-size="623.6">orsa</text></svg></a>
+  <div id="menu" class="menu fixed inset-x-0 top-0 z-[60] h-screen bg-blue text-background md:h-[720px]">
+    <a href="#top" aria-label="Orsa home" class="absolute left-5 top-[35px] w-[120px] text-background md:left-10 md:top-10 md:w-[300px]" data-close><svg viewBox="0 0 1360 370" class="block h-auto w-full" aria-hidden="true"><text x="-19.5" y="360.5" fill="currentColor" font-family="Poppins, sans-serif" font-weight="600" font-size="623.6">orsa</text></svg></a>
+    <div class="absolute right-[88px] top-[52px] hidden gap-8 sm:flex md:right-[184px] md:top-[72px]">
+      <a href="#pinterest" class="text-[12px] leading-[18px] uppercase tracking-[1.6px]">Pinterest</a>
+      <a href="#instagram" class="text-[12px] leading-[18px] uppercase tracking-[1.6px]">Instagram</a>
+    </div>
+    <button type="button" id="menu-close" aria-label="Close menu" class="absolute right-5 top-[35px] grid size-12 place-items-center rounded-full bg-ink text-background md:right-10 md:top-10 md:size-20"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <nav class="absolute inset-x-5 bottom-10 md:inset-x-10">
+      <a href="#top" data-close class="block border-b border-t border-blue-soft pl-2.5 text-[36px] font-semibold leading-[60px] md:text-[56px] md:leading-[80px]">Home</a>
+      <a href="#projects" data-close class="block border-b border-blue-soft pl-2.5 text-[36px] font-semibold leading-[60px] md:text-[56px] md:leading-[80px]">Projects</a>
+      <a href="#studio" data-close class="block border-b border-blue-soft pl-2.5 text-[36px] font-semibold leading-[60px] md:text-[56px] md:leading-[80px]">Studio</a>
+      <a href="#contact" data-close class="block border-b border-blue-soft pl-2.5 text-[36px] font-semibold leading-[60px] md:text-[56px] md:leading-[80px]">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <div id="top" class="relative h-[208px] border-b border-silver">
+      <div class="absolute inset-y-0 right-0 flex w-2/3"><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div><div class="flex-1 border-l border-silver"></div></div>
+      <div class="absolute left-5 top-10 md:left-10 md:top-8 text-[16px] leading-[15px] tracking-[0.06em]"><span class="block">SPATIAL</span><span class="block">DESIGN</span></div>
+      <div class="absolute bottom-6 left-5 md:bottom-8 md:left-10">
+        <div role="group" aria-label="Language" class="inline-flex h-[30px] items-center rounded-[32px] border border-silver px-1">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="py-8 md:py-16">
+      <div class="mx-5 md:mx-10">
+        <h1 class="m-0 text-ink"><a href="#top" aria-label="Orsa home" class="block"><svg viewBox="0 0 1360 370" class="block h-auto w-full" aria-hidden="true"><text x="-19.5" y="360.5" fill="currentColor" font-family="Poppins, sans-serif" font-weight="600" font-size="623.6">orsa</text></svg></a></h1>
+      </div>
+    </section>
+
+    <section id="slider" class="relative">
+      <div class="relative h-[480px] overflow-hidden md:h-[calc(100vh-88px)]">
+      <div class="slide absolute inset-0 on" data-slide="0">
+        <div class="duo h-full w-full"><img src="https://picsum.photos/id/625/1920/1080" alt="Alder Street Flat"></div>
+        <div class="absolute inset-x-0 bottom-10 z-20 flex flex-col items-center gap-3 md:bottom-[52px]">
+          <a href="#projects" class="inline-flex h-[49px] items-center rounded-[32px] bg-white px-6 text-[18px] leading-[27px] text-ink transition-[color,background-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:bg-transparent hover:text-white">Alder Street Flat</a>
+          <div class="text-[18px] leading-[27px] text-white">Interior Design</div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 pointer-events-none" data-slide="1">
+        <div class="duo h-full w-full"><img src="https://picsum.photos/id/1008/1920/1080" alt="Brickwork Loft"></div>
+        <div class="absolute inset-x-0 bottom-10 z-20 flex flex-col items-center gap-3 md:bottom-[52px]">
+          <a href="#projects" class="inline-flex h-[49px] items-center rounded-[32px] bg-white px-6 text-[18px] leading-[27px] text-ink transition-[color,background-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:bg-transparent hover:text-white">Brickwork Loft</a>
+          <div class="text-[18px] leading-[27px] text-white">Interior Design</div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 pointer-events-none" data-slide="2">
+        <div class="duo h-full w-full"><img src="https://picsum.photos/id/305/1920/1080" alt="Birch Balcony Flat"></div>
+        <div class="absolute inset-x-0 bottom-10 z-20 flex flex-col items-center gap-3 md:bottom-[52px]">
+          <a href="#projects" class="inline-flex h-[49px] items-center rounded-[32px] bg-white px-6 text-[18px] leading-[27px] text-ink transition-[color,background-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:bg-transparent hover:text-white">Birch Balcony Flat</a>
+          <div class="text-[18px] leading-[27px] text-white">Interior Design</div>
+        </div>
+      </div>
+      <div class="slide absolute inset-0 pointer-events-none" data-slide="3">
+        <div class="duo h-full w-full"><img loading="lazy" decoding="async" src="https://picsum.photos/id/949/1920/1080" alt="Spiral Gallery"></div>
+        <div class="absolute inset-x-0 bottom-10 z-20 flex flex-col items-center gap-3 md:bottom-[52px]">
+          <a href="#projects" class="inline-flex h-[49px] items-center rounded-[32px] bg-white px-6 text-[18px] leading-[27px] text-ink transition-[color,background-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:bg-transparent hover:text-white">Spiral Gallery</a>
+          <div class="text-[18px] leading-[27px] text-white">Interior Design</div>
+        </div>
+      </div>
+        <div class="absolute inset-0 z-10 flex">
+          <button type="button" class="h-full w-1/2" data-step="-1" aria-label="Previous project"></button>
+          <button type="button" class="h-full w-1/2" data-step="1" aria-label="Next project"></button>
+        </div>
+        <a href="#projects" class="absolute left-1/2 top-8 z-20 inline-flex h-[39px] -translate-x-1/2 items-center rounded-[32px] border border-white px-4 text-[14px] leading-[21px] text-white transition-[color,background-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:bg-white hover:text-ink">Keep scrolling</a>
+      </div>
+      <div class="flex h-[72px] items-center pl-[25%] md:h-[88px] md:pl-[33.333%]"><button type="button" class="w-[52px] text-left text-[14px] leading-[21px] md:w-[160px] text-ink" data-go="0" aria-label="Show project 1">1</button><button type="button" class="w-[52px] text-left text-[14px] leading-[21px] md:w-[160px] text-muted" data-go="1" aria-label="Show project 2">2</button><button type="button" class="w-[52px] text-left text-[14px] leading-[21px] md:w-[160px] text-muted" data-go="2" aria-label="Show project 3">3</button><button type="button" class="w-[52px] text-left text-[14px] leading-[21px] md:w-[160px] text-muted" data-go="3" aria-label="Show project 4">4</button></div>
+    </section>
+
+    <div id="projects" class="mx-auto w-[calc(100%-40px)] max-w-[1536px] md:w-[calc(100%-80px)] relative mb-16 mt-20">
+      <div role="group" aria-label="Project categories" class="flex justify-center gap-6 pb-[17px] md:gap-[200px]"><button type="button" class="tab inline-flex items-center gap-4 text-[16px] leading-[27px] text-muted transition-colors duration-[600ms] hover:text-ink md:text-[18px]" data-filter="Interiors"><span class="dot hidden size-[18px] rounded-full bg-ink"></span>Interiors</button><button type="button" class="tab inline-flex items-center gap-4 text-[16px] leading-[27px] text-muted transition-colors duration-[600ms] hover:text-ink md:text-[18px]" data-filter="Architecture"><span class="dot hidden size-[18px] rounded-full bg-ink"></span>Architecture</button><button type="button" class="tab inline-flex items-center gap-4 text-[16px] leading-[27px] text-muted transition-colors duration-[600ms] hover:text-ink md:text-[18px]" data-filter="Design"><span class="dot hidden size-[18px] rounded-full bg-ink"></span>Design</button></div>
+      <button type="button" id="clear" aria-label="Clear filter" class="absolute right-0 top-1 hidden"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <div class="line absolute inset-x-0 bottom-0 h-px bg-muted"></div>
+    </div>
+
+    <section>
+      <div class="mx-auto w-[calc(100%-40px)] max-w-[1536px] md:w-[calc(100%-80px)]">
+        <div class="flex flex-wrap gap-x-16 gap-y-12 md:gap-y-[72px]">
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/625/1296/976" alt="Alder Street Flat"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Alder Street Flat</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/1008/1296/976" alt="Brickwork Loft"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Brickwork Loft</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/305/1296/976" alt="Birch Balcony Flat"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Birch Balcony Flat</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/949/1296/976" alt="Spiral Gallery"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Spiral Gallery</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/311/1296/976" alt="Oak Window House"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Oak Window House</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/201/1296/976" alt="Tern Desk Studio"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Tern Desk Studio</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/546/1296/976" alt="Cloister Wine Bar"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Cloister Wine Bar</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/954/1296/976" alt="Stairwell Clinic"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Stairwell Clinic</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/208/1296/976" alt="Greenhouse Office"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Greenhouse Office</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/153/1296/976" alt="Long Bench Hall"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Long Bench Hall</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/691/1296/976" alt="Linen Bedroom Flat"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Linen Bedroom Flat</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/635/1296/976" alt="Clay Kitchen House"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Clay Kitchen House</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="aspect-[648/488] md:aspect-auto md:h-[488px]" role="img" aria-label="Pine Ridge Cabins"><svg viewBox="0 0 648 488" width="100%" height="100%" fill="none" aria-hidden="true"><polygon points="470,340 620,368 480,438 330,410" fill="#424b9b" fill-opacity="0.32"/><polygon points="170,330 330,410 370,422 210,342" fill="#424b9b" fill-opacity="0.12"/><polygon points="400,195 470,250 310,170 240,115" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="170,330 330,410 330,320 170,240" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="330,410 470,340 470,250 400,195 330,320" fill="#424b9b" fill-opacity="0.18" stroke="#424b9b" stroke-width="1.2"/><polygon points="170,240 330,320 400,195 240,115" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.4"/><path d="M177 244L247 119M185 247L255 122M192 251L262 126M199 255L269 130M206 258L276 133M214 262L284 137M221 265L291 140M228 269L298 144M235 273L305 148M243 276L313 151M250 280L320 155M257 284L327 159M265 287L335 162M272 291L342 166M279 295L349 170M286 298L356 173M294 302L364 177M301 305L371 180M308 309L378 184M315 313L385 188M323 316L393 191" stroke="#424b9b" stroke-width="0.8"/><polygon points="192,310 218,322 218,286 192,274" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="263,376 298,394 298,324 263,306" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="383,298 417,281 417,236 383,253" fill="#e7e7e4" stroke="#424b9b" stroke-width="1"/></svg></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Pine Ridge Cabins</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="aspect-[648/488] md:aspect-auto md:h-[488px]" role="img" aria-label="Gable Field House"><svg viewBox="0 0 648 488" width="100%" height="100%" fill="none" aria-hidden="true"><polygon points="490,390 640,418 490,493 340,465" fill="#424b9b" fill-opacity="0.32"/><polygon points="230,410 340,465 380,477 270,422" fill="#424b9b" fill-opacity="0.12"/><polygon points="415,138 490,250 380,195 305,82" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="230,410 340,465 340,325 230,270" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="340,465 490,390 490,250 415,138 340,325" fill="#424b9b" fill-opacity="0.18" stroke="#424b9b" stroke-width="1.2"/><polygon points="230,270 340,325 415,138 305,82" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.4"/><path d="M235 272L310 85M240 275L315 88M245 278L320 90M250 280L325 92M255 282L330 95M260 285L335 98M265 288L340 100M270 290L345 102M275 292L350 105M280 295L355 108M285 298L360 110M290 300L365 112M295 302L370 115M300 305L375 118M305 308L380 120M310 310L385 122M315 312L390 125M320 315L395 128M325 318L400 130M330 320L405 132M335 322L410 135" stroke="#424b9b" stroke-width="0.8"/><polygon points="245,369 263,378 263,322 245,313" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="294,442 318,454 318,345 294,333" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="397,304 433,286 433,216 397,234" fill="#e7e7e4" stroke="#424b9b" stroke-width="1"/></svg></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Gable Field House</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Design">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/1068/1296/976" alt="Cobalt Café Corner"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Cobalt Café Corner</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Design</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/508/1296/976" alt="Nave Concert Hall"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Nave Concert Hall</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/887/1296/976" alt="Balcony Block"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Balcony Block</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/947/1296/976" alt="Whitewash Villa"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Whitewash Villa</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="aspect-[648/488] md:aspect-auto md:h-[488px]" role="img" aria-label="Lakeside Twin Houses"><svg viewBox="0 0 648 488" width="100%" height="100%" fill="none" aria-hidden="true"><polygon points="300,305 450,333 350,383 200,355" fill="#424b9b" fill-opacity="0.32"/><polygon points="90,300 200,355 240,367 130,312" fill="#424b9b" fill-opacity="0.12"/><polygon points="250,190 300,235 190,180 140,135" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="90,300 200,355 200,285 90,230" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="200,355 300,305 300,235 250,190 200,285" fill="#424b9b" fill-opacity="0.18" stroke="#424b9b" stroke-width="1.2"/><polygon points="90,230 200,285 250,190 140,135" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.4"/><path d="M95 232L145 138M100 235L150 140M105 238L155 142M110 240L160 145M115 242L165 148M120 245L170 150M125 248L175 152M130 250L180 155M135 252L185 158M140 255L190 160M145 258L195 162M150 260L200 165M155 262L205 168M160 265L210 170M165 268L215 172M170 270L220 175M175 272L225 178M180 275L230 180M185 278L235 182M190 280L240 185M195 282L245 188" stroke="#424b9b" stroke-width="0.8"/><polygon points="105,283 123,292 123,264 105,255" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="154,332 178,344 178,289 154,277" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="238,270 262,258 262,222 238,234" fill="#e7e7e4" stroke="#424b9b" stroke-width="1"/><polygon points="530,370 680,398 570,453 420,425" fill="#424b9b" fill-opacity="0.32"/><polygon points="300,365 420,425 460,437 340,377" fill="#424b9b" fill-opacity="0.12"/><polygon points="475,238 530,290 410,230 355,178" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="300,365 420,425 420,345 300,285" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.2"/><polygon points="420,425 530,370 530,290 475,238 420,345" fill="#424b9b" fill-opacity="0.18" stroke="#424b9b" stroke-width="1.2"/><polygon points="300,285 420,345 475,238 355,178" fill="#e7e7e4" stroke="#424b9b" stroke-width="1.4"/><path d="M305 288L360 180M311 290L366 183M316 293L371 186M322 296L377 188M327 299L382 191M333 301L388 194M338 304L393 197M344 307L399 199M349 310L404 202M355 312L410 205M360 315L415 208M365 318L420 210M371 320L426 213M376 323L431 216M382 326L437 218M387 329L442 221M393 331L448 224M398 334L453 227M404 337L459 229M409 340L464 232M415 342L470 235" stroke="#424b9b" stroke-width="0.8"/><polygon points="317,345 336,355 336,323 317,313" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="370,400 396,413 396,351 370,337" fill="#424b9b" fill-opacity="0.55" stroke="#424b9b" stroke-width="1"/><polygon points="462,328 488,315 488,275 462,288" fill="#e7e7e4" stroke="#424b9b" stroke-width="1"/></svg></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Lakeside Twin Houses</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/1060/1296/976" alt="Pour-Over Coffee Bar"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Pour-Over Coffee Bar</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/616/1296/976" alt="Iron Market Hall"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Iron Market Hall</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Interiors">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/378/1296/976" alt="Skyline Lounge"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Skyline Lounge</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Interiors</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/1081/1296/976" alt="Terrace Museum"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Terrace Museum</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/948/1296/976" alt="Tower Grid Offices"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Tower Grid Offices</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Architecture">
+          <a href="#projects" class="block">
+            <div class="duo aspect-[648/488] md:aspect-auto md:h-[488px]"><img loading="lazy" src="https://picsum.photos/id/942/1296/976" alt="Fin Chapel"></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Fin Chapel</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Architecture</p></div>
+          </a>
+        </article>
+        <article class="card reveal w-full md:w-[calc(50%-32px)]" data-cat="Design">
+          <a href="#projects" class="block">
+            <div class="aspect-[648/488] md:aspect-auto md:h-[488px]" role="img" aria-label="Tether Pendant"><svg viewBox="0 0 648 488" width="100%" height="100%" fill="none" aria-hidden="true"><line x1="146" y1="110" x2="502" y2="110" stroke="#424b9b" stroke-width="3"/><rect x="178" y="110" width="14" height="6" stroke="#424b9b" stroke-width="1"/><rect x="316" y="110" width="8" height="5" stroke="#424b9b" stroke-width="1"/><rect x="456" y="110" width="8" height="5" stroke="#424b9b" stroke-width="1"/><g stroke="#424b9b" stroke-width="1"><line x1="185" y1="116" x2="246" y2="330"/><line x1="185" y1="116" x2="318" y2="296"/><line x1="320" y1="115" x2="246" y2="330"/><line x1="320" y1="115" x2="390" y2="342"/><line x1="460" y1="115" x2="318" y2="296"/><line x1="460" y1="115" x2="390" y2="342"/><line x1="226" y1="336" x2="266" y2="336"/><rect x="240" y="330" width="12" height="60"/><rect x="306" y="296" width="24" height="10"/><circle cx="318" cy="340" r="34"/><line x1="296" y1="306" x2="340" y2="306"/><rect x="366" y="342" width="48" height="8"/><path d="M378 350a12 12 0 0 0 24 0"/></g></svg></div>
+            <div class="cap text-center"><h2 class="mt-8 text-[18px] font-normal leading-[27px] text-muted">Tether Pendant</h2><p class="mt-4 text-[14px] leading-[21px] text-muted">Design</p></div>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex justify-center pb-24 pt-12">
+      <a href="#projects" class="inline-flex h-[39px] items-center rounded-[32px] border border-muted px-4 text-[14px] leading-[21px] text-muted transition-[color,border-color,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:border-ink hover:text-ink">Back to categories</a>
+    </div>
+
+    <div class="mx-auto w-[calc(100%-40px)] max-w-[1856px] md:w-[calc(100%-80px)]">
+      <div class="line h-px bg-muted"></div>
+      <h2 class="reveal reveal-h mt-8 text-[18px] font-normal leading-8">The studio</h2>
+    </div>
+    <section id="studio" class="py-16 md:py-32">
+      <div class="mx-auto w-[calc(100%-40px)] max-w-[1536px] md:w-[calc(100%-80px)]">
+        <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-0">
+          <div class="md:w-[40.2%]"><div class="grid aspect-square place-items-center bg-blue"><img class="aspect-square w-[90%] rounded-full object-cover" loading="lazy" src="https://picsum.photos/id/1048/900/900" alt="Looking up between two glass towers"></div></div>
+          <div class="md:w-[49.2%]">
+            <p class="text-[24px] leading-[1.6] md:text-[36px] md:leading-[57.6px]">We are Orsa, a small interior and architecture practice working since 2012. We plan rooms around daylight, honest materials and the way people really live, so every home, office and café we hand over feels calm, personal and made to last.</p>
+            <a href="#contact" class="mt-[52px] inline-block text-[18px] leading-[27px] underline underline-offset-4">Meet the team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto w-[calc(100%-40px)] max-w-[1856px] md:w-[calc(100%-80px)]">
+      <div class="line h-px bg-muted"></div>
+      <div class="mt-8 flex items-baseline gap-2"><h2 class="reveal reveal-h text-[18px] font-normal leading-8">Instagram</h2><a href="#instagram" class="text-[18px] leading-[27px] underline underline-offset-4">@orsa.studio</a></div>
+    </div>
+    <section class="py-8 md:py-16">
+      <div class="mx-auto w-[calc(100%-40px)] max-w-[1856px] md:w-[calc(100%-80px)]">
+        <div class="flex gap-2 md:gap-16"><a href="#instagram" class="block flex-1 transition-opacity duration-300 ease-[cubic-bezier(0.5,0.5,0,1)] hover:opacity-80"><img loading="lazy" class="aspect-square w-full object-cover" src="https://picsum.photos/id/225/440/440" alt="Glass teapot on a kitchen counter"></a><a href="#instagram" class="block flex-1 transition-opacity duration-300 ease-[cubic-bezier(0.5,0.5,0,1)] hover:opacity-80"><img loading="lazy" class="aspect-square w-full object-cover" src="https://picsum.photos/id/936/440/440" alt="Curved concrete roof edge"></a><a href="#instagram" class="block flex-1 transition-opacity duration-300 ease-[cubic-bezier(0.5,0.5,0,1)] hover:opacity-80"><img loading="lazy" class="aspect-square w-full object-cover" src="https://picsum.photos/id/1031/440/440" alt="Glass tower seen from below"></a><a href="#instagram" class="block flex-1 transition-opacity duration-300 ease-[cubic-bezier(0.5,0.5,0,1)] hover:opacity-80"><img loading="lazy" class="aspect-square w-full object-cover" src="https://picsum.photos/id/164/440/440" alt="Canal houses in the sun"></a><a href="#instagram" class="block flex-1 transition-opacity duration-300 ease-[cubic-bezier(0.5,0.5,0,1)] hover:opacity-80"><img loading="lazy" class="aspect-square w-full object-cover" src="https://picsum.photos/id/939/440/440" alt="Wedge-shaped corner building"></a></div>
+      </div>
+    </section>
+
+    <section id="contact" class="relative overflow-hidden border-b border-blue-soft bg-blue px-5 pb-24 pt-24 text-background md:px-10 md:pb-[120px] md:pt-40">
+      <div class="absolute inset-y-0 right-0 flex w-2/3"><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div><div class="flex-1 border-l border-blue-soft"></div></div>
+      <div class="relative mx-auto max-w-[920px] text-center">
+        <h2 class="cta-title reveal reveal-h text-[28px] font-normal leading-[36px] md:text-[48px] md:leading-[57.6px]">Planning a new home, office or café? Tell us about the space and we will sketch the first ideas with you.</h2>
+        <a href="#contact" class="mt-12 inline-block text-[18px] leading-[27px] underline underline-offset-4 md:mt-[72px]">Send us your brief</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-blue pb-8 pt-8 text-background">
+    <div class="mx-5 md:mx-10 text-background"><svg viewBox="0 0 1360 370" class="block h-auto w-full" aria-hidden="true"><text x="-19.5" y="360.5" fill="currentColor" font-family="Poppins, sans-serif" font-weight="600" font-size="623.6">orsa</text></svg></div>
+    <div class="mx-auto w-[calc(100%-40px)] max-w-[1856px] md:w-[calc(100%-80px)]">
+      <div class="relative mt-12 grid grid-cols-1 gap-6 md:mt-[86px] md:grid-cols-2 md:gap-0">
+        <div class="flex items-start gap-4">
+          <svg viewBox="0 0 44 40" class="h-10 w-11 shrink-0" fill="none" stroke="#e7e7e4" stroke-width="1.5" role="img" aria-label="House line drawing"><path d="M3 19 22 4l19 15"/><path d="M8 15v22h28V15"/><path d="M18 37V26h8v11"/><path d="M29 9V4h4v8"/></svg>
+          <p class="text-[18px] leading-[27px]"><span class="block">Fennel Court 14/3</span><span class="block">00-412 Westbrook</span></p>
+        </div>
+        <div class="md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2">
+          <div class="flex justify-start gap-12 md:justify-center">
+            <a href="#pinterest" class="text-[12px] leading-[18px] uppercase tracking-[1.6px] transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Pinterest</a>
+            <a href="#instagram" class="text-[12px] leading-[18px] uppercase tracking-[1.6px] transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Instagram</a>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap">
+            <a href="#privacy" class="underline transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Privacy policy</a>
+            <a href="#terms" class="underline transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Terms of use</a>
+            <span class="whitespace-nowrap"><span>type —</span> <a href="https://fonts.google.com/specimen/Poppins" class="underline transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Poppins</a></span>
+            <span class="whitespace-nowrap"><span>photos —</span> <a href="https://unsplash.com" class="underline transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">Unsplash</a></span>
+          </div>
+        </div>
+        <div class="md:text-right">
+          <a href="mailto:hello@orsa.studio" class="block text-[18px] leading-[27px] transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">hello@orsa.studio</a>
+          <a href="tel:+00123456789" class="block text-[18px] leading-[27px] transition-[color,opacity,transform] duration-[600ms] ease-[cubic-bezier(0.5,0.5,0,1)] hover:text-white">+00 123 456 789</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // scroll reveals + divider lines
+  function watch(sel, margin) {
+    var els = document.querySelectorAll(sel);
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: margin });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  watch(".reveal:not(.reveal-h)", "0px 0px -5% 0px");
+  watch(".reveal-h", "0px 0px -20% 0px");
+  watch(".line", "0px 0px -5% 0px");
+  // menu
+  var menu = document.getElementById("menu");
+  function setMenu(open) { menu.classList.toggle("open", open); }
+  document.getElementById("menu-open").addEventListener("click", function () { setMenu(true); });
+  document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+  menu.querySelectorAll("[data-close]").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  // floating wordmark
+  var slider = document.getElementById("slider"), logo = document.getElementById("float-logo");
+  function onScroll() { logo.classList.toggle("show", window.scrollY >= slider.offsetTop); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // slider
+  var slides = document.querySelectorAll("[data-slide]"), dots = document.querySelectorAll("[data-go]"), cur = 0, timer = null;
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); s.classList.toggle("pointer-events-none", k !== cur); });
+    dots.forEach(function (d, k) { d.classList.toggle("text-ink", k === cur); d.classList.toggle("text-muted", k !== cur); });
+    restart();
+  }
+  function restart() { if (reduce) return; clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 5000); }
+  document.querySelectorAll("[data-step]").forEach(function (b) { b.addEventListener("click", function () { go(cur + Number(b.dataset.step)); }); });
+  dots.forEach(function (d) { d.addEventListener("click", function () { go(Number(d.dataset.go)); }); });
+  restart();
+  // category filter
+  var active = null, clear = document.getElementById("clear");
+  function filter(cat) {
+    active = cat;
+    document.querySelectorAll(".tab").forEach(function (t) {
+      var on = t.dataset.filter === cat;
+      t.classList.toggle("text-ink", on); t.classList.toggle("text-muted", !on);
+      t.querySelector(".dot").classList.toggle("hidden", !on);
+    });
+    document.querySelectorAll(".card").forEach(function (c) { c.style.display = !cat || c.dataset.cat === cat ? "" : "none"; });
+    clear.classList.toggle("hidden", !cat);
+  }
+  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { filter(active === t.dataset.filter ? null : t.dataset.filter); }); });
+  clear.addEventListener("click", function () { filter(null); });
+})();
+</script>
+<script>const I18N = { zh: {
+ "Orsa — Interior & Architecture Studio": "Orsa — 室内与建筑设计工作室",
+ "Orsa home": "Orsa 首页",
+ "Language": "语言",
+ "SPATIAL": "空间",
+ "DESIGN": "设计",
+ "Open menu": "打开菜单",
+ "Close menu": "关闭菜单",
+ "Home": "首页",
+ "Projects": "项目",
+ "Studio": "工作室",
+ "Contact": "联系",
+ "Keep scrolling": "继续向下",
+ "Interior Design": "室内设计",
+ "Previous project": "上一个项目",
+ "Next project": "下一个项目",
+ "Show project 1": "显示第 1 个项目",
+ "Show project 2": "显示第 2 个项目",
+ "Show project 3": "显示第 3 个项目",
+ "Show project 4": "显示第 4 个项目",
+ "Project categories": "项目分类",
+ "Interiors": "室内",
+ "Architecture": "建筑",
+ "Design": "设计",
+ "Clear filter": "清除筛选",
+ "Alder Street Flat": "桤木街公寓",
+ "Brickwork Loft": "红砖阁楼",
+ "Birch Balcony Flat": "白桦阳台公寓",
+ "Spiral Gallery": "螺旋画廊",
+ "Oak Window House": "橡木窗住宅",
+ "Tern Desk Studio": "燕鸥书桌工作室",
+ "Cloister Wine Bar": "回廊酒吧",
+ "Stairwell Clinic": "楼梯井诊所",
+ "Greenhouse Office": "温室办公室",
+ "Long Bench Hall": "长椅大厅",
+ "Linen Bedroom Flat": "亚麻卧室公寓",
+ "Clay Kitchen House": "陶土厨房住宅",
+ "Pine Ridge Cabins": "松岭小屋",
+ "Gable Field House": "山墙田野住宅",
+ "Cobalt Café Corner": "钴蓝咖啡角",
+ "Nave Concert Hall": "中殿音乐厅",
+ "Balcony Block": "阳台公寓楼",
+ "Whitewash Villa": "白墙别墅",
+ "Lakeside Twin Houses": "湖畔双子屋",
+ "Pour-Over Coffee Bar": "手冲咖啡吧",
+ "Iron Market Hall": "铁顶市场大厅",
+ "Skyline Lounge": "天际休息厅",
+ "Terrace Museum": "阶梯博物馆",
+ "Tower Grid Offices": "网格塔办公楼",
+ "Fin Chapel": "鳍形礼拜堂",
+ "Tether Pendant": "系绳吊灯",
+ "Back to categories": "回到分类",
+ "The studio": "工作室",
+ "We are Orsa, a small interior and architecture practice working since 2012. We plan rooms around daylight, honest materials and the way people really live, so every home, office and café we hand over feels calm, personal and made to last.": "我们是 Orsa，一家自 2012 年起执业的小型室内与建筑设计工作室。我们围绕日光、真实的材料和人们真正的生活方式来规划房间，让交付的每一个住宅、办公室和咖啡馆都安静、贴身、经久耐用。",
+ "Meet the team": "认识团队",
+ "Looking up between two glass towers": "从两座玻璃大楼之间仰望",
+ "Glass teapot on a kitchen counter": "厨房台面上的玻璃茶壶",
+ "Curved concrete roof edge": "弧形的混凝土屋檐",
+ "Glass tower seen from below": "仰望玻璃塔楼",
+ "Canal houses in the sun": "阳光下的运河房屋",
+ "Wedge-shaped corner building": "楔形转角建筑",
+ "Planning a new home, office or café? Tell us about the space and we will sketch the first ideas with you.": "正在筹划新家、办公室或咖啡馆？跟我们聊聊这个空间，第一版构想我们陪你一起画。",
+ "Send us your brief": "发来你的需求",
+ "House line drawing": "房屋线稿",
+ "Fennel Court 14/3": "芬内尔庭院 14/3 号",
+ "00-412 Westbrook": "00-412 韦斯特布鲁克",
+ "Privacy policy": "隐私政策",
+ "Terms of use": "使用条款",
+ "type —": "字体 —",
+ "photos —": "照片 —"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

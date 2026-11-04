@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perigee — Velara on Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #000000; color: #ffffff; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  .serif-thin { font-family: "Instrument Serif", "Noto Sans SC", serif; font-weight: 100; }
+  html[lang="zh-CN"] .serif-thin { font-weight: 300; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .h-display { line-height: 1.1; }
+  html[lang="zh-CN"] .font-mono { font-family: "Noto Sans SC", sans-serif; }
+  html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-style: normal; font-weight: 400; }
+
+  /* marquee */
+  .marquee { display: flex; width: max-content; animation: marquee 20s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* corona hero */
+  .stars { position: absolute; inset: 0; background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #ffffff 50%, transparent 52%),
+    radial-gradient(1px 1px at 48% 11%, #ffffff 50%, transparent 52%),
+    radial-gradient(2px 2px at 73% 31%, #ffffff 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 58%, #ffffff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 31% 64%, #ffffff 50%, transparent 52%),
+    radial-gradient(1px 1px at 62% 72%, #ffffff 50%, transparent 52%),
+    radial-gradient(2px 2px at 8% 86%, #a1fea0 50%, transparent 52%);
+    background-size: 420px 300px; opacity: .9; }
+  .corona { position: absolute; left: 50%; top: 64px; width: 350px; height: 290px; margin-left: -175px; border-radius: 50%; background: #000000;
+    box-shadow: 14px -12px 34px 4px rgba(161,254,160,.9), 6px -5px 8px 1px #d9ffd8, -4px 6px 30px 0 rgba(161,254,160,.25); }
+  @media (min-width: 768px) { .corona { top: -26px; width: 1134px; height: 1134px; margin-left: -567px; } }
+  .cloud-row { position: absolute; left: -20px; right: -20px; bottom: 16px; display: flex; align-items: flex-end; }
+  .cloud-row > span { flex: 1 0 0; margin: 0 -12px; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
+  .cloud { position: absolute; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
+  .play-ring { position: absolute; inset: -12px; border-radius: 50%; border: 2px dashed #ffffff; animation: spin 10s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* giant news */
+  .giant-news { font-family: "Instrument Serif", "Noto Sans SC", serif; font-style: italic; font-weight: 100; font-size: 560px; line-height: .77; letter-spacing: -.04em;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (max-width: 767px) { .giant-news { font-size: 150px; } }
+
+  /* investor focus cycle */
+  .focus { filter: blur(6px); animation: focus 9s linear infinite; }
+  .focus:hover { animation-play-state: paused; filter: blur(0); }
+  @keyframes focus { 0%, 22% { filter: blur(0); } 32%, 100% { filter: blur(6px); } }
+
+  /* blob + burst */
+  .blob { background: #a1fea0; border-radius: 52% 48% 47% 53% / 55% 45% 55% 45%; }
+  .burst { position: absolute; top: 10px; right: -96px; width: 230px; height: 230px; border-radius: 50%; background: #a1fea0; }
+  @media (min-width: 768px) { .burst { top: 0; right: -367px; width: 740px; height: 740px; } }
+
+  /* hero enter (motion equivalent) */
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .6s cubic-bezier(0, 0, .2, 1) both; }
+
+  [data-lang][aria-pressed="true"] { background: #ffffff; color: #000000; }
+  .rail { scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: reduce) { .marquee, .play-ring, .focus, .rise { animation: none !important; } .rise { opacity: 1; transform: none; } .focus { filter: blur(0); } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,Noto Sans SC,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1\/2{left:50%}.right-0{right:0}.top-0{top:0}.top-1\/2{top:50%}.z-10{z-index:10}.z-50{z-index:50}.order-3{order:3}.order-4{order:4}.col-span-2{grid-column:span 2/span 2}.mx-12{margin-left:3rem;margin-right:3rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.ml-2{margin-left:.5rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-\[15px\]{margin-top:15px}.mt-\[70px\]{margin-top:70px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16/9}.size-2{width:.5rem;height:.5rem}.size-8{width:2rem;height:2rem}.size-\[120px\]{width:120px;height:120px}.h-10{height:2.5rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-\[116px\]{height:116px}.h-\[152px\]{height:152px}.h-\[160px\]{height:160px}.h-\[166px\]{height:166px}.h-\[240px\]{height:240px}.h-\[249px\]{height:249px}.h-\[273px\]{height:273px}.h-\[40px\]{height:40px}.h-\[41px\]{height:41px}.h-\[50px\]{height:50px}.h-\[520px\]{height:520px}.h-\[540px\]{height:540px}.h-\[618px\]{height:618px}.h-\[64px\]{height:64px}.h-\[70px\]{height:70px}.h-\[71px\]{height:71px}.h-full{height:100%}.h-px{height:1px}.min-h-screen{min-height:100vh}.w-\[44px\]{width:44px}.w-\[84px\]{width:84px}.w-auto{width:auto}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-\[1400px\]{max-width:1400px}.max-w-\[447px\]{max-width:447px}.max-w-\[448px\]{max-width:448px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.gap-8{gap:2rem}.gap-\[10px\]{gap:10px}.gap-\[2px\]{gap:2px}.gap-px{gap:1px}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[100px\]{border-radius:100px}.rounded-\[25px\]{border-radius:25px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-t-\[3px\]{border-top-width:3px}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(161 254 160/var(--tw-bg-opacity,1))}.bg-background,.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-10{padding:2.5rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-\[2px\]{padding:2px}.p-\[36px\]{padding:36px}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[18px\]{padding-left:18px;padding-right:18px}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:.5rem}.pb-\[72px\]{padding-bottom:72px}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-\[88px\]{padding-top:88px}.text-center{text-align:center}.font-display{font-family:Barlow Condensed,ZCOOL QingKe HuangYou,Noto Sans SC,sans-serif}.font-mono{font-family:IBM Plex Mono,Noto Sans SC,monospace}.font-serif{font-family:Instrument Serif,Noto Sans SC,serif}.text-\[12px\]{font-size:12px}.text-\[16px\]{font-size:16px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.text-\[32px\]{font-size:32px}.text-\[40px\]{font-size:40px}.text-\[44\.8px\]{font-size:44.8px}.text-\[46px\]{font-size:46px}.text-\[48px\]{font-size:48px}.text-\[64px\]{font-size:64px}.text-\[72px\]{font-size:72px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-thin{font-weight:100}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.italic{font-style:italic}.not-italic{font-style:normal}.leading-\[0\.83\]{line-height:.83}.leading-\[0\.8\]{line-height:.8}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.125\]{line-height:1.125}.leading-\[1\.16\]{line-height:1.16}.leading-\[1\.2\]{line-height:1.2}.leading-\[18\.75px\]{line-height:18.75px}.leading-\[19\.2px\]{line-height:19.2px}.leading-\[19px\]{line-height:19px}.leading-\[25px\]{line-height:25px}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[-0\.06em\]{letter-spacing:-.06em}.tracking-\[0\.13em\]{letter-spacing:.13em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-accent{--tw-text-opacity:1;color:rgb(161 254 160/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-foreground,.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.opacity-70{opacity:.7}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.hover\:bg-accent:hover{--tw-bg-opacity:1;background-color:rgb(161 254 160/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-black:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:opacity-70:hover{opacity:.7}.hover\:opacity-80:hover{opacity:.8}.hover\:outline:hover{outline-style:solid}.hover\:outline-1:hover{outline-width:1px}.hover\:outline-black:hover{outline-color:#000}@media (min-width:768px){.md\:absolute{position:absolute}.md\:left-1\/2{left:50%}.md\:order-none{order:0}.md\:col-span-7{grid-column:span 7/span 7}.md\:mt-10{margin-top:2.5rem}.md\:mt-12{margin-top:3rem}.md\:mt-\[108px\]{margin-top:108px}.md\:mt-\[92px\]{margin-top:92px}.md\:block{display:block}.md\:flex{display:flex}.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:size-14{width:3.5rem;height:3.5rem}.md\:size-\[173px\]{width:173px;height:173px}.md\:h-\[144px\]{height:144px}.md\:h-\[200px\]{height:200px}.md\:h-\[256px\]{height:256px}.md\:h-\[320px\]{height:320px}.md\:h-\[41px\]{height:41px}.md\:h-\[432px\]{height:432px}.md\:h-\[460px\]{height:460px}.md\:h-\[620px\]{height:620px}.md\:h-\[640px\]{height:640px}.md\:h-\[65px\]{height:65px}.md\:h-\[720px\]{height:720px}.md\:h-\[72px\]{height:72px}.md\:h-\[84px\]{height:84px}.md\:h-\[900px\]{height:900px}.md\:w-\[380px\]{width:380px}.md\:w-\[660px\]{width:660px}.md\:w-\[96px\]{width:96px}.md\:w-auto{width:auto}.md\:-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-9{grid-template-columns:repeat(9,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}.md\:items-end{align-items:flex-end}.md\:items-center{align-items:center}.md\:gap-4{gap:1rem}.md\:overflow-x-auto{overflow-x:auto}.md\:p-12{padding:3rem}.md\:p-8{padding:2rem}.md\:p-\[185px\]{padding:185px}.md\:px-0{padding-left:0;padding-right:0}.md\:px-9{padding-left:2.25rem;padding-right:2.25rem}.md\:px-\[52px\]{padding-left:52px;padding-right:52px}.md\:py-\[120px\]{padding-top:120px;padding-bottom:120px}.md\:py-\[60px\]{padding-top:60px;padding-bottom:60px}.md\:pb-10{padding-bottom:2.5rem}.md\:pr-\[140px\]{padding-right:140px}.md\:pt-10{padding-top:2.5rem}.md\:pt-12{padding-top:3rem}.md\:pt-16{padding-top:4rem}.md\:pt-32{padding-top:8rem}.md\:pt-\[150px\]{padding-top:150px}.md\:text-left{text-align:left}.md\:text-\[120px\]{font-size:120px}.md\:text-\[12px\]{font-size:12px}.md\:text-\[16px\]{font-size:16px}.md\:text-\[182px\]{font-size:182px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[24px\]{font-size:24px}.md\:text-\[32px\]{font-size:32px}.md\:text-\[44px\]{font-size:44px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[80px\]{font-size:80px}.md\:text-\[88px\]{font-size:88px}.md\:text-\[96px\]{font-size:96px}.md\:leading-\[25px\]{line-height:25px}}</style>
+</head>
+<body class="min-h-screen bg-background font-display text-foreground">
+<main class="relative min-h-screen bg-background text-foreground font-display">
+
+<!-- Nav -->
+<nav id="nav" class="fixed inset-x-0 top-0 z-50 flex h-[71px] md:h-[65px] items-center justify-between px-5 md:px-9 transition-colors duration-300">
+  <div class="hidden md:flex items-center gap-7 text-[12px] font-medium uppercase tracking-[0.13em] text-white">
+    <a href="#" class="flex items-center gap-1 hover:opacity-70 transition-opacity duration-200">About <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a href="#" class="flex items-center gap-1 hover:opacity-70 transition-opacity duration-200">Builders <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a href="#" class="hover:opacity-70 transition-opacity duration-200">Careers</a>
+    <a href="#" class="hover:opacity-70 transition-opacity duration-200">Ecosystem</a>
+  </div>
+  <a href="#" aria-label="Perigee home" class="md:absolute md:left-1/2 md:-translate-x-1/2 text-white">
+    <svg class="h-5 w-auto" viewBox="0 0 660 100" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="miter"><g transform="skewX(-12) translate(22 0)"><path d="M11 100V11h32a22 22 0 0 1 0 44H11"/><path transform="translate(90 0)" d="M62 11H11v89h51M11 55h41"/><path transform="translate(180 0)" d="M11 100V11h32a22 22 0 0 1 0 44H11M40 55l24 45"/><path transform="translate(270 0)" d="M35 11v89"/><path transform="translate(340 0)" d="M62 11H11v89h51V58H40"/><path transform="translate(430 0)" d="M62 11H11v89h51M11 55h41"/><path transform="translate(520 0)" d="M62 11H11v89h51M11 55h41"/></g></svg>
+  </a>
+  <div class="flex items-center gap-4">
+    <div class="hidden md:flex items-center gap-[10px] text-white">
+      <a href="#" aria-label="Instagram" class="hover:opacity-70 transition-opacity duration-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+      <a href="#" aria-label="YouTube" class="hover:opacity-70 transition-opacity duration-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+      <a href="#" aria-label="Discord" class="hover:opacity-70 transition-opacity duration-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+      <a href="#" aria-label="X" class="hover:opacity-70 transition-opacity duration-200"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+    </div>
+    <div role="group" aria-label="Language" class="flex h-8 items-center rounded-[100px] border border-white p-[2px]">
+      <button type="button" data-lang="en" class="h-full rounded-[100px] px-3 font-display text-[12px] font-medium uppercase tracking-[0.13em] text-white transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" class="h-full rounded-[100px] px-3 font-display text-[12px] font-medium uppercase tracking-[0.13em] text-white transition-colors duration-300">中文</button>
+    </div>
+    <a href="#" class="hidden md:inline-flex h-[41px] items-center justify-center rounded-[100px] bg-white px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-accent">Start building</a>
+    <button type="button" aria-label="Open menu" class="md:hidden text-white"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="relative flex h-[618px] md:h-[900px] items-start overflow-hidden bg-black pt-[88px] md:pt-32">
+  <div class="stars"></div>
+  <div class="corona"></div>
+  <div class="cloud hidden md:block" style="left:-120px;bottom:-140px;width:520px;height:360px"></div>
+  <div class="cloud hidden md:block" style="left:220px;bottom:-60px;width:260px;height:190px"></div>
+  <div class="cloud hidden md:block" style="left:60px;bottom:-30px;width:200px;height:120px"></div>
+  <div class="cloud hidden md:block" style="right:-120px;bottom:-140px;width:520px;height:360px"></div>
+  <div class="cloud hidden md:block" style="right:220px;bottom:-60px;width:260px;height:190px"></div>
+  <div class="cloud hidden md:block" style="right:60px;bottom:-30px;width:200px;height:120px"></div>
+  <div class="cloud-row md:hidden"><span style="height:110px"></span><span style="height:70px"></span><span style="height:40px"></span><span style="height:70px"></span><span style="height:110px"></span></div>
+  <div class="absolute inset-x-0 bottom-0 h-10 bg-accent border-t-[3px] border-black"></div>
+  <div class="relative z-10 mx-auto w-full max-w-[1400px] px-5 md:px-9 text-center">
+    <div class="rise font-mono text-[12px] md:text-[18px] uppercase tracking-[0.2em] text-white">Perigee is</div>
+    <h1 class="h-display mt-4 font-serif font-thin text-[44.8px] md:text-[88px] leading-none">
+      <span class="rise block font-display text-[72px] md:text-[182px] font-bold leading-[0.8] tracking-[-0.03em] uppercase" style="animation-delay:.08s">Velara</span>
+      <span class="serif-thin rise block text-[64px] md:text-[120px] leading-[0.8] tracking-[-0.04em] uppercase" style="animation-delay:.16s">on</span>
+      <span class="rise block font-display text-[72px] md:text-[182px] font-bold leading-[0.8] tracking-[-0.03em] uppercase" style="animation-delay:.24s">Meridian</span>
+    </h1>
+    <div class="rise mt-7 font-mono text-[12px] md:text-[18px] uppercase tracking-[0.2em] text-white" style="animation-delay:.32s">Meridian's first VVM L2</div>
+    <div class="rise mt-7 flex w-full flex-col items-stretch justify-center gap-4 md:flex-row md:items-center md:gap-4" style="animation-delay:.4s">
+      <a href="#" class="inline-flex h-[50px] md:h-[41px] items-center justify-center gap-1 rounded-[100px] bg-white px-[18px] text-[16px] md:text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-accent">Bridge to Perigee <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <a href="#" class="inline-flex h-[50px] md:h-[41px] items-center justify-center rounded-[100px] bg-accent px-[18px] text-[16px] md:text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-white">Build on Perigee</a>
+    </div>
+  </div>
+</header>
+
+<!-- Marquee 1 -->
+<section class="flex h-[70px] md:h-[84px] items-center overflow-hidden bg-white text-black">
+  <div class="marquee">
+    <div class="flex shrink-0 items-center" data-track></div>
+    <div class="flex shrink-0 items-center" data-track aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- Video -->
+<section class="bg-black py-6">
+  <div class="relative aspect-video w-full overflow-hidden">
+    <video id="film" autoplay loop muted playsinline class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/20055/20055-720.mp4" poster="https://assets.mixkit.co/videos/20055/20055-thumb-720-0.jpg"></video>
+    <button type="button" id="playBtn" aria-label="Play film" class="absolute left-1/2 top-1/2 flex size-[120px] md:size-[173px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-white hover:opacity-70 transition-opacity duration-200">
+      <span class="play-ring"></span>
+      <svg class="size-8 md:size-14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Marquee 2 -->
+<section class="flex h-[70px] md:h-[84px] items-center overflow-hidden bg-white text-black">
+  <div class="marquee">
+    <div class="flex shrink-0 items-center" data-track></div>
+    <div class="flex shrink-0 items-center" data-track aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- Chain bento -->
+<section class="grid grid-cols-1 gap-px bg-black md:grid-cols-2">
+  <div class="flex flex-col bg-accent px-5 py-10 text-black md:h-[720px] md:px-[52px] md:pr-[140px] md:py-[60px]">
+    <div class="text-[12px] md:text-[16px] font-medium uppercase tracking-[0.2em]">Prioritize scale and UX</div>
+    <h2 class="h-display mt-6 md:mt-[92px] text-[48px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Velara's <span class="serif-thin block leading-[0.8] tracking-[-0.04em]">speed</span></h2>
+    <div class="mt-8 md:mt-[108px] font-mono text-[12px] md:text-[16px] uppercase leading-[18.75px] md:leading-[25px]">The highest-throughput, production-proven execution environment in crypto, built for sustained TPS</div>
+    <a href="#" class="mt-6 md:mt-10 inline-flex h-[41px] w-fit items-center justify-center rounded-[100px] bg-black px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] text-white transition-colors duration-300 hover:bg-white hover:text-black">Learn more</a>
+  </div>
+  <svg viewBox="0 0 360 360" class="block h-[273px] w-full bg-white p-[36px] md:h-[720px] md:p-[185px]" role="img" aria-label="Velara"><polygon points="30,70 92,70 198,290 150,290" fill="#a1fea0"/><polygon points="268,70 330,70 210,290 162,290" fill="#a1fea0"/><rect x="150" y="300" width="60" height="30" fill="#000000"/></svg>
+  <svg viewBox="0 0 360 360" class="order-4 md:order-none block h-[273px] w-full bg-white p-[36px] md:h-[720px] md:p-[185px]" fill="none" role="img" aria-label="Meridian"><polygon points="180,20 318,100 318,260 180,340 42,260 42,100" fill="#a1fea0"/><ellipse cx="180" cy="180" rx="60" ry="150" stroke="#000000" stroke-width="4"/><line x1="42" y1="180" x2="318" y2="180" stroke="#000000" stroke-width="4"/></svg>
+  <div class="order-3 md:order-none flex flex-col bg-accent px-5 py-10 text-black md:h-[720px] md:px-[52px] md:pr-[140px] md:py-[60px]">
+    <div class="text-[12px] md:text-[16px] font-medium uppercase tracking-[0.2em]">Build where the users and assets are</div>
+    <h2 class="h-display mt-6 md:mt-[92px] text-[48px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Meridian's <span class="serif-thin block leading-[0.8] tracking-[-0.04em]">liquidity</span></h2>
+    <div class="mt-8 md:mt-[108px] font-mono text-[12px] md:text-[16px] uppercase leading-[18.75px] md:leading-[25px]">Meridian holds $70B in stablecoins, $58B in TVL and the second-largest asset in crypto, MRD, with a market cap of $410B.</div>
+    <a href="#" class="mt-6 md:mt-10 inline-flex h-[41px] w-fit items-center justify-center rounded-[100px] bg-black px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] text-white transition-colors duration-300 hover:bg-white hover:text-black">Learn more</a>
+  </div>
+</section>
+
+<!-- Push -->
+<section class="relative flex items-start md:block h-[249px] md:h-[460px] overflow-hidden bg-white px-5 py-10 text-black md:px-[52px] md:py-[120px]">
+  <h2 class="h-display text-[48px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Push onchain<br><span class="serif-thin tracking-[-0.04em]">with</span> Perigee</h2>
+  <div class="burst"><svg viewBox="0 0 740 740" class="h-full w-full" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"><path d="M250 230 L150 90 M250 230 L330 60 M250 230 L420 170 M250 230 L440 320 M250 230 L300 440 M250 230 L140 400 M250 230 L60 250 M250 230 L420 450"/></svg></div>
+</section>
+
+<!-- Stats -->
+<section class="grid grid-cols-1 gap-px bg-black md:grid-cols-3">
+  <div class="flex flex-col bg-white text-black">
+    <div class="flex h-[166px] md:h-[256px] items-center justify-center px-4 pb-2 pt-6 md:pb-10 md:pt-16"><div class="relative flex h-[152px] w-full max-w-[447px] items-center justify-center"><svg class="absolute inset-0 h-full w-full" viewBox="0 0 447 152" fill="none" stroke="#000000" stroke-width="1"><path d="M70 2C18 38 18 114 70 150"/><path d="M377 2c52 36 52 112 0 148"/></svg><span class="serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">Defi</span></div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-6 md:pt-12 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">$480B+</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Assets on Meridian</div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-4 md:pt-10 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">$0.0003</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Est. transaction fee</div></div>
+  </div>
+  <div class="flex flex-col bg-white text-black">
+    <div class="flex h-[166px] md:h-[256px] items-center justify-center px-4 pb-2 pt-6 md:pb-10 md:pt-16"><div class="relative flex h-[152px] w-full max-w-[447px] items-center justify-center"><svg class="absolute inset-0 h-full w-full" viewBox="0 0 447 152" fill="none" stroke="#000000" stroke-width="1"><path d="M70 2C18 38 18 114 70 150"/><path d="M377 2c52 36 52 112 0 148"/></svg><span class="serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">Gaming</span></div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-6 md:pt-12 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">Onchain frameworks</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Spin up on-chain games in days</div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-4 md:pt-10 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">Next-gen 2D engines</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Optimize for game quality and time to market</div></div>
+  </div>
+  <div class="flex flex-col bg-white text-black">
+    <div class="flex h-[166px] md:h-[256px] items-center justify-center px-4 pb-2 pt-6 md:pb-10 md:pt-16"><div class="relative flex h-[152px] w-full max-w-[447px] items-center justify-center"><svg class="absolute inset-0 h-full w-full" viewBox="0 0 447 152" fill="none" stroke="#000000" stroke-width="1"><path d="M70 2C18 38 18 114 70 150"/><path d="M377 2c52 36 52 112 0 148"/></svg><span class="serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">Consumer</span></div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-6 md:pt-12 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">420K+</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Active Meridian addresses</div></div>
+    <div class="h-[160px] md:h-[200px] px-4 pt-4 md:pt-10 text-center"><h3 class="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">Existing identity layer</h3><div class="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">Compatible with all ecosystems</div></div>
+  </div>
+</section>
+
+<!-- Build -->
+<section class="grid grid-cols-1 gap-4 bg-white px-5 py-6 text-black md:grid-cols-2 md:px-[52px]">
+  <div class="flex flex-col items-center justify-center text-center md:items-start md:text-left">
+    <div role="heading" aria-level="2" class="h-display text-[64px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Build<span class="serif-thin block leading-[0.8] tracking-[-0.04em]">on</span>Perigee</div>
+    <a href="#" class="mt-6 md:mt-10 inline-flex h-[70px] w-full md:w-auto items-center justify-center rounded-[100px] bg-accent px-10 text-[16px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-white hover:outline hover:outline-1 hover:outline-black">Resources</a>
+  </div>
+  <div class="flex items-center justify-center">
+    <div class="blob flex h-[520px] w-full md:h-[620px] md:w-[660px] items-center justify-center p-10"><div class="max-w-[448px] text-center font-mono text-[12px] md:text-[16px] uppercase leading-[18.75px] md:leading-[25px]">Perigee Network, a Meridian VVM L2, combines the best of Meridian and Velara. It's where the fastest execution environment meets the deepest liquidity.</div></div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="bg-black px-5 pb-[72px] pt-[88px] text-white md:px-9 md:pt-[150px]">
+  <div class="mx-auto max-w-[1400px]">
+    <div class="relative h-[116px] md:h-[432px] overflow-hidden text-center">
+      <div class="giant-news select-none">News</div>
+      <a href="#" class="absolute bottom-0 right-0 hidden md:inline-flex h-[41px] items-center justify-center rounded-[100px] bg-white px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-accent">See all</a>
+    </div>
+    <div id="rail" class="rail flex flex-col gap-5 pb-2 md:flex-row md:overflow-x-auto"></div>
+    <div class="mt-5 flex justify-center md:hidden"><a href="#" class="inline-flex h-[41px] items-center justify-center rounded-[100px] bg-accent px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-white">See all</a></div>
+  </div>
+</section>
+
+<!-- Investors -->
+<section class="bg-white py-6 text-black">
+  <h2 class="text-center font-mono text-[16px] uppercase tracking-[0.2em] leading-[25px]">Backed by<span class="h-display mt-2 block font-display text-[40px] md:text-[80px] font-bold leading-[0.8] tracking-[-0.02em]">Great investors<br>&amp; angels</span></h2>
+  <svg class="mx-auto mt-4 block" viewBox="0 0 46 34" width="46" height="34" fill="#000000"><rect x="0" y="0" width="8" height="8"/><rect x="16" y="0" width="8" height="8"/><rect x="32" y="0" width="8" height="8"/><rect x="8" y="8" width="8" height="8"/><rect x="24" y="8" width="8" height="8"/><rect x="0" y="16" width="8" height="8"/><rect x="16" y="16" width="8" height="8"/><rect x="32" y="16" width="8" height="8"/><rect x="8" y="26" width="8" height="8"/><rect x="24" y="26" width="8" height="8"/></svg>
+  <div id="investors" class="mt-[70px] grid grid-cols-1 gap-6 px-5 md:grid-cols-3 md:px-0"></div>
+</section>
+
+<!-- CTA -->
+<section class="flex h-[540px] md:h-[640px] flex-col items-center justify-center bg-black px-5 text-center text-white">
+  <div class="font-mono text-[16px] uppercase tracking-[0.2em] leading-[25px]">Perigee everything</div>
+  <h2 class="h-display mt-4 text-[64px] md:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">Join the</h2>
+  <div class="my-6 flex items-center justify-center gap-0 text-accent" role="img" aria-label="Perigee" id="letters"></div>
+  <div class="h-display text-[64px] md:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">Community</div>
+  <div class="mt-14 flex items-center justify-center gap-8 text-accent">
+    <a href="#" aria-label="X" class="hover:opacity-70 transition-opacity duration-200"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+    <a href="#" aria-label="Discord" class="hover:opacity-70 transition-opacity duration-200"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-accent p-5 text-black md:p-12">
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-9">
+    <div class="flex flex-col gap-[2px] text-[12px] font-bold uppercase tracking-[0.13em] leading-[19px]">
+      <a href="#" class="hover:opacity-70 transition-opacity duration-200">Blog</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Contact</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Terms</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Privacy policy</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Cookie policy</a>
+    </div>
+    <div class="flex flex-col gap-[2px] text-[12px] font-bold uppercase tracking-[0.13em] leading-[19px]">
+      <a href="#" class="hover:opacity-70 transition-opacity duration-200">Why Perigee?</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Careers</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Onchain data</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Developer docs</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Brand kit</a><a href="#" class="hover:opacity-70 transition-opacity duration-200">Hackathon</a>
+    </div>
+    <div class="col-span-2 md:col-span-7 flex flex-col items-start md:items-end gap-4">
+      <div class="text-[24px] md:text-[32px] font-bold leading-none tracking-[-0.03em] uppercase">Velara <span class="serif-thin normal-case tracking-[-0.03em]">( on )</span> Meridian</div>
+      <div class="flex items-center gap-4">
+        <a href="#" aria-label="Instagram" class="hover:opacity-70 transition-opacity duration-200"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        <a href="#" aria-label="YouTube" class="hover:opacity-70 transition-opacity duration-200"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        <a href="#" aria-label="Discord" class="hover:opacity-70 transition-opacity duration-200"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+        <a href="#" aria-label="X" class="hover:opacity-70 transition-opacity duration-200"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+      </div>
+      <div class="font-mono text-[12px] uppercase">© 2026 Perigee Labs</div>
+    </div>
+  </div>
+  <svg class="mt-10 md:mt-12 block h-[64px] w-full md:h-[144px]" viewBox="0 0 660 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="miter" role="img" aria-label="Perigee"><g transform="skewX(-12) translate(22 0)"><path d="M11 100V11h32a22 22 0 0 1 0 44H11"/><path transform="translate(90 0)" d="M62 11H11v89h51M11 55h41"/><path transform="translate(180 0)" d="M11 100V11h32a22 22 0 0 1 0 44H11M40 55l24 45"/><path transform="translate(270 0)" d="M35 11v89"/><path transform="translate(340 0)" d="M62 11H11v89h51V58H40"/><path transform="translate(430 0)" d="M62 11H11v89h51M11 55h41"/><path transform="translate(520 0)" d="M62 11H11v89h51M11 55h41"/></g></svg>
+</footer>
+
+</main>
+
+<script>
+(function () {
+  // nav background after 80px
+  var nav = document.getElementById("nav");
+  function onScroll() { nav.classList.toggle("bg-black", window.scrollY > 80); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // marquee tracks (same group 3×)
+  var group = '<span class="flex items-center whitespace-nowrap text-[24px] md:text-[44px] font-bold leading-none tracking-[-0.02em] uppercase">Meridian\'s <i class="serif-thin not-italic mx-2 normal-case">fastest</i> Layer 2</span><span class="mx-12 h-px w-[84px] shrink-0 bg-black"></span><span class="flex items-center whitespace-nowrap text-[24px] md:text-[44px] font-bold leading-none tracking-[-0.02em] uppercase">Powered by <i class="serif-thin not-italic ml-2">VVM</i></span><span class="mx-12 h-px w-[84px] shrink-0 bg-black"></span>';
+  document.querySelectorAll("[data-track]").forEach(function (t) { t.innerHTML = group + group + group; });
+
+  // video play / pause
+  var film = document.getElementById("film"), btn = document.getElementById("playBtn");
+  btn.addEventListener("click", function () { if (film.paused) film.play(); else film.pause(); });
+
+  // news rail: 8 curated + 63 generated = 71 cards
+  var ed = "Perigee is Velara on Meridian, the best place for apps. The Everything Perigee newsletter keeps you up to date with the ecosystem.";
+  var call = "Recording and notes from the monthly builder call: upgrades shipped, grants awarded and what comes next.";
+  var items = [
+    ["9.6.2026", "Updated $PRG tokenomics", "PRG is the token of the Perigee network. We are announcing our updated tokenomics."],
+    ["17.7.2025", "Everything Perigee (Ed. 12)", ed],
+    ["1.7.2025", "Everything Perigee (Ed. 11)", ed],
+    ["12.6.2025", "Mainnet upgrade: local fee markets", "Hot accounts no longer price out the rest of the chain. Fees stay flat while one app spikes."],
+    ["28.5.2025", "$1M bug bounty is live", "Perigee Labs and an audit partner open a $1M bounty across the bridge, sequencer and prover."],
+    ["9.5.2025", "Creator program is open", "Grants, co-marketing and office hours for teams shipping consumer apps on Perigee."],
+    ["22.4.2025", "Perigee Labs raises $40M", "A Series A led by Northline and Halcyon to scale the VVM rollup and its bridge."],
+    ["3.4.2025", "Everything Perigee (Ed. 10)", ed]
+  ];
+  for (var n = 9; n >= 1; n--) items.push(["1.3.2025", "Everything Perigee (Ed. " + n + ")", ed]);
+  for (var m = 54; m >= 1; m--) items.push(["1.3.2025", "Community call #" + m, call]);
+  var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  document.getElementById("rail").innerHTML = items.map(function (it, i) {
+    return '<a href="#" class="' + (i > 2 ? 'hidden md:flex' : 'flex') + ' h-[240px] w-full md:h-[320px] md:w-[380px] shrink-0 flex-col justify-between rounded-[25px] border border-black bg-white p-6 md:p-8 text-black transition-opacity duration-200 hover:opacity-80">' +
+      '<div class="flex items-center justify-between font-mono text-[12px] uppercase leading-[19.2px]"><span class="flex items-center gap-2 opacity-70"><svg class="size-2" viewBox="0 0 8 8" fill="#a1fea0"><circle cx="4" cy="4" r="4"/></svg>Announcements</span><span class="opacity-40">' + it[0] + '</span></div>' +
+      '<div><h3 class="serif-thin text-[20px] md:text-[24px] leading-[1.16] tracking-[-0.03em]">' + esc(it[1]) + '</h3><p class="mt-2 font-mono text-[12px] uppercase leading-[19.2px]">' + esc(it[2]) + '</p></div></a>';
+  }).join("");
+
+  // investors
+  var names = ["Northline", "Halcyon", "Tern Capital", "Oriel Ventures", "Basalt", "Quill Labs", "Ada Kerr", "Tomas Reyes", "Lin Okafor"];
+  document.getElementById("investors").innerHTML = names.map(function (nm, i) {
+    return '<div class="relative flex h-[152px] items-center justify-center"><svg class="absolute inset-0 h-full w-full" viewBox="0 0 464 152" fill="none" stroke="#000000" stroke-width="1" preserveAspectRatio="none"><path d="M72 2C18 38 18 114 72 150"/><path d="M392 2c54 36 54 112 0 148"/></svg><span class="focus serif-thin relative text-[46px] leading-none tracking-[-0.01em]" style="animation-delay:' + i + 's">' + nm + '</span></div>';
+  }).join("");
+
+  // CTA letters P E R I G E E
+  var L = { P: "M11 100V11h32a22 22 0 0 1 0 44H11", E: "M62 11H11v89h51M11 55h41", R: "M11 100V11h32a22 22 0 0 1 0 44H11M40 55l24 45", I: "M35 11v89", G: "M62 11H11v89h51V58H40" };
+  document.getElementById("letters").innerHTML = "PERIGEE".split("").map(function (c) {
+    return '<svg class="h-[40px] w-[44px] md:h-[72px] md:w-[96px]" viewBox="0 0 92 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="22" stroke-linejoin="miter"><g transform="skewX(-12) translate(18 0)"><path d="' + L[c] + '"/></g></svg>';
+  }).join("");
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Perigee — Velara on Meridian": "Perigee — Meridian 上的 Velara",
+  "About": "关于",
+  "Builders": "开发者",
+  "Careers": "招聘",
+  "Ecosystem": "生态",
+  "Start building": "开始构建",
+  "Open menu": "打开菜单",
+  "Perigee home": "Perigee 首页",
+  "Perigee is": "Perigee 就是",
+  "on": "搭在",
+  "Meridian's first VVM L2": "Meridian 上第一条 VVM 二层网络",
+  "Bridge to Perigee": "跨链到 Perigee",
+  "Build on Perigee": "在 Perigee 上构建",
+  "Meridian's": "Meridian",
+  "fastest": "最快的",
+  "Layer 2": "二层网络",
+  "Powered by": "由",
+  "VVM": "VVM 驱动",
+  "Play film": "播放影片",
+  "Prioritize scale and UX": "把规模和体验放在第一位",
+  "Velara's": "Velara 的",
+  "speed": "速度",
+  "The highest-throughput, production-proven execution environment in crypto, built for sustained TPS": "加密世界里吞吐量最高、经过生产验证的执行环境，为持续高 TPS 而生",
+  "Learn more": "了解更多",
+  "Build where the users and assets are": "去用户和资产所在的地方构建",
+  "liquidity": "流动性",
+  "Meridian holds $70B in stablecoins, $58B in TVL and the second-largest asset in crypto, MRD, with a market cap of $410B.": "Meridian 上有 700 亿美元稳定币、580 亿美元 TVL，以及市值 4100 亿美元、全加密第二大的资产 MRD。",
+  "Push onchain": "把一切推上链",
+  "with": "就用",
+  "Defi": "Defi",
+  "Gaming": "游戏",
+  "Consumer": "消费应用",
+  "$480B+": "4800 亿美元+",
+  "Assets on Meridian": "Meridian 上的资产",
+  "$0.0003": "0.0003 美元",
+  "Est. transaction fee": "预估单笔手续费",
+  "Onchain frameworks": "链上游戏框架",
+  "Spin up on-chain games in days": "几天内上线一款链游",
+  "Next-gen 2D engines": "新一代 2D 引擎",
+  "Optimize for game quality and time to market": "为游戏品质和上线速度优化",
+  "420K+": "42 万+",
+  "Active Meridian addresses": "Meridian 活跃地址",
+  "Existing identity layer": "现成的身份层",
+  "Compatible with all ecosystems": "兼容所有生态",
+  "Build": "构建",
+  "Resources": "开发资源",
+  "Perigee Network, a Meridian VVM L2, combines the best of Meridian and Velara. It's where the fastest execution environment meets the deepest liquidity.": "Perigee 网络是 Meridian 上的 VVM 二层，集 Meridian 与 Velara 之长：最快的执行环境，遇上最深的流动性。",
+  "News": "新闻",
+  "See all": "查看全部",
+  "Announcements": "公告",
+  "Updated $PRG tokenomics": "$PRG 代币经济更新",
+  "PRG is the token of the Perigee network. We are announcing our updated tokenomics.": "PRG 是 Perigee 网络的代币，我们公布了更新后的代币经济模型。",
+  "Perigee is Velara on Meridian, the best place for apps. The Everything Perigee newsletter keeps you up to date with the ecosystem.": "Perigee 是 Meridian 上的 Velara，最适合做应用的地方。Perigee 周报带你跟上生态的每一步。",
+  "Mainnet upgrade: local fee markets": "主网升级：本地费用市场",
+  "Hot accounts no longer price out the rest of the chain. Fees stay flat while one app spikes.": "热门账户不再挤占整条链，一个应用爆火时其他人的手续费依然平稳。",
+  "$1M bug bounty is live": "100 万美元漏洞赏金上线",
+  "Perigee Labs and an audit partner open a $1M bounty across the bridge, sequencer and prover.": "Perigee Labs 联合审计伙伴，面向跨链桥、排序器和证明器开放 100 万美元赏金。",
+  "Creator program is open": "创作者计划开放申请",
+  "Grants, co-marketing and office hours for teams shipping consumer apps on Perigee.": "为在 Perigee 上做消费应用的团队提供资助、联合推广和答疑时间。",
+  "Perigee Labs raises $40M": "Perigee Labs 完成 4000 万美元融资",
+  "A Series A led by Northline and Halcyon to scale the VVM rollup and its bridge.": "由 Northline 和 Halcyon 领投的 A 轮，用于扩展 VVM Rollup 及其跨链桥。",
+  "Recording and notes from the monthly builder call: upgrades shipped, grants awarded and what comes next.": "每月开发者电话会的录音与纪要：已上线的升级、已发放的资助，以及接下来的计划。",
+  "Backed by": "支持方",
+  "Great investors": "优秀的投资机构",
+  "& angels": "与天使投资人",
+  "Perigee everything": "一切皆 Perigee",
+  "Join the": "加入",
+  "Community": "社区",
+  "Blog": "博客",
+  "Contact": "联系我们",
+  "Terms": "条款",
+  "Privacy policy": "隐私政策",
+  "Cookie policy": "Cookie 政策",
+  "Why Perigee?": "为什么选 Perigee？",
+  "Onchain data": "链上数据",
+  "Developer docs": "开发文档",
+  "Brand kit": "品牌素材",
+  "Hackathon": "黑客松",
+  "( on )": "（搭在）",
+  "© 2026 Perigee Labs": "© 2026 Perigee Labs",
+  "Instagram": "Instagram",
+  "YouTube": "YouTube",
+  "Discord": "Discord",
+  "X": "X",
+  "Language": "语言",
+  "Velara": "Velara",
+  "Meridian": "Meridian",
+  "Perigee": "Perigee"
+} };
+for (var e = 12; e >= 1; e--) I18N.zh["Everything Perigee (Ed. " + e + ")"] = "Perigee 周报（第 " + e + " 期）";
+for (var c = 54; c >= 1; c--) I18N.zh["Community call #" + c] = "社区电话会 #" + c;
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

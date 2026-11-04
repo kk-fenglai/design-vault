@@ -1,0 +1,120 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-03", "scope": "site", "sectionIndex": null, "note": "原站 Shopify 肉食品牌首页;探针:scroll-probe / extract(1440 + 390)/ detect-3d / interaction-probe,截图 11 个区块" },
+  "meta": {
+    "title": "Grillfolk · Poster-Bold Sausage Brand Storefront",
+    "scope": "site",
+    "category": "餐饮",
+    "tags": ["Sky blue, peach & lime blocks", "180px chunky display type", "Script subheads", "Full-bleed hero photo", "Logo marquees", "Line-art stickers", "Bilingual EN/ZH"],
+    "description": "Food-brand storefront in flat color blocks: full-bleed hero photo under a 180px chunky headline, product carousel, retailer and press marquees, three-column recipe cards with colored label bars, a testimonial slider, an Instagram strip and a black footer with a line-art skyline.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "sky": "#9cc2ff", "peach": "#ffe9de", "lime": "#acff93", "ink": "#000000",
+      "coral": "#ff8080", "butter": "#fdd85e", "tangerine": "#ffb040",
+      "usage": "sky = page background + sections 0–3 + button text on black; peach = sections 4–5 and 8–9 + footer text; lime = sections 6–7; ink = text, borders (3px), buttons, footer; coral / butter = the two fact stickers + recipe label 1; tangerine = recipe label 3; sky = recipe label 2. Stickers and label bars are < 5% of page area → decorative."
+    },
+    "fonts": {
+      "display": { "original": "Hammer (self-hosted, 180px weight 300)", "replacement": "Bowlby One", "reason": "商业字体;同样是宽体、超粗、圆角的海报展示字", "googleUrl": "https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lobster&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" },
+      "script": { "original": "Plinc Cooper Nouveau (bold swash italic)", "replacement": "Lobster", "reason": "商业字体;粗体连笔手写感" },
+      "sans": { "original": "Relative", "replacement": "Work Sans", "reason": "商业字体;几何感 grotesk(映射表 GT America 行)" },
+      "mono": { "original": "Relative Pitch", "replacement": "JetBrains Mono", "reason": "商业等宽字" },
+      "zh": { "display": "Noto Sans SC 900(粗体展示 / 海报气质 → 映射表第三行;line-height 1.3、字距 0)", "script": "LXGW WenKai(手写感副标题 → 第四行;只用于 Lobster 的位置)", "body": "Noto Sans SC 400 / 700", "mono": "Noto Sans SC 400 跟在 JetBrains Mono 后", "cdn": "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" }
+    },
+    "type": {
+      "h1": { "size": "180px", "weight": "400 (orig 300)", "lineHeight": "135px", "letterSpacing": "-0.48px", "family": "Bowlby One", "tw": "font-display text-[12.5vw] leading-[0.75] tracking-[-0.48px] uppercase max-md:text-[60px] max-md:leading-[45px]", "note": "原站 1920 → 240px、2560 → 320px,即 12.5vw" },
+      "h2-display": { "size": "180px", "lineHeight": "144px", "tw": "font-display text-[12.5vw] leading-[0.8] tracking-[-0.48px] uppercase max-md:text-[60px] max-md:leading-[48px]" },
+      "h2-script-xl": { "size": "130px", "lineHeight": "1", "family": "Lobster", "tw": "font-script text-[130px] leading-none max-md:text-[57px]" },
+      "h2-script": { "size": "72px", "lineHeight": "1.1", "family": "Lobster", "tw": "font-script text-[72px] leading-[1.1] max-md:text-[57px]" },
+      "h3": { "size": "30px", "weight": "400", "lineHeight": "30px", "letterSpacing": "-0.9px", "family": "Bowlby One", "tw": "font-display text-[30px] leading-[30px] tracking-[-0.9px] uppercase" },
+      "body-xl": { "size": "40px", "lineHeight": "44px", "letterSpacing": "-0.48px", "family": "Work Sans", "tw": "text-[40px] leading-[44px] tracking-[-0.48px] max-md:text-[24px] max-md:leading-[26px]" },
+      "body": { "size": "24px", "lineHeight": "32px", "tw": "text-[24px] leading-[32px] max-md:text-[18px] max-md:leading-[26px]" },
+      "small": { "size": "16px", "lineHeight": "24px" },
+      "mono": { "size": "16px", "weight": "400", "family": "JetBrains Mono", "tw": "font-mono text-[16px] uppercase tracking-[0.04em]" },
+      "button": { "size": "16px", "weight": "400", "family": "Work Sans" }
+    },
+    "layout": { "containerMaxWidth": "1376px", "tw": "max-w-[1376px] mx-auto", "paddingX": "32px (sections 6, 7, footer) / 0 (full-bleed sections)", "sectionPaddingY": "80–112px, varies per section", "mobilePaddingX": "16px" },
+    "radius": { "button": "10px", "recipeCard": "24px 24px 0 0", "testimonialImage": "30px", "sticker": "49px", "arrowButton": "9999px", "images": "0" },
+    "shadow": { "card": "none" },
+    "border": "3px solid #000000 on cards, stickers, testimonial images, arrow buttons; 2px on the black button",
+    "buttons": {
+      "primary": { "tw": "inline-flex h-[54px] items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-sky transition-colors duration-300 hover:bg-sky hover:text-ink", "note": "原站主按钮 54px / 10px / #000 底 / #9cc2ff 字,悬停底色 → #9cc2ff、字 → #000,300ms cubic-bezier(.4,0,.2,1);绿色区块里字是 #acff93" },
+      "arrow": { "tw": "grid size-[84px] place-items-center rounded-full border-[3px] border-ink bg-transparent text-ink", "note": "轮播左右箭头,84px 圆形,透明底(绿色区块里读到底色 = 区块色)" },
+      "secondary": null
+    }
+  },
+  "effects": [
+    { "name": "marquee", "css": "@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-100%) } } .marquee { display:flex; overflow:hidden; white-space:nowrap } .marquee > ul { flex:0 0 auto; display:flex; align-items:center; animation: marquee 50s linear infinite }", "usedIn": ["retailers", "press"] },
+    { "name": "fade / pop reveal", "css": ".fade { opacity:0; transition: opacity .5s cubic-bezier(.4,0,.2,1) .075s } .fade.in { opacity:1 } .pop { opacity:0; transform: scale(.1) translateY(40px); transition: opacity .5s ease, transform .5s ease } .pop.in { opacity:1; transform:none }", "usedIn": ["story illustration", "all photos", "two stickers"] }
+  ],
+  "patterns": [
+    { "rule": "四种满版色块(天蓝 → 桃粉 → 浅绿 → 桃粉 → 黑)按区块交替,区块之间没有分隔线、没有留白", "evidence": ["sections 0–3 sky", "4–5 peach", "6–7 lime", "8–9 peach", "footer ink"] },
+    { "rule": "所有描边都是 3px 纯黑:卡片、贴纸、轮播图片、圆形箭头;按钮 2px", "evidence": ["recipes", "testimonials", "stickers", "arrows"] },
+    { "rule": "两种标题字交替:全大写粗壮展示字(180px / 72px)和手写体副标题(130px / 72px);展示字只用 1 种字重", "evidence": ["hero", "story", "products", "retailers", "recipes", "testimonials"] },
+    { "rule": "照片一律正方形、无圆角(除轮播里 30px)、object-cover,卡片图顶在卡片顶部", "evidence": ["products", "recipes", "instagram", "more-is-more"] },
+    { "rule": "全站无阴影、无渐变、无模糊;层次只靠色块和黑描边", "evidence": ["extract.js shadows = [], gradients = []"] },
+    { "rule": "走马灯两条相同轨道并排,50s 线性无限;贴纸和图片的滚动揭示只做透明度(图片)或缩放弹出(贴纸),不做位移", "evidence": ["scroll-probe reveals ×8", "animations marquee 50s"] },
+    { "rule": "按钮只有一种:黑底 10px 圆角 54px 高,文字取当前区块的底色", "evidence": ["Shop all products (sky)", "All recipes (lime)"] }
+  ],
+  "principles": [
+    { "trigger": "大面积饱和色块相邻", "decision": "文字和描边一律纯黑,不用灰阶", "reason": "黑色在四种底色上都够对比,也让色块本身成为装饰", "evidence": "textColors 只有 #000 / #ffe9de / #9cc2ff,无灰色", "restraint": true },
+    { "trigger": "卡片和贴纸需要和底色分开", "decision": "3px 黑描边,不用阴影", "reason": "海报式平涂风格,阴影会破坏平面感", "evidence": "全站 0 处 box-shadow", "restraint": true },
+    { "trigger": "首屏要抓眼", "decision": "一张满版食物照片 + 压在底部的 180px 标题,不加按钮、不加副标题", "reason": "标题本身就是 CTA,照片负责食欲", "evidence": "hero counts: h1 1, p 0, buttons 0", "restraint": true },
+    { "trigger": "大标题超出常规尺寸", "decision": "行高压到 0.75(135 / 180),字距 −0.48px", "reason": "让两行标题像一块色块", "evidence": "h1 180/135, h2 180/144", "restraint": false }
+  ],
+  "motion": {
+    "enter": "none(首屏没有入场动画;只有照片加载淡入)",
+    "scrollReveal": { "fade": { "initial": { "opacity": 0 }, "animate": { "opacity": 1 }, "transition": { "duration": 0.5, "delay": 0.075, "ease": [0.4, 0, 0.2, 1] }, "appliesTo": ["story illustration", "product photos", "more-is-more photo", "recipe photos", "testimonial photos", "instagram photos"] }, "pop": { "initial": { "opacity": 0, "scale": 0.1, "y": 40 }, "animate": { "opacity": 1, "scale": 1, "y": 0 }, "transition": { "duration": 0.5, "ease": "easeInOut" }, "appliesTo": ["two fact stickers"] }, "once": true },
+    "hover": { "primaryButton": "background → #9cc2ff (or section color), color → #000, 300ms cubic-bezier(.4,0,.2,1)", "arrowButton": "background → #000, color → section color, 300ms", "navLink": "none (原站样式表没有 :hover 规则)", "card": "none", "socialIcon": "opacity → 70%, 300ms" },
+    "sticky": ["nav (fixed, transparent, 75px)"],
+    "pointer": [], "smoothScroll": null, "clipReveals": [],
+    "marquee": { "retailers": "2 tracks × 10 wordmarks, 50s linear infinite", "press": "2 tracks × 8 wordmarks, 50s linear infinite" },
+    "parallax": false,
+    "note": "interaction-probe 里的 parallax-opposite 全是走马灯自身位移造成的误报;没有动效库、没有磁吸、没有 clip-path"
+  },
+  "sections": [
+    { "role": "nav", "name": "Nav (fixed)", "layout": "fixed top-0 h-[75px] w-full grid-cols-[1fr_auto_1fr], transparent", "elements": [ { "kind": "links", "items": ["Products", "Our Story"], "tw": "text-[20px]" }, { "kind": "logo", "copy": "Grillfolk", "note": "自绘 SVG 香肠 + 火苗 + Lobster 44px 字标,居中" }, { "kind": "links", "items": ["Recipes", "Find Us"] }, { "kind": "lang-switch", "copy": "EN / 中文" } ], "mobile": "hamburger button left (aria-label 'Site links'), logo center, lang switch right; links hidden" },
+    { "role": "hero", "name": "Hero", "height": 900, "layout": "h-screen full-bleed photo, h1 absolute bottom-left", "background": "sky", "elements": [ { "kind": "image", "ratio": "1.61:1", "slot": "hero", "placeholder": null }, { "kind": "h1", "copy": "BRING YOUR\nAPPETITE.", "tw": "text-[180px] leading-[135px]" }, { "kind": "svg", "copy": "scribble doodle bottom-right" } ], "motion": { "enter": "photo fade on load", "scrollReveal": false, "hover": "none" }, "mobile": "h1 60px centered at bottom + ArrowDown icon" },
+    { "role": "content", "name": "Story", "height": 980, "layout": "block, py-[112px], h2 left 2 lines + line-art hand illustration top-right, paragraph offset right", "background": "sky", "elements": [ { "kind": "h2", "copy": "BOTH IS\nBETTER.", "tw": "text-[180px] leading-[144px]" }, { "kind": "svg", "copy": "hand holding a fork with a sausage, 6px black strokes, ~400px" }, { "kind": "p", "copy": "≈230 chars", "tw": "text-[40px] leading-[44px] ml-[27%]" } ], "motion": { "scrollReveal": "illustration fade", "hover": "none" } },
+    { "role": "content", "name": "Products carousel", "height": 739, "layout": "script h2 centered + flex track of 5 equal items (3 visible), two 84px arrow buttons", "background": "sky", "elements": [ { "kind": "h2", "copy": "Big Flavor, Zero Fuss", "tw": "font-script text-[130px]" }, { "kind": "cards", "count": 5, "image": "1:1, 30% width, no radius", "title": "display 28px uppercase", "sub": "24px" }, { "kind": "buttons", "items": ["prev", "next"], "tw": "size-[84px] rounded-full border-[3px]" } ], "motion": { "scrollReveal": "photos fade", "hover": "arrow buttons invert" } },
+    { "role": "other", "name": "Tagline + CTA", "height": 464, "layout": "centered, pt-[80px] pb-[167px]; coral fact sticker absolute bottom-left overlapping the next section", "background": "sky", "elements": [ { "kind": "p", "copy": "2 lines ≈ 64 chars", "tw": "text-[36px]" }, { "kind": "button", "copy": "Shop all products", "tw": "primary" }, { "kind": "sticker", "copy": "GRILL FACT / #212 / one sentence", "tw": "w-[320px] rounded-[49px] border-[3px] bg-coral p-[28px]" } ], "motion": { "scrollReveal": "sticker pop", "hover": "button" } },
+    { "role": "content", "name": "Retailers marquee", "height": 590, "layout": "script h2 centered + marquee (2 tracks × 10 text wordmarks)", "background": "peach", "elements": [ { "kind": "h2", "copy": "Find Us In Store", "tw": "font-script text-[72px]" }, { "kind": "marquee", "items": 10, "tw": "h-[152px]" } ], "motion": { "marquee": "50s linear infinite", "hover": "none" } },
+    { "role": "content", "name": "More is more", "height": 895, "layout": "h2 180px full width, then flex 2 equal columns: 3 feature items left (script title + 24px text, centered), square photo right", "background": "peach", "elements": [ { "kind": "h2", "copy": "PILE IT ON" }, { "kind": "features", "count": 3 }, { "kind": "image", "ratio": "1:1", "slot": "portrait", "width": "50%" } ], "motion": { "scrollReveal": "photo fade" }, "mobile": "stacks: h2 / list / photo (three blocks, > 1.1 viewport tall, same as the original which split into 3)" },
+    { "role": "grid", "name": "Recipes", "height": 830, "layout": "px-[32px] pb-[80px]; header row (script h2 72px + black button) + grid-cols-3 gap-6 cards", "background": "lime", "elements": [ { "kind": "h2", "copy": "Cook something loud tonight" }, { "kind": "button", "copy": "All recipes" }, { "kind": "cards", "count": 3, "tw": "rounded-t-[24px] border-[3px] border-ink; square photo + label bar (coral / sky / tangerine) with script 36px title + arrow" } ], "motion": { "scrollReveal": "photos fade", "hover": "button" }, "mobile": "3 cards in a horizontal scroll row (grid-cols-[repeat(3,80vw)])" },
+    { "role": "grid", "name": "Testimonials slider", "height": 784, "layout": "px-[32px] pb-[106px]; script h2 centered; row: 84px arrow / flex track of 3 full-width slides / 84px arrow; each slide = 2 columns: 516px square photo in rounded-[30px] 3px border + Megaphone icon + 36px quote + mono name", "background": "lime", "elements": [ { "kind": "h2", "copy": "…or show us your plate!" }, { "kind": "slides", "count": 3 }, { "kind": "buttons", "items": ["prev", "next"] } ], "motion": { "scrollReveal": "photos fade", "hover": "arrow buttons invert" } },
+    { "role": "other", "name": "Press marquee", "height": 176, "layout": "pt-[93px] pb-[32px]; marquee 2 tracks × 8 text wordmarks", "background": "peach", "elements": [ { "kind": "marquee", "items": 8 } ], "motion": { "marquee": "50s linear infinite" } },
+    { "role": "other", "name": "Instagram strip", "height": 533, "layout": "pt-[46px] pb-[88px]; grid-cols-3 gap-[28px] square photos in max-w-[1260px]; rotated script handle over the first photo; butter fact sticker absolute bottom-left overlapping footer", "background": "peach", "elements": [ { "kind": "images", "count": 3, "ratio": "1:1" }, { "kind": "script", "copy": "@grillfolk", "tw": "font-script text-[72px] -rotate-[20deg]" }, { "kind": "sticker", "copy": "GRILL FACT / #087 / one sentence", "tw": "bg-butter" } ], "motion": { "scrollReveal": "photos fade + sticker pop" }, "mobile": "grid-cols-2" },
+    { "role": "footer", "name": "Footer", "height": 834, "layout": "bg-ink text-peach px-[32px] pt-[32px] pb-[36px]; line-art skyline SVG (peach strokes, ~500px) on top; grid-cols-12: 2 link columns (display 30px uppercase) / 3 social icons / newsletter (h3 30px + p + email input + arrow button); bottom row mono 14px links + copyright", "background": "ink", "elements": [ { "kind": "svg", "copy": "clouds, sparkles, buildings, sausage and pepper characters" }, { "kind": "links", "items": ["Products", "Find Us", "Our Story", "Recipes", "Contact", "FAQ"] }, { "kind": "icons", "items": ["Facebook", "Twitter", "Instagram"], "size": 28 }, { "kind": "h3", "copy": "JOIN THE COOKOUT!" }, { "kind": "input", "placeholder": "Email" }, { "kind": "links-small", "items": ["Privacy", "Terms", "Accessibility"] } ], "motion": { "hover": "social icon opacity" }, "mobile": "link columns stay 2 columns; newsletter below" }
+  ],
+  "assets": [
+    { "slot": "hero", "ratio": "1.61:1", "source": "picsum", "url": "https://picsum.photos/id/292/1440/894", "credit": "Webvilla on Unsplash — https://unsplash.com/photos/hv1MrBzGGNY" },
+    { "slot": "product-1", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/488/900/900", "credit": "Monstruo Estudio on Unsplash — https://unsplash.com/photos/lQy6mHZ7fYk" },
+    { "slot": "product-2", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/493/900/900", "credit": "Jeffrey Deng on Unsplash — https://unsplash.com/photos/h6t2dbYgDuc" },
+    { "slot": "product-3", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/674/900/900", "credit": "Maja Petric on Unsplash — https://unsplash.com/photos/vGQ49l9I4EE" },
+    { "slot": "product-4", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/1080/900/900", "credit": "veeterzy on Unsplash — https://unsplash.com/photos/OJJIaFZOeX4" },
+    { "slot": "product-5", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/835/900/900", "credit": "Olenka Kotyk on Unsplash — https://unsplash.com/photos/eqsEZNCm4-c" },
+    { "slot": "portrait", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/326/1200/1200", "credit": "Dominik Martin on Unsplash — https://unsplash.com/photos/JYFmYif4n70" },
+    { "slot": "recipe-1", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/102/900/900", "credit": "Ben Moore on Unsplash — https://unsplash.com/photos/pJILiyPdrXI" },
+    { "slot": "recipe-2", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/429/900/900", "credit": "Glen Carrie on Unsplash — https://unsplash.com/photos/FjjUVn_KHLU" },
+    { "slot": "recipe-3", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/312/900/900", "credit": "Sonja Langford on Unsplash — https://unsplash.com/photos/RQHzRELE2Ss" },
+    { "slot": "review-1", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/63/1000/1000", "credit": "Justin Leibow on Unsplash — https://unsplash.com/photos/ZJsseAxEcqM" },
+    { "slot": "review-2", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/75/1000/1000", "credit": "Jassy Onyae on Unsplash — https://unsplash.com/photos/1gBUXhf0PtA" },
+    { "slot": "review-3", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/42/1000/1000", "credit": "Luke Chesser on Unsplash — https://unsplash.com/photos/KR2mdHJ5qMg" },
+    { "slot": "insta-1", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/1060/800/800", "credit": "Karl Fredrickson on Unsplash — https://unsplash.com/photos/TYIzeCiZ_60" },
+    { "slot": "insta-2", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/815/800/800", "credit": "Mayur Gala on Unsplash — https://unsplash.com/photos/2PODhmrvLik" },
+    { "slot": "insta-3", "ratio": "1:1", "source": "picsum", "url": "https://picsum.photos/id/139/800/800", "credit": "Steve Richey on Unsplash — https://unsplash.com/photos/M-1MRfncLk0" },
+    { "slot": "illustrations", "source": "svg", "note": "hero scribble, hand + fork + sausage, footer skyline with sausage and pepper characters, logo — all hand-drawn inline SVG line art" },
+    { "slot": "retailer / press logos", "source": "text", "note": "fictional store and publication names as text wordmarks" }
+  ],
+  "responsive": { "nav": "below md: hamburger button + centered logo + lang switch; links hidden", "grids": "products / testimonials keep their flex tracks (horizontal); recipes 3 → horizontal scroll row; instagram 3 → 2 columns; footer link columns stay 2", "h1": "180px → 60px; display h2 180 → 60; script 130 → 57, 72 → 57; body-xl 40 → 24", "mobilePaddingX": "16px" },
+  "substitutions": [
+    { "what": "font", "original": "Hammer", "replacement": "Bowlby One" },
+    { "what": "font", "original": "Plinc Cooper Nouveau", "replacement": "Lobster" },
+    { "what": "font", "original": "Relative", "replacement": "Work Sans" },
+    { "what": "font", "original": "Relative Pitch", "replacement": "JetBrains Mono" },
+    { "what": "photos", "replacement": "Lorem Picsum (Unsplash) food / still-life photos" },
+    { "what": "cartoon illustrations (hand, megaphone, skyline characters)", "replacement": "own inline SVG line art; megaphone = lucide Megaphone" },
+    { "what": "retailer and press logos", "replacement": "fictional text wordmarks" },
+    { "what": "Shopify cart / product links", "replacement": "href=\"#\"" }
+  ]
+}

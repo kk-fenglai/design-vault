@@ -1,0 +1,26 @@
+{
+  "title": "Helm North · Colour-Bar Architecture Studio Site",
+  "titleZh": "Helm North · 彩色竖条建筑事务所官网",
+  "scope": "site",
+  "category": "房地产",
+  "tags": [
+    "White",
+    "Saturated colour bars",
+    "Grotesk display type",
+    "Project slider",
+    "Overlapping colour blocks",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "白底",
+    "饱和色块",
+    "无衬线大字",
+    "项目轮播",
+    "交叠色块",
+    "中英双语"
+  ],
+  "description": "Architecture studio site on white with eleven saturated colours used only as square bars: a 30-column bar monogram hero, a 92px headline over a grey monogram that drifts on scroll, a 55px statement, a 17-slide project slider with counter, colour stairs and lintels between sections, an overlapping practice block with 80px headings, four project features whose titles sit over colour blocks, an inline newsletter, an award statement with a news card and a footer of grey slabs.",
+  "descriptionZh": "白底建筑事务所官网，十一种饱和色只以直角色块出现：首屏是 30 列网格拼成的色条字母图形；92px 大标题下的灰色字母图形随滚动缓缓移动；55px 的大段陈述；带计数的 17 张项目轮播；区块之间断续延伸的色条阶梯；色块与 80px 标题交叠的理念区；四个项目卡的标题压在色块上；内嵌的订阅表单；获奖陈述配新闻卡，页脚是浅灰色块。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

@@ -1,0 +1,585 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Saga Ivenholm · Sticky Serif Surname Portfolio",
+    "scope": "site",
+    "category": "作品集",
+    "tags": [
+      "Oversized serif wordmark",
+      "Sticky hero",
+      "Staggered project index",
+      "Hover image peek",
+      "Custom cursor",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Designer portfolio with a giant two-line Bodoni surname pinned under a black photo square, an uppercase intro, a tiny awards paragraph and a staggered left/center/right project index.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#eeede9",
+      "text": "#000000",
+      "block": "#000000",
+      "inactive": "rgba(0,0,0,0.4)"
+    },
+    "fonts": {
+      "display": {
+        "original": "Ogg Roman / Ogg Slant (commercial, Sharp Type)",
+        "replacement": "Bodoni Moda 400 roman + italic, fixed opsz 24",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap",
+        "reason": "对比 Bodoni Moda / Playfair Display / DM Serif Display / Instrument Serif:Bodoni Moda 的笔画对比和字宽最接近(82px 一行 962px vs 原站 959px);opsz 固定 24,96 时细线太细"
+      },
+      "sans": {
+        "original": "Attila Sans Sharp (commercial)",
+        "replacement": "Syne 400",
+        "reason": "宽体无衬线 → 映射表「宽体展示字」行;只用于联系方式三行、语言开关、徽章数字"
+      },
+      "zh": {
+        "title": "Noto Serif SC 400",
+        "body": "Noto Serif SC 400",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&display=swap",
+        "reason": "英文是高对比衬线、编辑感作品集 → 气质表「衬线、编辑感」行;英文正文也是衬线,正文同用 Noto Serif SC"
+      }
+    },
+    "type": {
+      "surnameLine1": {
+        "size": "15.2vw (218.9px @1440)",
+        "lineHeight": "1",
+        "letterSpacing": "-0.11em",
+        "case": "lowercase, italic phonetic prefix + roman"
+      },
+      "surnameLine2": {
+        "size": "33.75vw (486px @1440)",
+        "lineHeight": "0.69",
+        "letterSpacing": "-0.05em (原站 -0.04em,Bodoni 更宽)",
+        "case": "uppercase, flex justify-end per-letter"
+      },
+      "h1": {
+        "size": "16px",
+        "note": "h1 本身 16px,两行字标是内部 span"
+      },
+      "intro": {
+        "size": "5vw / 6.9vw mobile",
+        "lineHeight": "0.98 / 1.23",
+        "case": "uppercase"
+      },
+      "h2": {
+        "size": "11.25vw (162px) / 16vw mobile",
+        "lineHeight": "0.8 / 0.9",
+        "case": "uppercase"
+      },
+      "row": {
+        "size": "5.7vw (82px) / 6.7vw mobile",
+        "lineHeight": "1.26"
+      },
+      "awards": {
+        "size": "16px",
+        "lineHeight": "24px",
+        "case": "uppercase + lowercase italic run-ins"
+      },
+      "contact": {
+        "size": "0.9vw (13px) / 3.4vw mobile",
+        "lineHeight": "1.4",
+        "letterSpacing": "0.03em",
+        "family": "Syne"
+      },
+      "footer": {
+        "size": "28.9vw / 28.1vw mobile",
+        "lineHeight": "0.85 / 1"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "none",
+      "paddingX": "2vw desktop / 16px mobile",
+      "contactPaddingX": "6.5vw",
+      "breakpoint": "md 768px",
+      "heroTrack": "200vh, sticky h1"
+    },
+    "radius": {
+      "only": "50% (cursor dot)"
+    },
+    "shadow": null,
+    "buttons": null
+  },
+  "effects": [
+    {
+      "name": "reveal",
+      "css": "opacity 0 → 1, translateY(20px) → 0, 1s cubic-bezier(0.25,0.46,0.45,0.94)",
+      "usedIn": [
+        "intro words",
+        "awards",
+        "contact lines",
+        "projects title lines",
+        "project rows",
+        "footer"
+      ]
+    },
+    {
+      "name": "cursor",
+      "css": "15px black dot, follows pointer 1:1, scale 0.66 over links (0.3s cubic-bezier(0.075,0.82,0.165,1)); native cursor hidden"
+    },
+    {
+      "name": "peek",
+      "css": "hovered row → opacity 0 (0.1s); 22vw 4:5 grayscale image centred on pointer, opacity 0.3s"
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "全站只有两色:#eeede9 底 + #000000 字 / 黑块;照片一律灰度",
+      "evidence": [
+        "hero",
+        "contact",
+        "projects",
+        "footer"
+      ]
+    },
+    {
+      "rule": "所有字号都以 vw 计,版面随窗口等比缩放(1920 / 2560 两边量到的字号完全一致)",
+      "evidence": [
+        "hero",
+        "intro",
+        "projects",
+        "footer"
+      ]
+    },
+    {
+      "rule": "大写罗马体 + 小写斜体同字号并排:斜体只做前缀(名字读音、项目分类、奖项机构、页脚 26)",
+      "evidence": [
+        "hero",
+        "awards",
+        "projects",
+        "footer"
+      ]
+    },
+    {
+      "rule": "唯一的动效语言:opacity + 20px 上移,1s easeOutQuad 式曲线,按词 / 按行逐个揭示",
+      "evidence": [
+        "intro",
+        "awards",
+        "contact",
+        "projects",
+        "footer"
+      ]
+    },
+    {
+      "rule": "没有导航栏、按钮、卡片、分隔线;链接就是文字本身",
+      "evidence": [
+        "全页"
+      ]
+    },
+    {
+      "rule": "项目行左 / 中 / 右三种对齐循环,形成错落的斜向节奏",
+      "evidence": [
+        "projects"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "作品集需要第一眼记住名字",
+      "decision": "首屏只放姓氏字标 + 一块黑色照片方块,照片压住字标、滚走后字标钉住",
+      "reason": "把名字做成版面本身,不需要 logo 或导航",
+      "evidence": "h1 sticky 900px,图片方块 681px 1:1 滚动",
+      "restraint": false
+    },
+    {
+      "trigger": "需要展示作品",
+      "decision": "不用缩略图网格,只列项目名;悬停时文字消失、跟随指针露出一张图",
+      "reason": "保持全页纯排版,图片只在意图明确时出现",
+      "evidence": "15 行文字列表,悬停时链接 opacity 0",
+      "restraint": true
+    },
+    {
+      "trigger": "需要层次",
+      "decision": "只靠字号对比(16px ↔ 486px),不用颜色、粗细、阴影",
+      "reason": "高对比衬线本身就是装饰",
+      "evidence": "全站 400 字重,0 处阴影 / 渐变 / 圆角(光标除外)",
+      "restraint": true
+    },
+    {
+      "trigger": "导航",
+      "decision": "不做导航栏和菜单,右上角只有一个固定小徽章",
+      "reason": "单页作品集,滚动即导航",
+      "evidence": "nav.present=false",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none(首屏没有入场动画,实测 0–2.5s 字母无变化)",
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 20
+      },
+      "transition": {
+        "duration": 1,
+        "ease": "cubic-bezier(0.25,0.46,0.45,0.94)"
+      },
+      "once": true,
+      "stagger": "intro 每词 0.04s(原站分组读到 15 个元素同组,具体错开值未测到,0.04s 为估计)",
+      "appliesTo": [
+        "intro",
+        "awards",
+        "contact",
+        "projects",
+        "footer"
+      ]
+    },
+    "hover": {
+      "projectRow": "opacity → 0, 0.1s cubic-bezier(0.645,0.045,0.355,1);原站同时在全屏 2D canvas 上绘制内容,无头浏览器里读不到画面 → 本模板用跟随指针的灰度预览图代替",
+      "cursor": "scale 0.66, 0.3s cubic-bezier(0.075,0.82,0.165,1)"
+    },
+    "sticky": [
+      "h1 surname (desktop, 200vh track)"
+    ],
+    "pointer": [
+      {
+        "appliesTo": "cursor dot",
+        "kind": "custom cursor",
+        "factor": 1,
+        "size": "15px"
+      }
+    ],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "Sticky surname",
+      "layout": "200vh track; absolute 100vh layer with centred 47.3vw black square photo (z-2) over sticky 100vh h1 aligned to bottom",
+      "elements": [
+        {
+          "kind": "image",
+          "ratio": "1:1",
+          "slot": "hero"
+        },
+        {
+          "kind": "h1",
+          "copy": "ĭv–en / HOLM"
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Intro",
+      "layout": "one uppercase paragraph, 3 lines @1440",
+      "elements": [
+        {
+          "kind": "p",
+          "copy": "Making work with patience and nerve – shaped by research and craft. Queens, New York."
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Awards",
+      "layout": "16px paragraph, 10 lines @1440, desktop only",
+      "elements": [
+        {
+          "kind": "p",
+          "items": 34
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Contact strip",
+      "layout": "centred 10.4vw × 0.224 photo strip, three Syne lines bottom-aligned to its right",
+      "elements": [
+        {
+          "kind": "image",
+          "ratio": "150:669",
+          "slot": "strip"
+        },
+        {
+          "kind": "links",
+          "items": [
+            "Say hello!",
+            "@sagaivenholm",
+            "@lowtidegrocery"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Projects",
+      "layout": "h2 two lines (second right-aligned) + ol of 15 rows, align cycles left/center/right",
+      "elements": [
+        {
+          "kind": "h2",
+          "copy": "Selected / Projects"
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              "nyc",
+              "Low Tide Grocery"
+            ],
+            [
+              "vela",
+              "Coastal Field Guide"
+            ],
+            [
+              "collab",
+              "Halden Orchards"
+            ],
+            [
+              "vela",
+              "Marlow Website"
+            ],
+            [
+              "seasonal",
+              "Gift Greetings"
+            ],
+            [
+              "select",
+              "Editorial Work"
+            ],
+            [
+              "tally",
+              "Savings Rounds"
+            ],
+            [
+              "night owl",
+              "Dockside"
+            ],
+            [
+              "monoliths",
+              "North Shore"
+            ],
+            [
+              "tally app",
+              "Pay Cards"
+            ],
+            [
+              "first light",
+              "Open House"
+            ],
+            [
+              "vela",
+              "Slow Retail"
+            ],
+            [
+              "vela",
+              "Chair Library"
+            ],
+            [
+              "inkwell",
+              "Poster Run"
+            ],
+            [
+              "vela",
+              "Hold Steady"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "footer",
+      "name": "Year",
+      "layout": "single 28.9vw line '20' roman + '26' italic + '©'",
+      "elements": [
+        {
+          "kind": "p",
+          "copy": "2026©"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero",
+      "ratio": "1:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/891/1362/1362?grayscale",
+      "credit": "Oscar Keys — https://unsplash.com/photos/eW9H6Udi2Cw (Unsplash License via Lorem Picsum)"
+    },
+    {
+      "slot": "strip",
+      "ratio": "150:669",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/809/300/1338?grayscale",
+      "credit": "Namphuong Van — https://unsplash.com/photos/sP4UZnpSiN4"
+    },
+    {
+      "slot": "peek-1",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/679/640/800?grayscale",
+      "credit": "Len dela Cruz — https://unsplash.com/photos/ScEKf8u7y-c"
+    },
+    {
+      "slot": "peek-2",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/983/640/800?grayscale",
+      "credit": "Padurariu Alexandru — https://unsplash.com/photos/ZKBQmgMyf8s"
+    },
+    {
+      "slot": "peek-3",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/546/640/800?grayscale",
+      "credit": "Hartmut Tobies — https://unsplash.com/photos/O9TEKuI1Icw"
+    },
+    {
+      "slot": "peek-4",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/828/640/800?grayscale",
+      "credit": "kazuend — https://unsplash.com/photos/tsMVvBbpyGM"
+    },
+    {
+      "slot": "peek-5",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/719/640/800?grayscale",
+      "credit": "Stefan Ringler — https://unsplash.com/photos/A0U9EMwvkXs"
+    }
+  ],
+  "responsive": {
+    "hero": "below md: photo square full width with 16px padding above a non-sticky surname",
+    "awards": "hidden below md",
+    "badge": "hidden below md",
+    "type": "all sizes switch to the mobile vw values",
+    "touch": "no cursor dot, no peek"
+  },
+  "i18n": {
+    "default": "en",
+    "storage": "localStorage.lang",
+    "dictionary": {
+      "Saga Ivenholm — Design & Art Direction": "Saga Ivenholm — 设计与艺术指导",
+      "Language": "语言",
+      "Studio mark 2026": "工作室标记 2026",
+      "A pale antler and a dark scarf drifting across a black starfield": "黑色星空里飘过一支浅色鹿角和一条深色围巾",
+      "A cliff face rising out of thick white mist": "浓白雾气中升起的一面崖壁",
+      "Awards & features •": "奖项与报道 •",
+      "pressfold award winner 2025": "pressfold 2025 获奖",
+      "pressfold honoree": "pressfold 荣誉入选",
+      "– Independent of the year nominee 2022 •": "– 2022 年度独立设计师提名 •",
+      "– Digital craft –": "– 数字工艺 –",
+      "– Site of the day –": "– 每日最佳网站 –",
+      "– Feature –": "– 专题报道 –",
+      "– Honorable mention –": "– 荣誉提名 –",
+      "– Shortlist –": "– 入围 –",
+      "– Best typography –": "– 最佳字体设计 –",
+      "– Interactive –": "– 互动类 –",
+      "– Developer site –": "– 开发者网站 –",
+      "– Merit –": "– 优异奖 –",
+      "– Website of the year finalist –": "– 年度网站决选 –",
+      "– Jury pick –": "– 评审之选 –",
+      "– Editor's pick –": "– 编辑之选 –",
+      "– Web picks –": "– 网页精选 –",
+      "Say hello!": "打个招呼！",
+      "Selected": "精选",
+      "Projects": "项目",
+      "collab": "合作",
+      "seasonal": "节日",
+      "select": "精选",
+      "night owl": "夜猫",
+      "monoliths": "纪念碑",
+      "first light": "破晓"
+    },
+    "intro": [
+      [
+        "Making",
+        "以"
+      ],
+      [
+        "work",
+        "耐心"
+      ],
+      [
+        "with",
+        "和"
+      ],
+      [
+        "patience",
+        "胆量"
+      ],
+      [
+        "and",
+        "做"
+      ],
+      [
+        "nerve",
+        "设计"
+      ],
+      [
+        "–",
+        "——"
+      ],
+      [
+        "shaped",
+        "由"
+      ],
+      [
+        "by",
+        "研究"
+      ],
+      [
+        "research",
+        "与"
+      ],
+      [
+        "and",
+        "手艺"
+      ],
+      [
+        "craft.",
+        "塑造。"
+      ],
+      [
+        "Queens,",
+        "纽约"
+      ],
+      [
+        "New",
+        "皇后区。"
+      ],
+      [
+        "York.",
+        ""
+      ]
+    ]
+  },
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Ogg Roman / Ogg Slant",
+      "replacement": "Bodoni Moda (opsz 24)"
+    },
+    {
+      "what": "font",
+      "original": "Attila Sans Sharp",
+      "replacement": "Syne"
+    },
+    {
+      "what": "hero artwork (torn receipt on black)",
+      "replacement": "Picsum grayscale photo 891 (antler on black)"
+    },
+    {
+      "what": "narrow photo strip",
+      "replacement": "Picsum grayscale photo 809 (cliff in mist)"
+    },
+    {
+      "what": "award trophy badge",
+      "replacement": "self-drawn SVG mark (circle over three rules) with 20 / 26"
+    },
+    {
+      "what": "row hover canvas",
+      "replacement": "pointer-following grayscale peek image"
+    }
+  ]
+}

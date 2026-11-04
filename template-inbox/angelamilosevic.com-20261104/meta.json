@@ -1,0 +1,26 @@
+{
+  "title": "Saga Ivenholm · Sticky Serif Surname Portfolio",
+  "titleZh": "Saga Ivenholm · 钉屏衬线姓氏作品集",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Oversized serif wordmark",
+    "Sticky hero",
+    "Staggered project index",
+    "Hover image peek",
+    "Custom cursor",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "超大衬线字标",
+    "首屏钉住",
+    "错落项目索引",
+    "悬停预览图",
+    "自定义光标",
+    "中英双语"
+  ],
+  "description": "Designer and art director portfolio on warm off-white: a giant two-line Bodoni surname (italic phonetic prefix, 486px caps) pinned under a black grayscale photo square that scrolls away, an uppercase intro revealed word by word, a 16px awards paragraph with italic run-ins, a narrow photo strip with three contact lines, and a fifteen-row project index whose rows alternate left, centre and right; hovering a row hides it and shows a grayscale preview under a 15px dot cursor.",
+  "descriptionZh": "米白底色的设计师与艺术指导作品集：首屏是两行超大 Bodoni 姓氏字标（斜体读音前缀加 486px 大写），一块黑色灰度照片方块压在上面，滚动时照片移走、字标钉住；下面是逐词浮现的大写自我介绍、带斜体机构名的 16px 获奖段落、一条窄长照片配三行联系方式，以及十五行左、中、右错落排列的项目索引；悬停某行时文字隐去，换成跟随 15px 圆点光标的灰度预览图。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

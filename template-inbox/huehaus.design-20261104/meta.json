@@ -1,0 +1,26 @@
+{
+  "title": "Popkern · Pixel-Block Pinned Studio Site",
+  "titleZh": "Popkern · 像素方块钉屏设计工作室官网",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Pixel block wordmark",
+    "Cobalt blue & cream",
+    "Pinned scroll scenes",
+    "Pixel serif headings",
+    "Stacked colour strips",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "像素方块字标",
+    "钴蓝配米白",
+    "钉屏滚动叙事",
+    "像素衬线标题",
+    "层叠彩色色带",
+    "中英双语"
+  ],
+  "description": "Brand and web studio site built from pixel blocks: a pinned intro with slanted green and black bars, six floating pill words and a full-width seven-letter block wordmark that swaps into a yellow \"spark\" box and a cobalt \"system\" panel as you scroll; a cream statement box with a cut corner and pixel-stair edges; line-framed service cards with 240px pixel-serif names, mono labels and a marquee cell; a tall pinned black work wall with parallax photos; four colour strips that stack with 40px offsets; a word-by-word closing line and a multicolour block footer.",
+  "descriptionZh": "用像素方块搭起来的品牌与网站工作室官网：钉屏开场里有斜切顶的绿黑竖条、六个飘落的彩色胶囊词和撑满全宽的七字母方块字标，往下滚会依次切换成黄色「火花」文字框和钴蓝「系统」面板；米白声明框切掉一角，边缘是像素阶梯；服务区是细线框格子，配 240px 像素衬线服务名、等宽小标签和滚动字条；黑色作品墙整块钉屏，照片带视差；四条彩色色带错开 40px 层层叠起；结尾一句逐词浮现，页脚是彩色方块字标。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

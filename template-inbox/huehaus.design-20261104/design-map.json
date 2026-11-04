@@ -1,0 +1,86 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-04", "scope": "site", "sectionIndex": null, "pinned": true },
+  "meta": {
+    "title": "Popkern · Pixel-Block Pinned Studio Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": ["Pixel block wordmark", "Cobalt blue & cream", "Pinned scenes", "Pixel serif headings", "Stacked colour strips", "Bilingual EN/ZH"],
+    "description": "Brand & web studio site built from pixel blocks: pinned intro with slanted bars, floating pill words and a full-width 7-letter block wordmark, cobalt statement box, line-framed service cards with pixel-serif names, a tall pinned work wall, stacked colour strips and a block footer.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": { "cream": "#f6f1eb", "blue": "#0443b5", "ink": "#000000", "sun": "#fbb833", "ruby": "#bd0000", "leaf": "#13a37f", "stone": "#e6e2dc", "muted": "#757575", "pillPink": "#f19be8", "pillOrange": "#ff6a3d", "pillMint": "#b8dcd9" },
+    "fonts": {
+      "sans": { "original": "Inter Display", "replacement": "Inter 400/500" },
+      "mono": { "original": "Geist Mono", "replacement": "Geist Mono 400" },
+      "pixel": { "original": "PP Mondwest (bitmap serif, commercial)", "replacement": "Jacquarda Bastarda 9", "reason": "closest pixel serif on Google Fonts after comparing Jacquard 12/24, Pixelify Sans, Silkscreen, Micro 5, Tiny5, VT323, Sixtyfour, Handjet, Jersey 10, DotGothic16, Workbench, Bitcount" },
+      "grotesk": { "original": "PP Neue Montreal Medium", "replacement": "Work Sans 500" },
+      "zh": { "title": "Noto Sans SC 500 (neutral sans tagline)", "body": "Noto Sans SC 400/500", "pixelHeadings": "ZCOOL QingKe HuangYou (blocky display, only for the pixel-serif headings)", "reason": "气质表『粗体展示 / 海报』行 + 中性无衬线正文" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Inter:wght@400;500&family=Jacquarda+Bastarda+9&family=Work+Sans:wght@500&family=Noto+Sans+SC:wght@400;500&family=ZCOOL+QingKe+HuangYou&display=swap"
+    },
+    "type": {
+      "h1": { "size": "240px", "weight": "400", "lineHeight": "192px", "letterSpacing": "-12px", "family": "pixel", "mobile": "84px" },
+      "h2": { "size": "100px", "weight": "500", "lineHeight": "100px", "letterSpacing": "-3px", "mobile": "38px" },
+      "h2strip": { "size": "130px", "weight": "500", "lineHeight": "143px", "letterSpacing": "-3.9px", "family": "grotesk" },
+      "h3": { "size": "56px", "weight": "500", "lineHeight": "61.6px", "letterSpacing": "-1.12px" },
+      "h4": { "size": "32px", "weight": "500", "lineHeight": "38.4px", "letterSpacing": "-0.64px" },
+      "body": { "size": "24px", "weight": "500", "lineHeight": "31.2px", "letterSpacing": "-0.24px" },
+      "label": { "size": "14px", "weight": "400", "lineHeight": "18.2px", "letterSpacing": "-0.28px", "family": "mono", "transform": "uppercase" }
+    },
+    "layout": { "containerMaxWidth": "1000px (closing headline) / 970px (about copy)", "paddingX": "14–16px edge gutters", "pixelCell": "1440/24 = 60px stair cells, 120px mosaic tiles" },
+    "radius": { "pill": "88px (only rounded thing on the page)" },
+    "shadow": "none"
+  },
+  "patterns": [
+    { "rule": "Everything is built from square pixel cells: the wordmark (5x5 grid letters), stair separators (24 columns x 3 rows), the 12x6 mosaic, strip top bands (30 columns), twinkling squares", "evidence": ["intro", "statement", "services", "strips", "footer"] },
+    { "rule": "Only two surfaces: cream #f6f1eb and cobalt #0443b5; black, sun, ruby, leaf appear only as full panels or glyph colours", "evidence": ["all"] },
+    { "rule": "Every small label is Geist Mono 14px uppercase; every paragraph is Inter 500 24px with -0.01em tracking", "evidence": ["intro", "services", "work", "strips", "footer"] },
+    { "rule": "Corners are cut diagonally instead of rounded (hero stage top-right, statement box, service frames top-left, footer panel, menu tab notch)", "evidence": ["intro", "statement", "services", "footer"] },
+    { "rule": "Frames are 1px lines (cream 60% on blue, blue 70% on cream); no fills, no shadows", "evidence": ["services", "footer nav", "work link"] },
+    { "rule": "Scroll does the storytelling: pinned scenes swap stages, cards stack with 40px offsets, headline words reveal", "evidence": ["intro", "work", "strips", "contact"] }
+  ],
+  "principles": [
+    { "trigger": "Need depth between layers", "decision": "Overlap flat panels and cut corners, never shadows", "reason": "pixel/print look must stay flat", "evidence": "0 box-shadows on the original", "restraint": true },
+    { "trigger": "Need roundness or softness", "decision": "Only the hero pill words are rounded (88px); every other box is square or diagonally cut", "reason": "keeps the block grid legible", "evidence": "most common radius 88px, everything else 0", "restraint": true },
+    { "trigger": "Need colour", "decision": "No gradients; colour comes from solid panels and per-letter glyph colours", "reason": "screen-print feel", "evidence": "0 gradients detected", "restraint": true },
+    { "trigger": "Need a headline voice", "decision": "Pixel serif only for service names and the work title; everything else neutral sans", "reason": "the pixel face is an accent, not a body face", "evidence": "h1 pixel 240px vs h2/h3/h4 Inter 500", "restraint": false }
+  ],
+  "motion": {
+    "enter": { "pills": "drop from -420px with rotation -25deg → set angle, 1.1s cubic-bezier(.3,1.4,.5,1), stagger 0.15s, then bob 14px 6s alternate" },
+    "pinnedScenes": [
+      { "index": 0, "track": "2610px", "content": "sticky 100vh intro with three stages switched by scroll fraction: hero < 0.555, POP stage < 0.848, KERN stage after" },
+      { "index": 1, "track": "8476px (5236 tall sticky panel with top calc(100vh - 5236px) + 3240 strip track)", "content": "black work wall, 4 project cards, parallax images (-0.12), title words slide 214px" },
+      { "index": 2, "track": "3240px", "content": "four 810px colour strips, first three sticky at top 0 / 40 / 80" },
+      { "index": 3, "track": "1800px", "content": "sticky cream closing headline with word-by-word reveal, blue 'Say hello' panel scrolls over it" }
+    ],
+    "scrollReveal": "none besides the scroll-driven pieces above",
+    "hover": "none (original has no hover styles)",
+    "pointer": [ { "kind": "cursor", "size": "16px square, cream, mix-blend difference, factor 1" }, { "kind": "parallax-same", "appliesTo": "two 37px squares in the hero stage", "factor": 0.04, "ease": "lerp 0.1" } ],
+    "smoothScroll": { "lib": "lenis", "options": { "duration": 1, "lerp": 0.1, "smoothWheel": true } },
+    "loops": ["twinkling pixels 2.4s steps(3) alternate", "marquee 30s linear (two rows, opposite directions)", "glyph colour cycle every 700ms (blue / sun / ruby)"]
+  },
+  "sections": [
+    { "role": "hero (scene 0)", "elements": ["stone stage 14px inset, dot grid, 15 slanted green/black bars, 6 pill words, 2 parallax squares, cut corner", "4 mono labels", "7-letter pixel wordmark POPKERN full width"] },
+    { "role": "content (scene 0 stage B)", "elements": ["pixel POP top-left colour cycling", "yellow 732x340 box with black mono label + 24px copy", "46 twinkling yellow squares"] },
+    { "role": "content (scene 0 stage C)", "elements": ["blue full panel", "cream mono label + 2-line copy", "pixel KERN cream bottom-right sliding in"] },
+    { "role": "content", "name": "Statement", "elements": ["blue section, cream box with cut top-right corner, h2 100px 3 lines", "about box offset 148px with wedge, mono label + h4 32px", "pixel stair down to cream"] },
+    { "role": "features", "name": "Services", "elements": ["Website card on blue: line frame with cut corner, mono labels, pixel serif h1 240px, 24px copy, three 300px cells with lucide icons", "stair up", "Branding card on cream with marquee cell", "12x6 mosaic"] },
+    { "role": "grid (scene 1)", "name": "Work", "elements": ["black tall panel", "pixel serif title words + (honestly)", "4 photo cards 1035px with cream tags", "outline link box with cut corner"] },
+    { "role": "features (scene 2)", "name": "Strips", "elements": ["yellow / black / ruby / blue panels with pixel top bands, 130px Work Sans h2, 24px copy, pixel icon image"] },
+    { "role": "cta (scene 3)", "name": "Contact", "elements": ["cream sticky 100px headline word reveal", "blue panel with concentric tinted frames + cream label 'Say hello'"] },
+    { "role": "footer", "elements": ["blue band with stair", "cream area with blue wedge", "multicolour pixel wordmark", "vertical credit strip, socials/email panel with slanted top, 4x2 nav grid"] }
+  ],
+  "assets": [
+    { "slot": "work card 1", "url": "https://picsum.photos/id/134/1600/1300", "credit": "Charlie Foster / Unsplash" },
+    { "slot": "work card 2", "url": "https://picsum.photos/id/164/1600/1300", "credit": "Linh Nguyen / Unsplash" },
+    { "slot": "work card 3", "url": "https://picsum.photos/id/240/1600/1300", "credit": "Elisabetta Foco / Unsplash" },
+    { "slot": "work card 4", "url": "https://picsum.photos/id/221/1600/1300", "credit": "Todd Quackenbush / Unsplash" }
+  ],
+  "responsive": { "nav": "no nav bar; fixed language switch + MENU tab at every width", "h1": "240px → 84px", "h2": "100px → 38px", "services": "cells stack to one column", "pills": "hidden below md" },
+  "substitutions": [
+    { "what": "hero showreel video", "replacement": "stone stage with slanted green/black bars + six floating pill words" },
+    { "what": "studio name / pixel wordmark", "replacement": "fictional Popkern, own 5x5 glyphs" },
+    { "what": "project photos", "replacement": "Lorem Picsum (Unsplash licence) architecture photos" },
+    { "what": "fonts", "replacement": "PP Mondwest → Jacquarda Bastarda 9; Inter Display → Inter; PP Neue Montreal → Work Sans; Geist Mono kept" }
+  ]
+}

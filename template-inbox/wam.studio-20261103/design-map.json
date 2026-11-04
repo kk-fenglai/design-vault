@@ -1,0 +1,569 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Helm North · Colour-Bar Architecture Studio Site",
+    "scope": "site",
+    "category": "房地产",
+    "tags": [
+      "White",
+      "Saturated colour bars",
+      "Grotesk display type",
+      "Project slider",
+      "Overlapping colour blocks",
+      "Bilingual EN/ZH"
+    ],
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "text": "#000000",
+      "muted": "#bebebe",
+      "mist": "#ececec",
+      "sage": "#77ad85",
+      "forest": "#2c5e2e",
+      "lagoon": "#00abbe",
+      "blush": "#d47182",
+      "signal": "#e9242a",
+      "oxblood": "#652d30",
+      "rust": "#d36d27",
+      "ember": "#ec7d2e",
+      "sun": "#fcd12e",
+      "cobalt": "#0067a0",
+      "plum": "#7a5fa0"
+    },
+    "fonts": {
+      "sans": {
+        "original": "die-grotesk-a / die-grotesk-b (Typotheque, commercial)",
+        "replacement": "Inter Tight 400 / 600",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap",
+        "reason": "商业字体;Inter Tight 是同类中性 grotesk 里字宽最接近的"
+      },
+      "zh": {
+        "display": "Noto Sans SC 400",
+        "body": "Noto Sans SC 400",
+        "reason": "英文标题是中性无衬线 grotesk、瑞士式版面 → 映射表第 2 行;虽是建筑行业但不用衬线",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "92px",
+        "weight": "400",
+        "lineHeight": "1",
+        "mobile": "30px"
+      },
+      "h2": {
+        "size": "80px",
+        "weight": "400",
+        "lineHeight": "1",
+        "mobile": "40px"
+      },
+      "h3": {
+        "size": "30px",
+        "weight": "400",
+        "lineHeight": "33px"
+      },
+      "body": {
+        "size": "55px",
+        "weight": "400",
+        "lineHeight": "66px",
+        "note": "大段陈述句"
+      },
+      "bodySmall": {
+        "size": "30px",
+        "lineHeight": "39px"
+      },
+      "small": {
+        "size": "12px",
+        "weight": "400"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1370px",
+      "tw": "max-w-[1370px], min-[1536px]:max-w-[calc(100%-70px)]",
+      "paddingX": "35px gutters (0 inside container at 1440)",
+      "grid": "30 columns (hero), 17 columns (art layers)"
+    },
+    "radius": {
+      "default": "0",
+      "small": "2px (icon buttons, language buttons, email input)"
+    },
+    "shadow": null,
+    "buttons": {
+      "primary": null,
+      "secondary": null,
+      "note": "原站没有实心按钮,所有 CTA 是灰色 #bebebe 文字链接,悬停变黑"
+    }
+  },
+  "effects": [
+    {
+      "name": "bar",
+      "css": ".bar{grid-column:var(--mc,var(--c));grid-row:var(--mr,var(--r))}",
+      "usedIn": [
+        "hero mark",
+        "grey mark",
+        "practice",
+        "feature one",
+        "award",
+        "footer"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "颜色只以实心直角色块出现(11 种饱和色),从不用于文字、按钮或区块底色",
+      "evidence": [
+        "hero mark",
+        "practice",
+        "feature 1-4",
+        "award"
+      ]
+    },
+    {
+      "rule": "文字只有黑 #000 和灰 #bebebe 两色;次要链接灰色、悬停变黑",
+      "evidence": [
+        "tagline",
+        "practice",
+        "features",
+        "footer"
+      ]
+    },
+    {
+      "rule": "全站只有 400 一种字重,层级只靠字号(92/80/55/30/12)",
+      "evidence": [
+        "h1",
+        "h2",
+        "statement",
+        "features"
+      ]
+    },
+    {
+      "rule": "色块按网格列宽排布(约 144px 宽、间隔约 100px),在区块之间断续延伸",
+      "evidence": [
+        "hero mark",
+        "colour stair",
+        "colour lintel",
+        "ticks"
+      ]
+    },
+    {
+      "rule": "项目图下方是 55px 大字标题 + 灰色 Read more,色块压在标题后面",
+      "evidence": [
+        "feature 1-4"
+      ]
+    },
+    {
+      "rule": "大量留白:区块之间 200–400px 空白,无分隔线",
+      "evidence": [
+        "全站"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要品牌识别",
+      "decision": "用彩色竖条拼成的字母图形代替 logo 大图",
+      "reason": "色块即品牌,既是首屏也是全站的装饰语言",
+      "evidence": "首屏、项目卡、页脚都是同一套色条",
+      "restraint": false
+    },
+    {
+      "trigger": "页面已经有 11 种饱和色",
+      "decision": "文字和交互一律黑白灰",
+      "reason": "让色块成为唯一的颜色来源",
+      "evidence": "文字色只有 #000 / #bebebe",
+      "restraint": true
+    },
+    {
+      "trigger": "需要层级",
+      "decision": "不加粗、不加阴影、不圆角,只改字号",
+      "reason": "保持海报式平面感",
+      "evidence": "全站 0 处 box-shadow,图片直角,只有 400 字重",
+      "restraint": true
+    },
+    {
+      "trigger": "需要动效",
+      "decision": "只给色块生长/展开和照片淡入,文字不做入场",
+      "reason": "运动集中在几何图形上",
+      "evidence": "scroll-probe:4 张项目图 opacity 1s ease 揭示,1 处滚动位移",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "appliesTo": [
+        "hero mark"
+      ],
+      "keyframes": "scaleY 0→1",
+      "duration": 1,
+      "ease": "cubic-bezier(0.215,0.61,0.355,1)",
+      "stagger": 0.06
+    },
+    "scrollReveal": {
+      "bars": "scaleY 0→1, 1s cubic-bezier(0.215,0.61,0.355,1), stagger 0.1s",
+      "photos": "opacity 0→1, 1s ease",
+      "appliesTo": [
+        "practice art",
+        "feature art",
+        "award art",
+        "slider photos",
+        "feature photos",
+        "news photo"
+      ],
+      "once": true
+    },
+    "scrollDriven": {
+      "appliesTo": "grey mark under h1",
+      "translateY": "scrollY × -0.12",
+      "transition": "transform 1.4s cubic-bezier(0.215,0.61,0.355,1)"
+    },
+    "hover": {
+      "link": "color #bebebe → #000, 300ms",
+      "navLink": "none",
+      "card": "none"
+    },
+    "sticky": [
+      "header (fixed, 64px, white)"
+    ],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "customCursor": "interaction-probe 未探到,不做"
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "name": "Header",
+      "layout": "logo left; EN/中文 + search + index button right",
+      "note": "fixed 64px white"
+    },
+    {
+      "role": "hero",
+      "name": "Hero Mark",
+      "layout": "30-col grid, 7 rows × 70px, 14 colour bars = HN monogram + 2 stripes",
+      "height": 571
+    },
+    {
+      "role": "hero",
+      "name": "Hero",
+      "elements": [
+        "h1 92px 'Ground for what comes next'",
+        "grey #ececec monogram 30-col × 7 × 100px with scroll drift"
+      ],
+      "height": 900
+    },
+    {
+      "role": "content",
+      "name": "Statement",
+      "elements": [
+        "word stack 55px",
+        "p 55/66 ~190 chars"
+      ],
+      "height": 720
+    },
+    {
+      "role": "grid",
+      "name": "Project Slider",
+      "elements": [
+        "4 colour ticks above",
+        "17 slides 1370×700",
+        "name + arrows + 01 / 17 counter"
+      ],
+      "height": 800
+    },
+    {
+      "role": "content",
+      "name": "Tagline",
+      "elements": [
+        "2 lines 55px",
+        "See all projects (muted)"
+      ],
+      "height": 235
+    },
+    {
+      "role": "content",
+      "name": "Practice Label",
+      "height": 144,
+      "mobile": "hidden"
+    },
+    {
+      "role": "content",
+      "name": "Colour Stair",
+      "height": 432,
+      "mobile": "hidden"
+    },
+    {
+      "role": "showcase",
+      "name": "Practice",
+      "layout": "art layer (17-col L-shape bars, 821px) overlapping text layer (right 42%, two h2 80px + p 30px + muted links)"
+    },
+    {
+      "role": "content",
+      "name": "Projects Label",
+      "height": 216,
+      "mobile": "hidden"
+    },
+    {
+      "role": "content",
+      "name": "Colour Lintel",
+      "height": 360,
+      "mobile": "hidden"
+    },
+    {
+      "role": "showcase",
+      "name": "Feature One",
+      "layout": "art layer 17-col (906px) overlapping card: photo 1270×714, 55px title, Read more"
+    },
+    {
+      "role": "content",
+      "name": "Colour Ticks",
+      "height": 144,
+      "mobile": "hidden"
+    },
+    {
+      "role": "showcase",
+      "name": "Feature Two",
+      "layout": "blush block + ticks, photo offset 17.9%, title over colour blocks"
+    },
+    {
+      "role": "showcase",
+      "name": "Feature Three",
+      "layout": "photo 92.7% left, title, Read more"
+    },
+    {
+      "role": "showcase",
+      "name": "Feature Four",
+      "layout": "plum/rust L frame, ticks, photo offset, title"
+    },
+    {
+      "role": "cta",
+      "name": "Newsletter",
+      "elements": [
+        "55px line",
+        "muted 55px Subscribe → inline email form"
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Award",
+      "layout": "colour frame art bottom-left + 55px statement overlapping; news card 480px top-right (h3 30px)"
+    },
+    {
+      "role": "footer",
+      "name": "Footer",
+      "layout": "grey slabs left, Follow / Instagram / LinkedIn / Subscribe right, legal line 12px"
+    }
+  ],
+  "responsive": {
+    "nav": "同桌面(无折叠)",
+    "labels/bands": "5 个装饰条和标签在 <768px 隐藏",
+    "overlaps": "Practice / Feature One 两层改为上下堆叠",
+    "grids": "hero 仍 30 列;practice 8 列;feature 14 列;award 8 列",
+    "h1": "92px → 30px",
+    "h2": "80px → 40px"
+  },
+  "assets": [
+    {
+      "slot": "slide-1",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/1031/1600/820",
+      "alt": "Tidewater Library",
+      "credit": "Mike Wilson on Unsplash — https://unsplash.com/photos/rM7B4DheQc0"
+    },
+    {
+      "slot": "slide-2",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/1048/1600/820",
+      "alt": "Meridian Exchange Tower",
+      "credit": "Anthony DELANOIX on Unsplash — https://unsplash.com/photos/b5POxb2aL9o"
+    },
+    {
+      "slot": "slide-3",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/1076/1600/820",
+      "alt": "Copperline Offices",
+      "credit": "Samuel Zeller on Unsplash — https://unsplash.com/photos/WlD3vixTVUg"
+    },
+    {
+      "slot": "slide-4",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/1081/1600/820",
+      "alt": "Stepwell Gallery",
+      "credit": "Julien Moreau on Unsplash — https://unsplash.com/photos/688Fna1pwOQ"
+    },
+    {
+      "slot": "slide-5",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/508/1600/820",
+      "alt": "Lantern Hall Chapel",
+      "credit": "Jeff Sheldon on Unsplash — https://unsplash.com/photos/u3gES0SUsnI"
+    },
+    {
+      "slot": "slide-6",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/620/1600/820",
+      "alt": "Fjord Cycle Bridge",
+      "credit": "Matthew Wiebe on Unsplash — https://unsplash.com/photos/HeVd38MWnw4"
+    },
+    {
+      "slot": "slide-7",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/621/1600/820",
+      "alt": "Southgate Interchange",
+      "credit": "Calvin Chin on Unsplash — https://unsplash.com/photos/LH9u2Us4T7A"
+    },
+    {
+      "slot": "slide-8",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/622/1600/820",
+      "alt": "Seabright Residences",
+      "credit": "Rúben dos Santos on Unsplash — https://unsplash.com/photos/DROwSrK20nE"
+    },
+    {
+      "slot": "slide-9",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/887/1600/820",
+      "alt": "Parkside Housing Block",
+      "credit": "Roman Kraft on Unsplash — https://unsplash.com/photos/7sMHTVJ0OTA"
+    },
+    {
+      "slot": "slide-10",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/893/1600/820",
+      "alt": "Weave Pavilion",
+      "credit": "Samuel Zeller on Unsplash — https://unsplash.com/photos/j0g8taxHZa0"
+    },
+    {
+      "slot": "slide-11",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/942/1600/820",
+      "alt": "Sail Hall",
+      "credit": "Carl Nenzen Loven on Unsplash — https://unsplash.com/photos/busqfOj6i80"
+    },
+    {
+      "slot": "slide-12",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/948/1600/820",
+      "alt": "Grid House Tower",
+      "credit": "Mihail Ribkin on Unsplash — https://unsplash.com/photos/VjmlDjePHjE"
+    },
+    {
+      "slot": "slide-13",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/949/1600/820",
+      "alt": "Rotunda Museum",
+      "credit": "Drew Patrick Miller on Unsplash — https://unsplash.com/photos/VLT62-JzddA"
+    },
+    {
+      "slot": "slide-14",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/953/1600/820",
+      "alt": "Courtyard Apartments",
+      "credit": "Alexandre Perotto on Unsplash — https://unsplash.com/photos/zCevd81eJDU"
+    },
+    {
+      "slot": "slide-15",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/546/1600/820",
+      "alt": "Old Granary Refit",
+      "credit": "Hartmut Tobies on Unsplash — https://unsplash.com/photos/O9TEKuI1Icw"
+    },
+    {
+      "slot": "slide-16",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/983/1600/820",
+      "alt": "Blackline Towers",
+      "credit": "Padurariu Alexandru on Unsplash — https://unsplash.com/photos/ZKBQmgMyf8s"
+    },
+    {
+      "slot": "slide-17",
+      "kind": "image",
+      "ratio": "1.96:1 (1370×700)",
+      "url": "https://picsum.photos/id/972/1600/820",
+      "alt": "Fogbank Plaza",
+      "credit": "Matthew Wiebe on Unsplash — https://unsplash.com/photos/VviFtDJakYk"
+    },
+    {
+      "slot": "feature-1",
+      "kind": "image",
+      "ratio": "1270:714",
+      "url": "https://picsum.photos/id/951/1600/900",
+      "credit": "Sérgio Rola on Unsplash — https://unsplash.com/photos/4aQY2CrXsa8"
+    },
+    {
+      "slot": "feature-2",
+      "kind": "image",
+      "ratio": "1125:633",
+      "url": "https://picsum.photos/id/625/1600/900",
+      "credit": "Breather on Unsplash — https://unsplash.com/photos/DEdM9Vs6s8w"
+    },
+    {
+      "slot": "feature-3",
+      "kind": "image",
+      "ratio": "1270:714",
+      "url": "https://picsum.photos/id/947/1600/900",
+      "credit": "Anthony DELANOIX on Unsplash — https://unsplash.com/photos/vNAZubsDWMg"
+    },
+    {
+      "slot": "feature-4",
+      "kind": "image",
+      "ratio": "1125:633",
+      "url": "https://picsum.photos/id/954/1600/900",
+      "credit": "Todd Quackenbush on Unsplash — https://unsplash.com/photos/JJB_K8aCPU4"
+    },
+    {
+      "slot": "news",
+      "kind": "image",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/1054/960/720",
+      "credit": "Sérgio Rola on Unsplash — https://unsplash.com/photos/B1amIgaNkwA"
+    },
+    {
+      "slot": "hero-mark / grey mark / practice art / project frames / footer slabs",
+      "kind": "css",
+      "note": "solid square-cornered CSS grid bars, own HN monogram"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "die-grotesk-a / b",
+      "replacement": "Inter Tight"
+    },
+    {
+      "what": "3 project videos in slider",
+      "replacement": "17 still photos (Lorem Picsum)"
+    },
+    {
+      "what": "original site letter shapes",
+      "replacement": "own HN bar monogram"
+    },
+    {
+      "what": "Acknowledgement of Country intro overlay",
+      "replacement": "omitted"
+    }
+  ]
+}

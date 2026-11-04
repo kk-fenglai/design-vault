@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office of Fine Signals — Design &amp; Technology Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;560&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #dbdbdb; color: #33353a; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .ticker-word { line-height: 1.3; }
+  .skip { position: absolute; left: 0; top: 0; z-index: 60; transform: translateX(-100%); background: #ffffff; border: 1px solid #000000; padding: 5px 10px; font-size: 14px; line-height: 20px; color: #33353a; }
+  .skip:focus { transform: none; }
+  .wall { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  @media (min-width: 768px) { .wall { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: calc((100vw - 6px) / 5); grid-auto-flow: dense; } }
+  @media (min-width: 1280px) { .wall { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(26, calc((100vw - 8px) / 7)) auto; grid-auto-rows: auto; } }
+  .media { width: var(--wm); }
+  @media (min-width: 768px) { .media { width: var(--w); } }
+  .mock { container-type: inline-size; }
+  .mark { background-image: linear-gradient(to right, #dbfe71, #dbfe71); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.3s ease-out; }
+  .mark.in { background-size: 100% 100%; }
+  .fade { opacity: 0; transition: opacity 0.3s ease; }
+  .fade.in { opacity: 1; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker { animation: marquee 100s linear infinite; }
+  @keyframes sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+  .sway { animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin-slow { animation: spin 24s linear infinite; }
+  .lang-btn { height: 40px; padding: 0 14px; border-radius: 9999px; font-size: 16px; line-height: 24px; color: #33353a; background: transparent; transition: background-color 0.3s ease, color 0.3s ease; }
+  .lang-btn[aria-pressed="true"] { background: #000000; color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker, .sway, .spin-slow { animation: none; }
+    .fade { opacity: 1; transition: none; }
+    .mark { background-size: 100% 100%; transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-top-\[3px\]{top:-3px}.left-0{left:0}.left-\[24\%\]{left:24%}.left-\[7\%\]{left:7%}.right-0{right:0}.right-5{right:1.25rem}.right-\[4\%\]{right:4%}.right-\[6\%\]{right:6%}.top-1\/2{top:50%}.top-5{top:1.25rem}.top-\[3\%\]{top:3%}.top-\[8\%\]{top:8%}.z-50{z-index:50}.col-span-full{grid-column:1/-1}.float-left{float:left}.mx-auto{margin-left:auto;margin-right:auto}.ml-1{margin-left:.25rem}.ml-\[48\%\]{margin-left:48%}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-\[3\%\]{margin-top:3%}.mt-\[5\%\]{margin-top:5%}.mt-\[6\%\]{margin-top:6%}.mt-\[7\%\]{margin-top:7%}.mt-\[8\%\]{margin-top:8%}.mt-auto{margin-top:auto}.mt-px{margin-top:1px}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.flow-root{display:flow-root}.grid{display:grid}.inline-grid{display:inline-grid}.hidden{display:none}.aspect-\[821\/468\]{aspect-ratio:821/468}.aspect-square{aspect-ratio:1/1}.size-12{width:3rem;height:3rem}.size-\[11cqw\]{width:11cqw;height:11cqw}.size-\[2\.6cqw\]{width:2.6cqw;height:2.6cqw}.size-\[46\%\]{width:46%;height:46%}.size-\[62\%\]{width:62%;height:62%}.size-\[72\%\]{width:72%;height:72%}.size-\[7cqw\]{width:7cqw;height:7cqw}.size-\[7px\]{width:7px;height:7px}.h-12{height:3rem}.h-\[1\.2cqw\]{height:1.2cqw}.h-\[1\.6cqw\]{height:1.6cqw}.h-\[11\%\]{height:11%}.h-\[34\%\]{height:34%}.h-\[56\%\]{height:56%}.h-\[62\%\]{height:62%}.h-full{height:100%}.h-px{height:1px}.min-h-0{min-height:0}.min-h-\[212px\]{min-height:212px}.w-\[186px\]{width:186px}.w-\[40\%\]{width:40%}.w-\[42\%\]{width:42%}.w-\[44\%\]{width:44%}.w-\[45\%\]{width:45%}.w-\[46\%\]{width:46%}.w-\[60\%\]{width:60%}.w-\[90\%\]{width:90%}.w-\[95\%\]{width:95%}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.max-w-\[1080px\]{max-width:1080px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-\[repeat\(19\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:repeat(19,minmax(0,1fr))}.flex-col{flex-direction:column}.place-items-center{place-items:center}.content-start{align-content:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.gap-12{gap:3rem}.gap-5{gap:1.25rem}.gap-\[0\.7cqw\]{gap:.7cqw}.gap-\[1\.5cqw\]{gap:1.5cqw}.gap-\[2cqw\]{gap:2cqw}.gap-\[3cqw\]{gap:3cqw}.gap-\[4cqw\]{gap:4cqw}.gap-\[5cqw\]{gap:5cqw}.gap-px{gap:1px}.space-y-\[2cqw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2cqw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2cqw*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[10px\]{border-radius:10px}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-bl-\[10px\]{border-bottom-left-radius:10px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#33353a\]{--tw-border-opacity:1;border-color:rgb(51 53 58/var(--tw-border-opacity,1))}.border-\[\#33353a\]\/25{border-color:rgba(51,53,58,.25)}.border-\[\#33353a\]\/30{border-color:rgba(51,53,58,.3)}.border-ink{--tw-border-opacity:1;border-color:rgb(51 53 58/var(--tw-border-opacity,1))}.bg-\[\#33353a\]{--tw-bg-opacity:1;background-color:rgb(51 53 58/var(--tw-bg-opacity,1))}.bg-\[\#33353a\]\/25{background-color:rgba(51,53,58,.25)}.bg-\[\#33353a\]\/30{background-color:rgba(51,53,58,.3)}.bg-\[\#33353a\]\/50{background-color:rgba(51,53,58,.5)}.bg-\[\#3ee6a8\]{--tw-bg-opacity:1;background-color:rgb(62 230 168/var(--tw-bg-opacity,1))}.bg-\[\#5b2ef5\]{--tw-bg-opacity:1;background-color:rgb(91 46 245/var(--tw-bg-opacity,1))}.bg-\[\#6a8fe0\]{--tw-bg-opacity:1;background-color:rgb(106 143 224/var(--tw-bg-opacity,1))}.bg-\[\#7fd08a\]{--tw-bg-opacity:1;background-color:rgb(127 208 138/var(--tw-bg-opacity,1))}.bg-\[\#c8f53c\]{--tw-bg-opacity:1;background-color:rgb(200 245 60/var(--tw-bg-opacity,1))}.bg-\[\#d9736b\]{--tw-bg-opacity:1;background-color:rgb(217 115 107/var(--tw-bg-opacity,1))}.bg-\[\#e8553d\]{--tw-bg-opacity:1;background-color:rgb(232 85 61/var(--tw-bg-opacity,1))}.bg-\[\#e9e3d6\]{--tw-bg-opacity:1;background-color:rgb(233 227 214/var(--tw-bg-opacity,1))}.bg-\[\#ebebeb\]{--tw-bg-opacity:1;background-color:rgb(235 235 235/var(--tw-bg-opacity,1))}.bg-\[\#efebe4\]{--tw-bg-opacity:1;background-color:rgb(239 235 228/var(--tw-bg-opacity,1))}.bg-\[\#f2a65a\]{--tw-bg-opacity:1;background-color:rgb(242 166 90/var(--tw-bg-opacity,1))}.bg-\[\#f2f2f2\]{--tw-bg-opacity:1;background-color:rgb(242 242 242/var(--tw-bg-opacity,1))}.bg-\[\#f5fcb8\]{--tw-bg-opacity:1;background-color:rgb(245 252 184/var(--tw-bg-opacity,1))}.bg-\[\#f6e7b4\]{--tw-bg-opacity:1;background-color:rgb(246 231 180/var(--tw-bg-opacity,1))}.bg-\[\#ff5b14\]{--tw-bg-opacity:1;background-color:rgb(255 91 20/var(--tw-bg-opacity,1))}.bg-\[\#ff8a5c\]{--tw-bg-opacity:1;background-color:rgb(255 138 92/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-cell{--tw-bg-opacity:1;background-color:rgb(242 242 242/var(--tw-bg-opacity,1))}.bg-cream{--tw-bg-opacity:1;background-color:rgb(249 255 198/var(--tw-bg-opacity,1))}.bg-mint{--tw-bg-opacity:1;background-color:rgb(40 255 192/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(219 219 219/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-repeat-x{background-repeat:repeat-x}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-\[11\%\]{padding:11%}.p-\[6\%\]{padding:6%}.p-\[7\%\]{padding:7%}.p-\[8\%\]{padding:8%}.p-px{padding:1px}.px-2{padding-left:.5rem;padding-right:.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[30px\]{padding-left:30px;padding-right:30px}.px-\[3cqw\]{padding-left:3cqw;padding-right:3cqw}.px-\[4cqw\]{padding-left:4cqw;padding-right:4cqw}.px-\[5cqw\]{padding-left:5cqw;padding-right:5cqw}.px-\[6\%\]{padding-left:6%;padding-right:6%}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-\[1\.5cqw\]{padding-top:1.5cqw;padding-bottom:1.5cqw}.py-\[2\.5cqw\]{padding-top:2.5cqw;padding-bottom:2.5cqw}.py-\[2cqw\]{padding-top:2cqw;padding-bottom:2cqw}.py-\[30px\]{padding-top:30px;padding-bottom:30px}.pb-10{padding-bottom:2.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-\[20\%\]{padding-left:20%}.pr-10{padding-right:2.5rem}.pr-12{padding-right:3rem}.pr-\[8\%\]{padding-right:8%}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-\[1cqw\]{padding-top:1cqw}.pt-\[3\.6\%\]{padding-top:3.6%}.pt-\[8\%\]{padding-top:8%}.pt-\[92px\]{padding-top:92px}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-\[13px\]{font-size:13px}.text-\[18px\]{font-size:18px}.text-\[48px\]{font-size:48px}.text-\[56px\]{font-size:56px}.text-base{font-size:1rem;line-height:1.5rem}.font-\[560\]{font-weight:560}.font-bold{font-weight:700}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-6{line-height:1.5rem}.leading-\[0\.93\]{line-height:.93}.leading-\[0\.96\]{line-height:.96}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.4\]{line-height:1.4}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.03em\]{letter-spacing:.03em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.15em\]{letter-spacing:.15em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-\[\#333333\]{--tw-text-opacity:1;color:rgb(51 51 51/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(51 53 58/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.\[writing-mode\:vertical-rl\]{writing-mode:vertical-rl}.placeholder\:text-\[\#33353a\]\/50::-moz-placeholder{color:rgba(51,53,58,.5)}.placeholder\:text-\[\#33353a\]\/50::placeholder{color:rgba(51,53,58,.5)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:768px){.md\:right-10{right:2.5rem}.md\:top-10{top:2.5rem}.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-5{grid-column:span 5/span 5}.md\:row-span-2{grid-row:span 2/span 2}.md\:row-span-3{grid-row:span 3/span 3}.md\:row-span-4{grid-row:span 4/span 4}.md\:float-left{float:left}.md\:ml-auto{margin-left:auto}.md\:mt-0{margin-top:0}.md\:mt-10{margin-top:2.5rem}.md\:mt-auto{margin-top:auto}.md\:flow-root{display:flow-root}.md\:aspect-auto{aspect-ratio:auto}.md\:h-\[76\%\]{height:76%}.md\:min-h-\[497px\]{min-height:497px}.md\:w-1\/2{width:50%}.md\:w-\[45\%\]{width:45%}.md\:w-\[52\%\]{width:52%}.md\:w-\[55\%\]{width:55%}.md\:w-\[74\%\]{width:74%}.md\:flex-row{flex-direction:row}.md\:gap-0{gap:0}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:py-\[60px\]{padding-top:60px;padding-bottom:60px}.md\:pb-6{padding-bottom:1.5rem}.md\:pb-\[45px\]{padding-bottom:45px}.md\:pl-5{padding-left:1.25rem}.md\:pr-5{padding-right:1.25rem}.md\:pt-\[30px\]{padding-top:30px}.md\:pt-\[40px\]{padding-top:40px}.md\:pt-\[50px\]{padding-top:50px}.md\:text-\[100px\]{font-size:100px}.md\:text-\[120px\]{font-size:120px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[25px\]{font-size:25px}.md\:text-\[96px\]{font-size:96px}}@media (min-width:1280px){.xl\:px-10{padding-left:2.5rem;padding-right:2.5rem}.xl\:pb-10{padding-bottom:2.5rem}.xl\:text-\[138\.5px\]{font-size:138.5px}.xl\:text-\[27px\]{font-size:27px}.xl\:\[grid-column\:1\/span_2\]{grid-column:1/span 2}.xl\:\[grid-column\:1\/span_3\]{grid-column:1/span 3}.xl\:\[grid-column\:1\/span_4\]{grid-column:1/span 4}.xl\:\[grid-column\:1\/span_5\]{grid-column:1/span 5}.xl\:\[grid-column\:3\/span_4\]{grid-column:3/span 4}.xl\:\[grid-column\:4\/span_2\]{grid-column:4/span 2}.xl\:\[grid-column\:4\/span_3\]{grid-column:4/span 3}.xl\:\[grid-column\:4\/span_4\]{grid-column:4/span 4}.xl\:\[grid-column\:5\/span_3\]{grid-column:5/span 3}.xl\:\[grid-row\:1\/span_3\]{grid-row:1/span 3}.xl\:\[grid-row\:10\/span_3\]{grid-row:10/span 3}.xl\:\[grid-row\:11\/span_2\]{grid-row:11/span 2}.xl\:\[grid-row\:13\/span_2\]{grid-row:13/span 2}.xl\:\[grid-row\:15\/span_2\]{grid-row:15/span 2}.xl\:\[grid-row\:15\/span_3\]{grid-row:15/span 3}.xl\:\[grid-row\:17\/span_4\]{grid-row:17/span 4}.xl\:\[grid-row\:18\/span_2\]{grid-row:18/span 2}.xl\:\[grid-row\:20\/span_4\]{grid-row:20/span 4}.xl\:\[grid-row\:21\/span_3\]{grid-row:21/span 3}.xl\:\[grid-row\:24\/span_3\]{grid-row:24/span 3}.xl\:\[grid-row\:27\]{grid-row:27}.xl\:\[grid-row\:4\/span_2\]{grid-row:4/span 2}.xl\:\[grid-row\:4\/span_4\]{grid-row:4/span 4}.xl\:\[grid-row\:6\/span_4\]{grid-row:6/span 4}.xl\:\[grid-row\:8\/span_3\]{grid-row:8/span 3}}@media (min-width:1800px){.min-\[1800px\]\:max-w-\[1500px\]{max-width:1500px}.min-\[1800px\]\:text-\[200px\]{font-size:200px}.min-\[1800px\]\:text-\[35px\]{font-size:35px}}</style>
+</head>
+<body class="bg-page font-sans text-ink">
+<a class="skip" href="#work">Skip to main content</a>
+<a class="skip" href="#menu-button">Skip to primary navigation</a>
+<div class="p-px">
+
+  <!-- Header -->
+  <header class="rounded bg-cream pb-6 pt-[92px] md:pb-[45px] md:pt-[30px]">
+    <h1 class="px-5 text-[48px] font-[560] leading-[0.96] tracking-[-0.01em] md:px-10 md:text-[120px] xl:text-[138.5px] min-[1800px]:text-[200px]">Office of<br>Fine Signals</h1>
+    <div class="mt-5 max-w-[1080px] px-5 text-[18px] leading-[1.2] md:mt-10 md:flow-root md:px-10 md:text-[25px] xl:text-[27px] min-[1800px]:max-w-[1500px] min-[1800px]:text-[35px]">
+      <p class="md:float-left md:w-1/2 md:pr-5">Office of Fine Signals is an independent design and technology studio.</p>
+      <p class="mt-3 md:float-left md:mt-0 md:w-1/2 md:pl-5">We shape useful, digitally native brands for culture and commerce.</p>
+    </div>
+    <div class="fixed right-5 top-5 z-50 whitespace-nowrap text-right md:right-10 md:top-10">
+      <nav id="menu" aria-label="Primary" class="hidden align-middle">
+        <a href="#top" class="mr-1 inline-flex h-12 items-center rounded-full bg-white px-[30px] text-base">Home</a>
+        <a href="#work" class="mr-1 inline-flex h-12 items-center rounded-full bg-white px-[30px] text-base">Work</a>
+        <a href="#jobs" class="mr-1 inline-flex h-12 items-center rounded-full bg-white px-[30px] text-base">Jobs</a>
+        <a href="#contact" class="mr-1 inline-flex h-12 items-center rounded-full bg-white px-[30px] text-base">About Us</a>
+      </nav>
+      <div role="group" aria-label="Language" class="inline-flex h-12 items-center rounded-full bg-white p-1 align-middle">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" class="ml-1 inline-grid size-12 place-items-center rounded-full bg-white align-middle text-ink transition-colors duration-300">
+        <svg class="icon-open" width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1h18M1 9h18"/></svg>
+        <svg class="icon-close hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Work wall -->
+  <main id="work" class="wall mt-px">
+
+    <!-- 1 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-2 md:row-span-3 xl:[grid-column:1/span_2] xl:[grid-row:1/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media grid aspect-square place-items-center rounded-[10px] bg-[#ebebeb]" style="--w:80%;--wm:84%">
+            <svg class="sway w-[40%]" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 54a36 36 0 0 1 72 0z" fill="#000"/><rect x="14" y="62" width="72" height="10" fill="#000"/><circle cx="50" cy="86" r="8" fill="#000"/></svg>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Identity and website for a knitwear label</p><p>Halden Knit Co.</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 2 -->
+    <a href="#work" class="relative flex flex-col overflow-hidden rounded bg-cell md:col-span-4 md:row-span-3 xl:[grid-column:3/span_4] xl:[grid-row:1/span_3]">
+      <figure class="flex h-full flex-col">
+        <img src="https://picsum.photos/id/40/1642/936" alt="Close-up of a cat's nose and whiskers" class="fade aspect-[821/468] w-full object-cover md:aspect-auto md:h-[76%]">
+        <figcaption class="mt-auto px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Ceramics and homeware website</p><p>Ostra Kiln</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 3 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-4 md:row-span-4 xl:[grid-column:1/span_4] xl:[grid-row:4/span_4]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media aspect-square" style="--w:72%;--wm:80%">
+            <svg viewBox="0 0 300 300" class="h-full w-full" role="img" aria-label="Glazed stone stack sculpture">
+              <defs>
+                <radialGradient id="glaze" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#e2e2e2"/><stop offset="1" stop-color="#a8a8a8"/></radialGradient>
+                <radialGradient id="ground" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="150" cy="266" rx="100" ry="12" fill="url(#ground)"/>
+              <ellipse cx="150" cy="226" rx="80" ry="38" fill="url(#glaze)"/>
+              <ellipse cx="144" cy="164" rx="58" ry="30" fill="url(#glaze)"/>
+              <ellipse cx="154" cy="114" rx="40" ry="22" fill="url(#glaze)"/>
+              <circle cx="150" cy="76" r="18" fill="url(#glaze)"/>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Harbour Museum of Making</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 4 -->
+    <a id="jobs" href="#jobs" class="flex min-h-[212px] flex-col items-center justify-center gap-5 rounded bg-cell md:col-span-3 md:row-span-2 xl:[grid-column:5/span_3] xl:[grid-row:4/span_2]">
+      <p class="mark text-[18px] leading-[1.4]">Motion designers wanted</p>
+      <span class="inline-flex h-12 items-center rounded-[24px] bg-black px-[30px] text-base text-white">Read the brief →</span>
+    </a>
+
+    <!-- 5 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-4 xl:[grid-column:5/span_3] xl:[grid-row:6/span_4]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock flex flex-col overflow-hidden rounded-[10px] bg-white text-[#333333]" style="--w:66%;--wm:84%;aspect-ratio:404/623">
+            <div class="relative h-[11%] shrink-0 px-[6%] pt-[3.6%]">
+              <span class="font-[560] tracking-[-0.02em]" style="font-size:6cqw">HALYARD<span class="font-normal">radio</span></span>
+              <span class="absolute right-[6%] top-1/2 flex -translate-y-1/2 items-center gap-[4cqw]" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </span>
+            </div>
+            <img src="https://picsum.photos/id/192/808/600" alt="Silhouettes of people in a tall glass hall" class="fade h-[34%] w-full shrink-0 object-cover">
+            <div class="relative flex-1 pl-[20%] pr-[8%] pt-[8%]">
+              <span class="absolute left-[7%] top-[8%] tracking-[0.2em] [writing-mode:vertical-rl]" style="font-size:3cqw">IN BRIEF</span>
+              <p class="uppercase leading-[1.05]" style="font-size:7cqw">Late-night radio for people who work while the city sleeps</p>
+              <span class="mt-[8%] inline-flex items-center gap-[2cqw] bg-[#f5fcb8] px-[4cqw] py-[2.5cqw] tracking-[0.15em]" style="font-size:3cqw">LISTEN NOW <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Halyard Radio</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 6 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-3 xl:[grid-column:1/span_3] xl:[grid-row:8/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock flex flex-col overflow-hidden rounded-[10px] bg-[#ff8a5c] p-[7%]" style="--w:38%;--wm:62%;aspect-ratio:236/418">
+            <p style="font-size:5cqw">14 March 2026</p>
+            <p class="mt-[5%] leading-[1.1]" style="font-size:11cqw">How to start a ceramics practice from scratch</p>
+            <div class="mt-[6%] flex w-max gap-[3cqw]" style="font-size:5.4cqw">
+              <span class="rounded-full bg-white px-[5cqw] py-[2cqw]">Clay</span>
+              <span class="rounded-full bg-white px-[5cqw] py-[2cqw]">Glaze</span>
+            </div>
+            <img src="https://picsum.photos/id/64/440/400" alt="Woman in sunglasses holding wild daisies in a field" class="fade mt-[7%] min-h-0 w-full flex-1 object-cover">
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Northfield School of Craft</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 7 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-3 xl:[grid-column:4/span_3] xl:[grid-row:10/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock flex flex-col bg-white p-[6%]" style="--w:48%;--wm:66%;aspect-ratio:295/418">
+            <img loading="lazy" decoding="async" src="https://picsum.photos/id/78/520/440" alt="Carved wooden doorway in an old stone facade" class="fade h-[62%] w-full object-cover">
+            <div class="mt-[7%] flow-root">
+              <p class="float-left w-[42%] font-serif font-bold uppercase leading-[1.05] tracking-[0.04em]" style="font-size:6cqw">Ashby &amp; Rowe</p>
+              <div class="ml-[48%] space-y-[2cqw] pt-[1cqw]" aria-hidden="true">
+                <div class="h-[1.6cqw] w-full bg-[#33353a]/50"></div>
+                <div class="h-[1.6cqw] w-[90%] bg-[#33353a]/50"></div>
+                <div class="h-[1.6cqw] w-[95%] bg-[#33353a]/50"></div>
+                <div class="h-[1.6cqw] w-[60%] bg-[#33353a]/50"></div>
+                <div class="h-[1.2cqw] w-[45%] bg-[#33353a]/25"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Property compliment slip</p><p>Ashby &amp; Rowe</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 8 -->
+    <a href="#jobs" class="flex min-h-[212px] flex-col items-center justify-center gap-5 rounded bg-cell md:col-span-3 md:row-span-2 xl:[grid-column:1/span_3] xl:[grid-row:11/span_2]">
+      <p class="mark text-[18px] leading-[1.4]">Looking for a studio residency?</p>
+      <span class="inline-flex h-12 items-center rounded-[24px] bg-black px-[30px] text-base text-white">Apply now →</span>
+    </a>
+
+    <!-- 9 -->
+    <a href="#work" class="relative flex flex-col overflow-hidden rounded bg-cell md:col-span-5 md:row-span-2 xl:[grid-column:1/span_5] xl:[grid-row:13/span_2]">
+      <figure class="flex h-full flex-col">
+        <div class="fade relative ml-auto w-full rounded-bl-[10px] bg-repeat-x md:w-[74%]" role="img" aria-label="A mountain road, repeated three times" style="aspect-ratio:759/322;background-image:url(https://picsum.photos/id/191/506/644);background-size:auto 100%">
+          <span class="absolute left-[24%] top-[8%] bg-[#ff5b14] px-2 py-1 text-[13px] font-[560] tracking-[0.06em] text-white">OKTO</span>
+        </div>
+        <figcaption class="mt-auto px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Okto Cycling Club</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 10 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-3 xl:[grid-column:1/span_3] xl:[grid-row:15/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock flex aspect-square flex-col rounded-[10px] bg-[#c8f53c] p-[11%]" style="--w:68%;--wm:84%">
+            <p class="leading-[1.06]" style="font-size:8.6cqw">Announcing the first Paperhouse Reading Prize</p>
+            <div class="relative mt-auto h-px w-full bg-[#33353a]/30"><span class="absolute -top-[3px] left-0 size-[7px] rounded-full bg-[#33353a]"></span></div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website design and build</p><p>Paperhouse Journal</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 11 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-2 md:row-span-2 xl:[grid-column:4/span_2] xl:[grid-row:15/span_2]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[40px]">
+          <div class="media grid aspect-square place-items-center bg-black" style="--w:59%;--wm:60%">
+            <svg class="w-[46%]" viewBox="0 0 100 100" role="img" aria-label="Ferro Goods monogram"><path d="M22 84V42a24 24 0 0 1 24-24h34v20H48a6 6 0 0 0-6 6v40z" fill="#fff"/><rect x="42" y="50" width="30" height="14" fill="#fff"/></svg>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>E-commerce website</p><p>Ferro Goods</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 12 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-4 xl:[grid-column:4/span_3] xl:[grid-row:17/span_4]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock relative flex flex-col rounded-[10px] bg-white p-[8%]" style="--w:71%;--wm:84%;aspect-ratio:437/623">
+            <p class="font-serif leading-[1.1]" style="font-size:7.6cqw">Look slowly, together.</p>
+            <p class="mt-[3%]" style="font-size:3.2cqw">→ Visit the collection</p>
+            <div class="mt-[8%] grid aspect-square w-full place-items-center bg-[#e9e3d6]" role="img" aria-label="Painting of three nested circles">
+              <div class="grid size-[72%] place-items-center rounded-full bg-[#f2a65a]"><div class="grid size-[62%] place-items-center rounded-full bg-[#f6e7b4]"><div class="size-[46%] rounded-full bg-[#e8553d]"></div></div></div>
+            </div>
+            <div class="relative mt-[6%]">
+              <p class="font-serif" style="font-size:3.4cqw">Ines Marlow</p>
+              <p class="font-serif italic" style="font-size:3.4cqw">Study in Three Circles, 1974</p>
+              <span class="absolute right-0 top-1/2 flex -translate-y-1/2 gap-[2cqw]" aria-hidden="true">
+                <span class="grid size-[7cqw] place-items-center rounded-full border border-[#33353a]"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <span class="grid size-[7cqw] place-items-center rounded-full border border-[#33353a]"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Art foundation website</p><p>The Wren Collection</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 13 -->
+    <a href="#work" class="relative flex flex-col overflow-hidden rounded bg-cell md:col-span-3 md:row-span-2 xl:[grid-column:1/span_3] xl:[grid-row:18/span_2]">
+      <figure class="flex h-full flex-col">
+        <div class="grid aspect-square w-full place-items-center rounded-bl-[10px] bg-[#efebe4] md:ml-auto md:w-[52%]">
+          <svg class="w-[42%]" viewBox="0 0 100 100" fill="none" stroke="#33353a" stroke-width="2.4" stroke-linejoin="round" role="img" aria-label="Line drawing of a desk lamp"><path d="M30 88h40M50 88V70M50 70l-18-26M32 44l20-18"/><path d="M48 22l16 16-6 6-16-16z"/><path d="M58 40l12 12"/><circle cx="32" cy="44" r="3"/><circle cx="50" cy="70" r="3"/></svg>
+        </div>
+        <figcaption class="mt-auto px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Real estate website</p><p>Field &amp; Hearth</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 14 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-4 xl:[grid-column:1/span_3] xl:[grid-row:20/span_4]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock relative flex flex-col bg-white p-[6%]" style="--w:69%;--wm:84%;aspect-ratio:423/623">
+            <span class="absolute right-[4%] top-[3%] grid size-[11cqw] place-items-center rounded-full bg-[#3ee6a8] font-[560]" style="font-size:5.5cqw">L</span>
+            <div class="flex w-max gap-[5cqw]" style="font-size:2.6cqw">
+              <span class="inline-flex items-center gap-[1.5cqw]"><i class="size-[2.6cqw] bg-[#6a8fe0]"></i>£18</span>
+              <span class="inline-flex items-center gap-[1.5cqw]"><i class="size-[2.6cqw] bg-[#7fd08a]"></i>£26</span>
+              <span class="inline-flex items-center gap-[1.5cqw]"><i class="size-[2.6cqw] bg-[#d9736b]"></i>£34</span>
+            </div>
+            <div class="mx-auto mt-[5%] w-[44%] border border-[#33353a]/30 py-[2cqw] text-center tracking-[0.2em]" style="font-size:2.4cqw">STAGE</div>
+            <div id="seats" class="mt-[5%] grid flex-1 grid-cols-[repeat(19,minmax(0,1fr))] content-start gap-[0.7cqw]" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Linden Concert Hall</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 15 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-4 md:row-span-3 xl:[grid-column:4/span_4] xl:[grid-row:21/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media mock flex flex-col rounded-[10px] bg-white p-[6%]" style="--w:29%;--wm:62%;aspect-ratio:236/418">
+            <img loading="lazy" decoding="async" src="https://picsum.photos/id/312/440/460" alt="Honey dripping into a ceramic pot" class="fade h-[56%] w-full object-cover">
+            <p class="mt-[6%]" style="font-size:4.4cqw">Stories</p>
+            <p class="mt-[3%] leading-[1.3]" style="font-size:6.2cqw">How three potters found their first studio</p>
+            <div class="mt-[6%] flex w-max gap-[2cqw]" style="font-size:3.8cqw">
+              <span class="bg-[#f2f2f2] px-[3cqw] py-[1.5cqw]">New makers</span>
+              <span class="bg-[#f2f2f2] px-[3cqw] py-[1.5cqw]">Studios</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Website</p><p>Guild of Makers</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- 16 -->
+    <a href="#work" class="flex min-h-[212px] flex-col items-center justify-center gap-5 rounded bg-cell md:col-span-3 md:row-span-3 xl:[grid-column:1/span_3] xl:[grid-row:24/span_3]">
+      <p class="mark text-[18px] leading-[1.4]">See every project</p>
+      <span class="inline-flex h-12 items-center rounded-[24px] bg-black px-[30px] text-base text-white">All work →</span>
+    </a>
+
+    <!-- 17 -->
+    <a href="#work" class="relative flex flex-col rounded bg-cell md:col-span-3 md:row-span-3 xl:[grid-column:4/span_3] xl:[grid-row:24/span_3]">
+      <figure class="flex h-full flex-col">
+        <div class="flex flex-1 items-center justify-center px-5 pt-5 md:pt-[50px]">
+          <div class="media grid aspect-square place-items-center rounded-[10px] bg-[#5b2ef5]" style="--w:68%;--wm:84%">
+            <svg class="spin-slow w-[46%]" viewBox="0 0 100 100" role="img" aria-label="The Kite Awards flower mark"><path d="M50 8a20 20 0 0 1 20 20 20 20 0 0 1 22 22 20 20 0 0 1-22 22 20 20 0 0 1-20 20 20 20 0 0 1-20-20A20 20 0 0 1 8 50a20 20 0 0 1 22-22A20 20 0 0 1 50 8z" fill="#ff5b14"/></svg>
+          </div>
+        </div>
+        <figcaption class="px-5 pb-5 pt-4 text-base leading-6 md:pb-6 xl:px-10 xl:pb-10"><p>Branding</p><p>The Kite Awards</p></figcaption>
+      </figure>
+    </a>
+
+    <!-- Ticker -->
+    <div class="col-span-full overflow-hidden bg-mint py-[30px] xl:[grid-row:27]">
+      <ul class="ticker flex w-max items-center">
+        <li class="ticker-word whitespace-nowrap pl-10 pr-12 text-[56px] font-[560] leading-[0.93] md:text-[100px]">Motion designers wanted</li>
+        <li class="pr-10"><a href="#jobs" class="inline-flex h-12 items-center whitespace-nowrap rounded-[24px] bg-black px-[30px] text-base text-white">Apply here</a></li>
+        <li class="ticker-word whitespace-nowrap pl-10 pr-12 text-[56px] font-[560] leading-[0.93] md:text-[100px]">Motion designers wanted</li>
+        <li class="pr-10"><a href="#jobs" class="inline-flex h-12 items-center whitespace-nowrap rounded-[24px] bg-black px-[30px] text-base text-white">Apply here</a></li>
+        <li class="ticker-word whitespace-nowrap pl-10 pr-12 text-[56px] font-[560] leading-[0.93] md:text-[100px]" aria-hidden="true">Motion designers wanted</li>
+        <li class="pr-10" aria-hidden="true"><a href="#jobs" tabindex="-1" class="inline-flex h-12 items-center whitespace-nowrap rounded-[24px] bg-black px-[30px] text-base text-white">Apply here</a></li>
+        <li class="ticker-word whitespace-nowrap pl-10 pr-12 text-[56px] font-[560] leading-[0.93] md:text-[100px]" aria-hidden="true">Motion designers wanted</li>
+        <li class="pr-10" aria-hidden="true"><a href="#jobs" tabindex="-1" class="inline-flex h-12 items-center whitespace-nowrap rounded-[24px] bg-black px-[30px] text-base text-white">Apply here</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="mt-px flex flex-col gap-px">
+    <div class="rounded bg-cell px-5 pb-10 pt-5 md:px-10 md:py-[60px]">
+      <div class="flex flex-col gap-5 md:flex-row md:gap-0">
+        <h2 class="text-base font-normal leading-[1.4] tracking-[0.03em] md:w-[45%] md:text-[18px]">Clients span culture, craft and commerce</h2>
+        <p class="text-base leading-[1.4] md:w-[55%] md:text-[18px]">Harbour Museum of Making, Ostra Kiln, Linden Concert Hall, Guild of Makers, Paperhouse Journal, The Wren Collection, Halyard Radio, Okto Cycling Club, Ferro Goods, Ashby &amp; Rowe, Field &amp; Hearth, Halden Knit Co., Northfield School of Craft, The Kite Awards</p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-12 rounded bg-cell px-5 py-5 md:min-h-[497px] md:flex-row md:gap-0 md:px-10 md:py-[60px]">
+      <div class="flex flex-col text-base leading-[1.4] md:w-[45%] md:text-[18px]">
+        <p>Contact</p>
+        <a href="#contact" class="mt-6 w-max">hello@finesignals.studio</a>
+        <a href="#contact" class="w-max">+44 (0)20 7946 0321</a>
+        <p class="mt-6">Unit 4, 19 Ropewalk Yard</p>
+        <p>Bristol</p>
+        <p>BS1 6QF</p>
+        <p>United Kingdom</p>
+        <p class="mt-12 text-[56px] font-[560] leading-none tracking-[-0.02em] md:mt-auto md:text-[96px]">FineSignals</p>
+      </div>
+      <div class="flex flex-col text-base leading-[1.4] md:w-[55%] md:text-[18px]">
+        <p>Newsletter</p>
+        <form class="mt-6 flex items-end gap-5" onsubmit="return false">
+          <input type="email" placeholder="Email address" aria-label="Email address" class="min-w-0 flex-1 border-b border-ink bg-transparent pb-2.5 text-base placeholder:text-[#33353a]/50 focus:outline-none md:text-[18px]">
+          <button type="submit" class="pb-2.5 text-base md:text-[18px]">Submit</button>
+        </form>
+        <p class="mt-10">Links</p>
+        <div class="mt-6 flex w-full">
+          <ul class="w-[186px]"><li><a href="#work">Work</a></li><li><a href="#contact">About</a></li><li><a href="#jobs">Jobs</a></li></ul>
+          <ul class="w-[186px]"><li><a href="#contact">Instagram</a></li><li><a href="#contact">LinkedIn</a></li></ul>
+        </div>
+        <p class="mt-12 md:mt-auto">© Office of Fine Signals 2026</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // seat plan
+  (function () {
+    const box = document.getElementById("seats");
+    const colors = ["#6a8fe0", "#7fd08a", "#d9736b", "#b59ae0", "#f0a35e"];
+    let html = "";
+    for (let r = 0; r < 24; r++) {
+      for (let c = 0; c < 19; c++) {
+        if (c === 4 || c === 14) { html += "<i></i>"; continue; }
+        const v = (r * 7 + c * 13 + r * c) % 11;
+        const band = c < 4 || c > 14 ? 0 : r < 8 ? 2 : r < 16 ? 1 : 3;
+        html += v < 3 ? '<i class="aspect-square border border-[#33353a]/25"></i>' : '<i class="aspect-square" style="background:' + colors[(band + (v === 10 ? 4 : 0)) % 5] + '"></i>';
+      }
+    }
+    box.innerHTML = html;
+  })();
+  // reveals: images fade in, highlight labels sweep in
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".fade, .mark").forEach((el) => io.observe(el));
+  // menu
+  (function () {
+    const btn = document.getElementById("menu-button");
+    const nav = document.getElementById("menu");
+    const set = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("hidden", !open);
+      nav.classList.toggle("inline", open);
+      btn.classList.toggle("bg-white", !open);
+      btn.classList.toggle("text-ink", !open);
+      btn.classList.toggle("bg-black", open);
+      btn.classList.toggle("text-white", open);
+      btn.querySelector(".icon-open").classList.toggle("hidden", open);
+      btn.querySelector(".icon-close").classList.toggle("hidden", !open);
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  })();
+</script>
+<script>
+const I18N = { zh: {
+  "Office of Fine Signals — Design & Technology Studio": "Office of Fine Signals — 设计与技术工作室",
+  "Skip to main content": "跳到主要内容",
+  "Skip to primary navigation": "跳到主导航",
+  "Office of Fine Signals is an independent design and technology studio.": "Office of Fine Signals 是独立的设计与技术工作室。",
+  "We shape useful, digitally native brands for culture and commerce.": "我们为文化与商业机构打造好用、生于数字时代的品牌。",
+  "Home": "首页",
+  "Work": "作品",
+  "Jobs": "招聘",
+  "About Us": "关于我们",
+  "Primary": "主导航",
+  "Language": "语言",
+  "Menu": "菜单",
+  "Identity and website for a knitwear label": "针织品牌的视觉识别与网站",
+  "Ceramics and homeware website": "陶瓷与家居用品网站",
+  "Website": "网站",
+  "Motion designers wanted": "招聘动效设计师",
+  "Read the brief →": "查看职位说明 →",
+  "IN BRIEF": "简讯",
+  "Late-night radio for people who work while the city sleeps": "献给城市入睡后仍在工作的人的深夜电台",
+  "LISTEN NOW": "立即收听",
+  "14 March 2026": "2026 年 3 月 14 日",
+  "How to start a ceramics practice from scratch": "从零开始做陶艺，要从哪里入手",
+  "Clay": "陶土",
+  "Glaze": "釉料",
+  "Property compliment slip": "地产公司致意卡",
+  "Looking for a studio residency?": "想来工作室驻留吗？",
+  "Apply now →": "立即申请 →",
+  "Announcing the first Paperhouse Reading Prize": "首届 Paperhouse 阅读奖正式公布",
+  "Website design and build": "网站设计与开发",
+  "E-commerce website": "电商网站",
+  "Look slowly, together.": "一起，慢慢看。",
+  "→ Visit the collection": "→ 浏览馆藏",
+  "Study in Three Circles, 1974": "《三个圆的习作》，1974",
+  "Art foundation website": "艺术基金会网站",
+  "Real estate website": "房地产网站",
+  "STAGE": "舞台",
+  "Stories": "故事",
+  "How three potters found their first studio": "三位陶艺人如何找到第一间工作室",
+  "New makers": "新手匠人",
+  "Studios": "工作室",
+  "See every project": "看看全部项目",
+  "All work →": "全部作品 →",
+  "Branding": "品牌设计",
+  "Apply here": "在这里申请",
+  "Clients span culture, craft and commerce": "客户横跨文化、手工艺与商业",
+  "Harbour Museum of Making, Ostra Kiln, Linden Concert Hall, Guild of Makers, Paperhouse Journal, The Wren Collection, Halyard Radio, Okto Cycling Club, Ferro Goods, Ashby & Rowe, Field & Hearth, Halden Knit Co., Northfield School of Craft, The Kite Awards": "Harbour Museum of Making、Ostra Kiln、Linden Concert Hall、Guild of Makers、Paperhouse Journal、The Wren Collection、Halyard Radio、Okto Cycling Club、Ferro Goods、Ashby & Rowe、Field & Hearth、Halden Knit Co.、Northfield School of Craft、The Kite Awards",
+  "Contact": "联系",
+  "Unit 4, 19 Ropewalk Yard": "Ropewalk Yard 19 号 4 单元",
+  "Bristol": "布里斯托尔",
+  "United Kingdom": "英国",
+  "Newsletter": "订阅通讯",
+  "Submit": "提交",
+  "Links": "链接",
+  "About": "关于",
+  "© Office of Fine Signals 2026": "© Office of Fine Signals 2026",
+  "Email address": "电子邮箱",
+  "Close-up of a cat's nose and whiskers": "猫鼻子和胡须的特写",
+  "Glazed stone stack sculpture": "上釉的叠石雕塑",
+  "Silhouettes of people in a tall glass hall": "高大玻璃大厅里的人影",
+  "Woman in sunglasses holding wild daisies in a field": "田野里戴墨镜、手捧野雏菊的女子",
+  "Carved wooden doorway in an old stone facade": "老石墙上的雕花木门",
+  "A mountain road, repeated three times": "重复三次的山间公路",
+  "Ferro Goods monogram": "Ferro Goods 字母标志",
+  "Painting of three nested circles": "三个同心圆的画作",
+  "Line drawing of a desk lamp": "台灯线稿",
+  "Honey dripping into a ceramic pot": "蜂蜜滴进陶罐",
+  "The Kite Awards flower mark": "The Kite Awards 花形标志"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

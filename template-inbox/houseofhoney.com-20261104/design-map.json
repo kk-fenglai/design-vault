@@ -1,0 +1,512 @@
+{
+  "source": {
+    "url": "(see README source line)",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Rooms of Rouge · Blush & Oxblood Interior Studio Site",
+    "scope": "site",
+    "category": "房地产",
+    "tags": [
+      "Blush and oxblood",
+      "Fat display wordmark",
+      "Giant pink script marquee",
+      "Uppercase serif",
+      "Three-column project grid",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Interior design studio site in blush pink and deep oxblood with a full-width fat wordmark, a giant pink script marquee behind every section title and a six-room project grid.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "blush": "#edccbe",
+      "wine": "#331917",
+      "pink": "#fc72c4",
+      "ink": "#0e0e0e",
+      "wineOverlay": "rgba(51,25,23,0.5)",
+      "wineChip": "rgba(51,25,23,0.2)",
+      "blushRule": "rgba(237,204,190,0.3)"
+    },
+    "fonts": {
+      "display": {
+        "original": "SVG wordmark (fat wide letters with small round counters)",
+        "replacement": "Rammetto One",
+        "reason": "Closest Google Font: wide, heavy, near-sans letters with tiny round counters; the slab candidates (Alfa Slab One, Ultra) show serifs the original does not have"
+      },
+      "script": {
+        "original": "canora (copperplate script)",
+        "replacement": "Pinyon Script",
+        "reason": "Copperplate with thick shaded downstrokes and hairline joins, closest of Pinyon Script / Italianno / Great Vibes / Mrs Saint Delafield"
+      },
+      "serif": {
+        "original": "Noe Text (commercial)",
+        "replacement": "Libre Caslon Text 400",
+        "reason": "Sturdy old-style text serif with similar colour in uppercase; Cormorant and EB Garamond were too light next to the original"
+      },
+      "sans": {
+        "original": "Neue Haas Grotesk (commercial)",
+        "replacement": "Inter 400",
+        "reason": "Mapping table: Helvetica family → Inter"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Rammetto+One&family=Pinyon+Script&family=Libre+Caslon+Text:wght@400&family=Inter:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400&display=swap",
+      "zh": {
+        "title": "Noto Serif SC 400",
+        "body": "Noto Sans SC 400",
+        "reason": "Editorial serif, interior/architecture studio → table row 1; English body is a grotesk so Chinese body is Noto Sans SC"
+      }
+    },
+    "type": {
+      "wordmark": {
+        "size": "9.72vw (140px at 1440)",
+        "font": "Rammetto One",
+        "tw": "text-[9.72vw] leading-none"
+      },
+      "wordmarkOf": {
+        "size": "13.2vw",
+        "font": "Pinyon Script"
+      },
+      "script": {
+        "size": "31.6vw (455px at 1440)",
+        "font": "Pinyon Script",
+        "color": "#fc72c4"
+      },
+      "h2": {
+        "size": "45px",
+        "weight": "400",
+        "lineHeight": "1",
+        "letterSpacing": "-0.02em",
+        "tw": "font-serif text-[45px] uppercase leading-none tracking-[-0.02em]"
+      },
+      "h2Section": {
+        "size": "61px",
+        "weight": "400",
+        "lineHeight": "1",
+        "letterSpacing": "-0.02em"
+      },
+      "h3": {
+        "size": "17.7px",
+        "weight": "400",
+        "lineHeight": "1.3",
+        "tw": "text-[17.7px] uppercase leading-[1.3]"
+      },
+      "body": {
+        "size": "17.7px",
+        "weight": "400",
+        "lineHeight": "1.3",
+        "font": "Inter"
+      },
+      "heroCorner": {
+        "size": "31px",
+        "lineHeight": "1",
+        "letterSpacing": "-0.02em",
+        "font": "serif uppercase"
+      },
+      "nav": {
+        "size": "15.7px",
+        "font": "Inter"
+      },
+      "quote": {
+        "size": "21.5px",
+        "lineHeight": "1.3",
+        "font": "serif uppercase"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1054px (statement headline)",
+      "paddingX": "8px",
+      "grid": "12 columns, 16px gap; floating cards span columns 2–11"
+    },
+    "radius": {
+      "logo": "9999px",
+      "everythingElse": "0",
+      "navHover": "25px"
+    },
+    "shadow": null,
+    "buttons": {
+      "chip": {
+        "tw": "flex h-8 items-center bg-blush px-3 text-[15.7px] text-wine",
+        "hover": "border-radius 0 → 25px, background → #fc72c4, 0.4s cubic-bezier(0.65,0.05,0.36,1)"
+      },
+      "arrowChip": {
+        "tw": "flex size-6 items-center justify-center bg-wine/20"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "marquee",
+      "css": ".marquee{display:flex;width:max-content}.marquee-track{flex-shrink:0;animation:marquee var(--dur) linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}",
+      "usedIn": [
+        "statement",
+        "projects-heading",
+        "journal-heading"
+      ]
+    },
+    {
+      "name": "reveal",
+      "css": ".reveal{opacity:0.001;transform:translateY(16px);transition:opacity .9s cubic-bezier(.65,.05,.36,1),transform .9s cubic-bezier(.65,.05,.36,1)}.reveal.in{opacity:1;transform:none}",
+      "usedIn": [
+        "statement",
+        "collab",
+        "projects-heading",
+        "journal-heading",
+        "journal",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "name": "intro",
+      "css": "fixed oxblood curtain with the blush monogram that slides up after 0.4s, 1.2s cubic-bezier(.7,0,.25,1)",
+      "usedIn": [
+        "page load"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "Only two surface colours: blush #edccbe and oxblood #331917; pink #fc72c4 is used only for the giant script words and the nav-chip hover",
+      "evidence": [
+        "hero",
+        "statement",
+        "projects",
+        "journal",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Every heading is serif uppercase at 45px (61px for section titles) with -0.02em tracking and line-height 1; small labels are Inter 17.7px uppercase",
+      "evidence": [
+        "statement",
+        "collab",
+        "projects-heading",
+        "journal",
+        "cta"
+      ]
+    },
+    {
+      "rule": "Section titles sit centred over one line of giant pink script that scrolls sideways forever and is clipped by the section",
+      "evidence": [
+        "statement",
+        "projects-heading",
+        "journal-heading"
+      ]
+    },
+    {
+      "rule": "Links are rows: label on the left, a 24px square chip with an arrow on the right, 1px rule above",
+      "evidence": [
+        "collab",
+        "see-more",
+        "journal",
+        "cta"
+      ]
+    },
+    {
+      "rule": "Square corners everywhere except the round logo pill",
+      "evidence": [
+        "nav",
+        "cards",
+        "images"
+      ]
+    },
+    {
+      "rule": "Floating blush cards over a full-bleed photo span columns 2–11 of a 12-column grid with 102px above and below",
+      "evidence": [
+        "collab",
+        "cta"
+      ]
+    },
+    {
+      "rule": "Photos are full bleed or 4:5 portraits, never framed or rounded",
+      "evidence": [
+        "hero",
+        "projects",
+        "journal"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Need for a strong first impression",
+      "decision": "A fat wordmark across the full width plus one big photo, no headline or buttons",
+      "reason": "The name is the hero",
+      "evidence": "No h1 or CTA in the first screen; the wordmark is a logo link",
+      "restraint": true
+    },
+    {
+      "trigger": "Section titles need presence",
+      "decision": "Small uppercase serif title over an oversized pink script line",
+      "reason": "Contrast of scale instead of weight",
+      "evidence": "Titles are 45–61px weight 400; script is ~455px",
+      "restraint": false
+    },
+    {
+      "trigger": "Depth for cards",
+      "decision": "Flat colour blocks over photos, no shadows, no radius",
+      "reason": "Print-like colour blocking",
+      "evidence": "0 box-shadows, 0 gradients, only the logo is rounded",
+      "restraint": true
+    },
+    {
+      "trigger": "Accent colour",
+      "decision": "Pink only for script and hover",
+      "reason": "Keeps the two-tone palette calm",
+      "evidence": "Pink ≈ 3% of page area",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "intro": "oxblood curtain with monogram, translateY 0 → -100% after 0.4s, 1.2s cubic-bezier(0.7,0,0.25,1)",
+      "heroImage": "scale 1.07 → 1, 1.6s cubic-bezier(0.65,0.05,0.36,1)"
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0.001,
+        "y": 16
+      },
+      "transition": {
+        "duration": 0.9,
+        "ease": [
+          0.65,
+          0.05,
+          0.36,
+          1
+        ]
+      },
+      "stagger": 0.1,
+      "once": true,
+      "appliesTo": [
+        "statement",
+        "collab",
+        "projects-heading",
+        "journal-heading",
+        "journal",
+        "cta",
+        "footer links (12 items, 0.04s stagger)"
+      ],
+      "note": "durations estimated: the original reveals are JS-driven; offsets and opacity are measured"
+    },
+    "hover": {
+      "navChip": "rounded 25px + bg #fc72c4, 0.4s cubic-bezier(0.65,0.05,0.36,1)",
+      "others": "none captured"
+    },
+    "sticky": [
+      "header (fixed, transparent, chips at top-2)"
+    ],
+    "pointer": [],
+    "smoothScroll": {
+      "lib": "lenis",
+      "options": "defaults (not readable)"
+    },
+    "clipReveals": [],
+    "marquee": [
+      {
+        "section": "statement",
+        "duration": "112s"
+      },
+      {
+        "section": "projects-heading",
+        "duration": "122s"
+      },
+      {
+        "section": "journal-heading",
+        "duration": "90s"
+      }
+    ],
+    "parallax": "hero photo moves at 0.25× scroll inside its frame"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "Wordmark",
+      "layout": "flex-col; wordmark row 227px; two corner lines flex justify-between",
+      "padding": "pt-[72px] pb-4 px-2",
+      "background": "blush"
+    },
+    {
+      "role": "hero",
+      "name": "Hero photo",
+      "layout": "full-bleed, h-screen (80svh on mobile)",
+      "background": "ink"
+    },
+    {
+      "role": "content",
+      "name": "Studio statement",
+      "layout": "centred column, min-h-screen, py-[102px], marquee behind",
+      "background": "wine"
+    },
+    {
+      "role": "showcase",
+      "name": "Collaboration card",
+      "layout": "12-col grid over full-bleed photo, card col 2–11",
+      "background": "photo"
+    },
+    {
+      "role": "content",
+      "name": "Projects heading",
+      "layout": "centred, py-[264px], marquee below title",
+      "background": "blush"
+    },
+    {
+      "role": "grid",
+      "name": "Project grid",
+      "layout": "3 columns, gap 96px/8px, 4:5 images + title + coordinates",
+      "background": "blush"
+    },
+    {
+      "role": "content",
+      "name": "Journal heading",
+      "layout": "centred, py-[264px], marquee",
+      "background": "wine"
+    },
+    {
+      "role": "content",
+      "name": "Journal feature",
+      "layout": "901px photo card with 50% oxblood tint + all-letters row",
+      "background": "wine"
+    },
+    {
+      "role": "cta",
+      "name": "Visit card",
+      "layout": "12-col grid over full-bleed photo, card col 2–11",
+      "background": "photo"
+    },
+    {
+      "role": "footer",
+      "name": "Footer monogram + links",
+      "layout": "giant monogram SVG 1424×702 + 4 link columns",
+      "background": "wine"
+    },
+    {
+      "role": "footer",
+      "name": "Addresses",
+      "layout": "4-col grid, border-top",
+      "background": "wine"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero",
+      "ratio": "1.37:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/305/1920/1400",
+      "credit": "Dominik Martin — https://unsplash.com/photos/B6uUPYt7wz4"
+    },
+    {
+      "slot": "collab-bg",
+      "ratio": "1.94:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1068/1920/990",
+      "credit": "Padurariu Alexandru — https://unsplash.com/photos/iNmouRApXYM"
+    },
+    {
+      "slot": "collab-thumb",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/691/224/280",
+      "credit": "David Mao — https://unsplash.com/photos/m0l5J8Lqnzo"
+    },
+    {
+      "slot": "card-1",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/775/960/1200",
+      "credit": "Austin Ban — https://unsplash.com/photos/XaU08x_MKhM"
+    },
+    {
+      "slot": "card-2",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/208/960/1200",
+      "credit": "Martin Wessely — https://unsplash.com/photos/NYxxuBSQzp4"
+    },
+    {
+      "slot": "card-3",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/954/960/1200",
+      "credit": "Todd Quackenbush — https://unsplash.com/photos/JJB_K8aCPU4"
+    },
+    {
+      "slot": "card-4",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/949/960/1200",
+      "credit": "Drew Patrick Miller — https://unsplash.com/photos/VLT62-JzddA"
+    },
+    {
+      "slot": "card-5",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/311/960/1200",
+      "credit": "Logan Adermatt — https://unsplash.com/photos/VkF8pVVoFg0"
+    },
+    {
+      "slot": "card-6",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/153/960/1200",
+      "credit": "Charlie Foster — https://unsplash.com/photos/xpkmxDGPz0Y"
+    },
+    {
+      "slot": "journal",
+      "ratio": "1.6:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/546/1920/1200",
+      "credit": "Hartmut Tobies — https://unsplash.com/photos/O9TEKuI1Icw"
+    },
+    {
+      "slot": "cta-bg",
+      "ratio": "1.94:1",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/1060/1920/990",
+      "credit": "Karl Fredrickson — https://unsplash.com/photos/TYIzeCiZ_60"
+    },
+    {
+      "slot": "cta-thumb",
+      "ratio": "4:5",
+      "source": "picsum",
+      "url": "https://picsum.photos/id/616/224/280",
+      "credit": "Sylwia Bartyzel — https://unsplash.com/photos/sfO5mHyObtM"
+    }
+  ],
+  "responsive": {
+    "nav": "below lg the chip bar is hidden; a monogram + EN/中文 + Menu button bar sits at the top of the wordmark section; Menu opens a full-screen blush panel",
+    "grids": "project grid 3 → 1 column; collab grid 12 → 1; cta grid 12 → 2 (card spans both)",
+    "type": "headlines 45px → 24px, section titles 61px → 40px, hero corner lines merge into one 24px paragraph"
+  },
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Noe Text",
+      "replacement": "Libre Caslon Text"
+    },
+    {
+      "what": "font",
+      "original": "Neue Haas Grotesk",
+      "replacement": "Inter"
+    },
+    {
+      "what": "font",
+      "original": "canora",
+      "replacement": "Pinyon Script"
+    },
+    {
+      "what": "wordmark",
+      "original": "SVG lettering",
+      "replacement": "Rammetto One + Pinyon Script live text"
+    },
+    {
+      "what": "project hover videos",
+      "replacement": "static 4:5 photos, no hover change"
+    },
+    {
+      "what": "photos",
+      "replacement": "Lorem Picsum (Unsplash License)"
+    }
+  ]
+}

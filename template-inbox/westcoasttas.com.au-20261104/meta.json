@@ -1,0 +1,26 @@
+{
+  "title": "Ember Reach · Orange Side-Rail Regional Tourism Site",
+  "titleZh": "Ember Reach · 橙色侧栏地区旅游官网",
+  "scope": "site",
+  "category": "旅行",
+  "tags": [
+    "Fixed orange side rail",
+    "Full-bleed photo hero",
+    "Colour-block grid",
+    "Condensed mono display type",
+    "Outline buttons",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "固定橙色侧栏",
+    "满版风景首屏",
+    "色块拼接网格",
+    "窄体等宽展示字",
+    "描边按钮",
+    "中英双语"
+  ],
+  "description": "Regional tourism site for a fictional wild coast: a fixed 82px orange rail with menu, search, booking and shop, a navy notice bar, a full-bleed gorge photo with a boxed vertical wordmark and ring-text badge, a mustard strip of outline buttons, a navy trip planner beside a hiker photo and orange category tiles with line icons, a sand field-guide carousel synced to five town names, a moss-green story block and a full-width portrait — all in square corners and uppercase condensed mono type.",
+  "descriptionZh": "虚构荒野海岸的地区旅游官网：左侧固定 82px 橙色竖栏（菜单、搜索、订房、周边商店），顶部藏青公告条；首屏是满版峡谷照片，配竖排框住的地名字标和环形文字徽章；下面是芥末黄描边按钮条、藏青行程块配徒步照片、带白色线描图标的橙色分类格；米色「野外指南」轮播与五个小镇名联动，墨绿故事块之后是满宽人像。全站直角，标题一律大写窄体等宽字。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

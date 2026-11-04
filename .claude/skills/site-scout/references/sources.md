@@ -11,7 +11,9 @@
 | saaslandingpage.com | ✓ | `/`、`/page/2/` → `/<slug>/` 详情页 → 站外链接 | 一律 SaaS |
 | brutalistwebsites.com | ✓ | 首页直接列外链(很多,取前 limit 个) | 粗野主义,行业靠域名猜 |
 | bestwebsite.gallery | ✓ 但列表是 Astro 静态页,`/sites/` 链接格式不稳定 | 未接入 | — |
-| onepagelove.com、minimal.gallery | ✓ | 外链在详情页,还没接入;minimal.gallery 有 132 页 | — |
+| minimal.gallery | ✓ | `/websites/`、`/websites/page/N/` 列表页直接带外链(`class="site-button" title="Visit website"`),每页 23 个,共 132 页;`--source minimal --pages 1-6` | 极简 / 排版类为主,行业靠标题猜 |
+| onepagelove.com | ✓ | 外链在详情页,还没接入 | — |
+| typewolf.com、sitesee.co、csswinner.com、commerce.design、ecomm.design | ✓ | 已接入(见 scout.mjs);typewolf 只有当天一页 9 个,commerce / ecomm 是电商专站 | — |
 | awwwards.com | ✗ 连接被重置 | — | — |
 | land-book.com、lapa.ninja、landing.love | ✗ 403 | — | — |
 | siteinspire.com | ✗ 429 | — | — |
@@ -23,6 +25,12 @@
 ## 行业猜测只是线索
 
 `lib.mjs` 的 `guessIndustry()` 用标题 / 标签 / 域名的关键词猜行业,用来按仓库缺口排序。最终的分类由 Claude 在初筛(`screen.mjs`)的缩略图和页面内容上定,写进子代理 brief 里;猜错不要紧。
+
+## 实测命中率(2026-11-04,按 rubric 75 分线)
+
+- httpster 风格页(typographic / colourful / interactive / non-standard-layout)第 1–6 页命中率最高,每 80–90 个候选约 1–3 个过线;第 7 页以后基本为 0
+- httpster 行业页、commerce / ecomm(电商专站)、dark.design:每轮 0–1 个,照片依赖的多
+- 照片 / 视频撑起来的站(时装大片、餐厅、酒店)E 项通常 < 13,很难过线;纯排版、色块、图案、CSS 能画的图形最容易高分
 
 ## 候选筛选标准(初筛看缩略图时用)
 

@@ -1,6 +1,6 @@
 // 从创意网站画廊里找候选网站
 //
-// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--style typographic,interactive](httpster 风格页) [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
+// 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--style typographic,interactive](httpster 风格页) [--pages 3-4](httpster / minimal 翻页) [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
 //   默认来源按「出好看站的概率」排:typewolf(排版)、hoverstates(编辑感)、dark、curated、sitesee、csswinner、httpster(按行业)、saas;commerce / ecomm 是电商专站,brutalist 失效链接多,都要显式加
 //                     [--exclude <gap.json>](跳过 done 里的域名)[--keyword "coffee,bakery"]
 //
@@ -19,12 +19,15 @@ const sources = opt("--source", "typewolf,hoverstates,dark,curated,sitesee,csswi
 const keywords = opt("--keyword", "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 // httpster 的 /style/ 分类页(typographic、non-standard-layout、interactive、scrolling-behaviour、brutalist、print、retro……)比行业页更容易出高分站
 const styles = opt("--style", "").split(",").map((s) => s.trim()).filter(Boolean);
+// --pages 3-4:翻到风格页 / 行业页的第 3–4 页(前两页已经扫过时用)
+const [pFrom, pTo] = opt("--pages", "1-2").split("-").map(Number);
+const pageUrls = (base) => Array.from({ length: pTo - pFrom + 1 }, (_, i) => (pFrom + i === 1 ? base : `${base}page/${pFrom + i}/`));
 const exclude = new Set();
 const ex = opt("--exclude", "");
 if (ex) { try { for (const d of JSON.parse(readFileSync(ex, "utf8")).done || []) exclude.add(d); } catch { console.error("读不到 --exclude 文件,忽略"); } }
 
 // 画廊自己、建站平台、社交平台不算候选
-const SKIP = /(^|\.)(httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design|typewolf\.com|sitesee\.co|commerce\.design|ecomm\.design|csswinner\.com|jeremiahshoaf\.com)$/i;
+const SKIP = /(^|\.)(httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design|typewolf\.com|sitesee\.co|commerce\.design|ecomm\.design|csswinner\.com|jeremiahshoaf\.com|minimal\.gallery)$/i;
 // Design Vault 行业 → httpster 的 /type/ 分类
 const HTTPSTER_TYPES = { 电商: ["online-store", "fashion", "beauty", "craft"], AI: ["application-or-software", "product"], SaaS: ["application-or-software", "product", "service"], 金融科技: ["finance"], 作品集: ["art-and-photography", "design-and-illustration", "showcase", "motion", "production", "architecture-and-industrial-design"], 教育: ["education"], 医疗健康: ["health", "beauty", "sport"], 旅行: ["travel"], 餐饮: ["food-drink"], 房地产: ["property", "architecture-and-industrial-design"], 游戏: ["product"], Web3: ["finance"] };
 
@@ -62,7 +65,7 @@ for (const s of sources) {
   const before = found.size;
   if (s === "httpster") {
     // 有 /websites.json 索引;按行业用 /type/<x>/ 列表页(前 2 页),没指定行业时用首页
-    const lists = styles.length ? styles.flatMap((t) => [`https://httpster.net/style/${t}/`, `https://httpster.net/style/${t}/page/2/`]) : want.length ? want.flatMap((w) => (HTTPSTER_TYPES[w] || []).flatMap((t) => [`https://httpster.net/type/${t}/`, `https://httpster.net/type/${t}/page/2/`])) : ["https://httpster.net/", "https://httpster.net/page/2/"];
+    const lists = styles.length ? styles.flatMap((t) => pageUrls(`https://httpster.net/style/${t}/`)) : want.length ? want.flatMap((w) => (HTTPSTER_TYPES[w] || []).flatMap((t) => pageUrls(`https://httpster.net/type/${t}/`))) : pageUrls("https://httpster.net/");
     // 记住每个详情页是从哪个行业的 /type/ 列表来的,比标题关键词可靠
     const pages = new Map();
     for (const l of [...new Set(lists)]) {
@@ -110,6 +113,13 @@ for (const s of sources) {
     for (const e of found.values()) if (e.source === "ecomm.design" && !e.industries.includes("电商")) e.industries.unshift("电商");
   } else if (s === "csswinner") {
     for (const l of ["https://www.csswinner.com/", "https://www.csswinner.com/winners", "https://www.csswinner.com/nominees"]) { const r = get(l); if (r.status !== 200) continue; for (const m of r.body.matchAll(/<a href="(https?:\/\/[^"]+)" class="view-site"/g)) add({ url: m[1], title: domainOf(m[1]), source: "csswinner", tags: [] }); }
+  } else if (s === "minimal") {
+    // minimal.gallery:/websites/ 列表页直接带外链(class="site-button" title="Visit website"),132 页;用 --pages 翻页
+    for (const l of pageUrls("https://minimal.gallery/websites/")) {
+      const r = get(l); if (r.status !== 200) continue;
+      for (const m of r.body.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*class="site-button"[^>]*title="Visit website"[^>]*aria-label="Visit ([^"]*?) website"/g)) add({ url: m[1].replace(/\?ref=minimal\.gallery$/, ""), title: m[2], source: "minimal.gallery", tags: ["minimal"] });
+      await sleep(300);
+    }
   } else log(`未知来源 ${s},跳过`);
   log(`${s}: +${found.size - before}`);
 }

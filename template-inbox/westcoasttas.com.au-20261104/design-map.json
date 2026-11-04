@@ -1,0 +1,387 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Ember Reach · Orange Side-Rail Regional Tourism Site",
+    "scope": "site",
+    "category": "旅行",
+    "tags": [
+      "Fixed orange side rail",
+      "Full-bleed photo hero",
+      "Colour-block grid",
+      "Condensed mono display type",
+      "Outline buttons",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Regional tourism site for a fictional wild coast: a fixed 82px orange rail with menu, search, booking and shop, a navy notice bar, a full-bleed gorge photo with a boxed vertical wordmark and ring-text badge, a mustard strip of outline buttons, a navy trip planner beside a hiker photo and orange category tiles with line icons, a sand field-guide carousel synced to five town names, a moss-green story block and a full-width portrait — all in square corners and uppercase condensed mono type.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ffffff",
+      "ember": "#f0582b",
+      "navy": "#2b337b",
+      "mustard": "#e9b853",
+      "moss": "#2d5e41",
+      "sand": "#dad5c5",
+      "paper": "#f0eee1",
+      "chalk": "#f5f4ed",
+      "mist": "#f8f9e7",
+      "ink": "#1a1a1a"
+    },
+    "fonts": {
+      "display": {
+        "original": "Sidetrack (commercial condensed mono-style display)",
+        "replacement": "Martian Mono, wdth 75 / wght 500",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75,500",
+        "reason": "商业字体;Martian Mono 的 75% 宽度轴最接近窄体等宽大写"
+      },
+      "sans": {
+        "original": "Söhne Medium / Regular",
+        "replacement": "Inter 400 / 500",
+        "reason": "映射表:Söhne → Inter"
+      },
+      "zh": {
+        "display": "ZCOOL QingKe HuangYou 400(窄长展示字,气质表「粗体展示/海报」行)",
+        "body": "Noto Sans SC 400 / 500"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "50px",
+        "weight": "500",
+        "letterSpacing": "1px",
+        "tw": "font-display text-[50px] tracking-[1px]"
+      },
+      "h2": {
+        "size": "56px",
+        "lineHeight": "1.35",
+        "letterSpacing": "1.12px"
+      },
+      "h3": {
+        "size": "75px",
+        "letterSpacing": "-1.5px"
+      },
+      "display-word": {
+        "size": "96px"
+      },
+      "body": {
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "1.33"
+      },
+      "small": {
+        "size": "10px"
+      },
+      "button": {
+        "size": "22px (hero strip) / 16px (secondary)"
+      }
+    },
+    "layout": {
+      "rail": "82px fixed left (phone: 70px top bar)",
+      "textMaxWidth": "735px",
+      "heroPhoto": "calc(100vh - 105px)",
+      "notice": "80px"
+    },
+    "radius": {
+      "all": "0"
+    },
+    "shadow": {
+      "rail": "3px 0 3px rgba(35,35,35,0.4)"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "h-[66px] w-[264px] border-4 border-ember text-[22px] text-ember hover:opacity-70"
+      },
+      "secondary": {
+        "tw": "h-[46px] border-2 border-ember px-[22px] text-[16px] hover:opacity-70"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "tile notch",
+      "css": "10px CSS triangle above the active tile"
+    },
+    {
+      "name": "town underline",
+      "css": "linear-gradient(to top, transparent 0, #f0582b 0, #f0582b 2px, transparent 2px)"
+    },
+    {
+      "name": "slide",
+      "css": "opacity/visibility 1s ease cross-fade"
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "全站零圆角:按钮、色块、图片、语言开关都是直角",
+      "evidence": [
+        "hero strip",
+        "tiles",
+        "carousel",
+        "story"
+      ]
+    },
+    {
+      "rule": "按钮只有描边(2px/4px),透明底,悬停只降到 opacity .7",
+      "evidence": [
+        "hero strip",
+        "towns",
+        "story",
+        "arrows"
+      ]
+    },
+    {
+      "rule": "所有标题、导航、按钮、标签都是大写窄体等宽展示字;正文无衬线只出现在行程块两段话里",
+      "evidence": [
+        "all sections"
+      ]
+    },
+    {
+      "rule": "区块之间没有留白和分隔线,靠整块底色切换(藏青 → 橙 → 米色 → 墨绿)",
+      "evidence": [
+        "plan",
+        "field guide",
+        "story"
+      ]
+    },
+    {
+      "rule": "橙色 #f0582b 是唯一强调色:侧栏、标题、按钮描边、分类格",
+      "evidence": [
+        "rail",
+        "h1",
+        "h2",
+        "buttons",
+        "tiles"
+      ]
+    },
+    {
+      "rule": "照片一律满宽或大块铺满,无边框无圆角",
+      "evidence": [
+        "hero",
+        "plan",
+        "carousel",
+        "portrait"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "导航需要随时可达",
+      "decision": "82px 固定左侧竖栏,四个方格堆叠",
+      "reason": "把横向空间全给照片,导航像路牌",
+      "evidence": "nav 高 900、fixed",
+      "restraint": false
+    },
+    {
+      "trigger": "需要层次",
+      "decision": "用整块底色拼接,不用卡片阴影",
+      "reason": "像旅游手册的色块版式",
+      "evidence": "全站只有侧栏一处阴影",
+      "restraint": true
+    },
+    {
+      "trigger": "按钮需要显眼",
+      "decision": "只描边不填色",
+      "reason": "描边按钮和窄体字组成告示牌气质",
+      "evidence": "主按钮 4px 描边、底色透明",
+      "restraint": true
+    },
+    {
+      "trigger": "动效",
+      "decision": "只有 1s 淡入淡出(首屏素材、轮播、按钮揭示)",
+      "reason": "克制,让照片说话",
+      "evidence": "scroll-probe 只有一组 opacity 1s 揭示,无视差无钉屏",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "initial": {
+        "opacity": 0
+      },
+      "animate": {
+        "opacity": 1
+      },
+      "transition": {
+        "duration": 1,
+        "ease": "ease"
+      },
+      "appliesTo": [
+        "hero image",
+        "hero emblems",
+        "h1"
+      ]
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0
+      },
+      "transition": {
+        "duration": 1,
+        "ease": "ease"
+      },
+      "once": true,
+      "appliesTo": [
+        "explore button"
+      ]
+    },
+    "hover": {
+      "primaryButton": "opacity → 0.7",
+      "secondaryButton": "opacity → 0.7",
+      "card": "none",
+      "navLink": "none"
+    },
+    "sticky": [
+      "side rail (fixed)"
+    ],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "name": "Notice bar",
+      "height": 80,
+      "background": "#2b337b"
+    },
+    {
+      "role": "hero",
+      "name": "Photo hero + mustard strip",
+      "height": 905,
+      "layout": "emblem row with two equal cells; strip: button / two-line tagline / play button"
+    },
+    {
+      "role": "content",
+      "name": "Plan your trip",
+      "height": 938,
+      "layout": "428px left column (paper badge 290 + navy block 648) | photo 680 + four float tiles 258"
+    },
+    {
+      "role": "content",
+      "name": "Field guide heading",
+      "height": 184
+    },
+    {
+      "role": "showcase",
+      "name": "Field guide carousel",
+      "height": 975,
+      "images": "5 × 4:3"
+    },
+    {
+      "role": "content",
+      "name": "Towns",
+      "height": 165
+    },
+    {
+      "role": "cta",
+      "name": "Our people",
+      "height": 374,
+      "background": "#2d5e41"
+    },
+    {
+      "role": "showcase",
+      "name": "Portrait",
+      "height": 1023,
+      "images": "2 × 4:3"
+    }
+  ],
+  "responsive": {
+    "nav": "rail → 70px top bar with 5 links + EN/中文",
+    "h1": "50px → 22px",
+    "tiles": "4 floats → 2 × 2",
+    "fieldGuide": "Field / Guide → one 46px line"
+  },
+  "assets": [
+    {
+      "slot": "hero",
+      "ratio": "4:3 cover",
+      "url": "https://picsum.photos/id/511/1920/1440",
+      "credit": "Jeff Sheldon — https://unsplash.com/photos/9EwxGJdTJNo"
+    },
+    {
+      "slot": "plan",
+      "ratio": "1.37:1",
+      "url": "https://picsum.photos/id/177/1400/1024",
+      "credit": "Danka & Peter — https://unsplash.com/photos/tvicgTdh7Fg"
+    },
+    {
+      "slot": "slide-1",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/482/1600/1200",
+      "credit": "Danny Froese — https://unsplash.com/photos/JXkCLZhhRJg"
+    },
+    {
+      "slot": "slide-2",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/483/1600/1200",
+      "credit": "Paulo Simões Mendes — https://unsplash.com/photos/hrcRtexM7M0"
+    },
+    {
+      "slot": "slide-3",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/519/1600/1200",
+      "credit": "Alexandr Schwarz — https://unsplash.com/photos/2eNAQUigzI0"
+    },
+    {
+      "slot": "slide-4",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/485/1600/1200",
+      "credit": "David Marcu — https://unsplash.com/photos/DNXWtB33WWE"
+    },
+    {
+      "slot": "slide-5",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/507/1600/1200",
+      "credit": "Jeff Sheldon — https://unsplash.com/photos/oOFrXiz8-0A"
+    },
+    {
+      "slot": "portrait-1",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/473/1800/1350",
+      "credit": "Todd Quackenbush — https://unsplash.com/photos/Nk5rSNq13sM"
+    },
+    {
+      "slot": "portrait-2",
+      "ratio": "4:3",
+      "url": "https://picsum.photos/id/447/1280/853",
+      "credit": "Joshua Earle — https://unsplash.com/photos/YxJ5AfKFgFE"
+    },
+    {
+      "slot": "hero video",
+      "source": "omitted",
+      "placeholder": "static photo with 1s fade-in"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Sidetrack",
+      "replacement": "Martian Mono 75/500"
+    },
+    {
+      "what": "font",
+      "original": "Söhne",
+      "replacement": "Inter"
+    },
+    {
+      "what": "3 videos",
+      "replacement": "Picsum photos (hero, carousel, portrait)"
+    },
+    {
+      "what": "badge illustrations",
+      "replacement": "self-drawn SVG with textPath"
+    },
+    {
+      "what": "category illustrations",
+      "replacement": "lucide Footprints / Sailboat / Landmark / Mountain"
+    }
+  ]
+}

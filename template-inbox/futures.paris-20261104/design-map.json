@@ -1,0 +1,128 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-04", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Afternow · Dot-Cloud Festival Site on Deep Violet",
+    "scope": "site",
+    "category": "其他",
+    "tags": ["Deep violet", "Grainy blurred gradients", "Dot-cloud wordmark", "Offset colour blocks", "Uppercase heavy type", "Bilingual EN/ZH"],
+    "description": "One-page site for a fictional digital & sustainable innovation festival.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#180b51",
+      "ink": "#0f0e0d",
+      "night": "#08031f",
+      "bar": "#100f14",
+      "signal": "#ef2521",
+      "coral": "#f2545b",
+      "flare": "#ff0a0a",
+      "violet": "#3a0090",
+      "violetLight": "#5b1fd1",
+      "cream": "#fef6df",
+      "text": "#ffffff",
+      "textOnWhite": "#08031f",
+      "lines": "rgba(255,255,255,0.45)"
+    },
+    "fonts": {
+      "sans": { "original": "DIN-style grotesk (self-hosted, family name 'd')", "replacement": "Barlow 400/700/900", "reason": "commercial DIN cut; Barlow is the Google Fonts DIN-inspired grotesk with a 900 weight" },
+      "serif": { "original": "Spectral 200", "replacement": "Spectral 200 / 200 italic", "reason": "already a Google Font" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Spectral:ital,wght@0,200;1,200&family=Noto+Sans+SC:wght@400;700;900&display=swap",
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400", "reason": "heavy uppercase poster grotesk → table row 粗体展示 / 海报 → Noto Sans SC 700–900; ZCOOL QingKe is too narrow for the wide DIN look" }
+    },
+    "type": {
+      "h2": { "size": "36px", "weight": "900", "lineHeight": "1.172", "tw": "text-[36px] font-black uppercase leading-[1.172]" },
+      "h2Display": { "size": "67px", "weight": "900", "lineHeight": "1", "tw": "text-[67px] font-black uppercase leading-none" },
+      "h3": { "size": "24px", "weight": "900", "lineHeight": "1.055", "tw": "text-[24px] font-black uppercase leading-[1.055]" },
+      "h3Large": { "size": "36px", "weight": "900", "lineHeight": "1.15", "tw": "text-[36px] font-black uppercase leading-[1.15]" },
+      "serifLead": { "size": "26px", "weight": "200", "family": "Spectral", "tw": "font-serif text-[26px] font-extralight leading-[0.8]" },
+      "body": { "size": "16px", "weight": "400", "lineHeight": "1.523", "tw": "text-[16px] leading-[1.523]" },
+      "small": { "size": "12px", "weight": "900", "lineHeight": "1.18", "tw": "text-[12px] font-black uppercase" },
+      "button": { "size": "14px", "weight": "700", "tw": "text-[14px] font-bold uppercase" },
+      "navInFrame": { "size": "16px", "weight": "900", "tw": "text-[16px] font-black uppercase" }
+    },
+    "layout": { "frame": "1240px centred (x100–1340 at 1440)", "containerMaxWidth": "1110px", "tw": "max-w-[1110px] px-[30px]", "contentLeft": "195px at 1440" },
+    "radius": { "everything": "0", "onlyRound": "wishlist plus circle + play button circle (rounded-full)" },
+    "shadow": "none",
+    "buttons": {
+      "primary": { "tw": "btn-sweep inline-flex h-12 items-center border-2 border-white px-[36px] text-[14px] font-bold uppercase transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:text-night", "hover": "white fill sweeps in from the left (transform .5s), text → #08031f (color .3s cubic-bezier(.19,1,.22,1))" },
+      "secondary": null
+    }
+  },
+  "effects": [
+    { "name": "grain", "css": "noise overlay via inline SVG feTurbulence data URI, opacity .5, mix-blend-mode overlay, on ::after", "usedIn": ["header panel", "fixed nav", "hero frame", "intro panel", "africa panel", "programme panel", "news panels", "newsletter blob"] },
+    { "name": "glow-red / glow-coral / glow-violet", "css": "absolute div, radial-gradient(closest-side, colour, transparent), filter blur(40px)", "usedIn": ["all colour panels"] },
+    { "name": "btn-sweep", "css": "::before white fill scaleX(0→1) from left, z-index -1", "usedIn": ["primary buttons"] },
+    { "name": "dot fields", "css": "SVG circles generated with a seeded mulberry32 PRNG: 5×7 glyph grid for the wordmark + elliptical halo; disc for the Themes sphere; ring for programme card 3", "usedIn": ["hero", "themes", "programme"] },
+    { "name": "badge", "css": "SVG textPath ring '10 YEARS ·' ×3 around a cream '10', ring spins 24s linear", "usedIn": ["hero"] }
+  ],
+  "patterns": [
+    { "rule": "Zero radius and zero shadow everywhere; only the small plus circle and the play button are round", "evidence": ["buttons", "cards", "inputs", "images"] },
+    { "rule": "Every heading is uppercase Barlow 900 in white (or #08031f on white); body copy is 16px/1.523 regular white", "evidence": ["intro", "on-tour", "themes", "programme", "news", "newsletter", "partners"] },
+    { "rule": "Content sits on offset rectangular colour blocks that bleed to one viewport edge: a dark/gradient panel on one side, the page violet on the other, edges misaligned with the 1240 frame", "evidence": ["header panel", "intro panel", "on-tour panel", "programme panel", "news panels"] },
+    { "rule": "Colour panels are never flat: near-black #0f0e0d with 2–4 blurred red / coral / violet radial glows and a grain overlay", "evidence": ["hero", "header", "intro", "on-tour", "programme", "news"] },
+    { "rule": "One button style only: 48px, 2px white border, transparent fill, 14px bold uppercase, white sweep on hover", "evidence": ["intro", "on-tour", "newsletter"] },
+    { "rule": "Small links are 12px 900 uppercase with a '> ' prefix; section index links are underlined", "evidence": ["programme", "news", "partners"] },
+    { "rule": "Section labels are 24px 900 uppercase placed at the content left edge (x195), above a 160px band", "evidence": ["themes", "programme", "news"] }
+  ],
+  "principles": [
+    { "trigger": "the festival identity has to feel energetic", "decision": "large blurred colour fields + white dot clouds instead of photos in the hero", "reason": "the colour and the moving dots are the brand", "evidence": "hero, header and every panel use glows; hero has no photo", "restraint": false },
+    { "trigger": "depth between blocks", "decision": "overlap and offset rectangles, no shadows, no rounded corners", "reason": "the blocks read like posters pasted over each other", "evidence": "0 box-shadows, only 50% radii on two tiny elements", "restraint": true },
+    { "trigger": "type hierarchy", "decision": "only weights 900 (headings, links), 700 (buttons) and 400 (body) plus a thin serif accent", "reason": "contrast between black uppercase and light serif", "evidence": "h2 36/67px 900, serif 26px 200", "restraint": true },
+    { "trigger": "colour discipline", "decision": "white text only; red, coral and violet appear only as blurred glows and the red footer", "reason": "glows carry the colour, the text stays white", "evidence": "text colours #ffffff and #08031f only", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none (the hero dots move continuously instead)",
+    "scrollReveal": {
+      "groups": [
+        { "appliesTo": "video image + play button", "initial": { "opacity": 0 }, "transition": "opacity 0.3s linear" },
+        { "appliesTo": "programme cards ×3", "initial": { "opacity": 0 }, "transition": "transform 1.6s ease, opacity 0.2s linear" },
+        { "appliesTo": "news images ×2", "initial": { "opacity": 0 }, "transition": "transform 1.6s ease, opacity 0.2s linear" },
+        { "appliesTo": "news text ×2 + newsletter blob", "initial": { "opacity": 0 }, "transition": "opacity 0.3s linear" }
+      ],
+      "once": true
+    },
+    "loops": ["hero halo dots float (7/9/11s) + spin 120s", "themes sphere spin 90s", "badge ring spin 24s", "header + hero glows drift 18s alternate", "newsletter h2 wink 4s", "newsletter blob morph 14s"],
+    "hover": { "primaryButton": "white sweep + text #08031f", "navLink": "none", "cards": "none" },
+    "sticky": ["fixed dark nav slides in (translateY -100% → 0, 0.5s cubic-bezier(0.755,0.05,0.855,0.06)) after 400px scroll"],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false
+  },
+  "sections": [
+    { "role": "nav", "name": "Header (absolute, 428px)", "layout": "utility bar 60px right-aligned + right gradient panel x832→edge, 428 tall + vertical date at right", "elements": ["My agenda + plus circle", "5 links 12px 900", "EN/中文", "vertical date 16px 900"] },
+    { "role": "hero", "name": "Hero frame 1240×800", "layout": "frame at y60, black + red/violet/coral glows + grain; 3 in-frame links top-left; SVG dot-cloud wordmark AFTER / .NOW; 10 YEARS badge overlapping bottom-right" },
+    { "role": "content", "name": "Intro", "layout": "688px; left dark panel x0–480 (from y200 to 1348) with h2 36px + 4 social icons; right column x570, 620 wide: h3 24px, Spectral 26px lead, paragraph, button" },
+    { "role": "showcase", "name": "Recap video still", "layout": "1240×698 photo with centred 110px play circle" },
+    { "role": "content", "name": "On tour", "layout": "843px; left violet panel 0→center-249 (751 tall), right near-black panel with red/violet glows; h2 67px 4 lines at x195, 4 paragraphs + button at x720 (350 wide)" },
+    { "role": "content", "name": "Themes", "layout": "787px night panel to frame right; label 24px + 4 links 36px at x195; dot sphere to the right" },
+    { "role": "grid", "name": "Programme", "layout": "label 24px + coral band with underlined link and refresh square; 3 stacked 1050×374 rows: photo 630×374 + text 320 wide at x925; near-black glow panel from center-249 to edge" },
+    { "role": "content", "name": "White band 210px" },
+    { "role": "grid", "name": "News", "layout": "877px; white panel left, dark glow panel right; label dark; 2 cards 620×368 side by side + date (Spectral italic) + title 24px + '> Read'" },
+    { "role": "cta", "name": "Newsletter", "layout": "purple blob; h3 36px two lines with blinking 24px h2 between; paragraph; 350px input + 150px button joined, 56px tall" },
+    { "role": "logos", "name": "Partners", "layout": "organiser box + 24px statement split by 1px lines; 4 + 6 fictional wordmarks; underlined link" },
+    { "role": "footer", "name": "Red footer #ef2521", "layout": "wordmark + Get the app + two 35px squares | 6 links 12px 900" }
+  ],
+  "responsive": {
+    "nav": "below lg the header becomes a fixed 56px bar: menu button (sr-only label) left, gradient block with plus, Tickets and EN/中文 right; menu opens a full-screen night overlay",
+    "hero": "frame 25px gutters, 440px tall, wordmark scales with the SVG viewBox",
+    "type": "h2 16px (intro) / 24px (on tour), h3 16px, body 14px, buttons 12px",
+    "grids": "everything stacks to one column; news cards stack"
+  },
+  "assets": [
+    { "slot": "recap", "ratio": "1240:698", "source": "picsum", "url": "https://picsum.photos/id/158/1240/698", "credit": "Daniel Robert — https://unsplash.com/photos/MRxD-J9-4ps (Unsplash License)" },
+    { "slot": "prog-1", "ratio": "630:374", "source": "picsum", "url": "https://picsum.photos/id/758/630/374", "credit": "Eli DeFaria — https://unsplash.com/photos/IN6KPUe8j04" },
+    { "slot": "prog-2", "ratio": "630:374", "source": "picsum", "url": "https://picsum.photos/id/1027/630/374", "credit": "Roksolana Zasiadko — https://unsplash.com/photos/LyeduBb2Auk" },
+    { "slot": "prog-3", "ratio": "630:374", "source": "placeholder", "placeholder": "SVG dot ring on red radial glow" },
+    { "slot": "news-1", "ratio": "620:368", "source": "picsum", "url": "https://picsum.photos/id/1078/620/368", "credit": "Vladimir Kudinov — https://unsplash.com/photos/KBX9XHk266s" },
+    { "slot": "news-2", "ratio": "620:368", "source": "picsum", "url": "https://picsum.photos/id/1026/620/368", "credit": "Dmitrii Vaccinium — https://unsplash.com/photos/Q47eNv_UvfM" }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "DIN-style self-hosted grotesk", "replacement": "Barlow" },
+    { "what": "hero canvas particles around a solid text logo", "replacement": "static SVG dot-cloud wordmark (dots form the letters) + floating, slowly orbiting halo" },
+    { "what": "noisy gradient PNG backgrounds", "replacement": "CSS radial-gradient glows + blur + SVG noise overlay" },
+    { "what": "video", "replacement": "photo still with a play circle" },
+    { "what": "partner logos", "replacement": "fictional text wordmarks" }
+  ]
+}
