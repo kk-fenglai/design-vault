@@ -643,5 +643,39 @@
       "跟随光标、微视差不做"
     ],
     "notes": "100/100(75/75),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 6,
+    "source": "minimal.gallery",
+    "url": "https://huehaus.design/",
+    "domain": "huehaus.design",
+    "dir": "template-inbox/huehaus.design-20261104",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Popkern · Pixel-Block Pinned Studio Site",
+    "titleZh": "Popkern · 像素方块钉屏设计工作室官网",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 19,
+        "B": 16,
+        "C": 18,
+        "D": 16,
+        "E": 18
+      },
+      "note": "钴蓝像素块字标 + 绿黑斜切竖条 + 像素阶梯分隔 + 像素衬线服务名"
+    },
+    "score": 100,
+    "mode": "钉屏模式",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "PP Mondwest → Jacquarda Bastarda 9;Inter Display → Inter;PP Neue Montreal → Work Sans;Geist Mono 同名;中文 Noto Sans SC / ZCOOL QingKe HuangYou",
+      "首屏视频 → CSS 斜切竖条 + 落下浮动的胶囊词",
+      "像素字标 → 虚构 Popkern(自绘 5×5 SVG 字形)",
+      "作品照片 → Picsum ×4;色带图片 → 自绘像素图标"
+    ],
+    "notes": "钉屏 4 幕,compare --pinned 46/46,i18n 全过"
   }
 ]
