@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afternow — Digital & Sustainable Innovation Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700;900&family=Spectral:ital,wght@0,200;1,200&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #180b51; color: #ffffff; -webkit-font-smoothing: antialiased; }
+  body { background: #180b51; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .display { line-height: 1.3; }
+  .vertical { writing-mode: vertical-rl; }
+
+  .grain { position: relative; isolation: isolate; }
+  .grain::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .glow { position: absolute; pointer-events: none; filter: blur(40px); }
+  .glow-red { background: radial-gradient(closest-side, #ff0a0a 0%, rgba(228, 9, 7, .75) 45%, rgba(228, 9, 7, 0) 100%); }
+  .glow-coral { background: radial-gradient(closest-side, #ff8a93 0%, #f2545b 40%, rgba(242, 84, 91, 0) 100%); }
+  .glow-violet { background: radial-gradient(closest-side, #5b1fd1 0%, rgba(58, 0, 144, .8) 50%, rgba(58, 0, 144, 0) 100%); }
+  .drift { animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, -30px) scale(1.12); } }
+
+  .btn-sweep { position: relative; isolation: isolate; overflow: hidden; }
+  .btn-sweep::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ffffff; transform: scaleX(0); transform-origin: left center; transition: transform .5s cubic-bezier(0.19, 1, 0.22, 1); }
+  .btn-sweep:hover::before, .btn-sweep:focus-visible::before { transform: scaleX(1); }
+
+  .float-a { animation: float-a 7s ease-in-out infinite alternate; }
+  .float-b { animation: float-b 9s ease-in-out infinite alternate; }
+  .float-c { animation: float-c 11s ease-in-out infinite alternate; }
+  @keyframes float-a { to { transform: translate(6px, -10px); } }
+  @keyframes float-b { to { transform: translate(-8px, 6px); } }
+  @keyframes float-c { to { transform: translate(5px, 8px); } }
+  .spin-120 { animation: spin 120s linear infinite; }
+  .spin-90 { animation: spin 90s linear infinite; }
+  .spin-24 { animation: spin 24s linear infinite; transform-origin: 100px 100px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wink { animation: wink 4s ease-in-out infinite; }
+  @keyframes wink { 0%, 45% { opacity: 1; } 55%, 90% { opacity: .2; } 100% { opacity: 1; } }
+  .blob-morph { background: radial-gradient(60% 60% at 50% 45%, #3a0090 0%, #3a0090 55%, rgba(58, 0, 144, 0) 100%); border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; animation: morph 14s ease-in-out infinite alternate; }
+  @keyframes morph { to { border-radius: 58% 42% 44% 56% / 46% 58% 42% 54%; transform: translate(20px, 14px); } }
+  .lang-btn[aria-pressed="true"] { background: #ffffff; color: #08031f; }
+
+  /* motion/react whileInView equivalents */
+  .rv { opacity: 0; transition: opacity .3s linear; }
+  .rv-slow { opacity: 0; transition: transform 1.6s ease-in-out, opacity .2s linear; }
+  .rv.in, .rv-slow.in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .drift, .float-a, .float-b, .float-c, .spin-120, .spin-90, .spin-24, .wink, .blob-morph { animation: none !important; }
+    .rv, .rv-slow { opacity: 1; transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Barlow,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.-inset-\[10\%\]{inset:-10%}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.-bottom-\[50px\]{bottom:-50px}.-left-\[120px\]{left:-120px}.-left-\[160px\]{left:-160px}.-left-\[20px\]{left:-20px}.-left-\[30px\]{left:-30px}.-left-\[40px\]{left:-40px}.-left-\[60px\]{left:-60px}.-left-\[80px\]{left:-80px}.-right-\[30px\]{right:-30px}.-right-\[6px\]{right:-6px}.-top-\[100px\]{top:-100px}.-top-\[120px\]{top:-120px}.-top-\[140px\]{top:-140px}.-top-\[40px\]{top:-40px}.-top-\[60px\]{top:-60px}.-top-\[80px\]{top:-80px}.bottom-0{bottom:0}.bottom-\[-30px\]{bottom:-30px}.left-0{left:0}.left-1\/2{left:50%}.left-\[-12\%\]{left:-12%}.left-\[10\%\]{left:10%}.left-\[120px\]{left:120px}.left-\[160px\]{left:160px}.left-\[170px\]{left:170px}.left-\[180px\]{left:180px}.left-\[20px\]{left:20px}.left-\[240px\]{left:240px}.left-\[276px\]{left:276px}.left-\[30\%\]{left:30%}.left-\[300px\]{left:300px}.left-\[38\%\]{left:38%}.left-\[40\%\]{left:40%}.left-\[40px\]{left:40px}.left-\[420px\]{left:420px}.left-\[520px\]{left:520px}.left-\[560px\]{left:560px}.left-\[60\%\]{left:60%}.left-\[60px\]{left:60px}.left-\[640px\]{left:640px}.left-\[84\%\]{left:84%}.left-\[90px\]{left:90px}.left-\[calc\(50\%\+112px\)\]{left:calc(50% + 112px)}.left-\[calc\(50\%-234px\)\]{left:calc(50% - 234px)}.left-\[calc\(50\%-249px\)\]{left:calc(50% - 249px)}.left-\[calc\(50\%-444px\)\]{left:calc(50% - 444px)}.left-\[calc\(50\%-675px\)\]{left:calc(50% - 675px)}.right-0{right:0}.right-\[max\(30px\2c calc\(50\%-670px\)\)\]{right:max(30px,calc(50% - 670px))}.top-0{top:0}.top-1\/2{top:50%}.top-\[-15\%\]{top:-15%}.top-\[-192px\]{top:-192px}.top-\[-660px\]{top:-660px}.top-\[10px\]{top:10px}.top-\[120px\]{top:120px}.top-\[1220px\]{top:1220px}.top-\[140px\]{top:140px}.top-\[15\%\]{top:15%}.top-\[150px\]{top:150px}.top-\[200px\]{top:200px}.top-\[20px\]{top:20px}.top-\[25\%\]{top:25%}.top-\[260px\]{top:260px}.top-\[279px\]{top:279px}.top-\[300px\]{top:300px}.top-\[360px\]{top:360px}.top-\[40\%\]{top:40%}.top-\[40px\]{top:40px}.top-\[520px\]{top:520px}.top-\[600px\]{top:600px}.top-\[60px\]{top:60px}.top-\[640px\]{top:640px}.top-\[700px\]{top:700px}.top-\[760px\]{top:760px}.top-\[78\%\]{top:78%}.top-\[800px\]{top:800px}.top-\[880px\]{top:880px}.top-\[90px\]{top:90px}.top-\[940px\]{top:940px}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-40{z-index:40}.z-50{z-index:50}.z-\[1\]{z-index:1}.z-\[2\]{z-index:2}.z-\[60\]{z-index:60}.mx-\[25px\]{margin-left:25px;margin-right:25px}.mx-auto{margin-left:auto;margin-right:auto}.ml-\[20px\]{margin-left:20px}.ml-\[24px\]{margin-left:24px}.ml-\[5px\]{margin-left:5px}.ml-auto{margin-left:auto}.mr-\[35px\]{margin-right:35px}.mr-\[4px\]{margin-right:4px}.mr-\[60px\]{margin-right:60px}.mt-\[10px\]{margin-top:10px}.mt-\[12px\]{margin-top:12px}.mt-\[14px\]{margin-top:14px}.mt-\[16px\]{margin-top:16px}.mt-\[17px\]{margin-top:17px}.mt-\[20px\]{margin-top:20px}.mt-\[24px\]{margin-top:24px}.mt-\[25px\]{margin-top:25px}.mt-\[28px\]{margin-top:28px}.mt-\[30px\]{margin-top:30px}.mt-\[32px\]{margin-top:32px}.mt-\[40px\]{margin-top:40px}.mt-\[50px\]{margin-top:50px}.mt-\[53px\]{margin-top:53px}.mt-\[60px\]{margin-top:60px}.mt-\[6px\]{margin-top:6px}.mt-\[9px\]{margin-top:9px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.flow-root{display:flow-root}.hidden{display:none}.size-11{width:2.75rem;height:2.75rem}.size-6{width:1.5rem;height:1.5rem}.size-\[110px\]{width:110px;height:110px}.size-\[21px\]{width:21px;height:21px}.size-\[35px\]{width:35px;height:35px}.size-\[36px\]{width:36px;height:36px}.size-\[64px\]{width:64px;height:64px}.h-12{height:3rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-\[1148px\]{height:1148px}.h-\[120px\]{height:120px}.h-\[140px\]{height:140px}.h-\[1422px\]{height:1422px}.h-\[160px\]{height:160px}.h-\[200px\]{height:200px}.h-\[219px\]{height:219px}.h-\[220px\]{height:220px}.h-\[240px\]{height:240px}.h-\[24px\]{height:24px}.h-\[250px\]{height:250px}.h-\[260px\]{height:260px}.h-\[280px\]{height:280px}.h-\[300px\]{height:300px}.h-\[320px\]{height:320px}.h-\[340px\]{height:340px}.h-\[360px\]{height:360px}.h-\[380px\]{height:380px}.h-\[40\%\]{height:40%}.h-\[420px\]{height:420px}.h-\[440px\]{height:440px}.h-\[500px\]{height:500px}.h-\[520px\]{height:520px}.h-\[55\%\]{height:55%}.h-\[60px\]{height:60px}.h-\[659px\]{height:659px}.h-\[70\%\]{height:70%}.h-\[72px\]{height:72px}.h-\[75\%\]{height:75%}.h-\[751px\]{height:751px}.h-\[760px\]{height:760px}.h-\[787px\]{height:787px}.h-\[80\%\]{height:80%}.h-\[90px\]{height:90px}.h-full{height:100%}.w-\[100px\]{width:100px}.w-\[160px\]{width:160px}.w-\[200px\]{width:200px}.w-\[205px\]{width:205px}.w-\[240px\]{width:240px}.w-\[260px\]{width:260px}.w-\[28\%\]{width:28%}.w-\[285px\]{width:285px}.w-\[30\%\]{width:30%}.w-\[300px\]{width:300px}.w-\[320px\]{width:320px}.w-\[340px\]{width:340px}.w-\[354px\]{width:354px}.w-\[360px\]{width:360px}.w-\[380px\]{width:380px}.w-\[420px\]{width:420px}.w-\[45\%\]{width:45%}.w-\[460px\]{width:460px}.w-\[480px\]{width:480px}.w-\[50\%\]{width:50%}.w-\[520px\]{width:520px}.w-\[578px\]{width:578px}.w-\[58\%\]{width:58%}.w-\[620px\]{width:620px}.w-\[640px\]{width:640px}.w-\[700px\]{width:700px}.w-\[999px\]{width:999px}.w-\[calc\(50\%-120px\)\]{width:calc(50% - 120px)}.w-\[calc\(50\%-240px\)\]{width:calc(50% - 240px)}.w-\[calc\(50\%-249px\)\]{width:calc(50% - 249px)}.w-\[calc\(50\%-620px\)\]{width:calc(50% - 620px)}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1110px\]{max-width:1110px}.max-w-\[1240px\]{max-width:1240px}.max-w-\[500px\]{max-width:500px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-full{--tw-translate-y:-100%}.-translate-y-full,.translate-y-0{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-\[10px\]{gap:10px}.gap-\[12px\]{gap:12px}.gap-\[16px\]{gap:16px}.gap-\[18px\]{gap:18px}.gap-\[20px\]{gap:20px}.gap-\[24px\]{gap:24px}.gap-\[30px\]{gap:30px}.gap-\[5px\]{gap:5px}.gap-\[6px\]{gap:6px}.gap-\[8px\]{gap:8px}.gap-x-\[14px\]{-moz-column-gap:14px;column-gap:14px}.gap-x-\[19px\]{-moz-column-gap:19px;column-gap:19px}.gap-x-\[29px\]{-moz-column-gap:29px;column-gap:29px}.gap-y-\[10px\]{row-gap:10px}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-0{border-left-width:0}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#ff7900\]{--tw-bg-opacity:1;background-color:rgb(255 121 0/var(--tw-bg-opacity,1))}.bg-bar{--tw-bg-opacity:1;background-color:rgb(16 15 20/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-coral{--tw-bg-opacity:1;background-color:rgb(242 84 91/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(15 14 13/var(--tw-bg-opacity,1))}.bg-night{--tw-bg-opacity:1;background-color:rgb(8 3 31/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(24 11 81/var(--tw-bg-opacity,1))}.bg-signal{--tw-bg-opacity:1;background-color:rgb(239 37 33/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[25px\]{padding-left:25px;padding-right:25px}.px-\[26px\]{padding-left:26px;padding-right:26px}.px-\[30px\]{padding-left:30px;padding-right:30px}.px-\[36px\]{padding-left:36px;padding-right:36px}.px-\[7px\]{padding-left:7px;padding-right:7px}.px-\[8px\]{padding-left:8px;padding-right:8px}.py-\[2px\]{padding-top:2px;padding-bottom:2px}.py-\[3px\]{padding-top:3px;padding-bottom:3px}.py-\[40px\]{padding-top:40px;padding-bottom:40px}.py-\[4px\]{padding-top:4px;padding-bottom:4px}.py-\[60px\]{padding-top:60px;padding-bottom:60px}.pb-\[30px\]{padding-bottom:30px}.pb-\[40px\]{padding-bottom:40px}.pb-\[50px\]{padding-bottom:50px}.pb-\[60px\]{padding-bottom:60px}.pl-\[46px\]{padding-left:46px}.pr-\[12px\]{padding-right:12px}.pt-\[25px\]{padding-top:25px}.pt-\[30px\]{padding-top:30px}.pt-\[40px\]{padding-top:40px}.pt-\[50px\]{padding-top:50px}.pt-\[60px\]{padding-top:60px}.pt-\[6px\]{padding-top:6px}.pt-\[80px\]{padding-top:80px}.font-sans{font-family:Barlow,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Spectral,Noto Sans SC,ui-serif,Georgia,serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[26px\]{font-size:26px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extralight{font-weight:200}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-\[0\.95\]{line-height:.95}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.04\]{line-height:1.04}.leading-\[1\.055\]{line-height:1.055}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.06\]{line-height:1.06}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.172\]{line-height:1.172}.leading-\[1\.17\]{line-height:1.17}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.523\]{line-height:1.523}.leading-\[1\.5\]{line-height:1.5}.leading-\[1\],.leading-none{line-height:1}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-coral{--tw-text-opacity:1;color:rgb(242 84 91/var(--tw-text-opacity,1))}.text-night{--tw-text-opacity:1;color:rgb(8 3 31/var(--tw-text-opacity,1))}.text-signal{--tw-text-opacity:1;color:rgb(239 37 33/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-\[cubic-bezier\(0\.19\2c 1\2c 0\.22\2c 1\)\]{transition-timing-function:cubic-bezier(.19,1,.22,1)}.ease-\[cubic-bezier\(0\.755\2c 0\.05\2c 0\.855\2c 0\.06\)\]{transition-timing-function:cubic-bezier(.755,.05,.855,.06)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.placeholder\:text-white\/70::-moz-placeholder{color:hsla(0,0%,100%,.7)}.placeholder\:text-white\/70::placeholder{color:hsla(0,0%,100%,.7)}.hover\:text-night:hover{--tw-text-opacity:1;color:rgb(8 3 31/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:1024px){.lg\:absolute{position:absolute}.lg\:-bottom-\[110px\]{bottom:-110px}.lg\:right-\[75px\]{right:75px}.lg\:z-\[5\]{z-index:5}.lg\:float-left{float:left}.lg\:mx-auto{margin-left:auto;margin-right:auto}.lg\:-mb-\[100px\]{margin-bottom:-100px}.lg\:-mt-\[22px\]{margin-top:-22px}.lg\:-mt-\[6px\]{margin-top:-6px}.lg\:ml-\[100px\]{margin-left:100px}.lg\:ml-\[104px\]{margin-left:104px}.lg\:ml-\[20px\]{margin-left:20px}.lg\:ml-\[72px\]{margin-left:72px}.lg\:ml-\[max\(30px\2c calc\(50\%-525px\)\)\]{margin-left:max(30px,calc(50% - 525px))}.lg\:mt-0{margin-top:0}.lg\:mt-\[164px\]{margin-top:164px}.lg\:mt-\[195px\]{margin-top:195px}.lg\:mt-\[24px\]{margin-top:24px}.lg\:mt-\[25px\]{margin-top:25px}.lg\:mt-\[42px\]{margin-top:42px}.lg\:mt-\[49px\]{margin-top:49px}.lg\:mt-\[50px\]{margin-top:50px}.lg\:mt-\[58px\]{margin-top:58px}.lg\:mt-\[5px\]{margin-top:5px}.lg\:mt-\[60px\]{margin-top:60px}.lg\:mt-\[70px\]{margin-top:70px}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:size-11{width:2.75rem;height:2.75rem}.lg\:size-\[134px\]{width:134px;height:134px}.lg\:size-\[200px\]{width:200px;height:200px}.lg\:h-\[120px\]{height:120px}.lg\:h-\[131px\]{height:131px}.lg\:h-\[160px\]{height:160px}.lg\:h-\[181px\]{height:181px}.lg\:h-\[210px\]{height:210px}.lg\:h-\[292px\]{height:292px}.lg\:h-\[349px\]{height:349px}.lg\:h-\[368px\]{height:368px}.lg\:h-\[374px\]{height:374px}.lg\:h-\[428px\]{height:428px}.lg\:h-\[457px\]{height:457px}.lg\:h-\[637px\]{height:637px}.lg\:h-\[688px\]{height:688px}.lg\:h-\[698px\]{height:698px}.lg\:h-\[787px\]{height:787px}.lg\:h-\[800px\]{height:800px}.lg\:h-\[843px\]{height:843px}.lg\:h-\[877px\]{height:877px}.lg\:h-full{height:100%}.lg\:w-\[150px\]{width:150px}.lg\:w-\[220px\]{width:220px}.lg\:w-\[260px\]{width:260px}.lg\:w-\[276px\]{width:276px}.lg\:w-\[280px\]{width:280px}.lg\:w-\[286px\]{width:286px}.lg\:w-\[298px\]{width:298px}.lg\:w-\[300px\]{width:300px}.lg\:w-\[320px\]{width:320px}.lg\:w-\[350px\]{width:350px}.lg\:w-\[380px\]{width:380px}.lg\:w-\[420px\]{width:420px}.lg\:w-\[450px\]{width:450px}.lg\:w-\[470px\]{width:470px}.lg\:w-\[620px\]{width:620px}.lg\:w-\[630px\]{width:630px}.lg\:w-\[680px\]{width:680px}.lg\:w-\[min\(620px\2c 50\%\)\]{width:min(620px,50%)}.lg\:max-w-\[1110px\]{max-width:1110px}.lg\:max-w-\[1240px\]{max-width:1240px}.lg\:flex-none{flex:none}.lg\:shrink-0{flex-shrink:0}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:items-center{align-items:center}.lg\:items-baseline{align-items:baseline}.lg\:justify-center{justify-content:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-0{gap:0}.lg\:gap-\[27px\]{gap:27px}.lg\:gap-\[40px\]{gap:40px}.lg\:gap-\[75px\]{gap:75px}.lg\:border-r{border-right-width:1px}.lg\:border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.lg\:bg-transparent{background-color:transparent}.lg\:px-0{padding-left:0;padding-right:0}.lg\:px-\[100px\]{padding-left:100px;padding-right:100px}.lg\:px-\[20px\]{padding-left:20px;padding-right:20px}.lg\:px-\[30px\]{padding-left:30px;padding-right:30px}.lg\:px-\[90px\]{padding-left:90px;padding-right:90px}.lg\:px-\[max\(30px\2c calc\(50\%-620px\)\)\]{padding-left:max(30px,calc(50% - 620px));padding-right:max(30px,calc(50% - 620px))}.lg\:py-0{padding-top:0;padding-bottom:0}.lg\:py-\[25px\]{padding-top:25px;padding-bottom:25px}.lg\:pb-0{padding-bottom:0}.lg\:pb-\[120px\]{padding-bottom:120px}.lg\:pl-\[max\(0px\2c calc\(50\%-520px\)\)\]{padding-left:max(0px,calc(50% - 520px))}.lg\:pt-0{padding-top:0}.lg\:pt-\[170px\]{padding-top:170px}.lg\:pt-\[35px\]{padding-top:35px}.lg\:pt-\[42px\]{padding-top:42px}.lg\:pt-\[45px\]{padding-top:45px}.lg\:pt-\[65px\]{padding-top:65px}.lg\:pt-\[70px\]{padding-top:70px}.lg\:pt-\[80px\]{padding-top:80px}.lg\:text-\[14px\]{font-size:14px}.lg\:text-\[16px\]{font-size:16px}.lg\:text-\[24px\]{font-size:24px}.lg\:text-\[26px\]{font-size:26px}.lg\:text-\[36px\]{font-size:36px}.lg\:text-\[67px\]{font-size:67px}.lg\:leading-\[0\.8\]{line-height:.8}.lg\:text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}}</style>
+</head>
+<body class="bg-page font-sans text-white">
+
+<!-- 6. Header -->
+<header class="fixed inset-x-0 top-0 z-50 h-14 bg-page lg:absolute lg:z-[5] lg:h-[428px] lg:bg-transparent">
+  <h1 class="sr-only">Afternow — festival of digital and sustainable innovation</h1>
+  <div class="relative flex h-14 items-center justify-between lg:hidden">
+    <button type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" class="ml-[20px] flex size-11 items-center justify-center text-white">
+      <span class="sr-only">Menu</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <div class="grain relative flex h-14 w-[58%] items-center justify-end gap-[12px] overflow-hidden bg-ink pr-[12px]">
+      <div class="glow glow-coral -left-[40px] -top-[60px] h-[160px] w-[200px]"></div>
+      <div class="glow glow-violet left-[90px] top-[10px] h-[120px] w-[160px]"></div>
+      <div class="relative z-[2] flex items-center gap-[12px]">
+        <a href="#agenda" aria-label="My agenda"><span class="flex size-[21px] items-center justify-center rounded-full bg-white text-signal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a>
+        <a href="#tickets" class="flex items-center gap-[6px] text-[12px] font-black uppercase"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>Tickets</a>
+        <div role="group" aria-label="Language" class="flex border-2 border-white"><button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">EN</button><button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">中文</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="grain pointer-events-none absolute inset-y-0 left-[calc(50%+112px)] right-0 hidden overflow-hidden bg-ink lg:block">
+    <div class="glow glow-coral drift -left-[80px] -top-[140px] h-[360px] w-[520px]"></div>
+    <div class="glow glow-red drift left-[180px] top-[140px] h-[340px] w-[460px]"></div>
+    <div class="glow glow-violet left-[60px] top-[260px] h-[260px] w-[360px]"></div>
+  </div>
+  <div class="relative z-[2] hidden h-[60px] items-center justify-end lg:flex lg:px-[max(30px,calc(50%-620px))]">
+    <a href="#agenda" class="mr-[35px] flex items-center gap-[5px] text-[12px] font-black uppercase"><span class="flex size-[21px] items-center justify-center rounded-full bg-white text-signal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>My agenda</a>
+    <nav aria-label="Festival links" class="flex items-center gap-x-[14px]">
+      <a href="#" class="text-[12px] font-black uppercase">10 years!</a>
+      <a href="#" class="text-[12px] font-black uppercase">Afternow On Tour</a>
+      <a href="#" class="text-[12px] font-black uppercase">Afternow Fringe</a>
+      <a href="#" class="text-[12px] font-black uppercase">Journal</a>
+      <a href="#" class="text-[12px] font-black uppercase">Contact</a>
+    </nav>
+    <div role="group" aria-label="Language" class="ml-[24px] flex border-2 border-white"><button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">EN</button><button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">中文</button></div>
+  </div>
+  <div class="vertical absolute right-[max(30px,calc(50%-670px))] top-[279px] z-[2] hidden whitespace-nowrap text-[16px] font-black uppercase leading-none lg:block">18 — 19 Sept 2027 · The Foundry Hall · Calder Bay</div>
+</header>
+
+<!-- 7. Fixed scroll nav -->
+<nav aria-label="Main navigation" data-topbar class="fixed inset-x-0 top-0 z-40 hidden h-20 -translate-y-full bg-bar transition-transform duration-500 ease-[cubic-bezier(0.755,0.05,0.855,0.06)] lg:block">
+  <div class="grain pointer-events-none absolute inset-y-0 left-0 w-[calc(50%-120px)] overflow-hidden">
+    <div class="glow glow-coral left-[40%] -top-[60px] h-[200px] w-[340px]"></div>
+    <div class="glow glow-violet left-[10%] top-[20px] h-[140px] w-[300px]"></div>
+  </div>
+  <div class="relative z-[2] flex h-20 items-center lg:px-[max(30px,calc(50%-620px))]">
+    <a href="#top" aria-label="Afternow home" class="mr-[60px] block text-[22px] font-black uppercase leading-[0.95]"><span class="block">After</span><span class="block pl-[46px]">.now</span></a>
+    <div class="flex gap-x-[29px] text-[12px] font-black uppercase">
+      <a href="#programme">Programme</a>
+      <a href="#programme">Getting here</a>
+      <a href="#programme">About</a>
+    </div>
+    <div class="ml-auto flex items-center gap-[24px]">
+      <a href="#agenda" class="flex items-center gap-[5px] text-[12px] font-black uppercase"><span class="flex size-[21px] items-center justify-center rounded-full bg-white text-signal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>My agenda</a>
+      <div role="group" aria-label="Language" class="flex border-2 border-white"><button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">EN</button><button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-[24px] px-[7px] text-[13px] font-bold uppercase leading-none">中文</button></div>
+    </div>
+  </div>
+</nav>
+
+<!-- 8. Mobile menu -->
+<div id="mobile-menu" data-menu class="fixed inset-0 z-[60] hidden flex-col overflow-y-auto bg-night px-[25px] pb-[40px] pt-[6px] lg:hidden">
+  <button type="button" data-menu-close class="flex size-11 items-center justify-start">
+    <span class="sr-only">Close menu</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+  <nav aria-label="Mobile navigation" class="mt-[32px] flex flex-col gap-[18px] text-[24px] font-black uppercase leading-[1.05]">
+    <a href="#programme" data-menu-close>Programme</a>
+    <a href="#programme" data-menu-close>Getting here</a>
+    <a href="#programme" data-menu-close>About</a>
+    <a href="#programme" data-menu-close>10 years!</a>
+    <a href="#programme" data-menu-close>Afternow On Tour</a>
+    <a href="#programme" data-menu-close>Afternow Fringe</a>
+    <a href="#programme" data-menu-close>Journal</a>
+    <a href="#programme" data-menu-close>Contact</a>
+  </nav>
+  <a href="#agenda" data-menu-close class="mt-[40px] flex items-center gap-[8px] text-[12px] font-black uppercase"><span class="flex size-[21px] items-center justify-center rounded-full bg-white text-signal"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>My agenda</a>
+</div>
+
+<main id="top" class="relative">
+  <svg aria-hidden="true" class="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1440 7700" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1">
+    <path vector-effect="non-scaling-stroke" d="M210 0 C 260 80, 300 140, 340 200"/>
+    <path vector-effect="non-scaling-stroke" d="M0 140 C 60 150, 90 190, 100 200"/>
+    <path vector-effect="non-scaling-stroke" d="M650 860 C 700 1150, 640 1400, 720 1650"/>
+    <path vector-effect="non-scaling-stroke" d="M930 860 C 920 1100, 960 1350, 1000 1650"/>
+    <path vector-effect="non-scaling-stroke" d="M1250 860 C 1270 1050, 1350 1200, 1440 1280"/>
+    <path vector-effect="non-scaling-stroke" d="M380 1350 C 430 1450, 460 1520, 480 1600"/>
+    <path vector-effect="non-scaling-stroke" d="M1340 2120 L 1440 2060"/>
+    <path vector-effect="non-scaling-stroke" d="M1340 2200 L 1440 2150"/>
+    <path vector-effect="non-scaling-stroke" d="M0 5880 C 120 5860, 200 5900, 280 5960"/>
+    <path vector-effect="non-scaling-stroke" d="M0 6010 C 180 5980, 260 6080, 330 6360"/>
+    <path vector-effect="non-scaling-stroke" d="M710 6380 C 690 6560, 760 6700, 900 6720 C 1100 6740, 1300 6680, 1410 6570"/>
+    <path vector-effect="non-scaling-stroke" d="M970 6380 C 960 6560, 1000 6650, 1060 6670 C 1200 6680, 1330 6630, 1420 6530"/>
+    <path vector-effect="non-scaling-stroke" d="M0 6460 C 120 6560, 300 6700, 500 6820"/>
+  </svg>
+
+  <!-- 9. Hero frame -->
+  <div class="relative z-10 mx-[25px] mt-[53px] h-[440px] lg:mx-auto lg:mt-[60px] lg:h-[800px] lg:max-w-[1240px]">
+    <div class="grain absolute inset-0 overflow-hidden bg-black">
+      <div class="glow glow-red drift left-[-12%] top-[40%] h-[75%] w-[50%]"></div>
+      <div class="glow glow-red left-[30%] top-[-15%] h-[70%] w-[50%]"></div>
+      <div class="glow glow-violet drift left-[60%] top-[25%] h-[80%] w-[45%]"></div>
+      <div class="glow glow-coral left-[84%] top-[15%] h-[55%] w-[28%]"></div>
+      <div class="glow glow-violet left-[38%] top-[78%] h-[40%] w-[30%]"></div>
+    </div>
+    <nav aria-label="Primary" class="absolute left-[20px] top-[20px] z-20 hidden gap-x-[14px] lg:flex">
+      <a href="#programme" class="px-[10px] py-[3px] text-[16px] font-black uppercase">Programme</a>
+      <a href="#programme" class="px-[10px] py-[3px] text-[16px] font-black uppercase">Getting here</a>
+      <a href="#programme" class="px-[10px] py-[3px] text-[16px] font-black uppercase">About</a>
+    </nav>
+    <svg viewBox="0 0 1240 800" class="absolute inset-0 z-10 h-full w-full" role="img" aria-label="Afternow">
+      <g class="spin-120" style="transform-origin: 620px 400px" data-dots="halo"></g>
+      <g data-dots="letters"></g>
+    </svg>
+    <svg viewBox="0 0 200 200" aria-hidden="true" class="absolute -bottom-[50px] -right-[6px] z-20 size-[110px] lg:-bottom-[110px] lg:right-[75px] lg:size-[200px]">
+      <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <g class="spin-24"><text fill="#ffffff" font-size="25" font-weight="900" font-family="Barlow, 'Noto Sans SC', sans-serif"><textPath href="#ring" textLength="470" lengthAdjust="spacing">10 YEARS · 10 YEARS · 10 YEARS ·</textPath></text></g>
+      <text x="100" y="128" text-anchor="middle" fill="#fef6df" font-size="84" font-weight="900" font-style="italic" font-family="Barlow, sans-serif">10</text>
+    </svg>
+  </div>
+
+  <!-- 10. Intro -->
+  <div class="relative lg:h-[688px]">
+    <div class="grain absolute left-0 top-[-660px] hidden h-[1148px] w-[calc(50%-240px)] overflow-hidden bg-ink lg:block">
+      <div class="glow glow-red -left-[120px] top-[60px] h-[520px] w-[300px]"></div>
+      <div class="glow glow-violet -left-[40px] top-[700px] h-[380px] w-[380px]"></div>
+      <div class="glow glow-coral -left-[160px] top-[600px] h-[420px] w-[420px]"></div>
+    </div>
+    <div class="relative mx-auto flex max-w-[1240px] flex-col px-[30px] pb-[60px] pt-[80px] lg:flex-row lg:px-0 lg:pb-0 lg:pt-[65px]">
+      <div class="relative lg:w-[470px] lg:shrink-0">
+        <div class="grain absolute -left-[30px] -right-[30px] -top-[100px] bottom-[-30px] overflow-hidden bg-ink lg:hidden">
+          <div class="glow glow-coral -left-[60px] top-[40px] h-[220px] w-[260px]"></div>
+          <div class="glow glow-violet left-[120px] top-[120px] h-[200px] w-[260px]"></div>
+        </div>
+        <h2 class="display relative z-[2] text-[16px] font-black uppercase leading-[1.172] lg:w-[280px] lg:text-[36px]">The festival of digital and sustainable innovation</h2>
+        <div class="relative z-[2] mt-[28px] flex w-fit gap-[16px] lg:mt-[195px]">
+          <a href="#" aria-label="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div class="relative mt-[60px] lg:mt-0 lg:w-[620px]">
+        <h3 class="text-[16px] font-black uppercase leading-[1.055] lg:text-[24px]">Thank you all!</h3>
+        <p class="mt-[10px] font-serif text-[18px] font-extralight leading-[1] lg:text-[26px] lg:leading-[0.8]">A full house for Afternow 2026!</p>
+        <p class="mt-[30px] text-[14px] leading-[1.523] lg:mt-[49px] lg:text-[16px]">A huge thank-you to every visitor, exhibitor and partner who made this tenth edition a success. See you very soon to keep exploring the future of digital and sustainable innovation, here and on tour!</p>
+        <a href="#news" class="btn-sweep mt-[30px] inline-flex h-12 items-center border-2 border-white px-[36px] text-[12px] font-bold uppercase transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:text-night lg:mt-[49px] lg:text-[14px]">All our news</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Recap still -->
+  <div class="relative mx-[25px] h-[219px] bg-black lg:mx-auto lg:h-[698px] lg:max-w-[1240px]">
+    <img src="https://picsum.photos/id/158/1240/698" alt="Festival crowd under white stage lights" class="rv absolute inset-0 h-full w-full object-cover">
+    <a href="#recap" class="rv absolute left-1/2 top-1/2 flex size-[64px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white lg:size-[134px]">
+      <span class="sr-only">Watch the 2026 recap</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="ml-[5px] size-6 lg:size-11" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+    </a>
+  </div>
+
+  <!-- 12. On Tour -->
+  <div class="relative bg-night lg:h-[843px]">
+    <div class="absolute left-0 top-0 hidden h-[751px] w-[calc(50%-249px)] bg-page lg:block"></div>
+    <div class="grain absolute inset-y-0 left-[calc(50%-249px)] right-0 hidden overflow-hidden bg-ink lg:block">
+      <div class="glow glow-red -left-[60px] -top-[120px] h-[520px] w-[640px]"></div>
+      <div class="glow glow-red left-[120px] top-[200px] h-[300px] w-[360px]"></div>
+      <div class="glow glow-violet left-[520px] top-[520px] h-[420px] w-[520px]"></div>
+      <div class="glow glow-coral left-[640px] top-[640px] h-[300px] w-[360px]"></div>
+      <div class="glow glow-violet -left-[80px] top-[640px] h-[260px] w-[420px]"></div>
+    </div>
+    <div class="grain absolute inset-0 overflow-hidden bg-ink lg:hidden">
+      <div class="glow glow-red -left-[80px] top-[40px] h-[320px] w-[360px]"></div>
+      <div class="glow glow-violet left-[160px] top-[520px] h-[320px] w-[320px]"></div>
+    </div>
+    <div class="relative z-[2] mx-auto flex max-w-[1110px] flex-col gap-[30px] px-[30px] py-[60px] lg:h-full lg:flex-row lg:gap-[75px] lg:py-0 lg:pt-[170px]">
+      <h2 class="display text-[24px] font-black uppercase leading-none lg:w-[450px] lg:shrink-0 lg:text-[67px]">See you at Afternow On Tour 2027.</h2>
+      <div class="text-[14px] leading-[1.523] lg:w-[350px] lg:text-[16px]">
+        <p>Free and open to all, Afternow is the festival of digital and sustainable innovation. Convinced that the ecological transition is the next horizon for technology, Afternow gives a voice to every innovator working for the common good.</p>
+        <p class="mt-[25px]">Since 2019, Afternow has travelled to meet the cities that innovate with Afternow On Tour.</p>
+        <p class="mt-[25px] font-bold">Next stop: Port Ellery!</p>
+        <p class="mt-[25px]">Join the third Afternow On Tour in Port Ellery on 9 &amp; 10 October 2027. Meet the founders and makers rethinking their cities, and imagine with them the future of inclusive, sustainable neighbourhoods.</p>
+        <a href="#tour" class="btn-sweep mt-[40px] inline-flex h-12 items-center border-2 border-white px-[36px] text-[12px] font-bold uppercase transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:text-night lg:mt-[60px] lg:text-[14px]">Discover Afternow On Tour</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. Themes + Programme -->
+  <div class="relative bg-night lg:-mt-[22px]">
+    <div class="pointer-events-none absolute left-[calc(50%-444px)] top-0 hidden h-[787px] w-[999px] lg:block">
+      <svg viewBox="0 0 999 787" class="h-full w-full" aria-hidden="true"><g class="spin-90" style="transform-origin: 500px 393px" data-dots="sphere"></g></svg>
+    </div>
+    <div class="absolute right-0 top-0 hidden h-[787px] w-[calc(50%-620px)] bg-page lg:block"></div>
+    <div class="grain pointer-events-none absolute bottom-0 left-[calc(50%-249px)] right-0 hidden h-[1422px] overflow-hidden bg-ink lg:block">
+      <div class="glow glow-red left-[240px] top-[120px] h-[760px] w-[700px]"></div>
+      <div class="glow glow-red left-[420px] top-[360px] h-[360px] w-[380px]"></div>
+      <div class="glow glow-coral left-[560px] top-[880px] h-[420px] w-[520px]"></div>
+      <div class="glow glow-violet left-[300px] top-[940px] h-[380px] w-[480px]"></div>
+      <div class="glow glow-coral -left-[60px] top-[1220px] h-[260px] w-[420px]"></div>
+    </div>
+    <div class="absolute bottom-0 left-0 hidden h-[500px] w-[calc(50%-249px)] bg-white lg:block"></div>
+
+    <div class="relative px-[30px] pb-[40px] pt-[60px] lg:ml-[max(30px,calc(50%-525px))] lg:h-[787px] lg:w-[420px] lg:px-0 lg:pb-0 lg:pt-0">
+      <h2 class="text-[16px] font-black uppercase leading-[1.055] lg:text-[24px]">Themes</h2>
+      <ul class="mt-[30px] flex flex-col gap-[20px] lg:mt-[164px] lg:gap-[27px]">
+        <li><a href="#programme" class="block text-[24px] font-black uppercase leading-[1.15] lg:w-[260px] lg:text-[36px]">Sustainable cities</a></li>
+        <li><a href="#programme" class="block text-[24px] font-black uppercase leading-[1.15] lg:w-[260px] lg:text-[36px]">Open cultures</a></li>
+        <li><a href="#programme" class="block text-[24px] font-black uppercase leading-[1.15] lg:w-[260px] lg:text-[36px]">Tech care</a></li>
+        <li><a href="#programme" class="block text-[24px] font-black uppercase leading-[1.15] lg:w-[260px] lg:text-[36px]">Learning societies</a></li>
+      </ul>
+      <svg viewBox="0 0 999 787" class="mt-[30px] h-[250px] w-full lg:hidden" aria-hidden="true"><g data-dots="sphere"></g></svg>
+    </div>
+
+    <div id="programme" class="relative px-[30px] pt-[40px] lg:ml-[max(30px,calc(50%-525px))] lg:flex lg:h-[160px] lg:w-[630px] lg:items-start lg:px-0 lg:pt-[70px]">
+      <div class="grain absolute left-[276px] top-0 hidden h-[160px] w-[354px] overflow-hidden bg-coral lg:block">
+        <div class="glow glow-violet left-[160px] -top-[40px] h-[240px] w-[300px]"></div>
+        <div class="glow glow-coral -left-[40px] top-[60px] h-[160px] w-[200px]"></div>
+      </div>
+      <h2 class="relative z-[2] text-[16px] font-black uppercase leading-[1.055] lg:w-[276px] lg:shrink-0 lg:text-[24px]">Programme</h2>
+      <a href="#programme" class="relative z-[2] mt-[14px] inline-block text-[12px] font-black uppercase underline underline-offset-2 lg:ml-[104px] lg:mt-[5px]">Full programme</a>
+      <button type="button" data-shuffle aria-label="Shuffle the programme" class="relative z-[2] ml-auto hidden size-[36px] items-center justify-center border-2 border-white lg:-mt-[6px] lg:flex">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+      </button>
+    </div>
+
+    <div data-cards class="relative flex flex-col gap-[10px] px-[30px] pb-[60px] pt-[30px] lg:mx-auto lg:max-w-[1110px] lg:pb-[120px] lg:pt-0">
+      <a href="#prog-1" class="rv-slow relative block lg:flex lg:h-[374px] lg:items-start">
+        <div class="relative h-[200px] w-full overflow-hidden bg-night lg:h-[374px] lg:w-[630px] lg:shrink-0"><img src="https://picsum.photos/id/758/630/374" alt="Close-up of a woven wool blanket in pink and teal" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="relative bg-ink px-[25px] pb-[30px] pt-[25px] lg:ml-[100px] lg:w-[320px] lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-[35px]">
+          <h3 class="text-[16px] font-black uppercase leading-[1.15] lg:text-[36px]">Woven Signals</h3>
+          <p class="mt-[16px] text-[14px] leading-[1.523] lg:mt-[25px] lg:text-[16px]">Please touch! Woven Signals explores new ways of telling stories through contemporary textile. Discover Threads 2026, a series of relics found during a…</p>
+          <span class="mt-[24px] inline-block text-[12px] font-black uppercase lg:mt-[42px]">&gt; Find out more</span>
+        </div>
+      </a>
+      <a href="#prog-2" class="rv-slow relative block lg:flex lg:h-[374px] lg:items-start">
+        <div class="relative h-[200px] w-full overflow-hidden bg-night lg:h-[374px] lg:w-[630px] lg:shrink-0"><img src="https://picsum.photos/id/1027/630/374" alt="Portrait of a woman with curly hair" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="relative bg-ink px-[25px] pb-[30px] pt-[25px] lg:ml-[100px] lg:w-[320px] lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-[35px]">
+          <h3 class="text-[16px] font-black uppercase leading-[1.15] lg:text-[36px]">Mara Lindqvist</h3>
+          <p class="mt-[16px] text-[14px] leading-[1.523] lg:mt-[25px] lg:text-[16px]">Researcher, architect and delegate to the regional council for education, she founded the Open Ground Award in 2014, which each year rewards five…</p>
+          <span class="mt-[24px] inline-block text-[12px] font-black uppercase lg:mt-[42px]">&gt; See her talk</span>
+        </div>
+      </a>
+      <a href="#prog-3" class="rv-slow relative block lg:flex lg:h-[374px] lg:items-start">
+        <div class="relative h-[200px] w-full overflow-hidden bg-night lg:h-[374px] lg:w-[630px] lg:shrink-0">
+          <div class="glow glow-red -inset-[10%]"></div>
+          <svg viewBox="0 0 630 374" class="absolute inset-0 h-full w-full" aria-hidden="true"><g data-dots="ring"></g></svg>
+        </div>
+        <div class="relative bg-ink px-[25px] pb-[30px] pt-[25px] lg:ml-[100px] lg:w-[320px] lg:bg-transparent lg:px-0 lg:pb-0 lg:pt-[35px]">
+          <h3 class="text-[16px] font-black uppercase leading-[1.15] lg:text-[36px]">The Idea Crossroads</h3>
+          <p class="mt-[16px] text-[14px] leading-[1.523] lg:mt-[25px] lg:text-[16px]">Afternow gives you the floor — take it! This year Afternow puts civic action at the heart of its programme. Find The Idea Crossroads in the demo gallery, to…</p>
+          <span class="mt-[24px] inline-block text-[12px] font-black uppercase lg:mt-[42px]">&gt; Find out more</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 14. White band -->
+  <div aria-hidden="true" class="h-[140px] bg-white lg:h-[210px]"></div>
+
+  <!-- 14. News -->
+  <div id="news" class="relative z-[1] lg:h-[877px]">
+    <div class="absolute inset-x-0 top-0 h-[90px] bg-white lg:h-[292px]"></div>
+    <div class="grain absolute inset-y-0 left-[calc(50%-234px)] right-0 hidden overflow-hidden bg-ink lg:block">
+      <div class="glow glow-violet left-[160px] -top-[60px] h-[240px] w-[640px]"></div>
+      <div class="glow glow-coral left-[300px] -top-[80px] h-[260px] w-[420px]"></div>
+      <div class="glow glow-red left-[40px] top-[520px] h-[420px] w-[620px]"></div>
+      <div class="glow glow-violet -left-[60px] top-[760px] h-[220px] w-[380px]"></div>
+      <div class="glow glow-coral -left-[20px] top-[800px] h-[160px] w-[240px]"></div>
+    </div>
+    <div class="grain absolute inset-x-0 bottom-0 top-[90px] overflow-hidden bg-ink lg:hidden">
+      <div class="glow glow-red -left-[60px] top-[300px] h-[360px] w-[360px]"></div>
+    </div>
+    <div class="relative mx-auto block max-w-[1240px] px-[30px] pt-[30px] lg:flex lg:h-[160px] lg:items-baseline lg:px-[100px] lg:pt-[70px]">
+      <h2 class="text-[16px] font-black uppercase leading-[1.055] text-night lg:w-[380px] lg:text-[24px]">News</h2>
+      <a href="#journal" class="mt-[6px] inline-block text-[12px] font-black uppercase text-night underline underline-offset-2 lg:mt-0 lg:text-white">All news</a>
+    </div>
+    <div class="relative mt-[50px] flow-root lg:mt-0 lg:pl-[max(0px,calc(50%-520px))]">
+      <article class="relative lg:float-left lg:w-[min(620px,50%)]">
+        <div class="rv-slow relative h-[220px] overflow-hidden bg-night lg:h-[368px]"><img src="https://picsum.photos/id/1078/620/368" alt="Office tower windows lit at night" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="rv relative px-[30px] pb-[50px] pt-[30px] lg:h-[349px] lg:px-[90px] lg:pb-0 lg:pt-[42px]">
+          <span class="font-serif text-[16px] font-extralight italic leading-[1.5]">25.07.2026</span>
+          <h3 class="mt-[9px] text-[16px] font-black uppercase leading-[1.25] lg:h-[120px] lg:text-[24px]">Afternow: the 2026 impact report in one page</h3>
+          <a href="#journal" class="mt-[17px] inline-block text-[12px] font-black uppercase underline underline-offset-2">&gt; Read</a>
+        </div>
+      </article>
+      <article class="relative lg:float-left lg:w-[min(620px,50%)]">
+        <div class="rv-slow relative h-[220px] overflow-hidden bg-night lg:h-[368px]"><img src="https://picsum.photos/id/1026/620/368" alt="Rail yard at sunset" class="h-full w-full object-cover" loading="lazy"></div>
+        <div class="rv relative px-[30px] pb-[50px] pt-[30px] lg:h-[349px] lg:px-[90px] lg:pb-0 lg:pt-[42px]">
+          <span class="font-serif text-[16px] font-extralight italic leading-[1.5]">04.07.2026</span>
+          <h3 class="mt-[9px] text-[16px] font-black uppercase leading-[1.25] lg:h-[120px] lg:text-[24px]">The regional rail network goes zero-waste</h3>
+          <a href="#journal" class="mt-[17px] inline-block text-[12px] font-black uppercase underline underline-offset-2">&gt; Read</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 14. Newsletter label strip -->
+  <div class="relative z-10 h-[90px] lg:-mb-[100px] lg:h-[131px]">
+    <div class="mx-auto h-full max-w-[1110px] px-[30px]">
+      <h2 class="wink pt-[50px] text-[16px] font-black uppercase leading-[1.06] lg:w-[220px] lg:pt-[80px] lg:text-[24px]">Live from the festival</h2>
+    </div>
+  </div>
+
+  <!-- 14. Newsletter -->
+  <div id="newsletter" class="relative pb-[60px] lg:h-[457px] lg:pb-0">
+    <div class="rv blob-morph grain pointer-events-none absolute left-[calc(50%-675px)] top-[-192px] hidden h-[659px] w-[578px] overflow-hidden lg:block">
+      <div class="glow glow-violet left-[170px] top-[150px] h-[280px] w-[285px]"></div>
+    </div>
+    <div class="relative z-[2] mx-auto max-w-[1110px] px-[30px]">
+      <h3 class="display text-[24px] font-black uppercase leading-[1.17] lg:w-[300px] lg:text-[36px]"><span class="block">The latest</span><span class="block lg:mt-[58px]">Afternow news</span></h3>
+      <p class="mt-[20px] text-[14px] leading-[1.523] lg:w-[300px] lg:text-[16px]">Sign up to the Afternow newsletter so you don't miss a thing about the 2027 edition.</p>
+      <form data-newsletter class="mt-[30px] flex max-w-[500px] lg:mt-[50px]">
+        <input type="email" required aria-label="Email address" placeholder="My email address…" class="h-14 min-w-0 flex-1 border-2 border-white bg-transparent px-[26px] text-[14px] font-bold text-white placeholder:text-white/70 focus:outline-none lg:w-[350px] lg:flex-none">
+        <button type="submit" class="btn-sweep h-14 w-[100px] shrink-0 border-2 border-l-0 border-white text-[12px] font-bold uppercase transition-colors duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] hover:text-night lg:w-[150px] lg:text-[14px]">Sign me up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. Partners -->
+  <div class="relative bg-night px-[30px] py-[60px] lg:h-[637px] lg:px-0 lg:py-0">
+    <div class="mx-auto max-w-[1110px] lg:px-[30px] lg:pt-[70px]">
+      <div class="flex flex-col gap-[24px] border-b border-white pb-[30px] lg:flex-row lg:items-center lg:gap-0 lg:pb-0">
+        <div class="lg:w-[286px] lg:shrink-0 lg:border-r lg:border-white lg:py-[25px]">
+          <div class="flex h-[72px] w-[205px] items-center justify-center bg-signal text-[26px] font-black lowercase tracking-[-0.02em] lg:ml-[20px]">Northwind Lab</div>
+        </div>
+        <p class="text-[16px] font-black uppercase leading-[1.04] lg:ml-[72px] lg:w-[680px] lg:text-[24px]">Afternow is organised by Northwind Lab with the essential support of the Calder Bay Region, the City of Calder Bay and the National Design Trust</p>
+      </div>
+      <div class="mt-[50px] flex flex-col items-start gap-[18px] lg:mt-[70px] lg:flex-row lg:items-center lg:justify-between lg:px-[20px]">
+        <span class="text-[26px] font-black text-signal">✶ Calder Region</span>
+        <span class="text-[26px] font-bold uppercase tracking-[0.04em]">City of Calder</span>
+        <span class="text-[22px] font-black uppercase leading-[0.9]">Smart<br>Weeks</span>
+        <span class="text-[22px] font-normal uppercase tracking-[0.06em]">National Design Trust</span>
+      </div>
+      <div class="mt-[30px] flex flex-col items-start gap-[18px] lg:mt-[50px] lg:flex-row lg:items-center lg:justify-center lg:gap-[40px]">
+        <span class="text-[20px] font-black">Globex</span>
+        <span class="text-[20px] font-bold uppercase tracking-[0.2em] text-coral">Lumen</span>
+        <span class="bg-[#ff7900] px-[8px] py-[4px] text-[20px] font-bold text-white">Orbitel</span>
+        <span class="text-[20px] font-bold">Wave.tv</span>
+        <span class="text-[20px] font-black uppercase">24 Hours</span>
+        <span class="border-2 border-white px-[8px] py-[2px] text-[20px] font-bold">Radio Field</span>
+      </div>
+      <a href="#partners" class="mt-[50px] inline-block text-[12px] font-black uppercase underline underline-offset-2">All our partners</a>
+    </div>
+  </div>
+
+  <!-- 15. Footer -->
+  <footer class="bg-signal px-[30px] py-[40px] lg:h-[181px] lg:px-0 lg:py-0">
+    <div class="mx-auto flex max-w-[1110px] flex-col gap-[24px] lg:flex-row lg:items-start lg:px-[30px] lg:pt-[45px]">
+      <div class="lg:w-[298px] lg:shrink-0">
+        <a href="#top" class="block text-[26px] font-black uppercase leading-none">Afternow</a>
+        <div class="mt-[12px] flex items-center gap-[5px]">
+          <span class="mr-[4px] text-[12px] font-black uppercase">Get the app</span>
+          <a href="#" aria-label="Android app" class="flex size-[35px] items-center justify-center border-2 border-white"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></a>
+          <a href="#" aria-label="iOS app" class="flex size-[35px] items-center justify-center border-2 border-white"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-[19px] gap-y-[10px] text-[12px] font-black uppercase lg:mt-[24px]">
+        <a href="#">Press</a>
+        <a href="#">Archives</a>
+        <a href="#">Newsletter</a>
+        <a href="#">Our partners</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Legal notice</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // 5. Dot fields (same seeded generator as App.tsx)
+  (function () {
+    function rng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const GLYPHS = {
+      A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+      F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+      T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+      E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+      R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+      N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+      O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+      W: ["10001", "10001", "10101", "10101", "10101", "10101", "01010"],
+      ".": ["00", "00", "00", "00", "00", "11", "11"]
+    };
+    function wordmarkDots() {
+      const r = rng(20261104), cell = 24, ox = 236, oy = 208;
+      const letters = [];
+      for (const line of [{ text: "AFTER", col: 0, row: 0 }, { text: ".NOW", col: 12, row: 9 }]) {
+        let col = line.col;
+        for (const ch of line.text) {
+          const g = GLYPHS[ch];
+          g.forEach(function (bits, gy) {
+            bits.split("").forEach(function (b, gx) {
+              if (b !== "1") return;
+              letters.push({ x: ox + (col + gx + 0.5) * cell + (r() - 0.5) * cell * 0.3, y: oy + (line.row + gy + 0.5) * cell + (r() - 0.5) * cell * 0.3, r: cell * (0.34 + r() * 0.2), g: 0 });
+            });
+          });
+          col += g[0].length + 1;
+        }
+      }
+      const halo = [];
+      for (let i = 0; i < 140; i++) {
+        const a = r() * Math.PI * 2, k = 1 + r() * 0.3;
+        halo.push({ x: 620 + Math.cos(a) * 440 * k, y: 400 + Math.sin(a) * 300 * k, r: 6 + r() * 9, g: i % 3 });
+      }
+      return { letters: letters, halo: halo };
+    }
+    function sphereDots() {
+      const r = rng(7), out = [];
+      for (let i = 0; i < 170; i++) {
+        const a = r() * Math.PI * 2, d = 290 * Math.sqrt(r());
+        out.push({ x: 500 + Math.cos(a) * d, y: 393 + Math.sin(a) * d * 0.95, r: 8 + r() * 9, g: i % 3 });
+      }
+      return out;
+    }
+    function ringDots() {
+      const r = rng(11), out = [];
+      for (let i = 0; i < 70; i++) {
+        const a = (i / 70) * Math.PI * 2 + (r() - 0.5) * 0.15, rr = 140 + (r() - 0.5) * 40;
+        out.push({ x: 315 + Math.cos(a) * rr, y: 187 + Math.sin(a) * rr * 0.9, r: 9 + r() * 8, g: i % 3 });
+      }
+      return out;
+    }
+    const r1 = function (n) { return Math.round(n * 10) / 10; };
+    const circles = function (dots) { return dots.map(function (d) { return '<circle cx="' + r1(d.x) + '" cy="' + r1(d.y) + '" r="' + r1(d.r) + '" fill="#ffffff"/>'; }).join(""); };
+    const floats = function (dots) { return ["float-a", "float-b", "float-c"].map(function (cls, g) { return '<g class="' + cls + '">' + circles(dots.filter(function (d) { return d.g === g; })) + "</g>"; }).join(""); };
+    const W = wordmarkDots(), S = sphereDots(), R = ringDots();
+    document.querySelectorAll('[data-dots="halo"]').forEach(function (el) { el.innerHTML = floats(W.halo); });
+    document.querySelectorAll('[data-dots="letters"]').forEach(function (el) { el.innerHTML = circles(W.letters); });
+    document.querySelectorAll('[data-dots="sphere"]').forEach(function (el) { el.innerHTML = floats(S); });
+    document.querySelectorAll('[data-dots="ring"]').forEach(function (el) { el.innerHTML = floats(R); });
+  })();
+
+  // whileInView reveals
+  (function () {
+    const io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "-80px" });
+    document.querySelectorAll(".rv, .rv-slow").forEach(function (el) { io.observe(el); });
+  })();
+
+  // 7. fixed scroll nav
+  (function () {
+    const bar = document.querySelector("[data-topbar]");
+    const onScroll = function () {
+      const shown = window.scrollY > 400;
+      bar.classList.toggle("translate-y-0", shown);
+      bar.classList.toggle("-translate-y-full", !shown);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+
+  // 8. mobile menu
+  (function () {
+    const menu = document.querySelector("[data-menu]");
+    const opener = document.querySelector("[data-menu-open]");
+    const setOpen = function (open) {
+      menu.classList.toggle("hidden", !open);
+      menu.classList.toggle("flex", open);
+      opener.setAttribute("aria-expanded", String(open));
+    };
+    opener.addEventListener("click", function () { setOpen(true); });
+    menu.querySelectorAll("[data-menu-close]").forEach(function (el) { el.addEventListener("click", function () { setOpen(false); }); });
+    window.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  })();
+
+  // shuffle programme cards + newsletter
+  (function () {
+    const list = document.querySelector("[data-cards]");
+    document.querySelector("[data-shuffle]").addEventListener("click", function () { list.prepend(list.lastElementChild); });
+    const form = document.querySelector("[data-newsletter]");
+    form.addEventListener("submit", function (e) { e.preventDefault(); form.reset(); });
+  })();
+</script>
+
+<script>
+const I18N = { zh: {
+  "Afternow — Digital & Sustainable Innovation Festival": "Afternow：数字与可持续创新节",
+  "Afternow — festival of digital and sustainable innovation": "Afternow：数字与可持续创新节",
+  "My agenda": "我的日程",
+  "10 years!": "十周年！",
+  "Afternow On Tour": "Afternow 巡回站",
+  "Afternow Fringe": "Afternow 外围场",
+  "Journal": "日志",
+  "Contact": "联系我们",
+  "Programme": "节目单",
+  "Getting here": "交通指南",
+  "About": "关于我们",
+  "Menu": "菜单",
+  "Close menu": "关闭菜单",
+  "Tickets": "门票",
+  "Language": "语言",
+  "Festival links": "节展链接",
+  "Main navigation": "主导航",
+  "Primary": "主导航",
+  "Mobile navigation": "移动端导航",
+  "Afternow home": "Afternow 首页",
+  "18 — 19 Sept 2027 · The Foundry Hall · Calder Bay": "2027 年 9 月 18—19 日 · 铸造厅 · Calder Bay",
+  "10 YEARS · 10 YEARS · 10 YEARS ·": "十周年 · 十周年 · 十周年 · 十周年 ·",
+  "The festival of digital and sustainable innovation": "数字与可持续创新的年度节展",
+  "Thank you all!": "谢谢每一位！",
+  "A full house for Afternow 2026!": "Afternow 2026 场场爆满！",
+  "A huge thank-you to every visitor, exhibitor and partner who made this tenth edition a success. See you very soon to keep exploring the future of digital and sustainable innovation, here and on tour!": "感谢每一位观众、参展方和合作伙伴，让第十届圆满落幕。我们很快再见，继续一起探索数字与可持续创新的未来——在这里，也在巡回路上！",
+  "All our news": "全部动态",
+  "Festival crowd under white stage lights": "白色舞台灯光下的节展人群",
+  "Watch the 2026 recap": "观看 2026 回顾片",
+  "See you at Afternow On Tour 2027.": "2027 年，巡回站见。",
+  "Free and open to all, Afternow is the festival of digital and sustainable innovation. Convinced that the ecological transition is the next horizon for technology, Afternow gives a voice to every innovator working for the common good.": "Afternow 免费向所有人开放，是一场关于数字与可持续创新的节展。我们相信生态转型是技术的下一个地平线，因此把舞台交给每一位为公共利益而创新的人。",
+  "Since 2019, Afternow has travelled to meet the cities that innovate with Afternow On Tour.": "自 2019 年起，Afternow 通过巡回站走进那些正在创新的城市。",
+  "Next stop: Port Ellery!": "下一站：Port Ellery！",
+  "Join the third Afternow On Tour in Port Ellery on 9 & 10 October 2027. Meet the founders and makers rethinking their cities, and imagine with them the future of inclusive, sustainable neighbourhoods.": "2027 年 10 月 9—10 日，第三届 Afternow 巡回站落地 Port Ellery。来见见那些重新思考城市的创业者与创作者，和他们一起想象包容、可持续的街区未来。",
+  "Discover Afternow On Tour": "了解 Afternow 巡回站",
+  "Themes": "主题",
+  "Sustainable cities": "可持续城市",
+  "Open cultures": "开放文化",
+  "Tech care": "科技关怀",
+  "Learning societies": "学习型社会",
+  "Full programme": "完整节目单",
+  "Shuffle the programme": "换一批节目",
+  "Close-up of a woven wool blanket in pink and teal": "粉色与青色羊毛织毯的特写",
+  "Woven Signals": "织物信号",
+  "Please touch! Woven Signals explores new ways of telling stories through contemporary textile. Discover Threads 2026, a series of relics found during a…": "请上手触摸！「织物信号」探索用当代织物讲故事的新方式。来看看《丝线 2026》——一组在一次……中发现的遗物",
+  "> Find out more": "> 了解更多",
+  "Portrait of a woman with curly hair": "卷发女性的肖像",
+  "Researcher, architect and delegate to the regional council for education, she founded the Open Ground Award in 2014, which each year rewards five…": "研究者、建筑师、地区教育委员会代表。她在 2014 年创立了「开放地面奖」，每年表彰五个……",
+  "> See her talk": "> 观看她的演讲",
+  "The Idea Crossroads": "创意十字路口",
+  "Afternow gives you the floor — take it! This year Afternow puts civic action at the heart of its programme. Find The Idea Crossroads in the demo gallery, to…": "Afternow 把话筒交给你，请接住！今年我们把公民行动放在节目的核心。在演示长廊找到「创意十字路口」，一起……",
+  "News": "动态",
+  "All news": "全部新闻",
+  "Office tower windows lit at night": "夜里亮着灯的办公楼窗户",
+  "Afternow: the 2026 impact report in one page": "Afternow：一页看懂 2026 影响力报告",
+  "> Read": "> 阅读",
+  "Rail yard at sunset": "日落时分的铁路编组站",
+  "The regional rail network goes zero-waste": "地区铁路网迈向零废弃",
+  "Live from the festival": "节展现场直击",
+  "The latest": "最新",
+  "Afternow news": "Afternow 资讯",
+  "Sign up to the Afternow newsletter so you don't miss a thing about the 2027 edition.": "订阅 Afternow 通讯，2027 届的消息一条不落。",
+  "Email address": "邮箱地址",
+  "My email address…": "我的邮箱地址……",
+  "Sign me up": "订阅",
+  "Afternow is organised by Northwind Lab with the essential support of the Calder Bay Region, the City of Calder Bay and the National Design Trust": "Afternow 由 Northwind Lab 主办，Calder Bay 大区、Calder Bay 市政府与国家设计信托基金会鼎力支持",
+  "All our partners": "全部合作伙伴",
+  "Get the app": "下载 App",
+  "Android app": "安卓 App",
+  "iOS app": "iOS App",
+  "Footer": "页脚",
+  "Press": "媒体中心",
+  "Archives": "往届回顾",
+  "Newsletter": "订阅通讯",
+  "Our partners": "合作伙伴",
+  "Privacy policy": "隐私政策",
+  "Legal notice": "法律声明"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

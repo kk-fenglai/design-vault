@@ -572,5 +572,41 @@
       "奖杯徽章 → 自绘 SVG;项目 / 客户 / 奖项全部虚构"
     ],
     "notes": "98/100(63/64),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 6,
+    "source": "httpster(style)",
+    "url": "https://futures.paris/",
+    "domain": "futures.paris",
+    "dir": "template-inbox/futures.paris-20261104",
+    "scope": "site",
+    "category": "其他",
+    "title": "Afternow · Dot-Cloud Festival Site on Deep Violet",
+    "titleZh": "Afternow · 深紫底点云字标节展站",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 15,
+        "E": 15
+      },
+      "note": "蓝紫红渐变 + 白点云字标 + 错位色块 + 环形徽章"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "DIN 风格商业字 → Barlow;Spectral 同款;中文 Noto Sans SC",
+      "2D canvas 粒子字标 → 固定种子 SVG 点云字标",
+      "10 ANS 徽章 → SVG textPath 环形徽章",
+      "噪点渐变 PNG → CSS 光斑 + blur + feTurbulence",
+      "视频 → Picsum 静帧;照片 → Picsum ×4",
+      "logo 墙 → 虚构字标"
+    ],
+    "notes": "100/100(78/78),i18n 全过"
   }
 ]
