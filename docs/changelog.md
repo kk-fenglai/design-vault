@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-04 · Fernglass(dirtyvine.com)产品卡换成真实酒瓶照片
+
+- 用户指出「What we are pouring」产品卡 2–8 没有图片（原来是 SVG 色块 + 酒瓶剪影），换成 7 张 Unsplash 酒瓶照片（Unsplash License），逐张在 540px 宽下看过，没有可读品牌名
+- 同步改了 App.tsx（删掉 BottleArt 组件）、preview.html、prompt.md（图片地址、alt、中文字典，颜色说明里去掉 blob）和 README（替代说明、素材来源、验收记录）
+- 检查：1440 / 390 / 1920 中文下 8 张图全部加载、滑动后淡入，无控制台错误；没有重新跑 compare.js，严格分仍是 85，未达标，没上传
+
 ## 2026-11-04 · Office of Fine Signals 发布到线上
 
 - 已发布:https://design-vault-chi.vercel.app/t/cbd2f0089c35(作品集分类,标题、简介、标签中英两版齐全,提示词和源码已存)
