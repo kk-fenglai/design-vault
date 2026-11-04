@@ -712,5 +712,41 @@
       "嵌入区实时 WebGL → CSS 渐变 + 模糊黑球 + 颗粒"
     ],
     "notes": "按序号 100/100,i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 7,
+    "source": "minimal.gallery",
+    "url": "https://www.waxyweb.agency/",
+    "domain": "waxyweb.agency",
+    "dir": "template-inbox/waxyweb.agency-20261104",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Bloomtack · Colour-Block Studio Site",
+    "titleZh": "Bloomtack · 糖果色块设计工作室官网",
+    "taste": {
+      "total": 81,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 16
+      },
+      "note": "彩色胶囊跑马灯 + 色块条 + 压缩衬线混排 + 便签评价卡"
+    },
+    "score": 99,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "#10 角色 other→content:插画与联系 h2 同容器,脚本判定假象"
+    ],
+    "substitutions": [
+      "HelveticaNeue → Inter;EditorialLight → Instrument Serif;中文 Noto Serif SC / Noto Sans SC",
+      "笔记本渲染图 → 自绘 SVG;团队照 / 人像 → Picsum",
+      "插画、logo、锯齿圆章、波浪评价卡 → CSS/SVG 自绘",
+      "倒计时加载层不做"
+    ],
+    "notes": "11 区块逐块对齐,99 分,i18n 全过"
   }
 ]
