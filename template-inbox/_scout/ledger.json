@@ -395,5 +395,40 @@
       "GSAP 揭示 → 同参数 CSS/motion"
     ],
     "notes": "97/100(59/61),剩余 2 条都是语义标签造成的角色猜测;i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 4,
+    "source": "dark.design",
+    "url": "https://bureau-va.com/",
+    "domain": "bureau-va.com",
+    "dir": "template-inbox/bureau-va.com-20261104",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Office of Fine Signals · Staggered Work Wall Studio Site",
+    "titleZh": "Office of Fine Signals · 错落作品墙设计工作室官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 18,
+        "B": 12,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "浅黄标题块 + 错落网格作品墙 + 荧光绿 CTA 条"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Saans → Inter 400 / 560;中文 Noto Sans SC",
+      "5 个视频 → Picsum + CSS/SVG 方块(2 个带摆动 / 自转)",
+      "网站截图卡、手机界面卡 → CSS 仿制界面",
+      "装饰物 → 自绘 SVG;客户名 → 虚构",
+      "宽屏 9 列 → 1280 以上固定 7 列"
+    ],
+    "notes": "100/100(49/49),i18n 全过"
   }
 ]
