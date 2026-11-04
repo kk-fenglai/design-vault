@@ -5083,6 +5083,17 @@
         "A": 10,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 83,
+      "scores": {
+        "A": 16,
+        "B": 16,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深色画布 + 渐变卡片墙(CSS 可画)+ 节点图 + 价格表;SaaS"
     }
   },
   {
@@ -9359,7 +9370,7 @@
       "displayFont": "Cardinal Fruit",
       "systemFont": false,
       "palette": 2,
-      "reveals": 8,
+      "reveals": 0,
       "hoverTransitions": 1,
       "cursor": false,
       "marquee": false,
@@ -9367,8 +9378,19 @@
       "sticky": 0,
       "signalScore": {
         "A": 12,
-        "B": 9
+        "B": 3
       }
+    },
+    "taste": {
+      "total": 75,
+      "scores": {
+        "A": 18,
+        "B": 12,
+        "C": 14,
+        "D": 15,
+        "E": 16
+      },
+      "note": "衬线人名列表 + 巨型粗黑字标;单屏"
     }
   },
   {
@@ -11096,7 +11118,7 @@
       "displayFont": "garton-regular",
       "systemFont": false,
       "palette": 3,
-      "reveals": 8,
+      "reveals": 13,
       "hoverTransitions": 0.97,
       "cursor": false,
       "marquee": true,
@@ -11106,6 +11128,17 @@
         "A": 12,
         "B": 13
       }
+    },
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 15,
+        "D": 15,
+        "E": 13
+      },
+      "note": "等宽字 + 餐厅照片"
     }
   },
   {
@@ -12660,6 +12693,17 @@
         "A": 14,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 68,
+      "scores": {
+        "A": 17,
+        "B": 12,
+        "C": 13,
+        "D": 13,
+        "E": 13
+      },
+      "note": "剪纸色块首屏,后段懒加载空白"
     }
   },
   {
@@ -17794,6 +17838,17 @@
         "A": 12,
         "B": 13
       }
+    },
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 14,
+        "D": 15,
+        "E": 14
+      },
+      "note": "品红光束 + 黄色块;视频依赖"
     }
   },
   {
@@ -18022,6 +18077,17 @@
         "A": 12,
         "B": 9
       }
+    },
+    "taste": {
+      "total": 71,
+      "scores": {
+        "A": 14,
+        "B": 13,
+        "C": 14,
+        "D": 15,
+        "E": 15
+      },
+      "note": "AI 节点流程首屏,后段普通"
     }
   },
   {
@@ -18845,6 +18911,17 @@
         "A": 10,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 17,
+        "B": 12,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "黑色拱形字标 + 细线网格;下半段靠照片"
     }
   },
   {
@@ -20081,6 +20158,17 @@
         "A": 14,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 16,
+        "D": 17,
+        "E": 12
+      },
+      "note": "深色豪车 + 斜体衬线点缀;照片依赖"
     }
   },
   {
@@ -22459,6 +22547,17 @@
         "A": 16,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 14
+      },
+      "note": "荧光绿编辑网格 + 复古科技插画;插画依赖"
     }
   },
   {
@@ -23954,7 +24053,7 @@
       "displayFont": "Exposure Variable",
       "systemFont": false,
       "palette": 3,
-      "reveals": 1,
+      "reveals": 0,
       "hoverTransitions": 1,
       "cursor": false,
       "marquee": false,
@@ -23962,8 +24061,19 @@
       "sticky": 0,
       "signalScore": {
         "A": 16,
-        "B": 8
+        "B": 5
       }
+    },
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 15,
+        "D": 15,
+        "E": 13
+      },
+      "note": "黑黄大字;作品照片多"
     }
   },
   {
@@ -25201,6 +25311,17 @@
         "A": 12,
         "B": 10
       }
+    },
+    "taste": {
+      "total": 81,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 16
+      },
+      "note": "彩色胶囊跑马灯 + 色块条 + 压缩衬线混排 + 便签评价卡"
     }
   },
   {
@@ -25567,6 +25688,17 @@
         "A": 10,
         "B": 14
       }
+    },
+    "taste": {
+      "total": 68,
+      "scores": {
+        "A": 14,
+        "B": 14,
+        "C": 12,
+        "D": 14,
+        "E": 14
+      },
+      "note": "钉屏 6 幕,内容稀"
     }
   },
   {
@@ -25750,6 +25882,17 @@
         "A": 16,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 15,
+        "B": 13,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "米白电商 + 蓝/酒红/绿色块 + 日历卡片(CSS 可画)"
     }
   },
   {
@@ -26106,7 +26249,7 @@
       "displayFont": "featureDeck",
       "systemFont": false,
       "palette": 13,
-      "reveals": 36,
+      "reveals": 37,
       "hoverTransitions": 1,
       "cursor": false,
       "marquee": false,
@@ -26116,6 +26259,17 @@
         "A": 12,
         "B": 17
       }
+    },
+    "taste": {
+      "total": 73,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 15,
+        "D": 15,
+        "E": 14
+      },
+      "note": "米白网格 + 橙色块;懒加载多"
     }
   },
   {
