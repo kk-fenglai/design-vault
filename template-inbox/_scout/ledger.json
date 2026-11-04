@@ -535,5 +535,42 @@
       "slick 轮播 → 2 秒硬切轮换重建"
     ],
     "notes": "100/100(81/81),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 5,
+    "source": "httpster(style)",
+    "url": "https://angelamilosevic.com/",
+    "domain": "angelamilosevic.com",
+    "dir": "template-inbox/angelamilosevic.com-20261104",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Saga Ivenholm · Sticky Serif Surname Portfolio",
+    "titleZh": "Saga Ivenholm · 钉屏衬线姓氏作品集",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 16,
+        "D": 15,
+        "E": 15
+      },
+      "note": "162px 高对比衬线 + 斜体混排、项目名清单"
+    },
+    "score": 98,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机 #0 列数 5 vs 4:原站手机首屏大写行是 5 个字母,虚构姓氏只有 4 个,不为凑分改名"
+    ],
+    "substitutions": [
+      "Ogg Roman / Slant → Bodoni Moda;Attila Sans Sharp → Syne;中文 Noto Serif SC",
+      "字标 → 虚构姓名 Saga Ivenholm(斜体前缀 + 罗马体 + 大写行)",
+      "作品图 → Picsum 灰度图",
+      "canvas 悬停预览 → 跟随指针的灰度预览图",
+      "奖杯徽章 → 自绘 SVG;项目 / 客户 / 奖项全部虚构"
+    ],
+    "notes": "98/100(63/64),i18n 全过"
   }
 ]
