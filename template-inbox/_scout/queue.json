@@ -169,6 +169,62 @@
     }
   },
   {
+    "url": "https://marrammontauk.com/",
+    "title": "MARRAM",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/marram-montauk/",
+    "domain": "marrammontauk.com",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "13 个区块,12159px → 行业整站",
+      "3 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 12159,
+    "sections": 13,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 3,
+    "fonts": 3,
+    "backgrounds": 4,
+    "h1": "40px",
+    "textLength": 2996,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 190,
+      "displayFont": "Styreneaweb",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 32,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 11
+      }
+    },
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 12
+      },
+      "note": "赤陶 + 米白,190px 宽体,照片拼贴;靠摄影"
+    }
+  },
+  {
     "url": "https://www.daylight-health.com/",
     "title": "Daylight &middot; Typewolf",
     "source": "typewolf",
@@ -677,6 +733,62 @@
     }
   },
   {
+    "url": "https://www.thevillageschool.co.uk/",
+    "title": "The Village School",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-village-school/",
+    "domain": "thevillageschool.co.uk",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "10 个区块,7578px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 7578,
+    "sections": 10,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 3,
+    "backgrounds": 11,
+    "h1": "63.375px",
+    "textLength": 2029,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 166,
+      "displayFont": "Nein",
+      "systemFont": false,
+      "palette": 11,
+      "reveals": 12,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 13
+      }
+    },
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 13,
+        "C": 14,
+        "D": 15,
+        "E": 13
+      },
+      "note": "米白 + 淡紫 + 166px 窄体;课程卡"
+    }
+  },
+  {
     "url": "https://www.francomariaricci.com/",
     "title": "Franco Mariaricci",
     "source": "httpster",
@@ -1012,6 +1124,61 @@
     }
   },
   {
+    "url": "https://abbotsfordconvent.com.au/",
+    "title": "Abbotsford Convent",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/abbotsford-convent/",
+    "domain": "abbotsfordconvent.com.au",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,8551px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8551,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 7,
+    "h1": "50px",
+    "textLength": 5927,
+    "loginWall": false,
+    "lang": "en-AU",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "untitled-serif",
+      "systemFont": false,
+      "palette": 7,
+      "reveals": 22,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 9
+      }
+    },
+    "taste": {
+      "total": 67,
+      "scores": {
+        "A": 14,
+        "B": 13,
+        "C": 14,
+        "D": 14,
+        "E": 12
+      },
+      "note": "青色底 + 剪贴拼贴"
+    }
+  },
+  {
     "url": "https://www.thinkpack.co.nz/",
     "title": "Think Packaging",
     "source": "httpster",
@@ -1119,6 +1286,61 @@
         "E": 12
       },
       "note": "173px 衬线;摄影作品集"
+    }
+  },
+  {
+    "url": "https://calendar.eji.org/",
+    "title": "EJI: A History of Racial Injustice",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/eji-a-history-of-racial-injustice/",
+    "domain": "calendar.eji.org",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,3365px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 3365,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 5,
+    "backgrounds": 2,
+    "h1": null,
+    "textLength": 2615,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 152,
+      "displayFont": "GT America",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 14,
+        "B": 3
+      }
+    },
+    "taste": {
+      "total": 66,
+      "scores": {
+        "A": 15,
+        "B": 8,
+        "C": 14,
+        "D": 15,
+        "E": 14
+      },
+      "note": "152px 日期大字 + 文章"
     }
   },
   {
@@ -1512,6 +1734,62 @@
     }
   },
   {
+    "url": "https://www.thyme.co.uk/",
+    "title": "Thyme",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/thyme/",
+    "domain": "thyme.co.uk",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,5850px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 5850,
+    "sections": 7,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 3,
+    "backgrounds": 4,
+    "h1": "49.6px",
+    "textLength": 3683,
+    "loginWall": false,
+    "lang": "en-GB",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "elgoc",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 43,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 11
+      }
+    },
+    "taste": {
+      "total": 64,
+      "scores": {
+        "A": 13,
+        "B": 12,
+        "C": 13,
+        "D": 15,
+        "E": 11
+      },
+      "note": "衬线 + 视频首屏,照片依赖"
+    }
+  },
+  {
     "url": "https://every.to",
     "title": "Every &middot; Typewolf",
     "source": "typewolf",
@@ -1681,6 +1959,61 @@
     }
   },
   {
+    "url": "https://useless.london/",
+    "title": "Useless",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/useless/",
+    "domain": "useless.london",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,11700px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 11700,
+    "sections": 5,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 3,
+    "h1": "150px",
+    "textLength": 512,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 180,
+      "displayFont": "GTFOpposit",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 5
+      }
+    },
+    "taste": {
+      "total": 63,
+      "scores": {
+        "A": 16,
+        "B": 8,
+        "C": 12,
+        "D": 12,
+        "E": 15
+      },
+      "note": "珊瑚红单屏 + 蓝色变形字"
+    }
+  },
+  {
     "url": "https://www.tiltongroup.com/en/",
     "title": "Tilton Group",
     "source": "httpster",
@@ -1843,6 +2176,61 @@
         "E": 10
       },
       "note": "品牌电商,照片依赖"
+    }
+  },
+  {
+    "url": "https://www.assemblyhotels.com/",
+    "title": "Assembly Hotels",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/assembly-hotels/",
+    "domain": "assemblyhotels.com",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,5705px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5705,
+    "sections": 5,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 8,
+    "backgrounds": 4,
+    "h1": "75px",
+    "textLength": 1624,
+    "loginWall": false,
+    "lang": "en-US",
+    "signals": {
+      "h1px": 216,
+      "displayFont": "Montserrat",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 3
+      }
+    },
+    "taste": {
+      "total": 57,
+      "scores": {
+        "A": 14,
+        "B": 7,
+        "C": 12,
+        "D": 13,
+        "E": 11
+      },
+      "note": "216px 字,照片首屏"
     }
   },
   {
@@ -8404,6 +8792,983 @@
       "signalScore": {
         "A": 6,
         "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://www.ondastudio.co/",
+    "title": "Aura",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/auraprotocol/",
+    "domain": "ondastudio.co",
+    "industries": [
+      "金融科技"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,6438px → 行业整站",
+      "5 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 6438,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 5,
+    "fonts": 4,
+    "backgrounds": 3,
+    "h1": "96px",
+    "textLength": 2595,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 96,
+      "displayFont": "ABS Synt Trial",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://www.lenclume.co.uk/",
+    "title": "Lenclume",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/Lenclume/",
+    "domain": "lenclume.co.uk",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,4128px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4128,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 1,
+    "backgrounds": 3,
+    "h1": "40px",
+    "textLength": 1392,
+    "loginWall": false,
+    "lang": "en-GB",
+    "signals": {
+      "h1px": 20,
+      "displayFont": "Maison Neue",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 15,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    }
+  },
+  {
+    "url": "https://www.maisonlesgrandschenes.com/",
+    "title": "Maison Les Grands Chênes",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/maison-les-grands-chenes/",
+    "domain": "maisonlesgrandschenes.com",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "6 个区块,5908px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5908,
+    "sections": 6,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 2,
+    "h1": "12px",
+    "textLength": 1915,
+    "loginWall": false,
+    "lang": "fr-FR",
+    "signals": {
+      "h1px": 45,
+      "displayFont": "eb-garamond",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 7,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://hotelpeterandpaul.com/",
+    "title": "Hotel Peter & Paul",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hoterl-peter-and-paul/",
+    "domain": "hotelpeterandpaul.com",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "12 个区块,8542px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8542,
+    "sections": 12,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 6,
+    "backgrounds": 6,
+    "h1": "40px",
+    "textLength": 6023,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "NeueSumerian",
+      "systemFont": false,
+      "palette": 6,
+      "reveals": 5,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 8
+      }
+    }
+  },
+  {
+    "url": "https://ahotels.com.au/",
+    "title": "Ahotels",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ahotels/",
+    "domain": "ahotels.com.au",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(7 块,900px)→ 只做 Hero 首屏功能区",
+      "5 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 7,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 5,
+    "fonts": 4,
+    "backgrounds": 1,
+    "h1": "186.005px",
+    "textLength": 2852,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 186,
+      "displayFont": "moret",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://coco-hotel.com/",
+    "title": "Coco Hotel",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/coco-hotel/",
+    "domain": "coco-hotel.com",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,10903px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 10903,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 2,
+    "backgrounds": 3,
+    "h1": "50.4px",
+    "textLength": 2654,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "rhode-extended",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 17,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://www.mosshotel.com.au/",
+    "title": "Moss Hotel",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/moss-hotel-hobart/",
+    "domain": "mosshotel.com.au",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,8607px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8607,
+    "sections": 9,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 4,
+    "h1": "44px",
+    "textLength": 5953,
+    "loginWall": false,
+    "lang": "en-US",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "Jost",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 7,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 8
+      }
+    }
+  },
+  {
+    "url": "https://www.blackandwood.fr/",
+    "title": "Black & Wood",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/black-and-wood/",
+    "domain": "blackandwood.fr",
+    "industries": [
+      "旅行"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "9 个区块,8426px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 8426,
+    "sections": 9,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 4,
+    "backgrounds": 4,
+    "h1": "14px",
+    "textLength": 3624,
+    "loginWall": false,
+    "lang": "fr-FR",
+    "signals": {
+      "h1px": 80,
+      "displayFont": "neue-haas-grotesk-display",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 14,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://materialarchiv.ch/",
+    "title": "Material Archiv",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/material-archive/",
+    "domain": "materialarchiv.ch",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,11436px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 11436,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 4,
+    "h1": "50px",
+    "textLength": 11814,
+    "loginWall": false,
+    "lang": "de",
+    "signals": {
+      "h1px": 40,
+      "displayFont": "Circular",
+      "systemFont": false,
+      "palette": 4,
+      "reveals": 1,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 6
+      }
+    }
+  },
+  {
+    "url": "https://www.una-europa.eu/",
+    "title": "Una Europa",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/una-europa/",
+    "domain": "una-europa.eu",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,5978px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5978,
+    "sections": 5,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 10,
+    "h1": "90px",
+    "textLength": 2225,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 90,
+      "displayFont": "SerifFont",
+      "systemFont": false,
+      "palette": 10,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://principles.design/",
+    "title": "Design Principles",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/principles-design/",
+    "domain": "principles.design",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "4 个区块,5424px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5424,
+    "sections": 4,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 3,
+    "h1": "114px",
+    "textLength": 3068,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 114,
+      "displayFont": "Inter",
+      "systemFont": true,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://illuminating-radioactivity.com/",
+    "title": "Illuminating Radioactivity",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/illuminating-radioactivity/",
+    "domain": "illuminating-radioactivity.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,105685px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 105685,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 9,
+    "backgrounds": 9,
+    "h1": null,
+    "textLength": 4395,
+    "loginWall": false,
+    "lang": "",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 9,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": true,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 0,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://canals-amsterdam.nl/",
+    "title": "Canals Amsterdam",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/canals-amsterdam/",
+    "domain": "canals-amsterdam.nl",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,2521px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 2521,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 5,
+    "h1": "44.8px",
+    "textLength": 2453,
+    "loginWall": false,
+    "lang": "nl-nl",
+    "signals": {
+      "h1px": 45,
+      "displayFont": "Open Sans Variable",
+      "systemFont": false,
+      "palette": 5,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://www.carbon8.org.au/",
+    "title": "Carbon8 Regenerative Agriculture",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/carbon8-regenerative-agriculture/",
+    "domain": "carbon8.org.au",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,22698px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 22698,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 9,
+    "h1": "48px",
+    "textLength": 7456,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 64,
+      "displayFont": "Montserrat",
+      "systemFont": false,
+      "palette": 9,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://www.ourplanet.com/",
+    "title": "Our Planet",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/our-planet/",
+    "domain": "ourplanet.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "0 个区块,4761px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 4761,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 3,
+    "backgrounds": 6,
+    "h1": null,
+    "textLength": 2699,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 45,
+      "displayFont": "NeuzeitGroteskBold",
+      "systemFont": false,
+      "palette": 6,
+      "reveals": 9,
+      "hoverTransitions": 0.98,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://www.bruegel2018.at/",
+    "title": "Bruegel 2018",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bruegel-2018/",
+    "domain": "bruegel2018.at",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "3 个区块,8638px → 行业整站",
+      "5 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 8638,
+    "sections": 3,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 5,
+    "fonts": 5,
+    "backgrounds": 13,
+    "h1": "162px",
+    "textLength": 2468,
+    "loginWall": false,
+    "lang": "de",
+    "signals": {
+      "h1px": 162,
+      "displayFont": "concorde-pro",
+      "systemFont": false,
+      "palette": 13,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://outrider.org/",
+    "title": "Outrider",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/outrider/",
+    "domain": "outrider.org",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "1 个区块,5833px → 行业整站",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 5833,
+    "sections": 1,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 5,
+    "backgrounds": 2,
+    "h1": null,
+    "textLength": 1246,
+    "loginWall": false,
+    "lang": "",
+    "signals": {
+      "h1px": 60,
+      "displayFont": "adobe-garamond-pro",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 8,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 9
+      }
+    }
+  },
+  {
+    "url": "https://www.designbetter.co/",
+    "title": "Design Better Co",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/design-better-co/",
+    "domain": "designbetter.co",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "7 个区块,4512px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 4512,
+    "sections": 7,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 3,
+    "backgrounds": 7,
+    "h1": "80px",
+    "textLength": 5322,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 80,
+      "displayFont": "F37 Lineca",
+      "systemFont": false,
+      "palette": 7,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://pioneerworks.org/",
+    "title": "Pioneer Works",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pioneer-works/",
+    "domain": "pioneerworks.org",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(8 块,979px)→ 只做 Hero 首屏功能区",
+      "1 个视频,素材要替换"
+    ],
+    "status": 200,
+    "pageHeight": 979,
+    "sections": 8,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 1,
+    "fonts": 2,
+    "backgrounds": 3,
+    "h1": "22px",
+    "textLength": 1231,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 50,
+      "displayFont": "Dia",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 12,
+        "B": 5
+      }
+    }
+  },
+  {
+    "url": "https://lawsofux.com/",
+    "title": "Laws of UX",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/laws-of-ux/",
+    "domain": "lawsofux.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "2 个区块,5696px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 5696,
+    "sections": 2,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 1,
+    "h1": "61.8772px",
+    "textLength": 4320,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 62,
+      "displayFont": "IBM Plex Sans",
+      "systemFont": false,
+      "palette": 1,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.portalkandydata.pw.edu.pl/",
+    "title": "Portal Kandydata",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/portal-kandydata/",
+    "domain": "portalkandydata.pw.edu.pl",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "hero",
+    "reasons": [
+      "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区"
+    ],
+    "status": 200,
+    "pageHeight": 900,
+    "sections": 0,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 2,
+    "h1": null,
+    "textLength": 152,
+    "loginWall": false,
+    "lang": "",
+    "signals": {
+      "h1px": 0,
+      "displayFont": "",
+      "systemFont": false,
+      "palette": 2,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": false,
+      "sticky": 0,
+      "signalScore": {
+        "A": 2,
+        "B": 3
+      }
+    }
+  },
+  {
+    "url": "https://www.campaignmonitor.com/company/annual-report/2016/",
+    "title": "Campaign Monitor 2016 Report",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/campaign-monitor-2016/",
+    "domain": "campaignmonitor.com",
+    "industries": [
+      "教育"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "25 个区块,21600px → 行业整站"
+    ],
+    "status": 200,
+    "pageHeight": 21600,
+    "sections": 25,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 1,
+    "backgrounds": 9,
+    "h1": "56px",
+    "textLength": 5236,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 56,
+      "displayFont": "Graphik Web",
+      "systemFont": false,
+      "palette": 9,
+      "reveals": 9,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 8,
+        "B": 11
       }
     }
   }
