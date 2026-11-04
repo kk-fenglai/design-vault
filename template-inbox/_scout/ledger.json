@@ -608,5 +608,40 @@
       "logo 墙 → 虚构字标"
     ],
     "notes": "100/100(78/78),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 6,
+    "source": "minimal.gallery",
+    "url": "https://houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "dir": "template-inbox/houseofhoney.com-20261104",
+    "scope": "site",
+    "category": "房地产",
+    "title": "Rooms of Rouge · Blush & Oxblood Interior Studio Site",
+    "titleZh": "Rooms of Rouge · 粉与酒红室内设计工作室官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "粉 + 深酒红,巨型粗字标 + 超大粉色手写体压字"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "字标 → Rammetto One + Pinyon Script;Noe Text → Libre Caslon Text;Neue Haas Grotesk → Inter;中文 Noto Serif SC / Noto Sans SC",
+      "照片 → Picsum ×12",
+      "项目卡悬停视频 → 静态照片",
+      "小图标 → 自绘拱门 + 圆环 SVG",
+      "跟随光标、微视差不做"
+    ],
+    "notes": "100/100(75/75),i18n 全过"
   }
 ]
