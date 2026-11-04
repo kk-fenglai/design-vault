@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Reach — Wild country travel guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75,500&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: #ffffff; }
+  .font-display { font-stretch: 75%; font-weight: 500; text-transform: uppercase; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .display-xl { line-height: 1.3 !important; }
+  .stack-letters span { display: block; line-height: 1.02; }
+  .tile.is-active { background: #f0eee1; color: #f0582b; }
+  .tile.is-active::before { content: ""; position: absolute; left: 50%; top: -10px; margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom: 10px solid #f0eee1; }
+  .town.is-current { background-image: linear-gradient(to top, transparent 0px, #f0582b 0px, #f0582b 2px, transparent 2px); padding-bottom: 4px; }
+  .tile .tile-view { visibility: hidden; }
+  .tile.is-active .tile-view { visibility: visible; }
+  .slide { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s ease; }
+  .slide.is-on { opacity: 1; visibility: visible; }
+  .fade-in { opacity: 0; animation: fade-in 1s ease forwards; }
+  @keyframes fade-in { to { opacity: 1; } }
+  .reveal { opacity: 0; transition: opacity 1s ease; }
+  .reveal.in { opacity: 1; }
+  .lang-btn[aria-pressed="true"] { background: #f5f4ed; color: #f0582b; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .fade-in, .reveal { opacity: 1; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-\[34px\]{bottom:34px}.left-0{left:0}.left-\[100px\]{left:100px}.right-\[100px\]{right:100px}.right-\[10px\]{right:10px}.right-\[16px\]{right:16px}.top-0{top:0}.top-1\/2{top:50%}.top-\[30px\]{top:30px}.top-\[calc\(50\%-40px\)\]{top:calc(50% - 40px)}.z-50{z-index:50}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-first{order:-9999}.float-left{float:left}.mx-\[18px\]{margin-left:18px;margin-right:18px}.mx-auto{margin-left:auto;margin-right:auto}.mb-\[30px\]{margin-bottom:30px}.mt-\[14px\]{margin-top:14px}.mt-\[16px\]{margin-top:16px}.mt-\[18px\]{margin-top:18px}.mt-\[22px\]{margin-top:22px}.mt-\[24px\]{margin-top:24px}.mt-\[26px\]{margin-top:26px}.mt-\[40px\]{margin-top:40px}.mt-\[6px\]{margin-top:6px}.mt-\[8px\]{margin-top:8px}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.flow-root{display:flow-root}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-\[200px\]{height:200px}.h-\[248px\]{height:248px}.h-\[26px\]{height:26px}.h-\[290px\]{height:290px}.h-\[300px\]{height:300px}.h-\[39px\]{height:39px}.h-\[3px\]{height:3px}.h-\[56px\]{height:56px}.h-\[645px\]{height:645px}.h-\[70px\]{height:70px}.h-full{height:100%}.w-1\/2{width:50%}.w-\[150px\]{width:150px}.w-\[200px\]{width:200px}.w-\[260px\]{width:260px}.w-\[34px\]{width:34px}.w-\[40px\]{width:40px}.w-\[48px\]{width:48px}.w-\[52px\]{width:52px}.w-\[56px\]{width:56px}.w-\[78px\]{width:78px}.w-full{width:100%}.max-w-\[735px\]{max-width:735px}.flex-1{flex:1 1 0%}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.gap-\[20px\]{gap:20px}.gap-\[22px\]{gap:22px}.gap-\[6px\]{gap:6px}.overflow-hidden{overflow:hidden}.border{border-width:1px}.border-2{border-width:2px}.border-\[3px\]{border-width:3px}.border-b-2{border-bottom-width:2px}.border-l-2{border-left-width:2px}.border-r-2{border-right-width:2px}.border-t-2{border-top-width:2px}.border-t-\[3px\]{border-top-width:3px}.border-chalk{--tw-border-opacity:1;border-color:rgb(245 244 237/var(--tw-border-opacity,1))}.border-ember{--tw-border-opacity:1;border-color:rgb(240 88 43/var(--tw-border-opacity,1))}.border-mist{--tw-border-opacity:1;border-color:rgb(248 249 231/var(--tw-border-opacity,1))}.bg-chalk{--tw-bg-opacity:1;background-color:rgb(245 244 237/var(--tw-bg-opacity,1))}.bg-ember{--tw-bg-opacity:1;background-color:rgb(240 88 43/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(26 26 26/var(--tw-bg-opacity,1))}.bg-ink\/30{background-color:rgba(26,26,26,.3)}.bg-moss{--tw-bg-opacity:1;background-color:rgb(45 94 65/var(--tw-bg-opacity,1))}.bg-mustard{--tw-bg-opacity:1;background-color:rgb(233 184 83/var(--tw-bg-opacity,1))}.bg-navy{--tw-bg-opacity:1;background-color:rgb(43 51 123/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(240 238 225/var(--tw-bg-opacity,1))}.bg-sand{--tw-bg-opacity:1;background-color:rgb(218 213 197/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-\[16px\]{padding-left:16px;padding-right:16px}.px-\[22px\]{padding-left:22px;padding-right:22px}.px-\[24px\]{padding-left:24px;padding-right:24px}.px-\[56px\]{padding-left:56px;padding-right:56px}.px-\[6px\]{padding-left:6px;padding-right:6px}.py-\[10px\]{padding-top:10px;padding-bottom:10px}.py-\[12px\]{padding-top:12px;padding-bottom:12px}.py-\[30px\]{padding-top:30px;padding-bottom:30px}.pb-\[20px\]{padding-bottom:20px}.pb-\[24px\]{padding-bottom:24px}.pb-\[35px\]{padding-bottom:35px}.pb-\[40px\]{padding-bottom:40px}.pb-\[4px\]{padding-bottom:4px}.pb-\[90px\]{padding-bottom:90px}.pt-\[14px\]{padding-top:14px}.pt-\[18px\]{padding-top:18px}.pt-\[32px\]{padding-top:32px}.pt-\[34px\]{padding-top:34px}.pt-\[40px\]{padding-top:40px}.pt-\[44px\]{padding-top:44px}.pt-\[70px\]{padding-top:70px}.text-center{text-align:center}.text-right{text-align:right}.font-display{font-family:Martian Mono,ZCOOL QingKe HuangYou,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[32px\]{font-size:32px}.text-\[34px\]{font-size:34px}.text-\[46px\]{font-size:46px}.text-\[48px\]{font-size:48px}.text-\[96px\]{font-size:96px}.text-\[9px\]{font-size:9px}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[1\.08\]{line-height:1.08}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.33\]{line-height:1.33}.leading-\[1\.35\]{line-height:1.35}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.5\]{line-height:1.5}.leading-none{line-height:1}.leading-normal{line-height:1.5}.tracking-\[-0\.96px\]{letter-spacing:-.96px}.tracking-\[0\.02em\]{letter-spacing:.02em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.44px\]{letter-spacing:.44px}.tracking-\[0\.64px\]{letter-spacing:.64px}.text-chalk{--tw-text-opacity:1;color:rgb(245 244 237/var(--tw-text-opacity,1))}.text-ember{--tw-text-opacity:1;color:rgb(240 88 43/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(26 26 26/var(--tw-text-opacity,1))}.text-mist{--tw-text-opacity:1;color:rgb(248 249 231/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.shadow-\[3px_0_3px_rgba\(35\2c 35\2c 35\2c 0\.4\)\]{--tw-shadow:3px 0 3px rgba(35,35,35,.4);--tw-shadow-colored:3px 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:opacity-70:hover{opacity:.7}@media (min-width:768px){.md\:bottom-\[40px\]{bottom:40px}.md\:right-\[24px\]{right:24px}.md\:order-1{order:1}.md\:order-2{order:2}.md\:order-3{order:3}.md\:order-4{order:4}.md\:order-5{order:5}.md\:order-6{order:6}.md\:order-7{order:7}.md\:mb-\[34px\]{margin-bottom:34px}.md\:mt-\[10px\]{margin-top:10px}.md\:mt-\[56px\]{margin-top:56px}.md\:block{display:block}.md\:flex{display:flex}.md\:contents{display:contents}.md\:hidden{display:none}.md\:aspect-\[4\/3\]{aspect-ratio:4/3}.md\:h-\[110px\]{height:110px}.md\:h-\[258px\]{height:258px}.md\:h-\[30px\]{height:30px}.md\:h-\[350px\]{height:350px}.md\:h-\[46px\]{height:46px}.md\:h-\[648px\]{height:648px}.md\:h-\[66px\]{height:66px}.md\:h-\[680px\]{height:680px}.md\:h-\[80px\]{height:80px}.md\:h-\[82px\]{height:82px}.md\:h-\[85px\]{height:85px}.md\:h-\[98px\]{height:98px}.md\:h-\[calc\(100vh-105px\)\]{height:calc(100vh - 105px)}.md\:h-screen{height:100vh}.md\:min-h-\[600px\]{min-height:600px}.md\:w-1\/4{width:25%}.md\:w-\[111px\]{width:111px}.md\:w-\[210px\]{width:210px}.md\:w-\[240px\]{width:240px}.md\:w-\[260px\]{width:260px}.md\:w-\[264px\]{width:264px}.md\:w-\[300px\]{width:300px}.md\:w-\[428px\]{width:428px}.md\:w-\[64px\]{width:64px}.md\:w-\[70px\]{width:70px}.md\:w-\[82px\]{width:82px}.md\:w-\[86\%\]{width:86%}.md\:w-full{width:100%}.md\:min-w-0{min-width:0}.md\:flex-1{flex:1 1 0%}.md\:flex-none{flex:none}.md\:shrink-0{flex-shrink:0}.md\:flex-row{flex-direction:row}.md\:flex-col{flex-direction:column}.md\:justify-between{justify-content:space-between}.md\:gap-0{gap:0}.md\:gap-\[10px\]{gap:10px}.md\:gap-\[40px\]{gap:40px}.md\:border-4{border-width:4px}.md\:border-b-2{border-bottom-width:2px}.md\:border-l-0{border-left-width:0}.md\:border-r-0{border-right-width:0}.md\:border-r-4{border-right-width:4px}.md\:border-t-0{border-top-width:0}.md\:border-t-2{border-top-width:2px}.md\:border-t-4{border-top-width:4px}.md\:border-chalk{--tw-border-opacity:1;border-color:rgb(245 244 237/var(--tw-border-opacity,1))}.md\:px-0{padding-left:0;padding-right:0}.md\:px-\[100px\]{padding-left:100px;padding-right:100px}.md\:px-\[40px\]{padding-left:40px;padding-right:40px}.md\:px-\[60px\]{padding-left:60px;padding-right:60px}.md\:px-\[6px\]{padding-left:6px;padding-right:6px}.md\:py-0{padding-top:0;padding-bottom:0}.md\:py-\[18px\]{padding-top:18px;padding-bottom:18px}.md\:pb-\[14px\]{padding-bottom:14px}.md\:pb-\[35px\]{padding-bottom:35px}.md\:pb-\[50px\]{padding-bottom:50px}.md\:pb-\[76px\]{padding-bottom:76px}.md\:pb-\[80px\]{padding-bottom:80px}.md\:pl-\[82px\]{padding-left:82px}.md\:pt-0{padding-top:0}.md\:pt-\[10px\]{padding-top:10px}.md\:pt-\[22px\]{padding-top:22px}.md\:pt-\[30px\]{padding-top:30px}.md\:pt-\[40px\]{padding-top:40px}.md\:pt-\[46px\]{padding-top:46px}.md\:pt-\[60px\]{padding-top:60px}.md\:text-\[10px\]{font-size:10px}.md\:text-\[13px\]{font-size:13px}.md\:text-\[16px\]{font-size:16px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[20px\]{font-size:20px}.md\:text-\[22px\]{font-size:22px}.md\:text-\[28px\]{font-size:28px}.md\:text-\[38px\]{font-size:38px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[50px\]{font-size:50px}.md\:text-\[56px\]{font-size:56px}.md\:text-\[75px\]{font-size:75px}.md\:tracking-\[-1\.5px\]{letter-spacing:-1.5px}.md\:tracking-\[1\.12px\]{letter-spacing:1.12px}.md\:tracking-\[1px\]{letter-spacing:1px}}</style>
+</head>
+<body class="bg-white font-sans text-ink">
+<main class="relative pt-[70px] md:pl-[82px] md:pt-0">
+
+  <!-- Announcement bar -->
+  <a href="#guide" id="notice" class="relative flex h-[70px] items-center justify-center bg-navy px-[56px] text-center md:h-[80px]">
+    <span class="font-display text-[15px] leading-[1.2] tracking-[0.04em] text-chalk md:text-[28px]">Download the field map for getting properly lost</span>
+    <button type="button" id="notice-close" aria-label="Close banner" class="absolute right-[16px] top-1/2 -translate-y-1/2 text-[22px] text-chalk transition-opacity duration-200 hover:opacity-70">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+    </button>
+  </a>
+
+  <!-- Hero -->
+  <section class="relative bg-ink">
+    <div class="relative h-[645px] overflow-hidden md:h-[calc(100vh-105px)] md:min-h-[600px]">
+      <img src="https://picsum.photos/id/511/1920/1440" alt="Mossy river gorge between steep cliffs" class="fade-in absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-ink/30"></div>
+      <div class="fade-in relative flex h-full w-full items-center justify-center gap-[20px] pb-[90px] md:gap-[40px] md:pb-[80px]">
+        <div class="flex w-[150px] justify-end md:w-[260px]">
+          <div class="w-[78px] border-[3px] border-chalk text-chalk md:w-[111px] md:border-4">
+            <div class="flex h-[248px] justify-center gap-[6px] px-[6px] pt-[14px] md:h-[350px] md:gap-[10px] md:pt-[22px]">
+              <div class="stack-letters font-display pt-[34px] text-[34px] md:pt-[46px] md:text-[48px]"><span>E</span><span>M</span><span>B</span><span>E</span><span>R</span></div>
+              <div class="stack-letters font-display text-[34px] md:text-[48px]"><span>R</span><span>E</span><span>A</span><span>C</span><span>H</span></div>
+            </div>
+            <div class="flex flex-col items-center border-t-[3px] border-chalk py-[12px] md:border-t-4 md:py-[18px]">
+              <span class="font-display text-[26px] leading-none tracking-[0.06em] md:text-[38px]">Wild</span>
+              <span class="mt-[6px] block h-[3px] w-[48px] bg-chalk md:w-[70px]"></span>
+            </div>
+          </div>
+        </div>
+        <div class="flex w-[150px] justify-start md:w-[260px]">
+          <svg viewBox="0 0 240 200" class="w-[150px] text-chalk md:w-[240px]" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <defs><path id="badge-arc" d="M22 124 A98 98 0 0 1 218 124"/></defs>
+            <text class="font-display" font-size="25" fill="currentColor" stroke="none" letter-spacing="1"><textPath href="#badge-arc" startOffset="50%" text-anchor="middle">Follow the river</textPath></text>
+            <path d="M84 132 L106 98 L118 114 L134 88 L158 132 Z"/>
+            <path d="M92 132 Q120 120 148 132"/>
+            <path d="M40 132 H76 M164 132 H200"/>
+            <path d="M134 74 V64 M150 82 L157 76 M118 80 L111 74"/>
+            <rect x="58" y="150" width="124" height="30"/>
+            <text class="font-display" x="120" y="171" font-size="16" fill="currentColor" stroke="none" text-anchor="middle" letter-spacing="1">EMBER REACH</text>
+          </svg>
+        </div>
+      </div>
+      <h1 class="fade-in font-display absolute inset-x-0 bottom-[34px] px-[16px] text-center text-[22px] leading-normal tracking-[0.44px] text-ember md:bottom-[40px] md:text-[50px] md:tracking-[1px]">Welcome to Ember Reach</h1>
+    </div>
+    <div class="flex flex-col items-center gap-[22px] bg-mustard px-[24px] py-[30px] md:h-[110px] md:flex-row md:justify-between md:gap-0 md:px-[100px] md:py-0">
+      <a href="#stay" class="btn font-display order-3 inline-flex h-[39px] w-[200px] items-center justify-center border-2 border-ember text-[13px] tracking-[0.02em] text-ember transition-opacity duration-200 hover:opacity-70 md:order-1 md:h-[66px] md:w-[264px] md:border-4 md:text-[22px]">Book a stay</a>
+      <div class="font-display order-2 text-center text-[13px] leading-[1.2] tracking-[0.02em] text-ember md:text-[20px]">It only takes a long weekend<br>and a turn past the last bitumen</div>
+      <a href="#film" class="btn font-display order-1 inline-flex h-[39px] items-stretch border-2 border-ember text-[13px] tracking-[0.02em] text-ember transition-opacity duration-200 hover:opacity-70 md:order-3 md:h-[66px] md:border-4 md:text-[22px]">
+        <span class="flex w-[40px] items-center justify-center border-r-2 border-ember md:w-[64px] md:border-r-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <span class="flex items-center px-[22px] md:px-[40px]">Play film</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Plan your trip -->
+  <div id="stay" class="bg-ember md:flex">
+    <div class="md:w-[428px] md:shrink-0">
+      <div class="flex h-[290px] items-center justify-center bg-paper">
+        <svg viewBox="0 0 220 220" class="w-[200px] text-ember md:w-[210px]" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <path id="ring-top" d="M30 110 A80 80 0 0 1 190 110"/>
+            <path id="ring-bottom" d="M22 110 A88 88 0 0 0 198 110"/>
+          </defs>
+          <text class="font-display" font-size="30" fill="currentColor" stroke="none" letter-spacing="2"><textPath href="#ring-top" startOffset="50%" text-anchor="middle">EMBER REACH</textPath></text>
+          <text class="font-display" font-size="30" fill="currentColor" stroke="none" letter-spacing="2"><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">River trails</textPath></text>
+          <path d="M72 128 L96 94 L110 110 L126 86 L150 128"/>
+          <path d="M64 140 Q80 130 96 140 T128 140 T160 140"/>
+          <path d="M116 150 L144 116 M140 112 L150 122"/>
+        </svg>
+      </div>
+      <div class="bg-navy px-[24px] pb-[40px] pt-[40px] md:h-[648px] md:px-[40px]">
+        <h2 class="font-display display-xl text-center text-[32px] leading-[1.35] tracking-[0.64px] text-ember md:text-[56px] md:tracking-[1.12px]">Plan your trip</h2>
+        <p class="mt-[22px] text-[14.5px] font-medium leading-[1.33] tracking-[0.02em] text-chalk md:text-[16px]">Find your way around the Reach – where to walk, paddle, eat and sleep in one of the wildest and least crowded corners of the map.</p>
+        <p class="mt-[16px] text-[14.5px] font-medium leading-[1.33] tracking-[0.02em] text-chalk md:text-[16px]">Fair warning: plenty of people forget to go home....</p>
+        <p class="font-display mt-[40px] text-[20px] leading-[1.1] tracking-[0.02em] text-chalk md:mt-[56px] md:text-[22px]">Suggested itineraries</p>
+        <ul class="mt-[18px]">
+          <li><a href="#trip-2" class="font-display block border-b-2 border-ember py-[10px] text-[20px] tracking-[0.04em] text-ember md:text-[22px]">2 nights easy</a></li>
+          <li><a href="#trip-4" class="font-display block border-b-2 border-ember py-[10px] text-[20px] tracking-[0.04em] text-ember md:text-[22px]">4 nights deeper</a></li>
+          <li><a href="#trip-6" class="font-display block border-b-2 border-ember py-[10px] text-[20px] tracking-[0.04em] text-ember md:text-[22px]">6 nights far</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="md:min-w-0 md:flex-1">
+      <img src="https://picsum.photos/id/177/1400/1024" alt="Hiker looking over a hazy mountain valley" loading="lazy" class="block h-[300px] w-full object-cover md:h-[680px]">
+      <div class="flow-root">
+        <a href="#trails" class="tile is-active relative float-left flex h-[200px] w-1/2 flex-col items-center pt-[32px] text-chalk md:h-[258px] md:w-1/4 md:pt-[40px]">
+          <span class="font-display text-center text-[16px] leading-[1.1] tracking-[0.04em] md:text-[22px]">Trails</span>
+          <span class="tile-view font-display mt-[22px] text-[12px] tracking-[0.04em]">View</span>
+          <svg class="mt-auto mb-[30px] md:mb-[34px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>
+        </a>
+        <a href="#water" class="tile relative float-left flex h-[200px] w-1/2 flex-col items-center pt-[32px] text-chalk md:h-[258px] md:w-1/4 md:pt-[40px]">
+          <span class="font-display text-center text-[16px] leading-[1.1] tracking-[0.04em] md:text-[22px]">On the water</span>
+          <span class="tile-view font-display mt-[22px] text-[12px] tracking-[0.04em]">View</span>
+          <svg class="mt-auto mb-[30px] md:mb-[34px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/></svg>
+        </a>
+        <a href="#heritage" class="tile relative float-left flex h-[200px] w-1/2 flex-col items-center pt-[32px] text-chalk md:h-[258px] md:w-1/4 md:pt-[40px]">
+          <span class="font-display text-center text-[16px] leading-[1.1] tracking-[0.04em] md:text-[22px]">Mines &amp; makers</span>
+          <span class="tile-view font-display mt-[22px] text-[12px] tracking-[0.04em]">View</span>
+          <svg class="mt-auto mb-[30px] md:mb-[34px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>
+        </a>
+        <a href="#lookouts" class="tile relative float-left flex h-[200px] w-1/2 flex-col items-center pt-[32px] text-chalk md:h-[258px] md:w-1/4 md:pt-[40px]">
+          <span class="font-display text-center text-[16px] leading-[1.1] tracking-[0.04em] md:text-[22px]">Lookouts</span>
+          <span class="tile-view font-display mt-[22px] text-[12px] tracking-[0.04em]">View</span>
+          <svg class="mt-auto mb-[30px] md:mb-[34px]" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Field guide heading -->
+  <div id="guide" class="relative bg-sand px-[24px] pb-[24px] pt-[40px] text-center text-ember md:px-[100px] md:pb-[50px] md:pt-[30px]">
+    <p class="font-display display-xl text-[46px] leading-none tracking-[0.02em] md:hidden">Field guide</p>
+    <span class="font-display absolute left-[100px] top-[30px] hidden text-[96px] leading-[1.08] tracking-[0.02em] md:block">Field</span>
+    <span class="font-display absolute right-[100px] top-[30px] hidden text-[96px] leading-[1.08] tracking-[0.02em] md:block">Guide</span>
+    <p class="font-display mx-auto mt-[14px] w-[260px] text-[16px] leading-[1.25] tracking-[0.04em] md:mt-[10px] md:w-[300px] md:text-[18px]">Take it slow or take it hard. The Reach meets you either way</p>
+  </div>
+
+  <!-- Field guide carousel -->
+  <div class="relative bg-sand pb-[20px] md:pb-[76px]">
+    <div class="relative mx-auto aspect-[4/3] w-full md:w-[86%]">
+      <img data-slide="0" src="https://picsum.photos/id/482/1600/1200" alt="Lake road winding below bare hills" loading="lazy" class="slide is-on absolute inset-0 h-full w-full object-cover">
+      <img data-slide="1" src="https://picsum.photos/id/483/1600/1200" alt="Sea stacks in a rough grey swell" loading="lazy" class="slide absolute inset-0 h-full w-full object-cover">
+      <img data-slide="2" src="https://picsum.photos/id/519/1600/1200" alt="Empty highway through a green valley" loading="lazy" class="slide absolute inset-0 h-full w-full object-cover">
+      <img data-slide="3" src="https://picsum.photos/id/485/1600/1200" alt="Shingle beach under pale cliffs in fog" loading="lazy" class="slide absolute inset-0 h-full w-full object-cover">
+      <img data-slide="4" src="https://picsum.photos/id/507/1600/1200" alt="Long sound between rocky ridges" loading="lazy" class="slide absolute inset-0 h-full w-full object-cover">
+    </div>
+    <div class="mx-auto mt-[8px] w-full px-[16px] text-right md:w-[86%] md:px-0">
+      <small data-cap="0" class="cap text-[9px] tracking-[0.02em] text-ink md:text-[10px]">Lake road above Corrow</small>
+      <small data-cap="1" class="cap hidden text-[9px] tracking-[0.02em] text-ink md:text-[10px]">Sea stacks, Tallow Bay</small>
+      <small data-cap="2" class="cap hidden text-[9px] tracking-[0.02em] text-ink md:text-[10px]">Valley highway to Mirren</small>
+      <small data-cap="3" class="cap hidden text-[9px] tracking-[0.02em] text-ink md:text-[10px]">Fog beach, Okarra</small>
+      <small data-cap="4" class="cap hidden text-[9px] tracking-[0.02em] text-ink md:text-[10px]">Sound lookout, Lindquay</small>
+    </div>
+    <button type="button" data-next="guide" aria-label="Next photo" class="absolute right-[10px] top-[calc(50%-40px)] flex h-[56px] w-[34px] items-center justify-center border-2 border-ember bg-transparent text-ember transition-opacity duration-200 hover:opacity-70 md:right-[24px]">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4l14 8-14 8z"/></svg>
+    </button>
+  </div>
+
+  <!-- Field guide towns -->
+  <div class="bg-sand px-[24px] pb-[35px] pt-[18px] text-center md:pb-[35px] md:pt-[10px]">
+    <div class="hidden md:block">
+      <button type="button" data-town="0" class="town is-current font-display mx-[18px] inline-block pb-[4px] text-[18px] tracking-[0.06em] text-ember">Corrow</button>
+      <button type="button" data-town="1" class="town font-display mx-[18px] inline-block pb-[4px] text-[18px] tracking-[0.06em] text-ink opacity-40">Tallow Bay</button>
+      <button type="button" data-town="2" class="town font-display mx-[18px] inline-block pb-[4px] text-[18px] tracking-[0.06em] text-ink opacity-40">Mirren</button>
+      <button type="button" data-town="3" class="town font-display mx-[18px] inline-block pb-[4px] text-[18px] tracking-[0.06em] text-ink opacity-40">Okarra</button>
+      <button type="button" data-town="4" class="town font-display mx-[18px] inline-block pb-[4px] text-[18px] tracking-[0.06em] text-ink opacity-40">Lindquay</button>
+    </div>
+    <div class="mx-auto mt-[18px] w-full max-w-[735px] text-ember">
+      <div data-town-copy="0" class="town-copy"><p class="font-display text-[14px] leading-[1.5] tracking-[0.04em] md:text-[16px]">An old copper town on a lake road, ringed by bare hills that glow red at sundown.</p><span class="reveal inline-block"><a href="#corrow" class="btn font-display mt-[24px] inline-flex h-[39px] items-center border-2 border-ember px-[22px] text-[13px] tracking-[0.04em] text-ember transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Explore Corrow</a></span></div>
+      <div data-town-copy="1" class="town-copy hidden"><p class="font-display text-[14px] leading-[1.5] tracking-[0.04em] md:text-[16px]">A harbour of fishing sheds and sea stacks, where the swell rolls in from the far south.</p><a href="#tallow-bay" class="btn font-display mt-[24px] inline-flex h-[39px] items-center border-2 border-ember px-[22px] text-[13px] tracking-[0.04em] text-ember transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Explore Tallow Bay</a></div>
+      <div data-town-copy="2" class="town-copy hidden"><p class="font-display text-[14px] leading-[1.5] tracking-[0.04em] md:text-[16px]">A valley town on the only highway through the ranges, with a pub that never shuts early.</p><a href="#mirren" class="btn font-display mt-[24px] inline-flex h-[39px] items-center border-2 border-ember px-[22px] text-[13px] tracking-[0.04em] text-ember transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Explore Mirren</a></div>
+      <div data-town-copy="3" class="town-copy hidden"><p class="font-display text-[14px] leading-[1.5] tracking-[0.04em] md:text-[16px]">A fog-bound beach settlement under pale cliffs, quiet enough to hear the shingle move.</p><a href="#okarra" class="btn font-display mt-[24px] inline-flex h-[39px] items-center border-2 border-ember px-[22px] text-[13px] tracking-[0.04em] text-ember transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Explore Okarra</a></div>
+      <div data-town-copy="4" class="town-copy hidden"><p class="font-display text-[14px] leading-[1.5] tracking-[0.04em] md:text-[16px]">A lookout town above a long sound, the last place to buy fuel before the wild country.</p><a href="#lindquay" class="btn font-display mt-[24px] inline-flex h-[39px] items-center border-2 border-ember px-[22px] text-[13px] tracking-[0.04em] text-ember transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Explore Lindquay</a></div>
+    </div>
+  </div>
+
+  <!-- Our people -->
+  <div class="bg-moss px-[24px] pb-[35px] pt-[44px] text-center text-mist md:px-[60px] md:pt-[60px]">
+    <p class="font-display mx-auto w-full max-w-[735px] text-[14px] leading-[1.3] tracking-[0.04em] md:text-[16px]">People think they know the south. They have not met us</p>
+    <h3 class="font-display display-xl mt-[8px] text-[48px] leading-normal tracking-[-0.96px] md:text-[75px] md:tracking-[-1.5px]">Our people</h3>
+    <p class="font-display mx-auto w-full max-w-[735px] text-[14px] leading-[1.3] tracking-[0.04em] md:text-[16px]">Faces of the Reach – what staying put means to them</p>
+    <a href="#people" class="btn font-display mt-[26px] inline-flex h-[39px] items-center border-2 border-mist px-[24px] text-[13px] tracking-[0.04em] text-mist transition-opacity duration-200 hover:opacity-70 md:h-[46px] md:text-[16px]">Read on</a>
+  </div>
+
+  <!-- Portrait -->
+  <div id="people" class="relative bg-ink">
+    <div class="relative aspect-[4/5] w-full md:aspect-[4/3]">
+      <img data-portrait="0" src="https://picsum.photos/id/473/1800/1350" alt="Man standing on a jetty in morning fog" loading="lazy" class="pslide slide is-on absolute inset-0 h-full w-full object-cover">
+      <img data-portrait="1" src="https://picsum.photos/id/447/1280/853" alt="Man on a lakeshore facing the mountains" loading="lazy" class="pslide slide absolute inset-0 h-full w-full object-cover">
+    </div>
+    <button type="button" data-next="people" aria-label="Next photo" class="absolute right-[10px] top-1/2 flex h-[56px] w-[34px] -translate-y-1/2 items-center justify-center border-2 border-ember bg-transparent text-ember transition-opacity duration-200 hover:opacity-70 md:right-[24px]">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4l14 8-14 8z"/></svg>
+    </button>
+  </div>
+</main>
+
+<!-- Side rail (desktop) / top bar (phone) -->
+<header class="fixed left-0 top-0 z-50 h-[70px] w-full bg-transparent md:h-screen md:w-[82px]">
+  <div class="flex h-full flex-row bg-ember text-chalk shadow-[3px_0_3px_rgba(35,35,35,0.4)] md:flex-col">
+    <a href="#menu" class="font-display order-5 flex w-[56px] flex-col items-center justify-center gap-[6px] text-[18px] leading-none tracking-[0.04em] md:order-1 md:h-[98px] md:w-full md:border-b-2 md:border-chalk">
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 3h24M0 9h24"/></svg>
+      <span class="hidden md:block">Menu</span>
+    </a>
+    <a href="#search" aria-label="Search" class="order-4 flex w-[52px] items-center justify-center border-l-2 border-chalk md:order-2 md:h-[85px] md:w-full md:border-b-2 md:border-l-0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </a>
+    <div class="order-2 flex flex-1 flex-col border-r-2 border-chalk md:contents">
+      <a href="#book" class="font-display flex flex-1 items-center justify-center border-t-2 border-chalk text-center text-[14px] leading-[1.15] tracking-[0.04em] md:order-3 md:h-[85px] md:flex-none md:border-b-2 md:border-t-0 md:text-[18px]">Book now</a>
+      <a href="#shop" class="font-display order-first flex flex-1 items-center justify-center text-center text-[14px] leading-[1.15] tracking-[0.04em] md:order-4 md:h-[85px] md:flex-none md:border-b-2 md:border-chalk md:px-[6px] md:text-[18px]">Gear shop</a>
+    </div>
+    <span class="hidden md:order-5 md:block md:flex-1"></span>
+    <div role="group" aria-label="Language" class="order-3 flex w-[48px] flex-col justify-center md:order-6 md:w-full md:pb-[14px]">
+      <button type="button" data-lang="en" class="lang-btn font-display h-[26px] w-full text-[12px] tracking-[0.04em] text-chalk md:h-[30px] md:text-[13px]">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-[26px] w-full text-[12px] text-chalk md:h-[30px] md:text-[13px]">中文</button>
+    </div>
+    <a href="#instagram" aria-label="Instagram" class="order-1 flex w-[56px] items-center justify-center border-r-2 border-chalk md:order-7 md:h-[82px] md:w-full md:border-r-0 md:border-t-2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</header>
+
+<script>
+  // Close the announcement bar
+  document.getElementById("notice-close").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); document.getElementById("notice").style.display = "none"; });
+  // Category tiles: one active at a time
+  document.querySelectorAll(".tile").forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); document.querySelectorAll(".tile").forEach((x) => x.classList.toggle("is-active", x === t)); }));
+  // Field guide: slide + caption + town name + copy stay in sync
+  let town = 0;
+  function showTown(i) {
+    town = (i + 5) % 5;
+    document.querySelectorAll("[data-slide]").forEach((el) => el.classList.toggle("is-on", +el.dataset.slide === town));
+    document.querySelectorAll("[data-cap]").forEach((el) => el.classList.toggle("hidden", +el.dataset.cap !== town));
+    document.querySelectorAll("[data-town-copy]").forEach((el) => el.classList.toggle("hidden", +el.dataset.townCopy !== town));
+    document.querySelectorAll("[data-town]").forEach((el) => { const on = +el.dataset.town === town; el.classList.toggle("text-ember", on); el.classList.toggle("text-ink", !on); el.classList.toggle("opacity-40", !on); el.classList.toggle("is-current", on); });
+  }
+  document.querySelectorAll("[data-town]").forEach((b) => b.addEventListener("click", () => showTown(+b.dataset.town)));
+  document.querySelector('[data-next="guide"]').addEventListener("click", () => showTown(town + 1));
+  // Portrait carousel
+  let portrait = 0;
+  document.querySelector('[data-next="people"]').addEventListener("click", () => {
+    portrait = (portrait + 1) % 2;
+    document.querySelectorAll("[data-portrait]").forEach((el) => el.classList.toggle("is-on", +el.dataset.portrait === portrait));
+  });
+  // Scroll reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -60px 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+<script>
+const I18N = { zh: {
+  "Ember Reach — Wild country travel guide": "Ember Reach——荒野旅行指南",
+  "Download the field map for getting properly lost": "下载官方野外地图，好好迷一次路",
+  "Wild": "荒野",
+  "Follow the river": "顺着河走",
+  "Welcome to Ember Reach": "欢迎来到 Ember Reach",
+  "Book a stay": "预订住宿",
+  "It only takes a long weekend": "只需要一个长周末",
+  "and a turn past the last bitumen": "再拐过柏油路的尽头",
+  "Play film": "播放短片",
+  "River trails": "河谷步道",
+  "Plan your trip": "规划行程",
+  "Find your way around the Reach – where to walk, paddle, eat and sleep in one of the wildest and least crowded corners of the map.": "看看在 Ember Reach 去哪儿徒步、划船、吃饭和过夜——这是地图上最荒野、人也最少的一角。",
+  "Fair warning: plenty of people forget to go home....": "先说好：不少人来了就忘了回家……",
+  "Suggested itineraries": "推荐行程",
+  "2 nights easy": "两晚 · 轻松走",
+  "4 nights deeper": "四晚 · 走深些",
+  "6 nights far": "六晚 · 走更远",
+  "Trails": "步道",
+  "View": "查看",
+  "On the water": "水上",
+  "Mines & makers": "矿山与手艺",
+  "Lookouts": "观景点",
+  "Field guide": "野外指南",
+  "Field": "野外",
+  "Guide": "指南",
+  "Take it slow or take it hard. The Reach meets you either way": "慢慢逛也行，拼尽全力也行，这里都接得住",
+  "Lake road above Corrow": "科罗上方的湖边公路",
+  "Sea stacks, Tallow Bay": "塔洛湾的海蚀柱",
+  "Valley highway to Mirren": "通往米伦的山谷公路",
+  "Fog beach, Okarra": "奥卡拉的雾中海滩",
+  "Sound lookout, Lindquay": "林奎的海湾观景点",
+  "Corrow": "科罗",
+  "Tallow Bay": "塔洛湾",
+  "Mirren": "米伦",
+  "Okarra": "奥卡拉",
+  "Lindquay": "林奎",
+  "An old copper town on a lake road, ringed by bare hills that glow red at sundown.": "湖边公路上的老铜矿小镇，四周的秃山一到日落就泛起红光。",
+  "Explore Corrow": "探索科罗",
+  "A harbour of fishing sheds and sea stacks, where the swell rolls in from the far south.": "渔棚和海蚀柱围起的港湾，涌浪从遥远的南方一路推来。",
+  "Explore Tallow Bay": "探索塔洛湾",
+  "A valley town on the only highway through the ranges, with a pub that never shuts early.": "山谷小镇，坐落在翻越山脉的唯一一条公路上，镇上的酒馆从不早关门。",
+  "Explore Mirren": "探索米伦",
+  "A fog-bound beach settlement under pale cliffs, quiet enough to hear the shingle move.": "浅色悬崖下终年起雾的海滩聚落，静得能听见卵石滚动。",
+  "Explore Okarra": "探索奥卡拉",
+  "A lookout town above a long sound, the last place to buy fuel before the wild country.": "俯瞰狭长海湾的观景小镇，进入荒野前最后一个能加油的地方。",
+  "Explore Lindquay": "探索林奎",
+  "People think they know the south. They have not met us": "人们以为自己了解南方，其实还没见过我们",
+  "Our people": "这里的人",
+  "Faces of the Reach – what staying put means to them": "Ember Reach 的面孔——留下来对他们意味着什么",
+  "Read on": "继续阅读",
+  "Menu": "菜单",
+  "Book now": "订房",
+  "Gear shop": "周边商店",
+  "Close banner": "关闭公告",
+  "Mossy river gorge between steep cliffs": "陡崖之间长满青苔的河谷",
+  "Hiker looking over a hazy mountain valley": "俯瞰雾中山谷的徒步者",
+  "Lake road winding below bare hills": "秃山下蜿蜒的湖边公路",
+  "Sea stacks in a rough grey swell": "灰色涌浪中的海蚀柱",
+  "Empty highway through a green valley": "穿过绿色山谷的空旷公路",
+  "Shingle beach under pale cliffs in fog": "雾中浅色悬崖下的卵石滩",
+  "Long sound between rocky ridges": "岩石山脊之间的狭长海湾",
+  "Next photo": "下一张",
+  "Man standing on a jetty in morning fog": "晨雾中站在栈桥上的男人",
+  "Man on a lakeshore facing the mountains": "湖岸边面朝群山的男人",
+  "Search": "搜索",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

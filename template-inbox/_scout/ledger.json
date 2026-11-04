@@ -430,5 +430,40 @@
       "宽屏 9 列 → 1280 以上固定 7 列"
     ],
     "notes": "100/100(49/49),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 4,
+    "source": "httpster(type)",
+    "url": "https://westcoasttas.com.au/",
+    "domain": "westcoasttas.com.au",
+    "dir": "template-inbox/westcoasttas.com.au-20261104",
+    "scope": "site",
+    "category": "旅行",
+    "title": "Ember Reach · Orange Side-Rail Regional Tourism Site",
+    "titleZh": "Ember Reach · 橙色侧栏地区旅游官网",
+    "taste": {
+      "total": 75,
+      "scores": {
+        "A": 17,
+        "B": 11,
+        "C": 17,
+        "D": 15,
+        "E": 15
+      },
+      "note": "橙 / 藏青 / 黄 / 墨绿分色块 + 窄等宽大写标题 + 左侧竖条导航"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Sidetrack → Martian Mono;Söhne → Inter;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
+      "3 个视频 → Picsum 静态照片 + 淡入",
+      "徽章插画 → 自绘 SVG textPath 环形徽章",
+      "分类格插画 → lucide 图标",
+      "品牌和地名 → 虚构 Ember Reach + 5 个小镇"
+    ],
+    "notes": "100/100,无 WARN"
   }
 ]
