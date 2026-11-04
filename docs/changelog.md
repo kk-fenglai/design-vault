@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-04 · Perigee 发布到线上
+
+- 已发布:https://design-vault-chi.vercel.app/t/d4bf47453bc2(Web3 分类,标题、简介、标签中英两版齐全,提示词和源码已存)
+- 严格分 100 / 100(按序号,没用 --map),最终打分后没改过文件;发布前补看了 Mixkit 视频开头 / 中间 / 结尾三帧,无品牌和可读文字
+- meta.json 的 status 改为 published;不登录访问详情页、封面、线上预览都是 200
+
 ## 2026-11-04 · Fernglass(dirtyvine.com)产品卡换成真实酒瓶照片
 
 - 用户指出「What we are pouring」产品卡 2–8 没有图片（原来是 SVG 色块 + 酒瓶剪影），换成 7 张 Unsplash 酒瓶照片（Unsplash License），逐张在 540px 宽下看过，没有可读品牌名
