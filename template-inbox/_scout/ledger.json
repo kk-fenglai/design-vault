@@ -677,5 +677,40 @@
       "作品照片 → Picsum ×4;色带图片 → 自绘像素图标"
     ],
     "notes": "钉屏 4 幕,compare --pinned 46/46,i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 7,
+    "source": "dark.design",
+    "url": "https://pryzm.design/",
+    "domain": "pryzm.design",
+    "dir": "template-inbox/pryzm.design-20261104",
+    "scope": "site",
+    "category": "SaaS",
+    "title": "Veilcast · Grainy Gradient Texture Studio SaaS",
+    "titleZh": "Veilcast · 颗粒渐变纹理生成工具 SaaS 官网",
+    "taste": {
+      "total": 83,
+      "scores": {
+        "A": 16,
+        "B": 16,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深色画布 + 渐变卡片墙(CSS 可画)+ 节点图 + 价格表;SaaS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Logo → 虚构 Veilcast 自绘 SVG + Instrument Serif 字标",
+      "字体 Poppins / Inter / Geist Mono 原样;中文 Noto Sans SC",
+      "首屏 48 张 WebGL 渲染 → 12 种 CSS 渐变 + feTurbulence 颗粒(3 张叠 Picsum 虚化)",
+      "编辑器录屏视频 → HTML/CSS 重建编辑器界面",
+      "嵌入区实时 WebGL → CSS 渐变 + 模糊黑球 + 颗粒"
+    ],
+    "notes": "按序号 100/100,i18n 全过"
   }
 ]
