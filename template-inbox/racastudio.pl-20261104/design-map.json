@@ -1,0 +1,341 @@
+{
+  "source": "(see README)",
+  "scope": "site",
+  "category": "房地产",
+  "brand": "Orsa",
+  "tokens": {
+    "colors": {
+      "background": "#e7e7e4",
+      "ink": "#000000",
+      "muted": "#8b8b89",
+      "silver": "#b9b9b7",
+      "blue": "#424b9b",
+      "blueSoft": "#6f75b2",
+      "white": "#ffffff (slider pills and slider text only)"
+    },
+    "duotone": {
+      "method": "grayscale(1) contrast(1.08) photo + #424b9b layer with mix-blend-mode: lighten",
+      "measured": "darkest photo pixels ≈ rgb(64,72,152) / #424b9b, light tones neutral grey ≈ rgb(230,231,226); hover shows full colour"
+    },
+    "fonts": {
+      "en": {
+        "family": "Poppins",
+        "weights": [
+          400,
+          600
+        ],
+        "note": "original also uses Poppins (Google Fonts); wordmark Poppins 600 at 623.6px in a 1360×370 viewBox"
+      },
+      "zh": {
+        "title": "Noto Sans SC",
+        "body": "Noto Sans SC",
+        "weights": [
+          400,
+          600
+        ],
+        "reason": "English type is geometric sans (Poppins) on a Swiss-style grid, not serif/editorial → table row 2 (neutral sans)"
+      }
+    },
+    "type": {
+      "wordmark": "Poppins 600, x-height = 370px at 1440 (fills container width)",
+      "about": "36px/57.6px 400",
+      "cta": "48px/57.6px 400",
+      "label_h2": "18px/32px 400",
+      "card_title": "18px/27px 400 #8b8b89",
+      "card_category": "14px/21px 400 #8b8b89",
+      "pill": "14px (outline) / 18px (white)",
+      "menu_links": "56px/80px 600",
+      "footer_social": "12px uppercase tracking 1.6px"
+    },
+    "containers": {
+      "large": "max-w 1856px, 40px margins (labels, Instagram, footer row)",
+      "medium": "max-w 1536px (tabs, grid, studio)",
+      "small": "880–920px (brief heading)",
+      "wordmark": "fluid, page width − 80px"
+    },
+    "radii": {
+      "pill": "32px",
+      "circle": "50%"
+    },
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Every project photo is the same blue duotone (#424b9b lighten) until hovered",
+    "All text weights are 400; 600 only for the wordmark and menu links",
+    "Thin 1px lines carry the structure: 8 vertical lines from 4/12 to 11/12 of the width in the top bar and brief block, horizontal dividers above labels",
+    "CTAs are text links or 1px outline pills with 32px radius; the only filled pills are white on photos",
+    "Muted #8b8b89 is the dominant text colour (grid captions, tabs, pills); black for statements",
+    "Two-colour page: pale grey #e7e7e4 and blue #424b9b, with the wordmark repeated black-on-grey (top) and grey-on-blue (footer)",
+    "Transitions share one curve: 0.6s cubic-bezier(0.5,0.5,0,1)"
+  ],
+  "principles": [
+    {
+      "trigger": "photos from many projects look inconsistent",
+      "decision": "one blue duotone for all",
+      "reason": "the portfolio reads as one body of work and the blue becomes the brand colour",
+      "evidence": "all 26 grid/slider images duotone, darkest pixels = #424b9b",
+      "restraint": false
+    },
+    {
+      "trigger": "brand needs presence without a hero headline",
+      "decision": "giant lowercase wordmark spanning the full width, repeated in the footer",
+      "reason": "type as image, no tagline",
+      "evidence": "wordmark 1360×369 at 1440, footer repeat",
+      "restraint": false
+    },
+    {
+      "trigger": "depth and decoration",
+      "decision": "no shadows, gradients or rounded photos",
+      "reason": "lines and the duotone do the work",
+      "evidence": "0 box-shadows, 0 gradients, photo radius 0",
+      "restraint": true
+    },
+    {
+      "trigger": "calls to action",
+      "decision": "no filled buttons except white pills on photos and the round blue menu button",
+      "reason": "keeps the grey/blue page calm",
+      "evidence": "primary = white pill ×8 on slider, secondary = transparent outline pills",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "entrance": "none",
+    "scrollReveal": {
+      "cards": "y 20→0, opacity 0→1, 0.5s ease-out (power1.out), trigger top 95% of viewport",
+      "labelHeadings": "same, delay 0.1s, trigger top 80%",
+      "dividers": "scaleX 0→1, 2.6s power1.inOut (cubic-bezier(0.455,0.03,0.515,0.955)), delay 0.6s, trigger 95%"
+    },
+    "slider": "4 slides cross-fade 1s, autoplay 5s, counter 1–4",
+    "floatingLogo": "small blue wordmark slides in from translateY(-100%) once scrolled past the slider top, 0.6s",
+    "hover": {
+      "card": "duotone off (colour), photo box −16px bottom, caption up 16px and black, 0.6s cubic-bezier(0.5,0.5,0,1)",
+      "whitePill": "bg transparent, text white",
+      "outlinePillOnPhoto": "bg white, text black",
+      "outlinePillGrey": "text/border black",
+      "tabs": "muted → black",
+      "instagram": "opacity .8 (0.3s)",
+      "footerLinks": "→ white"
+    },
+    "menu": "blue panel 720px drops from translateY(-100%) 0.6s; 56px/600 links with #6f75b2 rules; black round close button",
+    "pointer": "none (no parallax, cursor, magnet, smooth-scroll lib)"
+  },
+  "sections": [
+    {
+      "i": 0,
+      "role": "top bar",
+      "height": 208,
+      "columns": 8,
+      "content": "SPATIAL / DESIGN label, EN/中文 pill, 8 line cells"
+    },
+    {
+      "i": 1,
+      "role": "wordmark",
+      "height": 498,
+      "content": "h1 > orsa SVG"
+    },
+    {
+      "i": 2,
+      "role": "slider",
+      "height": 900,
+      "columns": 2,
+      "content": "4 duotone slides, outline pill top, white title pill + category bottom, prev/next halves, counter row 88px"
+    },
+    {
+      "i": "-",
+      "role": "tabs",
+      "height": 44,
+      "content": "Interiors / Architecture / Design filter, clear ×"
+    },
+    {
+      "i": 3,
+      "role": "grid",
+      "height": 8456,
+      "columns": 26,
+      "content": "26 cards, 2 columns, 488px media, 22 duotone photos + 3 house drawings + 1 pendant drawing"
+    },
+    {
+      "i": 4,
+      "role": "back pill",
+      "height": 183
+    },
+    {
+      "i": 5,
+      "role": "studio",
+      "height": 803,
+      "content": "blue square with colour circle photo + 36px statement + link"
+    },
+    {
+      "i": 6,
+      "role": "instagram",
+      "height": 349,
+      "columns": 5
+    },
+    {
+      "i": 7,
+      "role": "brief cta",
+      "height": 552,
+      "columns": 8,
+      "content": "blue, 8 line cells, 48px centred question, underlined link"
+    },
+    {
+      "i": 8,
+      "role": "footer",
+      "height": 574,
+      "columns": 2,
+      "content": "grey wordmark on blue, address with house line drawing, socials + legal, email/phone"
+    }
+  ],
+  "mobile": {
+    "nav": "no links, round menu button 48px",
+    "topBar": "208px, 8 lines",
+    "grid": "1 column",
+    "studio": "stacked, 24px text",
+    "slider": "480px + 72px counter"
+  },
+  "assets": [
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/625/1296/976",
+      "name": "Alder Street Flat"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/1008/1296/976",
+      "name": "Brickwork Loft"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/305/1296/976",
+      "name": "Birch Balcony Flat"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/949/1296/976",
+      "name": "Spiral Gallery"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/311/1296/976",
+      "name": "Oak Window House"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/201/1296/976",
+      "name": "Tern Desk Studio"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/546/1296/976",
+      "name": "Cloister Wine Bar"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/954/1296/976",
+      "name": "Stairwell Clinic"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/208/1296/976",
+      "name": "Greenhouse Office"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/153/1296/976",
+      "name": "Long Bench Hall"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/691/1296/976",
+      "name": "Linen Bedroom Flat"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/635/1296/976",
+      "name": "Clay Kitchen House"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/1068/1296/976",
+      "name": "Cobalt Café Corner"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/508/1296/976",
+      "name": "Nave Concert Hall"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/887/1296/976",
+      "name": "Balcony Block"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/947/1296/976",
+      "name": "Whitewash Villa"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/1060/1296/976",
+      "name": "Pour-Over Coffee Bar"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/616/1296/976",
+      "name": "Iron Market Hall"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/378/1296/976",
+      "name": "Skyline Lounge"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/1081/1296/976",
+      "name": "Terrace Museum"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/948/1296/976",
+      "name": "Tower Grid Offices"
+    },
+    {
+      "slot": "slider/grid",
+      "url": "https://picsum.photos/id/942/1296/976",
+      "name": "Fin Chapel"
+    },
+    {
+      "slot": "studio circle",
+      "url": "https://picsum.photos/id/1048/900/900"
+    },
+    {
+      "slot": "instagram",
+      "url": "https://picsum.photos/id/225/440/440",
+      "alt": "Glass teapot on a kitchen counter"
+    },
+    {
+      "slot": "instagram",
+      "url": "https://picsum.photos/id/936/440/440",
+      "alt": "Curved concrete roof edge"
+    },
+    {
+      "slot": "instagram",
+      "url": "https://picsum.photos/id/1031/440/440",
+      "alt": "Glass tower seen from below"
+    },
+    {
+      "slot": "instagram",
+      "url": "https://picsum.photos/id/164/440/440",
+      "alt": "Canal houses in the sun"
+    },
+    {
+      "slot": "instagram",
+      "url": "https://picsum.photos/id/939/440/440",
+      "alt": "Wedge-shaped corner building"
+    },
+    {
+      "slot": "drawings",
+      "url": "inline SVG (self-drawn)"
+    }
+  ]
+}

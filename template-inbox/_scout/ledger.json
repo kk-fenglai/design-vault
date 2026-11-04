@@ -357,5 +357,43 @@
       "开场层不做;Swiper → 点击 / 箭头切换"
     ],
     "notes": "100/100(82/82),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 4,
+    "source": "httpster(style)",
+    "url": "https://racastudio.pl/",
+    "domain": "racastudio.pl",
+    "dir": "template-inbox/racastudio.pl-20261104",
+    "scope": "site",
+    "category": "房地产",
+    "title": "Orsa · Blue Duotone Interior Studio Site",
+    "titleZh": "Orsa · 蓝色双色调室内设计工作室官网",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 17,
+        "B": 12,
+        "C": 15,
+        "D": 15,
+        "E": 17
+      },
+      "note": "巨型小写字标 + 蓝色双色调照片"
+    },
+    "score": 97,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#1 角色 other→hero:字标放进 <h1>(原站是无标题标签的 SVG),保留语义",
+      "#3 角色 other→content:项目卡片标题用 h2(原站 div),保留语义"
+    ],
+    "substitutions": [
+      "Poppins 同款;中文 Noto Sans SC",
+      "字标 raca → 虚构 orsa",
+      "蓝色双色调照片 → CSS grayscale + #424b9b lighten 叠层,悬停复原",
+      "照片 → Picsum ×28;建筑渲染图 → 自绘等轴测线稿 SVG",
+      "GSAP 揭示 → 同参数 CSS/motion"
+    ],
+    "notes": "97/100(59/61),剩余 2 条都是语义标签造成的角色猜测;i18n 全过"
   }
 ]
