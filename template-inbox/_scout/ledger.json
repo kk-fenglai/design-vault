@@ -253,5 +253,40 @@
       "地区弹窗、cookie 条、mega menu 不做;logo → 文字字标 + 小房子 SVG"
     ],
     "notes": "pinned 8 幕,compare --pinned 100/100(83/83),i18n 全过"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 3,
+    "source": "httpster(style)",
+    "url": "https://philsfinest.com/",
+    "domain": "philsfinest.com",
+    "dir": "template-inbox/philsfinest.com-20261103",
+    "scope": "site",
+    "category": "餐饮",
+    "title": "Grillfolk · Poster-Bold Sausage Brand Storefront",
+    "titleZh": "Grillfolk · 海报式粗体香肠品牌官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 17,
+        "D": 15,
+        "E": 14
+      },
+      "note": "多色块分段 + 粗体展示字 + 手写体"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Hammer → Bowlby One;Plinc Cooper Nouveau → Lobster;Relative → Work Sans;Relative Pitch → JetBrains Mono;中文 Noto Sans SC 900 / LXGW WenKai",
+      "照片 → Picsum ×16(README 署名)",
+      "卡通插画 → 自绘 SVG 线条画 + lucide Megaphone",
+      "零售商 / 媒体 logo → 虚构字标",
+      "大标题 12.5vw 随宽度缩放"
+    ],
+    "notes": "100/100(88/88),i18n 全过;原站色板实为天蓝 + 桃粉 + 浅绿 + 黑"
   }
 ]

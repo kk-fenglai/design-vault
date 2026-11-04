@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grillfolk · Sausages that bring meat and veg together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lobster&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #9cc2ff; color: #000000; -webkit-font-smoothing: antialiased; }
+  .font-display { text-transform: uppercase; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .font-display { font-weight: 900; letter-spacing: 0; line-height: 1.3; }
+  html[lang="zh-CN"] .font-script { font-family: "LXGW WenKai", sans-serif; font-weight: 700; line-height: 1.3; }
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .marquee { display: flex; overflow: hidden; white-space: nowrap; }
+  .marquee > ul { flex: 0 0 auto; display: flex; align-items: center; margin: 0; padding: 0; list-style: none; animation: marquee 50s linear infinite; }
+
+  .fade { opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.075s; }
+  .fade.in { opacity: 1; }
+  .pop { opacity: 0; transform: scale(0.1) translateY(40px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .pop.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .marquee > ul { animation: none; } .fade, .pop { opacity: 1; transform: none; transition: none; } }
+
+  .lang-group { display: inline-flex; border: 2px solid #000000; border-radius: 10px; overflow: hidden; }
+  .lang-group button { height: 36px; padding: 0 10px; white-space: nowrap; font: 400 16px/1 "Work Sans", "Noto Sans SC", sans-serif; color: #000000; background: transparent; cursor: pointer; transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .lang-group button[aria-pressed="true"] { background: #000000; color: #9cc2ff; }
+
+  .line-art { fill: none; stroke: #000000; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .line-art-peach { fill: none; stroke: #ffe9de; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Work Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-10{bottom:2.5rem}.bottom-4{bottom:1rem}.bottom-\[-110px\]{bottom:-110px}.bottom-\[-150px\]{bottom:-150px}.bottom-\[30px\]{bottom:30px}.left-8{left:2rem}.left-\[-30px\]{left:-30px}.right-4{right:1rem}.right-8{right:2rem}.top-0{top:0}.top-2{top:.5rem}.top-\[90px\]{top:90px}.z-10{z-index:10}.z-20{z-index:20}.z-40{z-index:40}.z-50{z-index:50}.col-span-3{grid-column:span 3/span 3}.col-span-4{grid-column:span 4/span 4}.col-span-5{grid-column:span 5/span 5}.mx-auto{margin-left:auto;margin-right:auto}.mb-16{margin-bottom:4rem}.mb-6{margin-bottom:1.5rem}.mb-\[120px\]{margin-bottom:120px}.ml-20{margin-left:5rem}.ml-3{margin-left:.75rem}.ml-\[27\%\]{margin-left:27%}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-\[120px\]{margin-top:120px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.size-10{width:2.5rem;height:2.5rem}.size-11{width:2.75rem;height:2.75rem}.size-12{width:3rem;height:3rem}.size-\[84px\]{width:84px;height:84px}.h-\[152px\]{height:152px}.h-\[50px\]{height:50px}.h-\[54px\]{height:54px}.h-\[75px\]{height:75px}.h-\[96px\]{height:96px}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-\[200px\]{width:200px}.w-\[320px\]{width:320px}.w-\[400px\]{width:400px}.w-\[calc\(\(100\%-48px\)\/3\)\]{width:calc(33.33333% - 16px)}.w-full{width:100%}.max-w-\[1100px\]{max-width:1100px}.max-w-\[1260px\]{max-width:1260px}.max-w-\[1376px\]{max-width:1376px}.max-w-\[300px\]{max-width:300px}.max-w-\[960px\]{max-width:960px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-rotate-12{--tw-rotate:-12deg}.-rotate-12,.-rotate-\[20deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-\[20deg\]{--tw-rotate:-20deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.grid-cols-\[516px_1fr\]{grid-template-columns:516px 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-16{gap:4rem}.gap-2{gap:.5rem}.gap-20{gap:5rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[28px\]{gap:28px}.gap-\[72px\]{gap:72px}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-4{row-gap:1rem}.overflow-hidden{overflow:hidden}.rounded-\[10px\]{border-radius:10px}.rounded-\[30px\]{border-radius:30px}.rounded-\[49px\]{border-radius:49px}.rounded-full{border-radius:9999px}.rounded-t-\[24px\]{border-top-left-radius:24px;border-top-right-radius:24px}.border{border-width:1px}.border-2{border-width:2px}.border-\[3px\]{border-width:3px}.border-t-\[3px\]{border-top-width:3px}.border-ink{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-peach{--tw-border-opacity:1;border-color:rgb(255 233 222/var(--tw-border-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(156 194 255/var(--tw-bg-opacity,1))}.bg-butter{--tw-bg-opacity:1;background-color:rgb(253 216 94/var(--tw-bg-opacity,1))}.bg-coral{--tw-bg-opacity:1;background-color:rgb(255 128 128/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-lime{--tw-bg-opacity:1;background-color:rgb(172 255 147/var(--tw-bg-opacity,1))}.bg-peach{--tw-bg-opacity:1;background-color:rgb(255 233 222/var(--tw-bg-opacity,1))}.bg-sky{--tw-bg-opacity:1;background-color:rgb(156 194 255/var(--tw-bg-opacity,1))}.bg-tangerine{--tw-bg-opacity:1;background-color:rgb(255 176 64/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.p-6{padding:1.5rem}.p-\[28px\]{padding:28px}.px-16{padding-left:4rem;padding-right:4rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.pb-\[106px\]{padding-bottom:106px}.pb-\[112px\]{padding-bottom:112px}.pb-\[167px\]{padding-bottom:167px}.pb-\[32px\]{padding-bottom:32px}.pb-\[36px\]{padding-bottom:36px}.pb-\[40px\]{padding-bottom:40px}.pb-\[80px\]{padding-bottom:80px}.pb-\[88px\]{padding-bottom:88px}.pb-\[99px\]{padding-bottom:99px}.pr-4{padding-right:1rem}.pt-\[112px\]{padding-top:112px}.pt-\[120px\]{padding-top:120px}.pt-\[20px\]{padding-top:20px}.pt-\[32px\]{padding-top:32px}.pt-\[46px\]{padding-top:46px}.pt-\[60px\]{padding-top:60px}.pt-\[80px\]{padding-top:80px}.pt-\[93px\]{padding-top:93px}.text-center{text-align:center}.font-display{font-family:Bowlby One,Noto Sans SC,sans-serif}.font-mono{font-family:JetBrains Mono,Noto Sans SC,monospace}.font-sans{font-family:Work Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-script{font-family:Lobster,LXGW WenKai,cursive}.text-\[12\.5vw\]{font-size:12.5vw}.text-\[130px\]{font-size:130px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[34px\]{font-size:34px}.text-\[36px\]{font-size:36px}.text-\[38px\]{font-size:38px}.text-\[40px\]{font-size:40px}.text-\[44px\]{font-size:44px}.text-\[46px\]{font-size:46px}.text-\[60px\]{font-size:60px}.text-\[72px\]{font-size:72px}.font-bold{font-weight:700}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[0\.75\]{line-height:.75}.leading-\[0\.8\]{line-height:.8}.leading-\[1\.1\]{line-height:1.1}.leading-\[24px\]{line-height:24px}.leading-\[26px\]{line-height:26px}.leading-\[30px\]{line-height:30px}.leading-\[32px\]{line-height:32px}.leading-\[44px\]{line-height:44px}.leading-\[48px\]{line-height:48px}.leading-\[60px\]{line-height:60px}.leading-none{line-height:1}.tracking-\[-0\.48px\]{letter-spacing:-.48px}.tracking-\[-0\.9px\]{letter-spacing:-.9px}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-lime{--tw-text-opacity:1;color:rgb(172 255 147/var(--tw-text-opacity,1))}.text-peach{--tw-text-opacity:1;color:rgb(255 233 222/var(--tw-text-opacity,1))}.text-sky{--tw-text-opacity:1;color:rgb(156 194 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.placeholder\:text-peach::-moz-placeholder{--tw-text-opacity:1;color:rgb(255 233 222/var(--tw-text-opacity,1))}.placeholder\:text-peach::placeholder{--tw-text-opacity:1;color:rgb(255 233 222/var(--tw-text-opacity,1))}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-lime:hover{--tw-bg-opacity:1;background-color:rgb(172 255 147/var(--tw-bg-opacity,1))}.hover\:bg-sky:hover{--tw-bg-opacity:1;background-color:rgb(156 194 255/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:text-lime:hover{--tw-text-opacity:1;color:rgb(172 255 147/var(--tw-text-opacity,1))}.hover\:text-sky:hover{--tw-text-opacity:1;color:rgb(156 194 255/var(--tw-text-opacity,1))}.hover\:opacity-70:hover{opacity:.7}@media not all and (min-width:768px){.max-md\:relative{position:relative}.max-md\:inset-x-4{left:1rem;right:1rem}.max-md\:bottom-\[-120px\]{bottom:-120px}.max-md\:bottom-\[-90px\]{bottom:-90px}.max-md\:bottom-\[120px\]{bottom:120px}.max-md\:left-2{left:.5rem}.max-md\:left-4{left:1rem}.max-md\:right-auto{right:auto}.max-md\:top-6{top:1.5rem}.max-md\:col-span-12{grid-column:span 12/span 12}.max-md\:mx-auto{margin-left:auto;margin-right:auto}.max-md\:mb-16{margin-bottom:4rem}.max-md\:ml-0{margin-left:0}.max-md\:mt-10{margin-top:2.5rem}.max-md\:mt-8{margin-top:2rem}.max-md\:flex{display:flex}.max-md\:hidden{display:none}.max-md\:size-12{width:3rem;height:3rem}.max-md\:h-\[50px\]{height:50px}.max-md\:w-\[220px\]{width:220px}.max-md\:w-\[260px\]{width:260px}.max-md\:w-\[calc\(100\%-24px\)\]{width:calc(100% - 24px)}.max-md\:w-full{width:100%}.max-md\:grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.max-md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.max-md\:grid-cols-\[repeat\(3\2c 80vw\)\]{grid-template-columns:repeat(3,80vw)}.max-md\:flex-col{flex-direction:column}.max-md\:items-start{align-items:flex-start}.max-md\:gap-0{gap:0}.max-md\:gap-16{gap:4rem}.max-md\:gap-3{gap:.75rem}.max-md\:gap-4{gap:1rem}.max-md\:gap-6{gap:1.5rem}.max-md\:gap-8{gap:2rem}.max-md\:overflow-x-auto{overflow-x:auto}.max-md\:px-3{padding-left:.75rem;padding-right:.75rem}.max-md\:px-4{padding-left:1rem;padding-right:1rem}.max-md\:px-8{padding-left:2rem;padding-right:2rem}.max-md\:py-16{padding-top:4rem}.max-md\:pb-16,.max-md\:py-16{padding-bottom:4rem}.max-md\:pb-\[174px\]{padding-bottom:174px}.max-md\:pb-\[46px\]{padding-bottom:46px}.max-md\:pb-\[72px\]{padding-bottom:72px}.max-md\:pb-\[80px\]{padding-bottom:80px}.max-md\:pb-\[94px\]{padding-bottom:94px}.max-md\:pt-10{padding-top:2.5rem}.max-md\:pt-\[100px\]{padding-top:100px}.max-md\:pt-\[160px\]{padding-top:160px}.max-md\:pt-\[46px\]{padding-top:46px}.max-md\:pt-\[86px\]{padding-top:86px}.max-md\:text-center{text-align:center}.max-md\:text-\[18px\]{font-size:18px}.max-md\:text-\[22px\]{font-size:22px}.max-md\:text-\[24px\]{font-size:24px}.max-md\:text-\[30px\]{font-size:30px}.max-md\:text-\[32px\]{font-size:32px}.max-md\:text-\[40px\]{font-size:40px}.max-md\:text-\[57px\]{font-size:57px}.max-md\:text-\[60px\]{font-size:60px}.max-md\:leading-\[26px\]{line-height:26px}.max-md\:leading-\[30px\]{line-height:30px}.max-md\:leading-\[45px\]{line-height:45px}.max-md\:leading-\[48px\]{line-height:48px}}@media (min-width:768px){.md\:ml-auto{margin-left:auto}.md\:hidden{display:none}}</style>
+</head>
+<body class="min-h-screen bg-background text-ink font-sans">
+<main class="relative min-h-screen bg-background text-ink font-sans">
+
+<!-- 5. Nav -->
+<header class="fixed inset-x-0 top-0 z-40 h-[75px] bg-transparent text-ink max-md:h-[50px]">
+  <div class="grid h-full grid-cols-[1fr_auto_1fr] items-center px-8 max-md:px-4">
+    <div class="flex items-center gap-20 text-[20px] max-md:hidden">
+      <a href="#" class="text-ink">Products</a>
+      <a href="#" class="text-ink">Our Story</a>
+    </div>
+    <button type="button" aria-label="Site links" id="menu-open" class="grid size-10 place-items-center text-ink md:hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+    <a href="#" class="flex items-center gap-2 text-ink">
+      <svg class="size-11" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="20" width="36" height="16" rx="8"/><path d="M14 20v-3M24 20v-3M34 20v-3"/><path d="M24 6c-3 3-5 5-5 8a5 5 0 0 0 10 0c0-3-2-5-5-8z"/></svg>
+      <span class="font-script text-[44px] leading-none max-md:text-[32px]">Grillfolk</span>
+    </a>
+    <div class="flex items-center justify-end gap-20 text-[20px] max-md:gap-0">
+      <a href="#" class="text-ink max-md:hidden">Recipes</a>
+      <a href="#" class="text-ink max-md:hidden">Find Us</a>
+      <div class="lang-group ml-20 max-md:ml-0" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+    </div>
+  </div>
+  <div id="menu-panel" class="fixed inset-0 z-50 hidden bg-sky p-6">
+    <button type="button" aria-label="Close" id="menu-close" class="absolute right-4 top-2 grid size-12 place-items-center text-ink">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <nav class="mt-20 flex flex-col gap-6">
+      <a href="#" class="font-display text-[40px] leading-[48px] uppercase text-ink">Products</a>
+      <a href="#" class="font-display text-[40px] leading-[48px] uppercase text-ink">Our Story</a>
+      <a href="#" class="font-display text-[40px] leading-[48px] uppercase text-ink">Recipes</a>
+      <a href="#" class="font-display text-[40px] leading-[48px] uppercase text-ink">Find Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 6. Hero -->
+<section class="relative h-screen w-full overflow-hidden bg-sky">
+  <img id="hero-photo" class="fade absolute inset-0 h-full w-full object-cover" src="https://picsum.photos/id/292/1440/894" alt="Chopping board with red onion, herbs and peppercorns">
+  <h1 class="absolute bottom-[30px] left-8 z-10 font-display text-[12.5vw] leading-[0.75] tracking-[-0.48px] text-ink max-md:inset-x-4 max-md:bottom-[120px] max-md:text-center max-md:text-[60px] max-md:leading-[45px]">BRING YOUR<br>APPETITE.</h1>
+  <svg viewBox="0 0 200 120" class="line-art absolute bottom-4 right-8 z-10 w-[200px] max-md:hidden" style="stroke-width:5"><path d="M20 70c20-40 80-50 120-30s40 60 0 70-100-10-80-40 90-40 120-20"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute bottom-10 inset-x-0 z-10 mx-auto text-ink md:hidden"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+</section>
+
+<!-- 7. Story -->
+<section class="relative bg-sky pb-[112px] pt-[112px] max-md:pb-[80px] max-md:pt-[160px]">
+  <div class="relative mx-auto w-full max-w-[1376px] px-8 max-md:px-4">
+    <h2 class="font-display text-[12.5vw] leading-[0.8] tracking-[-0.48px] max-md:text-[60px] max-md:leading-[48px]">BOTH IS<br>BETTER.</h2>
+    <svg viewBox="0 0 420 480" class="line-art fade absolute right-8 top-0 w-[400px] max-md:relative max-md:right-auto max-md:mx-auto max-md:mt-8 max-md:w-[220px]"><rect x="150" y="40" width="240" height="70" rx="35" transform="rotate(18 270 75)"/><path d="M200 60l6 8M240 70l6 8M280 80l6 8M320 92l6 8"/><path d="M210 150v250"/><path d="M190 110v40M210 110v40M230 110v40"/><path d="M190 150h40"/><path d="M150 300c-30 0-50 20-50 50s20 60 60 60h60c30 0 50-20 50-50v-30c0-20-15-30-35-30h-85z"/><path d="M160 330h60M160 360h60M160 390h50"/><path d="M270 330c20 0 30 10 30 30"/></svg>
+    <p class="mt-[120px] ml-[27%] max-w-[960px] text-[40px] leading-[44px] tracking-[-0.48px] max-md:ml-0 max-md:mt-10 max-md:text-[24px] max-md:leading-[26px]">We think a sausage can hold a whole garden. So we grind real meat with roasted vegetables and a heavy hand of spice, then let the two show off together. We started as one tiny market stall, and now we're in freezers across the country. Welcome in!</p>
+  </div>
+</section>
+
+<!-- 8. Products carousel -->
+<section class="relative bg-sky pb-[40px] overflow-hidden">
+  <h2 class="text-center font-script text-[130px] leading-none max-md:text-[57px]">Big Flavor, Zero Fuss</h2>
+  <div class="relative mx-auto mt-6 w-full max-w-[1376px] overflow-hidden px-8 max-md:px-4">
+    <div id="product-track" class="flex w-full gap-6 transition-transform duration-500">
+      <a href="#" class="block w-[calc((100%-48px)/3)] shrink-0 text-center max-md:w-[calc(100%-24px)]">
+        <img class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/488/900/900" alt="Chopped salad in a clay bowl">
+        <div class="mt-6 font-display text-[28px] leading-[30px] tracking-[-0.9px] max-md:text-[22px]">SMOKY PEPPER</div>
+        <div class="mt-1 text-[24px] leading-[32px] max-md:text-[18px]">Chicken Sausage</div>
+      </a>
+      <a href="#" class="block w-[calc((100%-48px)/3)] shrink-0 text-center max-md:w-[calc(100%-24px)]">
+        <img class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/493/900/900" alt="Oats with strawberries">
+        <div class="mt-6 font-display text-[28px] leading-[30px] tracking-[-0.9px] max-md:text-[22px]">MISO GINGER</div>
+        <div class="mt-1 text-[24px] leading-[32px] max-md:text-[18px]">Grass-Fed Beef</div>
+      </a>
+      <a href="#" class="block w-[calc((100%-48px)/3)] shrink-0 text-center max-md:w-[calc(100%-24px)]">
+        <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/674/900/900" alt="Hands holding black grapes">
+        <div class="mt-6 font-display text-[28px] leading-[30px] tracking-[-0.9px] max-md:text-[22px]">LEMON FENNEL</div>
+        <div class="mt-1 text-[24px] leading-[32px] max-md:text-[18px]">Pork Sausage</div>
+      </a>
+      <a href="#" class="block w-[calc((100%-48px)/3)] shrink-0 text-center max-md:w-[calc(100%-24px)]">
+        <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/1080/900/900" alt="Crate of strawberries">
+        <div class="mt-6 font-display text-[28px] leading-[30px] tracking-[-0.9px] max-md:text-[22px]">BEET HARISSA</div>
+        <div class="mt-1 text-[24px] leading-[32px] max-md:text-[18px]">Grass-Fed Beef</div>
+      </a>
+      <a href="#" class="block w-[calc((100%-48px)/3)] shrink-0 text-center max-md:w-[calc(100%-24px)]">
+        <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/835/900/900" alt="Almond cookies in a dark bowl">
+        <div class="mt-6 font-display text-[28px] leading-[30px] tracking-[-0.9px] max-md:text-[22px]">APPLE SAGE</div>
+        <div class="mt-1 text-[24px] leading-[32px] max-md:text-[18px]">Chicken Bratwurst</div>
+      </a>
+    </div>
+  </div>
+  <div class="mt-8 flex justify-center gap-6">
+    <button type="button" aria-label="Previous products" data-carousel="product" data-dir="-1" class="grid size-[84px] place-items-center rounded-full border-[3px] border-ink bg-transparent text-ink transition-colors duration-300 hover:bg-ink hover:text-sky">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </button>
+    <button type="button" aria-label="Next products" data-carousel="product" data-dir="1" class="grid size-[84px] place-items-center rounded-full border-[3px] border-ink bg-transparent text-ink transition-colors duration-300 hover:bg-ink hover:text-sky">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- 9. Tagline -->
+<section class="relative bg-sky px-4 pb-[167px] pt-[80px] text-center max-md:pb-[174px]">
+  <p class="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">Great on the grill, great in a pan.</p>
+  <p class="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">One bite and you're a fan.</p>
+  <a href="#" class="mt-10 inline-flex h-[54px] items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-sky transition-colors duration-300 hover:bg-sky hover:text-ink">Shop all products</a>
+  <div class="pop absolute bottom-[-150px] left-8 z-20 w-[320px] rounded-[49px] border-[3px] border-ink bg-coral p-[28px] text-center text-ink max-md:left-4 max-md:bottom-[-120px] max-md:w-[260px]">
+    <div class="font-mono text-[16px] uppercase tracking-[0.04em]">GRILL FACT</div>
+    <div class="font-display text-[60px] leading-[60px]">#212</div>
+    <p class="mt-2 text-[16px] leading-[24px]">Every link is half vegetables by weight. Half!</p>
+  </div>
+</section>
+
+<!-- 10. Retailers marquee -->
+<section class="relative bg-peach pb-[99px] pt-[80px] max-md:pb-[94px] max-md:pt-[86px]">
+  <h2 class="mb-[120px] text-center font-script text-[72px] leading-[1.1] max-md:mb-16 max-md:text-[57px]">Find Us In Store</h2>
+  <div class="marquee h-[152px]">
+    <ul>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[32px]">Northwind Market</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[44px]">Harvest Lane</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-mono text-[28px] font-bold">GOOD CART</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] text-[34px] font-semibold">Oak &amp; Ember</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[30px]">Pantry Co.</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[40px]">Fresh Meridian</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-mono text-[26px] font-bold tracking-[0.1em]">SUNDAY SUPPLY</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] text-[30px] font-semibold">Copperfield Foods</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[28px]">Mercado Verde</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[44px]">Little Larder</a></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[32px]">Northwind Market</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[44px]">Harvest Lane</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-mono text-[28px] font-bold">GOOD CART</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] text-[34px] font-semibold">Oak &amp; Ember</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[30px]">Pantry Co.</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[40px]">Fresh Meridian</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-mono text-[26px] font-bold tracking-[0.1em]">SUNDAY SUPPLY</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] text-[30px] font-semibold">Copperfield Foods</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-display text-[28px]">Mercado Verde</a></li>
+      <li class="px-5"><a href="#" class="flex h-[152px] w-[320px] items-center justify-center text-ink max-md:w-[220px] font-script text-[44px]">Little Larder</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11. Pile it on -->
+<section class="relative bg-peach pb-[80px] max-md:pb-16">
+  <h2 class="px-8 font-display text-[12.5vw] leading-[0.8] tracking-[-0.48px] max-md:px-4 max-md:pt-10 max-md:text-[60px] max-md:leading-[48px]">PILE IT ON</h2>
+  <div class="flex w-full items-start max-md:flex-col">
+    <div class="w-1/2 px-8 pt-[80px] max-md:w-full max-md:px-4 max-md:py-16">
+      <div class="flex flex-col gap-[72px] text-center max-md:gap-16">
+        <div class="mx-auto max-w-[300px]">
+          <div class="font-script text-[36px] leading-[44px]">More Veg</div>
+          <p class="mt-3 text-[24px] leading-[32px] max-md:text-[18px] max-md:leading-[26px]">Half of every link is roasted vegetables.</p>
+        </div>
+        <div class="mx-auto max-w-[300px]">
+          <div class="font-script text-[36px] leading-[44px]">More Spice</div>
+          <p class="mt-3 text-[24px] leading-[32px] max-md:text-[18px] max-md:leading-[26px]">Chili, miso, fennel and sage, never shy.</p>
+        </div>
+        <div class="mx-auto max-w-[300px]">
+          <div class="font-script text-[36px] leading-[44px]">More Fun</div>
+          <p class="mt-3 text-[24px] leading-[32px] max-md:text-[18px] max-md:leading-[26px]">Dinner that tastes like a backyard party.</p>
+        </div>
+      </div>
+    </div>
+    <div class="w-1/2 max-md:w-full">
+      <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/326/1200/1200" alt="Hand resting on a bowl of ginger lemon tea">
+    </div>
+  </div>
+</section>
+
+<!-- 12. Recipes -->
+<section class="relative bg-lime px-8 pb-[80px] pt-[60px] max-md:px-3 max-md:pb-[80px]">
+  <div class="mx-auto flex w-full max-w-[1376px] items-center justify-between gap-6 max-md:flex-col max-md:items-start">
+    <h2 class="font-script text-[72px] leading-[1.1] max-md:text-[57px]">Cook something loud tonight</h2>
+    <a href="#" class="inline-flex h-[54px] shrink-0 items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-lime transition-colors duration-300 hover:bg-lime hover:text-ink">All recipes</a>
+  </div>
+  <div class="mx-auto mt-14 grid w-full max-w-[1376px] grid-cols-3 gap-6 max-md:grid-cols-[repeat(3,80vw)] max-md:overflow-x-auto max-md:gap-4">
+    <a href="#" class="block overflow-hidden rounded-t-[24px] border-[3px] border-ink">
+      <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/102/900/900" alt="Raspberries on a sunny windowsill">
+      <div class="flex h-[96px] items-center border-t-[3px] border-ink bg-coral px-7 font-script text-[36px] leading-none max-md:text-[30px]">Weeknight Skillet<span class="ml-3">→</span></div>
+    </a>
+    <a href="#" class="block overflow-hidden rounded-t-[24px] border-[3px] border-ink">
+      <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/429/900/900" alt="Bowl of raspberries">
+      <div class="flex h-[96px] items-center border-t-[3px] border-ink bg-sky px-7 font-script text-[36px] leading-none max-md:text-[30px]">Miso Smash Burger<span class="ml-3">→</span></div>
+    </a>
+    <a href="#" class="block overflow-hidden rounded-t-[24px] border-[3px] border-ink">
+      <img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/312/900/900" alt="Honey dipper in a stone jar">
+      <div class="flex h-[96px] items-center border-t-[3px] border-ink bg-tangerine px-7 font-script text-[36px] leading-none max-md:text-[30px]">Sheet-Pan Supper<span class="ml-3">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- 13. Testimonials -->
+<section class="relative bg-lime px-8 pb-[106px] pt-[20px] max-md:px-3">
+  <h2 class="mb-16 text-center font-script text-[72px] leading-[1.1] max-md:text-[57px]">…or show us your plate!</h2>
+  <div class="mx-auto flex w-full max-w-[1376px] items-center gap-8 max-md:gap-3">
+    <button type="button" aria-label="Previous review" data-carousel="review" data-dir="-1" class="grid size-[84px] shrink-0 place-items-center rounded-full border-[3px] border-ink bg-transparent text-ink transition-colors duration-300 hover:bg-ink hover:text-lime max-md:size-12">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    </button>
+    <div class="relative flex-1 overflow-hidden">
+      <div id="review-track" class="flex w-full transition-transform duration-500">
+        <div class="grid w-full shrink-0 grid-cols-[516px_1fr] items-center gap-16 max-md:grid-cols-1 max-md:gap-8">
+          <div class="overflow-hidden rounded-[30px] border-[3px] border-ink"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/63/1000/1000" alt="Mug of milky coffee on a red table"></div>
+          <div class="text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto -rotate-12"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <p class="mt-6 text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">“I grilled the smoky pepper links for twelve skeptical relatives and nobody left a bite.”</p>
+            <a href="#" class="mt-10 inline-block font-mono text-[20px] underline underline-offset-4">Dana in OR</a>
+          </div>
+        </div>
+        <div class="grid w-full shrink-0 grid-cols-[516px_1fr] items-center gap-16 max-md:grid-cols-1 max-md:gap-8">
+          <div class="overflow-hidden rounded-[30px] border-[3px] border-ink"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/75/1000/1000" alt="Dark grapes on the vine"></div>
+          <div class="text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto -rotate-12"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <p class="mt-6 text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">“The miso ginger patties went into tacos, then a rice bowl, then straight from the pan. No regrets.”</p>
+            <a href="#" class="mt-10 inline-block font-mono text-[20px] underline underline-offset-4">Luis in TX</a>
+          </div>
+        </div>
+        <div class="grid w-full shrink-0 grid-cols-[516px_1fr] items-center gap-16 max-md:grid-cols-1 max-md:gap-8">
+          <div class="overflow-hidden rounded-[30px] border-[3px] border-ink"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/42/1000/1000" alt="Two espresso cups on a long wooden table"></div>
+          <div class="text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto -rotate-12"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <p class="mt-6 text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">“My kids think they're eating plain sausage. They are not. Thank you.”</p>
+            <a href="#" class="mt-10 inline-block font-mono text-[20px] underline underline-offset-4">Priya in NJ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" aria-label="Next review" data-carousel="review" data-dir="1" class="grid size-[84px] shrink-0 place-items-center rounded-full border-[3px] border-ink bg-transparent text-ink transition-colors duration-300 hover:bg-ink hover:text-lime max-md:size-12">
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- 14. Press marquee -->
+<section class="relative bg-peach pb-[32px] pt-[93px] max-md:pt-[46px] max-md:pb-[46px]">
+  <div class="marquee h-[50px]">
+    <ul>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-display text-[36px]">THE DAILY FORK</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink text-[40px] font-semibold">Grocer Weekly</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-script text-[46px]">Skillet</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-mono text-[30px] font-bold">SNACK REPORT</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink text-[38px] font-semibold">Table &amp; Field</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-display text-[32px]">Pantry Post</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-script text-[44px]">The Morning Bite</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-mono text-[34px] font-bold tracking-[0.2em]">FLAME</span></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-display text-[36px]">THE DAILY FORK</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink text-[40px] font-semibold">Grocer Weekly</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-script text-[46px]">Skillet</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-mono text-[30px] font-bold">SNACK REPORT</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink text-[38px] font-semibold">Table &amp; Field</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-display text-[32px]">Pantry Post</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-script text-[44px]">The Morning Bite</span></li>
+      <li class="px-16 max-md:px-8"><span class="inline-flex h-[50px] items-center text-ink font-mono text-[34px] font-bold tracking-[0.2em]">FLAME</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 15. Instagram strip -->
+<section class="relative bg-peach pb-[88px] pt-[46px] max-md:pb-[72px]">
+  <div class="relative mx-auto grid w-full max-w-[1260px] grid-cols-3 gap-[28px] px-4 max-md:grid-cols-2 max-md:gap-4">
+    <a href="#" class="block"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/1060/800/800" alt="Pour-over coffee being brewed"></a>
+    <a href="#" class="block"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/815/800/800" alt="Hands making a heart against the sunset"></a>
+    <a href="#" class="block"><img loading="lazy" decoding="async" class="fade aspect-square w-full object-cover" src="https://picsum.photos/id/139/800/800" alt="Acorns on a mossy log"></a>
+    <div class="absolute left-[-30px] top-[90px] z-10 -rotate-[20deg] font-script text-[72px] leading-none text-ink max-md:left-2 max-md:top-6 max-md:text-[40px]">@grillfolk</div>
+  </div>
+  <div class="pop absolute bottom-[-110px] left-8 z-20 w-[320px] rounded-[49px] border-[3px] border-ink bg-butter p-[28px] text-center text-ink max-md:left-4 max-md:bottom-[-90px] max-md:w-[260px]">
+    <div class="font-mono text-[16px] uppercase tracking-[0.04em]">GRILL FACT</div>
+    <div class="font-display text-[60px] leading-[60px]">#087</div>
+    <p class="mt-2 text-[16px] leading-[24px]">We blanch the vegetables first so they finish cooking right alongside the meat.</p>
+  </div>
+</section>
+
+<!-- 16. Footer -->
+<footer class="relative bg-ink px-8 pb-[36px] pt-[32px] text-peach max-md:px-4">
+  <svg viewBox="0 0 1400 500" class="line-art-peach mx-auto block w-full max-w-[1100px] pt-[120px] max-md:pt-[100px]"><path d="M300 110c0-28 44-34 56-12 12-22 56-16 56 12 28 0 28 40 0 40H300c-28 0-28-40 0-40z"/><path d="M1040 70c0-24 40-30 50-10 10-20 50-14 50 10 24 0 24 36 0 36h-100c-24 0-24-36 0-36z"/><path d="M120 300c0-20 34-26 44-10 10-16 44-12 44 10 20 0 20 32 0 32H120c-20 0-20-32 0-32z"/><path d="M80 190l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><path d="M520 160l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><path d="M1180 290l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><path d="M1340 400l7 16 16 7-16 7-7 16-7-16-16-7 16-7z"/><path d="M260 480V320h90v160M300 350h30v24h-30zM300 400h30v24h-30z"/><path d="M350 480V390h120v90M380 410h30v24h-30zM430 410h30v24h-30z"/><path d="M700 480V300h100v180M730 330h30v24h-30zM730 380h30v24h-30zM730 430h30v24h-30z"/><path d="M960 480V360h110v120M990 390h30v24h-30zM1040 390h30v24h-30z"/><path d="M1070 480V330h90v150M1100 360h30v24h-30zM1100 410h30v24h-30z"/><rect x="470" y="330" width="230" height="110" rx="55"/><circle cx="540" cy="375" r="9"/><circle cx="590" cy="375" r="9"/><path d="M540 405c15 14 40 14 55 0"/><path d="M500 345l8-10M560 338l8-10M630 345l8-10"/><path d="M880 480c-50-40-60-150-30-210 30 60 20 170-30 210"/><path d="M860 270c10-30 30-40 50-40-10 20-20 30-50 40z"/><circle cx="862" cy="340" r="7"/><circle cx="890" cy="340" r="7"/><path d="M865 370c8 8 18 8 26 0"/><path d="M200 480h1000"/></svg>
+  <div class="mx-auto mt-10 grid w-full max-w-[1376px] grid-cols-12 gap-8 max-md:flex max-md:flex-col max-md:gap-6">
+    <div class="col-span-5 grid grid-cols-2 gap-x-8 max-md:col-span-12">
+      <ul>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">Products</a></li>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">Find Us</a></li>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">Our Story</a></li>
+      </ul>
+      <ul>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">Recipes</a></li>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">Contact</a></li>
+        <li class="mb-6"><a href="#" class="font-display text-[30px] leading-[30px] tracking-[-0.9px] text-peach">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="col-span-3 flex gap-8 max-md:col-span-12">
+      <a href="#" aria-label="Facebook" class="text-peach transition-opacity duration-300 hover:opacity-70"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="#" aria-label="Twitter" class="text-peach transition-opacity duration-300 hover:opacity-70"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+      <a href="#" aria-label="Instagram" class="text-peach transition-opacity duration-300 hover:opacity-70"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+    </div>
+    <div class="col-span-4 max-md:col-span-12">
+      <h3 class="font-display text-[30px] leading-[30px] tracking-[-0.9px]">JOIN THE COOKOUT!</h3>
+      <p class="mt-3 text-[18px] leading-[26px]">Occasional emails with new flavors, recipes and the odd discount.</p>
+      <form class="mt-6 flex h-[54px] items-center border-[3px] border-peach pr-4" onsubmit="return false">
+        <input type="email" placeholder="Email" class="h-full w-full bg-transparent px-4 text-[18px] text-peach placeholder:text-peach outline-none">
+        <button type="submit" aria-label="Subscribe" class="grid size-10 place-items-center text-peach transition-opacity duration-300 hover:opacity-70"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </form>
+    </div>
+  </div>
+  <div class="mx-auto mt-16 flex w-full max-w-[1376px] flex-wrap items-center gap-x-12 gap-y-4 max-md:mt-10">
+    <a href="#" class="font-mono text-[14px] uppercase tracking-[0.04em] text-peach">Privacy</a>
+    <a href="#" class="font-mono text-[14px] uppercase tracking-[0.04em] text-peach">Terms</a>
+    <a href="#" class="font-mono text-[14px] uppercase tracking-[0.04em] text-peach">Accessibility</a>
+    <span class="font-mono text-[14px] uppercase tracking-[0.04em] text-peach md:ml-auto">© 2026 Grillfolk Foods. All rights reserved.</span>
+  </div>
+</footer>
+
+</main>
+<script>
+(function () {
+  // scroll reveal: .fade / .pop get .in once
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "-80px" });
+  document.querySelectorAll(".fade, .pop").forEach(function (el) { io.observe(el); });
+  // hero photo fades in on load
+  var hero = document.getElementById("hero-photo");
+  io.unobserve(hero);
+  var showHero = function () { hero.classList.add("in"); };
+  if (hero.complete) showHero(); else { hero.addEventListener("load", showHero); hero.addEventListener("error", showHero); }
+
+  // carousels
+  var state = { product: 0, review: 0 };
+  var isMobile = function () { return window.matchMedia("(max-width: 767px)").matches; };
+  function render() {
+    var pt = document.getElementById("product-track");
+    var items = pt.children;
+    var max = isMobile() ? items.length - 1 : items.length - 3;
+    state.product = Math.max(0, Math.min(max, state.product));
+    var w = items[0].getBoundingClientRect().width + 24;
+    pt.style.transform = "translateX(" + (-state.product * w) + "px)";
+    var rt = document.getElementById("review-track");
+    state.review = Math.max(0, Math.min(rt.children.length - 1, state.review));
+    rt.style.transform = "translateX(" + (-state.review * 100) + "%)";
+  }
+  document.querySelectorAll("[data-carousel]").forEach(function (b) {
+    b.addEventListener("click", function () { state[b.dataset.carousel] += Number(b.dataset.dir); render(); });
+  });
+  window.addEventListener("resize", render);
+  render();
+
+  // mobile menu
+  var panel = document.getElementById("menu-panel");
+  document.getElementById("menu-open").addEventListener("click", function () { panel.classList.remove("hidden"); });
+  document.getElementById("menu-close").addEventListener("click", function () { panel.classList.add("hidden"); });
+  panel.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { panel.classList.add("hidden"); }); });
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Grillfolk · Sausages that bring meat and veg together": "Grillfolk · 让肉与蔬菜合体的香肠",
+  "Products": "产品",
+  "Our Story": "品牌故事",
+  "Recipes": "食谱",
+  "Find Us": "门店",
+  "Site links": "站内链接",
+  "Language": "语言",
+  "Close": "关闭",
+  "BRING YOUR": "带上你的",
+  "APPETITE.": "好胃口。",
+  "Chopping board with red onion, herbs and peppercorns": "砧板上的红洋葱、香草与胡椒粒",
+  "BOTH IS": "两样都要",
+  "BETTER.": "才更好。",
+  "We think a sausage can hold a whole garden. So we grind real meat with roasted vegetables and a heavy hand of spice, then let the two show off together. We started as one tiny market stall, and now we're in freezers across the country. Welcome in!": "我们觉得，一根香肠装得下整个菜园。于是把真材实料的肉和烤过的蔬菜一起绞碎，再下足香料，让两者同台亮相。从集市上的一个小摊起步，如今已走进全国的冷柜。欢迎光临！",
+  "Big Flavor, Zero Fuss": "大味道，零麻烦",
+  "SMOKY PEPPER": "烟熏甜椒",
+  "Chicken Sausage": "鸡肉香肠",
+  "MISO GINGER": "味噌生姜",
+  "Grass-Fed Beef": "草饲牛肉",
+  "LEMON FENNEL": "柠檬茴香",
+  "Pork Sausage": "猪肉香肠",
+  "BEET HARISSA": "甜菜哈里萨",
+  "APPLE SAGE": "苹果鼠尾草",
+  "Chicken Bratwurst": "鸡肉德式香肠",
+  "Chopped salad in a clay bowl": "陶碗里的切拌沙拉",
+  "Oats with strawberries": "草莓燕麦",
+  "Hands holding black grapes": "双手捧着黑葡萄",
+  "Crate of strawberries": "一箱草莓",
+  "Almond cookies in a dark bowl": "深色碗里的杏仁饼干",
+  "Previous products": "上一组产品",
+  "Next products": "下一组产品",
+  "Great on the grill, great in a pan.": "炉上烤得好，锅里煎得香。",
+  "One bite and you're a fan.": "咬一口，就成粉丝。",
+  "Shop all products": "浏览全部产品",
+  "GRILL FACT": "烤架小知识",
+  "Every link is half vegetables by weight. Half!": "每根香肠按重量算有一半是蔬菜。一半！",
+  "Find Us In Store": "门店有售",
+  "PILE IT ON": "多多益善",
+  "More Veg": "更多蔬菜",
+  "Half of every link is roasted vegetables.": "每根香肠有一半是烤蔬菜。",
+  "More Spice": "更多香料",
+  "Chili, miso, fennel and sage, never shy.": "辣椒、味噌、茴香、鼠尾草，从不手软。",
+  "More Fun": "更多乐趣",
+  "Dinner that tastes like a backyard party.": "吃起来像后院派对的晚餐。",
+  "Hand resting on a bowl of ginger lemon tea": "手扶着一碗姜柠檬茶",
+  "Cook something loud tonight": "今晚做点响亮的",
+  "All recipes": "全部食谱",
+  "Weeknight Skillet": "工作日平底锅",
+  "Miso Smash Burger": "味噌碎肉汉堡",
+  "Sheet-Pan Supper": "一盘烤晚餐",
+  "Raspberries on a sunny windowsill": "阳光窗台上的树莓",
+  "Bowl of raspberries": "一碗树莓",
+  "Honey dipper in a stone jar": "石罐里的蜂蜜棒",
+  "…or show us your plate!": "……或者晒出你的盘子！",
+  "“I grilled the smoky pepper links for twelve skeptical relatives and nobody left a bite.”": "“我烤了烟熏甜椒香肠给十二个挑剔的亲戚，没人剩下一口。”",
+  "“The miso ginger patties went into tacos, then a rice bowl, then straight from the pan. No regrets.”": "“味噌生姜肉饼先进了塔可，又进了饭碗，最后直接从锅里下肚。毫不后悔。”",
+  "“My kids think they're eating plain sausage. They are not. Thank you.”": "“孩子们以为吃的是普通香肠。其实不是。谢谢你们。”",
+  "Mug of milky coffee on a red table": "红桌上的一杯奶咖",
+  "Dark grapes on the vine": "藤上的黑葡萄",
+  "Two espresso cups on a long wooden table": "长木桌上的两杯浓缩咖啡",
+  "Previous review": "上一条评价",
+  "Next review": "下一条评价",
+  "Pour-over coffee being brewed": "正在冲的手冲咖啡",
+  "Hands making a heart against the sunset": "夕阳下比出的爱心手势",
+  "Acorns on a mossy log": "苔藓木头上的橡果",
+  "We blanch the vegetables first so they finish cooking right alongside the meat.": "蔬菜先焯水，才能和肉同时熟透。",
+  "Contact": "联系我们",
+  "FAQ": "常见问题",
+  "JOIN THE COOKOUT!": "加入烧烤派对！",
+  "Occasional emails with new flavors, recipes and the odd discount.": "偶尔发一封邮件：新口味、食谱，外加零星折扣。",
+  "Email": "邮箱",
+  "Subscribe": "订阅",
+  "Privacy": "隐私",
+  "Terms": "条款",
+  "Accessibility": "无障碍",
+  "© 2026 Grillfolk Foods. All rights reserved.": "© 2026 Grillfolk Foods 版权所有"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
