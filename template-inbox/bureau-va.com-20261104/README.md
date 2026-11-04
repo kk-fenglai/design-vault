@@ -16,7 +16,7 @@
 
 页面底色 #dbdbdb,整页 1px 内边距,所有块之间 1px 缝:
 
-浅黄标题区 #f9ffc6(4px 圆角;两行 138.5px / 560 工作室名「Office of / Fine Signals」+ 两栏 27px 简介,简介盒 max-w 1080px)→ 右上角固定控件(白色 EN / 中文 胶囊 + 48px 白色圆形菜单按钮;点开后按钮变黑显示 ×,左侧出现 Home / Work / Jobs / About Us 四个白色胶囊,Esc、再点一次或点链接关闭)→ 作品墙:1280px 以上 7 列正方形单元网格(行高 = (100vw − 8px) / 7),17 个 #f2f2f2 格子按原站同样的跨度和位置排布(2×3、4×3、4×4、3×2、3×4……),空单元露出灰底形成阶梯;格内是 CSS 仿制的网站 / 手机界面 / 地产致意卡 / 艺术基金会页面 / 音乐厅座位图、Picsum 照片、SVG 上釉叠石雕塑、黑底字母标志、台灯线稿、紫底橙色花形;三个标签格是荧光绿 #dbfe71 高亮小字 + 黑色 48px 胶囊按钮 → 满宽薄荷绿 #28ffc0 走马灯(100px「Motion designers wanted」+ 黑胶囊「Apply here」,100s 线性循环)→ 页脚两块:客户名单行(18px h2 + 名单)、联系 / 地址 / 96px 字标「FineSignals」+ 订阅输入框 / 链接两列 / 版权行。
+浅黄标题区 #f9ffc6(4px 圆角;两行 138.5px / 560 工作室名「Office of / Fine Signals」+ 两栏 27px 简介,简介盒 max-w 1080px)→ 右上角固定控件(白色 EN / 中文 胶囊 + 48px 白色圆形菜单按钮;点开后按钮变黑显示 ×,左侧出现 Home / Work / Jobs / About Us 四个白色胶囊,Esc、再点一次或点链接关闭)→ 作品墙:1280px 以上 7 列正方形单元网格(行高 = (100vw − 8px) / 7),17 个 #f2f2f2 格子按原站同样的跨度和位置排布(2×3、4×3、4×4、3×2、3×4……),空单元露出灰底形成阶梯;格内是 CSS 仿制的网站 / 手机界面 / 地产致意卡 / 艺术基金会页面 / 音乐厅座位图、Picsum 照片(含卵石沙滩)、黑底字母标志、台灯线稿、紫底橙色花形;三个标签格是荧光绿 #dbfe71 高亮小字 + 黑色 48px 胶囊按钮 → 满宽薄荷绿 #28ffc0 走马灯(100px「Motion designers wanted」+ 黑胶囊「Apply here」,100s 线性循环)→ 页脚两块:客户名单行(18px h2 + 名单)、联系 / 地址 / 96px 字标「FineSignals」+ 订阅输入框 / 链接两列 / 版权行。
 
 动效:照片进入视口时 0.3s 淡入(原站同参数);标签的荧光绿高亮进入视口时从左扫入(background-size 0 → 100%,0.3s ease-out,原站同参数);走马灯 100s 线性;格 1 的字形 ±8° 摆动、格 17 的花形 24s 自转(代替原站循环视频)。悬停:没有(原站按钮、格子、图片悬停前后样式相同,已实测)。
 
@@ -31,9 +31,9 @@
 | 原站工作室名 | 虚构 **Office of Fine Signals**(字标 FineSignals),与库里的 Keel、Lanternloop、Cook Forward、Vistareel、Fieldnote、Tagfall、Fernglass、Sotto Records、Noon Ritual、Galeward、Grillfolk、Perigee、Helm North、Orsa 都不重复;品牌名中文界面保持英文 |
 | 5 个循环视频(logo 动画、眼睛特写、手机界面录屏等) | 不用视频:眼睛特写 → Picsum 猫鼻特写照片;logo 动画 → 自绘半圆 + 横条 + 圆点字形(CSS 摆动);手机录屏 → CSS 仿制手机界面;品牌心形动画 → 紫底橙色花形 SVG(CSS 自转) |
 | 网站截图卡、手机界面卡 | 全部用 CSS 仿制:浏览器框 / 卡片 + 色块 + 文字 + 小图标,文字用 `cqw` 单位随卡片缩放 |
-| 白色鸽子雕塑照片 | SVG 上釉叠石雕塑(径向渐变,无阴影) |
+| 白色鸽子雕塑照片 | Picsum 796 卵石沙滩照片(用户觉得原来的 SVG 叠石太丑,2026-11-04 换成真实照片) |
 | 地产致意卡、艺术基金会页、座位图、电商字母标志、家具线稿 | 自写 CSS / SVG:木门照片 + 衬线名 + 文字条;三个同心圆的画作;19 × 24 座位网格(公式生成);白色抽象 F 字母;台灯线稿 |
-| 骑行运动照片(三连图) | Picsum 山路照片横向平铺三次 + 橙色「OKTO」小标 |
+| 骑行运动照片(三连图) | Picsum 182 风车公路照片(单张铺满,不再平铺三次)+ 橙色「OKTO」小标 |
 | 客户名、文案、地址、电话 | 全部虚构重写(Halden Knit Co.、Ostra Kiln、Bristol 地址、+44 20 7946 示例号段) |
 | 宽屏(≥1800px 原站切到 9 列) | 本模板 1280px 以上一直是 7 列(9 列需要另一套格子坐标,没做);h1 和简介字号在 1800px 以上同原站放大到 200px / 35px |
 | 768–1279px 原站 5 列(固定坐标) | 5 列 + `grid-auto-flow: dense` 按跨度自动排,排布和原站不完全一样 |
@@ -46,7 +46,8 @@
 | 格 5 网站仿制界面里的照片 | `https://picsum.photos/id/192/808/600` | Adam Przewoski — https://unsplash.com/photos/umchkHwkdyM |
 | 格 6 手机界面里的照片 | `https://picsum.photos/id/64/440/400` | Alexander Shustov — https://unsplash.com/photos/AHBiSKaENwc |
 | 格 7 致意卡照片 | `https://picsum.photos/id/78/520/440` | Paul Evans — https://unsplash.com/photos/CtkDsu4w-Rs |
-| 格 9 平铺三连图 | `https://picsum.photos/id/191/506/644` | Alex Talmon — https://unsplash.com/photos/6iat9p85VnQ |
+| 格 9 骑行公路 | `https://picsum.photos/id/182/1518/644` | Andrea Boldizsar — https://unsplash.com/photos/BwgKUh9tN84 |
+| 格 3 卵石 | `https://picsum.photos/id/796/720/720` | Colton Brown — https://unsplash.com/photos/aQoOdWdYpis |
 | 格 15 手机界面里的照片 | `https://picsum.photos/id/312/440/460` | Sonja Langford — https://unsplash.com/photos/RQHzRELE2Ss |
 | 字形、雕塑、字母标志、台灯、花形、同心圆画、座位图 | 内联 SVG / CSS(自绘) | — |
 | 图标 | lucide `Search`、`Menu`、`ChevronRight`、`X` | ISC |

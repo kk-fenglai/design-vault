@@ -106,11 +106,11 @@ const ZH: Record<string, string> = {
   "© Office of Fine Signals 2026": "© Office of Fine Signals 2026",
   "Email address": "电子邮箱",
   "Close-up of a cat's nose and whiskers": "猫鼻子和胡须的特写",
-  "Glazed stone stack sculpture": "上釉的叠石雕塑",
+  "Dark pebbles scattered on pale sand": "散落在浅色沙滩上的深色卵石",
   "Silhouettes of people in a tall glass hall": "高大玻璃大厅里的人影",
   "Woman in sunglasses holding wild daisies in a field": "田野里戴墨镜、手捧野雏菊的女子",
   "Carved wooden doorway in an old stone facade": "老石墙上的雕花木门",
-  "A mountain road, repeated three times": "重复三次的山间公路",
+  "A winding road with a bike lane past wind turbines": "风车旁带自行车道的弯曲公路",
   "Ferro Goods monogram": "Ferro Goods 字母标志",
   "Painting of three nested circles": "三个同心圆的画作",
   "Line drawing of a desk lamp": "台灯线稿",
@@ -337,24 +337,7 @@ function Wall() {
       <Cell place="md:col-span-4 md:row-span-4 xl:[grid-column:1/span_4] xl:[grid-row:4/span_4]">
         <div className={SLOT}>
           <div className="media aspect-square" style={media("72%", "80%")}>
-            <svg viewBox="0 0 300 300" className="h-full w-full" role="img" aria-label={t("Glazed stone stack sculpture")}>
-              <defs>
-                <radialGradient id="glaze" cx="35%" cy="30%" r="75%">
-                  <stop offset="0" stopColor="#ffffff" />
-                  <stop offset="0.6" stopColor="#e2e2e2" />
-                  <stop offset="1" stopColor="#a8a8a8" />
-                </radialGradient>
-                <radialGradient id="ground" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stopColor="#000" stopOpacity="0.18" />
-                  <stop offset="1" stopColor="#000" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse cx="150" cy="266" rx="100" ry="12" fill="url(#ground)" />
-              <ellipse cx="150" cy="226" rx="80" ry="38" fill="url(#glaze)" />
-              <ellipse cx="144" cy="164" rx="58" ry="30" fill="url(#glaze)" />
-              <ellipse cx="154" cy="114" rx="40" ry="22" fill="url(#glaze)" />
-              <circle cx="150" cy="76" r="18" fill="url(#glaze)" />
-            </svg>
+            <motion.img {...fadeIn} src="https://picsum.photos/id/796/720/720" alt={t("Dark pebbles scattered on pale sand")} className="h-full w-full object-cover" />
           </div>
         </div>
         <Caption type="Website" client="Harbour Museum of Making" />
@@ -454,9 +437,9 @@ function Wall() {
         <motion.div
           {...fadeIn}
           role="img"
-          aria-label={t("A mountain road, repeated three times")}
-          className="relative ml-auto w-full rounded-bl-[10px] bg-repeat-x md:w-[74%]"
-          style={{ aspectRatio: "759/322", backgroundImage: "url(https://picsum.photos/id/191/506/644)", backgroundSize: "auto 100%" }}
+          aria-label={t("A winding road with a bike lane past wind turbines")}
+          className="relative ml-auto w-full rounded-bl-[10px] bg-cover bg-center md:w-[74%]"
+          style={{ aspectRatio: "759/322", backgroundImage: "url(https://picsum.photos/id/182/1518/644)" }}
         >
           <span className="absolute left-[24%] top-[8%] bg-[#ff5b14] px-2 py-1 text-[13px] font-[560] tracking-[0.06em] text-white">OKTO</span>
         </motion.div>

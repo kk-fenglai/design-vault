@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-11-04 · Office of Fine Signals(bureau-va.com)换掉两张难看的图
+
+- 格 3(Harbour Museum of Making):CSS/SVG 画的上釉叠石换成真实照片 Picsum 796(沙滩上的深色卵石,Colton Brown / Unsplash)
+- 格 9(Okto Cycling Club):原来同一张山路照片横向平铺三次,换成单张铺满的 Picsum 182(风车旁带红色自行车道的弯路,Andrea Boldizsar / Unsplash)。备选的 839(女孩骑车)车架上有可读品牌名 PEDEGO,没用
+- 同步改了 preview.html、App.tsx、prompt.md(地址、alt、中文字典)和 README(替代说明、素材来源);preview.html 的预编译 CSS 没有 `bg-cover`,背景铺满写成行内样式
+- 检查:1920 截图两格显示正常;i18n-check 结果和改之前完全一样(原本就有的品牌名等 30 处未翻译提示);封面只截首屏,不含这两格,不用重做;版面结构没变
+
 ## 2026-11-04 · 删除模板 Saga Ivenholm(angelamilosevic.com)
 
 - 用户看过觉得不好看,删除 `template-inbox/angelamilosevic.com-20261104/`;仓库里没有其他地方引用它
