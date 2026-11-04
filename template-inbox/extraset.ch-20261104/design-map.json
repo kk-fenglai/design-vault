@@ -1,0 +1,103 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-04", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Halbfett · Specimen Grid Type Foundry Site",
+    "scope": "site",
+    "category": "其他",
+    "tags": ["Cream & black", "Type specimen grid", "Oversized display type", "Red NEW badges", "Vertical tab logo", "Cycling specimens", "Bilingual EN/ZH"],
+    "description": "One-page type-foundry home: a two-column grid of oversized specimen cards on cream, each with a tiny three-column caption.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f9eadc",
+      "foreground": "#000000",
+      "accent": "#ff0600",
+      "surface": "#ffffff",
+      "line": "rgba(0,0,0,0.3)",
+      "muted": "#7a7068"
+    },
+    "fonts": {
+      "sans": { "original": "Davidoff (commercial grotesk)", "replacement": "Inter Tight 400 / 500 / 600 (+ italic 500)", "reason": "commercial font; neutral grotesk row of the mapping table" },
+      "specimens": [
+        { "card": "Loft Mono (slashed typewriter mono)", "original": "ES Park Mono", "replacement": "Courier Prime 700 / 700 italic" },
+        { "card": "Verbund, Bloc, Akte, Halt, Weite x4, Raster", "original": "ES Allianz / Build / Dokument / Nein / Rebond / Replan Variform", "replacement": "Archivo variable (wdth 62–125, wght 100–900, italic 700)" },
+        { "card": "Ruhig Grotesk, Polyglot, Social box, Schools, Licensing, Guide, Back to top, Zwischenraum", "original": "ES Klarheit Grotesk / Paneuro / Schwarzweiss / UI boxes", "replacement": "Inter Tight 500 / 600 (+ italic 500), Latin + Cyrillic + Greek" },
+        { "card": "Muse, Hain, Opal, glyph g", "original": "ES Face / Park / Quarz", "replacement": "Fraunces 400 / 600 / 700 / 600 italic / 900 italic" },
+        { "card": "Ruhig Mono, Ruhig Kurrent Mono", "original": "ES Klarheit Grotesk Mono / Kurrent Mono", "replacement": "Space Mono 400" },
+        { "card": "Ruhig Kurrent, Ruhig Plakat", "original": "ES Klarheit Kurrent / Plakat", "replacement": "Space Grotesk 500 / 700" },
+        { "card": "Kamm Rounded", "original": "ES Peak Rounded", "replacement": "Nunito 400 / 700" },
+        { "card": "Kamm", "original": "ES Peak", "replacement": "Outfit 700" }
+      ],
+      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 400", "reason": "Swiss grotesk / poster-like specimen page → neutral sans row (粗体展示 / 中性无衬线 both give Noto Sans SC); specimen names stay English" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,700&family=Courier+Prime:ital,wght@0,700;1,700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,600;1,900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500&family=Nunito:wght@400;700&family=Outfit:wght@700&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap"
+    },
+    "type": {
+      "logo_h1": { "size": "19.6px", "weight": "400", "lineHeight": "1", "tw": "text-[19.6px] font-normal leading-none", "note": "vertical black tab, fixed top-left" },
+      "h3": { "size": "35.6px", "weight": "400", "lineHeight": "1", "tw": "text-[35.6px] font-normal leading-none", "note": "footer Newsletter heading and footer marquee" },
+      "body": { "size": "14px", "weight": "400", "lineHeight": "1.1", "tw": "text-[14px] leading-[1.1]", "note": "every caption, nav link, footer text; mobile 10px" },
+      "specimen": { "note": "sizes in cqw of the card width (half = 699px at 1440 → 1cqw = 6.99px); same values on mobile so cards scale with width" }
+    },
+    "layout": { "containerMaxWidth": "none (full width)", "paddingX": "14px", "columnGap": "14px", "halfWidth": "calc(50% - 7px) = 699px at 1440", "rowPaddingBottom": "36px", "captionGap": "20px (mobile 10px)", "firstRowTop": "132px desktop (57px header + 75px), 108px mobile" },
+    "radius": { "badge": "100px", "langSwitch": "100px", "pill": "6cqw", "backToTop": "7cqw", "everythingElse": "0" },
+    "shadow": "none",
+    "borders": { "box": "0.86cqw (6px at 1440) solid #000000", "input": "1px solid #000000", "rules": "1px rgba(0,0,0,0.3)" },
+    "buttons": { "primary": null, "secondary": null, "signUp": { "tw": "h-[34px] bg-black px-[8px] text-[14px] text-white" } }
+  },
+  "effects": [
+    { "name": "cycle", "css": "data-steps: every 2000ms the global tick advances and each cycling specimen swaps to its next class set (hard cut, no fade)", "usedIn": ["Loft Mono", "NEW badge 1", "Bloc", "Akte", "Muse", "Ruhig Grotesk", "Kamm Rounded", "Raster Variable"] },
+    { "name": "bar", "css": ".bar{display:inline-block;width:.075em;height:1.6em;margin:0 .2em;vertical-align:-.42em;background:currentColor} .slant .bar{transform:skewX(-14deg)}", "usedIn": ["Loft Mono"] },
+    { "name": "follow-marquee", "css": "@keyframes follow{from{transform:translateX(0)}to{transform:translateX(-25%)}} 8s linear infinite", "usedIn": ["footer"] }
+  ],
+  "patterns": [
+    { "rule": "Every card = specimen box (height fixed in cqw, overflow hidden, type touching the top edge) + a 14px / 1.1 three-column caption 20px below", "evidence": ["rows 0–13"] },
+    { "rule": "Only black on cream; red #ff0600 appears only on NEW badges and as one cycling state of a specimen", "evidence": ["row 0 badge + Loft Mono red state", "row 12 badge", "Ruhig Grotesk red state"] },
+    { "rule": "Boxes are 6px (0.86cqw) black strokes or solid black fills with cream text — no greys, no tints", "evidence": ["Social box", "HF / Gifts", "50% circle", "Schools pill", "Licensing block", "Guide box", "Back to top"] },
+    { "rule": "No headings in the grid: specimen names are type samples, captions are plain 14px text, underline marks the only link per caption", "evidence": ["all captions"] },
+    { "rule": "Full-bleed grid: 14px outer padding, 14px gutter, rows touch each other (36px bottom padding), no dividers between rows", "evidence": ["rows 1–13"] },
+    { "rule": "UI text is one size: 14px grotesk 400 for nav, captions and footer; the only larger UI text is the 35.6px Newsletter / marquee", "evidence": ["header", "captions", "footer"] }
+  ],
+  "principles": [
+    { "trigger": "A foundry homepage must sell typefaces", "decision": "The specimen itself is the card — huge, cropped by its box, no image frame, no description", "reason": "Glyph shapes are the product; anything else competes", "evidence": "13 of 14 rows are giant type with 3 lines of caption", "restraint": false },
+    { "trigger": "Cards need to feel alive without decoration", "decision": "Specimens cycle style states every 2s with hard cuts (color / italic / width)", "reason": "Shows the family range in place", "evidence": "20 auto-cycling slides, opacity switches with 0s transition", "restraint": false },
+    { "trigger": "Hierarchy", "decision": "No shadows, no gradients, no rounded cards, no hover lift; only black, cream, white footer and red badges", "reason": "Swiss print discipline; specimens carry all contrast", "evidence": "0 box-shadow, 0 gradients, radius only on badges / pill / back-to-top", "restraint": true },
+    { "trigger": "Navigation", "decision": "Tiny 14px links in a 3-column stack + a vertical black tab logo; no CTA button in the header", "reason": "The grid starts immediately; the header must not compete", "evidence": "57px header, 5 links, no button", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none (the probe's 'reveals' were the cycling slides)",
+    "hover": { "navLink": "color → #ff0600, 150ms", "cards": "none", "buttons": "none observed" },
+    "sticky": ["header (57px, gets a 1px black bottom border once scrolled)"],
+    "pointer": [ { "appliesTo": "rows 9–10 specimen texts (Weite family)", "kind": "horizontal parallax", "layers": [ { "factor": -0.024 }, { "factor": 0.029 }, { "factor": 0.0245 }, { "factor": -0.0189 } ], "maxShift": "≈22px", "ease": "lerp 0.1 per frame" } ],
+    "cycle": { "interval": "2000ms", "transition": "none (hard cut)" },
+    "marquee": { "appliesTo": "footer bottom line", "duration": "8s", "direction": "leftwards", "ease": "linear" },
+    "smoothScroll": null,
+    "clipReveals": [],
+    "parallax": false
+  },
+  "sections": [
+    { "role": "nav", "name": "Header", "layout": "sticky 57px bar starting 28px from the left; 3 link columns of 120px (two rows) + right: EN/中文 switch and bag text; vertical black tab logo fixed at top-left; mobile: header hidden, fixed top-right switch + 3-bar burger opening a full-screen link list" },
+    { "role": "other", "name": "Row 0", "layout": "full width", "elements": ["Loft Mono slashed specimen 17.2cqw tall", "NEW badge", "caption 3 columns"] },
+    { "role": "other", "name": "Row 1", "layout": "2 halves", "elements": ["HF Social outline box + burst icon", "Verbund"] },
+    { "role": "other", "name": "Row 2", "layout": "2 halves", "elements": ["Bloc (cropped)", "Akte Cond / Std / Wide"] },
+    { "role": "other", "name": "Row 3", "layout": "2 halves", "elements": ["Muse italic serif", "50% circle + Schools pill"] },
+    { "role": "other", "name": "Row 4", "layout": "2 halves", "elements": ["HF black block + Gifts outline box", "Ruhig Grotesk"] },
+    { "role": "other", "name": "Row 5", "layout": "2 halves; right half = 2 stacked cards", "elements": ["Ruhig Polyglot (Latin / Cyrillic / Greek)", "Ruhig Mono", "Ruhig Kurrent Mono"] },
+    { "role": "other", "name": "Row 6", "layout": "2 halves; right half = 2 stacked cards", "elements": ["Halt ultra-condensed (tall)", "Ruhig Kurrent", "Ruhig Plakat"] },
+    { "role": "other", "name": "Row 7", "layout": "2 halves", "elements": ["Kamm Rounded", "Hain + bird"] },
+    { "role": "other", "name": "Row 8", "layout": "2 halves", "elements": ["Kamm", "Opal + swash"] },
+    { "role": "other", "name": "Row 9", "layout": "2 halves, pointer parallax", "elements": ["Weite Grotesque", "Weite Alte"] },
+    { "role": "other", "name": "Row 10", "layout": "2 halves, pointer parallax", "elements": ["Weite Volato", "Weite Revista"] },
+    { "role": "other", "name": "Row 11", "layout": "2 halves", "elements": ["HF Licensing black block", "Raster Variable + 30% grid lines"] },
+    { "role": "other", "name": "Row 12", "layout": "full width block, no caption inside (caption is a separate short strip below)", "elements": ["Zwischenraum ×2 per line ×4 lines", "NEW badge"] },
+    { "role": "other", "name": "Row 13", "layout": "2 halves", "elements": ["Feature Field Guide box with g glyph", "Back to top box + pointer hand box"] },
+    { "role": "footer", "name": "Footer", "layout": "white; 4-link row + arrow; Newsletter form left, link grid + copyright right; 35.6px marquee at the bottom" }
+  ],
+  "responsive": { "nav": "header hidden below md; fixed top-right EN/中文 + burger", "grids": "halves stack (w-full) below md, row stays flex-wrap", "type": "specimens in cqw scale with card width; captions 14px → 10px", "firstRow": "132px → 108px from top" },
+  "assets": [],
+  "substitutions": [
+    { "what": "UI font", "original": "Davidoff", "replacement": "Inter Tight" },
+    { "what": "specimen images (PNG/SVG of commercial fonts)", "replacement": "live text in 8 Google Fonts families" },
+    { "what": "icons (arrow burst, gift box, bird, swash, pointing hand)", "replacement": "self-drawn SVG; hand = lucide Pointer" }
+  ]
+}

@@ -501,5 +501,39 @@
       "加载页缩短到 1.4s + 0.6s 淡出"
     ],
     "notes": "98/100(61/62),14 个区块全部 PASS,无外部图片;2026-11-04 修 extract.js 的视觉隐藏元素 bug 后重打 100/100(61/61)"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 5,
+    "source": "httpster(style)",
+    "url": "https://extraset.ch/",
+    "domain": "extraset.ch",
+    "dir": "template-inbox/extraset.ch-20261104",
+    "scope": "site",
+    "category": "其他",
+    "title": "Halbfett · Specimen Grid Type Foundry Site",
+    "titleZh": "Halbfett · 字样网格字体厂牌站",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 12,
+        "C": 17,
+        "D": 16,
+        "E": 17
+      },
+      "note": "字体厂牌字样墙,纯排版"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "界面字 Davidoff → Inter Tight;商业字样 → Courier Prime / Archivo 可变 / Inter Tight / Fraunces / Space Mono / Space Grotesk / Nunito / Outfit(共 9 款 Google Fonts,含中文 Noto Sans SC)",
+      "Nein 超窄字形 → font-stretch 62% + scaleY 近似",
+      "字样图片 → 实时文字;图标 → 自绘 SVG + lucide Pointer",
+      "slick 轮播 → 2 秒硬切轮换重建"
+    ],
+    "notes": "100/100(81/81),i18n 全过"
   }
 ]
