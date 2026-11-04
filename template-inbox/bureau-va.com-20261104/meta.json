@@ -19,8 +19,8 @@
     "招聘走马灯",
     "中英双语"
   ],
-  "description": "Design and technology studio site: a pale-yellow block with a 138px two-line studio name and a two-column intro, then a wall of light-grey square cells on a seven-column grid whose 1px grey gaps form a staggered staircase. The cells hold CSS-built website, phone, compliment-slip, seat-plan and art-foundation mock-ups, photos, a glazed sculpture and colour tiles; lime highlighter labels sweep in beside black pill buttons, and a full-width mint ticker scrolls a hiring line above a two-block footer.",
-  "descriptionZh": "设计与技术工作室官网：浅黄色标题区里是 138px 的两行工作室名和两栏简介；下面是七列方格网格上的浅灰作品墙，1px 灰缝把格子错成阶梯状。格子里放着用 CSS 仿制的网站、手机界面、致意卡、座位图和艺术基金会页面，还有照片、上釉雕塑和彩色方块；荧光绿高亮标签进入视口时扫入，旁边配黑色胶囊按钮；满宽薄荷绿走马灯滚动招聘语，最后是两块式页脚。",
+  "description": "Design and technology studio site: a pale-yellow block with a 138px two-line studio name and a two-column intro, then a wall of light-grey square cells on a seven-column grid whose 1px grey gaps form a staggered staircase. The cells hold CSS-built website, phone, compliment-slip, seat-plan and art-foundation mock-ups, photos and colour tiles; lime highlighter labels sweep in beside black pill buttons, and a full-width mint ticker scrolls a hiring line above a two-block footer.",
+  "descriptionZh": "设计与技术工作室官网：浅黄色标题区里是 138px 的两行工作室名和两栏简介；下面是七列方格网格上的浅灰作品墙，1px 灰缝把格子错成阶梯状。格子里放着用 CSS 仿制的网站、手机界面、致意卡、座位图和艺术基金会页面，还有照片和彩色方块；荧光绿高亮标签进入视口时扫入，旁边配黑色胶囊按钮；满宽薄荷绿走马灯滚动招聘语，最后是两块式页脚。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

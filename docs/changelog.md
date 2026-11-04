@@ -1,5 +1,24 @@
 # 更改记录
 
+## 2026-11-04 · Office of Fine Signals 发布到线上
+
+- 已发布:https://design-vault-chi.vercel.app/t/cbd2f0089c35(作品集分类,标题、简介、标签中英两版齐全,提示词和源码已存)
+- 换图后按规则重新打分:compare.js 按序号 100 / 100,量化达标;i18n-check 只剩客户名,和上次放行的一样
+- meta.json 简介去掉「上釉雕塑 / glazed sculpture」(格 3 已换成卵石照片),status 改为 published
+- 上传方式:Chrome 已登录的线上后台,`/api/uploads` → 直传 R2 → `/api/items`;不登录访问详情页、封面都是 200,线上预览里是新图(796、182),没有旧图 191
+
+## 2026-11-04 · 上传并发布 Noon Ritual 红米白香氛蜡烛商店(deonlibra.com)
+
+- 线上条目 id `40ed7dfbd462`,状态已发布,分类电商;公开详情页 https://design-vault-chi.vercel.app/t/40ed7dfbd462 不登录返回 200;中英文标题、简介、标签和封面都已核对
+- 严格分 100,量化达标;README 里记了 i18n-check、人工对照(含 1920 / 2560)和图片检查
+- 英文标签 `Red, black & cream` 里有逗号,被接口拆成两个标签;上传后用 PATCH 改成 `Red / black / cream`,meta.json 和 README 同步改了,meta.json 的 status 改为 published
+
+## 2026-11-04 · 上传并发布 Keel 暗色企业银行落地页(capital.xyz)
+
+- 线上条目 id `9dbd850dfafe`,状态已发布,分类金融科技;公开详情页 https://design-vault-chi.vercel.app/t/9dbd850dfafe 不登录返回 200;中英文标题和标签、封面都已核对
+- 严格分 94,低于 98 门槛,用户同意例外:剩下的 WARN 是评分脚本误判(CSS 仿制界面被算成卡片,原站汉堡菜单是 div)。README 和 meta.json(status 改为 published)已同步
+- 做法:用 Chrome 里已登录的后台,/api/uploads → PUT R2 → POST /api/items
+
 ## 2026-11-04 · Office of Fine Signals(bureau-va.com)换掉两张难看的图
 
 - 格 3(Harbour Museum of Making):CSS/SVG 画的上釉叠石换成真实照片 Picsum 796(沙滩上的深色卵石,Colton Brown / Unsplash)
