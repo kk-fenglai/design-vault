@@ -288,5 +288,40 @@
       "大标题 12.5vw 随宽度缩放"
     ],
     "notes": "100/100(88/88),i18n 全过;原站色板实为天蓝 + 桃粉 + 浅绿 + 黑"
+  },
+  {
+    "date": "2026-11-04",
+    "batch": 3,
+    "source": "httpster(style)",
+    "url": "https://eclipse.builders/",
+    "domain": "eclipse.builders",
+    "dir": "template-inbox/eclipse.builders-20261103",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Perigee · Neon-Mint Layer 2 Network Landing Page",
+    "titleZh": "Perigee · 荧光薄荷绿二层网络官网",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 17,
+        "B": 12,
+        "C": 16,
+        "D": 15,
+        "E": 16
+      },
+      "note": "黑 + 荧光绿,182px 窄体,走马灯,bento"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "GT Alpina Condensed → Instrument Serif;Atlas Typewriter → IBM Plex Mono;Barlow Condensed 同名;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
+      "首屏插画 → CSS 星点 + 日冕光环 + 云团",
+      "插画影片 → Mixkit 20055 夜景城市 720p",
+      "Solana / Ethereum → 虚构链 Velara / Meridian(自绘 SVG);网络名 Perigee",
+      "投资方 → 虚构名单;条款弹窗、cookie 条不做"
+    ],
+    "notes": "Fable 额度中断后由 Opus 子代理接着完成;100/100(88/88),i18n 全过"
   }
 ]
