@@ -1,5 +1,42 @@
 [
   {
+    "url": "https://www.contentarchitecture.dev/",
+    "title": "Content Architecture",
+    "source": "footer.design",
+    "tags": [
+      "footer"
+    ],
+    "domain": "contentarchitecture.dev",
+    "industries": [
+      "SaaS"
+    ],
+    "sections": [
+      "页脚"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "功能区模式试跑:导航栏"
+    ],
+    "pick": [
+      {
+        "index": "nav",
+        "category": "导航栏",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 18,
+            "B": 18,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "黑色悬浮胶囊导航 + 等宽字菜单 + 下沿跑马灯条;纯 CSS 可画,脱离页面成立"
+        }
+      }
+    ]
+  },
+  {
     "url": "https://www.ballet-de-marseille.com/",
     "title": "ballet-de-marseille.com",
     "source": "hoverstates",

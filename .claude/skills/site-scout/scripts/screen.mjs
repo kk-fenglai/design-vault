@@ -11,6 +11,7 @@
 //   --sections(功能区模式):另外在页面里跑 site-to-template 的 extract.js,按区块输出 sections[](序号、角色、高度、列数、卡片数、
 //     底色、动效)和 sectionTypes{ 分类: [序号] }(角色 → SECTION_TYPES 的映射同 batch-sections.md),nav 单独一条;
 //     给了 --shots 时每个区块各存一张 <shots>/<domain>/s<序号>-<角色>.jpg(导航是 s-nav.jpg),拼图看了再按 rubric.md 给每块打分
+//     每个站的逐块截图最多 40 秒(一个站约 20–60 秒,--max 12 一轮约 8 分钟;更多就分两次跑 --start)
 // 用 site-to-template/scripts 里装好的 playwright-core;没有就在那个目录先 npm i。
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -116,9 +117,10 @@ for (const c of candidates) {
         r.nav = data.nav?.present ? { height: data.nav.height, position: data.nav.position, backdropFilter: data.nav.backdropFilter, background: data.nav.background, linkCount: data.nav.linkCount, hasCta: data.nav.hasCta, hasMenuButton: data.nav.hasMenuButton } : null;
         if (r.nav && dir) { const f = join(dir, "s-nav.jpg"); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: f, type: "jpeg", quality: 70, scale: "css", clip: { x: 0, y: 0, width: 1440, height: Math.min(900, Math.max(120, r.nav.height + 40)) } }).catch(() => {}); r.nav.shot = f; }
         r.sections = [];
+        const t0 = Date.now(); // 逐块截图很慢(大站 14 块 × 懒加载),每个站最多 40 秒,超时后剩下的块只记数据不截图
         for (const sec of data.sections || []) {
           const e = { index: sec.index, role: sec.roleGuess, confidence: sec.confidence, top: sec.top, height: sec.height, columns: sec.layout?.columns ?? 1, cards: sec.cards?.count ?? 0, images: sec.counts?.images ?? 0, buttons: sec.counts?.buttons ?? 0, links: sec.counts?.links ?? 0, inputs: sec.counts?.inputs ?? 0, background: sec.background, color: sec.color, gradient: Boolean(sec.effects?.gradient), animated: Boolean(sec.effects?.animated), tooTall: Boolean(sec.tooTall) };
-          if (dir) {
+          if (dir && Date.now() - t0 < 40000) {
             const f = join(dir, `s${sec.index}-${sec.roleGuess}.jpg`);
             const loc = page.locator(`[data-s2t="${sec.index}"]`).first();
             // 太高的块只截前 1800px(整块截图会很慢、很大);先滚到它那里让懒加载 / 揭示动画就位
