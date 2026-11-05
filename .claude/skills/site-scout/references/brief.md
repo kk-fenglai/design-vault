@@ -40,3 +40,42 @@
 - `screen.json` 的 `verdict: "site"`(≥ 3 个大区块)→ 整站,分类按行业
 - `verdict: "hero"`(单屏、区块少)→ 只做「Hero 首屏」功能区,不带导航
 - 一批 3 个里最多 1 个钉屏或 3D 站(`reasons` 里有「钉屏」或「3D」)
+
+## 功能区 brief(功能区模式用,用户 2026-11-05 加)
+
+同样一个站一个子代理,prompt 换成下面这份。`{blocks}` 一行一块,写「序号 + 分类 + 截图里看到的骨架一句」,例如:
+`#nav 导航栏:透明底、左 Logo、中间 5 个链接带下拉箭头、右边 Sign in 描边 + 黑色主按钮,滚动后变白底加阴影`。
+
+```
+用 site-to-template skill(先用 Skill 工具调用 `site-to-template`,再读它的 references/batch-sections.md,严格照「批量功能区模式」做)把这个网站的几个区块抽成 Design Vault **功能区模板**:
+
+网址:{url}
+要做的块(只做这几块,不要勾选、不要问):
+{blocks}
+输出目录:每块一个 {repo}/template-inbox/{domain}-{slug}-{yyyymmdd}/(slug 用英文角色名:nav、hero、features、grid、stats、testimonials、pricing、faq、cta、form、footer;同类第二块加 -2)
+素材:(同整站 brief)
+初筛序号说明:上面的序号是初筛时 extract.js 给的;你采集后序号可能变,按描述和截图对上,对不上的在 README 写明
+
+导航栏模板的预览(用户 2026-11-05 定):
+- 预览页是一个「舞台」:`<div data-s2t-ignore>` 整页铺原站 Hero 的底色 / 渐变 / 纹理(可以加原站风格的光斑、网格、颗粒,不放照片、不放 Hero 文案),`min-height: 100vh`
+- 导航条在舞台**正中央**:水平 + 垂直居中(舞台 `padding-top: calc(50vh - 导航高度 / 2)` 把它推到中间),按原站容器宽度 / 圆角渲染,不是贴顶的一条
+- 导航本身 `position: sticky; top: 0`,舞台下面接一段 `data-s2t-ignore` 的填充区(60–100vh,用原站第二个底色),这样一滚就吸顶,滚动后的变化(变白 / 缩小 / 模糊 / 阴影)照原站;菜单开关、下拉、手机端折叠都要能用
+- 封面截舞台首屏(导航居中的样子),不截吸顶态
+- compare 前按 verify.md「功能区模式」把原站数据裁成导航那一块(sections 清空,type 里导航用不到的字号设 null);预览的舞台 / 填充区有 data-s2t-ignore,extract.js 不算区块
+其他块的预览:页面背景用原站该块周围的底色,块本身居中,上下各留 10vh;语言开关放块的右上角
+
+环境说明:(同整站 brief)
+
+规则:
+- 不要用 AskUserQuestion;几块共用一个虚构品牌名(不能和库里已有的重复:{used})和同一套文案口吻
+- 每块分数不到 98 时不要停:连续三轮不涨就停止修改,照常打包,交接里标「未达标」;一块卡住不影响其他块
+- 不绕过人机验证;打不开就报「失败」
+- 不要 git commit / push;不要用 cleanup-temp.py,做完只 rm -rf <scratchpad>/site-capture/{domain};输出目录里不能有原站截图、域名只出现在 README 来源行
+- 每块的 meta.json:`scope: "section"`、`category` 是分类表里的中文,六个双语字段写齐
+
+最后只回复一段 JSON(不要别的内容):
+{"url":"…","domain":"…","brand":"…","blocks":[{"dir":"template-inbox/…","category":"导航栏","sectionIndex":"nav","title":"…","titleZh":"…","score":99,"mode":"按序号|--map","status":"达标|未达标|失败","warns":["…"],"substitutions":["…"]}],"notes":"一句话"}
+```
+
+子代理回来后每块各追加一条台账(`scope: "section"`、`sectionIndex`、`taste` 取 `queue.json` 里 `pick` 的那块),每块各核对 7 个文件,一次 commit:`git commit -m "sections: {brand} × N ({domain}: 导航栏 100, FAQ 98)"`。
+

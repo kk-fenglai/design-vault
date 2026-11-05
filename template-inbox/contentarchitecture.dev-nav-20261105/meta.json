@@ -1,0 +1,12 @@
+{
+  "title": "Quillstack · Ticker Nav",
+  "titleZh": "Quillstack · 跑马灯导航",
+  "scope": "section",
+  "category": "导航栏",
+  "tags": ["Navbar", "Monospace", "Ticker", "Floating", "Dark on light", "Bilingual EN/ZH"],
+  "tagsZh": ["导航栏", "等宽字", "跑马灯", "悬浮", "浅底深色", "中英双语"],
+  "description": "Floating black nav with a 4px checker frame: six uppercase monospace links whose letters roll through glyphs on hover, a pinging orange dot, a scrolling ticker strip, scroll-spy pill, collapsible mobile menu and EN / 中文 switch.",
+  "descriptionZh": "悬浮的黑色导航，外框带 4px 棋盘纹：六个大写等宽菜单，悬停时每个字母滚过一串字符再落回原位；一个闪动的橙色小圆点、一条不停滚动的跑马灯字条、随滚动滑动的高亮块，手机端可折叠，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

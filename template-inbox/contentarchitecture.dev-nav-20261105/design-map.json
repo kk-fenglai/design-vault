@@ -1,0 +1,63 @@
+{
+  "source": { "scope": "section", "sectionIndex": "nav", "capturedAt": "2026-11-05", "viewports": [1440, 390] },
+  "brand": { "name": "Quillstack", "industry": "Developer starter kit for documentation sites (fictional)" },
+  "tokens": {
+    "colors": {
+      "stage": "#f1eee7",
+      "filler": "#232323",
+      "frame": "#000000",
+      "panel": "#232323",
+      "ticker": "#dedede",
+      "tickerText": "#232323",
+      "link": "rgba(255,255,255,0.55)",
+      "linkHover": "#ffffff",
+      "hairline": "rgba(255,255,255,0.10)",
+      "accent": "#ff9100"
+    },
+    "fonts": {
+      "mono": { "original": "GeistMono (self-hosted)", "replacement": "Geist Mono", "reason": "same family is on Google Fonts" },
+      "sans": { "original": "GeistSans (self-hosted)", "replacement": "Geist", "reason": "same family is on Google Fonts" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线 + 等宽字的开发者工具气质,按表选 Noto Sans SC" }
+    },
+    "type": {
+      "navLink": { "size": "13.75px", "weight": 400, "lineHeight": "30px box", "transform": "uppercase", "family": "mono" },
+      "ticker": { "size": "12px", "weight": 400, "lineHeight": "18px", "transform": "uppercase", "family": "mono" },
+      "mobileMenuLabel": { "size": "12px", "weight": 400, "transform": "none", "family": "mono" }
+    },
+    "radii": { "frame": "8px", "panel": "4px", "ticker": "2px", "dot": "9999px" },
+    "shadows": { "frame": "0 0 0 1px #000, 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1)" },
+    "textures": { "frameChecker": "repeating-conic-gradient(rgba(255,255,255,.22) 0% 25%, transparent 0% 50%) 0 0 / 4px 4px" }
+  },
+  "nav": {
+    "position": "fixed header, pointer-events none, original: centered on desktop (p-16px), left-aligned on mobile (p-8px); this template centers it on both",
+    "frame": { "desktop": "515x76 (padding 8px)", "mobile": "172x66 closed (padding 6px)" },
+    "panel": "#232323, padding 4px, 1px white/10 ring, column gap 4px: row of links + ticker strip",
+    "links": { "count": 6, "boxHeight": 30, "paddingX": 12, "color": "white/55 -> white on hover (0.3s)", "dotOn": 4 },
+    "logo": "30x30 white line-texture square (24px on mobile)",
+    "ticker": { "height": 18, "speed": "≈40px/s (14.76s per loop at desktop width, 4.92s at mobile width)", "direction": "left" },
+    "cornerTile": "separate fixed 16:9 tile top-right (92x52 desktop, 78x44 mobile): dark, 1px white/15 edge, orange 1px baseline + 4px orange dots on bottom corners, orange/20 gradient on the bottom half",
+    "mobile": "centered in this template (original is left-aligned); logo + 'Menu' button + 24px white/10 square with plus icon; opens downward into a stacked list (rows ≈27px), plus turns into minus; ticker stays at the bottom",
+    "scroll": "no style change on scroll; a white/10 pill slides behind the link of the section in view (scroll-spy)"
+  },
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": "per-letter roll: each letter column slides up 4 rows (random glyphs in between) 0.52s cubic-bezier(0.23,1,0.32,1), 28ms stagger per letter; color white/55 -> white 0.3s",
+    "loops": ["ticker translateX(-50%) linear infinite", "status ping on the dot: 1.8s cubic-bezier(0,0,0.2,1) infinite, scale 1 -> 2.5, opacity 1 -> 0"]
+  },
+  "patterns": [
+    "Everything in the nav is uppercase monospace; only the mobile 'Menu' label is sentence case",
+    "Layered frames: black frame with a 4px checker texture -> #232323 panel with a 1px white/10 hairline -> light grey ticker strip",
+    "Radii step down by layer: 8px frame, 4px panel, 2px ticker and small squares; only the status dot is round",
+    "One accent colour #ff9100, used only on the status dot and the corner tile",
+    "Links have no background at rest; state is shown by text colour and the sliding white/10 pill"
+  ],
+  "principles": [
+    { "trigger": "nav needs to stand out on a light page", "decision": "solid black frame with a tiny checker texture", "reason": "reads as a physical object without blur", "evidence": "backdrop-filter none on the nav", "restraint": true },
+    { "trigger": "one link needs attention", "decision": "a 6px orange pinging dot, not a badge or colour change", "reason": "keeps the row monochrome", "evidence": "#ff9100 appears only on the dot and tile", "restraint": true },
+    { "trigger": "announcement copy", "decision": "folded into the nav as a ticker strip instead of a separate top bar", "reason": "one object at the top", "evidence": "ticker sits inside the panel under the links", "restraint": false },
+    { "trigger": "scrolling", "decision": "nav keeps the same size and colours; only the active pill moves", "reason": "no shrink / blur state", "evidence": "scrolled screenshots identical except pill", "restraint": true }
+  ],
+  "sections": [ { "role": "nav", "category": "导航栏", "originalIndex": "nav" } ],
+  "assets": []
+}

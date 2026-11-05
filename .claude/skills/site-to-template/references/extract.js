@@ -347,6 +347,7 @@
     isRendered(e) &&
     !/^(video|img|canvas|svg|iframe|picture|script|style)$/i.test(e.tagName) &&
     cs(e).position !== "fixed" &&
+    !e.closest("[data-s2t-ignore]") && // 预览页的舞台 / 填充层(功能区模板用)不算区块
     rect(e).height >= 80 &&
     rect(e).width >= vw * 0.6;
   // Framer 等站点把区块包在 display:contents 的层里(自身 0×0),取子元素时要穿透这一层

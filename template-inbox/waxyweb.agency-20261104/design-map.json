@@ -1,0 +1,418 @@
+{
+  "source": {
+    "url": "see README (source line)",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "the original redirects to another domain; a countdown preloader (~10s) was removed before extract.js measured the page"
+  },
+  "meta": {
+    "title": "Bloomtack · Colour-Block Studio Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": [
+      "Colour-block marquees",
+      "Mixed serif & sans headline",
+      "White panels on black",
+      "Scalloped review cards",
+      "Zigzag badges",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Playful web and brand studio site of white rounded panels on black.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#000000",
+      "panel": "#ffffff",
+      "text": "#000000",
+      "muted": "rgba(0,0,0,.64)",
+      "soft": "rgba(0,0,0,.48)",
+      "chip": "#f0f0f0",
+      "blocks": {
+        "sun": "#fff570",
+        "sky": "#a3daf5",
+        "ocean": "#0088cc",
+        "bubble": "#ffade4",
+        "leaf": "#25a750",
+        "clay": "#ab6349",
+        "peach": "#ffa970",
+        "mint": "#b4e4db",
+        "ember": "#e95935"
+      },
+      "logo": "#d747a7"
+    },
+    "fonts": {
+      "sans": {
+        "original": "HelveticaNeue (self-hosted, renders Medium)",
+        "replacement": "Inter 400/500/700/900",
+        "reason": "Helvetica family → Inter per mapping table"
+      },
+      "serif": {
+        "original": "EditorialLight (PP Editorial New, condensed light serif)",
+        "replacement": "Instrument Serif 400",
+        "reason": "mapping table suggests Fraunces / Playfair Display, but both are wide; the accent words depend on a condensed high-contrast serif, Instrument Serif is the closest Google font"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 400 for the serif accent words, Noto Sans SC 500/700 for the rest",
+        "body": "Noto Sans SC 400/500",
+        "reason": "editorial serif + neutral sans mix → 衬线编辑感 row for accents, neutral sans for body; hero/CTA line-height 1.3 in Chinese; desktop Chinese h1 96px so it stays on one line"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "120px",
+        "weight": "300 (renders medium)",
+        "lineHeight": "96px",
+        "letterSpacing": "-0.06em",
+        "mobile": "64px"
+      },
+      "h2": {
+        "size": "80px",
+        "weight": "500",
+        "lineHeight": "80px",
+        "letterSpacing": "-0.05em"
+      },
+      "contactH2": {
+        "size": "120px",
+        "weight": "500"
+      },
+      "body": {
+        "size": "24px",
+        "weight": "500",
+        "lineHeight": "24px",
+        "letterSpacing": "-0.04em"
+      },
+      "statement": {
+        "size": "48px",
+        "lineHeight": "48px",
+        "color": "64%"
+      },
+      "label": {
+        "size": "48px",
+        "weight": "500"
+      },
+      "pill": {
+        "size": "48px",
+        "weight": "500"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "none (full-bleed panels)",
+      "paddingX": "32px desktop / 16px mobile",
+      "panelGap": "3px black seam",
+      "navHeight": "80px fixed"
+    },
+    "radius": {
+      "panel": "32px",
+      "card": "40px",
+      "pill": "200px",
+      "serviceStripe": "0 72px 72px 0",
+      "ctaPill": "400px"
+    },
+    "shadow": {
+      "toast": "0 4px 15px rgba(0,0,0,.64)"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "h-[52px] rounded-[200px] border-2 border-black px-4 text-[24px] font-medium hover:bg-[#0088cc]"
+      },
+      "secondary": {
+        "tw": "h-12 rounded-[200px] bg-[#f0f0f0] px-4 text-[24px] font-medium (Menu)"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "marquee",
+      "usedIn": [
+        "hero 70s",
+        "clients 40s",
+        "photo strip 20s",
+        "work 70s reverse",
+        "socials 40s",
+        "copyright 30s"
+      ]
+    },
+    {
+      "name": "float-badge",
+      "usedIn": [
+        "hero Say hi badge, 5s"
+      ]
+    },
+    {
+      "name": "scallop",
+      "usedIn": [
+        "reviews"
+      ]
+    },
+    {
+      "name": "zigzag ring (24-spike SVG star)",
+      "usedIn": [
+        "hero avatar",
+        "CTA badges"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "Every section is a white panel with 32px corners on a black page, separated by ~3px black seams",
+      "evidence": [
+        "all 11 blocks"
+      ]
+    },
+    {
+      "rule": "Colour lives only in flat blocks (cards, pills, stripes, circles) from one 9-colour candy palette; text stays black / black 64% / black 48%",
+      "evidence": [
+        "hero",
+        "clients",
+        "services",
+        "reviews",
+        "socials"
+      ]
+    },
+    {
+      "rule": "Horizontal marquees instead of grids: cards, client pills, photo circles, social circles and the copyright line all loop",
+      "evidence": [
+        "hero",
+        "clients",
+        "story",
+        "work",
+        "links",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Headlines mix a condensed light serif accent word with tight Helvetica-style sans at -0.05/-0.06em tracking",
+      "evidence": [
+        "hero h1",
+        "Since badge",
+        "CTA"
+      ]
+    },
+    {
+      "rule": "Pills and buttons use a 200px radius; buttons are 2px black outlines that fill #0088cc on hover",
+      "evidence": [
+        "nav",
+        "statement",
+        "CTA",
+        "card overlay"
+      ]
+    },
+    {
+      "rule": "Section labels sit top-left at 48px/500, content starts ~240px below the panel top",
+      "evidence": [
+        "clients",
+        "services",
+        "work",
+        "reviews"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Panels need separation",
+      "decision": "black page shows through 3px gaps",
+      "reason": "keeps every panel flat white without borders",
+      "evidence": "no panel borders, 1 shadow in total (toast)",
+      "restraint": true
+    },
+    {
+      "trigger": "Lots of colour",
+      "decision": "colour only on blocks, never on text",
+      "reason": "the candy blocks read as content, text stays legible",
+      "evidence": "text colours are #000 at 100/64/48%",
+      "restraint": true
+    },
+    {
+      "trigger": "Motion",
+      "decision": "only CSS loops (marquees, bob) and hover fills",
+      "reason": "no scroll-reveal, no parallax, no cursor",
+      "evidence": "scroll-probe found only a lazy-load opacity flip; interaction probe: no pointer effects",
+      "restraint": true
+    },
+    {
+      "trigger": "Personality",
+      "decision": "one serif accent word per headline",
+      "reason": "gives the sans-heavy layout an editorial voice",
+      "evidence": "Design / hate / Since / Let's in serif",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "primaryButton": "background → #0088cc, 200ms",
+      "card": "overlay pill opacity 0 → 1, 200ms",
+      "serviceRow": "same-colour arrow circle slides in (opacity 0→1, x -32→0, 300ms ease-out)",
+      "links": "color 48% → 100%"
+    },
+    "sticky": [
+      "nav (fixed)"
+    ],
+    "pointer": [],
+    "smoothScroll": {
+      "lib": "lenis",
+      "options": {
+        "duration": 1.2
+      },
+      "note": "options not readable on the original; duration 1.2 chosen"
+    },
+    "clipReveals": [],
+    "marquee": true,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "fixed 80px white bar, rounded bottom; logo left, Menu pill centre, language switch + Book-a-call pair right"
+    },
+    {
+      "role": "hero",
+      "height": 900,
+      "layout": "card marquee (481×360, radius 40) on top with floating Say-hi badge; paragraph at 50% x; 120px mixed h1 at bottom-left"
+    },
+    {
+      "role": "clients",
+      "height": 432,
+      "layout": "label + marquee of 15 colour pills 160px tall"
+    },
+    {
+      "role": "statement",
+      "height": 496,
+      "layout": "/// left, 48px 64% paragraph in right half + Book-a-call"
+    },
+    {
+      "role": "since badge",
+      "layout": "hand-drawn double ellipse with Since 2019 and curved caption (not measured as a block: narrower than 60%)"
+    },
+    {
+      "role": "photo strip",
+      "height": 555,
+      "layout": "marquee of 555px circle photos with yellow note squares and a pink triangle"
+    },
+    {
+      "role": "services",
+      "height": 848,
+      "layout": "label + 4 stacked 534×144 stripes, square left / 72px right corners, 80px h2; hover arrow circle"
+    },
+    {
+      "role": "work",
+      "height": 632,
+      "layout": "label + note, reversed card marquee"
+    },
+    {
+      "role": "testimonials",
+      "height": 752,
+      "layout": "label + 5 tilted scalloped 480px cards, clipped at panel bottom"
+    },
+    {
+      "role": "cta",
+      "height": 482,
+      "layout": "zigzag badge 288 | orange 800×418 pill with 80px heading | zigzag portrait badge"
+    },
+    {
+      "role": "footer links",
+      "height": 360,
+      "layout": "2-column 48px link lists"
+    },
+    {
+      "role": "socials",
+      "height": 464,
+      "layout": "marquee of 464px colour circles"
+    },
+    {
+      "role": "contact",
+      "height": 645,
+      "layout": "120px Email / Phone with copy buttons, line-art illustration bottom-right"
+    },
+    {
+      "role": "footer",
+      "layout": "88px copyright ticker panel + 269px giant wordmark panel"
+    }
+  ],
+  "responsive": {
+    "nav": "round icon toggle, Book-a-call hidden, language switch stays",
+    "cards": "330×250",
+    "h1": "120px → 64px",
+    "services": "85% stripes with descriptions",
+    "reviews": "stacked",
+    "cta": "stacked",
+    "socials": "2-column circle grid"
+  },
+  "assets": [
+    {
+      "slot": "hero avatar / review avatars 1 & 5",
+      "url": "https://picsum.photos/id/64/200/200",
+      "author": "Alexander Shustov"
+    },
+    {
+      "slot": "studio circle 1",
+      "url": "https://picsum.photos/id/1/1110/1110",
+      "author": "Alejandro Escamilla"
+    },
+    {
+      "slot": "studio circle 2",
+      "url": "https://picsum.photos/id/4/1110/1110",
+      "author": "Alejandro Escamilla"
+    },
+    {
+      "slot": "studio circle 3",
+      "url": "https://picsum.photos/id/129/1110/1110",
+      "author": "Charlie Foster"
+    },
+    {
+      "slot": "review avatar 2",
+      "url": "https://picsum.photos/id/1005/200/200",
+      "author": "Matthew Wiebe"
+    },
+    {
+      "slot": "review avatar 3",
+      "url": "https://picsum.photos/id/996/200/200",
+      "author": "Léa Dubedout"
+    },
+    {
+      "slot": "review avatar 4 / CTA portrait",
+      "url": "https://picsum.photos/id/1027/600/600",
+      "author": "Roksolana Zasiadko"
+    },
+    {
+      "slot": "laptop mocks, illustration, logo, zigzag, oval",
+      "url": "drawn in code (SVG)"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "HelveticaNeue",
+      "replacement": "Inter"
+    },
+    {
+      "what": "font",
+      "original": "EditorialLight",
+      "replacement": "Instrument Serif"
+    },
+    {
+      "what": "work card images (laptop renders of client sites)",
+      "replacement": "SVG laptop mocks with abstract UI blocks"
+    },
+    {
+      "what": "team photos in circles",
+      "replacement": "Picsum desk / studio photos"
+    },
+    {
+      "what": "cut-out avatar faces",
+      "replacement": "round Picsum portraits"
+    },
+    {
+      "what": "waving character illustration",
+      "replacement": "own line-art SVG"
+    },
+    {
+      "what": "preloader countdown",
+      "replacement": "omitted"
+    }
+  ]
+}

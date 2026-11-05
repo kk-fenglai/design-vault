@@ -1,0 +1,28 @@
+{
+  "title": "Veilcast · Grainy Gradient Texture Studio SaaS",
+  "titleZh": "Veilcast · 颗粒渐变纹理生成工具 SaaS 官网",
+  "scope": "site",
+  "category": "SaaS",
+  "tags": [
+    "Black canvas",
+    "Draggable swatch wall",
+    "CSS grain gradients",
+    "Editor mock-up",
+    "Node graph",
+    "Pricing toggle",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "纯黑画布",
+    "可拖动色块墙",
+    "CSS 颗粒渐变",
+    "编辑器界面",
+    "节点图",
+    "月付年付切换",
+    "中英双语"
+  ],
+  "description": "Black-canvas landing page for a browser texture and gradient generator: a full-screen wall of 48 grainy gradient swatches you can drag around, a CSS-built editor mock-up with presets and an inspector, a dotted node graph with marching dashed edges, an eight-card look grid, a live-code embed demo with drifting orbs, a monthly / yearly pricing table, an always-open FAQ, a blurred-photo newsletter box and a footer that is revealed from under the page.",
+  "descriptionZh": "在线纹理与渐变生成工具的纯黑官网：首屏是可以随意拖动的 48 张颗粒渐变色块墙；往下是用 CSS 搭的编辑器界面（预设面板、画布、参数栏），带虚线流动连线的点阵节点图，八张风格卡片网格，飘着模糊光球的「导出代码」实时演示，可切换月付 / 年付的价格表，展开式常见问题，模糊照片底的订阅框，以及从页面底下露出来的页脚。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

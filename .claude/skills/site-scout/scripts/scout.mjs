@@ -3,6 +3,9 @@
 // 用法:node scout.mjs <输出.json> [--industry 餐饮,旅行] [--style typographic,interactive](httpster 风格页) [--pages 3-4](httpster / minimal 翻页) [--limit 40] [--source typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas,commerce,ecomm,brutalist]
 //   默认来源按「出好看站的概率」排:typewolf(排版)、hoverstates(编辑感)、dark、curated、sitesee、csswinner、httpster(按行业)、saas;commerce / ecomm 是电商专站,brutalist 失效链接多,都要显式加
 //                     [--exclude <gap.json>](跳过 done 里的域名)[--keyword "coffee,bakery"]
+//                     [--section 导航栏,页脚,价格表,FAQ,用户评价](功能区模式:按功能区类型选专门画廊 navbar.gallery / footer.design / saaslandingpage 的分类页,
+//                       候选带 sections 字段;没有专门画廊的类型(Hero、功能介绍、数据展示、CTA、表单、网格)照常从创意画廊找,靠 screen.mjs --sections 识别)
+//   来源还有 navbar(navbar.gallery)、footer(footer.design)、saas:pricing / saas:faq / saas:testimonials(saaslandingpage 的分类页,外链是带那个区块的具体页面)
 //
 // 每个来源只取外链和标题 / 标签,不下载对方的图片。来源说明见 references/sources.md。
 // 输出:[{ url, domain, title, source, tags[], industries[] }],按行业匹配度排序、按域名去重
@@ -15,7 +18,13 @@ if (!out || out.startsWith("--")) { console.error("用法:node scout.mjs <输出
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 && args[i + 1] ? args[i + 1] : d; };
 const want = opt("--industry", "").split(",").map((s) => s.trim()).filter(Boolean);
 const limit = Number(opt("--limit", 40));
-const sources = opt("--source", "typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas").split(",").map((s) => s.trim());
+// 功能区类型 → 专门画廊;没列的类型没有专门画廊,用创意画廊 + screen.mjs --sections 识别
+const SECTION_SOURCES = { 导航栏: ["navbar"], 页脚: ["footer"], 价格表: ["saas:pricing"], FAQ: ["saas:faq"], 用户评价: ["saas:testimonials"] };
+const wantSections = opt("--section", "").split(",").map((s) => s.trim()).filter(Boolean);
+const defaultSources = wantSections.length
+  ? [...new Set([...wantSections.flatMap((w) => SECTION_SOURCES[w] || []), ...(wantSections.some((w) => !SECTION_SOURCES[w]) ? ["typewolf", "hoverstates", "minimal", "httpster", "saas"] : [])])].join(",")
+  : "typewolf,hoverstates,dark,curated,sitesee,csswinner,httpster,saas";
+const sources = opt("--source", defaultSources).split(",").map((s) => s.trim());
 const keywords = opt("--keyword", "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 // httpster 的 /style/ 分类页(typographic、non-standard-layout、interactive、scrolling-behaviour、brutalist、print、retro……)比行业页更容易出高分站
 const styles = opt("--style", "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -27,17 +36,18 @@ const ex = opt("--exclude", "");
 if (ex) { try { for (const d of JSON.parse(readFileSync(ex, "utf8")).done || []) exclude.add(d); } catch { console.error("读不到 --exclude 文件,忽略"); } }
 
 // 画廊自己、建站平台、社交平台不算候选
-const SKIP = /(^|\.)(httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design|typewolf\.com|sitesee\.co|commerce\.design|ecomm\.design|csswinner\.com|jeremiahshoaf\.com|minimal\.gallery)$/i;
+const SKIP = /(^|\.)(navbar\.gallery|footer\.design|gmpg\.org|substack\.com|dub\.sh|saasinterface\.com|supercharged\.design|website-files\.com|googleapis\.com|gstatic\.com|httpster\.net|dark\.design|curated\.design|hoverstat\.es|saaslandingpage\.com|brutalistwebsites\.com|framer\.com|framer\.link|webflow\.com|vercel\.com|x\.com|twitter\.com|instagram\.com|linkedin\.com|dribbble\.com|behance\.net|github\.com|youtube\.com|vimeo\.com|plausible\.io|google\.com|apple\.com|readymag\.com|mobbin\.com|producthunt\.com|y5k\.design|motionsites\.ai|saasinterface\.com|nucleoapp\.com|dive\.club|craftwork\.design|typewolf\.com|sitesee\.co|commerce\.design|ecomm\.design|csswinner\.com|jeremiahshoaf\.com|minimal\.gallery)$/i;
 // Design Vault 行业 → httpster 的 /type/ 分类
 const HTTPSTER_TYPES = { 电商: ["online-store", "fashion", "beauty", "craft"], AI: ["application-or-software", "product"], SaaS: ["application-or-software", "product", "service"], 金融科技: ["finance"], 作品集: ["art-and-photography", "design-and-illustration", "showcase", "motion", "production", "architecture-and-industrial-design"], 教育: ["education"], 医疗健康: ["health", "beauty", "sport"], 旅行: ["travel"], 餐饮: ["food-drink"], 房地产: ["property", "architecture-and-industrial-design"], 游戏: ["product"], Web3: ["finance"] };
 
 const found = new Map(); // domain → entry
 function add(e) {
   const domain = domainOf(e.url);
-  if (!domain || SKIP.test(domain) || exclude.has(domain) || found.has(domain)) return;
+  if (!domain || SKIP.test(domain) || exclude.has(domain) || found.has(domain) || /\.(png|jpe?g|webp|gif|svg|css|js|xml|json|woff2?|pdf)(\?|$)/i.test(e.url)) return;
   const text = `${e.title} ${e.tags.join(" ")} ${domain}`;
   e.domain = domain; e.url = e.url.replace(/[?&]ref=[^&]*$/, "").replace(/\?$/, "");
   e.industries = guessIndustry(text);
+  if (e.sections) e.sections = [...new Set(e.sections)]; // 专门画廊给的功能区线索(导航栏 / 页脚 / 价格表……),screen.mjs --sections 再核实
   found.set(domain, e);
 }
 const attr = (html, re) => { const m = re.exec(html); return m ? m[1] : null; };
@@ -120,15 +130,38 @@ for (const s of sources) {
       for (const m of r.body.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*class="site-button"[^>]*title="Visit website"[^>]*aria-label="Visit ([^"]*?) website"/g)) add({ url: m[1].replace(/\?ref=minimal\.gallery$/, ""), title: m[2], source: "minimal.gallery", tags: ["minimal"] });
       await sleep(300);
     }
+  } else if (s === "navbar") {
+    // navbar.gallery:首页直接列外链(Framer 站,翻页靠 JS,只取首页);全是导航栏专门收录
+    const r = get("https://www.navbar.gallery/");
+    if (r.status === 200) for (const m of [...r.body.matchAll(/href="(https?:\/\/[^"#?]+)"/g)].slice(0, limit * 3)) add({ url: m[1], title: domainOf(m[1]), source: "navbar.gallery", tags: ["navbar"], sections: ["导航栏"] });
+  } else if (s === "footer") {
+    // footer.design:首页 + /sites/<slug> 详情页都直接列外链(详情页里还有同类站);全是页脚专门收录
+    const r = get("https://www.footer.design/");
+    const pages = r.status === 200 ? [...new Set([...r.body.matchAll(/href="(\/sites\/[a-z0-9-]+)"/g)].map((m) => `https://www.footer.design${m[1]}`))] : [];
+    const bodies = [r.body];
+    for (const u of pages.slice(0, limit)) { const d = get(u); if (d.status === 200) bodies.push(d.body); await sleep(300); }
+    for (const b of bodies) for (const m of b.matchAll(/href="(https?:\/\/[^"#?]+)"/g)) add({ url: m[1], title: domainOf(m[1]), source: "footer.design", tags: ["footer"], sections: ["页脚"] });
+  } else if (s.startsWith("saas:")) {
+    // saaslandingpage 的分类页:/pricing/、/faq/、/testimonials/(+ /page/N/),列表里的外链是带那个区块的具体页面(例如 xxx.com/pricing)
+    const cat = s.slice(5);
+    const secName = { pricing: "价格表", faq: "FAQ", testimonials: "用户评价" }[cat];
+    if (!secName) { log(`未知 saas 分类 ${cat}(支持 pricing / faq / testimonials),跳过`); continue; }
+    for (const l of pageUrls(`https://saaslandingpage.com/${cat}/`)) {
+      const r = get(l); if (r.status !== 200) continue;
+      let n = 0;
+      for (const m of r.body.matchAll(/<a [^>]*href="(https?:\/\/[^"#]+)"[^>]*>/g)) { if (n >= limit) break; const before = found.size; add({ url: m[1].replace(/\?utm[^"]*$/, ""), title: domainOf(m[1]), source: `saaslandingpage/${cat}`, tags: ["saas", cat], sections: [secName] }); if (found.size > before) n++; }
+      await sleep(300);
+    }
+    for (const e of found.values()) if (e.source === `saaslandingpage/${cat}` && !e.industries.includes("SaaS")) e.industries.unshift("SaaS");
   } else log(`未知来源 ${s},跳过`);
   log(`${s}: +${found.size - before}`);
 }
 
 let list = [...found.values()];
 if (keywords.length) list = list.filter((e) => keywords.some((k) => `${e.title} ${e.tags.join(" ")} ${e.domain}`.toLowerCase().includes(k)));
-const score = (e) => (want.length ? want.reduce((s, w, i) => s + (e.industries.includes(w) ? want.length - i : 0), 0) : 0) + (e.tags.length ? 0.5 : 0);
+const score = (e) => (want.length ? want.reduce((s, w, i) => s + (e.industries.includes(w) ? want.length - i : 0), 0) : 0) + (wantSections.length ? wantSections.reduce((s, w, i) => s + ((e.sections || []).includes(w) ? wantSections.length - i : 0), 0) : 0) + (e.tags.length ? 0.5 : 0);
 list.sort((a, b) => score(b) - score(a));
 list = list.slice(0, limit);
 writeFileSync(out, JSON.stringify(list, null, 2));
 log(`候选 ${list.length} 个(去重、排除已做过的 ${exclude.size} 个),写入 ${out}`);
-for (const e of list.slice(0, 15)) log(`  ${e.domain.padEnd(32)} ${e.industries.join("/")}  ${e.source}  ${e.title.slice(0, 40)}`);
+for (const e of list.slice(0, 15)) log(`  ${e.domain.padEnd(32)} ${e.industries.join("/")}${e.sections ? "  [" + e.sections.join("/") + "]" : ""}  ${e.source}  ${e.title.slice(0, 40)}`);

@@ -1,0 +1,435 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-04",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Veilcast · Grainy Gradient Texture Studio SaaS",
+    "scope": "site",
+    "category": "SaaS",
+    "tags": [
+      "Black canvas",
+      "Draggable swatch wall",
+      "CSS grain gradients",
+      "Editor mock-up",
+      "Node graph",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Black SaaS landing page for a browser texture generator with a draggable wall of grainy gradient swatches, CSS editor mock-up, node graph, look grid, live-code embed, pricing and FAQ.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#000000",
+      "surface": "#111418",
+      "raised": "#22272d",
+      "text": "#e6fcff",
+      "muted": "rgba(235,255,255,0.6)",
+      "accent": "#d3e7ff",
+      "border": "rgba(235,255,255,0.11)",
+      "proButton": "#e5e5e5"
+    },
+    "fonts": {
+      "display": {
+        "original": "Poppins",
+        "replacement": "Poppins",
+        "weights": [
+          600
+        ]
+      },
+      "sans": {
+        "original": "Inter",
+        "replacement": "Inter",
+        "weights": [
+          400,
+          500,
+          600
+        ]
+      },
+      "mono": {
+        "original": "Geist Mono",
+        "replacement": "Geist Mono",
+        "weights": [
+          400
+        ]
+      },
+      "logo": {
+        "original": "图片字标(衬线)",
+        "replacement": "Instrument Serif 400 + 自绘 SVG 图标"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 600",
+        "body": "Noto Sans SC 400/500",
+        "reason": "中性无衬线 SaaS 站,按气质表「中性无衬线、SaaS、科技」行"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "48px",
+        "weight": "600",
+        "lineHeight": "1.05",
+        "letterSpacing": "-0.02em",
+        "family": "Poppins",
+        "mobile": "30px"
+      },
+      "h2": {
+        "size": "36px / 30px / 48px(final CTA)",
+        "weight": "600",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.02em"
+      },
+      "h3": {
+        "size": "14px",
+        "weight": "600",
+        "family": "Inter"
+      },
+      "body": {
+        "size": "14px (hero 15px, leads 18px)",
+        "weight": "400"
+      },
+      "small": {
+        "size": "12px",
+        "weight": "500"
+      },
+      "button": {
+        "size": "12px",
+        "weight": "500"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1152px",
+      "tw": "max-w-6xl",
+      "paddingX": "24px",
+      "sectionPaddingY": "112px"
+    },
+    "radius": {
+      "swatch": "14px",
+      "card": "18px",
+      "button": "8px",
+      "pill": "9999px"
+    },
+    "shadow": {
+      "swatch": "0 12px 40px rgba(0,0,0,.45)"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "h-8 rounded-lg bg-ice px-2.5 text-[12px] font-medium text-[#14171c] hover:bg-ice/80"
+      },
+      "secondary": {
+        "tw": "h-8 rounded-lg border border-line bg-white/5 px-2.5 text-[12px] font-medium text-frost hover:bg-[#e5e5e5]/10"
+      },
+      "raised": {
+        "tw": "h-8 rounded-lg bg-raised px-2.5 text-[12px] font-medium text-frost"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "grain",
+      "css": "SVG feTurbulence fractalNoise data URI, mix-blend overlay, opacity .45",
+      "usedIn": [
+        "hero",
+        "looks",
+        "lab",
+        "ship",
+        "newsletter"
+      ]
+    },
+    {
+      "name": "looks lk-1..13",
+      "css": "radial / conic / repeating-linear gradients; 3 looks use blurred Picsum photos",
+      "usedIn": [
+        "hero",
+        "workbench",
+        "looks"
+      ]
+    },
+    {
+      "name": "canvas-live",
+      "css": "halftone dots over green gradient + drifting radial glow + 4px grid",
+      "usedIn": [
+        "workbench"
+      ]
+    },
+    {
+      "name": "edge-dash",
+      "css": "stroke-dasharray 8 6, dashoffset -14 in .7s linear infinite",
+      "usedIn": [
+        "lab"
+      ]
+    },
+    {
+      "name": "live-bg + orb",
+      "css": "135deg grey gradient + blurred black orbs floating 12s",
+      "usedIn": [
+        "ship"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "画布纯黑 #000,所有颜色只出现在渐变色块、照片和预览里,界面本身只有黑、灰、冰蓝",
+      "evidence": [
+        "hero",
+        "workbench",
+        "looks",
+        "pricing",
+        "footer"
+      ]
+    },
+    {
+      "rule": "面板 / 卡片:1px rgba(235,255,255,.11) 描边 + #111418 底,色块 14px、卡片和编辑器框 18px 圆角",
+      "evidence": [
+        "workbench",
+        "lab nodes",
+        "looks",
+        "pricing"
+      ]
+    },
+    {
+      "name": "buttons",
+      "rule": "按钮一律 32px 高、8px 圆角、12px/500;主按钮冰蓝 #d3e7ff 深字,次按钮 white/5 + 描边,区块头按钮 #22272d",
+      "evidence": [
+        "hero",
+        "section heads",
+        "final cta"
+      ]
+    },
+    {
+      "rule": "区块头统一:12px 大写眉题 + Poppins 600 标题 + 18px 灰色导语,按钮靠右下对齐",
+      "evidence": [
+        "lab",
+        "looks",
+        "ship"
+      ]
+    },
+    {
+      "rule": "滚动揭示统一:opacity 0 → 1、y 24 → 0、blur 8px → 0,0.7s",
+      "evidence": [
+        "scroll-probe 10 组 reveals"
+      ]
+    },
+    {
+      "rule": "说明文字和标签用 Geist Mono 小字(色块标题、代码卡)",
+      "evidence": [
+        "hero",
+        "ship"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "产品卖的是颜色",
+      "decision": "界面去色,只保留黑灰和一种冰蓝",
+      "reason": "让渐变色块成为唯一的视觉焦点",
+      "evidence": "强调色只有 #d3e7ff 按钮",
+      "restraint": true
+    },
+    {
+      "trigger": "卡片需要层次",
+      "decision": "1px 浅描边 + 略亮的 #111418 底,不用阴影",
+      "reason": "黑底上阴影看不见",
+      "evidence": "阴影只出现在首屏色块",
+      "restraint": true
+    },
+    {
+      "trigger": "要展示产品能力",
+      "decision": "直接放编辑器界面、节点图和实时背景,不写功能清单卡",
+      "reason": "让访客看到产出物",
+      "evidence": "全站没有图标 + 小标题的功能格",
+      "restraint": true
+    },
+    {
+      "trigger": "首屏要吸引人",
+      "decision": "整屏可拖动的色块墙 + 左下标题",
+      "reason": "像画廊一样边逛边选",
+      "evidence": "原站 48 张色块,cursor grab,拖动 1:1",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": {
+      "initial": {
+        "opacity": 0,
+        "y": 24,
+        "filter": "blur(8px)"
+      },
+      "transition": {
+        "duration": 0.8,
+        "ease": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "stagger": 0.08,
+      "appliesTo": [
+        "hero"
+      ]
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 24,
+        "filter": "blur(8px)"
+      },
+      "transition": {
+        "duration": 0.7
+      },
+      "once": true,
+      "appliesTo": [
+        "workbench",
+        "lab",
+        "looks",
+        "ship",
+        "pricing",
+        "faq",
+        "newsletter",
+        "final cta"
+      ]
+    },
+    "hover": {
+      "primaryButton": "background → ice 80%, 150ms",
+      "secondaryButton": "background → #e5e5e5 10%, 150ms",
+      "card": "translateY(-2px), 300ms",
+      "swatch": "scale 1.03, .5s cubic-bezier(0,0,.2,1)",
+      "navLink": "color → #e6fcff"
+    },
+    "sticky": [
+      "nav (fixed)",
+      "footer (sticky bottom, revealed under main)"
+    ],
+    "pointer": [
+      {
+        "appliesTo": "hero wall",
+        "kind": "drag-to-pan",
+        "factor": 1,
+        "scrollFactor": 0.35
+      }
+    ],
+    "smoothScroll": {
+      "lib": "lenis",
+      "options": "默认值(探针读到 lenis,未读到参数)"
+    },
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": "hero wall scrolls at 0.35x"
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "fixed h-16, logo + 3 links left, lang switch + 2 small buttons right"
+    },
+    {
+      "role": "hero",
+      "layout": "100vh draggable wall of 48 swatches; bottom row: badge + h1 left, paragraph + 2 buttons right"
+    },
+    {
+      "role": "showcase",
+      "name": "Workbench",
+      "layout": "editor frame 1104×600: icon rail / preset panel / toolbar + canvas / inspector"
+    },
+    {
+      "role": "showcase",
+      "name": "Lab",
+      "layout": "head row + 1000px dotted graph with 4 nodes and 3 dashed animated edges"
+    },
+    {
+      "role": "grid",
+      "name": "Looks",
+      "layout": "head row + 4-column grid of 8 look cards"
+    },
+    {
+      "role": "showcase",
+      "name": "Ship",
+      "layout": "head row + 790px live backdrop box with code card"
+    },
+    {
+      "role": "pricing",
+      "layout": "centered head, monthly / yearly toggle, 2 cards (Free / Pro)"
+    },
+    {
+      "role": "faq",
+      "layout": "320px heading column + always-open list of 7 Q&As"
+    },
+    {
+      "role": "cta",
+      "name": "Newsletter",
+      "layout": "830px blurred photo box, centered email form at the bottom"
+    },
+    {
+      "role": "cta",
+      "name": "Final CTA",
+      "layout": "centered 48px h2, paragraph, 2 buttons"
+    },
+    {
+      "role": "footer",
+      "layout": "sticky reveal footer on blurred photo: brand + email form left, 3 link columns right, bottom bar"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero-swatch-photo-1",
+      "kind": "image",
+      "url": "https://picsum.photos/id/177/600/600",
+      "credit": "Danka & Peter — https://unsplash.com/photos/tvicgTdh7Fg"
+    },
+    {
+      "slot": "look-moss / hero-scan",
+      "kind": "image",
+      "url": "https://picsum.photos/id/11/600/450",
+      "credit": "Paul Jarvis — https://unsplash.com/photos/Cm7oKel-X2Q"
+    },
+    {
+      "slot": "look-lily",
+      "kind": "image",
+      "url": "https://picsum.photos/id/306/600/450",
+      "credit": "Schicka — https://unsplash.com/photos/6T7kfc3VitU"
+    },
+    {
+      "slot": "look-petal / hero-petal",
+      "kind": "image",
+      "url": "https://picsum.photos/id/152/600/450",
+      "credit": "Steven Spassov — https://unsplash.com/photos/tVIqMgGlAG0"
+    },
+    {
+      "slot": "newsletter + footer bg",
+      "kind": "image",
+      "url": "https://picsum.photos/id/28/1600/1200",
+      "credit": "Jerry Adney — https://unsplash.com/photos/_WiFMBRT7Aw"
+    },
+    {
+      "slot": "editor recording (原站 webm 视频)",
+      "kind": "video",
+      "replacement": "HTML/CSS editor mock-up, no video"
+    }
+  ],
+  "responsive": {
+    "nav": "links + Sign in hide below md, menu button + dropdown",
+    "grids": "looks 4 → 2 below lg; pricing / FAQ 1 column below md",
+    "h1": "48px → 30px",
+    "graph": "scaled 0.33 in 340px band",
+    "footer": "not sticky below md"
+  },
+  "substitutions": [
+    {
+      "what": "brand",
+      "original": "原站品牌与图片字标",
+      "replacement": "Veilcast + 自绘 SVG 图标 + Instrument Serif 字标"
+    },
+    {
+      "what": "editor video",
+      "original": "webm 编辑器录屏",
+      "replacement": "HTML/CSS 编辑器界面"
+    },
+    {
+      "what": "swatch renders",
+      "original": "WebGL 渲染图片",
+      "replacement": "CSS 渐变 + SVG 颗粒,3 张模糊照片"
+    }
+  ]
+}
