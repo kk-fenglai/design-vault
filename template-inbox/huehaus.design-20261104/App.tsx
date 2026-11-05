@@ -24,8 +24,7 @@ html[lang="zh-CN"] .font-pixel { font-family: "ZCOOL QingKe HuangYou", serif; li
 html[lang="zh-CN"] .zh-tight { line-height: 1.3; }
 
 .glyph svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
-.stage { visibility: hidden; }
-.stage.on { visibility: visible; }
+.stage-b, .stage-c { transform: translate3d(0, 100%, 0); visibility: hidden; will-change: transform; }
 .stage-c .kern { transform: translateX(var(--kx, 60%)); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .stage-c.on .kern { --kx: 0%; }
 .stage-b .spark-box { transform: scale(.92); opacity: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease-out; }
@@ -34,9 +33,9 @@ html[lang="zh-CN"] .zh-tight { line-height: 1.3; }
 .dot-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3C/svg%3E"); }
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; height: 176px; border-radius: 88px; padding: 0 64px; font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 500; font-size: 72px; letter-spacing: -2.2px; white-space: nowrap; rotate: var(--r); animation: pill-drop 1.1s cubic-bezier(.3,1.4,.5,1) both, pill-bob 6s ease-in-out 1.2s infinite alternate; }
 @keyframes pill-drop { from { opacity: 0; translate: 0 -420px; rotate: calc(var(--r) - 25deg); } to { opacity: 1; translate: 0 0; rotate: var(--r); } }
-@keyframes pill-bob { from { translate: 0 0; } to { translate: 0 -14px; } }
+@keyframes pill-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 .twinkle { animation: twinkle 2.4s steps(3, end) infinite alternate; }
-@keyframes twinkle { from { opacity: var(--o, .4); } to { opacity: calc(var(--o, .4) * .35); } }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .35; } }
 .marquee { animation: marquee 30s linear infinite; }
 .marquee.rev { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -325,10 +324,10 @@ function Intro({ stage, tick }: { stage: "a" | "b" | "c"; tick: number }) {
         </div>
 
         {/* stage B */}
-        <div className={`stage stage-b absolute inset-0 bg-cream ${stage === "b" ? "on" : ""}`}>
+        <div className={`stage stage-b absolute inset-0 bg-cream ${stage !== "a" ? "on" : ""}`}>
           <div className="absolute inset-0">
             {twinkles.map((s, i) => (
-              <Sq key={i} className="twinkle" style={{ left: `${(s.x * 100) / 24}%`, top: s.y * 60, width: "4.17vw", height: "4.17vw", maxWidth: 60, maxHeight: 60, background: "#fbb833", opacity: s.o, animationDelay: `${s.d}s`, ["--o" as string]: s.o } as CSSProperties} />
+              <Sq key={i} className="twinkle" style={{ left: `${(s.x * 100) / 24}%`, top: s.y * 60, width: "4.17vw", height: "4.17vw", maxWidth: 60, maxHeight: 60, background: `rgba(251,184,51,${s.o})`, animationDelay: `${s.d}s` } as CSSProperties} />
             ))}
           </div>
           <div role="img" aria-label="Pop" className="absolute left-[14px] top-[14px] flex w-[593px] gap-[20px] max-md:top-[64px] max-md:w-[220px] max-md:gap-[6px]">
@@ -495,7 +494,7 @@ function Services() {
         />
         <div className="relative mt-[76px] h-[50vw]">
           {mosaic.map((m, i) => (
-            <Sq key={i} className={m.tw ? "twinkle" : undefined} style={{ left: `${(m.c * 100) / 12}%`, top: `${(m.r * 100) / 6}%`, width: `${100 / 12 + 0.05}%`, height: `${100 / 6 + 0.1}%`, background: "#0443b5", opacity: m.o, ["--o" as string]: m.o } as CSSProperties} />
+            <Sq key={i} className={m.tw ? "twinkle" : undefined} style={{ left: `${(m.c * 100) / 12}%`, top: `${(m.r * 100) / 6}%`, width: `${100 / 12 + 0.05}%`, height: `${100 / 6 + 0.1}%`, ...(m.tw ? { background: `rgba(4,67,181,${m.o})` } : { background: "#0443b5", opacity: m.o }) } as CSSProperties} />
           ))}
         </div>
       </div>
@@ -704,7 +703,12 @@ export default function App() {
       const track0 = document.querySelector<HTMLElement>("[data-track0]");
       if (track0) {
         const f = (y - track0.offsetTop) / (track0.offsetHeight - vh);
-        setStage(f < 0.555 ? "a" : f < 0.848 ? "b" : "c");
+        // B slides in over 35–60 % of the pinned track, C over 68–93 %; positions are written straight to the DOM so React only re-renders when a stage flips
+        const pb = clamp((f - 0.35) / 0.25, 0, 1), pc = clamp((f - 0.68) / 0.25, 0, 1);
+        const [a, b, c] = ["a", "b", "c"].map((k) => track0.querySelector<HTMLElement>(`.stage-${k}`));
+        ([[b, pb], [c, pc]] as const).forEach(([el, p]) => { if (el) { el.style.transform = `translate3d(0,${((1 - p) * 100).toFixed(2)}%,0)`; el.style.visibility = p > 0 ? "visible" : "hidden"; } });
+        if (a) a.style.visibility = pb < 1 ? "visible" : "hidden";
+        setStage(pc > 0.6 ? "c" : pb > 0.6 ? "b" : "a");
       }
       const works = document.querySelector<HTMLElement>("[data-works]");
       if (works) {

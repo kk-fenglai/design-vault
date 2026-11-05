@@ -46,10 +46,9 @@ The "pixel glyph" CSS (letters drawn as 5×5 SVG grids, see section 4):
 .glyph svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
 ```
 
-The "intro stages" CSS (three stages stacked inside the pinned intro; only the one with `.on` is visible):
+The "intro stages" CSS (three stages stacked inside the pinned intro; B and C start below the scene and are slid up by the scroll handler, `.on` only triggers their inner entrance):
 ```css
-.stage { visibility: hidden; }
-.stage.on { visibility: visible; }
+.stage-b, .stage-c { transform: translate3d(0, 100%, 0); visibility: hidden; will-change: transform; }
 .stage-c .kern { transform: translateX(var(--kx, 60%)); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .stage-c.on .kern { --kx: 0%; }
 .stage-b .spark-box { transform: scale(.92); opacity: 0; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease-out; }
@@ -62,13 +61,13 @@ The "hero stage" CSS (box and labels sit right above the wordmark, whose letters
 .dot-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3C/svg%3E"); }
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; height: 176px; border-radius: 88px; padding: 0 64px; font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 500; font-size: 72px; letter-spacing: -2.2px; white-space: nowrap; rotate: var(--r); animation: pill-drop 1.1s cubic-bezier(.3,1.4,.5,1) both, pill-bob 6s ease-in-out 1.2s infinite alternate; }
 @keyframes pill-drop { from { opacity: 0; translate: 0 -420px; rotate: calc(var(--r) - 25deg); } to { opacity: 1; translate: 0 0; rotate: var(--r); } }
-@keyframes pill-bob { from { translate: 0 0; } to { translate: 0 -14px; } }
+@keyframes pill-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 ```
 
 The "twinkle", "marquee", "cut corner" and "cursor" CSS:
 ```css
 .twinkle { animation: twinkle 2.4s steps(3, end) infinite alternate; }
-@keyframes twinkle { from { opacity: var(--o, .4); } to { opacity: calc(var(--o, .4) * .35); } }
+@keyframes twinkle { from { opacity: 1; } to { opacity: .35; } }
 .marquee { animation: marquee 30s linear infinite; }
 .marquee.rev { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -119,7 +118,7 @@ Pixel squares helper: every decorative square is `<span aria-hidden style={{ pos
 
 6. Scene 0 · Intro (`<section id="intro">`, pinned):
 - Track: `relative h-[2610px] max-md:h-[2200px]`; inside it one `sticky top-0 h-screen overflow-hidden bg-cream` scene holding three absolutely positioned stages `stage absolute inset-0` (`stage-a`, `stage-b`, `stage-c`).
-- Animation: on scroll compute `f = (scrollY − track.offsetTop) / (track.offsetHeight − innerHeight)`; stage A gets `on` when `f < 0.555`, stage B when `f < 0.848`, otherwise stage C. Pills enter with `.pill` (section 2) and delays given below; stage B box scales in (`.spark-box`), stage C letters slide in (`.kern`). Hover: none.
+- Animation: on scroll compute `f = (scrollY − track.offsetTop) / (track.offsetHeight − innerHeight)`; stage B slides up over stage A as `pb = clamp((f − 0.35) / 0.25, 0, 1)` and stage C over stage B as `pc = clamp((f − 0.68) / 0.25, 0, 1)`: set `transform: translate3d(0, (1 − p) × 100%, 0)` and `visibility: visible` once p > 0 (hide stage A once pb = 1), so each stage follows the wheel continuously like the rest of the page instead of popping in; B gets `on` when pb > 0.6, C when pc > 0.6 (B keeps `on` while C covers it). In React write these transforms straight to the DOM and only keep the current stage in state. Pills enter with `.pill` (section 2) and delays given below; stage B box scales in (`.spark-box`), stage C letters slide in (`.kern`). Hover: none.
 - Stage A (hero):
   - Stage box: `dot-grid hero-box absolute left-[14px] right-[14px] top-[14px] overflow-hidden bg-stone max-md:bottom-[150px]`.
   - Bars: 15 absolutely positioned bars standing on the box bottom, from `[left%, width%, height%, green?]`: `[0,7,58,1] [7,6,28,0] [13,8,66,1] [21,6,38,0] [27,7,52,1] [34,6,30,0] [40,8,47,1] [48,6,26,0] [54,7,40,1] [61,6,56,0] [67,8,34,1] [75,6,50,0] [81,7,64,1] [88,6,27,0] [94,6,55,1]`; colour `#13a37f` when the flag is 1, `#000000` when 0; slanted top `clip-path: polygon(0 A%, 100% B%, 100% 100%, 0 100%)` with A = 18, B = 0 for even indexes and A = 0, B = 18 for odd indexes.
@@ -129,7 +128,7 @@ Pixel squares helper: every decorative square is `<span aria-hidden style={{ pos
   - Labels row: `hero-labels absolute left-[14px] right-[14px] flex justify-between font-mono text-[14px] uppercase leading-[18.2px] tracking-[-0.28px] text-blue max-md:bottom-[66px] max-md:flex-wrap max-md:gap-x-4 max-md:text-[11px]` with four `<p>`: "Independent brand & web studio", "Kestrelmouth, Northland", "Port Orla" (`max-md:hidden`), "Booking spring 2027".
   - Wordmark: `<div role="img" aria-label="Popkern" className="absolute bottom-[17px] left-[14px] right-[14px] flex gap-[20px] text-blue max-md:gap-[6px]">` with seven `glyph flex-1` letters P O P K E R N.
 - Stage B (`bg-cream`):
-  - 46 twinkling squares: seeded random `seed = (seed × 9301 + 49297) % 233280`, value `seed / 233280`, seed starts at 11; per square x = ⌊r·24⌋, y = ⌊r·15⌋, opacity = 0.18 + r·0.7, delay = r·2 s; style `left: x×100/24 %; top: y×60px; width/height: 4.17vw; max 60px; background #fbb833`, class `twinkle`, `--o` = opacity.
+  - 46 twinkling squares: seeded random `seed = (seed × 9301 + 49297) % 233280`, value `seed / 233280`, seed starts at 11; per square x = ⌊r·24⌋, y = ⌊r·15⌋, opacity = 0.18 + r·0.7, delay = r·2 s; style `left: x×100/24 %; top: y×60px; width/height: 4.17vw; max 60px; background rgba(251,184,51,<opacity>)` (the opacity goes into the colour alpha, not the opacity property, so the twinkle keyframes stay static and run on the GPU), class `twinkle`.
   - "POP": `role="img" aria-label="Pop"`, `absolute left-[14px] top-[14px] max-md:top-[64px] flex w-[593px] gap-[20px] max-md:w-[220px] max-md:gap-[6px]` with three `glyph flex-1` letters P O P; letter i takes `["text-blue","text-sun","text-ruby"][(i + tick) % 3]`.
   - Box: `spark-box absolute left-1/2 top-1/2 -ml-[366px] -mt-[170px] flex h-[340px] w-[732px] flex-col items-center justify-center gap-4 bg-sun px-12 text-center max-md:-ml-[calc(50vw-16px)] max-md:h-auto max-md:w-[calc(100vw-32px)] max-md:px-5 max-md:py-10` containing label "Pop — the spark" (`bg-ink px-1.5 font-mono text-[20px] uppercase leading-[26px] tracking-[-0.4px] text-sun max-md:text-[14px]`) and "We begin with the feeling your brand has to spark: Trust. Want. Hurry. Belief." (`zh-tight max-w-[520px] text-[24px] font-medium leading-[31.2px] tracking-[-0.24px] text-ink max-md:text-[18px] max-md:leading-[23.4px]`).
 - Stage C (`bg-blue`):
@@ -150,7 +149,7 @@ Pixel squares helper: every decorative square is `<span aria-hidden style={{ pos
 - Website card (on blue, `text-cream`): label "Services 01"; right label "Your always-on shopfront"; h1 "Website"; paragraph "No-code sites built to grow with your business, giving you a fast, flexible home online without the engineering overhead."; cells: `AppWindow` · "01" "Services" · "Design & build on a no-code stack" (`max-w-[360px]`); `Hourglass` · "02" "Timeline" · "4 – 7 week turnaround"; `Tag` · "03" "From 3.6K" · "See pricing" (this `<a>` has `id="pricing"`).
 - Pixel stair (up): `relative mt-[76px] h-[12.5vw]`, same cell rules, cream squares, rows `STAIR_UP = [[3,19], [0,1,4,5,8,9,10,11,13,14,15,17,18,19,23], [0,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23]]`.
 - Then `<div className="bg-cream pt-[76px]">` holding the Branding card (on cream, `text-blue`): label "Services 02"; right label "Your visual voice"; h1 "Branding"; paragraph "A first impression that matches the quality of what you sell and the size of what you are aiming for."; cells: first cell `overflow-hidden py-4` (no side padding) with `PenTool`, label row `px-4` "01" "Services", and at `mt-auto space-y-1` two marquee rows (body classes) `flex w-max marquee` and `flex w-max marquee rev`; each row holds the same group twice (second copy `aria-hidden`), a group is `flex shrink-0 gap-3 pr-3` with items separated by "▪": row 1 "Brand Strategy", "Visual Identity", "Naming"; row 2 "Positioning", "Copywriting", "Art Direction"; second cell `Hourglass` · "02" "Timeline" · "5 week turnaround"; third cell `Tag` · "03" "From 2.4K" · "See pricing".
-- Mosaic: `relative mt-[76px] h-[50vw]`, 12 × 6 tiles. Seed 7 with the generator from section 6; for row r (0–5) and column c: `t = r()`, `p = (r + 0.5) / 6`; draw a tile only when `t < p × 1.15 − 0.1`: `background #0443b5; opacity: t < p × 0.7 ? 1 : 0.35 + r() × 0.6` (two decimals), `left: c×100/12 %; top: r×100/6 %; width (100/12 + 0.05)%; height (100/6 + 0.1)%`. For rows 0–3, if `r() < 0.3` the tile also gets `twinkle` with `--o` = its opacity.
+- Mosaic: `relative mt-[76px] h-[50vw]`, 12 × 6 tiles. Seed 7 with the generator from section 6; for row r (0–5) and column c: `t = r()`, `p = (r + 0.5) / 6`; draw a tile only when `t < p × 1.15 − 0.1`: `background #0443b5; opacity: t < p × 0.7 ? 1 : 0.35 + r() × 0.6` (two decimals), `left: c×100/12 %; top: r×100/6 %; width (100/12 + 0.05)%; height (100/6 + 0.1)%`. For rows 0–3, if `r() < 0.3` the tile also gets `twinkle`; for those tiles put the opacity into the colour instead (`background rgba(4,67,181,<opacity>)`, no opacity property).
 
 9. Scene 1 · Work (`<section id="work" className="relative">`, pinned, contains scene 2):
 - Panel: `sticky top-[calc(100vh-5236px)] h-[5236px] overflow-hidden bg-ink max-md:top-[calc(100vh-2648px)] max-md:h-[2648px]` (it scrolls normally, then its bottom pins to the viewport while the strips in section 10 slide over it).

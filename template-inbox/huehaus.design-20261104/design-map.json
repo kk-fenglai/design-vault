@@ -48,7 +48,7 @@
   "motion": {
     "enter": { "pills": "drop from -420px with rotation -25deg → set angle, 1.1s cubic-bezier(.3,1.4,.5,1), stagger 0.15s, then bob 14px 6s alternate" },
     "pinnedScenes": [
-      { "index": 0, "track": "2610px", "content": "sticky 100vh intro with three stages switched by scroll fraction: hero < 0.555, POP stage < 0.848, KERN stage after" },
+      { "index": 0, "track": "2610px", "content": "sticky 100vh intro with three stages; POP stage slides up over the hero during scroll fraction 0.35–0.6, KERN stage over POP during 0.68–0.93" },
       { "index": 1, "track": "8476px (5236 tall sticky panel with top calc(100vh - 5236px) + 3240 strip track)", "content": "black work wall, 4 project cards, parallax images (-0.12), title words slide 214px" },
       { "index": 2, "track": "3240px", "content": "four 810px colour strips, first three sticky at top 0 / 40 / 80" },
       { "index": 3, "track": "1800px", "content": "sticky cream closing headline with word-by-word reveal, blue 'Say hello' panel scrolls over it" }

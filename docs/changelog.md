@@ -1,5 +1,26 @@
 # 更改记录
 
+## 2026-11-05 · 上传并发布 Popkern 像素方块钉屏设计工作室官网(huehaus.design)
+
+- 用户要求「到网站上帮我上传」:在用户 Chrome 里走后台 /admin/upload(站长已登录),HTML 文件 preview.html、封面 cover.webp、类型行业整站、分类作品集,中英文标题 / 标签 / 简介按 meta.json 填,提示词和源码从 prompt.md / App.tsx 读入,直接 Publish(会发 Discord 通知)
+- 线上 id `c66a5b62ceba`,https://design-vault-chi.vercel.app/t/c66a5b62ceba
+- 上传前:重新采集原站和预览打分,compare.js --pinned 100 / 100(量化达标,没用 --map;原站钉屏探针第一次没等完整加载,漏了 8476px 那一幕只得 83,改前版本同样 83,等完整加载后两版都是 100);i18n-check 全部通过;自定义光标按用户要求保留
+- meta.json 简介里「往下滚会切换成…」改成「…依次从下方滑上来盖住它」(中英两版),status 改 published;README 加了上传记录
+- 验证(不登录):详情页、封面、预览都是 200,线上预览已包含上滑和动画修复的代码,`GET /api/items` 查到 status=published
+
+## 2026-11-05 · Popkern(huehaus.design)开场三屏改成跟随滚轮上滑
+
+- 用户觉得第一屏 → 第二屏、第二屏 → 第三屏的下滑效果和后面不一样:原来钉屏里三个画面在比例 0.555 / 0.848 处用 `visibility` 瞬间切换,页面不动、画面突然换;后面的区块是内容跟着滚轮连续移动
+- 改成连续上滑:第二屏在钉屏比例 0.35–0.6 之间从底部滑上来盖住第一屏,第三屏在 0.68–0.93 之间盖住第二屏,位移和滚轮一一对应(Lenis 缓动照旧);钉屏结束后三屏一起正常滚走。黄色框缩放入场、KERN 滑入仍在画面滑到六成时触发。轨道高度不变。App.tsx 直接写 DOM 位移,只在跨阶段时更新 state,避免每帧重渲染
+- prompt.md(stage CSS + 第 6 节动画说明)、README、design-map.json 同步改
+- 验证:桌面 1440×900 和手机 390×844 逐点滚动,第二、三屏的 top 从 900 / 844 连续变到 0,钉屏结束后一起上移;过渡中截图正常;无脚本错误;App.tsx 类型检查只有临时目录缺依赖的 3 条(改前同样有)。严格分是按旧的瞬间切换测的,上传前需要重跑 compare.js --pinned。还没上传
+
+## 2026-11-05 · Popkern(huehaus.design)修复下滑卡顿
+
+- 用户反馈预览下滑不流畅。用 Chrome 动画追踪查到两个原因:① 首屏 6 个彩色胶囊同时挂 pill-drop 和 pill-bob,两者都改 `translate`,浏览器判定冲突(compositeFailed=64),12 个动画都在主线程每帧重算;② 52 个闪烁像素的 twinkle 关键帧用 `calc(var(--o) …)`,每次样式重算更贵。页面滚动走 Lenis(也在主线程),两边抢时间就掉帧
+- 修改(preview.html、App.tsx、prompt.md 同步):pill-bob 改用 `transform: translateY`;twinkle 关键帧改成固定的 1 → .35,各像素的基础透明度改写进背景色 alpha(黄 `rgba(251,184,51,o)`、马赛克蓝 `rgba(4,67,181,o)`),去掉 `--o`
+- 验证:追踪里 compositeFailed=64 全部消失;4 倍 CPU 降速滚动测试中卡顿帧大多明显减少(本机同时有别的任务在跑,数据有波动);冻结动画逐屏对比截图,除胶囊浮动方向 1–2px 的差别和照片视差的亚像素差外完全一致。合并滚动事件到 rAF、pill-drop 改 backwards 两个方案测不出效果,没采用。还没上传
+
 ## 2026-11-04 · 上传并发布 Rooms of Rouge 粉与酒红室内设计工作室官网(houseofhoney.com)
 
 - 线上条目 id `3928a87d0697`,状态已发布,分类房地产;公开详情页 https://design-vault-chi.vercel.app/t/3928a87d0697 不登录返回 200;中英文标题、简介、标签(各 6 个)和封面都已核对
