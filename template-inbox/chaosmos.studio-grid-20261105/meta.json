@@ -1,0 +1,26 @@
+{
+  "title": "Tumbolo · Dot-Title Game Showcase",
+  "titleZh": "Tumbolo · 点阵标题游戏展示",
+  "scope": "section",
+  "category": "产品/作品网格",
+  "tags": [
+    "Product showcase",
+    "Phone mockups",
+    "Fanned cards",
+    "Dot particles",
+    "Pill buttons",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "产品展示",
+    "手机界面",
+    "扇形卡片",
+    "点阵粒子",
+    "胶囊按钮",
+    "中英双语"
+  ],
+  "description": "One-screen game showcase: a dot-particle game title that flies in and re-forms when you switch between three games, a decoding blurb, a black pill CTA with two outline pills, and a fan of three code-drawn phone screens with mouse parallax and hover lift. EN / 中文 switch.",
+  "descriptionZh": "一屏高的游戏展示：左边是彩色粒子拼成的游戏名，切换三款游戏时粒子散开再重新组字；一段逐字解码的介绍、黑色胶囊主按钮和两个描边胶囊按钮；右边三张用代码画的手机界面卡呈扇形叠放，随鼠标视差移动，悬停上浮。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

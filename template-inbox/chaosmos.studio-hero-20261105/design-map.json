@@ -1,0 +1,275 @@
+{
+  "source": {
+    "url": "see README source line",
+    "capturedAt": "2026-11-05",
+    "scope": "section",
+    "sectionIndex": 0
+  },
+  "meta": {
+    "title": "Tumbolo · Dot Wordmark Hero",
+    "category": "Hero 首屏",
+    "tags": [
+      "Hero",
+      "Dot matrix",
+      "Particles",
+      "Mouse swirl",
+      "Text decode",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Full-screen hero on #fbfbfd: a 240px lowercase wordmark built from hundreds of five-colour dots that assemble on load and curl away from the mouse, plus a grey tagline that decodes letter by letter.",
+    "scope": "section",
+    "language": "en",
+    "brand": "Tumbolo"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#fbfbfd",
+      "ink": "#1d1d1f",
+      "muted": "#6e6e73",
+      "line": "rgba(29,29,31,0.2)",
+      "night": "#0b0c14",
+      "sun": "#ffd23f",
+      "coal": "#141414",
+      "dots": [
+        "#ff6b6b",
+        "#22b5a6",
+        "#ffb020",
+        "#7b6cf6",
+        "#6ec8ff"
+      ]
+    },
+    "fonts": {
+      "sans": {
+        "original": "Geist Variable (self-hosted)",
+        "replacement": "Geist",
+        "reason": "Geist is on Google Fonts, same family",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      },
+      "display": {
+        "original": "Bricolage Grotesque Variable (self-hosted)",
+        "replacement": "Bricolage Grotesque",
+        "reason": "on Google Fonts, same family"
+      },
+      "zh": {
+        "title": "Noto Sans SC 700-900 (footer email / wordmark fallback); ZCOOL KuaiLe for the phone-card headlines",
+        "body": "Noto Sans SC",
+        "reason": "bold, playful game-studio display type -> 粗体展示 / 玩趣圆润 rows; brand words stay English"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "240px",
+        "weight": "700",
+        "lineHeight": "1",
+        "letterSpacing": "-0.035em",
+        "tw": "text-[18vw] md:text-[min(16.667vw,240px)] font-bold leading-none tracking-[-0.035em]"
+      },
+      "h2": {
+        "size": "122.4px",
+        "weight": "700",
+        "lineHeight": "1",
+        "letterSpacing": "-0.035em",
+        "tw": "text-[18vw] md:text-[122.4px]"
+      },
+      "body": {
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "1.55"
+      },
+      "heroTagline": {
+        "size": "21.6px",
+        "weight": "400"
+      },
+      "footerTagline": {
+        "size": "18.4px",
+        "weight": "600"
+      },
+      "small": {
+        "size": "13.12px",
+        "weight": "500"
+      },
+      "button": {
+        "size": "15.2px",
+        "weight": "550"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1152px",
+      "paddingX": "40px",
+      "sectionHeight": "100vh"
+    },
+    "radius": {
+      "button": "9999px",
+      "phoneCard": "26.1px",
+      "tooltip": "14px",
+      "marble": "50%"
+    },
+    "shadow": {
+      "phoneCard": "0 2px 6px rgba(29,29,31,.04), 0 24px 60px rgba(29,29,31,.1)"
+    },
+    "buttons": {
+      "solid": {
+        "tw": "h-12 rounded-full border border-ink bg-ink px-[19.2px] text-[15.2px] font-[550] text-page hover:border-current"
+      },
+      "outline": {
+        "tw": "h-12 rounded-full border border-line px-[19.2px] text-[15.2px] font-[550] text-ink hover:border-current"
+      }
+    }
+  },
+  "patterns": [
+    {
+      "rule": "Display words are made of coloured dots (5-colour palette) drawn on canvas over transparent real text",
+      "evidence": [
+        "hero",
+        "grid"
+      ]
+    },
+    {
+      "rule": "Body lines decode left to right with 2-3 coloured noise glyphs running ahead",
+      "evidence": [
+        "hero",
+        "grid",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Every button is a 48px full pill; one solid #1d1d1f, the rest 1px rgba(29,29,31,.2) outline; hover only swaps border to currentColor",
+      "evidence": [
+        "grid"
+      ]
+    },
+    {
+      "rule": "Marbles = radial-gradient spheres with a white highlight at 34%/30%, in coral / teal / amber / violet",
+      "evidence": [
+        "grid",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Each block is one full viewport tall on a flat surface (#fbfbfd or #ffd23f)",
+      "evidence": [
+        "hero",
+        "grid",
+        "footer"
+      ]
+    },
+    {
+      "rule": "Motion uses overshoot cubic-bezier(.34,1.4,.64,1) for rises and springs for particles",
+      "evidence": [
+        "grid",
+        "footer"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Hero needs a focal point",
+      "decision": "only the dot wordmark + one grey line",
+      "reason": "the dots carry all the colour",
+      "evidence": "hero has 0 buttons, 0 images",
+      "restraint": true
+    },
+    {
+      "trigger": "Depth for cards",
+      "decision": "a single soft two-layer shadow on phone cards only",
+      "reason": "everything else stays flat",
+      "evidence": "1 shadow token sitewide",
+      "restraint": true
+    },
+    {
+      "trigger": "Colour",
+      "decision": "neutral surfaces, the 5 toy colours only in dots / marbles / card art",
+      "reason": "playfulness stays in objects, not chrome",
+      "evidence": "text colours are only #1d1d1f / #6e6e73 / #141414",
+      "restraint": true
+    },
+    {
+      "trigger": "Footer energy",
+      "decision": "physics marbles you can throw",
+      "reason": "a toy as the sign-off",
+      "evidence": "canvas.balls in footer",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "dots": "sample text on grid step = fontSize*0.0362, radius step*0.4, spring vx=(vx+(home-x)*0.045)*0.84, mouse swirl R=120",
+    "decode": "900ms left-to-right, 3 noise glyphs, refresh 40ms",
+    "scrollReveal": {
+      "copy": "translateY(30px)->0",
+      "cards": "translateY(156.6px)->0",
+      "transition": "transform .6s cubic-bezier(.34,1.4,.64,1), opacity .3s ease-out"
+    },
+    "hover": {
+      "card": "translateY(-4%) scale(1.04) .45s cubic-bezier(0,0,.2,1)",
+      "buttons": "border-color -> currentColor .2s"
+    },
+    "pointer": [
+      {
+        "appliesTo": "phone fan",
+        "kind": "parallax-opposite",
+        "factors": [
+          -0.0041,
+          -0.0068,
+          -0.0092,
+          -0.0146,
+          0.0123
+        ],
+        "ease": "lerp 0.1"
+      }
+    ],
+    "smoothScroll": {
+      "lib": "lenis",
+      "note": "page-level on the original; not part of these single-block templates"
+    },
+    "footer": "marbles fall in when footer enters view, pile up, drag & throw"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "layout": "flex column, centred both ways, gap 24px",
+      "height": "100vh",
+      "elements": [
+        {
+          "kind": "h1",
+          "copy": "tumbolo",
+          "note": "transparent; dots on canvas"
+        },
+        {
+          "kind": "p",
+          "copy": "Small, thoughtful games."
+        }
+      ],
+      "motion": {
+        "enter": "dots assemble + decode",
+        "scrollReveal": "none",
+        "hover": "none",
+        "pointer": "dot swirl"
+      },
+      "name": "hero"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "brand",
+      "original": "studio wordmark",
+      "replacement": "Tumbolo (fictional)"
+    },
+    {
+      "what": "games",
+      "replacement": "Rollwell / Knotline / Glimmer (fictional)"
+    },
+    {
+      "what": "phone screenshots",
+      "replacement": "SVG card art generated in code"
+    },
+    {
+      "what": "store button logo",
+      "replacement": "lucide Smartphone + 'Get the app'"
+    },
+    {
+      "what": "social icons",
+      "replacement": "generic lucide icons (Camera, Clapperboard, AtSign, Rss, MessageCircle)"
+    }
+  ],
+  "assets": []
+}

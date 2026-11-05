@@ -815,7 +815,8 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "37ae08bfd811",
     "warns": [],
     "substitutions": [],
     "notes": "brand Ohmfield; 详见 README 验收记录"
@@ -845,7 +846,8 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "00f6606fc359",
     "warns": [],
     "substitutions": [],
     "notes": "brand Ohmfield; 详见 README 验收记录"
@@ -875,9 +877,100 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "7d0020a9821e",
     "warns": [],
     "substitutions": [],
     "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "Hero 首屏",
+    "sectionIndex": 0,
+    "dir": "template-inbox/chaosmos.studio-hero-20261105",
+    "title": "Tumbolo · Dot Wordmark Hero",
+    "titleZh": "Tumbolo · 彩色点阵字标首屏",
+    "taste": {
+      "total": 91,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "彩色点阵粒子字标"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "产品/作品网格",
+    "sectionIndex": 1,
+    "dir": "template-inbox/chaosmos.studio-grid-20261105",
+    "title": "Tumbolo · Dot-Title Game Showcase",
+    "titleZh": "Tumbolo · 点阵标题游戏展示",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "扇形三张手机卡 + 粒子乱码文字"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "页脚",
+    "sectionIndex": 12,
+    "dir": "template-inbox/chaosmos.studio-footer-20261105",
+    "title": "Tumbolo · Marble Toybox Footer",
+    "titleZh": "Tumbolo · 弹珠玩具箱页脚",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "黄底 + 彩球 o 字标 + 漂浮气泡 + 在线人数"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录"
   }
 ]

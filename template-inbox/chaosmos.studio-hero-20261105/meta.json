@@ -1,0 +1,26 @@
+{
+  "title": "Tumbolo · Dot Wordmark Hero",
+  "titleZh": "Tumbolo · 彩色点阵字标首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": [
+    "Hero",
+    "Dot matrix",
+    "Particles",
+    "Mouse swirl",
+    "Text decode",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "首屏",
+    "点阵",
+    "粒子",
+    "鼠标漩涡",
+    "文字解码",
+    "中英双语"
+  ],
+  "description": "Full-screen hero on an off-white page: a 240px lowercase wordmark built from hundreds of five-colour dots that assemble on load and curl away from the mouse, with a small grey tagline that decodes letter by letter. EN / 中文 switch.",
+  "descriptionZh": "近白底的一屏 Hero：240px 的小写字标由几百颗五色圆点拼成，加载时聚合成字，鼠标划过会卷起漩涡再弹回；下方一行灰色标语逐字解码出现。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

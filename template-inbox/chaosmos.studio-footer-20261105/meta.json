@@ -1,0 +1,26 @@
+{
+  "title": "Tumbolo · Marble Toybox Footer",
+  "titleZh": "Tumbolo · 弹珠玩具箱页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": [
+    "Footer",
+    "Yellow",
+    "Physics",
+    "Draggable marbles",
+    "Big wordmark",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "页脚",
+    "亮黄色",
+    "物理效果",
+    "可拖动弹珠",
+    "超大字标",
+    "中英双语"
+  ],
+  "description": "Bright yellow full-screen footer: a 200px black wordmark whose two o's are coral and teal marbles, a decoding tagline, a big email link with round icon links, fine-print links, a live player count with a tooltip, and marbles and rings that fall in, pile up and can be dragged and thrown. EN / 中文 switch.",
+  "descriptionZh": "亮黄色的一屏页脚：200px 黑色粗体字标里的两个 o 换成珊瑚红和青绿弹珠；逐字解码的标语、大号联系邮箱和一排圆形图标链接、小号链接和版权行、带提示框的在线人数；底部一堆弹珠和圆环落下堆积，可以拖起来扔。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

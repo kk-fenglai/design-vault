@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbolo · Dot-Title Game Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Bricolage+Grotesque:wght@700;800&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #fbfbfd; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .card-title { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; line-height: 1.3; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgba(29, 29, 31, 0.2); border-radius: 999px; background: #fbfbfd; }
+  .lang-switch button { height: 26px; min-width: 44px; padding: 0 10px; border-radius: 999px; font: 500 12.5px/26px "Geist", "Noto Sans SC", sans-serif; color: #6e6e73; transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .lang-switch button:hover { color: #1d1d1f; }
+  .lang-switch button[aria-pressed="true"] { background: #1d1d1f; color: #fbfbfd; }
+  .decode-noise { color: #ff6b6b; }
+  html[lang="zh-CN"] .acc { margin: 0; }
+  .rise { opacity: 0; transform: translateY(30px); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease-out; }
+  .rise-card { opacity: 0; transform: translateY(156.6px); transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.3s ease-out; }
+  .in .rise, .in .rise-card { opacity: 1; transform: none; }
+  .lift { transition: transform 0.45s cubic-bezier(0, 0, 0.2, 1); }
+  .lift:hover { transform: translateY(-4%) scale(1.04); }
+  .marble { background-image: radial-gradient(circle at 34% 30%, #ffffff 0, #ffffff 9%, var(--c) 10%, var(--c) 62%, var(--d) 100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .rise-card { opacity: 1; transform: none; transition: none; }
+    .lift, .lang-switch button { transition: none; }
+    .lift:hover { transform: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.left-1\/2{left:50%}.right-5{right:1.25rem}.top-0{top:0}.top-5{top:1.25rem}.top-\[21px\]{top:21px}.top-\[34px\]{top:34px}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.m-\[5px\]{margin:5px}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-ml-\[147px\]{margin-left:-147px}.ml-\[0\.24em\]{margin-left:.24em}.mr-\[0\.24em\]{margin-right:.24em}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-8{margin-top:2rem}.mt-\[13px\]{margin-top:13px}.block{display:block}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-full{width:100%;height:100%}.h-12{height:3rem}.h-2\.5{height:.625rem}.h-\[360px\]{height:360px}.h-\[522px\]{height:522px}.h-\[564px\]{height:564px}.h-full{height:100%}.min-h-\[812px\]{min-height:812px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-\[294px\]{width:294px}.w-\[518px\]{width:518px}.w-full{width:100%}.max-w-\[1152px\]{max-width:1152px}.max-w-\[382px\]{max-width:382px}.max-w-\[518px\]{max-width:518px}.max-w-\[528px\]{max-width:528px}.origin-top{transform-origin:top}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-\[0\.62\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[0\.62\]{--tw-scale-x:0.62;--tw-scale-y:0.62}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.content-start{align-content:flex-start}.items-center{align-items:center}.gap-2{gap:.5rem}.gap-9{gap:2.25rem}.overflow-hidden{overflow:hidden}.rounded-\[26\.1px\]{border-radius:26.1px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(29 29 31/var(--tw-border-opacity,1))}.border-line{border-color:rgba(29,29,31,.2)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(29 29 31/var(--tw-bg-opacity,1))}.bg-line{background-color:rgba(29,29,31,.2)}.bg-night{--tw-bg-opacity:1;background-color:rgb(11 12 20/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(251 251 253/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[19\.2px\]{padding-left:19.2px;padding-right:19.2px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-12{padding-bottom:3rem}.pt-16{padding-top:4rem}.text-left{text-align:left}.text-center{text-align:center}.align-top{vertical-align:top}.align-middle{vertical-align:middle}.font-display{font-family:Bricolage Grotesque,ZCOOL KuaiLe,Geist,sans-serif}.font-sans{font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10\.5px\]{font-size:10.5px}.text-\[15\.2px\]{font-size:15.2px}.text-\[16px\]{font-size:16px}.text-\[18vw\]{font-size:18vw}.text-\[25px\]{font-size:25px}.font-\[550\]{font-weight:550}.font-bold{font-weight:700}.font-medium{font-weight:500}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.4\]{line-height:1.4}.leading-\[1\.55\]{line-height:1.55}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.text-ink{--tw-text-opacity:1;color:rgb(29 29 31/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(110 110 115/var(--tw-text-opacity,1))}.text-page{--tw-text-opacity:1;color:rgb(251 251 253/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_2px_6px_rgba\(29\2c 29\2c 31\2c 0\.04\)\2c 0_24px_60px_rgba\(29\2c 29\2c 31\2c 0\.1\)\]{--tw-shadow:0 2px 6px rgba(29,29,31,.04),0 24px 60px rgba(29,29,31,.1);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color),0 24px 60px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.hover\:border-current:hover{border-color:currentColor}.aria-\[current\=true\]\:w-6[aria-current=true]{width:1.5rem}.aria-\[current\=true\]\:bg-ink[aria-current=true]{--tw-bg-opacity:1;background-color:rgb(29 29 31/var(--tw-bg-opacity,1))}@media (min-width:768px){.md\:-mx-\[5px\]{margin-left:-5px;margin-right:-5px}.md\:mx-0{margin-left:0;margin-right:0}.md\:h-\[564px\]{height:564px}.md\:h-screen{height:100vh}.md\:min-h-\[720px\]{min-height:720px}.md\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:content-center{align-content:center}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:pt-20{padding-top:5rem}.md\:text-left{text-align:left}.md\:text-\[19\.2px\]{font-size:19.2px}.md\:text-\[min\(8\.5vw\2c 136px\)\]{font-size:min(8.5vw,136px)}}@media (min-width:1680px){.min-\[1680px\]\:h-\[604px\]{height:604px}.min-\[1680px\]\:scale-\[1\.07\]{--tw-scale-x:1.07;--tw-scale-y:1.07;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}}</style>
+</head>
+<body class="bg-page font-sans text-ink">
+<main class="relative min-h-screen bg-page py-[10vh] font-sans text-ink">
+  <section id="games" class="relative min-h-[812px] overflow-hidden bg-page md:h-screen md:min-h-[720px]">
+    <div class="mx-auto grid h-full max-w-[1152px] grid-cols-1 content-start items-center gap-9 px-5 pb-12 pt-16 md:grid-cols-2 md:content-center md:px-10 md:pt-20">
+      <div class="text-center md:text-left">
+        <h2 id="title" class="w-full select-none font-bold leading-none tracking-[-0.035em] text-transparent text-[18vw] md:text-[min(8.5vw,136px)]">Rollwell</h2>
+        <div id="panels"></div>
+        <div role="group" aria-label="Choose a game" id="pager" class="mt-8"></div>
+      </div>
+      <div class="relative mx-auto h-[360px] w-full max-w-[518px] md:h-[564px] min-[1680px]:h-[604px]">
+        <div id="fan" class="absolute left-1/2 top-0 h-[564px] w-[518px] origin-top -translate-x-1/2 scale-[0.62] md:scale-100 min-[1680px]:scale-[1.07]"></div>
+      </div>
+    </div>
+    <canvas id="dots" aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 size-full"></canvas>
+    <div role="group" aria-label="Language" class="lang-switch absolute right-5 top-5 z-30">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+function cardArt(game, v) {
+  let s = (game.length * 97 + v * 131 + 7) >>> 0;
+  const rnd = () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (a) => a[(rnd() * a.length) | 0];
+  const BALL = { coral: ["#ffd0d0", "#ff6b6b", "#b34b4b"], teal: ["#c9f1ec", "#22b5a6", "#187f74"], amber: ["#ffe6b0", "#ffb020", "#b37a12"], violet: ["#d9d4ff", "#7b6cf6", "#5245b0"] };
+  const BG = {
+    rollwell: [["#ffd6d3", "#ffeeea"], ["#bfe9df", "#cbd3f6"], ["#fff1d4", "#ffe09c"]],
+    knotline: [["#f7f5f0", "#ecebe5"], ["#f2f0ea", "#e3e1da"], ["#e7e6e2", "#c9c9c6"]],
+    glowchain: [["#1f2649", "#10142a"], ["#2a1f3a", "#120f1f"], ["#173636", "#0e1a22"]],
+  }[game][v];
+  const dark = game === "glowchain";
+  let defs = `<linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${BG[0]}"/><stop offset="1" stop-color="${BG[1]}"/></linearGradient>`;
+  for (const [k, c] of Object.entries(BALL)) defs += `<radialGradient id="b-${k}" cx="0.34" cy="0.3" r="0.75"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`;
+  defs += `<filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>`;
+  let g = `<rect width="294" height="522" fill="url(#bg)"/>`;
+  const panelFill = dark ? "#151a33" : game === "knotline" ? "#fbfaf7" : "#f6f0e7";
+  const panelLine = dark ? "#2a3157" : "#e4dccd";
+  const chip = dark ? "#222a4d" : "#ffffff";
+  if (game === "knotline") {
+    let d = "M-10 112";
+    for (let x = 0; x <= 300; x += 60) d += ` Q ${x + 30} ${100 + rnd() * 24} ${x + 60} 112`;
+    g += `<path d="${d}" fill="none" stroke="#2b5d7d" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) { const x = 50 + i * 95 + rnd() * 20; g += `<line x1="${x}" y1="112" x2="${x}" y2="140" stroke="#2b5d7d" stroke-width="2"/><circle cx="${x}" cy="112" r="5" fill="#fff" stroke="#2b5d7d" stroke-width="2"/>`; }
+  }
+  g += `<rect x="30" y="140" width="234" height="340" rx="18" fill="${panelFill}" stroke="${panelLine}"/>`;
+  g += `<circle cx="54" cy="166" r="11" fill="${chip}" stroke="${panelLine}"/><path d="M57 160l-6 6 6 6" fill="none" stroke="${dark ? "#cfd5ff" : "#3a3633"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g += `<circle cx="240" cy="166" r="11" fill="${chip}" stroke="${panelLine}"/><circle cx="240" cy="164" r="4" fill="none" stroke="${dark ? "#cfd5ff" : "#3a3633"}" stroke-width="1.6"/><path d="M238 170h4" stroke="${dark ? "#cfd5ff" : "#3a3633"}" stroke-width="1.6"/>`;
+  g += `<rect x="129" y="155" width="36" height="4" rx="2" fill="${dark ? "#4a5280" : "#cdc3b4"}"/><rect x="124" y="164" width="46" height="11" rx="3" fill="${dark ? "#e9ebff" : "#5f5953"}"/>`;
+  for (let i = 0; i < 3; i++) g += `<circle cx="${135 + i * 12}" cy="190" r="4" fill="#ffb020"/>`;
+  if (game === "rollwell") {
+    g += `<rect x="44" y="210" width="206" height="206" rx="12" fill="#e7ddcc"/>`;
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      const x = 50.5 + c * 28.5, y = 216.5 + r * 28.5, roll = rnd();
+      if (roll < 0.16) g += `<rect x="${x}" y="${y}" width="25" height="25" rx="5" fill="#4b5060"/>`;
+      else {
+        g += `<rect x="${x}" y="${y}" width="25" height="25" rx="5" fill="#fbf7f0"/>`;
+        if (roll > 0.9) g += `<circle cx="${x + 12.5}" cy="${y + 12.5}" r="9" fill="url(#b-${pick(Object.keys(BALL))})"/>`;
+        else if (roll > 0.85) g += `<circle cx="${x + 12.5}" cy="${y + 12.5}" r="8" fill="#1d1d1f" stroke="${pick(["#ff6b6b", "#22b5a6", "#7b6cf6"])}" stroke-width="3"/>`;
+      }
+    }
+    g += `<path d="M105 274 H190" stroke="#ff6b6b" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/><circle cx="105" cy="274" r="10" fill="#fff" stroke="#e05a5a" stroke-width="3"/>`;
+  } else if (game === "knotline") {
+    const pts = Array.from({ length: 9 }, () => [64 + rnd() * 166, 222 + rnd() * 176]);
+    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i * 4 + 3) % pts.length]; g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${i % 3 ? "#2b5d7d" : "#c0504d"}" stroke-width="2"/>`; }
+    g += `<line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${pts[5][0]}" y2="${pts[5][1]}" stroke="#2b5d7d" stroke-opacity=".3" stroke-width="12" stroke-linecap="round"/>`;
+    for (const [x, y] of pts) g += `<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#2b5d7d" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2" fill="#2b5d7d"/>`;
+    g += `<circle cx="${pts[5][0]}" cy="${pts[5][1]}" r="12" fill="#fff" stroke="#2b5d7d" stroke-width="3"/>`;
+  } else {
+    const cols = ["#ff8a8a", "#6ec8ff", "#ffc65c", "#a99bff", "#5fe0b8"];
+    for (let i = 0; i < 26; i++) { const x = 48 + rnd() * 198, y = 214 + rnd() * 200, r = 3 + rnd() * 5, c = pick(cols); g += `<circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="${c}" opacity=".35" filter="url(#glow)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`; }
+    g += `<circle cx="196" cy="262" r="34" fill="none" stroke="#fff" stroke-width="3"/><circle cx="196" cy="262" r="11" fill="#fff4d6" filter="url(#glow)"/><circle cx="196" cy="262" r="7" fill="#fff4d6"/>`;
+    g += `<circle cx="104" cy="352" r="44" fill="none" stroke="#fff" stroke-width="3"/><circle cx="104" cy="352" r="13" fill="#fff4d6" filter="url(#glow)"/><circle cx="104" cy="352" r="8" fill="#fff4d6"/><path d="M128 316 L172 290" stroke="#fff" stroke-width="3"/>`;
+  }
+  for (let i = 0; i < 3; i++) g += `<circle cx="${117 + i * 30}" cy="452" r="12" fill="${chip}" stroke="${panelLine}"/>`;
+  const edge = [[8, 34, 9], [286, 210, 7], [262, 30, 12], [18, 300, 14], [276, 470, 8], [40, 500, 10]];
+  for (const [x, y, r] of edge) g += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#b-${pick(Object.keys(BALL))})"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="294" height="522" viewBox="0 0 294 522"><defs>${defs}</defs>${g}</svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const GAMES = [{"id": "rollwell", "name": "Rollwell", "accent": "#e05555", "ink": "#2d2a33", "sub": "#5c5560", "p": "Tilt the tray and every marble rolls together. Guide each one into the pocket that matches its colour, in as few tilts as you can.", "solid": "Get the app", "about": "About Rollwell", "cards": [["One tilt,", "every", "marble.", "Plan the path before you tip."], ["Need a", "nudge", "?", "See where each marble will stop."], ["", "Roll", "them home.", "Every marble moves at once, until a wall stops it."]]}, {"id": "knotline", "name": "Knotline", "accent": "#2b6f97", "ink": "#26303a", "sub": "#59626b", "p": "Pull the pins of a tangled knot until no two lines cross. Each level is one quiet knot, and every knot has a tidy answer waiting.", "solid": "Get the app", "about": "About Knotline", "cards": [["One pull, one", "knot", ".", "Find the pin that frees the rest."], ["Peek at a", "hint", ".", "A dotted ring marks the next pin."], ["", "Unknot", "the lines.", "Drag any pin, let go, and watch the crossings clear."]]}, {"id": "glowchain", "name": "Glimmer", "accent": "#7fd6ff", "ink": "#f2f3ff", "sub": "#b9bfe6", "p": "Tap one spark and its ring lights its neighbours. Every light plays a note, so a good chain turns into a short, bright tune.", "solid": "Join the beta", "about": "About Glimmer", "cards": [["Stuck? Try the", "first", "spark.", "One tap is all it takes."], ["Every pop is a", "note", ".", "Bigger rings ring lower."], ["One tap. A whole", "chain", ".", "Every spark lights the rings it touches."]]}];
+const ICON_PHONE = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
+// slot geometry: left, right, centre (centre is last so it sits on top)
+const SLOTS = [
+  { cls: "absolute left-1/2 top-[21px] -ml-[147px] z-0", rot: "rotate(-8deg) translate(-150px, 30px)", f: -0.0041, d: "0.15s" },
+  { cls: "absolute left-1/2 top-[21px] -ml-[147px] z-0", rot: "rotate(8deg) translate(150px, 30px)", f: -0.0068, d: "0.25s" },
+  { cls: "absolute left-1/2 top-[21px] -ml-[147px] z-10", rot: "none", f: -0.0092, d: "0.05s" },
+];
+const DECOR = [
+  { x: 30, y: 60, s: 22, c: "#7b6cf6", d: "#5245b0", f: -0.0146 },
+  { x: 470, y: 40, s: 30, c: "#7b6cf6", d: "#5245b0", f: 0.0123 },
+  { x: 60, y: 300, s: 34, c: "#22b5a6", d: "#187f74", f: -0.0146 },
+  { x: 494, y: 330, s: 14, c: "#ff6b6b", d: "#b34b4b", f: 0.0123 },
+  { x: 120, y: 520, s: 18, c: "#ff6b6b", d: "#b34b4b", f: -0.0146 },
+  { x: 440, y: 520, s: 16, c: "#ffb020", d: "#b37a12", f: 0.0123 },
+];
+(() => {
+  const panels = document.getElementById("panels"), fan = document.getElementById("fan"), pager = document.getElementById("pager");
+  GAMES.forEach((g, gi) => {
+    panels.insertAdjacentHTML("beforeend", `
+      <div class="panel" data-i="${gi}"${gi ? " hidden" : ""}>
+        <p class="rise decode mx-auto mt-12 max-w-[382px] text-[16px] leading-[1.55] text-muted md:mx-0 md:text-[19.2px]" style="transition-delay:0.1s"><span class="dc">${g.p}</span><span class="decode-noise" aria-hidden="true"></span></p>
+        <div class="rise mx-auto mt-[13px] max-w-[528px] md:-mx-[5px]" style="transition-delay:0.2s">
+          <a href="#" class="button m-[5px] inline-flex h-12 align-top items-center gap-2 rounded-full border border-ink bg-ink px-[19.2px] text-[15.2px] font-[550] text-page transition-colors duration-200 hover:border-current">${ICON_PHONE}<span>${g.solid}</span></a>
+          <a href="#" class="button m-[5px] inline-flex h-12 align-top items-center rounded-full border border-line bg-transparent px-[19.2px] text-[15.2px] font-[550] text-ink transition-colors duration-200 hover:border-current">Play in browser</a>
+          <a href="#" class="button m-[5px] inline-flex h-12 align-top items-center rounded-full border border-line bg-transparent px-[19.2px] text-[15.2px] font-[550] text-ink transition-colors duration-200 hover:border-current">${g.about}</a>
+        </div>
+      </div>`);
+    const group = document.createElement("div");
+    group.className = "group-fan absolute inset-0"; group.dataset.i = gi; if (gi) group.hidden = true;
+    group.innerHTML = g.cards.map((c, ci) => `
+      <div class="${SLOTS[ci].cls}" style="transform:${SLOTS[ci].rot}" data-f="${SLOTS[ci].f}">
+        <div class="rise-card" style="transition-delay:${SLOTS[ci].d}">
+          <button type="button" class="lift relative block h-[522px] w-[294px] overflow-hidden rounded-[26.1px] bg-night text-left shadow-[0_2px_6px_rgba(29,29,31,0.04),0_24px_60px_rgba(29,29,31,0.1)]">
+            <img src="${cardArt(g.id, ci === 2 ? 0 : ci + 1)}" alt="" width="294" height="522" class="absolute inset-0 size-full">
+            <span class="absolute inset-x-0 top-[34px] block px-5 text-center">
+              <span class="card-title block font-display text-[25px] font-bold leading-[1.1] tracking-[-0.01em]" style="color:${g.ink}">${c[0]}<span class="acc${c[0] ? " ml-[0.24em]" : ""}${/^[A-Za-z]/.test(c[2]) ? " mr-[0.24em]" : ""}" style="color:${g.accent}">${c[1]}</span>${c[2]}</span>
+              <span class="mt-2 block text-[10.5px] font-medium leading-[1.4]" style="color:${g.sub}">${c[3]}</span>
+            </span>
+          </button>
+        </div>
+      </div>`).join("");
+    fan.append(group);
+    pager.insertAdjacentHTML("beforeend", `<button type="button" data-i="${gi}" aria-label="Show ${g.name}" class="mx-1 inline-block h-2.5 w-2.5 rounded-full bg-line align-middle transition-all duration-300 aria-[current=true]:w-6 aria-[current=true]:bg-ink"${gi ? "" : ' aria-current="true"'}></button>`);
+  });
+  fan.insertAdjacentHTML("beforeend", DECOR.map((b) => `<span aria-hidden="true" class="marble absolute rounded-full" data-f="${b.f}" style="left:${b.x}px;top:${b.y}px;width:${b.s}px;height:${b.s}px;--c:${b.c};--d:${b.d}"></span>`).join(""));
+})();
+</script>
+<script>const I18N = { zh: {
+  "Tilt the tray and every marble rolls together. Guide each one into the pocket that matches its colour, in as few tilts as you can.": "倾斜托盘，所有弹珠一起滚动。用尽量少的步数，把每颗弹珠送进同色的洞里。",
+  "Pull the pins of a tangled knot until no two lines cross. Each level is one quiet knot, and every knot has a tidy answer waiting.": "拉动缠在一起的钉子，直到没有两条线相交。每一关都是一个安静的结，每个结都有一个整齐的答案。",
+  "Tap one spark and its ring lights its neighbours. Every light plays a note, so a good chain turns into a short, bright tune.": "点一颗火花，它的圆环会点亮旁边的火花。每次亮起都是一个音符，好的连锁就是一段短短的旋律。",
+  "Get the app": "下载 App",
+  "Join the beta": "加入测试",
+  "Play in browser": "在浏览器里玩",
+  "About Rollwell": "关于 Rollwell",
+  "About Knotline": "关于 Knotline",
+  "About Glimmer": "关于 Glimmer",
+  "One tilt,": "轻轻一斜，",
+  "every": "每一颗",
+  "marble.": "弹珠都会动。",
+  "Need a": "需要一点",
+  "nudge": "提示",
+  "?": "？",
+  "Roll": "滚",
+  "them home.": "回各自的家。",
+  "Plan the path before you tip.": "倾斜之前，先想好路线。",
+  "See where each marble will stop.": "看看每颗弹珠会停在哪里。",
+  "Every marble moves at once, until a wall stops it.": "所有弹珠一起滚动，直到撞上墙。",
+  "One pull, one": "拉一下，解开一个",
+  "knot": "结",
+  ".": "。",
+  "Peek at a": "偷看一眼",
+  "hint": "提示",
+  "Unknot": "解开",
+  "the lines.": "所有的线。",
+  "Find the pin that frees the rest.": "找到那颗能放开其余线的钉子。",
+  "A dotted ring marks the next pin.": "虚线圈标出下一颗钉子。",
+  "Drag any pin, let go, and watch the crossings clear.": "拖动任意一颗钉子，松手，看交叉一条条消失。",
+  "Stuck? Try the": "卡住了？试试",
+  "first": "第一颗",
+  "spark.": "火花。",
+  "Every pop is a": "每次爆开都是一个",
+  "note": "音符",
+  "One tap. A whole": "点一下，就是一整串",
+  "chain": "连锁",
+  "One tap is all it takes.": "只需要点一下。",
+  "Bigger rings ring lower.": "圈越大，音越低。",
+  "Every spark lights the rings it touches.": "每颗火花都会点亮它碰到的圆环。",
+  "Choose a game": "选择游戏",
+  "Show Rollwell": "查看 Rollwell",
+  "Show Knotline": "查看 Knotline",
+  "Show Glimmer": "查看 Glimmer",
+  "Language": "语言",
+  "Tumbolo · Dot-Title Game Showcase": "Tumbolo · 点阵标题游戏展示"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const onLang = (fn) => new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  const section = document.getElementById("games"), title = document.getElementById("title"), cv = document.getElementById("dots"), ctx = cv.getContext("2d");
+  let active = 0, seen = false;
+
+  // ---- decode ----
+  const GLYPHS = "abcdefghijklmnopqrstuvwxyz#%&*+=?", GLYPHS_ZH = "安静聪明游戏慢点圆球方格滚动轻巧";
+  function decode(p) {
+    const node = p.querySelector(".dc").firstChild, noise = p.querySelector(".decode-noise");
+    cancelAnimationFrame(p.__raf);
+    const full = p.__full || node.nodeValue; p.__full = full;
+    if (reduce) { node.nodeValue = full; noise.textContent = ""; return; }
+    const set = document.documentElement.lang === "zh-CN" ? GLYPHS_ZH : GLYPHS, t0 = performance.now();
+    let last = 0, junk = "";
+    const tick = (now) => {
+      const k = Math.min(full.length, Math.floor(((now - t0) / 900) * full.length));
+      if (now - last > 40) { last = now; junk = Array.from({ length: Math.min(3, full.length - k) }, () => set[(Math.random() * set.length) | 0]).join(""); }
+      node.nodeValue = full.slice(0, k); noise.textContent = k < full.length ? junk : "";
+      if (k < full.length) p.__raf = requestAnimationFrame(tick); else { node.nodeValue = full; noise.textContent = ""; }
+    };
+    p.__raf = requestAnimationFrame(tick);
+  }
+
+  // ---- dot title ----
+  const COLORS = ["#ff6b6b", "#22b5a6", "#ffb020", "#7b6cf6", "#6ec8ff"];
+  let dots = [], r = 1.8, W = 0, H = 0, ptr = null;
+  function homes() {
+    const dpr = devicePixelRatio || 1, sr = section.getBoundingClientRect(), wr = title.getBoundingClientRect();
+    W = sr.width; H = sr.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cs = getComputedStyle(title), fs = parseFloat(cs.fontSize), step = fs * 0.0362; r = step * 0.4;
+    const off = document.createElement("canvas"); off.width = Math.ceil(wr.width); off.height = Math.ceil(wr.height);
+    const o = off.getContext("2d");
+    o.font = `700 ${fs}px Geist`; o.letterSpacing = `${-0.035 * fs}px`; o.textBaseline = "middle";
+    const center = cs.textAlign === "center"; o.textAlign = center ? "center" : "left";
+    o.fillText(title.textContent.trim(), center ? off.width / 2 : 0, off.height / 2 + 0.04 * fs);
+    const data = o.getImageData(0, 0, off.width, off.height).data, ox = wr.left - sr.left, oy = wr.top - sr.top, out = [];
+    for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < off.width; x += step)
+      if (data[((y | 0) * off.width + (x | 0)) * 4 + 3] > 128) out.push([ox + x, oy + y]);
+    return out;
+  }
+  function target(scatter) {
+    const hs = homes(), sr = section.getBoundingClientRect();
+    const next = hs.map(([hx, hy], i) => {
+      const d = dots[i] || { x: Math.random() * W * 0.6, y: hy - 120 - Math.random() * 200, vx: 0, vy: 0, a: 0, c: COLORS[(Math.random() * 5) | 0] };
+      d.hx = hx; d.hy = hy; d.gone = false;
+      if (scatter) { d.vx += (Math.random() - 0.5) * 30; d.vy += (Math.random() - 0.5) * 30; }
+      if (reduce) { d.x = hx; d.y = hy; d.a = 1; }
+      return d;
+    });
+    dots.slice(hs.length).forEach((d) => { d.gone = true; d.hx = d.x + (Math.random() - 0.5) * 300; d.hy = d.y - 200; next.push(d); });
+    dots = next;
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    dots = dots.filter((d) => !(d.gone && d.a <= 0.01));
+    for (const d of dots) {
+      if (ptr && !d.gone) {
+        const dx = d.x - ptr.x, dy = d.y - ptr.y, dist = Math.hypot(dx, dy) || 1;
+        if (dist < 120) { const f = 1 - dist / 120; d.vx += (dx / dist) * f * 2.2 - (dy / dist) * f * 1.6; d.vy += (dy / dist) * f * 2.2 + (dx / dist) * f * 1.6; }
+      }
+      if (seen || reduce) {
+        d.vx = (d.vx + (d.hx - d.x) * 0.045) * 0.84; d.vy = (d.vy + (d.hy - d.y) * 0.045) * 0.84;
+        d.x += d.vx; d.y += d.vy;
+        d.a += ((d.gone ? 0 : 1) - d.a) * 0.08;
+      }
+      if (d.a > 0.01) { ctx.globalAlpha = d.a; ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, Math.PI * 2); ctx.fillStyle = d.c; ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  // ---- reveal + switching ----
+  const panelEls = [...document.querySelectorAll(".panel")], fanEls = [...document.querySelectorAll(".group-fan")], pagerEls = [...document.querySelectorAll("#pager button")];
+  function reveal() {
+    section.classList.remove("in"); void section.offsetWidth; section.classList.add("in");
+    decode(panelEls[active].querySelector(".decode"));
+  }
+  function show(i) {
+    if (i === active) return;
+    const cur = panelEls[active].querySelector(".decode");
+    cancelAnimationFrame(cur.__raf);
+    if (cur.__full) { cur.querySelector(".dc").firstChild.nodeValue = cur.__full; cur.querySelector(".decode-noise").textContent = ""; }
+    active = i;
+    panelEls.forEach((el, k) => (el.hidden = k !== i));
+    fanEls.forEach((el, k) => (el.hidden = k !== i));
+    pagerEls.forEach((el, k) => el.setAttribute("aria-current", String(k === i)));
+    title.textContent = GAMES[i].name;
+    target(true); reveal();
+  }
+  pagerEls.forEach((b, k) => b.addEventListener("click", () => show(k)));
+  document.fonts.ready.then(() => {
+    target(false); frame();
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !seen) { seen = true; reveal(); } }), { threshold: 0.35 }).observe(section);
+  });
+  addEventListener("resize", () => { target(false); if (reduce) frame(); });
+  onLang(() => { panelEls.forEach((p) => { const el = p.querySelector(".decode"); el.__full = null; }); if (seen) decode(panelEls[active].querySelector(".decode")); });
+
+  // ---- pointer: dot swirl + fan parallax (real mouse only) ----
+  if (!reduce) {
+    const layers = [...document.querySelectorAll("#fan [data-f]")].map((el) => ({ el, f: +el.dataset.f, x: 0 }));
+    let px = null;
+    section.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const b = section.getBoundingClientRect(); ptr = { x: e.clientX - b.left, y: e.clientY - b.top }; px = e.clientX; });
+    section.addEventListener("pointerleave", () => { ptr = null; px = null; });
+    const loop = () => {
+      const cx = innerWidth / 2;
+      for (const l of layers) { const goal = px == null ? 0 : (px - cx) * l.f; l.x += (goal - l.x) * 0.1; l.el.style.translate = `${l.x.toFixed(2)}px 0`; }
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+})();
+</script>
+</body>
+</html>

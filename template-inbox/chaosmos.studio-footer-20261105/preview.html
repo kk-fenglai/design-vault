@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbolo · Marble Toybox Footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Bricolage+Grotesque:wght@800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #fbfbfd; color: #141414; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .mail { font-weight: 800; }
+  .lang-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid rgba(20, 20, 20, 0.25); border-radius: 999px; background: #ffd23f; }
+  .lang-switch button { height: 26px; min-width: 44px; padding: 0 10px; border-radius: 999px; font: 600 12.5px/26px "Geist", "Noto Sans SC", sans-serif; color: rgba(20, 20, 20, 0.7); transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .lang-switch button:hover { color: #141414; }
+  .lang-switch button[aria-pressed="true"] { background: #141414; color: #ffd23f; }
+  .decode-noise { color: #7b6cf6; }
+  .marble { background-image: radial-gradient(circle at 34% 30%, #ffffff 0, #ffffff 9%, var(--c) 10%, var(--c) 62%, var(--d) 100%); }
+  .mail { background: linear-gradient(#141414, #141414) no-repeat 0 100% / 0% 3px; transition: background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .mail:hover, .mail:focus-visible { background-size: 100% 3px; }
+  .tip { opacity: 0; transform: translateY(4px); transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+  .say:hover .tip, .say:focus-within .tip { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .mail, .tip, .lang-switch button { transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-\[calc\(100\%\+8px\)\]{bottom:calc(100% + 8px)}.left-0{left:0}.right-5{right:1.25rem}.top-5{top:1.25rem}.z-10{z-index:10}.z-20{z-index:20}.mx-\[0\.02em\]{margin-left:.02em;margin-right:.02em}.mx-auto{margin-left:auto;margin-right:auto}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-\[27px\]{margin-top:27px}.mt-\[63px\]{margin-top:63px}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.size-11{width:2.75rem;height:2.75rem}.size-\[0\.56em\]{width:.56em;height:.56em}.size-\[13px\]{width:13px;height:13px}.size-full{width:100%;height:100%}.h-screen{height:100vh}.min-h-\[760px\]{min-height:760px}.min-h-screen{min-height:100vh}.w-\[352px\]{width:352px}.max-w-\[1152px\]{max-width:1152px}.max-w-\[80vw\]{max-width:80vw}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-center{align-items:center}.gap-2{gap:.5rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-2{row-gap:.5rem}.gap-y-3{row-gap:.75rem}.gap-y-4{row-gap:1rem}.overflow-hidden{overflow:hidden}.rounded-\[14px\]{border-radius:14px}.rounded-full{border-radius:9999px}.border{border-width:1px}.bg-coal{--tw-bg-opacity:1;background-color:rgb(20 20 20/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(251 251 253/var(--tw-bg-opacity,1))}.bg-sun{--tw-bg-opacity:1;background-color:rgb(255 210 63/var(--tw-bg-opacity,1))}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[14\.4px\]{padding-left:14.4px;padding-right:14.4px}.px-\[8\.8px\]{padding-left:8.8px;padding-right:8.8px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[11\.2px\]{padding-top:11.2px;padding-bottom:11.2px}.py-\[3\.2px\]{padding-top:3.2px;padding-bottom:3.2px}.pb-\[192px\]{padding-bottom:192px}.pt-\[101px\]{padding-top:101px}.font-display{font-family:Bricolage Grotesque,Noto Sans SC,Geist,sans-serif}.font-sans{font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13\.12px\]{font-size:13.12px}.text-\[14\.72px\]{font-size:14.72px}.text-\[16px\]{font-size:16px}.text-\[17vw\]{font-size:17vw}.text-\[24px\]{font-size:24px}.font-\[650\]{font-weight:650}.font-\[750\]{font-weight:750}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.55\]{line-height:1.55}.leading-\[2\]{line-height:2}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.text-coal{--tw-text-opacity:1;color:rgb(20 20 20/var(--tw-text-opacity,1))}.text-sun{--tw-text-opacity:1;color:rgb(255 210 63/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.\[touch-action\:pan-y\]{touch-action:pan-y}.hover\:bg-coal:hover{--tw-bg-opacity:1;background-color:rgb(20 20 20/var(--tw-bg-opacity,1))}.hover\:text-sun:hover{--tw-text-opacity:1;color:rgb(255 210 63/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:768px){.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:pt-\[108px\]{padding-top:108px}.md\:text-\[18\.4px\]{font-size:18.4px}.md\:text-\[38\.4px\]{font-size:38.4px}.md\:text-\[min\(13\.9vw\2c 200px\)\]{font-size:min(13.9vw,200px)}}</style>
+</head>
+<body class="bg-page font-sans text-coal">
+<main class="relative min-h-screen bg-page py-[10vh] font-sans">
+  <footer id="toybox" class="relative h-screen min-h-[760px] overflow-hidden bg-sun text-coal">
+    <canvas id="balls" aria-hidden="true" class="absolute inset-0 size-full [touch-action:pan-y]"></canvas>
+    <div class="pointer-events-none relative z-10 mx-auto max-w-[1152px] px-5 pb-[192px] pt-[101px] md:px-10 md:pt-[108px]">
+      <p class="font-display text-[17vw] font-extrabold leading-[0.9] tracking-[-0.04em] md:text-[min(13.9vw,200px)]" aria-label="tumbolo"><span aria-hidden="true">tumb</span><span aria-hidden="true" class="marble mx-[0.02em] inline-block size-[0.56em] rounded-full" style="--c:#ff6b6b;--d:#b34b4b"></span><span aria-hidden="true">l</span><span aria-hidden="true" class="marble mx-[0.02em] inline-block size-[0.56em] rounded-full" style="--c:#22b5a6;--d:#187f74"></span></p>
+      <p class="decode mt-4 text-[16px] font-semibold leading-[1.55] md:text-[18.4px]"><span class="dc">Small, thoughtful games, made slowly, one at a time.</span><span class="decode-noise" aria-hidden="true"></span></p>
+      <div class="mt-[63px] flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="mailto:hello@tumbolo.games" class="mail pointer-events-auto font-display text-[24px] font-extrabold leading-[1.55] tracking-[-0.03em] md:text-[38.4px]">hello@tumbolo.games</a>
+        <ul class="flex gap-2">
+          <li><a href="#" aria-label="Photos" class="pointer-events-auto grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-coal hover:text-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></a></li>
+          <li><a href="#" aria-label="Videos" class="pointer-events-auto grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-coal hover:text-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></a></li>
+          <li><a href="#" aria-label="Mentions" class="pointer-events-auto grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-coal hover:text-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></a></li>
+          <li><a href="#" aria-label="Feed" class="pointer-events-auto grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-coal hover:text-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></li>
+          <li><a href="#" aria-label="Chat" class="pointer-events-auto grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-coal hover:text-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="mt-[27px] text-[14.72px] font-medium leading-[1.55]">
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 font-[650]">
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Games</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Type</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Journal</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Studio</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Press</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Help</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Privacy</a>
+            <a href="#" class="pointer-events-auto underline-offset-4 hover:underline">Patrons</a>
+          </nav>
+          <p>© 2026 Tumbolo. Made by <a href="#" class="pointer-events-auto underline underline-offset-2">Mira Okafor</a>.</p>
+        </div>
+        <p class="mt-3 leading-[2]">
+          <span class="say pointer-events-auto relative inline-flex items-center gap-2" tabindex="0">
+            <span aria-hidden="true" class="marble inline-block size-[13px] shrink-0 rounded-full" style="--c:#ff6b6b;--d:#b34b4b"></span>
+            <span>You're one of <b id="here" class="rounded-full bg-coal px-[8.8px] py-[3.2px] font-[750] tabular-nums text-sun">212</b> players here, and <b class="rounded-full bg-coal px-[8.8px] py-[3.2px] font-[750] tabular-nums text-sun">1 486</b> across Tumbolo.</span>
+            <span role="tooltip" class="tip absolute bottom-[calc(100%+8px)] left-0 w-[352px] max-w-[80vw] rounded-[14px] bg-coal px-[14.4px] py-[11.2px] text-[13.12px] font-medium leading-[1.45] text-sun">Counted without cookies or trackers. The numbers refresh every minute and reset at midnight.</span>
+          </span>
+        </p>
+      </div>
+    </div>
+    <div role="group" aria-label="Language" class="lang-switch absolute right-5 top-5 z-20">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+  </footer>
+</main>
+<script>const I18N = { zh: {
+  "Small, thoughtful games, made slowly, one at a time.": "安静又聪明的小游戏，慢慢做，一次只做一款。",
+  "Photos": "照片",
+  "Videos": "视频",
+  "Mentions": "提及",
+  "Feed": "订阅",
+  "Chat": "聊天",
+  "Footer": "页脚",
+  "Games": "游戏",
+  "Type": "字体",
+  "Journal": "日志",
+  "Studio": "工作室",
+  "Press": "媒体",
+  "Help": "帮助",
+  "Privacy": "隐私",
+  "Patrons": "赞助",
+  "© 2026 Tumbolo. Made by": "© 2026 Tumbolo。制作：",
+  "You're one of": "你是此刻在线的",
+  "players here, and": "位玩家之一，全站一共有",
+  "across Tumbolo.": "位正在 Tumbolo 玩。",
+  "Counted without cookies or trackers. The numbers refresh every minute and reset at midnight.": "统计不在浏览器里存任何东西，也不追踪你。数字每分钟刷新一次，午夜清零。",
+  "Language": "语言",
+  "Tumbolo · Marble Toybox Footer": "Tumbolo · 弹珠玩具箱页脚"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const foot = document.getElementById("toybox"), cv = document.getElementById("balls"), ctx = cv.getContext("2d");
+
+  // ---- tagline decode ----
+  const GLYPHS = "abcdefghijklmnopqrstuvwxyz#%&*+=?", GLYPHS_ZH = "安静聪明游戏慢点圆球方格滚动轻巧";
+  const tag = document.querySelector(".decode"), node = tag.querySelector(".dc").firstChild, noise = tag.querySelector(".decode-noise");
+  let draf = 0, seen = false;
+  function decode() {
+    cancelAnimationFrame(draf);
+    const full = node.nodeValue;
+    if (reduce) return;
+    const set = document.documentElement.lang === "zh-CN" ? GLYPHS_ZH : GLYPHS, t0 = performance.now();
+    let last = 0, junk = "";
+    const tick = (now) => {
+      const k = Math.min(full.length, Math.floor(((now - t0) / 900) * full.length));
+      if (now - last > 40) { last = now; junk = Array.from({ length: Math.min(3, full.length - k) }, () => set[(Math.random() * set.length) | 0]).join(""); }
+      node.nodeValue = full.slice(0, k); noise.textContent = k < full.length ? junk : "";
+      if (k < full.length) draf = requestAnimationFrame(tick); else { node.nodeValue = full; noise.textContent = ""; }
+    };
+    draf = requestAnimationFrame(tick);
+  }
+  new MutationObserver(() => { if (seen) decode(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  // ---- live counter: drifts by ±1 every 4s ----
+  const here = document.getElementById("here");
+  if (!reduce) setInterval(() => { here.textContent = String(Math.max(180, (+here.textContent) + Math.round(Math.random() * 2 - 1))); }, 4000);
+
+  // ---- marble toybox ----
+  const KINDS = [
+    { fill: "#ff6b6b", hi: "rgba(255,255,255,.55)" }, { fill: "#22b5a6", hi: "rgba(255,255,255,.55)" }, { fill: "#ffb020", hi: "rgba(255,255,255,.55)" },
+    { fill: "#7b6cf6", hi: "rgba(255,255,255,.55)" }, { fill: "#ffffff", hi: null }, { fill: "#141414", hi: "rgba(255,255,255,.45)" },
+  ];
+  const RINGS = ["#22b5a6", "#7b6cf6", "#ff6b6b", "#ffb020", "#141414"];
+  let balls = [], W = 0, H = 0, grab = null, started = false;
+  function size() {
+    const dpr = devicePixelRatio || 1, b = foot.getBoundingClientRect();
+    W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn() {
+    const n = Math.max(18, Math.min(80, Math.round(W / 18))), k = W < 768 ? 0.75 : 1;
+    balls = Array.from({ length: n }, (_, i) => {
+      const r = (14 + Math.random() * 36) * k, ring = Math.random() < 0.25;
+      return { x: r + Math.random() * (W - 2 * r), y: reduce ? H - r - Math.random() * 120 : -r - Math.random() * H * 0.9, vx: 0, vy: 0, r, ring, ...(ring ? { fill: RINGS[(Math.random() * RINGS.length) | 0] } : KINDS[(Math.random() * KINDS.length) | 0]) };
+    });
+  }
+  function step() {
+    for (const b of balls) {
+      if (b === grab) continue;
+      b.vy += 0.35; b.vx *= 0.995; b.vy *= 0.995; b.x += b.vx; b.y += b.vy;
+    }
+    for (let it = 0; it < 3; it++) {
+      for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], c = balls[j], dx = c.x - a.x, dy = c.y - a.y, min = a.r + c.r, d2 = dx * dx + dy * dy;
+        if (d2 >= min * min || d2 === 0) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, over = min - d;
+        const wa = a === grab ? 0 : c === grab ? 1 : 0.5, wc = 1 - wa;
+        a.x -= nx * over * wa; a.y -= ny * over * wa; c.x += nx * over * wc; c.y += ny * over * wc;
+        const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+        if (rv < 0) { const imp = -1.3 * rv / 2; if (a !== grab) { a.vx -= imp * nx; a.vy -= imp * ny; } if (c !== grab) { c.vx += imp * nx; c.vy += imp * ny; } }
+      }
+      for (const b of balls) {
+        if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.3; }
+        if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.3; }
+        if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy) * 0.3; b.vx *= 0.92; }
+      }
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of balls) {
+      if (b.y < -b.r) continue;
+      if (b.ring) {
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.78, 0, Math.PI * 2); ctx.lineWidth = b.r * 0.44; ctx.strokeStyle = b.fill; ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 1.25, 0, Math.PI * 2); ctx.fillStyle = b.fill; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = "#141414"; ctx.stroke();
+        if (b.hi) { ctx.beginPath(); ctx.arc(b.x - b.r * 0.38, b.y - b.r * 0.38, b.r * 0.2, 0, Math.PI * 2); ctx.fillStyle = b.hi; ctx.fill(); }
+      }
+    }
+  }
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  function start() {
+    if (started) return; started = true;
+    size(); spawn();
+    if (reduce) { for (let i = 0; i < 400; i++) step(); draw(); } else loop();
+  }
+  addEventListener("resize", () => { if (!started) return; const oldW = W; size(); balls.forEach((b) => { b.x = Math.min(b.x * (W / oldW), W - b.r); }); if (reduce) draw(); });
+  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!seen) { seen = true; decode(); } start(); } }), { threshold: 0.35 }).observe(foot);
+
+  // drag and throw
+  const at = (e) => { const b = foot.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  let last = null;
+  cv.addEventListener("pointerdown", (e) => {
+    const p = at(e);
+    for (let i = balls.length - 1; i >= 0; i--) { const b = balls[i]; if (Math.hypot(p.x - b.x, p.y - b.y) <= b.r) { grab = b; last = p; b.vx = b.vy = 0; cv.setPointerCapture(e.pointerId); break; } }
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (!grab) return;
+    const p = at(e); grab.vx = p.x - last.x; grab.vy = p.y - last.y; grab.x = p.x; grab.y = p.y; last = p;
+    if (reduce) { for (let i = 0; i < 3; i++) step(); draw(); }
+  });
+  const drop = () => { if (grab) { grab.vx = Math.max(-40, Math.min(40, grab.vx)); grab.vy = Math.max(-40, Math.min(40, grab.vy)); } grab = null; };
+  cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", drop);
+})();
+</script>
+</body>
+</html>
