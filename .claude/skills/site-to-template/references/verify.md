@@ -39,7 +39,7 @@ node compare.js desktop.json preview-desktop.json --mobile mobile.json preview-m
 
 已知的测量假象(看到了先核实,不要为了分数改结构):原站大标题外面包着一层小字号 h2(脚本读到 32px,实际看到 97px);原站有隐藏的工具画布带 max-width(容器宽度对不上);主按钮的「悬停」只是去掉 outline。对比项:页面背景和前三个背景色、前三个文字色、强调色(按最近色距离)、h1–button 的字号和字重(±12%)、容器宽度、导航高度 / 定位 / 链接数 / 模糊、区块数量和每块的角色 / 列数 / 高度 / 卡片数 / 有无动效、主次按钮的高度 / 圆角 / 底色 / 悬停、最常用圆角、阴影和渐变的有无(克制项)、手机端的导航折叠和列数。
 
-功能区模式下原站 JSON 里有整页的区块,预览只有一块:把 `desktop.json` 的 `sections` 先裁成目标那一块再比(用 python 或手工改 JSON)。
+功能区模式下原站 JSON 里有整页的区块,预览只有一块:把 `desktop.json` 的 `sections` 先裁成目标那一块再比(用 python 或手工改 JSON)。预览页里纯装饰的层(导航模板的舞台和填充区)标 `data-s2t-ignore`,extract.js 就不会把它们算成区块。
 
 **钉屏站加 `--pinned`**:第 1 步跑过 pinned-probe.js 的站,对 preview.html 也跑一次(`__URL__` 换成 file:// 地址,存成 `preview-pinned.json`),然后:
 

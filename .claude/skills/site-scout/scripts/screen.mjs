@@ -8,6 +8,9 @@
 //   整屏 sticky 幕数(钉屏站)、WebGL 画布占比(3D)、视频、字体数、底色数、h1 字号,并给一个裁判:
 //   verdict: "site"(≥ 3 个区块 → 行业整站)| "hero"(单屏 / 区块少 → 只做首屏功能区)| "skip"(打不开)
 //   --shots 给目录时存 720px 宽的 jpeg 缩略图(只放 scratchpad,只用来挑站,批次结束后删掉)
+//   --sections(功能区模式):另外在页面里跑 site-to-template 的 extract.js,按区块输出 sections[](序号、角色、高度、列数、卡片数、
+//     底色、动效)和 sectionTypes{ 分类: [序号] }(角色 → SECTION_TYPES 的映射同 batch-sections.md),nav 单独一条;
+//     给了 --shots 时每个区块各存一张 <shots>/<domain>/s<序号>-<角色>.jpg(导航是 s-nav.jpg),拼图看了再按 rubric.md 给每块打分
 // 用 site-to-template/scripts 里装好的 playwright-core;没有就在那个目录先 npm i。
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -23,6 +26,10 @@ const inFile = args[0], out = args[1];
 if (!inFile || !out) { console.error("用法:node screen.mjs <candidates.json> <输出.json> [--max 8] [--shots 目录] [--start 0]"); process.exit(1); }
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 && args[i + 1] ? args[i + 1] : d; };
 const max = Number(opt("--max", 8)), start = Number(opt("--start", 0)), shots = opt("--shots", ""), pages = opt("--pages", "");
+const wantSections = args.includes("--sections");
+// 功能区模式:复用 site-to-template 的 extract.js 做区块切分和角色猜测,这样和子代理后面采集到的序号、角色一致
+const extractSrc = wantSections ? readFileSync(join(here, "..", "..", "site-to-template", "references", "extract.js"), "utf8") : "";
+const ROLE2CAT = { nav: "导航栏", hero: "Hero 首屏", features: "功能介绍", grid: "产品/作品网格", stats: "数据展示", testimonials: "用户评价", pricing: "价格表", faq: "FAQ", cta: "CTA 横幅", form: "表单/登录", footer: "页脚" };
 if (shots) mkdirSync(shots, { recursive: true });
 if (pages) mkdirSync(pages, { recursive: true });
 const candidates = JSON.parse(readFileSync(inFile, "utf8")).slice(start, start + max);
@@ -101,6 +108,35 @@ for (const c of candidates) {
       if (info.video) r.reasons.push(`${info.video} 个视频,素材要替换`);
     }
     if (shots && r.ok) { const f = join(shots, `${c.domain}.jpg`); await page.screenshot({ path: f, type: "jpeg", quality: 60, scale: "css" }); r.shot = f; }
+    if (wantSections && r.ok) {
+      try {
+        const data = await page.evaluate("(" + extractSrc + ")()");
+        const dir = shots ? join(shots, c.domain) : "";
+        if (dir) mkdirSync(dir, { recursive: true });
+        r.nav = data.nav?.present ? { height: data.nav.height, position: data.nav.position, backdropFilter: data.nav.backdropFilter, background: data.nav.background, linkCount: data.nav.linkCount, hasCta: data.nav.hasCta, hasMenuButton: data.nav.hasMenuButton } : null;
+        if (r.nav && dir) { const f = join(dir, "s-nav.jpg"); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: f, type: "jpeg", quality: 70, scale: "css", clip: { x: 0, y: 0, width: 1440, height: Math.min(900, Math.max(120, r.nav.height + 40)) } }).catch(() => {}); r.nav.shot = f; }
+        r.sections = [];
+        for (const sec of data.sections || []) {
+          const e = { index: sec.index, role: sec.roleGuess, confidence: sec.confidence, top: sec.top, height: sec.height, columns: sec.layout?.columns ?? 1, cards: sec.cards?.count ?? 0, images: sec.counts?.images ?? 0, buttons: sec.counts?.buttons ?? 0, links: sec.counts?.links ?? 0, inputs: sec.counts?.inputs ?? 0, background: sec.background, color: sec.color, gradient: Boolean(sec.effects?.gradient), animated: Boolean(sec.effects?.animated), tooTall: Boolean(sec.tooTall) };
+          if (dir) {
+            const f = join(dir, `s${sec.index}-${sec.roleGuess}.jpg`);
+            const loc = page.locator(`[data-s2t="${sec.index}"]`).first();
+            // 太高的块只截前 1800px(整块截图会很慢、很大);先滚到它那里让懒加载 / 揭示动画就位
+            await page.evaluate((y) => scrollTo(0, Math.max(0, y - 100)), sec.top).catch(() => {});
+            await page.waitForTimeout(350);
+            if (sec.height > 1800) await page.screenshot({ path: f, type: "jpeg", quality: 60, scale: "css", fullPage: true, clip: { x: 0, y: sec.top, width: 1440, height: 1800 } }).catch(() => {});
+            else await loc.screenshot({ path: f, type: "jpeg", quality: 60, scale: "css", timeout: 8000 }).catch(() => {});
+            e.shot = f;
+          }
+          r.sections.push(e);
+        }
+        await page.evaluate(() => scrollTo(0, 0)).catch(() => {});
+        r.sectionTypes = {};
+        if (r.nav) r.sectionTypes["导航栏"] = ["nav"];
+        for (const e of r.sections) { const cat = ROLE2CAT[e.role]; if (cat && cat !== "导航栏") (r.sectionTypes[cat] ||= []).push(e.index); }
+        r.reasons.push(`功能区:${Object.entries(r.sectionTypes).map(([k, v]) => `${k}(${v.join(",")})`).join(" ") || "没识别出可用区块"}`);
+      } catch (e) { r.reasons.push(`区块探针失败:${String(e.message).split("\n")[0].slice(0, 80)}`); }
+    }
     if (pages && r.ok) { const f = join(pages, `${c.domain}.jpg`); await page.setViewportSize({ width: 1440, height: 900 }); await page.screenshot({ path: f, type: "jpeg", quality: 50, scale: "css", fullPage: true, clip: { x: 0, y: 0, width: 1440, height: Math.min(info.pageHeight, 6000) } }).catch(() => {}); r.page = f; }
   } catch (e) {
     r.reasons.push(`打不开:${String(e.message).split("\n")[0].slice(0, 80)}`);

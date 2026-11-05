@@ -1,6 +1,6 @@
 ---
 name: site-scout
-description: 批量找创意网站并交给 site-to-template 复刻成 Design Vault 模板:先看仓库哪些行业 / 功能区的模板最少,去能访问的创意网站画廊(httpster、dark.design、curated.design、hoverstates、saaslandingpage)按缺口找候选,真的打开初筛(能否访问、整站还是单屏、钉屏 / 3D / 视频),然后一个站起一个子代理跑 site-to-template,做完记台账、提交,再做下一个,一批 3 个后汇总给用户定例外。用户说"帮我找几个网站做成模板""批量找网站复刻""自动找站生产模板""继续找下一个""再来一批""仓库里哪类模板少,补几个""找 3 个餐饮站做模板"时用,即使没提"site-scout"。只给一个具体网址时不用这个,直接用 site-to-template。
+description: 批量找创意网站并交给 site-to-template 复刻成 Design Vault 模板:先看仓库哪些行业 / 功能区的模板最少,去能访问的创意网站画廊(httpster、dark.design、curated.design、hoverstates、saaslandingpage)按缺口找候选,真的打开初筛(能否访问、整站还是单屏、钉屏 / 3D / 视频),然后一个站起一个子代理跑 site-to-template,做完记台账、提交,再做下一个,一批 3 个后汇总给用户定例外。用户说"帮我找几个网站做成模板""批量找网站复刻""自动找站生产模板""继续找下一个""再来一批""仓库里哪类模板少,补几个""找 3 个餐饮站做模板""补功能区""找几个导航栏 / 页脚 / 价格表做功能区模板"时用,即使没提"site-scout"。功能区模式按区块找、每块一个功能区模板。只给一个具体网址时不用这个,直接用 site-to-template。
 ---
 
 # 批量找站 → 复刻成模板
@@ -19,6 +19,7 @@ description: 批量找创意网站并交给 site-to-template 复刻成 Design Va
 - 批量数:默认 3;「再来 5 个」就 5
 - 行业 / 关键词:「找几个餐饮站」→ `--industry 餐饮`;「暗黑风 SaaS」→ `--industry SaaS --keyword dark`;没说就按缺口
 - 「继续」「下一批」:读 `{repo}/template-inbox/_scout/queue.json`,里面还有初筛通过没做的候选就直接从第 3 步开始,不够再找
+- 「补功能区」「找几个导航栏 / 页脚 / 价格表做功能区模板」「按功能区缺口补」:走下面的 **功能区模式**(产物是功能区模板,不是整站)
 - 不用 AskUserQuestion;选好的站在第 3 步开始前用一行列给用户看,不等回答
 
 ## 第 1 步 · 仓库缺口 + 已做过的域名
@@ -63,9 +64,30 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 - 失败的:原因一行
 - 最后一句:「要继续下一批吗?队列里还有 N 个初筛通过的候选。」
 
+## 功能区模式(用户 2026-11-05 加:功能区模板太少,专门补)
+
+一批还是 **3 个站**,但产物是**功能区模板**:每个站挑 1–3 个区块,每块一个模板文件夹,上传到「功能区模板」区。整站流程的规则(不问、不停、≥ 98、红线)都照用,差别在下面几步:
+
+1. **缺口**:看 `gap.json` 的 `thinSection`(功能区由少到多;线上现在只有导航栏 2、Hero 3、其余 0–1 个);用户点名了类型就按用户的。取前 3–4 个类型为本批目标
+2. **找候选**:`node {skills}/site-scout/scripts/scout.mjs {sc}/candidates.json --section 导航栏,页脚,价格表 --limit 30 --exclude {sc}/gap.json`。导航栏 / 页脚 / 价格表 / FAQ / 用户评价有专门画廊(navbar.gallery、footer.design、saaslandingpage 的分类页,候选带 `sections` 线索,价格表 / FAQ 的候选网址直接是那个页面);其余类型(Hero、功能介绍、数据展示、CTA、表单、网格)没有专门画廊,从创意画廊找,靠下一步识别
+3. **初筛**:`node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.json --max 12 --sections --shots {sc}/shots`。多出 `sections[]`(序号、角色、高度、列数、卡片数、底色、动效)、`sectionTypes{ 分类: [序号] }` 和 `nav`,每块一张截图 `{sc}/shots/<domain>/s<序号>-<角色>.jpg`(导航是 `s-nav.jpg`)。角色是 extract.js 规则猜的(velt.dev 把三张对比卡猜成 pricing),**看图定**
+4. **打分**:按类型把各站同类型的区块截图拼成一张(每行 4 张)看,每块按 `references/rubric.md`「功能区打分」给 A–E,**≥ 75 才做**。一个站最多 3 块,优先缺口类型;导航栏单独算一块;同一分类库里已有近似风格的不做。选中的写进 `queue.json` 该候选的 `pick: [{ index: 3 | "nav", category, taste }]`
+5. 给用户一行:「本批 3 个站、7 块:velt.dev(导航栏 82、FAQ 78)、orchid.ai(页脚 80、数据展示 76)、…。开始做,做完汇总。」然后开始
+6. **子代理**:用 `references/brief.md` 的「功能区 brief」,一个站一个子代理;brief 里写死要做哪几块(序号 + 分类 + 截图里看到的骨架一句),子代理走 site-to-template 的 `batch-sections.md`,不勾选、不问。序号是 screen.mjs 的 extract.js 序号,子代理自己采集后序号可能变,按描述对上
+7. 回来后**每块各记一条台账**(`scope: "section"`、`category`、`sectionIndex`、`dir` 是 `{domain}-{slug}-{yyyymmdd}`);核对 7 个文件、域名泄漏、commit 同整站流程;一块没达标不影响同站其他块
+8. 汇总表按块列,一行一块;「可以上传」的写明上传时选「功能区模板」+ 分类
+
+规则:
+
+- **一个模板只放一种功能**:导航和 Hero 永远分开,Hero 不带导航;其他贴在一起的块也拆开
+- **导航栏模板的预览是一个「舞台」(用户 2026-11-05 定)**:整页铺原站 Hero 的底色 / 渐变 / 纹理当背景,导航条放在舞台**正中央**(水平 + 垂直居中,按原站容器宽度渲染,不是贴着顶边的一条细线),舞台下面接一段填充区,一滚就吸顶,滚动变化(变白、缩小、加模糊)照原站;舞台和填充区标 `data-s2t-ignore`,extract.js 不把它们算成区块。细则在 site-to-template 的 `references/batch-sections.md`
+- 同一个站的几块共用一个虚构品牌名和文案口吻
+- 专门画廊给的 `sections` 只是线索:navbar.gallery 收录的站导航好看,别的块未必;照样按截图打分
+- 功能区模式一批里不混整站;两种模式各自记台账、各自 push
+
 ## 台账
 
-`template-inbox/_scout/ledger.json`:数组,每条 `{ date, batch, url, domain, source, scope, category, dir, title, titleZh, taste, score, mode, status, warns[], substitutions[], notes }`(`taste` 是第 2.5 步的审美分 `{ total, scores, note }`),`status` ∈ 达标 / 未达标 / 失败 / 丢弃 / 已上传(用户上传后手动改)。`gap.mjs` 用它去重,所以失败和丢弃的也要记,免得下次又选到。`queue.json` 是初筛通过还没做的候选(screen.json 的条目原样)。
+`template-inbox/_scout/ledger.json`:数组,每条 `{ date, batch, url, domain, source, scope, category, dir, title, titleZh, taste, score, mode, status, warns[], substitutions[], notes }`(功能区模式每块一条,`scope: "section"`,多一个 `sectionIndex`,同站的几条 `domain` 相同、`dir` 不同)(`taste` 是第 2.5 步的审美分 `{ total, scores, note }`),`status` ∈ 达标 / 未达标 / 失败 / 丢弃 / 已上传(用户上传后手动改)。`gap.mjs` 用它去重,所以失败和丢弃的也要记,免得下次又选到。`queue.json` 是初筛通过还没做的候选(screen.json 的条目原样)。
 
 ## 红线(和 site-to-template 一致)
 
