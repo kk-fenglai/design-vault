@@ -1,0 +1,139 @@
+{
+  "brand": "Sunmere (fictional mental-health coaching provider, shared by both blocks)",
+  "tokens": {
+    "colors": {
+      "sun": "#fffab4",
+      "peach": "#f6c389",
+      "glow": "#f7c02b",
+      "pearl": "#fffbf0",
+      "ink": "#1b1b1b",
+      "rule": "#2c2c2c"
+    },
+    "fonts": {
+      "display": {
+        "family": "Newsreader",
+        "weight": 300,
+        "original": "Grenette Pro (commercial)",
+        "why": "soft high-contrast light serif, Google Fonts"
+      },
+      "body": {
+        "family": "DM Sans",
+        "weights": [
+          400,
+          700
+        ],
+        "original": "Styrene B (commercial)",
+        "why": "geometric grotesk with open counters"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 300 (serif, editorial)",
+        "body": "Noto Sans SC 400/700 (English body is sans)",
+        "why": "衬线编辑感标题 + 无衬线正文,按 SKILL 气质表第一行"
+      }
+    },
+    "type": {
+      "h2": "56px/1.1 Newsreader 300 (mobile 34px)",
+      "quote": "20px/1.44 Newsreader 300",
+      "body": "14.4px DM Sans 400",
+      "label": "12px DM Sans 700 uppercase tracking 1.6px",
+      "button": "12px DM Sans 400 uppercase tracking 2px (1.6px in footer)"
+    },
+    "container": {
+      "testimonials": "96% / max 1600px",
+      "footer": "96%, no max width",
+      "mobile": "100% - 30px"
+    },
+    "radii": [
+      "16px cards",
+      "100px avatars",
+      "9999px pills"
+    ],
+    "shadow": "0 0 8px 4px rgba(0,0,0,.05) (testimonial cards and button only)"
+  },
+  "patterns": [
+    "Every surface is a vertical warm gradient between #fffab4, #f6c389 and #f7c02b; no flat white sections",
+    "All text is one ink colour #1b1b1b; hierarchy comes from opacity (70%) and size, never from grey hex values",
+    "Headlines and quotes are a single light (300) serif; UI labels are a small uppercase grotesk with wide tracking",
+    "Buttons are pills: filled pearl #fffbf0 on gradients, or a 1px ink outline on the footer",
+    "Depth is a soft symmetric halo (0 0 8px 4px at 5%) instead of offset drop shadows",
+    "Generous container: 96% of the viewport, 2% side gutters"
+  ],
+  "principles": [
+    {
+      "trigger": "warm wellness brand",
+      "decision": "only yellow/peach gradients + one ink colour",
+      "reason": "keeps the page calm and sunlit",
+      "evidence": "palette is 3 yellows, 1 pearl, 1 charcoal",
+      "restraint": true
+    },
+    {
+      "trigger": "testimonials",
+      "decision": "staggered overlapping pairs, not a grid",
+      "reason": "reads like a conversation, cards feel hand-placed",
+      "evidence": "cards 2/4 sit 164px lower and overlap 21px",
+      "restraint": false
+    },
+    {
+      "trigger": "footer brand moment",
+      "decision": "a full-width serif wordmark pressed on the bottom edge",
+      "reason": "ends the page with the brand at poster scale",
+      "evidence": "wordmark spans 96vw at every width",
+      "restraint": false
+    },
+    {
+      "trigger": "decoration",
+      "decision": "no icons, no star ratings, no quote glyph icons, no bold",
+      "reason": "type and colour carry the tone",
+      "evidence": "footer has zero icons; quotes rely on typographic quote marks",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "reveal": "opacity 0 → 1, translateY 48px (148px for the lower cards), 0.8s cubic-bezier(0.215,0.61,0.355,1); testimonials only",
+    "hover": {
+      "pearl button": "→ #ffffff + #f7c02b border, 0.3s",
+      "outline button": "→ #1b1b1b fill + #fffbf0 text, 0.3s",
+      "footer links": "opacity .7 → 1"
+    }
+  },
+  "source": {
+    "scope": "section",
+    "sectionIndex": 8,
+    "briefIndex": 5,
+    "role": "testimonials",
+    "category": "用户评价"
+  },
+  "sections": [
+    {
+      "role": "testimonials",
+      "height": "≈1024px section (864px content) at 1440",
+      "background": "linear-gradient(#f6c389 22%, #fffab4 83%)",
+      "layout": "centered serif h2, 4 cards in staggered overlapping pairs (25.05% wide, pairs 2/4 +164px, overlap 1.52%), centered pill button",
+      "mobile": "single column stack, gap 24px",
+      "copy": "own copy, 4 quotes 160–230 chars, names + ages + cities",
+      "images": "4 × 48px round avatars"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "avatar-1",
+      "url": "https://picsum.photos/id/64/120/120",
+      "credit": "Alexander Shustov / Unsplash via Lorem Picsum"
+    },
+    {
+      "slot": "avatar-2",
+      "url": "https://picsum.photos/id/1005/120/120",
+      "credit": "Matthew Wiebe / Unsplash via Lorem Picsum"
+    },
+    {
+      "slot": "avatar-3",
+      "url": "https://picsum.photos/id/1027/120/120",
+      "credit": "Roksolana Zasiadko / Unsplash via Lorem Picsum"
+    },
+    {
+      "slot": "avatar-4",
+      "url": "https://picsum.photos/id/832/120/120",
+      "credit": "hieu le / Unsplash via Lorem Picsum"
+    }
+  ]
+}

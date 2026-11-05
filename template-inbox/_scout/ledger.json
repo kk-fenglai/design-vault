@@ -826,5 +826,83 @@
       "底栏语言下拉 → 地区下拉,EN / 中文 开关在块右上角"
     ],
     "notes": "按序号 100,i18n 全过;订阅弹窗没做"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "typewolf",
+    "url": "https://www.daylight-health.com/",
+    "domain": "daylight-health.com",
+    "scope": "section",
+    "mode": "按序号",
+    "status": "达标",
+    "dir": "template-inbox/daylight-health.com-footer-20261105",
+    "sectionIndex": 10,
+    "category": "页脚",
+    "title": "Sunmere · Giant Serif Wordmark Footer",
+    "titleZh": "Sunmere · 巨型衬线字标页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "巨型衬线字标压底 + 黄色渐变 + 四列小字;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "warns": [
+      "版权行在左列订阅框下面,不在最底(照原站)",
+      "字标是实心黑,只有背景渐变在淡(照原站)",
+      "容器 max-width 96%,宽屏字标跟着放大(照原站)",
+      "订阅按钮悬停态读不到,自定",
+      "手机端整页采集只保留前 14 块,单独保留页脚重跑 extract.js"
+    ],
+    "substitutions": [
+      "字标图片 → Newsreader 300 文字,按 vw 定字号",
+      "Styrene B → DM Sans;中文 Noto Sans SC",
+      "EN / 中文 开关在块右上角"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "typewolf",
+    "url": "https://www.daylight-health.com/",
+    "domain": "daylight-health.com",
+    "scope": "section",
+    "mode": "按序号",
+    "status": "达标",
+    "dir": "template-inbox/daylight-health.com-testimonials-20261105",
+    "sectionIndex": 8,
+    "category": "用户评价",
+    "title": "Sunmere · Staggered Testimonials",
+    "titleZh": "Sunmere · 错落气泡用户评价",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "错落的圆角气泡卡 + 黄橙渐变底 + 头像署名;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "warns": [
+      "初筛序号 #5 → 采集后 #8;原站 4 张卡(两对错落),不是 5 张",
+      "按钮是实心珠白胶囊带柔光,金色描边只在悬停(照原站)",
+      "块约 1024px 高,封面底部只露出按钮一角"
+    ],
+    "substitutions": [
+      "Grenette Pro → Newsreader 300(中文 Noto Serif SC);Styrene B → DM Sans",
+      "头像 → Picsum 64 / 1005 / 1027 / 832",
+      "文案重写(Sunmere)"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
