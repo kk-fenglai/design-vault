@@ -748,5 +748,45 @@
       "倒计时加载层不做"
     ],
     "notes": "11 区块逐块对齐,99 分,i18n 全过"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S1",
+    "source": "footer.design",
+    "url": "https://www.contentarchitecture.dev/",
+    "domain": "contentarchitecture.dev",
+    "dir": "template-inbox/contentarchitecture.dev-nav-20261105",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Quillstack · Ticker Nav",
+    "titleZh": "Quillstack · 跑马灯导航",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑色悬浮胶囊导航 + 等宽字菜单 + 下沿跑马灯条"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站导航是 fixed,预览用 fixed + translateY 从舞台中央移到顶部(sticky 会让定位项失分)",
+      "打分时导航在吸顶态(脚本只认靠顶的导航)",
+      "裁原站数据时另去掉 Hero 的容器宽度、按钮字号,页面高度改成舞台 + 填充区"
+    ],
+    "substitutions": [
+      "Geist Mono / Geist(Google Fonts),中文 Noto Sans SC",
+      "Logo → 自绘曲线纹理 SVG 方块",
+      "菜单 / 跑马灯文案改写(Quillstack)",
+      "右上角画布缩略图 → 静态方块按钮,切换舞台明暗",
+      "随页面区块移动的高亮 → 按填充区滚动进度 6 步模拟"
+    ],
+    "notes": "功能区模式试跑:舞台式预览,桌面 / 手机都居中,滚动吸顶;i18n 全过"
   }
 ]
