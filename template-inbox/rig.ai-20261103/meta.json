@@ -8,5 +8,5 @@
   "description": "AI agent security landing page in a terminal / CRT register: an electric-blue hero with a 112px headline and a news ticker, then ink-dark sections ruled by 1px hairlines — a 2×2 problem grid beside an animated funnel diagram, a CSS-built editor + agent-chat demo with step tabs, a static-vs-runtime comparison, a three-step accordion with a code-path map, benefits, setup steps with a stack icon row, a FAQ accordion, a wireframe-wave CTA and a near-black footer.",
   "descriptionZh": "终端 / CRT 气质的 AI Agent 安全产品落地页：电光蓝首屏 + 112px 大标题 + 新闻走马灯，之后是墨黑底、1px 细线分格的内容区——动画漏斗图旁的 2×2 问题格、纯 CSS 仿制的编辑器 + Agent 对话演示（带步骤标签）、静态扫描 vs 运行时对比、三步手风琴 + 代码路径图、收益、三步接入 + 技术栈图标行、FAQ 手风琴、线框波浪 CTA 和近黑页脚。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

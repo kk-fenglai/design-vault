@@ -78,3 +78,13 @@
 - App.tsx:仓库没装 node_modules,用 react / motion / lucide 的类型 shim 跑 `tsc --strict --jsx react-jsx`(TypeScript 6.0.2),0 错误
 - 封面:make-cover.mjs 按 1440×900 → 1200×750 webp 截首屏(顶栏 + 满版砧板照片 + 「BRING YOUR APPETITE.」+ 涂鸦),首屏没有人物,忠于设计
 - 临时文件清理:没有用 cleanup-temp.py 的默认范围(会误删 scratchpad/scout 里的图),直接删除整个 site-capture/<域名> 目录(原站截图、区块截图、预览截图、探针 JSON)和 assets-pick 里的候选对照表(共约 12 MB);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`f6936d9e4ab2`
+- 详情页:https://design-vault-chi.vercel.app/t/f6936d9e4ab2
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3bc0dq.html` 和 `cover-mw3bc0dq.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

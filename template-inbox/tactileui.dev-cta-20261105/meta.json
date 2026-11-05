@@ -22,5 +22,5 @@
   "description": "Two-column CTA: eyebrow, two-line headline, paragraph, a raised key and a text link, beside a hardware control panel (LCD timer, level ladder, status lamps, dial, segmented control, switch, keys) split by a draggable seam into a raised Studio finish and a flat Plain finish. EN / 中文 switch.",
   "descriptionZh": "两栏 CTA：左边小标签、两行大标题、说明和一个凸起按键加文字链接；右边一台拟物控制面板（LCD 计时器、电平条、状态灯、旋钮、分段选择、开关和按键），中间一条可拖动的竖向分割线把它分成凸起的 Studio 和扁平的 Plain 两种质感；带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

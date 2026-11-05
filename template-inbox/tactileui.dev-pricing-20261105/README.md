@@ -61,3 +61,13 @@
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com(Tailwind 已预编译)
 - 禁用词计数:0;对方域名只出现在本文件来源行
 - 页面无自定义光标
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`37ae08bfd811`
+- 详情页:https://design-vault-chi.vercel.app/t/37ae08bfd811
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3h9o9j.html` 和 `cover-mw3h9o9j.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

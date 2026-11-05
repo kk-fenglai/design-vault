@@ -908,10 +908,11 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录"
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "9d09570c5ac0"
   },
   {
     "date": "2026-11-05",
@@ -938,10 +939,11 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录"
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "521bf62be59c"
   },
   {
     "date": "2026-11-05",
@@ -968,9 +970,10 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录"
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "e43156cf05a2"
   }
 ]

@@ -95,3 +95,13 @@
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(导航 + 作品卡跑马灯 + Say hi 徽章 + 段落 + 大标题),首屏只有卡片和文字,没有人物照片
 - 禁用词计数 0;对方域名只出现在本文件来源行
 - 临时文件清理:没有用 cleanup-temp.py(按要求),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览检查截图);另删了本次挑图的缩略图对照表、600px 检查图,以及 skill 目录里的两个临时脚本副本;输出目录里没有任何原站截图
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`25b9b7f9a6a3`
+- 详情页:https://design-vault-chi.vercel.app/t/25b9b7f9a6a3
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3cfvvm.html` 和 `cover-mw3cfvvm.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

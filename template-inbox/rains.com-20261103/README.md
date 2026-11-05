@@ -83,3 +83,13 @@
 - 清理:cleanup-temp.py 的 dry-run 会连带删掉 scratchpad/scout 下的图(主流程要求不动它),所以改为手动删除:整个 site-capture/rains.com(原站截图、区块截图、预览截图,7.0MB)+ 6 张挑图对照表,共 41 张图、约 9.0MB;scout 目录未动
 
 **钉屏模式 100 ≥ 98,量化达标,verify.md 第 7 节的人工检查已做完。**
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`3868a75e3360`
+- 详情页:https://design-vault-chi.vercel.app/t/3868a75e3360
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3bnhkf.html` 和 `cover-mw3bnhkf.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

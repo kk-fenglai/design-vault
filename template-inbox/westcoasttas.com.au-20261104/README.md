@@ -81,3 +81,13 @@
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(竖栏 + 公告条 + 峡谷照片 + 字标徽章 + 橙色 h1)
 - 临时文件清理:没有用 cleanup-temp.py(会误删 scratchpad/scout),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录、预览检查截图目录和 Picsum 挑图缩略图(共约 10.7MB);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`6606ff58e948`
+- 详情页:https://design-vault-chi.vercel.app/t/6606ff58e948
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3bq7j2.html` 和 `cover-mw3bq7j2.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

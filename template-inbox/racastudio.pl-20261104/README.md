@@ -3,7 +3,7 @@
 来源:https://racastudio.pl/(仅记录出处;本模板为按其视觉语言重建的原创实现,不含对方的代码、文案或素材)
 生成:2026-11-04,site-to-template(云端会话,playwright-core 直跑探针脚本代替 Playwright MCP;i18n-check / make-cover 用改了启动参数的临时副本跑在自带 Chromium 上)
 
-**状态:未达标(严格分 97 / 100,按序号)**,剩下的 2 个 WARN 都是区块「角色」规则猜测,原因见「验收记录」,没有用 `--map` 或删语义标签去凑分。上传前请先决定是否例外。
+**状态:未达标(严格分 97 / 100,按序号)**,剩下的 2 个 WARN 都是区块「角色」规则猜测,原因见「验收记录」,没有用 `--map` 或删语义标签去凑分。上传前请先决定是否例外。严格分 97,用户同意例外(2026-11-05)
 
 ## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
@@ -103,3 +103,13 @@
 - App.tsx:用 react / motion / lucide 的真实类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(顶栏竖线 + EN/中文 + 满宽字标 + 轮播照片顶部);首屏照片只露出顶部一条,忠于原站首屏
 - 临时文件清理:没有用 cleanup-temp.py(会误删 scratchpad/scout),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、区块截图、探针 JSON,37 个文件约 6.4MB)和人工检查截图目录(约 0.9MB);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`065aa4c5e759`
+- 详情页:https://design-vault-chi.vercel.app/t/065aa4c5e759
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3bmcp2.html` 和 `cover-mw3bmcp2.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

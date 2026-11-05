@@ -26,7 +26,9 @@ html[lang="zh-CN"] .font-serif { line-height: 1.3; }
 .track { position: relative; }
 .track + .track { z-index: 1; }
 .track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
-.scene { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+.scene { position: sticky; top: 0; height: calc(100vh / var(--z, 1)); width: 100%; overflow: hidden; }
+.rail-h { height: calc(100vh / var(--z, 1) - 30px); }
+html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
 
@@ -238,26 +240,38 @@ function useTrack(onProgress: ProgressFn) {
 
 function useScrollEngine() {
   useEffect(() => {
+    // wider than 1440: zoom the whole 1440x900 layout up, limited by height so nothing is cut off
+    const fit = () => {
+      const w = window.innerWidth;
+      const k = w > 1440 ? Math.max(1, Math.min(w / 1440, window.innerHeight / 900)) : 1;
+      const d = document.documentElement;
+      d.style.zoom = String(k);
+      d.style.setProperty("--z", String(k));
+    };
+    fit();
+    window.addEventListener("resize", fit);
     let raf = 0;
     const tick = () => {
       const desktop = window.innerWidth >= 768;
       const vh = window.innerHeight;
-      const y = window.scrollY;
       tracks.forEach((fn, el) => {
         if (!desktop) {
           fn(-1);
           return;
         }
-        const top = el.offsetTop;
-        const range = Math.max(1, el.offsetHeight - vh);
-        const p = Math.min(1, Math.max(0, (y - top) / range));
+        const r = el.getBoundingClientRect();
+        const range = Math.max(1, r.height - vh);
+        const p = Math.min(1, Math.max(0, -r.top / range));
         el.style.setProperty("--p", String(p));
         fn(p);
       });
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", fit);
+    };
   }, []);
 }
 
@@ -313,7 +327,7 @@ function Nav() {
   );
   return (
     <header>
-      <div className="fixed left-[15px] top-[15px] z-50 flex h-[870px] w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-md:hidden">
+      <div className="fixed left-[15px] top-[15px] z-50 flex rail-h w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-md:hidden">
         <Wordmark className="text-center text-[13px] text-cream" />
         <div className="flex flex-col items-center">
           {bars}
@@ -406,7 +420,7 @@ function Hero() {
         <div ref={orangeText} className="absolute inset-0">
           <h1 className={`${h1} text-black`}>{headline}</h1>
         </div>
-        <Arrow size={140} className="absolute left-[1091px] top-[359px] text-black" />
+        <Arrow size={140} className="hero-arrow absolute left-[1091px] top-[359px] text-black" />
         <div className="absolute left-[218px] top-[674px] w-[331px]">
           <h2 className={`${LEAD} text-orange`}>{t("Vistareel is where big stories meet careful storytelling.")}</h2>
           <p className={`mt-[33px] ${BODY} text-orange`}>{t("From first pitch to final cut, we make television people remember.")}</p>

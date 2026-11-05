@@ -22,5 +22,5 @@
   "description": "Full-screen hero on an off-white page: a 240px lowercase wordmark built from hundreds of five-colour dots that assemble on load and curl away from the mouse, with a small grey tagline that decodes letter by letter. EN / 中文 switch.",
   "descriptionZh": "近白底的一屏 Hero：240px 的小写字标由几百颗五色圆点拼成，加载时聚合成字，鼠标划过会卷起漩涡再弹回；下方一行灰色标语逐字解码出现。带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

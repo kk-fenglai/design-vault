@@ -118,8 +118,6 @@ const ZH: Record<string, string> = {
   "Privacy policy": "隐私政策",
   "Terms & conditions": "条款与条件",
   "By Northwind Studio": "Northwind Studio 出品",
-  "PEPPER SAUCE": "辣椒酱",
-  "5 FL OZ": "5 液盎司",
 };
 
 type Lang = "en" | "zh";
@@ -308,37 +306,8 @@ function SnakeArt({ className }: { className: string }) {
 }
 
 function Bottle({ className }: { className: string }) {
-  const t = useT();
-  return (
-    <svg viewBox="0 0 160 600" preserveAspectRatio="xMidYMid meet" className={className} aria-hidden="true">
-      <rect x={44} y={2} width={72} height={148} rx={10} fill="#151329" stroke="#feeee2" strokeWidth={3} />
-      <circle cx={80} cy={74} r={24} fill="none" stroke="#feeee2" strokeWidth={2} />
-      <path d="M72 84C72 70 80 62 80 54C85 64 90 70 88 82C86 90 74 92 72 84Z" fill="#feeee2" />
-      <path d="M50 150H110V196C110 232 144 244 144 290V576C144 590 134 598 120 598H40C26 598 16 590 16 576V290C16 244 50 232 50 196Z" fill="#c9542a" />
-      <rect x={16} y={300} width={128} height={240} fill="#feeee2" />
-      <text x={80} y={326} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={700} fontSize={12} fill="#151329">
-        {t("5 FL OZ")}
-      </text>
-      <text x={80} y={376} textAnchor="middle" className="font-ring" fontSize={34} fill="#151329">
-        HOTTA
-      </text>
-      <text x={80} y={414} textAnchor="middle" className="font-ring" fontSize={34} fill="#151329">
-        LOTTA
-      </text>
-      <text x={80} y={450} textAnchor="middle" className="font-display" fontSize={20} fill="#c9542a">
-        {t("PEPPER SAUCE")}
-      </text>
-      <g fill="#c9542a">
-        <circle cx={40} cy={488} r={7} />
-        <circle cx={80} cy={488} r={7} />
-        <circle cx={120} cy={488} r={7} />
-      </g>
-      <text x={80} y={526} textAnchor="middle" fontFamily="Archivo, sans-serif" fontWeight={700} fontSize={12} fill="#151329">
-        148 ML
-      </text>
-      <rect x={26} y={214} width={8} height={364} rx={4} fill="#feeee2" opacity={0.25} />
-    </svg>
-  );
+  // 3D-rendered product cutout (transparent WebP, 640x2400 = the old 160:600 frame)
+  return <img src="./assets/bottle.webp" alt="" aria-hidden="true" draggable={false} className={`${className} select-none object-contain drop-shadow-[0_1.2vw_1.4vw_rgba(0,0,0,0.45)]`} />;
 }
 
 const STAR6 = (
@@ -734,8 +703,44 @@ function LanguageSwitch() {
   );
 }
 
+// ---------- smooth wheel ----------
+// each wheel notch moves 0.55x and eases in (lerp 0.09); keyboard, scrollbar and touch stay native
+function useSmoothWheel() {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    let cur = 0, target = 0, running = false, raf = 0;
+    const step = () => {
+      cur += (target - cur) * 0.09;
+      if (Math.abs(target - cur) < 0.5) {
+        cur = target;
+        running = false;
+      }
+      window.scrollTo(0, cur);
+      if (running) raf = requestAnimationFrame(step);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!running) cur = target = window.scrollY;
+      const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      target = Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, target + d * 0.55));
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(step);
+      }
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduce]);
+}
+
 // ---------- page ----------
 export default function App() {
+  useSmoothWheel();
   const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
     try {

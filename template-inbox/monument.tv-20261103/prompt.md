@@ -41,7 +41,9 @@ The "scene" CSS (every scene is a 100vh block pinned inside a taller scroll trac
 .track { position: relative; }
 .track + .track { z-index: 1; }
 .track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
-.scene { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+.scene { position: sticky; top: 0; height: calc(100vh / var(--z, 1)); width: 100%; overflow: hidden; }
+.rail-h { height: calc(100vh / var(--z, 1) - 30px); }
+html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
 ```
@@ -55,14 +57,14 @@ The "vertical-h2" CSS (the about headline reads bottom-to-top):
 - Wrap the page in a `<main>` with exactly these classes: `relative bg-oxblood text-cream font-sans`.
 - Background: each scene paints its own solid color; there is no page-level image or gradient. No `prefers-reduced-motion` branch is needed for the wipes (they follow the scrollbar), but the video gets `autoPlay muted loop playsInline`.
 - Track geometry (desktop): hero 4050px, clients 5850px (`margin-top: −2475px`), about 5490px (`margin-top: −2250px`), team 5472px (`margin-top: −2250px`), press 4608px (`margin-top: −2898px`), contact 3600px (`margin-top: −2475px`), footer 2025px (`margin-top: −2025px`); the page is 16722px tall and every scene stays pinned under the next one while it wipes in.
-- Scroll engine: one `requestAnimationFrame` loop reads `window.scrollY` and, for every track, computes `p = clamp((scrollY − trackTop) / (trackHeight − viewportHeight), 0, 1)` and writes it to the track element as `style.setProperty("--p", p)`; the scene components read `--p` through `getComputedStyle` or receive it through a ref callback and set their `clip-path` / `transform` strings directly on DOM nodes (do not set React state per frame). Below `md` the loop does nothing and every clip-path is cleared.
+- Scroll engine: one `requestAnimationFrame` loop reads `window.scrollY` and, for every track, computes `p = clamp(−rect.top / (rect.height − window.innerHeight), 0, 1)` from the track's `getBoundingClientRect()` (not `offsetTop` / `offsetHeight`, which ignore the wide-screen zoom) and writes it to the track element as `style.setProperty("--p", p)`; the scene components read `--p` through `getComputedStyle` or receive it through a ref callback and set their `clip-path` / `transform` strings directly on DOM nodes (do not set React state per frame). Below `md` the loop does nothing and every clip-path is cleared.
 - Images are `<img loading="lazy" className="block h-full w-full object-cover">`, square corners, no shadows.
 
 4. Content Wrapper:
 There is no centered container. Scene content is positioned inside the 1440×900 scene with absolute pixel coordinates measured from the scene's top-left: the left rail occupies x 15–81, content starts at x=102 and ends at x=1365; the right rail occupies x 1322–1425. Below `md` scenes become normal flow blocks with `px-6 py-16`. Track order: Nav (fixed) → Hero → Clients → About → Team → Press → Contact → Footer.
 
 5. The Navigation (`<header>`):
-- Left rail: `fixed left-[15px] top-[15px] z-50 flex h-[870px] w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-md:hidden`.
+- Left rail: `fixed left-[15px] top-[15px] z-50 flex rail-h w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-md:hidden`.
   - Top: the wordmark, two stacked lines "VISTA" / "REEL" (`font-display text-[13px] uppercase leading-[0.85] text-cream text-center`).
   - Middle: a hamburger `<button type="button" aria-label="Menu">` with two 28px × 3px cream bars 8px apart (`flex flex-col gap-2`), and directly under it the language switch (section 15).
   - Bottom: "Scroll for more" (`rail-text font-display text-[12px] uppercase text-cream`).
@@ -81,7 +83,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
   2. Red panel: `absolute inset-0 bg-oxblood` with `clip-path: polygon(0 0, A 0, B 30%, C 100%, 0 100%)` where at progress 0 `A = 35%`, `B = 33%`, `C = 54%` and all three go linearly to `0%` at progress 0.29 (stay 0 after). The scene's `--p` drives it.
   3. Orange panel: `absolute inset-0 bg-orange pinstripe-dark` with `clip-path: polygon(D 0, 100% 0, 100% 100%, E 100%)` where at progress 0 `D = 60%`, `E = 80%` and both go linearly to `100%` at progress 0.29.
   4. Headline, three copies of the same `<h1>` text "Ready for TV that lands?" each `absolute left-[102px] top-[15px] w-[1201px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]`: copy A `text-cream` unclipped; copy B `text-orange` with the red panel's polygon as its own `clip-path` (same values, recomputed because the h1 box is not the scene box: use the scene-relative polygon converted with `clip-path` on a full-scene wrapper `absolute inset-0` that holds the copy); copy C `text-black` clipped to the orange panel's polygon the same way. All three `<h1>` elements (not the clipped wrappers) get `transform: translateY(−Y)` where `Y = progress × 945px`, so the headline drifts up and out while the panels wipe. Below `md` only copy C is rendered, without the transform.
-  5. Arrow: this exact SVG `<svg viewBox="0 0 187 181" width="140" height="136" fill="#020202"><path d="M98 0l89 90-89 91-29-30 38-39H0V69h107L69 30z"/></svg>` at `absolute left-[1091px] top-[359px]` (below `md`: static, 72px wide, right-aligned).
+  5. Arrow: this exact SVG `<svg viewBox="0 0 187 181" width="140" height="136" fill="#020202"><path d="M98 0l89 90-89 91-29-30 38-39H0V69h107L69 30z"/></svg>` at `hero-arrow absolute left-[1091px] top-[359px]` (in Chinese the headline wraps to three lines, so `.hero-arrow` moves to `top: 470px`; below `md`: static, 72px wide, right-aligned).
   6. Lead block at `absolute left-[218px] top-[674px] w-[331px]`: `<h2>` "Vistareel is where big stories meet careful storytelling." (`font-serif text-[39px] font-medium leading-none tracking-[-0.02em] text-orange`) then `<p className="mt-[33px] font-sans text-[16.5px] leading-[1.2] tracking-[-0.02em] text-orange">` "From first pitch to final cut, we make television people remember."
   7. The right rail from section 5.
 - Below `md` the hero is three stacked blocks: an orange pinstriped block (`px-6 pt-[84px] pb-10`) with the black 72px headline and the arrow; the video (`aspect-video`) with a 90px amber circle in the middle holding a `Play` icon (`lucide Play size={28}`, `text-black`); then an oxblood block with the lead and paragraph (`px-6 py-10`).
@@ -151,6 +153,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 
 14. Responsive Notes:
 - Below `md`: no scene is pinned (`.scene` becomes `position: relative; height: auto`), every track's height is `auto`, every clip-path and transform written by the scroll loop is cleared, headlines drop to 72px, the left rail is replaced by the 60px top bar, the right rail is hidden, and scenes stack with `px-6 py-16`.
+- Wider than 1440px: the whole 1440×900 layout scales up. On load and on resize set `k = width > 1440 ? max(1, min(width / 1440, height / 900)) : 1`, then `document.documentElement.style.zoom = k` and `--z: k` on the same element (`.scene` and `.rail-h` divide `100vh` by `--z` so they still fill the viewport). At 1920×1080 k = 1.2 (headline 216px), at 2560×1440 k = 1.6 (headline 288px).
 - Respect `prefers-reduced-motion`: the menu overlay opens without the clip animation (`duration: 0`) and the video keeps its poster (`autoPlay` is not set).
 
 15. Language (EN / 中文):

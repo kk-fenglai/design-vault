@@ -1,4 +1,4 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a navy-and-cream hot sauce brand page tiled from outlined badges, scroll-driven "SHOP NOW ✦" marquee strips, 576px condensed food words, a sticky drawn bottle and an EN / 中文 switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a navy-and-cream hot sauce brand page tiled from outlined badges, scroll-driven "SHOP NOW ✦" marquee strips, 576px condensed food words, a sticky photoreal bottle image and an EN / 中文 switch.
 
 Please follow these exact specifications:
 
@@ -60,7 +60,7 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 
 3. Main App Structure (`App.tsx`):
 - Wrap the page in a `<main>` with exactly these classes: `relative flex flex-col gap-[1vw] overflow-x-clip bg-surface py-[1vw] font-sans text-cream max-md:gap-[2vw] max-md:py-[2vw]`.
-- No background images or videos. No external images at all: every picture is an inline SVG given below, plus lucide icons.
+- No background images or videos. The only raster image is the bottle (`./assets/bottle.webp`, section 20); every other picture is an inline SVG given below, plus lucide icons.
 - Fixed layers outside the flow: the Loader (section 16), the custom Cursor (section 17), the Language switch (section 18).
 - The Bottle track (section 15) is the first child of `<main>`, absolutely positioned.
 
@@ -74,10 +74,10 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 
 6. The Hero trio (`<section>`):
 - Container: `mx-auto flex h-[54vw] w-[97vw] max-w-[97vw] justify-between max-md:contents`
-- Animation: none (the drawn bottle from section 15 sits over the badge on desktop). No hover.
+- Animation: none (the bottle image from section 15 sits over the badge on desktop). No hover.
 - Layout: DOM order is Badge, then Cards wrapper; on desktop the Badge has `order-2` (reset with `max-md:order-none`, because below `md` the section is `contents` and the order would otherwise apply inside `<main>`) and the Cards wrapper is `contents` so its cards become flex items with `order-1` / `order-3` (22vw / 47vw / 22vw). Below `md` the section dissolves (`contents`): the Badge stacks on top, then the Cards wrapper becomes a two-column grid.
 - Content:
-  - Badge: `<div class="badge-section relative order-2 max-md:order-none h-full w-[47vw] rounded-[5vw] border-[3px] border-cream max-md:mx-auto max-md:h-[108vw] max-md:w-[95vw]">` holding the Ring Badge SVG (section 19, `absolute inset-0 h-full w-full`) and, below `md` only, the Bottle SVG (section 20) as `absolute left-1/2 top-[2vw] h-[100vw] w-[26vw] -translate-x-1/2 md:hidden`.
+  - Badge: `<div class="badge-section relative order-2 max-md:order-none h-full w-[47vw] rounded-[5vw] border-[3px] border-cream max-md:mx-auto max-md:h-[108vw] max-md:w-[95vw]">` holding the Ring Badge SVG (section 19, `absolute inset-0 h-full w-full`) and, below `md` only, the Bottle image (section 20) as `absolute left-1/2 top-[2vw] h-[100vw] w-[26vw] -translate-x-1/2 md:hidden`.
   - Cards wrapper: `<div class="cards-section contents max-md:mx-auto max-md:grid max-md:w-[95vw] max-md:grid-cols-2 max-md:gap-[3vw]">`
   - Left card `<article class="order-1 flex h-full w-[22vw] flex-col items-center rounded-[5vw] border-[3px] border-cream px-[1.5vw] py-[3.5vw] text-center max-md:h-auto max-md:w-auto max-md:px-[3vw] max-md:py-[6vw]">`: `<h1 class="font-display text-[3.5vw] leading-[3.3vw] max-md:text-[6.5vw] max-md:leading-[6.2vw]">` "THE HEAT OF HOTTA LOTTA"; `<p class="caps mt-[1.5vw] text-[2.5vw] leading-[1.2] max-md:mt-[3vw] max-md:text-[4vw] max-md:leading-[1.15]">` "Grandma started this sauce in a stone mortar and kept at it for forty years, feeding the whole street."
   - Right card `<article class="order-3 flex h-full w-[22vw] flex-col rounded-[5vw] border-[3px] border-cream text-center max-md:h-auto max-md:w-auto">`: `<h2 class="caps border-b-[3px] border-cream px-[2vw] py-[3vw] text-[2.5vw] font-bold leading-none max-md:px-[3vw] max-md:py-[5vw] max-md:text-[4vw]">` "Island hot sauce"; a `flex flex-1 items-center justify-center p-[2vw] max-md:p-[4vw]` cell with the Flame SVG (section 20, `w-[15vw] max-md:w-[26vw]`); `<h2 class="font-display border-t-[3px] border-cream py-[2vw] text-[4.5vw] leading-none max-md:py-[4vw] max-md:text-[7vw]">` "3,100 SHU".
@@ -118,7 +118,7 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 - Container and layout: identical class strings to the Hero trio. The badge gets `id="landing"` (the bottle track ends at its bottom edge).
 - Animation: the Ring Badge SVG inside scales from 0.9 to 1 as the badge enters (progress 0 when the badge top meets the viewport bottom, 1 when it reaches 40% of the viewport height), linear, scroll-linked. No hover.
 - Content:
-  - Badge: the Ring Badge SVG; below `md` only the Bottle SVG with the same classes as in the Hero.
+  - Badge: the Ring Badge SVG; below `md` only the Bottle image with the same classes as in the Hero.
   - Left card (same class strings as the Family left card): `<h2>` "JUST GRAB A BOTTLE"; `<p>` "No screen can pass you a spoonful. We checked. If you want to know how Hotta Lotta hits, there is one way left: order a bottle and find out."
   - Right card (`order-3 flex h-full w-[22vw] flex-col rounded-[5vw] border-[3px] border-cream text-center max-md:h-auto max-md:w-auto`): `<p class="caps border-b-[3px] border-cream px-[2vw] py-[3vw] text-[2.5vw] leading-none max-md:px-[3vw] max-md:py-[5vw] max-md:text-[4vw]">` "Fair warning"; a `flex flex-1 items-center justify-center p-[2vw] max-md:p-[4vw]` cell with the Snake SVG (section 20, `w-[10vw] max-md:w-[20vw]`); `<p class="font-display border-t-[3px] border-cream px-[1vw] py-[2.5vw] text-[3.5vw] leading-[3.5vw] max-md:py-[4vw] max-md:text-[6.5vw] max-md:leading-[6.5vw]">` "IT BITES BACK".
 
@@ -128,13 +128,14 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 - Content: `<p class="font-ring text-[5vw] leading-none max-md:text-[8vw]">` "HOTTA LOTTA PEPPER SAUCE"; a `<div class="caps flex gap-[2.5vw] text-[2.5vw] leading-none max-md:flex-wrap max-md:justify-center max-md:gap-x-[3vw] max-md:gap-y-[2vw] max-md:px-[4vw] max-md:text-[3.2vw]">` with three `<a href="#">` links: "Privacy policy", "Terms & conditions", "By Northwind Studio".
 
 14. Responsive Notes:
-- Below `md` (768px): trio sections dissolve into a 95vw badge followed by a two-column card grid; frames switch the outline to the outer wrapper (`frame-m`) and grow to fit their copy; band inset grows to 8vw; strips become 10vw tall with 7vw words; food rows become 26vw tall with 24vw words; the bottle track is hidden and a static Bottle SVG sits inside the Hero and Bottom ring badges; the cursor is not shown on touch devices.
+- Below `md` (768px): trio sections dissolve into a 95vw badge followed by a two-column card grid; frames switch the outline to the outer wrapper (`frame-m`) and grow to fit their copy; band inset grows to 8vw; strips become 10vw tall with 7vw words; food rows become 26vw tall with 24vw words; the bottle track is hidden and a static Bottle image sits inside the Hero and Bottom ring badges; the cursor is not shown on touch devices.
 - `prefers-reduced-motion: reduce`: no scroll-linked transforms, the loader is skipped, the cursor is not shown.
 
 15. The Bottle track (desktop only):
 - Container: `<div aria-hidden="true" class="pointer-events-none absolute left-[42vw] top-0 z-20 w-[16vw] max-md:hidden">`; its height is measured in JS = `#landing` bottom edge relative to `<main>` (recomputed on resize and font load).
-- Inside: `<div class="sticky top-[1vw] h-[60vw] w-[16vw]">` holding the Bottle SVG (`h-full w-full`).
+- Inside: `<div class="sticky top-[1vw] h-[60vw] w-[16vw]">` holding the Bottle image (`h-full w-full`).
 - Animation: page progress `p = clamp(scrollY / (trackHeight − innerHeight), 0, 1)`; the sticky box gets `translateX` interpolated linearly through p = 0 / 0.15 / 0.35 / 0.55 / 0.75 / 0.92 / 1 → 0 / 34 / −30 / 26 / −34 / 0 / 0 vw, so the bottle swings over the content and lands centered in the last badge. In React use `useScroll({ target, offset: ["start start", "end end"] })` + `useTransform`.
+- Smooth wheel (whole page, skipped with reduced motion): a non-passive `wheel` listener on `window` calls `preventDefault()` (except with `ctrlKey` or mostly-horizontal deltas), converts `deltaY` to pixels (`deltaMode` 1 → ×16, 2 → ×innerHeight), adds `deltaY × 0.55` to a target clamped to `[0, scrollHeight − innerHeight]`, and each frame moves `cur += (target − cur) × 0.09` with `window.scrollTo(0, cur)` until within 0.5px. When idle, `cur` and `target` resync to `scrollY` on the next wheel event. Keyboard, scrollbar and touch scrolling stay native. All scroll-linked motion (strips, rows, bottle) follows the eased scroll.
 
 16. The Loader:
 - Container: `<div class="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-background text-center">`
@@ -167,7 +168,7 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 - Chili (`viewBox="0 0 120 300"`): `<path d="M70 10C66 30 70 44 64 58" fill="none" stroke="#8b8ca6" stroke-width="8" stroke-linecap="round"/><path d="M60 56C86 56 96 76 92 110C88 160 76 220 40 290C34 270 30 230 32 180C34 120 30 70 60 56Z" fill="#8b8ca6"/>`
 - Mortar (`viewBox="0 0 120 100"`): `<path d="M70 44L106 8" stroke="#feeee2" stroke-width="10" stroke-linecap="round"/><path d="M8 40H112C110 70 90 88 60 88C30 88 10 70 8 40Z" fill="#8b8ca6" stroke="#feeee2" stroke-width="3"/><path d="M42 88L36 98H84L78 88Z" fill="#feeee2"/>`
 - Snake (`viewBox="0 0 120 220"`): `<path d="M84 26C40 20 30 60 60 70C96 82 96 120 60 128C24 136 24 176 60 184C84 190 92 204 80 214" fill="none" stroke="#feeee2" stroke-width="16" stroke-linecap="round"/><ellipse cx="94" cy="24" rx="17" ry="12" fill="#feeee2"/><circle cx="99" cy="20" r="3" fill="#141329"/><path d="M110 26L119 22M110 26L118 32" stroke="#8b8ca6" stroke-width="3" stroke-linecap="round"/>`
-- Bottle (`viewBox="0 0 160 600"`, `preserveAspectRatio="xMidYMid meet"`): `<rect x="44" y="2" width="72" height="148" rx="10" fill="#151329" stroke="#feeee2" stroke-width="3"/><circle cx="80" cy="74" r="24" fill="none" stroke="#feeee2" stroke-width="2"/><path d="M72 84C72 70 80 62 80 54C85 64 90 70 88 82C86 90 74 92 72 84Z" fill="#feeee2"/><path d="M50 150H110V196C110 232 144 244 144 290V576C144 590 134 598 120 598H40C26 598 16 590 16 576V290C16 244 50 232 50 196Z" fill="#c9542a"/><rect x="16" y="300" width="128" height="240" fill="#feeee2"/><text x="80" y="326" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#151329">5 FL OZ</text><text x="80" y="376" text-anchor="middle" class="font-ring" font-size="34" fill="#151329">HOTTA</text><text x="80" y="414" text-anchor="middle" class="font-ring" font-size="34" fill="#151329">LOTTA</text><text x="80" y="450" text-anchor="middle" class="font-display" font-size="20" fill="#c9542a">PEPPER SAUCE</text><g fill="#c9542a"><circle cx="40" cy="488" r="7"/><circle cx="80" cy="488" r="7"/><circle cx="120" cy="488" r="7"/></g><text x="80" y="526" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="12" fill="#151329">148 ML</text><rect x="26" y="214" width="8" height="364" rx="4" fill="#feeee2" opacity="0.25"/>`
+- Bottle: not an SVG. Use `<img src="./assets/bottle.webp" alt="" aria-hidden="true" draggable="false">` with the slot classes plus `select-none object-contain drop-shadow-[0_1.2vw_1.4vw_rgba(0,0,0,0.45)]`. The file is a 640×2400 transparent WebP (same 160:600 frame as the slot): a photoreal 3D render of a 5 fl oz woozy hot sauce bottle, front view with a 5° look-down and the bottle turned 12° left — clear glass full of deep red sauce (air gap in the neck), long vertical softbox highlights, a navy ribbed screw cap printed with a cream ring-and-drop emblem, and a wrap-around cream paper label reading "5 FL OZ / HOTTA / LOTTA (Titan One, navy) / PEPPER SAUCE (Anton, #c9542a) / three red dots / 148 ML". Replace with your own product cutout (transparent PNG/WebP, 160:600).
 
 21. Language (EN / 中文):
 - The switch from section 18 sets the page language; the active button gets `aria-pressed="true"`. Default is `en`. The choice is stored in `localStorage.lang` (wrap every read/write in `try/catch`) and `<html lang>` is set to `en` or `zh-CN`.
@@ -221,9 +222,7 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
   "HOTTA LOTTA PEPPER SAUCE": "HOTTA LOTTA 辣椒酱",
   "Privacy policy": "隐私政策",
   "Terms & conditions": "条款与条件",
-  "By Northwind Studio": "Northwind Studio 出品",
-  "PEPPER SAUCE": "辣椒酱",
-  "5 FL OZ": "5 液盎司"
+  "By Northwind Studio": "Northwind Studio 出品"
 }
 ```
 
@@ -233,4 +232,4 @@ Add this exact CSS for the outlined frames (outer 5vw-radius rectangle + inner s
 - Do not add hover states; nothing changes on hover. The only motion is scroll-linked (strips, bands, rows, bottle, last badge scale), the cursor follow, the cursor text loop and the loader.
 - No fade-in or slide-in reveals on scroll.
 - Use only Anton, Archivo (400/700) and Titan One (plus ZCOOL QingKe HuangYou and Noto Sans SC for Chinese). Body copy is always uppercase.
-- Do not use photos or external images; do not draw a person. Do not add a navigation bar, buttons other than the language switch, sections, badges or copy that are not listed above.
+- Do not use photos or external images other than `./assets/bottle.webp`; do not draw a person. Do not add a navigation bar, buttons other than the language switch, sections, badges or copy that are not listed above.

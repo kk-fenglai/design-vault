@@ -59,3 +59,12 @@ Geist + Bricolage Grotesque 800(原站同名字体,Google Fonts 有);中文 Noto
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com(Tailwind 已预编译)
 - 禁用词计数:0;对方域名:仅本文件来源行
 - 原站数据(site-capture)全部块做完后已删除
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`e43156cf05a2`
+- 详情页:https://design-vault-chi.vercel.app/t/e43156cf05a2
+- 状态:published(功能区 · 页脚)
+- 方式:Chrome 里已登录的站长后台会话,`POST /api/uploads` → 浏览器直传 R2(index-mw3kuuxh.html、cover-mw3kuuxh.webp)→ `POST /api/items`(会发 Discord 通知)
+- 验证:不登录访问详情页、封面、预览都返回 200;`GET /api/items` 里 status=published,中英文标签各 6 个

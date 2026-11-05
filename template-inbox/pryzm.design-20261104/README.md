@@ -88,3 +88,13 @@
   6. 交互:拖动墙(translate −470,−330 → −770,−430)、月付 / 年付切换(价格 $8 ↔ $80)、语言切换(`<html lang>` = zh-CN、`localStorage.lang` = zh)、手机菜单开 / 关都实测通过
   7. 外部请求只有 fonts.googleapis.com、fonts.gstatic.com、cdn.jsdelivr.net(lenis@1.1.13)、picsum.photos / fastly.picsum.photos,没有请求对方域名
 - 清理:原站截图和采集数据只存在会话 scratchpad 的 `site-capture/<原站域名>/`,打分完成后已整个删除;输出目录里没有原站截图,对方域名只出现在本文件「来源」一行
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`bed1b7974302`
+- 详情页:https://design-vault-chi.vercel.app/t/bed1b7974302
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3ch5jy.html` 和 `cover-mw3ch5jy.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

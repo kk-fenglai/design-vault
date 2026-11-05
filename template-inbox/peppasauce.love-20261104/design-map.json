@@ -14,7 +14,7 @@
       "surface": "#151329",
       "cream": "#feeee2",
       "muted": "#8b8ca6 (SVG illustration fills only)",
-      "sauce": "#c9542a (bottle SVG only)",
+      "sauce": "#c9542a (bottle label only)",
       "border": "#feeee2"
     },
     "fonts": {
@@ -71,7 +71,7 @@
     },
     "hover": "none",
     "pointer": [{ "kind": "custom cursor", "size": "7.6vw disc", "follow": "lerp 0.18", "content": "5 rows of 'SHOP NOW ✦' looping" }],
-    "smoothScroll": null,
+    "smoothScroll": "custom wheel easing added on user request (original has none): deltaY x0.55, lerp 0.09; keyboard/scrollbar/touch native",
     "clipReveals": [],
     "marquee": true,
     "parallax": false
@@ -89,11 +89,13 @@
     { "role": "footer", "name": "Footer box", "elements": ["HOTTA LOTTA PEPPER SAUCE wordmark", "3 links"] }
   ],
   "responsive": { "below md": "trio rows become badge (95vw) + 2-column cards; strips 10vw/7vw text; rows 26vw high with 24vw words; frames grow to fit copy; bottle becomes static inside the two ring badges; cursor hidden on touch" },
-  "assets": [],
+  "assets": [
+    { "slot": "bottle", "ratio": "160:600", "source": "own-render", "url": "./assets/bottle.webp", "credit": "three.js render made for this template (no third-party asset)" }
+  ],
   "substitutions": [
     { "what": "font", "original": "Obviously", "replacement": "Anton" },
     { "what": "font", "original": "Vulf Sans", "replacement": "Archivo" },
-    { "what": "product bottle photo", "replacement": "hand-drawn SVG bottle with a typeset label" },
+    { "what": "product bottle photo", "replacement": "photoreal three.js render of a fictional bottle (glass, sauce, ribbed cap, wrap label), transparent WebP" },
     { "what": "portrait illustration", "replacement": "decorative sun + chili SVG (no person)" },
     { "what": "food / ornament illustrations", "replacement": "lucide Egg, Drumstick, Beef, Candy, Popcorn, IceCreamCone, Sparkle, Star, Flame, Droplet, Moon + hand-drawn flame, island, chili, mortar, snake" },
     { "what": "map silhouette", "replacement": "fictional island shape" }

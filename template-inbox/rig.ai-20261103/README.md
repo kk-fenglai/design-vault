@@ -70,3 +70,13 @@
 - App.tsx:仓库没装 node_modules,用 react / motion / lucide 的类型 shim 跑 `tsc --strict`,0 错误
 - 封面:make-cover(本地 Chromium 副本)按 1440×900 → 1200×750 webp 截首屏(顶栏 + 两行大标题 + 副标题 + 切角按钮 + 标记 + 走马灯),首屏没有照片,忠于设计
 - 临时文件清理:cleanup-temp.py 删除整个 site-capture/rig.ai 目录(原站截图、区块截图、预览截图、探针 JSON)和本次运行之后 scratchpad 里新建的图片,共 145 张 + 目录约 43.4 MB(其中包括 site-scout 初筛时放在 scratchpad/scout/pages/ 的候选站缩略图,它们也在起点标记之后,按脚本规则一并删了);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 日期:2026-11-05
+- 线上 id:`1f75aac4648f`
+- 详情页:https://design-vault-chi.vercel.app/t/1f75aac4648f
+- 状态:published
+- 上传方式:直接写库(用户同意,Chrome 扩展未连接):R2 写入 `index-mw3bod2a.html` 和 `cover-mw3bod2a.webp`,再写 Neon items 表
+- 未发 Discord 通知
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 能查到该标题,status=published

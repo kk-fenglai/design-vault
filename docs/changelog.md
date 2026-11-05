@@ -1,5 +1,23 @@
 # 更改记录
 
+## 2026-11-05 · 后台上传发布 3 个 Tumbolo 功能区模板(chaosmos.studio:Hero 首屏、产品/作品网格、页脚)
+
+- 用户要求走 Chrome 上传:在已登录的线上后台页面加临时文件框,file_upload 塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,页面里依次 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知)。上传前查重无 Tumbolo / chaosmos 条目
+- Tumbolo · Dot Wordmark Hero(功能区 · Hero 首屏):`9d09570c5ac0`,https://design-vault-chi.vercel.app/t/9d09570c5ac0
+- Tumbolo · Dot-Title Game Showcase(功能区 · 产品/作品网格):`521bf62be59c`,https://design-vault-chi.vercel.app/t/521bf62be59c
+- Tumbolo · Marble Toybox Footer(功能区 · 页脚):`e43156cf05a2`,https://design-vault-chi.vercel.app/t/e43156cf05a2
+- 验证:3 个都不登录访问详情页、封面、预览返回 200,`GET /api/items` 里 status=published(线上共 71 个条目)
+- 3 个模板的 meta.json status 改为 published,README 末尾加了「上传记录」;`_scout/ledger.json` 这 3 条 status 改为「已上传」并加 id
+
+## 2026-11-05 · 直接写库发布 3 个 Ohmfield 功能区模板(tactileui.dev:价格表、页脚、CTA 横幅)
+
+- Chrome 扩展未连接,用户同意沿用当天的「直接写库」:scratchpad 脚本用 `.env.production.local` 把 preview.html、cover.webp 写进 R2 `items/<id>/`(写后核对大小),再往 Neon items 表插入 meta / prompt / source(tsx),最后更新 bytes。meta 字段和 `POST /api/items` 生成的一致(kind html、entry=file、cover、coverType image、scope section、status published、featured false),prompt 和源码 CRLF→LF 并去首尾空白。写入前按标题和 tactileui / Ohmfield 查重(含草稿),都没有重复
+- Ohmfield · Rate Dial Pricing(功能区 · 价格表):`37ae08bfd811`,https://design-vault-chi.vercel.app/t/37ae08bfd811
+- Ohmfield · Hardware Deck Footer(功能区 · 页脚):`00f6606fc359`,https://design-vault-chi.vercel.app/t/00f6606fc359
+- Ohmfield · Split Finish CTA(功能区 · CTA 横幅):`7d0020a9821e`,https://design-vault-chi.vercel.app/t/7d0020a9821e
+- 验证:3 个都不登录访问详情页、封面、预览返回 200,`GET /api/items` 能查到标题且 status=published。没有发 Discord 通知。新增 R2 占用约 0.19 MB,总量约 22.0 MB(68 个条目),约为 10 GB 免费额度的 0.2%
+- 3 个模板的 meta.json status 改为 published,README 末尾加了「上传记录」;`_scout/ledger.json` 这 3 条 status 改为「已上传」并加 id
+
 ## 2026-11-05 · 上传并发布 Popkern 像素方块钉屏设计工作室官网(huehaus.design)
 
 - 用户要求「到网站上帮我上传」:在用户 Chrome 里走后台 /admin/upload(站长已登录),HTML 文件 preview.html、封面 cover.webp、类型行业整站、分类作品集,中英文标题 / 标签 / 简介按 meta.json 填,提示词和源码从 prompt.md / App.tsx 读入,直接 Publish(会发 Discord 通知)
@@ -8,6 +26,12 @@
 - meta.json 简介里「往下滚会切换成…」改成「…依次从下方滑上来盖住它」(中英两版),status 改 published;README 加了上传记录
 - 验证(不登录):详情页、封面、预览都是 200,线上预览已包含上滑和动画修复的代码,`GET /api/items` 查到 status=published
 
+## 2026-11-05 · 上传并发布 Hotta Lotta 徽章格子辣酱品牌单页(peppasauce.love)
+
+- 线上条目 id `b10d09e5ad02`,状态已发布,分类餐饮;https://design-vault-chi.vercel.app/t/b10d09e5ad02
+- Chrome 扩展连不上,用户选「直接写库」:脚本用 `node --env-file=.env.production.local` 加载变量(没有读文件内容),把 index.html、assets/bottle.webp(`site-<时间>/`)、source zip、封面写进 R2,再往 Neon items 插一行(kind site、entry、file、cover、coverType image、status published、featured false),最后更新 bytes。字段和 `POST /api/items` 的 zip 上传一致;没有发 Discord 通知
+- 核对:不登录访问详情页(英 / 中)、预览、瓶子图、封面都是 200;`GET /api/items` 里标题中英、6 + 6 个标签齐全。新增 R2 占用 0.36 MB,总量约 21.7 MB,远低于免费额度。meta.json status 改为 published,README 加了上传记录
+
 ## 2026-11-05 · Popkern(huehaus.design)开场三屏改成跟随滚轮上滑
 
 - 用户觉得第一屏 → 第二屏、第二屏 → 第三屏的下滑效果和后面不一样:原来钉屏里三个画面在比例 0.555 / 0.848 处用 `visibility` 瞬间切换,页面不动、画面突然换;后面的区块是内容跟着滚轮连续移动
@@ -15,11 +39,50 @@
 - prompt.md(stage CSS + 第 6 节动画说明)、README、design-map.json 同步改
 - 验证:桌面 1440×900 和手机 390×844 逐点滚动,第二、三屏的 top 从 900 / 844 连续变到 0,钉屏结束后一起上移;过渡中截图正常;无脚本错误;App.tsx 类型检查只有临时目录缺依赖的 3 条(改前同样有)。严格分是按旧的瞬间切换测的,上传前需要重跑 compare.js --pinned。还没上传
 
+## 2026-11-05 · 直接写库发布 3 个模板(Bloomtack、Veilcast、Quillstack 导航)
+
+- Chrome 扩展未连接,用户同意沿用当天的「直接写库」:scratchpad 脚本用 `.env.production.local` 把 preview.html、cover.webp 写进 R2 `items/<id>/`,再往 Neon items 表插入 meta / prompt / source(tsx),最后更新 bytes。meta 字段和 `POST /api/items` 生成的一致(kind html、entry=file、cover、coverType image、status published、featured false)。写入前按标题和品牌名查重(含草稿),都没有重复
+- Bloomtack(waxyweb.agency,作品集):`25b9b7f9a6a3`,https://design-vault-chi.vercel.app/t/25b9b7f9a6a3
+- Veilcast(pryzm.design,SaaS):`bed1b7974302`,https://design-vault-chi.vercel.app/t/bed1b7974302
+- Quillstack · Ticker Nav(contentarchitecture.dev,功能区 · 导航栏):`28de3ccf4cef`,https://design-vault-chi.vercel.app/t/28de3ccf4cef
+- 验证:3 个都不登录访问详情页、封面、预览返回 200,`GET /api/items` 能查到标题且 status=published。没有发 Discord 通知。新增 R2 占用约 0.4 MB,总量约 20.3 MB(152 个对象),约为 10 GB 免费额度的 0.2%
+- 3 个模板的 meta.json status 改为 published,README 末尾加了「上传记录」
+
+## 2026-11-05 · 上传并发布 Vistareel 钉屏叙事式影视制作公司官网(monument.tv)
+
+- 线上条目 id `3fc01148d465`,状态已发布,分类作品集;公开详情页 https://design-vault-chi.vercel.app/t/3fc01148d465 中英文版、封面、预览不登录都返回 200,`GET /api/items` 里 status=published
+- 上传前补做第 7 节人工检查,发现并修复两处问题(preview.html、App.tsx、prompt.md 同步):① 宽屏 1920 / 2560 下左侧竖栏只有 870px 高、整页不随屏幕放大。现在宽于 1440 时整页 `zoom = max(1, min(宽/1440, 高/900))`,scene 和竖栏高度用 `100vh / --z` 抵消缩放,滚动进度改用 `getBoundingClientRect`;② 中文首屏黑色箭头压在标题「目」字上,中文下箭头下移到 470px
+- 复核:原站当天在自动化浏览器里打不开,没能重跑 compare.js;改前改后的 preview 在 1440 / 390 英文版下逐像素一致(各 21 个滚动位置),严格分 99 仍然有效。i18n-check 四种组合全部通过,2560 菜单浮层盖满整屏
+- Chrome 扩展未连上,沿用当天用户同意的直接写库方式(R2 + Neon),没有发 Discord 通知。新增 R2 占用约 0.1 MB。meta.json 的 status 改为 published
+
 ## 2026-11-05 · Popkern(huehaus.design)修复下滑卡顿
 
 - 用户反馈预览下滑不流畅。用 Chrome 动画追踪查到两个原因:① 首屏 6 个彩色胶囊同时挂 pill-drop 和 pill-bob,两者都改 `translate`,浏览器判定冲突(compositeFailed=64),12 个动画都在主线程每帧重算;② 52 个闪烁像素的 twinkle 关键帧用 `calc(var(--o) …)`,每次样式重算更贵。页面滚动走 Lenis(也在主线程),两边抢时间就掉帧
 - 修改(preview.html、App.tsx、prompt.md 同步):pill-bob 改用 `transform: translateY`;twinkle 关键帧改成固定的 1 → .35,各像素的基础透明度改写进背景色 alpha(黄 `rgba(251,184,51,o)`、马赛克蓝 `rgba(4,67,181,o)`),去掉 `--o`
 - 验证:追踪里 compositeFailed=64 全部消失;4 倍 CPU 降速滚动测试中卡顿帧大多明显减少(本机同时有别的任务在跑,数据有波动);冻结动画逐屏对比截图,除胶囊浮动方向 1–2px 的差别和照片视差的亚像素差外完全一致。合并滚动事件到 rAF、pill-drop 改 backwards 两个方案测不出效果,没采用。还没上传
+
+## 2026-11-05 · Hotta Lotta(peppasauce.love)加平滑滚轮
+
+- 用户觉得「滑动鼠标下滑的时候太快了」:原来是原生滚动,一格跳约 100px,瓶子和大字跟着跳。preview.html 和 App.tsx(`useSmoothWheel`)加了滚轮缓动:每格距离 ×0.55,lerp 0.09 缓到位;键盘、滚动条、触屏不变,减少动态效果时不启用。prompt.md 第 15 节、design-map、README 同步写了参数,preview.zip 重新打包
+- 实测:5 格滚轮从原生 500px 变成 275px、约 1 秒缓停;PageDown 仍原生;页底不越界;无脚本错误。还没上传
+
+## 2026-11-05 · Hotta Lotta(peppasauce.love)酱瓶换成写实 3D 渲染图
+
+- 用户觉得平面 SVG 酱瓶「不够立体，看不出感觉」:用 three.js 按原瓶型自建模型(透明玻璃、深红酱汁、瓶颈空气段、柔光箱长条高光、螺纹瓶盖、绕瓶身纸标签)渲染成透明背景的 `assets/bottle.webp`(640×2400,43 KB),替换 App.tsx 和 preview.html 里的三处瓶子(钉住跟随的一只 + 手机端两只),加 CSS 投影;位置、尺寸、摆动路径不变
+- 删掉只给旧瓶子用的两条字典(`PEPPER SAUCE`、`5 FL OZ`);prompt.md、meta.json(标签和简介改成 3D 渲染酱瓶)、design-map.json、README 同步改;预览改为打包 `preview.zip`(index.html + assets/),上传时选它;封面重截
+- 检查:新版对旧版 compare.js 100 / 100(换图没改变测量值;原站当天重采集页面已变,新旧两版对它同为 73,沿用原严格分 100);i18n-check 四种组合全部通过;桌面首屏、中段、末尾落位和手机首屏截图看过。还没上传
+
+## 2026-11-05 · 直接写库批量发布 6 个模板
+
+- 用户同意改用「直接写库」(Chrome 扩展连不上,本地 .env 的 ADMIN_PASSWORD 和线上不一致,没再试 /api/auth/login):scratchpad 脚本用 `.env.production.local` 把 preview.html、cover.webp 写进 R2 `items/<id>/`,再往 Neon items 表插入 meta / prompt / source(tsx),最后更新 bytes。meta 字段和 `POST /api/items` 生成的一致(kind html、entry=file、cover、coverType image、status published、featured false)
+- Grillfolk(philsfinest.com,餐饮):`f6936d9e4ab2`,https://design-vault-chi.vercel.app/t/f6936d9e4ab2;英文标签 "Sky blue, peach & lime blocks" 作为一个完整标签保存
+- Orsa(racastudio.pl,房地产):`065aa4c5e759`,https://design-vault-chi.vercel.app/t/065aa4c5e759;严格分 97,用户同意例外
+- Galeward(rains.com,电商):`3868a75e3360`,https://design-vault-chi.vercel.app/t/3868a75e3360;雨窗视频仍是 Mixkit 外链,没有上传视频
+- Lanternloop(rig.ai,AI):`1f75aac4648f`,https://design-vault-chi.vercel.app/t/1f75aac4648f
+- Helm North(wam.studio,房地产):`3df60c2a3367`,https://design-vault-chi.vercel.app/t/3df60c2a3367
+- Ember Reach(westcoasttas.com.au,旅行):`6606ff58e948`,https://design-vault-chi.vercel.app/t/6606ff58e948
+- 验证:6 个都不登录访问详情页、封面、预览返回 200,`GET /api/items` 能查到标题且 status=published。没有发 Discord 通知。新增 R2 占用约 0.7 MB,总量约 20.8 MB,远低于免费额度
+- 6 个模板的 meta.json status 改为 published,README 末尾加了「上传记录」
 
 ## 2026-11-04 · 上传并发布 Rooms of Rouge 粉与酒红室内设计工作室官网(houseofhoney.com)
 
