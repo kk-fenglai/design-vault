@@ -788,5 +788,43 @@
       "随页面区块移动的高亮 → 按填充区滚动进度 6 步模拟"
     ],
     "notes": "功能区模式试跑:舞台式预览,桌面 / 手机都居中,滚动吸顶;i18n 全过"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "minimal.gallery",
+    "url": "https://kal-store.com/",
+    "domain": "kal-store.com",
+    "dir": "template-inbox/kal-store.com-footer-20261105",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "页脚",
+    "title": "Weekfold · Cropped Wordmark Footer",
+    "titleZh": "Weekfold · 截断字标页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底五列 + 订阅框 + 巨型字标截断压底 + 支付图标行;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机端整页采集只保留前 14 块,页脚不在里面:把页脚之外全部隐藏后重跑 extract.js 得到两端的页脚数据",
+      "2560 宽原站页脚随视口放大(1084 vs 875px),1920 时 812 vs 777"
+    ],
+    "substitutions": [
+      "ABCDiatype → Inter;中文 Noto Sans SC",
+      "SVG 字标 → Inter 900 文字截断;圆形徽章自绘",
+      "支付 logo → 13 个自绘灰色圆角小块",
+      "底栏语言下拉 → 地区下拉,EN / 中文 开关在块右上角"
+    ],
+    "notes": "按序号 100,i18n 全过;订阅弹窗没做"
   }
 ]

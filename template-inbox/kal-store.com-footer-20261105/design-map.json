@@ -1,0 +1,47 @@
+{
+  "source": { "scope": "section", "sectionIndex": 10, "role": "footer", "capturedAt": "2026-11-05", "viewports": [1440, 390] },
+  "brand": { "name": "Weekfold", "industry": "stationery / planners e-commerce (fictional)" },
+  "tokens": {
+    "colors": {
+      "page": "#faf9f7", "panel": "#242424", "bottomBar": "#ffffff",
+      "heading": "#faf9f7", "link": "#d3d3d3", "soft": "#b4b5b5", "label": "#8d9090",
+      "inputBorder": "#727272", "mobileRule": "#3d3d3d", "legal": "#585a5a"
+    },
+    "fonts": {
+      "en": { "family": "Inter", "replaces": "ABCDiatype (commercial, self-hosted)", "weights": [400, 500, 900] },
+      "zh": { "heading": "Noto Sans SC", "body": "Noto Sans SC", "weights": [400, 500, 900], "reason": "neutral grotesk retail site; brand wordmark stays Latin" }
+    },
+    "type": {
+      "label": "12px / 500 / uppercase / tracking 1.2px / lh 15.6px",
+      "body": "14px / 400 / lh 19.6px",
+      "newsletterHeading": "25px / 400 / tracking -0.5px / lh 31.25px",
+      "credits": "12px / 400",
+      "wordmark": "Inter 900, 20.6vw, tracking -0.07em, cropped box 15.4vw"
+    },
+    "radii": ["16px 16px 0 0 (footer + section)", "8px (input, language switch)", "1px (checkbox)"],
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Only two text sizes in the columns: 12px tracked uppercase labels and 14px links",
+    "Grey-only palette inside the footer; no accent color",
+    "Footer panel is #242424 with 16px rounded top corners sitting on the #faf9f7 page",
+    "The brand wordmark spans the full width and is clipped by the white bottom bar",
+    "Mobile: newsletter first, link columns become +/- accordions separated by 1px rules"
+  ],
+  "principles": [
+    { "trigger": "Footer must carry newsletter, links and payments", "decision": "Flat 6-column grid, newsletter spans 2", "reason": "Everything scannable at one level", "evidence": "grid 6 columns, newsletter x=980..1395" },
+    { "trigger": "Brand recall at page end", "decision": "Giant cropped wordmark", "reason": "Identity without a logo block", "evidence": "SVG 1425x248 clipped at section bottom" },
+    { "trigger": "Dark panel", "decision": "No shadows, gradients or accent colors", "reason": "Restraint; contrast alone separates", "evidence": "shadows [] gradients [] accentColors [] in footer", "restraint": true },
+    { "trigger": "Hover states", "decision": "Link colors do not change on hover", "reason": "Measured: no hover change on footer links", "evidence": "hover probe: color unchanged", "restraint": true }
+  ],
+  "sections": [
+    {
+      "role": "footer", "category": "页脚",
+      "layout": { "desktop": "grid-cols-6 gap-x-30 gap-y-44, px-30 pt-40", "mobile": "single column, accordions" },
+      "elements": ["language switch (top-right)", "3 link columns + follow column", "newsletter (label, h3, p, email field with arrow, consent checkbox)", "payment options (13 grey SVG tiles)", "badge + credits", "cropped wordmark + round ® badge", "white bottom bar (2 legal links, region + currency selectors)"],
+      "motion": { "enter": "none", "scrollReveal": "none", "hover": "none on links; language buttons color 0.2s" }
+    }
+  ],
+  "assets": []
+}
