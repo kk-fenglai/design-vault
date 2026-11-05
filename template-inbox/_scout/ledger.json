@@ -789,5 +789,95 @@
       "随页面区块移动的高亮 → 按填充区滚动进度 6 步模拟"
     ],
     "notes": "功能区模式试跑:舞台式预览,桌面 / 手机都居中,滚动吸顶;i18n 全过"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "价格表",
+    "sectionIndex": 7,
+    "dir": "template-inbox/tactileui.dev-pricing-20261105",
+    "title": "Ohmfield · Rate Dial Pricing",
+    "titleZh": "Ohmfield · 旋钮报价价格表",
+    "taste": {
+      "total": 92,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 19,
+        "E": 18
+      },
+      "note": "拟物铝面板 + 拨盘估算时薪 + $99 一次性卡"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "页脚",
+    "sectionIndex": 9,
+    "dir": "template-inbox/tactileui.dev-footer-20261105",
+    "title": "Ohmfield · Hardware Deck Footer",
+    "titleZh": "Ohmfield · 硬件面板页脚",
+    "taste": {
+      "total": 92,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 19,
+        "D": 19,
+        "E": 18
+      },
+      "note": "硬件按键式链接格 + LCD 名额计数"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "CTA 横幅",
+    "sectionIndex": 5,
+    "dir": "template-inbox/tactileui.dev-cta-20261105",
+    "title": "Ohmfield · Split Finish CTA",
+    "titleZh": "Ohmfield · 双质感对比 CTA",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 18,
+        "E": 17
+      },
+      "note": "LCD 计时器 + 拖动分割线对比 Tactile/Quiet"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
   }
 ]

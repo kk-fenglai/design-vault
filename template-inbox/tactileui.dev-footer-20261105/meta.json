@@ -1,0 +1,26 @@
+{
+  "title": "Ohmfield · Hardware Deck Footer",
+  "titleZh": "Ohmfield · 硬件面板页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": [
+    "Footer",
+    "Skeuomorphic",
+    "Hardware UI",
+    "Pull-cord lamp",
+    "VFD screen",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "页脚",
+    "拟物",
+    "硬件风格",
+    "拉线吊灯",
+    "VFD 屏幕",
+    "中英双语"
+  ],
+  "description": "Aluminium footer device: a pendant lamp you switch with its pull cord, a two-line headline, a brand cell with listings and badges, a black VFD screen with a seat counter and live countdown, and link groups as raised hardware keys with a dark Sign in key. EN / 中文 switch.",
+  "descriptionZh": "铝灰拟物页脚：左边一盏可以拉灯绳开关的吊灯，两行大标题；中间的铝面板“设备”里有品牌卡（报道来源 + 小徽章）、黑底青字的 VFD 屏（名额 37/40、GitHub / Discord、实时倒计时），以及一组组凸起的硬件按键链接，登录键是黑色；带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

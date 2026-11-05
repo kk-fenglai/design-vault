@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohmfield · Rate Dial Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+<style>
+  html { background: #d8d7d2; color: #1b1c1e; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+
+  .desk { background-color: #d3d4d0; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(24,25,28,.09), 0 30px 60px -36px rgba(24,25,28,.48); }
+  .well { background-color: #d3d4d0; background-image: linear-gradient(#b6b7b4, #d3d4d0 55%); box-shadow: inset 0 3px 3px -2px rgba(24,25,28,.62), inset 0 9px 12px -9px rgba(24,25,28,.43), inset 0 0 0 1px rgba(24,25,28,.11), inset 0 -1px 0 rgba(255,255,255,.54), 0 1px 0 rgba(255,255,255,.9); }
+  .plate { background-color: #e6e6e2; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(24,25,28,.08), 0 1px 1.5px rgba(24,25,28,.29), 0 5px 12px -5px rgba(24,25,28,.24); }
+  .key { background-color: transparent; background-image: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%), linear-gradient(#f2f2ef, #e1e1dd); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 0 #646561, 0 3px 2px rgba(24,25,28,.34), 0 8px 12px -6px rgba(24,25,28,.24); color: #1b1c1e; transition: transform 70ms cubic-bezier(.2,.7,.2,1), box-shadow 70ms cubic-bezier(.2,.7,.2,1), filter 120ms ease; }
+  .key:hover { filter: brightness(1.03); }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 #646561, 0 1px 1px rgba(24,25,28,.3); }
+  .lcd { background-color: #b8bea9; background-image: linear-gradient(170deg, rgba(255,255,255,.18), rgba(255,255,255,0) 40%); box-shadow: inset 0 2px 4px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.9); color: #1d2318; }
+  .lamp { display: inline-block; width: 7px; height: 7px; flex: none; border-radius: 50%; background-color: var(--lamp); background-image: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 45%); box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 0 6px 1px color-mix(in srgb, var(--lamp) 70%, transparent), 0 0 14px 2px color-mix(in srgb, var(--lamp) 30%, transparent); }
+  .knob { border-radius: 50%; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 52%, rgba(24,25,28,.18) 53%, rgba(255,255,255,0) 56%), conic-gradient(#d9dad6, #f7f7f4, #a9aaa6, #efefec, #c4c5c1, #f7f7f4, #a9aaa6, #e8e8e5, #d9dad6); box-shadow: 0 0 0 5px #bdbeba, 0 0 0 6px rgba(24,25,28,.25), 0 10px 18px -6px rgba(24,25,28,.55), inset 0 1px 0 rgba(255,255,255,.9); cursor: grab; touch-action: none; }
+  .knob:active { cursor: grabbing; }
+  .printer { background-color: #e6e6e2; background-image: linear-gradient(#f4f4f1, #d9dad6); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(24,25,28,.14), 1px 1.7px 3.6px rgba(24,25,28,.3), 6px 11px 24px -9px rgba(24,25,28,.5); }
+  .printer-teeth { background-image: linear-gradient(#8f908c, #c9cac6), repeating-linear-gradient(90deg, #6e6f6b 0 2px, transparent 2px 5px); background-size: 100% 6px, 100% 4px; background-position: 0 0, 0 6px; background-repeat: no-repeat; }
+  .slip { background-color: #f3efe4; background-image: linear-gradient(rgba(27,28,30,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(27,28,30,.025) 1px, transparent 1px); background-size: 6px 6px; box-shadow: 0 6px 14px -8px rgba(24,25,28,.45); }
+  .slip-roll { transform: translateY(-100%); }
+  .slip-roll.is-printed { transform: none; transition: transform 1.6s steps(24); }
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity .28s cubic-bezier(.16,1,.3,1), transform .28s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .slip-roll { transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.-top-12{top:-3rem}.left-1\/2{left:50%}.right-0{right:0}.right-2{right:.5rem}.top-1\/2{top:50%}.top-\[9px\]{top:9px}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:.375rem;margin-bottom:.375rem}.-ml-\[0\.75px\]{margin-left:-.75px}.-ml-\[44px\]{margin-left:-44px}.-mt-\[2px\]{margin-top:-2px}.-mt-\[3px\]{margin-top:-3px}.-mt-\[44px\]{margin-top:-44px}.mb-1{margin-bottom:.25rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.size-\[12px\]{width:12px;height:12px}.size-\[150px\]{width:150px;height:150px}.size-\[88px\]{width:88px;height:88px}.h-6{height:1.5rem}.h-\[10px\]{height:10px}.h-\[24px\]{height:24px}.h-\[36px\]{height:36px}.h-\[42px\]{height:42px}.h-\[6px\]{height:6px}.h-\[92px\]{height:92px}.min-h-screen{min-height:100vh}.w-\[1\.5px\]{width:1.5px}.w-\[212px\]{width:212px}.w-\[265px\]{width:265px}.w-\[3px\]{width:3px}.w-\[46px\]{width:46px}.w-\[72px\]{width:72px}.flex-1{flex:1 1 0%}.grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-\[2px\]{gap:2px}.gap-\[34\.56px\]{gap:34.56px}.overflow-hidden{overflow:hidden}.rounded-\[15px_15px_2\.7px_2\.7px\]{border-radius:15px 15px 2.7px 2.7px}.rounded-\[17\.28px\]{border-radius:17.28px}.rounded-\[20\.16px\]{border-radius:20.16px}.rounded-\[4px\]{border-radius:4px}.rounded-\[5\.4px\]{border-radius:5.4px}.rounded-\[6px\]{border-radius:6px}.rounded-\[9px\]{border-radius:9px}.rounded-full{border-radius:9999px}.rounded-b-\[2px\]{border-bottom-right-radius:2px;border-bottom-left-radius:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-t-\[3px\]{border-top-width:3px}.border-dashed{border-style:dashed}.border-dotted{border-style:dotted}.border-double{border-style:double}.border-ink\/10{border-color:rgba(27,28,30,.1)}.border-ink\/40{border-color:rgba(27,28,30,.4)}.border-ink\/50{border-color:rgba(27,28,30,.5)}.border-ink\/70{border-color:rgba(27,28,30,.7)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(27 28 30/var(--tw-bg-opacity,1))}.bg-muted{--tw-bg-opacity:1;background-color:rgb(69 71 75/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(216 215 210/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[22px\]{padding-left:22px;padding-right:22px}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pt-2{padding-top:.5rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-mono{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[24\.64px\]{font-size:24.64px}.text-\[34\.72px\]{font-size:34.72px}.text-\[8\.5px\]{font-size:8.5px}.text-\[8px\]{font-size:8px}.text-\[9\.5px\]{font-size:9.5px}.text-\[9px\]{font-size:9px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.35\]{line-height:1.35}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.55\]{line-height:1.55}.leading-none{line-height:1}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.09em\]{letter-spacing:.09em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-normal{letter-spacing:0}.text-ink{--tw-text-opacity:1;color:rgb(27 28 30/var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity:1;color:rgb(38 39 42/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(69 71 75/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-ink\/30{text-decoration-color:rgba(27,28,30,.3)}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-\[0\.08\]{opacity:.08}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:decoration-ink:hover{text-decoration-color:#1b1c1e}@media (min-width:1024px){.lg\:right-\[4vw\]{right:4vw}.lg\:flex{display:flex}.lg\:grid-cols-\[1fr_1fr_1\.35fr\]{grid-template-columns:1fr 1fr 1.35fr}.lg\:items-start{align-items:flex-start}.lg\:gap-\[2\.4vw\]{gap:2.4vw}.lg\:self-center{align-self:center}.lg\:p-\[2\.6vw\]{padding:2.6vw}.lg\:px-\[150px\]{padding-left:150px;padding-right:150px}.lg\:px-\[4vw\]{padding-left:4vw;padding-right:4vw}.lg\:pt-\[120px\]{padding-top:120px}.lg\:pt-\[170px\]{padding-top:170px}}</style>
+</head>
+<body class="bg-page font-sans text-ink">
+<main class="relative min-h-screen bg-page text-ink font-sans">
+  <section class="relative px-5 py-[10vh] lg:px-[150px]">
+    <div class="relative mx-auto lg:px-[4vw]">
+      <div class="desk relative rounded-[20.16px] p-5 lg:p-[2.6vw]" id="desk">
+        <div class="grid grid-cols-1 gap-[34.56px] lg:grid-cols-[1fr_1fr_1.35fr] lg:gap-[2.4vw] lg:items-start">
+
+          <!-- Dial column -->
+          <div class="reveal flex flex-col items-center justify-center lg:self-center lg:pt-[120px]" id="dialcol">
+            <div class="flex flex-col items-center">
+              <div class="relative size-[150px]" id="dial">
+                <div role="slider" tabindex="0" aria-label="Your hourly rate" aria-valuemin="20" aria-valuemax="200" aria-valuenow="60" id="knob" class="knob absolute left-1/2 top-1/2 -ml-[44px] -mt-[44px] size-[88px]">
+                  <span class="absolute left-1/2 top-[9px] h-[24px] w-[3px] -translate-x-1/2 rounded-full bg-ink"></span>
+                </div>
+              </div>
+              <span class="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">Rate</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="lcd relative mt-4 flex h-[42px] w-[72px] items-center justify-end rounded-[4px] px-2 font-mono text-[24.64px] font-medium tracking-[-0.02em]">
+                <span class="absolute right-2 opacity-[0.08]">$888</span>
+                <span class="relative" data-rate>$60</span>
+              </div>
+              <span class="mt-3 text-[12px] font-medium uppercase tracking-[0.09em] text-muted">Your rate: turn the dial</span>
+            </div>
+          </div>
+
+          <!-- Printer column -->
+          <div class="reveal hidden flex-col items-center lg:flex lg:pt-[170px]" id="printer">
+            <div class="printer flex h-[92px] w-[265px] flex-col rounded-[15px_15px_2.7px_2.7px]">
+              <div class="flex flex-1 items-center gap-3 px-4">
+                <span class="lamp size-[12px]" style="--lamp:#f29f05"></span>
+                <div>
+                  <div class="text-[11px] font-bold text-ink">RX-7</div>
+                  <div class="text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">Receipt unit</div>
+                </div>
+                <div class="ml-auto flex gap-1.5">
+                  <button type="button" id="feed" class="key flex h-[36px] w-[46px] flex-col items-center justify-center gap-[2px] rounded-[5.4px] text-[9px] font-bold uppercase tracking-[0.08em]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                    <span>Feed</span>
+                  </button>
+                  <button type="button" class="key flex h-[36px] w-[46px] flex-col items-center justify-center gap-[2px] rounded-[5.4px] text-[9px] font-bold uppercase tracking-[0.08em]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+                    <span>Cut</span>
+                  </button>
+                </div>
+              </div>
+              <div class="printer-teeth mx-1 mb-1 h-[10px] rounded-b-[2px]"></div>
+            </div>
+            <div class="-mt-[2px] w-[212px] overflow-hidden">
+              <div class="slip slip-roll px-3 pb-3 pt-2 font-mono text-[9.5px] leading-[1.45] text-ink2" id="slip">
+                <div class="text-center font-bold">OHMFIELD</div>
+                <div class="text-center">What a contractor would quote</div>
+                <div class="text-center">Estimate · rates of 05 Nov 2026</div>
+                <div class="my-1.5 border-t-[3px] border-double border-ink/70"></div>
+                <div class="flex justify-between gap-2 font-bold"><span>Rooms to wire</span><span>6</span></div>
+                <div class="pl-2">Scenes, sensors, switches</div>
+                <div class="flex justify-between gap-2"><span>Parts and hubs</span><span>$640–$1,180</span></div>
+                <div class="my-1.5 border-t border-dashed border-ink/40"></div>
+                <div class="flex justify-between gap-2"><span>Visits per room</span><span>2–4</span></div>
+                <div class="flex justify-between gap-2"><span>Their hours</span><span>48–96 h</span></div>
+                <div class="flex justify-between gap-2 font-bold"><span>Per hour</span><span data-rate>$60</span></div>
+                <div class="my-1.5 border-t border-dashed border-ink/40"></div>
+                <div class="flex justify-between gap-2 font-bold"><span>Total</span><span data-total>$3,520–$6,940</span></div>
+                <div class="my-1.5 border-t-2 border-dotted border-ink/50"></div>
+                <div class="flex justify-between gap-2 font-bold"><span>The Box, one payment</span><span>$149</span></div>
+                <div class="pl-2">Setup calls after install: zero.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plans column -->
+          <div class="flex flex-col gap-3">
+            <div class="reveal well rounded-[17.28px] px-[22px] pb-4 pt-5">
+              <h3 class="flex items-center gap-2 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2"><span class="lamp" style="--lamp:#f29f05"></span><span>Hire a contractor</span></h3>
+              <p class="mt-3 text-[34.72px] font-bold leading-none tracking-[-0.04em] text-ink">
+                <span data-total>$3,520–$6,940</span>
+                <small class="mt-1.5 block text-[13px] font-medium leading-[1.35] tracking-normal text-ink2">48–96 hours of theirs, at the rate on the dial</small>
+              </p>
+              <ul class="mt-3 text-[14px] leading-[1.55] text-ink2">
+                <li class="border-t border-ink/10 py-2.5">Parts and hubs: <b class="font-semibold text-ink">$640–$1,180</b></li>
+                <li class="border-t border-ink/10 py-2.5">Visits per room: <b class="font-semibold text-ink">2–4</b>, each one billed</li>
+                <li class="border-t border-ink/10 py-2.5">And a weekend of yours to walk them through the house</li>
+              </ul>
+            </div>
+
+            <div class="reveal plate rounded-[17.28px] px-[22px] pb-4 pt-5" style="transition-delay:.04s">
+              <h3 class="flex items-center gap-2 text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2"><span class="lamp" style="--lamp:#3fa34d"></span><span>Or get the Ohmfield Box</span></h3>
+              <p class="mt-3 text-[34.72px] font-bold leading-none tracking-[-0.04em] text-ink">
+                <span>$149</span> <span>once</span>
+                <small class="mt-1.5 block text-[13px] font-medium leading-[1.35] tracking-normal text-ink2">One payment, every panel now and later</small>
+              </p>
+              <ul class="mt-3 text-[14px] leading-[1.55] text-ink2">
+                <li class="border-t border-ink/10 py-2.5">Every scene already <b class="font-semibold text-ink">tested in real homes</b></li>
+                <li class="border-t border-ink/10 py-2.5">Your assistant reads the panel notes, so setup questions cost <b class="font-semibold text-ink">next to nothing</b></li>
+                <li class="border-t border-ink/10 py-2.5">Point your hub at <code class="font-mono text-[13px]">ohmfield.local/hub</code>: it imports every panel, <b class="font-semibold text-ink">no account needed</b></li>
+                <li class="border-t border-ink/10 py-2.5">Add Ohmfield from your voice assistant's skill list in one tap. <a href="#" class="font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">Pair it</a> · <a href="#" class="font-medium underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">Other hubs</a></li>
+                <li class="border-t border-ink/10 py-2.5">At $149, a full refund within <b class="font-semibold text-ink">30 days</b>, for any reason</li>
+              </ul>
+            </div>
+
+            <p class="reveal mt-2 text-[14px] leading-[1.55] text-muted" style="transition-delay:.08s">The slip shows its working. Parts and hubs run $640–$1,180 for six rooms at current supplier prices. A contractor needs 5 to 10 hours a room to wire and pair, plus 2 to 4 return visits of 1.5 hours each. The box's own panels aren't billed.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <div role="group" aria-label="Language" class="well absolute -top-12 right-0 flex gap-1 rounded-[9px] p-1 lg:right-[4vw]">
+        <button type="button" data-lang="en" class="lang-btn h-6 rounded-[6px] px-2.5 text-[11px] font-semibold text-muted">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn h-6 rounded-[6px] px-2.5 text-[11px] font-semibold text-muted">中文</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // ---- dial, LCD, totals ----
+  (function () {
+    const MIN = 20, MAX = 200, STEP = 5;
+    let rate = 60;
+    const dial = document.getElementById("dial"), knob = document.getElementById("knob");
+    const angleOf = (v) => -135 + ((v - MIN) / (MAX - MIN)) * 270;
+    for (let v = MIN; v <= MAX; v += 10) {
+      const s = document.createElement("span");
+      s.className = "absolute left-1/2 top-1/2 -ml-[0.75px] -mt-[3px] h-[6px] w-[1.5px] rounded-full bg-muted";
+      s.style.transform = "rotate(" + angleOf(v) + "deg) translateY(-55px)";
+      dial.insertBefore(s, knob);
+    }
+    for (let v = MIN; v <= MAX; v += 20) {
+      const rad = (angleOf(v) * Math.PI) / 180;
+      const s = document.createElement("span");
+      s.className = "absolute -translate-x-1/2 -translate-y-1/2 font-mono text-[8.5px] text-muted";
+      s.style.left = 75 + Math.sin(rad) * 68 + "px";
+      s.style.top = 75 - Math.cos(rad) * 68 + "px";
+      s.textContent = v;
+      dial.insertBefore(s, knob);
+    }
+    const usd = (n) => "$" + n.toLocaleString("en-US");
+    function render() {
+      knob.style.transform = "rotate(" + angleOf(rate) + "deg)";
+      knob.setAttribute("aria-valuenow", rate);
+      document.querySelectorAll("[data-rate]").forEach((el) => (el.textContent = usd(rate)));
+      const total = usd(640 + rate * 48) + "–" + usd(1180 + rate * 96);
+      document.querySelectorAll("[data-total]").forEach((el) => (el.textContent = total));
+    }
+    const clamp = (v) => Math.min(MAX, Math.max(MIN, v));
+    function fromPointer(e) {
+      const r = dial.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const a = Math.max(-135, Math.min(135, (Math.atan2(dx, -dy) * 180) / Math.PI));
+      rate = clamp(Math.round((MIN + ((a + 135) / 270) * (MAX - MIN)) / STEP) * STEP);
+      render();
+    }
+    knob.addEventListener("pointerdown", (e) => { knob.setPointerCapture(e.pointerId); fromPointer(e); });
+    knob.addEventListener("pointermove", (e) => { if (knob.hasPointerCapture(e.pointerId)) fromPointer(e); });
+    knob.addEventListener("keydown", (e) => {
+      const map = { ArrowRight: rate + 5, ArrowUp: rate + 5, ArrowLeft: rate - 5, ArrowDown: rate - 5, Home: MIN, End: MAX };
+      if (e.key in map) { e.preventDefault(); rate = clamp(map[e.key]); render(); }
+    });
+    render();
+
+    // ---- from lg the dial and printer columns grow with the desk ----
+    const desk = document.getElementById("desk");
+    new ResizeObserver(() => {
+      const cs = getComputedStyle(desk);
+      const inner = desk.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const z = matchMedia("(min-width: 1024px)").matches ? inner / 950 : 1;
+      document.getElementById("dialcol").style.zoom = z;
+      document.getElementById("printer").style.zoom = z;
+    }).observe(desk);
+
+    // ---- slip printing ----
+    const slip = document.getElementById("slip");
+    document.getElementById("feed").addEventListener("click", () => {
+      slip.classList.remove("is-printed");
+      requestAnimationFrame(() => requestAnimationFrame(() => slip.classList.add("is-printed")));
+    });
+    const pio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { slip.classList.add("is-printed"); pio.disconnect(); } }), { rootMargin: "-80px" });
+    pio.observe(document.getElementById("printer"));
+
+    // ---- reveal ----
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-80px" });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // ---- language button look ----
+    const paint = () => document.querySelectorAll(".lang-btn").forEach((b) => {
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.classList.toggle("key", on); b.classList.toggle("text-ink", on); b.classList.toggle("text-muted", !on);
+    });
+    new MutationObserver(paint).observe(document.querySelector('[role="group"]'), { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+  })();
+</script>
+<script>
+const I18N = { zh: {
+  "Ohmfield · Rate Dial Pricing": "Ohmfield · 旋钮报价价格表",
+  "Language": "语言",
+  "Rate": "时薪",
+  "Your hourly rate": "你的时薪",
+  "Your rate: turn the dial": "你的时薪：转动旋钮",
+  "Receipt unit": "小票打印机",
+  "Feed": "进纸",
+  "Cut": "裁切",
+  "What a contractor would quote": "请师傅上门的报价",
+  "Estimate · rates of 05 Nov 2026": "估算 · 按 2026-11-05 价格",
+  "Rooms to wire": "要布线的房间",
+  "Scenes, sensors, switches": "场景、传感器、开关",
+  "Parts and hubs": "零件和网关",
+  "Visits per room": "每间上门次数",
+  "Their hours": "师傅工时",
+  "Per hour": "每小时",
+  "Total": "合计",
+  "The Box, one payment": "Ohmfield Box，一次付清",
+  "Setup calls after install: zero.": "装好后的咨询电话：零。",
+  "Hire a contractor": "请师傅来装",
+  "48–96 hours of theirs, at the rate on the dial": "师傅的 48–96 小时，按旋钮上的时薪算",
+  "Parts and hubs:": "零件和网关：",
+  "Visits per room:": "每个房间上门",
+  ", each one billed": " 次，每次都收费",
+  "And a weekend of yours to walk them through the house": "还要搭上你一个周末，带师傅熟悉整套房子",
+  "Or get the Ohmfield Box": "或者买一台 Ohmfield Box",
+  "once": "买断",
+  "One payment, every panel now and later": "付一次，现在和以后的面板全都有",
+  "Every scene already": "每个场景都已经",
+  "tested in real homes": "在真实住宅里测过",
+  "Your assistant reads the panel notes, so setup questions cost": "语音助手会读面板说明，设置问题的成本",
+  "next to nothing": "几乎为零",
+  "Point your hub at": "把网关指向",
+  ": it imports every panel,": "：它会导入全部面板，",
+  "no account needed": "不用注册账号",
+  "Add Ohmfield from your voice assistant's skill list in one tap.": "在语音助手的技能列表里一键添加 Ohmfield。",
+  "Pair it": "去配对",
+  "Other hubs": "其他网关",
+  "At $149, a full refund within": "$149 的盒子，",
+  "30 days": "30 天",
+  ", for any reason": "内无理由全额退款",
+  "The slip shows its working. Parts and hubs run $640–$1,180 for six rooms at current supplier prices. A contractor needs 5 to 10 hours a room to wire and pair, plus 2 to 4 return visits of 1.5 hours each. The box's own panels aren't billed.": "小票把算法都打出来了。按现在的供货价，六个房间的零件和网关要 $640–$1,180。师傅布线加配对每间要 5 到 10 小时，另外还要回访 2 到 4 次，每次 1.5 小时。盒子自带的面板不另收费。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

@@ -1,5 +1,651 @@
 [
   {
+    "url": "https://chaosmos.studio/",
+    "title": "chaosmos.studio",
+    "source": "footer.design",
+    "tags": [
+      "footer"
+    ],
+    "sections": [
+      {
+        "index": 0,
+        "role": "hero",
+        "confidence": "high",
+        "top": 0,
+        "height": 900,
+        "columns": 1,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": false,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s0-hero.jpg"
+      },
+      {
+        "index": 1,
+        "role": "grid",
+        "confidence": "low",
+        "top": 900,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s1-grid.jpg"
+      },
+      {
+        "index": 2,
+        "role": "grid",
+        "confidence": "low",
+        "top": 1800,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s2-grid.jpg"
+      },
+      {
+        "index": 3,
+        "role": "grid",
+        "confidence": "low",
+        "top": 2700,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s3-grid.jpg"
+      },
+      {
+        "index": 4,
+        "role": "grid",
+        "confidence": "low",
+        "top": 3600,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 5,
+        "links": 2,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s4-grid.jpg"
+      },
+      {
+        "index": 5,
+        "role": "grid",
+        "confidence": "low",
+        "top": 4500,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s5-grid.jpg"
+      },
+      {
+        "index": 6,
+        "role": "grid",
+        "confidence": "low",
+        "top": 5400,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s6-grid.jpg"
+      },
+      {
+        "index": 7,
+        "role": "grid",
+        "confidence": "low",
+        "top": 6300,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s7-grid.jpg"
+      },
+      {
+        "index": 8,
+        "role": "grid",
+        "confidence": "low",
+        "top": 7200,
+        "height": 900,
+        "columns": 2,
+        "cards": 3,
+        "images": 3,
+        "buttons": 6,
+        "links": 3,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s8-grid.jpg"
+      },
+      {
+        "index": 9,
+        "role": "content",
+        "confidence": "low",
+        "top": 8100,
+        "height": 900,
+        "columns": 1,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": true,
+        "animated": false,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s9-content.jpg"
+      },
+      {
+        "index": 10,
+        "role": "grid",
+        "confidence": "low",
+        "top": 9000,
+        "height": 708,
+        "columns": 2,
+        "cards": 3,
+        "images": 6,
+        "buttons": 0,
+        "links": 7,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s10-grid.jpg"
+      },
+      {
+        "index": 11,
+        "role": "content",
+        "confidence": "low",
+        "top": 9708,
+        "height": 708,
+        "columns": 2,
+        "cards": 0,
+        "images": 0,
+        "buttons": 1,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1d1d1f",
+        "gradient": false,
+        "animated": false,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s11-content.jpg"
+      },
+      {
+        "index": 12,
+        "role": "footer",
+        "confidence": "high",
+        "top": 10416,
+        "height": 739,
+        "columns": 1,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 15,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#141414",
+        "gradient": true,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s12-footer.jpg"
+      }
+    ],
+    "domain": "chaosmos.studio",
+    "industries": [
+      "作品集"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "12 个区块,11316px → 行业整站",
+      "功能区:导航栏(nav) Hero 首屏(0) 产品/作品网格(1,2,3,4,5,6,7,8,10) 页脚(12)"
+    ],
+    "status": 200,
+    "pageHeight": 11316,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 3,
+    "h1": "240px",
+    "textLength": 3882,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 240,
+      "displayFont": "Geist Variable",
+      "systemFont": false,
+      "palette": 3,
+      "reveals": 0,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": true,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 16,
+        "B": 7
+      }
+    },
+    "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio.jpg",
+    "nav": {
+      "height": 65,
+      "position": "fixed",
+      "backdropFilter": "none",
+      "background": "#000000 @0%",
+      "linkCount": 7,
+      "hasCta": true,
+      "hasMenuButton": false,
+      "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots\\chaosmos.studio\\s-nav.jpg"
+    },
+    "sectionTypes": {
+      "导航栏": [
+        "nav"
+      ],
+      "Hero 首屏": [
+        0
+      ],
+      "产品/作品网格": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "页脚": [
+        12
+      ]
+    },
+    "pick": [
+      {
+        "index": 0,
+        "category": "Hero 首屏",
+        "taste": {
+          "total": 91,
+          "scores": {
+            "A": 18,
+            "B": 19,
+            "C": 18,
+            "D": 18,
+            "E": 18
+          },
+          "note": "彩色点阵粒子字标"
+        }
+      },
+      {
+        "index": 1,
+        "category": "产品/作品网格",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 18,
+            "B": 18,
+            "C": 18,
+            "D": 18,
+            "E": 18
+          },
+          "note": "扇形三张手机卡 + 粒子乱码文字"
+        }
+      },
+      {
+        "index": 12,
+        "category": "页脚",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 18,
+            "B": 18,
+            "C": 18,
+            "D": 18,
+            "E": 18
+          },
+          "note": "黄底 + 彩球 o 字标 + 漂浮气泡 + 在线人数"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tactileui.dev/",
+    "title": "tactileui.dev",
+    "source": "footer.design",
+    "tags": [
+      "footer"
+    ],
+    "sections": [
+      {
+        "index": 0,
+        "role": "other",
+        "confidence": "low",
+        "top": 88,
+        "height": 1220,
+        "columns": 1,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": false,
+        "animated": false,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s0-other.jpg"
+      },
+      {
+        "index": 1,
+        "role": "content",
+        "confidence": "low",
+        "top": 1365,
+        "height": 256,
+        "columns": 2,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s1-content.jpg"
+      },
+      {
+        "index": 2,
+        "role": "content",
+        "confidence": "low",
+        "top": 1621,
+        "height": 348,
+        "columns": 2,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 1,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s2-content.jpg"
+      },
+      {
+        "index": 3,
+        "role": "cta",
+        "confidence": "low",
+        "top": 1970,
+        "height": 542,
+        "columns": 2,
+        "cards": 1,
+        "images": 0,
+        "buttons": 5,
+        "links": 2,
+        "inputs": 9,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": true,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s3-cta.jpg"
+      },
+      {
+        "index": 4,
+        "role": "nav",
+        "confidence": "high",
+        "top": 2642,
+        "height": 151,
+        "columns": 2,
+        "cards": 0,
+        "images": 0,
+        "buttons": 0,
+        "links": 0,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": false,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s4-nav.jpg"
+      },
+      {
+        "index": 5,
+        "role": "pricing",
+        "confidence": "medium",
+        "top": 2836,
+        "height": 815,
+        "columns": 3,
+        "cards": 2,
+        "images": 0,
+        "buttons": 0,
+        "links": 2,
+        "inputs": 0,
+        "background": "#d3d4d0",
+        "color": "#1b1c1e",
+        "gradient": true,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s5-pricing.jpg"
+      },
+      {
+        "index": 6,
+        "role": "pricing",
+        "confidence": "medium",
+        "top": 3651,
+        "height": 456,
+        "columns": 1,
+        "cards": 1,
+        "images": 0,
+        "buttons": 1,
+        "links": 1,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": true,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s6-pricing.jpg"
+      },
+      {
+        "index": 7,
+        "role": "footer",
+        "confidence": "high",
+        "top": 4238,
+        "height": 774,
+        "columns": 2,
+        "cards": 3,
+        "images": 0,
+        "buttons": 2,
+        "links": 20,
+        "inputs": 0,
+        "background": "#000000 @0%",
+        "color": "#1b1c1e",
+        "gradient": true,
+        "animated": true,
+        "tooTall": false,
+        "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s7-footer.jpg"
+      }
+    ],
+    "domain": "tactileui.dev",
+    "industries": [
+      "其他"
+    ],
+    "ok": true,
+    "verdict": "site",
+    "reasons": [
+      "5 个区块,5012px → 行业整站",
+      "功能区:导航栏(nav) CTA 横幅(3) 价格表(5,6) 页脚(7)"
+    ],
+    "status": 200,
+    "pageHeight": 5012,
+    "sticky": 0,
+    "webgl": 0,
+    "video": 0,
+    "fonts": 2,
+    "backgrounds": 11,
+    "h1": "66.24px",
+    "textLength": 3242,
+    "loginWall": false,
+    "lang": "en",
+    "signals": {
+      "h1px": 66,
+      "displayFont": "Instrument Sans",
+      "systemFont": false,
+      "palette": 11,
+      "reveals": 13,
+      "hoverTransitions": 1,
+      "cursor": false,
+      "marquee": false,
+      "smoothScroll": true,
+      "sticky": 0,
+      "signalScore": {
+        "A": 10,
+        "B": 11
+      }
+    },
+    "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev.jpg",
+    "nav": {
+      "height": 65,
+      "position": "sticky",
+      "backdropFilter": "blur(10px)",
+      "background": "#d8d7d2 @94%",
+      "linkCount": 7,
+      "hasCta": true,
+      "hasMenuButton": false,
+      "shot": "C:\\Users\\davin\\AppData\\Local\\Temp\\claude\\cbc2bdb88ef3ed56\\23c17fb8-f24c-41bd-9e83-4416cfdfad67\\scratchpad\\scout\\shots2\\tactileui.dev\\s-nav.jpg"
+    },
+    "sectionTypes": {
+      "导航栏": [
+        "nav"
+      ],
+      "CTA 横幅": [
+        3
+      ],
+      "价格表": [
+        5,
+        6
+      ],
+      "页脚": [
+        7
+      ]
+    },
+    "pick": [
+      {
+        "index": 5,
+        "category": "价格表",
+        "taste": {
+          "total": 92,
+          "scores": {
+            "A": 18,
+            "B": 19,
+            "C": 18,
+            "D": 19,
+            "E": 18
+          },
+          "note": "拟物铝面板 + 拨盘估算时薪 + $99 一次性卡"
+        }
+      },
+      {
+        "index": 7,
+        "category": "页脚",
+        "taste": {
+          "total": 92,
+          "scores": {
+            "A": 18,
+            "B": 18,
+            "C": 19,
+            "D": 19,
+            "E": 18
+          },
+          "note": "硬件按键式链接格 + LCD 名额计数"
+        }
+      },
+      {
+        "index": 3,
+        "category": "CTA 横幅",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 18,
+            "B": 19,
+            "C": 18,
+            "D": 18,
+            "E": 17
+          },
+          "note": "LCD 计时器 + 拖动分割线对比 Tactile/Quiet"
+        }
+      }
+    ]
+  },
+  {
     "url": "https://www.contentarchitecture.dev/",
     "title": "Content Architecture",
     "source": "footer.design",

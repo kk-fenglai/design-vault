@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohmfield · Hardware Deck Footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+<style>
+  body { margin: 0; }
+  html { background: #d8d7d2; color: #1b1c1e; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .foot-title { line-height: 1.3; }
+  
+  .rail { background-color: #e6e6e2; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(24,25,28,.094), 0 30px 60px -36px rgba(24,25,28,.48); }
+  .cell { background-color: #f2f2ef; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(27,28,30,.16); }
+  .well { background-color: #d3d4d0; background-image: linear-gradient(#b6b7b4, #d3d4d0 55%); box-shadow: inset 0 3px 3px -2px rgba(24,25,28,.62), inset 0 9px 12px -9px rgba(24,25,28,.43), inset 0 0 0 1px rgba(24,25,28,.11), inset 0 -1px 0 rgba(255,255,255,.54), 0 1px 0 rgba(255,255,255,.9); }
+  .vfd { background-color: #080b0b; box-shadow: inset 0 2px 8px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.9); color: #c6f3ea; text-shadow: 0 0 6px rgba(198,243,234,.35); }
+  .key { background-color: transparent; background-image: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%), linear-gradient(#f2f2ef, #e1e1dd); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 0 #646561, 0 3px 2px rgba(24,25,28,.34), 0 8px 12px -6px rgba(24,25,28,.24); color: #1b1c1e; transition: transform 70ms cubic-bezier(.2,.7,.2,1), box-shadow 70ms cubic-bezier(.2,.7,.2,1), filter 120ms ease; }
+  .key-dark { background-image: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.1), rgba(255,255,255,0) 60%), linear-gradient(#2d2e31, #1e1f21); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 #070708, 0 3px 2px rgba(24,25,28,.34), 0 8px 12px -6px rgba(24,25,28,.24); color: #efede8; }
+  .key:hover { filter: brightness(1.03); }
+  .key:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 #646561, 0 1px 1px rgba(24,25,28,.3); }
+  .lamp { display: inline-block; width: 7px; height: 7px; flex: none; border-radius: 50%; background-color: var(--lamp); background-image: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 45%); box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 0 6px 1px color-mix(in srgb, var(--lamp) 70%, transparent), 0 0 14px 2px color-mix(in srgb, var(--lamp) 30%, transparent); }
+  .lamp-off { background-color: #b9c2b6; background-image: radial-gradient(circle at 35% 30%, rgba(255,255,255,.25), rgba(255,255,255,0) 55%); box-shadow: inset 0 1px 1.5px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.9); }
+  /* pendant lamp */
+  .rod { background: linear-gradient(90deg, #8f908c, #e6e6e2 45%, #9fa09c); }
+  .cap { background: linear-gradient(90deg, #7d7e7a, #d9dad6 45%, #8f908c); }
+  .shade { border-radius: 90px 90px 6px 6px / 80px 80px 6px 6px; background: linear-gradient(100deg, #8f908c, #d9dad6 38%, #c4c5c1 60%, #8f908c); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 18px 30px -18px rgba(24,25,28,.55); }
+  .rim { border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #fbe3b4, #e9a65a 55%, #b77a3c); box-shadow: inset 0 -2px 0 rgba(24,25,28,.3); transition: filter .3s ease; }
+  .bulb { border-radius: 50%; background: radial-gradient(circle at 45% 40%, #fffdf6, #f7dfae 60%, #e2b46e); transition: opacity .3s ease; }
+  .glow { background: radial-gradient(closest-side, rgba(242,159,5,.22), rgba(242,159,5,0)); transition: opacity .3s ease; pointer-events: none; }
+  .is-off .rim { filter: grayscale(1) brightness(.85); }
+  .is-off .bulb { opacity: .35; }
+  .is-off .glow { opacity: 0; }
+  .cord { background: linear-gradient(90deg, #9fa09c, #e6e6e2, #9fa09c); transition: transform 160ms cubic-bezier(.2,.7,.2,1); }
+  .bead { border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 40% 35%, #f4f4f1, #8f908c); box-shadow: 0 2px 3px rgba(24,25,28,.35); }
+  .is-pulled .cord-group { transform: translateY(12px); }
+  .cord-group { transition: transform 160ms cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { .cord-group, .rim, .bulb, .glow { transition: none; } }
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity .28s cubic-bezier(.16,1,.3,1), transform .28s cubic-bezier(.16,1,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.collapse{visibility:collapse}.absolute{position:absolute}.relative{position:relative}.-top-12{top:-3rem}.bottom-\[calc\(100\%-30px\)\]{bottom:calc(100% - 30px)}.left-\[120px\]{left:120px}.left-\[84px\]{left:84px}.right-0{right:0}.top-\[100px\]{top:100px}.top-\[108px\]{top:108px}.top-\[22px\]{top:22px}.top-\[34px\]{top:34px}.top-\[60px\]{top:60px}.top-\[92px\]{top:92px}.mx-auto{margin-left:auto;margin-right:auto}.-mt-\[2px\]{margin-top:-2px}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-\[18px\]{width:18px;height:18px}.h-6{height:1.5rem}.h-\[14px\]{height:14px}.h-\[16px\]{height:16px}.h-\[176px\]{height:176px}.h-\[260px\]{height:260px}.h-\[26px\]{height:26px}.h-\[300px\]{height:300px}.h-\[30px\]{height:30px}.h-\[36px\]{height:36px}.h-\[38px\]{height:38px}.h-\[78px\]{height:78px}.h-\[calc\(10vh\+30px\)\]{height:calc(10vh + 30px)}.min-h-screen{min-height:100vh}.w-\[12px\]{width:12px}.w-\[166px\]{width:166px}.w-\[170px\]{width:170px}.w-\[24px\]{width:24px}.w-\[300px\]{width:300px}.w-\[30px\]{width:30px}.w-\[3px\]{width:3px}.w-\[6px\]{width:6px}.w-full{width:100%}.max-w-\[519px\]{max-width:519px}.max-w-\[70px\]{max-width:70px}.max-w-\[86px\]{max-width:86px}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-\[43\.2px\]{gap:43.2px}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0\.5{row-gap:.125rem}.gap-y-4{row-gap:1rem}.rounded-\[20\.16px\]{border-radius:20.16px}.rounded-\[3px\]{border-radius:3px}.rounded-\[4\.32px\]{border-radius:4.32px}.rounded-\[6px\]{border-radius:6px}.rounded-\[7px\]{border-radius:7px}.rounded-\[9px\]{border-radius:9px}.rounded-full{border-radius:9999px}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#c97f04\]{--tw-border-opacity:1;border-color:rgb(201 127 4/var(--tw-border-opacity,1))}.border-muted{--tw-border-opacity:1;border-color:rgb(69 71 75/var(--tw-border-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(216 215 210/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-4{padding:1rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.font-mono{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13\.6px\]{font-size:13.6px}.text-\[13px\]{font-size:13px}.text-\[14\.5px\]{font-size:14.5px}.text-\[16px\]{font-size:16px}.text-\[18\.2px\]{font-size:18.2px}.text-\[28px\]{font-size:28px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.02\]{line-height:1.02}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.55\]{line-height:1.55}.leading-\[1\.5\]{line-height:1.5}.leading-none{line-height:1}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[0\.01em\]{letter-spacing:.01em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.1em\]{letter-spacing:.1em}.text-\[\#c97f04\]{--tw-text-opacity:1;color:rgb(201 127 4/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(27 28 30/var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity:1;color:rgb(38 39 42/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(69 71 75/var(--tw-text-opacity,1))}.text-vfdink\/60{color:rgba(198,243,234,.6)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(27 28 30/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:1024px){.lg\:pointer-events-none{pointer-events:none}.lg\:right-\[4vw\]{right:4vw}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-start-2{grid-column-start:2}.lg\:row-start-1{grid-row-start:1}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-\[207px\]{height:207px}.lg\:h-auto{height:auto}.lg\:max-w-\[36vw\]{max-width:36vw}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-\[1fr_3fr\]{grid-template-columns:1fr 3fr}.lg\:gap-\[3vw\]{gap:3vw}.lg\:px-\[150px\]{padding-left:150px;padding-right:150px}.lg\:px-\[4vw\]{padding-left:4vw;padding-right:4vw}.lg\:text-\[2\.4vw\]{font-size:2.4vw}.lg\:text-\[calc\(12px\+0\.35vw\)\]{font-size:calc(12px + .35vw)}}@media (min-width:1600px){.\33xl\:col-span-1{grid-column:span 1/span 1}.\33xl\:col-start-2{grid-column-start:2}.\33xl\:col-start-3{grid-column-start:3}.\33xl\:row-start-1{grid-row-start:1}.\33xl\:h-auto{height:auto}.\33xl\:grid-cols-\[1fr_2fr_1fr\]{grid-template-columns:1fr 2fr 1fr}}</style>
+</head>
+<body class="bg-page font-sans text-ink">
+<div class="relative min-h-screen bg-page text-ink font-sans">
+  <footer class="relative px-5 py-[10vh] lg:px-[150px]">
+    <div class="relative mx-auto lg:px-[4vw]">
+      <div class="grid grid-cols-1 gap-[43.2px] lg:grid-cols-[1fr_3fr] lg:gap-[3vw]">
+
+        <div class="relative h-[300px] lg:h-auto" id="lamp">
+          <div class="rod absolute left-[84px] -translate-x-1/2 bottom-[calc(100%-30px)] h-[calc(10vh+30px)] w-[6px]"></div>
+          <div class="cap absolute left-[84px] -translate-x-1/2 top-[22px] h-[14px] w-[24px] rounded-[3px]"></div>
+          <div class="glow absolute left-[84px] -translate-x-1/2 top-[60px] h-[260px] w-[300px]"></div>
+          <div class="shade absolute left-[84px] -translate-x-1/2 top-[34px] h-[78px] w-[170px]"></div>
+          <div class="rim absolute left-[84px] -translate-x-1/2 top-[100px] h-[26px] w-[166px]"></div>
+          <div class="bulb absolute left-[84px] -translate-x-1/2 top-[92px] h-[30px] w-[30px]"></div>
+          <div class="cord-group absolute left-[120px] top-[108px] flex flex-col items-center">
+            <span class="cord h-[176px] w-[3px] rounded-full"></span>
+            <button type="button" id="bead" aria-label="Pull the lamp cord" aria-pressed="false" class="bead -mt-[2px] h-[16px] w-[12px] text-[13px] font-semibold"></button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="reveal foot-title max-w-[519px] lg:max-w-[36vw] text-[28px] font-bold leading-[1.02] tracking-[-0.035em] text-ink lg:text-[2.4vw]">That's every panel. Tug the cord before you go.</h2>
+          <p class="reveal mt-3 text-[16px] leading-[1.55] text-ink2 lg:text-[calc(12px+0.35vw)]" style="transition-delay:.04s">The cord turns the lamp above on and off, nothing more.</p>
+
+          <div class="reveal rail mt-6 rounded-[20.16px] p-4" style="transition-delay:.08s">
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 3xl:grid-cols-[1fr_2fr_1fr]">
+              <div class="cell rounded-[4.32px] p-4 lg:h-[207px] 3xl:h-auto">
+                <div class="flex items-center gap-2.5 text-[18.2px] font-bold leading-none tracking-[0.14em] text-ink">
+                  <span class="lamp" style="--lamp:#3fa34d"></span>
+                  <svg viewBox="0 0 24 24" fill="none" class="size-[18px]" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="#1b1c1e" stroke-width="2"/><path d="M12 5.5v6.5" stroke="#1b1c1e" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#1b1c1e"/></svg>
+                  <span>OHMFIELD</span>
+                </div>
+                <p class="mt-3 text-[14.5px] leading-[1.55] text-ink2">Control panels for homes that like knobs, for people and their assistants.</p>
+                <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] leading-[1.55] text-muted">
+                  Featured in
+                  <a href="#" class="inline-flex items-center gap-1.5 text-ink2 transition-colors hover:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>Makerlog</a>
+                  <a href="#" class="inline-flex items-center gap-1.5 text-ink2 transition-colors hover:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>Homebench</a>
+                  <a href="#" class="inline-flex items-center gap-1.5 text-ink2 transition-colors hover:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>Wirecut</a>
+                  <a href="#" class="inline-flex items-center gap-1.5 text-ink2 transition-colors hover:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>Kitstand</a>
+                </p>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <a href="#" class="inline-flex h-[36px] items-center gap-2 rounded-[6px] border-[1.5px] px-2.5 text-[11px] font-bold leading-[1.05] border-[#c97f04] text-[#c97f04]"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span class="max-w-[70px]">Pick of the week</span></a>
+                  <a href="#" class="inline-flex h-[36px] items-center gap-2 rounded-[6px] border-[1.5px] px-2.5 text-[11px] font-bold leading-[1.05] border-muted text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span class="max-w-[86px]">Reviewed on Homebench</span></a>
+                </div>
+              </div>
+
+              <div class="well rounded-[4.32px] p-4 lg:col-span-2 3xl:col-span-1 3xl:col-start-2 3xl:row-start-1">
+                <div class="grid grid-cols-1 gap-x-3 gap-y-4 lg:grid-cols-3" id="deck">
+                  <div class="flex flex-col gap-4">
+                    <div data-group>
+                      <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2 lg:pointer-events-none"><span>Product</span><svg class="transition-transform lg:hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                      <div class="mt-2.5 flex-col gap-2 hidden lg:flex">
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Panels</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Scenes</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Pricing</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Changelog</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Roadmap</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-4">
+                    <div data-group>
+                      <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2 lg:pointer-events-none"><span>Learn</span><svg class="transition-transform lg:hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                      <div class="mt-2.5 flex-col gap-2 hidden lg:flex">
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Setup guide</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Docs</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Journal</a>
+                      </div>
+                    </div>
+                    <div data-group>
+                      <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2 lg:pointer-events-none"><span>Own it</span><svg class="transition-transform lg:hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                      <div class="mt-2.5 flex-col gap-2 hidden lg:flex">
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Early box</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-4">
+                    <div data-group>
+                      <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2 lg:pointer-events-none"><span>Legal</span><svg class="transition-transform lg:hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                      <div class="mt-2.5 flex-col gap-2 hidden lg:flex">
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">License</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Terms</a>
+                        <a href="#" class="key flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Privacy</a>
+                      </div>
+                    </div>
+                    <div data-group>
+                      <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-[12px] font-semibold uppercase leading-none tracking-[0.12em] text-ink2 lg:pointer-events-none"><span>Account</span><svg class="transition-transform lg:hidden" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                      <div class="mt-2.5 flex-col gap-2 hidden lg:flex">
+                        <button type="button" class="key key-dark flex h-[38px] items-center rounded-[7px] px-4 text-[13px] font-semibold tracking-[0.01em]">Sign in</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vfd flex flex-col justify-between rounded-[4.32px] p-4 font-mono text-[13.6px] font-medium uppercase leading-[1.5] lg:col-start-2 lg:row-start-1 lg:h-[207px] 3xl:col-start-3 3xl:h-auto">
+                <div class="flex justify-between"><span>Early boxes</span><span>37/40</span></div>
+                <div class="flex gap-6 py-4 tracking-[0.04em]">
+                  <a href="#" class="inline-flex items-center gap-2 transition-colors hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</a>
+                  <a href="#" class="inline-flex items-center gap-2 transition-colors hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Discord</a>
+                </div>
+                <div class="flex items-center justify-between text-vfdink/60">
+                  <span><span>Until 31 Jan ·</span> <span id="days">87</span> <span>days</span></span>
+                  <span class="lamp" style="--lamp:#3fa34d"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between px-1 text-[12px] font-semibold leading-[1.3] tracking-[0.1em] text-muted">
+            <span class="uppercase">© MMXXVI</span>
+            <span class="flex items-center gap-2"><span class="lamp lamp-off"></span><span>Ohmfield Works</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div role="group" aria-label="Language" class="well absolute -top-12 right-0 flex gap-1 rounded-[9px] p-1 lg:right-[4vw]">
+        <button type="button" data-lang="en" class="lang-btn h-6 rounded-[6px] px-2.5 text-[11px] font-semibold text-muted">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn h-6 rounded-[6px] px-2.5 text-[11px] font-semibold text-muted">中文</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // lamp cord
+  const lamp = document.getElementById("lamp"), bead = document.getElementById("bead");
+  let on = true;
+  bead.addEventListener("click", () => {
+    on = !on;
+    lamp.classList.toggle("is-off", !on);
+    bead.setAttribute("aria-pressed", String(!on));
+    lamp.classList.add("is-pulled");
+    setTimeout(() => lamp.classList.remove("is-pulled"), 260);
+  });
+  // days until the next 31 January
+  const now = new Date();
+  let end = new Date(now.getFullYear(), 0, 31, 23, 59, 59);
+  if (now > end) end = new Date(now.getFullYear() + 1, 0, 31, 23, 59, 59);
+  document.getElementById("days").textContent = Math.ceil((end - now) / 86400000);
+  // link groups collapse below lg
+  document.querySelectorAll("[data-group]").forEach((g) => {
+    const btn = g.querySelector("button"), list = btn.nextElementSibling, chev = btn.querySelector("svg");
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      list.classList.toggle("hidden", !open); list.classList.toggle("flex", open);
+      chev.classList.toggle("rotate-180", open);
+    });
+  });
+  // reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // language button look
+  const paint = () => document.querySelectorAll(".lang-btn").forEach((b) => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.classList.toggle("key", on); b.classList.toggle("text-ink", on); b.classList.toggle("text-muted", !on);
+  });
+  new MutationObserver(paint).observe(document.querySelector('[role="group"]'), { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Ohmfield · Hardware Deck Footer": "Ohmfield · 硬件面板页脚",
+  "Language": "语言",
+  "That's every panel. Tug the cord before you go.": "面板就这些，走前拉下灯绳。",
+  "The cord turns the lamp above on and off, nothing more.": "灯绳只管这盏灯的开关，别的不管。",
+  "Pull the lamp cord": "拉灯绳",
+  "Control panels for homes that like knobs, for people and their assistants.": "给喜欢旋钮的家准备的控制面板，人和语音助手都能用。",
+  "Featured in": "报道过我们的",
+  "Pick of the week": "本周精选",
+  "Reviewed on Homebench": "Homebench 测评通过",
+  "Early boxes": "首批盒子",
+  "Until 31 Jan ·": "截至 1 月 31 日 · 还剩",
+  "days": "天",
+  "Product": "产品",
+  "Panels": "面板",
+  "Scenes": "场景",
+  "Pricing": "价格",
+  "Changelog": "更新日志",
+  "Roadmap": "路线图",
+  "Learn": "学习",
+  "Setup guide": "安装指南",
+  "Docs": "文档",
+  "Journal": "随笔",
+  "Own it": "拥有它",
+  "Early box": "预订首批",
+  "Legal": "法律",
+  "License": "许可",
+  "Terms": "条款",
+  "Privacy": "隐私",
+  "Account": "账户",
+  "Sign in": "登录"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

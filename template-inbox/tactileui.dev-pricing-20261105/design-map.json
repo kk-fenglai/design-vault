@@ -1,0 +1,192 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-05",
+    "scope": "section",
+    "sectionIndex": 7,
+    "screenIndex": 5
+  },
+  "meta": {
+    "title": "Ohmfield · Rate Dial Pricing",
+    "scope": "section",
+    "category": "价格表",
+    "tags": [
+      "Pricing",
+      "Skeuomorphic",
+      "Hardware UI",
+      "Interactive dial",
+      "Receipt printer",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Aluminium hardware desk for pricing: drag a metal dial to set your hourly rate, an LCD and a thermal-style receipt print the sums, and the contractor estimate updates live next to a flat $149 one-time plan. EN / 中文 switch.",
+    "language": "en"
+  },
+  "brand": "Ohmfield",
+  "tokens": {
+    "colors": {
+      "background": "#d8d7d2",
+      "well": "#d3d4d0",
+      "plate": "#e6e6e2",
+      "paper": "#f2f2ef",
+      "slip": "#f3efe4",
+      "text": "#1b1c1e",
+      "text2": "#26272a",
+      "muted": "#45474b",
+      "lcd": "#b8bea9",
+      "lcdInk": "#1d2318",
+      "vfd": "#080b0b",
+      "vfdInk": "#c6f3ea",
+      "lampGreen": "#3fa34d",
+      "lampAmber": "#f29f05",
+      "darkKey": "#1e1f21"
+    },
+    "fonts": {
+      "sans": {
+        "original": "Instrument Sans",
+        "replacement": "Instrument Sans",
+        "reason": "原站字体本身在 Google Fonts"
+      },
+      "mono": {
+        "original": "Geist Mono (自托管)",
+        "replacement": "Geist Mono",
+        "reason": "Google Fonts 同名"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 700",
+        "body": "Noto Sans SC 400/500",
+        "reason": "中性无衬线、科技产品气质"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    },
+    "radius": {
+      "panel": "20.16px",
+      "card": "17.28px",
+      "cell": "4.32px",
+      "key": "7px",
+      "lcd": "4px"
+    },
+    "layout": {
+      "pageInset": "左侧原站有 300px 侧栏,预览用 lg:px-[150px] 两侧对称留白 + 4vw 内边距,内容宽度与原站一致(vw − 300 − 8vw)"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "所有面都是拟物硬件:凹槽(well,上暗下亮渐变 + 内阴影)、凸起面板(plate,1px 环 + 下投影)、按键(径向高光 + 2px 实色底边)",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "按键不用 background-color,只用 background-image 画键帽;按下 translateY(2px),70ms",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "状态只用 7px 小灯表达:绿 #3fa34d / 琥珀 #f29f05,带两层外发光",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "数字读数用等宽字放进灰绿 LCD 或黑底青字 VFD",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "标签 12px 600 大写 + 字距,标题 700 负字距,正文 Instrument Sans 400",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "滚动揭示统一 opacity 0 → 1、y 8px → 0、0.28s cubic-bezier(.16,1,.3,1)",
+      "evidence": [
+        "pricing",
+        "cta",
+        "footer"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要品牌色",
+      "decision": "不用品牌强调色,只有铝灰 + 黑 + 两种指示灯色",
+      "reason": "让硬件质感本身成为视觉重点",
+      "evidence": "全站按钮 / 链接没有彩色底",
+      "restraint": true
+    },
+    {
+      "trigger": "需要层次",
+      "decision": "用凹凸阴影,不用模糊玻璃和大面积渐变",
+      "reason": "像真实铝面板",
+      "evidence": "区块内 backdrop-filter 为 0",
+      "restraint": true
+    },
+    {
+      "trigger": "交互",
+      "decision": "每个控件都能真的拨、拉、按",
+      "reason": "硬件隐喻要可触",
+      "evidence": "拨盘、分割线、灯绳都可操作",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 8
+      },
+      "transition": {
+        "duration": 0.28,
+        "ease": [
+          0.16,
+          1,
+          0.3,
+          1
+        ]
+      },
+      "stagger": 0.04,
+      "once": true
+    },
+    "hover": {
+      "key": "filter brightness(1.03) 120ms;:active translateY(2px) 70ms"
+    },
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": []
+  },
+  "sections": [
+    {
+      "role": "pricing",
+      "layout": "grid lg:grid-cols-[1fr_1fr_1.35fr]: 旋钮列 / 打印机列 / 两张方案卡",
+      "elements": [
+        "拨盘 + 刻度 20–200",
+        "LCD 时薪",
+        "RX-7 小票打印机(Feed 重打)",
+        "方案 A 凹槽卡:实时报价区间 + 3 行明细",
+        "方案 B 凸起卡:$149 once + 5 行说明",
+        "算法小字"
+      ]
+    }
+  ],
+  "assets": [],
+  "substitutions": [
+    "原站字体 Instrument Sans / Geist Mono 都在 Google Fonts,照用",
+    "原站文案(AI 代理账单)换成「请师傅装智能家居 vs 买 Ohmfield Box」",
+    "TP-18 打印机换成自绘的 RX-7,小票内容原创",
+    "手机端原站隐藏旋钮只剩两张卡;本模板手机端保留旋钮(竖排在卡片上方),打印机隐藏",
+    "宽屏:旋钮列和打印机列按 desk 宽度 zoom 放大(1440 时为 1)"
+  ]
+}
