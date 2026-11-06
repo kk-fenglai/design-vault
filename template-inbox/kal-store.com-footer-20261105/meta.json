@@ -8,5 +8,5 @@
   "description": "Charcoal footer with rounded top corners: four small-caps link columns, a first-order discount email field with arrow button and consent line, a row of grey payment tiles, and a giant bold wordmark cropped by a white legal bar, with a round ® badge. Mobile turns columns into accordions; EN / 中文 switch.",
   "descriptionZh": "圆角顶边的炭黑页脚：四列小号大写标题的链接、带箭头按钮和同意勾选的首单折扣订阅框、一排灰色支付图标，底部超大粗体品牌字标被白色条款栏截去下沿，右侧一个圆形 ® 徽章。手机端链接列变成折叠菜单，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

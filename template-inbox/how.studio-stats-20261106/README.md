@@ -67,3 +67,12 @@
 - App.tsx:tsc 只报找不到 react / motion 类型(仓库未装依赖),无语法错误
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp,三条卡片完整
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`22b3085f10e4`
+- 详情页:https://design-vault-chi.vercel.app/t/22b3085f10e4
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

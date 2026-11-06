@@ -67,3 +67,12 @@
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos(及其跳转 fastly.picsum.photos);编译后无 cdn.tailwindcss.com,无原站域名
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp;区块本身高约 1024px,高于首屏,封面底部按钮只露出一点
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/ 下的本站目录,交接前整目录删除
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`1ecdea439bea`
+- 详情页:https://design-vault-chi.vercel.app/t/1ecdea439bea
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

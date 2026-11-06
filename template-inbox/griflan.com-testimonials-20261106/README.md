@@ -56,3 +56,12 @@
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp
 - 禁用词计数 0;域名只出现在本文件来源行
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/griflan.com/ 下,交接前整目录删除(未用 cleanup-temp.py)
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`ec65dcb34448`
+- 详情页:https://design-vault-chi.vercel.app/t/ec65dcb34448
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

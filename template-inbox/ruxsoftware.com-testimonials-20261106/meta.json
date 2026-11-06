@@ -8,5 +8,5 @@
   "description": "Near-black brown testimonials block: a five-line 80px bold headline on the left, a bold quote carousel with name, role and four dots on the right (6 s auto-advance, cross-fade), and a pure-CSS pixel-dither edge fading into linen, with an EN / 中文 switch.",
   "descriptionZh": "近黑深棕底的用户评价区：左侧五行 80px 粗体大标题，右侧粗体引言轮播，带姓名、职位和四个圆点（6 秒自动切换、淡入淡出）；底部用纯 CSS 画出的像素抖动边过渡到米白，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

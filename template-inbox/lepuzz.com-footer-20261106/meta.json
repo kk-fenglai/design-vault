@@ -8,5 +8,5 @@
   "description": "Full-bleed yellow footer with a gray scalloped email bar drawn in CSS (bumps follow the width), a long arrow submit with validation and a subscribed state, seven spread links and left/right fine print; links fold into a bordered two-column grid on mobile.",
   "descriptionZh": "明黄满版页脚：CSS 画的灰色扇贝邮件订阅条（波浪数随宽度自适应），长箭头提交，带校验和「已订阅」状态；下面七个链接通栏排开，底部左右两侧小字；手机端链接收成带分隔线的两列。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

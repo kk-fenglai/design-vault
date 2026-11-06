@@ -1,5 +1,15 @@
 # 更改记录
 
+## 2026-11-06 · 后台上传发布 13 个功能区模板
+
+- 用户看过预览后要求「除了删掉的,其他全都上传发布」。走 Chrome 里已登录的线上后台:页面加临时文件框塞入各模板的 meta.json / preview.html / cover.webp / prompt.md / App.tsx,逐个 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知);提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
+- 页脚:Weekfold 截断字标页脚 `6914f3a6032d`、Sunmere 巨型衬线字标页脚 `dd1485032756`、Mondo 涂鸦字标页脚 `a6ed183fa554`、Jigwell 扇贝边订阅页脚 `c277145539ea`、Panetto's 立体电话页脚 `4f82323b17ee`
+- 用户评价:Sunmere 错落气泡用户评价 `1ecdea439bea`、Crewbase 像素抖动边用户评价轮播 `f2b585e41cdf`、Rookery 倾斜引文卡片带 `ec65dcb34448`
+- 表单/登录:Mapleyard 巨型字订阅表单 `30e6bccf120a`、Hemline Hall 红白斜纹订阅条 `c46f9b01c1e8`;数据展示:Corvane 衬线巨型数字成果 `22b3085f10e4`;Hero 首屏:Nico Forsby 像素字标滚动首屏 `1dc09e47da82`;价格表:Quietmark Studio 账本式分档价目表 `b28f35f46c05`
+- 例外:Quietmark(严格分 95)和 Crewbase(严格分 96)低于 98 门槛,用户同意例外发布,README 和台账已注明
+- 验证(不登录):13 个详情页、封面、预览都是 200,`GET /api/items` 里 status=published,线上共 84 个条目。新增 R2 占用约 1 MB
+- 13 个模板的 meta.json status 改为 published,README 末尾加了「上传记录」;`_scout/ledger.json` 13 条 status 改为「已上传」并加 id
+
 ## 2026-11-06 · 删除 Kitewell 实时办公室时钟(buck.co 数据展示)和 Kestrel 侧栏导航(acca.melbourne 导航栏)
 
 - 用户看过预览后要求删除:移除 `template-inbox/buck.co-stats-20261106/`、`template-inbox/acca.melbourne-nav-20261106/`(都是草稿,未上传过);`_scout/ledger.json` 两条 status 改为「已删除」并记 `deleted`

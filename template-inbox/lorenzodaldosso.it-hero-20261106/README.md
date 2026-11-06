@@ -57,3 +57,12 @@
 - 禁用词计数:0;域名命中:仅本文件
 - 封面:make-cover.mjs 首屏整屏 1200×750 webp,走马灯入场已完成
 - 临时文件:site-capture/lorenzodaldosso.it 整个目录已删除(按任务要求不用 cleanup-temp.py)
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`1dc09e47da82`
+- 详情页:https://design-vault-chi.vercel.app/t/1dc09e47da82
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

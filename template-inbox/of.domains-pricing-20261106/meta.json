@@ -8,5 +8,5 @@
   "description": "Three stacked price tiers on oat-coloured paper: each tier is a two-panel row with a slab-serif tier name on the left and uppercase monospace service rows on the right, every row framed by black hairlines with a flat fee and a first-year monthly retainer split by a thin divider; rows fill yellow and indent on hover, with an EN / 中文 switch.",
   "descriptionZh": "米灰底上的三档价目表，上下排列：每档左右两栏，左边一个粗衬线档位名，右边是大写等宽字的服务价目行，每行上下各一条黑色细线，下面分成「一次买断」和「首年按月陪跑」两格，中间一条细竖线；悬停时整行变黄并右移，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

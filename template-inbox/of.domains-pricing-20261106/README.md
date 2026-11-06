@@ -62,3 +62,14 @@
 - i18n-check:1440 / 390 × en / zh 全部通过(放行 Quietmark Studio);中文 1440 首屏和 390 全页截图看过,没有难看的断行,行高不变
 - preview.html 外部请求:只有 fonts.googleapis.com、fonts.gstatic.com;编译后无 cdn.tailwindcss.com,无原站域名
 - 临时文件:scratchpad 里本次采集目录(site-capture 下本站子目录)已整体删除(未用 cleanup-temp.py,按 brief 直接 rm)
+
+## 上传记录
+
+**严格分 95,用户同意例外**(2026-11-06):用户看过预览后要求全部发布;剩余 WARN 见上方验收记录
+
+- 日期:2026-11-06
+- 线上 id:`b28f35f46c05`
+- 详情页:https://design-vault-chi.vercel.app/t/b28f35f46c05
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

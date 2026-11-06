@@ -66,3 +66,12 @@
 - preview.html 外部请求:只有 fonts.googleapis.com、fonts.gstatic.com(编译后已无 cdn.tailwindcss.com)
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp,块居中,四周是暖灰页面底色
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`30e6bccf120a`
+- 详情页:https://design-vault-chi.vercel.app/t/30e6bccf120a
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

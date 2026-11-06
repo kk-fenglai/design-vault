@@ -62,3 +62,12 @@
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp;页脚矮于首屏,封面下方约 1/3 是灰色页面底色
 - 已知小瑕疵:凸弧交汇的尖角处描边略淡(两个椭圆相切处的抗锯齿),整体看不出断线
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 上传记录
+
+- 日期:2026-11-06
+- 线上 id:`c277145539ea`
+- 详情页:https://design-vault-chi.vercel.app/t/c277145539ea
+- 状态:published
+- 上传方式:Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(会发 Discord 通知)
+- 验证(不登录):详情页 200,封面 200,预览 200;`GET /api/items` 里 status=published

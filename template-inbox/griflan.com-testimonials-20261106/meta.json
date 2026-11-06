@@ -8,5 +8,5 @@
   "description": "Near-black testimonials block: a two-line Instrument Serif headline (upright, then italic) over a band of eleven tilted, overlapping quote cards that alternate red and cream, zig-zag between two rows, run off both screen edges and drift left as you scroll; a straight swipe row on phones, with an EN / 中文 switch.",
   "descriptionZh": "近黑底的用户评价区：两行 Instrument Serif 大标题（第一行正体、第二行斜体），下面一条由 11 张倾斜、互相叠压的引文卡片组成的带子，红底与米白底交替、上下两排错落，两端伸出屏幕，随滚动缓缓左移；手机端改为可横向滑动的一排，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }
