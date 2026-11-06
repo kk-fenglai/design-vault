@@ -1,0 +1,26 @@
+{
+  "title": "Kitewell · Live Office Clocks",
+  "titleZh": "Kitewell · 实时办公室时钟",
+  "scope": "section",
+  "category": "数据展示",
+  "tags": [
+    "Live clock",
+    "Office locations",
+    "Ochre",
+    "Flat colour",
+    "Fluid vw type",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "实时时钟",
+    "办公室地址",
+    "赭石黄",
+    "纯色满版",
+    "随视口缩放字号",
+    "中英双语"
+  ],
+  "description": "Full-bleed ochre office block: five cities on an uneven 8-column grid, each with a code and arrow over a large live local time that ticks every minute per time zone, three address lines with a bracketed ↗ map link, then email and phone; type scales with the window, with an EN / 中文 switch.",
+  "descriptionZh": "赭石黄满版的办公室信息区：五座城市排在不等宽的 8 栏网格里，每座城市先是城市名加箭头，下面是按各自时区每分钟走动的大号当地时间，再接三行地址（国家后带括号斜箭头地图链接）和邮箱、电话；字号随窗口等比缩放，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

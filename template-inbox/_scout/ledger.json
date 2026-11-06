@@ -1017,5 +1017,42 @@
       "侧栏贴左 → 舞台正中的 fixed 面板(22% 海军蓝描边),下接 80vh 填充区;手机端折成顶栏 + 菜单按钮"
     ],
     "notes": "按序号 100(17/17),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S4",
+    "source": "httpster",
+    "url": "https://buck.co/",
+    "domain": "buck.co",
+    "dir": "template-inbox/buck.co-stats-20261106",
+    "scope": "section",
+    "sectionIndex": 2,
+    "category": "数据展示",
+    "title": "Kitewell · Live Office Clocks",
+    "titleZh": "Kitewell · 实时办公室时钟",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "赭石底 + 五个城市的实时时钟大字 + 地址列;同 S2 例外(85 线)"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 features→footer:预览里这块是唯一的块且链接 ≥ 6,extract.js 规则判成 footer,脚本判定假象;色板 / 字号 / 区块数无 WARN,各宽度网格和字号一致"
+    ],
+    "substitutions": [
+      "Mabry → Albert Sans;中文 Noto Sans SC",
+      "5 个城市换成虚构的里斯本 / 多伦多 / 首尔 / 墨西哥城 / 柏林,时区真实",
+      "原站随机换底色 → 固定赭石 #fbb017",
+      "大字时间按实测 52px@1440 做"
+    ],
+    "notes": "实时时钟按时区每分钟更新;i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
   }
 ]

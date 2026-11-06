@@ -1,0 +1,43 @@
+{
+  "brand": "Kitewell (fictional motion & illustration studio with five offices)",
+  "source": { "scope": "section", "sectionIndex": 2, "mobileSectionIndexes": [9, 10, 11, 12, 13], "role": "stats", "note": "office clock block at the top of the footer" },
+  "tokens": {
+    "colors": {
+      "ochre": "#fbb017",
+      "ink": "#000000"
+    },
+    "colorNote": "The original paints this block in a colour picked per visit (desktop capture #fbb017 ochre, mobile capture #ffb18e peach). The template fixes the ochre.",
+    "fonts": {
+      "sans": { "family": "Albert Sans", "weights": [400, 700], "original": "Mabry (commercial, one 'normal' face loaded)", "why": "geometric grotesk with round bowls; only 400/700 are loaded so the declared weight 100 renders as the 400 face, exactly as on the original" },
+      "zh": { "heading": "Noto Sans SC 700 / 400", "body": "Noto Sans SC 400", "why": "中性无衬线,按 SKILL 气质表第二行" }
+    },
+    "type": {
+      "clock": "52.34px @1440 (3.6344vw from 1088px) / 39px @832px / 25px @640px / 20px bold below 640px; line-height 1; weight 400",
+      "body": "21.44px @1440 (1.4889vw from 1088px) / 20px below; line-height 1.4; declared weight 100"
+    },
+    "grid": {
+      "desktop": "8 columns, gap 3.7222vw / 1.4889vw, padding 2.9778vw; cities span 2,2,3 / 2,2",
+      "tablet": "640px–1088px: two cities per row (span 4), padding 25px (30px from 832px), gap 50px / 20px",
+      "mobile": "below 640px: one city per row, each city is a two-column flex row (clock left, address right, gap 10px), padding 20px"
+    },
+    "radii": [],
+    "shadows": []
+  },
+  "patterns": [
+    "One flat colour field, black text only; no rules, cards, icons or images",
+    "Hierarchy only by size: a big two-line clock (code + arrow / live time) over small address text",
+    "Everything is sized in vw above 1088px, so the whole block scales with the window",
+    "Links look like plain text; hover fades them to 50% opacity in 0.2s",
+    "Map link is a tiny ↗ in brackets after the country"
+  ],
+  "principles": [
+    { "trigger": "Five offices", "decision": "Uneven 8-column grid (2,2,3 / 2,2), second row left-aligned with a hole on the right", "reason": "reads as a typeset list rather than a dashboard", "evidence": "1440 capture: x 43 / 387 / 731, third column 494px wide" },
+    { "trigger": "Live times", "decision": "Clock set in the same face as body, only bigger, no seconds, no AM/PM styling", "reason": "time is content, not a widget", "evidence": "h3 52px/400, <time> per city" },
+    { "trigger": "Restraint", "decision": "No borders, shadows, radii, icons, gradients or animation besides the ticking minute", "reason": "the colour field carries the block", "evidence": "extract.js: shadows [], gradients [], no reveals" }
+  ],
+  "motion": { "entrance": "none", "scrollReveal": "none", "hover": "links opacity 1 → 0.5, 0.2s ease-in-out", "live": "times update every minute via Intl.DateTimeFormat" },
+  "sections": [
+    { "role": "stats", "layout": "8-col grid, 5 city cells", "elements": "per city: code + → / time (h3), 3 address lines with (↗) map link, blank line, email + phone (5th city: email only)" }
+  ],
+  "assets": []
+}
