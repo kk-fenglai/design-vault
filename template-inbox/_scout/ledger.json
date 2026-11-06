@@ -1054,5 +1054,43 @@
       "大字时间按实测 52px@1440 做"
     ],
     "notes": "实时时钟按时区每分钟更新;i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S5",
+    "source": "httpster",
+    "url": "https://lepuzz.com/",
+    "domain": "lepuzz.com",
+    "dir": "template-inbox/lepuzz.com-footer-20261106",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "页脚",
+    "title": "Jigwell · Scalloped Newsletter Footer",
+    "titleZh": "Jigwell · 扇贝边订阅页脚",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黄底 + 灰色扇贝形邮件条 + 一行链接;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站 #6 只是页脚右栏,左边字标栏没做,预览条 1300px 对原站 910px",
+      "扇贝交汇处描边略淡"
+    ],
+    "substitutions": [
+      "自托管 Helvetica → Arimo;中文 Noto Sans SC",
+      "扇贝 PNG 背景 → CSS mask(radial-gradient 平铺)+ 1.5px 描边,随宽度变化",
+      "箭头 / 对勾自绘 SVG",
+      "手机端链接两列"
+    ],
+    "notes": "按序号 100,i18n 全过,表单可用"
   }
 ]
