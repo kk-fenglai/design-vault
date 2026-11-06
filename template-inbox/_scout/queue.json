@@ -966,7 +966,24 @@
         "E": 13
       },
       "note": "米白 + 淡紫 + 166px 窄体;课程卡"
-    }
+    },
+    "pick": [
+      {
+        "index": 13,
+        "category": "表单/登录",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 19,
+            "B": 16,
+            "C": 19,
+            "D": 17,
+            "E": 19
+          },
+          "note": "粉紫双栏订阅块 + 右半巨型窄体 Sign Up + 衬线标题;纯 CSS"
+        }
+      }
+    ]
   },
   {
     "url": "https://www.francomariaricci.com/",
@@ -1132,7 +1149,24 @@
         "E": 13
       },
       "note": "大字 + 产品盒照片;涂鸦字标"
-    }
+    },
+    "pick": [
+      {
+        "index": 5,
+        "category": "页脚",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 19,
+            "B": 14,
+            "C": 18,
+            "D": 16,
+            "E": 19
+          },
+          "note": "珊瑚红满版 + 巨型涂鸦字标出血 + 左列小字;字标要换展示字"
+        }
+      }
+    ]
   },
   {
     "url": "https://carolanneward.com/",
