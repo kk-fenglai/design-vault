@@ -1,5 +1,61 @@
 [
   {
+    "url": "https://acca.melbourne/",
+    "title": "ACCA",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/acca-melbourne/",
+    "domain": "acca.melbourne",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": "nav",
+        "category": "导航栏",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 19,
+            "D": 17,
+            "E": 17
+          },
+          "note": "天蓝侧栏导航:字标 + 分组链接 + 搜索 + 开放时间,整列侧边"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://buck.co/",
+    "title": "Buck",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/buck/",
+    "domain": "buck.co",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 2,
+        "category": "数据展示",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 18,
+            "B": 17,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "赭石底 + 五个城市的实时时钟大字 + 地址列;纯 CSS,时钟会走"
+        }
+      }
+    ]
+  },
+  {
     "url": "https://www.contentarchitecture.dev/",
     "title": "Content Architecture",
     "source": "footer.design",
