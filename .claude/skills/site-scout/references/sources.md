@@ -50,4 +50,5 @@
 - navbar.gallery:14 条导航里 1 条过 90(contentarchitecture.dev);footer.design 列表大、风格杂
 - **最好的来源是 queue.json 里审美分 ≥ 70 的整站**(已经知道好看):daylight-health.com 页脚 88、用户评价 85,kal-store.com 页脚 85。功能区模式先对这些站跑 `screen.mjs --sections`,再去专门画廊
 - 第一批(S2)用户同意放宽到 85 做 3 块,90 分线不变
+- 2026-11-06 全天功能区模式命中率(85 线):dark.design 全量 246 个站里过线 1 块(griflan);minimal.gallery 第 13–20 页 137 个站 3 块;httpster 行业页第 3–5 页死链多(ERR_NAME_NOT_RESOLVED),36 个里能开 17 个,过线 1 块;httpster interactive / non-standard / print / retro 风格页几乎全是单屏站,没有块。**最稳的还是 queue.json 里审美 ≥ 70 的整站**(daylight、kal-store、lamanna、lepuzz、of.domains 都来自这里)。CTA 横幅这一类 400 多个站里没有一块过 80,基本都是「一句话 + 按钮」
 
