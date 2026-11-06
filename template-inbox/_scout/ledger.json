@@ -1411,7 +1411,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [
       "初筛 #13 → 采集后 #12;手机端单独重跑 extract.js",
       "引文实测 28px(不是初筛估的 18–20),窄的观感来自 -0.05em 字距",
@@ -1421,7 +1421,8 @@
       "Instrument Sans 原样(Google Fonts);中文 Noto Sans SC 500",
       "四段引文自写,品牌 Tumblewick"
     ],
-    "notes": "按序号 100,i18n 全过"
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-06 用户看过后要求删除"
   },
   {
     "date": "2026-11-06",

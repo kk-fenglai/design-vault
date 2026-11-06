@@ -1,5 +1,9 @@
 # 更改记录
 
+## 2026-11-06 · 删除 Tumblewick 大写引文海报(vemvem.com 用户评价)
+
+- 用户看过预览后要求删除:移除 `template-inbox/vemvem.com-testimonials-20261106/`(未上传过,线上无此条目);`_scout/ledger.json` 该条 status 改为「已删除」并记 `deleted`
+
 ## 2026-11-06 · 合并 claude/upbeat-rubin-95dh1x:16 个功能区模板草稿进 main
 
 - 分支新增 28 个提交:`template-inbox/` 下 16 个功能区模板(都是 draft,未上传),site-scout skill 文档小改,`extract.js` 页脚判定改为「最后一块且链接多」只在页面 ≥ 3 块时成立
