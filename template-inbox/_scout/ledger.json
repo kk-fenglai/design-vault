@@ -1309,5 +1309,42 @@
       "Low 档 5 行 → 3/3/4 行,三块合成一块"
     ],
     "notes": "行悬停照原站(变黄 + 左缩进);i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S9",
+    "source": "minimal.gallery",
+    "url": "https://ruxsoftware.com/",
+    "domain": "ruxsoftware.com",
+    "dir": "template-inbox/ruxsoftware.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 8,
+    "category": "用户评价",
+    "title": "Crewbase · Dither-edge Testimonial Carousel",
+    "titleZh": "Crewbase · 像素抖动边用户评价轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深棕底 + 巨型粗体标题 + 引文轮播 + 像素抖动渐变边;同 S2 例外(85 线)"
+    },
+    "score": 96,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "手机端 #0 列数 WARN:原站 Swiper 轨道含 8 个循环克隆算 12 列,预览 4 张真实幻灯;不加克隆节点凑分,属测量假象"
+    ],
+    "substitutions": [
+      "VC Nudge → Inter Tight;中文 Noto Sans SC",
+      "抖动边 PNG → 纯 CSS 像素抖动(15 层 conic-gradient)",
+      "Swiper 横向滑动 → 淡入淡出轮播,6 秒自动",
+      "品牌 Crewbase,引文 / 人名 / 公司全部虚构"
+    ],
+    "notes": "i18n 全过;唯一 WARN 是 Swiper 克隆节点的列数假象,等用户定例外"
   }
 ]

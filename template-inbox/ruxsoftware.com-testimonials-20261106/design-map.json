@@ -1,0 +1,49 @@
+{
+  "source": { "scope": "section", "sectionIndex": 8, "mobileSectionIndex": 7, "captured": "2026-11-06", "viewport": [1440, 900] },
+  "brand": "Crewbase",
+  "tokens": {
+    "colors": { "bark": "#291a02", "linen": "#ece9e4", "pageAround": "#ece9e4" },
+    "fonts": {
+      "en": { "original": "VC Nudge (commercial grotesk)", "replacement": "Inter Tight", "weights": [400, 500, 700] },
+      "zh": { "heading": "Noto Sans SC 700", "body": "Noto Sans SC 400", "reason": "neutral SaaS / B2B grotesk tone -> Noto Sans SC row of the font table" }
+    },
+    "type": {
+      "heading": { "size": "80px @1440 / 36.16px @390", "weight": 700, "lineHeight": 1.1, "letterSpacing": "-0.01em", "lines": 5 },
+      "quote": { "size": "30px @1440 / 16.67px @390", "weight": 700, "lineHeight": 1.1, "letterSpacing": "-0.01em" },
+      "name": { "size": "30px / 16.67px", "weight": 700 },
+      "role": { "size": "21px / 18px", "weight": 400, "lineHeight": 1.3, "letterSpacing": "0.02em" }
+    },
+    "container": { "maxWidth": "1440px", "paddingX": "32px @1440 / 13px @390" },
+    "radii": ["80px (dots, language buttons)"],
+    "shadows": []
+  },
+  "patterns": [
+    "Only two colors: near-black brown #291a02 and linen #ece9e4; lighter steps only via opacity",
+    "One grotesk family, almost everything bold 700 with slightly negative tracking; only the role line is 400",
+    "Square geometry: no cards, no borders, no shadows; only the pagination dots are round",
+    "Section rhythm: 80px space, content, 80px space, then a full-bleed texture strip",
+    "Two equal columns from an auto-fit grid (6 tracks, 4 collapsed), 20px gap",
+    "Texture is a pixel dither from brown to linen at the section bottom"
+  ],
+  "principles": [
+    { "trigger": "testimonial needs authority", "decision": "giant 5-line headline beside a bold quote", "reason": "type scale carries the hierarchy", "evidence": "h2 80px/700 vs quote 30px/700", "restraint": false },
+    { "trigger": "quote presentation", "decision": "no card, no quote icon, no avatar, no stars", "reason": "keeps the block typographic", "evidence": "quote sits directly on #291a02", "restraint": true },
+    { "trigger": "transition to next light section", "decision": "pixel dither edge instead of a hard line or gradient", "reason": "bridges dark to light with a retro texture", "evidence": "123px strip, 11.7:1, at the section bottom", "restraint": false },
+    { "trigger": "carousel controls", "decision": "four 16px dots only, active at full opacity, others 50%", "reason": "no arrows or counters", "evidence": "swiper bullets 16px, gap 8px, opacity .5/1", "restraint": true }
+  ],
+  "motion": {
+    "scrollReveal": "none (scroll-probe found no reveals)",
+    "carousel": "original: slide 600ms, autoplay 5000ms, loop; template: cross-fade 600ms ease-in-out, auto-advance 6000ms (brief asked for fade + 6 s)",
+    "hover": "none on dots; language buttons only",
+    "pointer": "none in this block"
+  },
+  "sections": [
+    {
+      "role": "testimonials",
+      "layout": "2 equal columns >= md, stacked below",
+      "elements": ["h2 headline ~75 chars", "4 slides: quote 140-270 chars + name + role/company", "4 dots", "dither strip 123px / 76px"],
+      "heights": { "desktop": 721, "mobile": 681 }
+    }
+  ],
+  "assets": []
+}

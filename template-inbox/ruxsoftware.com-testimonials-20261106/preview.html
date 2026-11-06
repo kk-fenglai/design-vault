@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewbase · Dither-edge Testimonial Carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ece9e4; color: #291a02; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: #ece9e4; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .t-head { line-height: 1.3; }
+  html[lang="zh-CN"] .t-quote { line-height: 1.45; }
+  .lang-btn { background: transparent; color: #ece9e4; }
+  .lang-btn:hover { background: rgba(236, 233, 228, 0.15); }
+  .lang-btn[aria-pressed="true"] { background: #ece9e4; color: #291a02; }
+.dither { position: relative; height: 76px; overflow: hidden; }
+@media (min-width: 768px) { .dither { height: 123px; } }
+.dither > i { position: absolute; inset: 0; display: block; --px: conic-gradient(at 3px 3px, transparent 75%, #ece9e4 0); background-image: var(--px), var(--px), var(--px), var(--px), var(--px), var(--px); }
+.dither > .d1 { background-size: 42px 42px, 57px 33px, 45px 39px, 36px 51px, 48px 36px, 42px 42px; background-position: 24px 39px, 42px 21px, 27px 9px, 24px 45px, 15px 3px, 6px 3px; -webkit-mask-image: linear-gradient(transparent 0.0%, #000 0.0%); mask-image: linear-gradient(transparent 0.0%, #000 0.0%); }
+.dither > .d2 { background-size: 78px 66px, 54px 96px, 84px 63px, 60px 87px, 78px 66px, 60px 87px; background-position: 66px 60px, 36px 84px, 57px 60px, 0px 78px, 3px 3px, 21px 57px; -webkit-mask-image: linear-gradient(transparent 6.2%, #000 6.2%); mask-image: linear-gradient(transparent 6.2%, #000 6.2%); }
+.dither > .d3 { background-size: 36px 72px, 51px 51px, 45px 57px, 36px 72px, 60px 42px, 72px 36px; background-position: 21px 30px, 18px 48px, 12px 45px, 3px 42px, 39px 24px, 6px 33px; -webkit-mask-image: linear-gradient(transparent 12.5%, #000 12.5%); mask-image: linear-gradient(transparent 12.5%, #000 12.5%); }
+.dither > .d4 { background-size: 45px 57px, 54px 48px, 54px 48px, 39px 66px, 39px 66px, 36px 72px; background-position: 36px 21px, 0px 6px, 9px 36px, 12px 36px, 0px 63px, 9px 3px; -webkit-mask-image: linear-gradient(transparent 18.8%, #000 18.8%); mask-image: linear-gradient(transparent 18.8%, #000 18.8%); }
+.dither > .d5 { background-size: 51px 48px, 36px 69px, 63px 39px, 39px 63px, 69px 36px, 42px 60px; background-position: 36px 39px, 30px 18px, 24px 15px, 15px 0px, 9px 6px, 3px 0px; -webkit-mask-image: linear-gradient(transparent 25.0%, #000 25.0%); mask-image: linear-gradient(transparent 25.0%, #000 25.0%); }
+.dither > .d6 { background-size: 30px 54px, 48px 33px, 42px 39px, 33px 48px, 30px 54px, 27px 60px; background-position: 21px 15px, 18px 21px, 33px 36px, 30px 36px, 18px 18px, 12px 0px; -webkit-mask-image: linear-gradient(transparent 31.2%, #000 31.2%); mask-image: linear-gradient(transparent 31.2%, #000 31.2%); }
+.dither > .d7 { background-size: 30px 39px, 39px 30px, 48px 24px, 30px 39px, 45px 27px, 27px 42px; background-position: 18px 27px, 3px 0px, 18px 21px, 27px 15px, 18px 3px, 9px 27px; -webkit-mask-image: linear-gradient(transparent 37.5%, #000 37.5%); mask-image: linear-gradient(transparent 37.5%, #000 37.5%); }
+.dither > .d8 { background-size: 39px 30px, 33px 33px, 27px 42px, 36px 30px, 39px 30px, 42px 27px; background-position: 0px 27px, 27px 21px, 21px 39px, 18px 6px, 12px 9px, 9px 9px; -webkit-mask-image: linear-gradient(transparent 43.8%, #000 43.8%); mask-image: linear-gradient(transparent 43.8%, #000 43.8%); }
+.dither > .d9 { background-size: 24px 36px, 39px 21px, 21px 42px, 24px 36px, 36px 24px, 30px 27px; background-position: 9px 30px, 21px 12px, 0px 3px, 12px 9px, 18px 12px, 27px 21px; -webkit-mask-image: linear-gradient(transparent 50.0%, #000 50.0%); mask-image: linear-gradient(transparent 50.0%, #000 50.0%); }
+.dither > .d10 { background-size: 27px 30px, 21px 39px, 33px 24px, 24px 33px, 21px 39px, 24px 33px; background-position: 6px 3px, 9px 24px, 27px 3px, 9px 0px, 9px 21px, 0px 6px; -webkit-mask-image: linear-gradient(transparent 56.2%, #000 56.2%); mask-image: linear-gradient(transparent 56.2%, #000 56.2%); }
+.dither > .d11 { background-size: 21px 24px, 18px 30px, 33px 15px, 27px 21px, 18px 30px, 30px 18px; background-position: 12px 6px, 3px 21px, 30px 12px, 6px 12px, 0px 21px, 12px 0px; -webkit-mask-image: linear-gradient(transparent 62.5%, #000 62.5%); mask-image: linear-gradient(transparent 62.5%, #000 62.5%); }
+.dither > .d12 { background-size: 15px 27px, 15px 27px, 15px 27px, 21px 21px, 15px 27px, 18px 24px; background-position: 0px 21px, 6px 15px, 0px 3px, 6px 15px, 3px 15px, 15px 21px; -webkit-mask-image: linear-gradient(transparent 68.8%, #000 68.8%); mask-image: linear-gradient(transparent 68.8%, #000 68.8%); }
+.dither > .d13 { background-size: 24px 12px, 24px 12px, 18px 18px, 15px 21px, 15px 21px, 21px 15px; background-position: 18px 0px, 0px 9px, 0px 12px, 0px 15px, 6px 9px, 9px 12px; -webkit-mask-image: linear-gradient(transparent 75.0%, #000 75.0%); mask-image: linear-gradient(transparent 75.0%, #000 75.0%); }
+.dither > .d14 { background-size: 18px 15px, 12px 24px, 18px 15px, 15px 18px, 21px 12px, 15px 18px; background-position: 9px 12px, 0px 12px, 9px 0px, 0px 9px, 15px 9px, 0px 6px; -webkit-mask-image: linear-gradient(transparent 81.2%, #000 81.2%); mask-image: linear-gradient(transparent 81.2%, #000 81.2%); }
+.dither > .d15 { background-size: 12px 15px, 12px 15px, 15px 12px, 15px 12px, 15px 12px, 15px 12px; background-position: 3px 12px, 6px 9px, 3px 6px, 6px 3px, 3px 3px, 12px 6px; -webkit-mask-image: linear-gradient(transparent 87.5%, #000 87.5%); mask-image: linear-gradient(transparent 87.5%, #000 87.5%); }
+.dither > .d16 { background: #ece9e4; -webkit-mask-image: linear-gradient(transparent 93.8%, #000 93.8%); mask-image: linear-gradient(transparent 93.8%, #000 93.8%); }
+
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none !important; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.right-\[clamp\(13px\2c calc\(5\.94px\+1\.81vw\)\2c 32px\)\]{right:clamp(13px,calc(5.94px + 1.81vw),32px)}.top-3{top:.75rem}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-3{margin-bottom:.75rem}.mt-10{margin-top:2.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-full{width:100%}.max-w-\[1440px\]{max-width:1440px}.shrink-0{flex-shrink:0}.translate-x-0{--tw-translate-x:0px}.translate-x-0,.translate-x-\[-100\%\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-\[-100\%\]{--tw-translate-x:-100%}.translate-x-\[-200\%\]{--tw-translate-x:-200%}.translate-x-\[-200\%\],.translate-x-\[-300\%\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-\[-300\%\]{--tw-translate-x:-300%}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.items-center{align-items:center}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-6{row-gap:1.5rem}.overflow-hidden{overflow:hidden}.text-pretty{text-wrap:pretty}.rounded-\[80px\]{border-radius:80px}.border-\[1\.5px\]{border-width:1.5px}.border-solid{border-style:solid}.border-linen{--tw-border-opacity:1;border-color:rgb(236 233 228/var(--tw-border-opacity,1))}.bg-bark{--tw-bg-opacity:1;background-color:rgb(41 26 2/var(--tw-bg-opacity,1))}.bg-linen{--tw-bg-opacity:1;background-color:rgb(236 233 228/var(--tw-bg-opacity,1))}.px-3{padding-left:.75rem;padding-right:.75rem}.px-\[clamp\(13px\2c calc\(5\.94px\+1\.81vw\)\2c 32px\)\]{padding-left:clamp(13px,calc(5.94px + 1.81vw),32px);padding-right:clamp(13px,calc(5.94px + 1.81vw),32px)}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-12{padding-bottom:3rem}.pt-12{padding-top:3rem}.font-sans{font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[14px\]{font-size:14px}.text-\[18px\]{font-size:18px}.text-\[clamp\(16px\2c calc\(11\.72px\+1\.27vw\)\2c 30px\)\]{font-size:clamp(16px,calc(11.72px + 1.27vw),30px)}.text-\[clamp\(36px\2c calc\(19\.88px\+4\.175vw\)\2c 80px\)\]{font-size:clamp(36px,calc(19.88px + 4.175vw),80px)}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.3\]{line-height:1.3}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[0\.02em\]{letter-spacing:.02em}.text-linen{--tw-text-opacity:1;color:rgb(236 233 228/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-50{opacity:.5}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background-color\2c color\]{transition-property:background-color,color;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-\[600ms\]{transition-duration:.6s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:768px){.md\:top-6{top:1.5rem}.md\:grid-cols-\[repeat\(auto-fit\2c minmax\(200px\2c 1fr\)\)\]{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.md\:pb-20{padding-bottom:5rem}.md\:pt-20{padding-top:5rem}.md\:text-\[21px\]{font-size:21px}}</style>
+</head>
+<body class="font-sans">
+<main class="min-h-screen bg-linen py-[10vh] font-sans">
+  <section class="testimonials relative overflow-hidden bg-bark text-linen">
+    <div class="mx-auto max-w-[1440px] px-[clamp(13px,calc(5.94px+1.81vw),32px)] pb-12 pt-12 md:pb-20 md:pt-20">
+      <div class="grid grid-cols-1 gap-x-5 gap-y-6 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+        <h2 class="t-head text-pretty text-[clamp(36px,calc(19.88px+4.175vw),80px)] font-bold leading-[1.1] tracking-[-0.01em]">What equipment rental and field service teams say about running on Crewbase.</h2>
+        <div>
+          <div class="flex">
+          <figure class="slide w-full shrink-0 transition-opacity duration-[600ms] ease-in-out translate-x-0 opacity-100">
+            <blockquote><p class="t-quote mb-12 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">“Crewbase pulled our depots, vans and invoices into one view. Dispatch stopped guessing, billing stopped chasing paperwork, and month-end close went from nine days to three.”</p></blockquote>
+            <figcaption>
+              <h3 class="mb-3 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">Mara Okonkwo</h3>
+              <p class="text-[18px] font-normal leading-[1.3] tracking-[0.02em] md:text-[21px]">Head of Operations, Tidewell Hire</p>
+            </figcaption>
+          </figure>
+          <figure class="slide w-full shrink-0 transition-opacity duration-[600ms] ease-in-out translate-x-[-100%] pointer-events-none opacity-0" aria-hidden="true">
+            <blockquote><p class="t-quote mb-12 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">“We had outgrown spreadsheets and a patchwork of apps that never agreed with each other. Crewbase gave us one system that grows with every new branch and every new fleet, without adding people just to keep it running.”</p></blockquote>
+            <figcaption>
+              <h3 class="mb-3 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">Julian Ferre</h3>
+              <p class="text-[18px] font-normal leading-[1.3] tracking-[0.02em] md:text-[21px]">Finance Director, Northgate Plant Co.</p>
+            </figcaption>
+          </figure>
+          <figure class="slide w-full shrink-0 transition-opacity duration-[600ms] ease-in-out translate-x-[-200%] pointer-events-none opacity-0" aria-hidden="true">
+            <blockquote><p class="t-quote mb-12 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">“Their consultants pick up the phone, know our equipment by name and fix issues before we even spot them. Two years in, they still feel like part of our own team, not a vendor we call when something breaks.”</p></blockquote>
+            <figcaption>
+              <h3 class="mb-3 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">Priya Sandhu</h3>
+              <p class="text-[18px] font-normal leading-[1.3] tracking-[0.02em] md:text-[21px]">CEO, Ridgeback Lifts</p>
+            </figcaption>
+          </figure>
+          <figure class="slide w-full shrink-0 transition-opacity duration-[600ms] ease-in-out translate-x-[-300%] pointer-events-none opacity-0" aria-hidden="true">
+            <blockquote><p class="t-quote mb-12 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">“No other partner we met came close on both the functional and the technical side. They mapped every depot process before touching a single setting, trained each branch manager in person, and go-live landed on the exact date they promised. Our crews barely noticed the switch.”</p></blockquote>
+            <figcaption>
+              <h3 class="mb-3 text-[clamp(16px,calc(11.72px+1.27vw),30px)] font-bold leading-[1.1] tracking-[-0.01em]">Tomas Lindqvist</h3>
+              <p class="text-[18px] font-normal leading-[1.3] tracking-[0.02em] md:text-[21px]">IT Systems Lead, Halvard Tools</p>
+            </figcaption>
+          </figure>
+          </div>
+          <div class="mt-10 flex gap-2">
+          <button type="button" aria-label="Show testimonial 1" class="dot h-4 w-4 cursor-pointer rounded-[80px] bg-linen transition-opacity duration-200 opacity-100" aria-current="true"></button>
+          <button type="button" aria-label="Show testimonial 2" class="dot h-4 w-4 cursor-pointer rounded-[80px] bg-linen transition-opacity duration-200 opacity-50"></button>
+          <button type="button" aria-label="Show testimonial 3" class="dot h-4 w-4 cursor-pointer rounded-[80px] bg-linen transition-opacity duration-200 opacity-50"></button>
+          <button type="button" aria-label="Show testimonial 4" class="dot h-4 w-4 cursor-pointer rounded-[80px] bg-linen transition-opacity duration-200 opacity-50"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dither" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><i class="d5"></i><i class="d6"></i><i class="d7"></i><i class="d8"></i><i class="d9"></i><i class="d10"></i><i class="d11"></i><i class="d12"></i><i class="d13"></i><i class="d14"></i><i class="d15"></i><i class="d16"></i></div>
+    <div role="group" aria-label="Language" class="absolute right-[clamp(13px,calc(5.94px+1.81vw),32px)] top-3 z-20 flex items-center gap-1 md:top-6">
+      <button type="button" data-lang="en" class="lang-btn h-8 cursor-pointer rounded-[80px] border-[1.5px] border-solid border-linen px-3 font-sans text-[14px] font-medium leading-none transition-[background-color,color] duration-200">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-8 cursor-pointer rounded-[80px] border-[1.5px] border-solid border-linen px-3 font-sans text-[14px] font-medium leading-none transition-[background-color,color] duration-200">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = [...document.querySelectorAll(".dot")];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let index = 0, timer = null;
+  const show = (n) => {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const on = i === index;
+      s.classList.toggle("opacity-100", on);
+      s.classList.toggle("opacity-0", !on);
+      s.classList.toggle("pointer-events-none", !on);
+      if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle("opacity-100", i === index);
+      d.classList.toggle("opacity-50", i !== index);
+      if (i === index) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+    });
+  };
+  const start = () => { if (reduce) return; clearInterval(timer); timer = setInterval(() => show(index + 1), 6000); };
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); start(); }));
+  start();
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "What equipment rental and field service teams say about running on Crewbase.": "设备租赁与外勤服务团队，聊聊在 Crewbase 上跑业务的感受。",
+  "“Crewbase pulled our depots, vans and invoices into one view. Dispatch stopped guessing, billing stopped chasing paperwork, and month-end close went from nine days to three.”": "“Crewbase 把我们的仓库、车辆和账单收进同一个视图。调度不用再靠猜，开票不用再追单据，月结从九天缩短到三天。”",
+  "“We had outgrown spreadsheets and a patchwork of apps that never agreed with each other. Crewbase gave us one system that grows with every new branch and every new fleet, without adding people just to keep it running.”": "“表格和一堆互不相通的零散应用早就撑不住了。Crewbase 让我们只用一套系统，每开一家分店、每添一支车队都能跟上，不必为了维护它再加人手。”",
+  "“Their consultants pick up the phone, know our equipment by name and fix issues before we even spot them. Two years in, they still feel like part of our own team, not a vendor we call when something breaks.”": "“他们的顾问随叫随到，叫得出我们每台设备的名字，问题往往在我们察觉之前就解决了。合作两年，他们依然像自己团队的一员，而不是出了故障才打电话的供应商。”",
+  "“No other partner we met came close on both the functional and the technical side. They mapped every depot process before touching a single setting, trained each branch manager in person, and go-live landed on the exact date they promised. Our crews barely noticed the switch.”": "“我们接触过的合作方里，没有谁能在业务和技术两方面都做到这么深。动任何配置之前，他们先把每个仓库的流程摸了一遍，又挨个当面培训分店经理，上线就在承诺的那一天。现场团队几乎没感觉到切换。”",
+  "Head of Operations, Tidewell Hire": "运营负责人，Tidewell Hire",
+  "Finance Director, Northgate Plant Co.": "财务总监，Northgate Plant Co.",
+  "CEO, Ridgeback Lifts": "首席执行官，Ridgeback Lifts",
+  "IT Systems Lead, Halvard Tools": "IT 系统主管，Halvard Tools",
+  "Show testimonial 1": "查看第 1 条评价",
+  "Show testimonial 2": "查看第 2 条评价",
+  "Show testimonial 3": "查看第 3 条评价",
+  "Show testimonial 4": "查看第 4 条评价",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
