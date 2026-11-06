@@ -1,5 +1,9 @@
 # 更改记录
 
+## 2026-11-06 · 删除 Kitewell 实时办公室时钟(buck.co 数据展示)和 Kestrel 侧栏导航(acca.melbourne 导航栏)
+
+- 用户看过预览后要求删除:移除 `template-inbox/buck.co-stats-20261106/`、`template-inbox/acca.melbourne-nav-20261106/`(都是草稿,未上传过);`_scout/ledger.json` 两条 status 改为「已删除」并记 `deleted`
+
 ## 2026-11-06 · 删除 Tumblewick 大写引文海报(vemvem.com 用户评价)
 
 - 用户看过预览后要求删除:移除 `template-inbox/vemvem.com-testimonials-20261106/`(未上传过,线上无此条目);`_scout/ledger.json` 该条 status 改为「已删除」并记 `deleted`
