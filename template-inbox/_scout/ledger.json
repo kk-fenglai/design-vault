@@ -978,5 +978,44 @@
       "文案重写(Mapleyard 学校通讯)"
     ],
     "notes": "按序号 100,i18n 全过,表单四个状态可用"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S4",
+    "source": "httpster",
+    "url": "https://acca.melbourne/",
+    "domain": "acca.melbourne",
+    "dir": "template-inbox/acca.melbourne-nav-20261106",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Kestrel · Sidebar Nav",
+    "titleZh": "Kestrel · 侧栏导航",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 17
+      },
+      "note": "天蓝侧栏导航:字标 + 分组链接 + 搜索 + 开放时间;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站主题色随时间轮转(采集时是黄 / 橙 / 绿),预览固定为天蓝,裁后的原站色板用的也是这组值",
+      "extract.js 在原站选到的是 4736px 高的外层 header,裁成可见的 fixed 侧栏 250×900",
+      "1920+ 原站根字号升到 24px、侧栏 288px,预览保持 20.8px / 250px"
+    ],
+    "substitutions": [
+      "corporate-s → Albert Sans;中文 Noto Sans SC",
+      "字标自绘 SVG;链接、搜索占位、开放时间全部重写",
+      "轮转色相 → 固定天蓝",
+      "侧栏贴左 → 舞台正中的 fixed 面板(22% 海军蓝描边),下接 80vh 填充区;手机端折成顶栏 + 菜单按钮"
+    ],
+    "notes": "按序号 100(17/17),i18n 全过"
   }
 ]
