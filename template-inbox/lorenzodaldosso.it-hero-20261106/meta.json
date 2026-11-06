@@ -1,0 +1,12 @@
+{
+  "title": "Nico Forsby · Pixel Wordmark Scroll Hero",
+  "titleZh": "Nico Forsby · 像素字标滚动首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Cream", "Pixel type", "Scroll progress", "Marquee", "Hairline grid", "Bilingual EN/ZH"],
+  "tagsZh": ["奶油底", "像素字", "滚动进度条", "走马灯", "细线分栏", "中英双语"],
+  "description": "One-screen portfolio hero on cream paper, split into three bands by hairlines: a 135px name wordmark with pixel-cut o's, a 01 / 04 counter with a scroll-filled progress bar, and an endless service marquee; white-theme toggle and EN / 中文 switch.",
+  "descriptionZh": "奶油色满版的个人作品集首屏，两条细黑线分成三段：字母 o 用像素方格画的 135px 人名字标、随滚动填充的 01 / 04 进度条、不停横滚的服务词走马灯；右上角有白色版切换和中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

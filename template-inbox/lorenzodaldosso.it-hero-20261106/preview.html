@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nico Forsby — Pixel Wordmark Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  :root { --paper: #fffcf0; }
+  :root[data-theme="white"] { --paper: #ffffff; }
+  html, body { overflow-x: clip; }
+  html { background: var(--paper); color: #000310; -webkit-font-smoothing: antialiased; transition: background-color 0.6s ease; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  .display-xl { font-size: min(15.5vw, max(135px, 9.375vw)); line-height: 1; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; }
+  html[lang="zh-CN"] .display-xl { letter-spacing: 0; }
+  .pixel-o { display: inline-block; width: 0.54em; height: 0.54em; margin: 0 0.035em; vertical-align: baseline; fill: currentColor; shape-rendering: crispEdges; }
+  .pixel-zero { display: inline-block; width: 0.5em; height: 0.72em; margin-right: 0.07em; vertical-align: baseline; fill: currentColor; shape-rendering: crispEdges; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+  @keyframes word-rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+  .word-rise { display: inline-block; animation: word-rise 1.4s cubic-bezier(0.19, 1, 0.22, 1) both; }
+  .digit-col { display: flex; flex-direction: column; transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1); }
+  .bar-fill { transition: width 0.85s cubic-bezier(0.075, 0.82, 0.165, 1); }
+  [data-lang] { cursor: pointer; transition: opacity 0.3s; opacity: 0.4; }
+  [data-lang]:hover, [data-lang][aria-pressed="true"] { opacity: 1; }
+  .theme-btn .when-white { display: none; }
+  html[data-theme="white"] .theme-btn .when-white { display: inline; }
+  html[data-theme="white"] .theme-btn .when-cream { display: none; }
+  @media (prefers-reduced-motion: reduce) { .marquee-track, .word-rise { animation: none; } .digit-col, .bar-fill { transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-y-0{top:0;bottom:0}.left-0{left:0}.right-\[4vw\]{right:4vw}.top-6{top:1.5rem}.z-10{z-index:10}.col-span-12{grid-column:span 12/span 12}.col-span-2{grid-column:span 2/span 2}.col-start-2{grid-column-start:2}.row-start-1{grid-row-start:1}.row-start-2{grid-row-start:2}.mx-\[0\.68em\]{margin-left:.68em;margin-right:.68em}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.size-\[0\.13em\]{width:.13em;height:.13em}.h-5{height:1.25rem}.h-\[1em\]{height:1em}.h-\[60vh\]{height:60vh}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[864px\]{max-width:864px}.flex-1{flex:1 1 0%}.basis-0{flex-basis:0px}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.content-center{align-content:center}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-6{gap:1.5rem}.gap-\[35px\]{gap:35px}.gap-y-6{row-gap:1.5rem}.justify-self-start{justify-self:start}.justify-self-end{justify-self:end}.justify-self-center{justify-self:center}.overflow-hidden{overflow:hidden}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-foreground{--tw-border-opacity:1;border-color:rgb(0 3 16/var(--tw-border-opacity,1))}.bg-background{background-color:var(--paper)}.bg-foreground{--tw-bg-opacity:1;background-color:rgb(0 3 16/var(--tw-bg-opacity,1))}.px-\[4vw\]{padding-left:4vw;padding-right:4vw}.py-\[0\.12em\]{padding-top:.12em;padding-bottom:.12em}.text-center{text-align:center}.font-sans{font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.leading-none{line-height:1}.text-foreground{--tw-text-opacity:1;color:rgb(0 3 16/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media not all and (min-width:768px){.max-md\:grid{display:grid}.max-md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.max-md\:grid-rows-3{grid-template-rows:repeat(3,minmax(0,1fr))}}@media (min-width:768px){.md\:col-span-1{grid-column:span 1/span 1}.md\:col-start-2{grid-column-start:2}.md\:col-start-3{grid-column-start:3}.md\:row-start-1{grid-row-start:1}.md\:grid-cols-\[1fr_minmax\(0\2c 864px\)_1fr\]{grid-template-columns:1fr minmax(0,864px) 1fr}.md\:px-0{padding-left:0;padding-right:0}.md\:pl-\[4vw\]{padding-left:4vw}.md\:pr-\[4vw\]{padding-right:4vw}}@media (min-width:1441px){.min-\[1441px\]\:max-w-\[60vw\]{max-width:60vw}.min-\[1441px\]\:grid-cols-\[20vw_60vw_20vw\]{grid-template-columns:20vw 60vw 20vw}}</style>
+</head>
+<body class="bg-background text-foreground font-sans">
+<main class="relative bg-background text-foreground font-sans">
+  <section class="relative flex min-h-screen flex-col max-md:grid max-md:grid-cols-12 max-md:grid-rows-3">
+    <div class="absolute right-[4vw] top-6 z-10 flex items-center gap-6 text-[12px] leading-none">
+      <button type="button" class="theme-btn cursor-pointer"><span class="when-cream">White Edition</span><span class="when-white">Cream Edition</span></button>
+      <div role="group" aria-label="Language" class="flex items-center gap-1.5">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div class="col-span-12 flex flex-1 basis-0 items-center justify-center border-b border-foreground px-[4vw]">
+      <h1 class="display-xl" aria-label="Nico Forsby">Nic<svg class="pixel-o" viewBox="0 0 6 6" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="2"/><rect x="5" y="2" width="1" height="2"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="2" y="5" width="2" height="1"/></svg> F<svg class="pixel-o" viewBox="0 0 6 6" aria-hidden="true"><rect x="2" y="0" width="2" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="2"/><rect x="5" y="2" width="1" height="2"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="2" y="5" width="2" height="1"/></svg>rsby</h1>
+    </div>
+    <div class="col-span-12 grid flex-1 basis-0 grid-cols-2 content-center items-center gap-y-6 border-b border-foreground px-[4vw] md:grid-cols-[1fr_minmax(0,864px)_1fr] md:px-0 min-[1441px]:grid-cols-[20vw_60vw_20vw]">
+      <div class="display-xl flex items-baseline justify-self-start md:pl-[4vw]"><svg class="pixel-zero" viewBox="0 0 4 6" aria-hidden="true"><rect x="1" y="0" width="2" height="1"/><rect x="0" y="1" width="1" height="4"/><rect x="3" y="1" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/></svg><span class="inline-block h-[1em] overflow-hidden"><span class="digit-col" id="digits"><span class="block h-[1em]">1</span><span class="block h-[1em]">2</span><span class="block h-[1em]">3</span><span class="block h-[1em]">4</span></span></span></div>
+      <div class="col-span-2 row-start-2 flex w-full max-w-[864px] min-[1441px]:max-w-[60vw] flex-col gap-[35px] justify-self-center md:col-span-1 md:col-start-2 md:row-start-1">
+        <p class="text-center text-[12px] leading-none">Hi. I'm Nico. I untangle interfaces. Yes, I also ship the code.</p>
+        <div class="relative h-5 w-full border border-foreground"><div class="bar-fill absolute inset-y-0 left-0 bg-foreground" id="fill" style="width:25%"></div></div>
+        <div class="flex justify-between text-[12px] leading-none"><span>Keep</span><span>Going</span><span>Down</span></div>
+      </div>
+      <div class="display-xl col-start-2 row-start-1 flex items-baseline justify-self-end md:col-start-3 md:pr-[4vw]"><svg class="pixel-zero" viewBox="0 0 4 6" aria-hidden="true"><rect x="1" y="0" width="2" height="1"/><rect x="0" y="1" width="1" height="4"/><rect x="3" y="1" width="1" height="4"/><rect x="1" y="5" width="2" height="1"/></svg>4</div>
+    </div>
+    <div class="col-span-12 flex flex-1 basis-0 items-center overflow-hidden">
+      <div id="shift">
+        <div class="marquee-track">
+          <div class="flex">
+          <a href="#interface-design" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.0s">Interface Design</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          <a href="#motion-systems" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.07s">Motion Systems</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          <a href="#brand-sites" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.14s">Brand Sites</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          <a href="#prototyping" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.21s">Prototyping</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          <a href="#design-audits" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.28s">Design Audits</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          <a href="#front-end-builds" class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.35s">Front-end Builds</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></a>
+          </div>
+          <div class="flex" aria-hidden="true">
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.0s">Interface Design</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.07s">Motion Systems</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.14s">Brand Sites</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.21s">Prototyping</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.28s">Design Audits</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          <span class="display-xl flex items-center"><span class="inline-block overflow-hidden py-[0.12em]"><span class="word-rise" style="animation-delay:0.35s">Front-end Builds</span></span><span aria-hidden="true" class="mx-[0.68em] inline-block size-[0.13em] bg-foreground"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div data-s2t-ignore aria-hidden="true" class="h-[60vh] bg-background"></div>
+</main>
+<script>
+  (function () {
+    const digits = document.getElementById("digits"), fill = document.getElementById("fill"), shift = document.getElementById("shift");
+    function update() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? scrollY / max : 0;
+      const step = Math.min(4, 1 + Math.floor(p * 4));
+      digits.style.transform = "translateY(" + -(step - 1) + "em)";
+      fill.style.width = step * 25 + "%";
+      shift.style.transform = "translateX(" + -scrollY * 0.6 + "px)";
+    }
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+    const root = document.documentElement;
+    document.querySelector(".theme-btn").addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "white" ? "cream" : "white"; });
+    root.dataset.theme = "cream";
+  })();
+</script>
+<script>const I18N = { zh: {
+  "Nico Forsby — Pixel Wordmark Hero": "Nico Forsby — 像素字标首屏",
+  "White Edition": "白色版",
+  "Cream Edition": "米色版",
+  "Language": "语言",
+  "Hi. I'm Nico. I untangle interfaces. Yes, I also ship the code.": "你好，我是 Nico。我负责把界面理顺，代码也一起交付。",
+  "Keep": "继续",
+  "Going": "向下",
+  "Down": "浏览",
+  "Interface Design": "界面设计",
+  "Motion Systems": "动效系统",
+  "Brand Sites": "品牌网站",
+  "Prototyping": "原型制作",
+  "Design Audits": "设计审查",
+  "Front-end Builds": "前端搭建"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "source": { "url": "see README.md (来源)", "capturedAt": "2026-11-06", "scope": "section", "sectionIndex": 0 },
+  "meta": { "title": "Pixel Wordmark Scroll Hero", "titleZh": "像素字标滚动首屏", "scope": "section", "category": "Hero 首屏", "language": "en", "brand": "Nico Forsby" },
+  "tokens": {
+    "colors": { "paper": "#fffcf0", "paperWhiteTheme": "#ffffff", "ink": "#000310" },
+    "fonts": {
+      "sans": { "original": "Neue Montreal (commercial, self-hosted) + custom pixel display face", "replacement": "Inter Tight 400 + SVG pixel glyphs for o / 0", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400&family=Noto+Sans+SC:wght@400&display=swap" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线、科技 / 个人作品集气质，按映射表用 Noto Sans SC；全站只有 400 字重" }
+    },
+    "type": {
+      "display": { "size": "min(15.5vw, max(135px, 9.375vw))", "at1440": "135px", "at390": "60.45px", "weight": 400, "lineHeight": 1 },
+      "label": { "size": "12px", "weight": 400, "lineHeight": 1 }
+    },
+    "layout": { "bands": "3 equal rows of 100vh/3", "gutter": "4vw", "progressColumn": "864px at 1440 (60vw above)", "lines": "1px ink between bands" }
+  },
+  "patterns": [
+    "Only two colors: ink #000310 and cream #fffcf0",
+    "Only weight 400; hierarchy is 135px display vs 12px labels, nothing in between",
+    "Structure from full-width 1px hairlines; no cards, radii, shadows or gradients",
+    "Pixel glyphs replace round letterforms (o, 0) inside an otherwise regular grotesk",
+    "Everything sits on a 4vw side gutter"
+  ],
+  "principles": [
+    { "trigger": "Personal portfolio needs a recognisable mark", "decision": "Pixelate only the o / 0 glyphs", "reason": "One quirk carries the identity; the rest stays readable", "evidence": "Wordmark, counters and marquee all share the trick on round glyphs only" },
+    { "trigger": "Scroll cue", "decision": "Discrete 4-step bar + rolling counter instead of an arrow", "reason": "The counter doubles as page index", "evidence": "Bar fills in quarters, counter 01→04" },
+    { "trigger": "Restraint", "decision": "No accent color, no shadow, no radius", "reason": "Paper-and-ink print feel", "evidence": "Computed styles contain only two colors and no box-shadow", "restraint": true }
+  ],
+  "motion": {
+    "enter": "marquee words rise translateY(110%)→0, 1.4s cubic-bezier(0.19,1,0.22,1), stagger 0.07s",
+    "loop": "marquee translateX 0→-50%, 48s linear infinite",
+    "scroll": "step = min(4, 1+floor(p*4)); bar width step*25% (0.85s cubic-bezier(0.075,0.82,0.165,1)); counter digit rolls 1.4s cubic-bezier(0.19,1,0.22,1); marquee shifts -0.6px per scrolled px",
+    "hover": "lang buttons opacity 0.4→1 (0.3s); nothing else"
+  },
+  "sections": [
+    { "role": "hero", "originalIndex": 0, "layout": "flex column of 3 bands (mobile: 12-col grid, 3 rows)", "bands": ["wordmark h1 centered", "grid 1fr / 864px / 1fr: counter · tagline+bar+3 labels · counter", "marquee of 6 service links + square separators"], "controls": "top-right absolute: theme toggle + EN / 中文" }
+  ],
+  "assets": []
+}

@@ -1235,5 +1235,43 @@
       "四段引文自写,品牌 Tumblewick"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S8",
+    "source": "httpster",
+    "url": "https://lorenzodaldosso.it/",
+    "domain": "lorenzodaldosso.it",
+    "dir": "template-inbox/lorenzodaldosso.it-hero-20261106",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Nico Forsby · Pixel Wordmark Scroll Hero",
+    "titleZh": "Nico Forsby · 像素字标滚动首屏",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 17,
+        "C": 18,
+        "D": 16,
+        "E": 18
+      },
+      "note": "米黄底 + 像素字名字 + 01—04 滚动进度条 + 服务词走马灯"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "填充区 60vh 而不是 100vh(原站整页 1200px,100vh 会超出页面高度 ±30%)",
+      "extract.js 把这块猜成 footer,实际是首屏"
+    ],
+    "substitutions": [
+      "Neue Montreal + 像素展示字 → Inter Tight,o / 0 用自绘像素 SVG 字形;中文 Noto Sans SC",
+      "滚轮驱动的 Swiper 走马灯 → CSS 无限走马灯 + 随滚动位移",
+      "固定单屏 → 普通滚动 + 填充区,进度条按四分之一填充,计数 01→04",
+      "White Version 开关 → 右上角 White Edition 按钮"
+    ],
+    "notes": "按序号 100,i18n 全过;不带导航"
   }
 ]
