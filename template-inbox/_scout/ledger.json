@@ -1166,5 +1166,37 @@
       "新增进入视口计数动效(原站没有,README 已写);保留原站 sticky 堆叠 + 滚动缩放"
     ],
     "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S7",
+    "source": "queue",
+    "url": "https://wearebou.com/",
+    "domain": "wearebou.com",
+    "dir": "",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "用户评价",
+    "title": "Marrow · Testimonial Slider",
+    "titleZh": "Marrow · 灰底引言轮播",
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 14,
+        "B": 14,
+        "C": 14,
+        "D": 16,
+        "E": 16
+      },
+      "note": "拼图看错了站:2×2 大写引文块其实是 vemvem.com 的;wearebou 真正的评价块是灰底单条轮播,普通"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "丢弃",
+    "warns": [
+      "brief 描述的块在原站不存在,子代理做了真正的块(灰底引言轮播),审美不达标,目录已删"
+    ],
+    "substitutions": [],
+    "notes": "教训:选中的块要单独看一次截图核对域名再写 brief"
   }
 ]
