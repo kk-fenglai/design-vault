@@ -1,5 +1,35 @@
 [
   {
+    "url": "https://ruxsoftware.com/",
+    "title": "RUX Software",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "ruxsoftware.com",
+    "industries": [
+      "SaaS"
+    ],
+    "pick": [
+      {
+        "index": 8,
+        "category": "用户评价",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "深棕底 + 左边巨型粗体标题 + 右边引文轮播 + 底部像素抖动渐变;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
     "url": "https://www.lorenzodaldosso.it/",
     "title": "Lorenzo Dal Dosso",
     "source": "httpster",
