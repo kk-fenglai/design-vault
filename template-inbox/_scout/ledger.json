@@ -1346,5 +1346,42 @@
       "品牌 Crewbase,引文 / 人名 / 公司全部虚构"
     ],
     "notes": "i18n 全过;唯一 WARN 是 Swiper 克隆节点的列数假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S11",
+    "source": "httpster",
+    "url": "https://momu.be/",
+    "domain": "momu.be",
+    "dir": "template-inbox/momu.be-form-20261106",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "表单/登录",
+    "title": "Hemline Hall · Striped Newsletter Strip",
+    "titleZh": "Hemline Hall · 红白斜纹订阅条",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 17,
+        "D": 16,
+        "E": 19
+      },
+      "note": "红白粗斜纹满版 + 一行说明 + 输入框 + 胶囊按钮;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测文案 25px、输入框方角带内阴影、红色 #e32118,按实测做",
+      "斜纹用 repeating-linear-gradient 铺满整块(原站是阴影复制的矩形,两端截断)"
+    ],
+    "substitutions": [
+      "Roobert → Manrope;中文 Noto Sans SC",
+      "加了前端校验和已订阅态",
+      "品牌 Hemline Hall(虚构时装博物馆)"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
   }
 ]

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemline Hall · Striped Newsletter Strip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #000000; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  .stripe-field { position: relative; isolation: isolate; overflow: hidden; }
+  .stripe-field::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(135deg, #e32118 0 100px, #ffffff 100px 175px);
+  }
+  .field-input { box-shadow: inset 1px 2px 30px rgba(0, 0, 0, 0.13); }
+  .field-input::placeholder { color: #767676; opacity: 1; }
+  .pill-shadow { box-shadow: 8px 10px 37px rgba(0, 0, 0, 0.2); }
+  .pill-shadow:not(:disabled):hover { box-shadow: 8px 10px 37px rgba(227, 33, 24, 0.43); }
+  .lang-btn[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+  .lang-btn[aria-pressed="false"] { opacity: 0.4; }
+  .lang-btn[aria-pressed="false"]:hover { opacity: 1; }
+  .is-invalid { border-color: #000000 !important; }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Manrope,Noto Sans SC,Helvetica Neue,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.absolute{position:absolute}.relative{position:relative}.right-\[15px\]{right:15px}.top-\[15px\]{top:15px}.isolate{isolation:isolate}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mr-2{margin-right:.5rem}.mt-\[15px\]{margin-top:15px}.mt-\[25px\]{margin-top:25px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.hidden{display:none}.h-\[40px\]{height:40px}.h-\[60px\]{height:60px}.h-\[62px\]{height:62px}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[660px\]{max-width:660px}.flex-shrink-0{flex-shrink:0}.resize{resize:both}.flex-col{flex-direction:column}.justify-center{justify-content:center}.rounded-\[100px\]{border-radius:100px}.rounded-none{border-radius:0}.border-2{border-width:2px}.border-mist{--tw-border-opacity:1;border-color:rgb(236 236 236/var(--tw-border-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-\[15px\]{padding:15px}.px-\[12px\]{padding-left:12px;padding-right:12px}.px-\[15px\]{padding-left:15px;padding-right:15px}.px-\[6px\]{padding-left:6px;padding-right:6px}.py-\[100px\]{padding-top:100px;padding-bottom:100px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-\[7px\]{padding-bottom:7px}.pt-\[5px\]{padding-top:5px}.text-center{text-align:center}.font-sans{font-family:Manrope,Noto Sans SC,Helvetica Neue,Helvetica,Arial,sans-serif}.text-\[18px\]{font-size:18px}.text-\[23px\]{font-size:23px}.text-\[34\.5px\]{font-size:34.5px}.font-normal{font-weight:400}.leading-\[1\.15\]{line-height:1.15}.leading-\[32px\]{line-height:32px}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:768px){.md\:right-\[55px\]{right:55px}.md\:top-\[40px\]{top:40px}.md\:ml-\[20px\]{margin-left:20px}.md\:mt-0{margin-top:0}.md\:h-\[63px\]{height:63px}.md\:w-auto{width:auto}.md\:flex-1{flex:1 1 0%}.md\:flex-row{flex-direction:row}.md\:px-\[55px\]{padding-left:55px;padding-right:55px}.md\:py-\[175px\]{padding-top:175px;padding-bottom:175px}.md\:text-left{text-align:left}.md\:text-\[25px\]{font-size:25px}.md\:text-\[37\.5px\]{font-size:37.5px}.md\:leading-\[33px\]{line-height:33px}}</style>
+</head>
+<body class="bg-paper">
+<main class="flex min-h-screen flex-col justify-center bg-paper py-[10vh] font-sans text-ink">
+  <aside aria-labelledby="letter-title" class="stripe-field w-full py-[100px] md:py-[175px]">
+    <h2 id="letter-title" class="sr-only text-[34.5px] font-normal md:text-[37.5px]">The Hemline Hall letter</h2>
+    <div class="px-[15px] md:px-[55px]">
+      <form id="letter" novalidate class="mx-auto w-full max-w-[660px]">
+        <p aria-live="polite" class="text-center text-[23px] font-normal leading-[32px] text-ink md:text-left md:text-[25px] md:leading-[33px]"><span id="msg-idle">Get new exhibitions first: join the Hemline Hall letter.</span><span id="msg-error" class="hidden">Please enter a valid email address.</span><span id="msg-done" class="hidden">Thanks, you're on the list. See you at the next opening.</span></p>
+        <div class="mt-[25px] flex flex-col md:flex-row">
+          <input id="email" type="email" name="email" placeholder="Add your email here" aria-label="Email address" class="field-input block h-[60px] w-full rounded-none border-2 border-mist bg-paper p-[15px] text-[23px] leading-[1.15] text-ink focus:outline-none md:h-[63px] md:flex-1 md:text-[25px]">
+          <button id="submit" type="submit" class="pill-shadow mt-[15px] h-[62px] w-full flex-shrink-0 rounded-[100px] bg-paper px-[15px] pb-[7px] pt-[5px] text-[23px] font-normal text-ink transition-all duration-200 ease-out md:ml-[20px] md:mt-0 md:h-[63px] md:w-auto md:text-[25px]"><span id="label-idle">Sign up</span><span id="label-done" class="hidden"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="-mt-1 mr-2 inline-block" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Subscribed</span></button>
+        </div>
+      </form>
+    </div>
+    <div role="group" aria-label="Language" class="pill-shadow absolute right-[15px] top-[15px] z-10 flex rounded-[100px] bg-paper px-[6px] md:right-[55px] md:top-[40px]">
+      <button type="button" data-lang="en" class="lang-btn h-[40px] px-[12px] text-[18px] font-normal text-ink transition-opacity duration-200">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-[40px] px-[12px] text-[18px] font-normal text-ink transition-opacity duration-200">中文</button>
+    </div>
+  </aside>
+</main>
+<script>
+  (function () {
+    const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const form = document.getElementById("letter");
+    const input = document.getElementById("email");
+    const btn = document.getElementById("submit");
+    const show = (id, on) => document.getElementById(id).classList.toggle("hidden", !on);
+    const msg = (k) => ["idle", "error", "done"].forEach((x) => show("msg-" + x, x === k));
+    let done = false;
+    input.addEventListener("input", () => {
+      if (done || !input.classList.contains("is-invalid")) return;
+      input.classList.remove("is-invalid"); input.removeAttribute("aria-invalid"); msg("idle");
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (done) return;
+      const v = input.value.trim();
+      if (!EMAIL.test(v)) {
+        input.classList.add("is-invalid"); input.setAttribute("aria-invalid", "true");
+        msg("error"); input.focus(); return;
+      }
+      done = true; input.value = v; input.readOnly = true; btn.disabled = true;
+      input.classList.remove("is-invalid"); input.removeAttribute("aria-invalid");
+      show("label-idle", false); show("label-done", true); msg("done");
+    });
+  })();
+</script>
+<script>const I18N = { zh: {
+  "The Hemline Hall letter": "Hemline Hall 通讯",
+  "Get new exhibitions first: join the Hemline Hall letter.": "新展开幕抢先知道：订阅 Hemline\u00a0Hall 通讯。",
+  "Please enter a valid email address.": "请输入有效的邮箱地址。",
+  "Thanks, you're on the list. See you at the next opening.": "订阅成功，下次开幕见。",
+  "Add your email here": "在这里填写邮箱",
+  "Email address": "邮箱地址",
+  "Sign up": "订阅",
+  "Subscribed": "已订阅",
+  "Language": "语言",
+  "Hemline Hall · Striped Newsletter Strip": "Hemline Hall · 红白斜纹订阅条"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
