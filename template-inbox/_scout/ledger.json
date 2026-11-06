@@ -1273,5 +1273,41 @@
       "White Version 开关 → 右上角 White Edition 按钮"
     ],
     "notes": "按序号 100,i18n 全过;不带导航"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S10",
+    "source": "minimal.gallery",
+    "url": "https://of.domains/",
+    "domain": "of.domains",
+    "dir": "template-inbox/of.domains-pricing-20261106",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "价格表",
+    "title": "Quietmark Studio · Ledger-Style Tiered Price List",
+    "titleZh": "Quietmark Studio · 账本式分档价目表",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "米灰底 + 三档衬线档位名 + 等宽表格式价目行;同 S2 例外(85 线)"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 pricing→footer:预览里唯一一块且链接 ≥ 6,extract.js 规则判成 footer,脚本判定假象(同 Kitewell);色板 / 字号 / 区块数无 WARN"
+    ],
+    "substitutions": [
+      "自托管窄等宽 → IBM Plex Mono;Montagu Slab 同名;中文 Noto Serif SC / Noto Sans SC",
+      "域名档位 → 虚构工作室服务套餐 Flagship / Standard / Starter",
+      "Low 档 5 行 → 3/3/4 行,三块合成一块"
+    ],
+    "notes": "行悬停照原站(变黄 + 左缩进);i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
   }
 ]
