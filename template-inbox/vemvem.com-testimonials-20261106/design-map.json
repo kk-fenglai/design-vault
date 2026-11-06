@@ -1,0 +1,43 @@
+{
+  "source": { "scope": "section", "sectionIndex": 12, "screeningIndex": 13, "capturedAt": "2026-11-06", "viewports": [1440, 390] },
+  "brand": "Tumblewick",
+  "tokens": {
+    "colors": { "paper": "#f2f2eb", "ink": "#000000" },
+    "fonts": {
+      "en": { "family": "Instrument Sans", "weight": 500, "note": "original also uses Instrument Sans (self-hosted); here loaded from Google Fonts" },
+      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 500", "reason": "poster-like uppercase grotesque at weight 500; Chinese follows the English weight, line-height 1.3" }
+    },
+    "type": {
+      "quoteMark": { "desktop": "85.82px / 1 / -0.05em, box height 1ch (58px)", "mobile": "35.15px / 1 / -0.05em, box height 1ch (24px)" },
+      "quote": { "desktop": "28.13px / 28.13px / -0.05em, uppercase, 500", "mobile": "18px / 18px / -0.05em, uppercase, 500" }
+    },
+    "spacing": { "cellPadding": { "desktop": "36px 18px", "mobile": "36px 9px" }, "markToText": "8px (gap-2)" },
+    "radii": [],
+    "shadows": [],
+    "rule": "3px black bottom border under the block (section bg black + border-b-[3px])"
+  },
+  "patterns": [
+    "Two colors only: #f2f2eb paper and #000000 ink",
+    "All Latin text uppercase, weight 500, -0.05em tracking, line-height equal to font size",
+    "No radii, shadows, gradients or boxes; structure comes from 3px black rules",
+    "Full-bleed grid with no max-width container; 12-column grid, cells span 6",
+    "Quote mark is a large text glyph cropped to 1ch height"
+  ],
+  "principles": [
+    { "trigger": "testimonials without people", "decision": "no names, avatars or ratings", "reason": "quotes read as manifesto lines on a poster", "evidence": "4 blockquotes with only a mark and a paragraph", "restraint": true },
+    { "trigger": "uneven quote lengths", "decision": "let cells stay top-aligned with empty space below shorter quotes", "reason": "whitespace is the only separator", "evidence": "row heights 279 / 364px, no dividers between cells", "restraint": true },
+    { "trigger": "one typeface across the site", "decision": "size jump (86px mark vs 28px text) instead of a second font or weight", "reason": "keeps the type-specimen look", "evidence": "every element Instrument Sans 500", "restraint": true }
+  ],
+  "motion": { "original": "none (no scroll reveal, no hover on this block)", "template": "added staggered fade-up reveal on the 4 cells: opacity 0 / y 24 → 1 / 0, 0.6s cubic-bezier(.4,0,.2,1), delay index × 0.12s" },
+  "sections": [
+    {
+      "role": "testimonials",
+      "category": "用户评价",
+      "layout": { "desktop": "grid lg:grid-cols-12, 4 cells × col-span-6 (2×2)", "mobile": "1 column" },
+      "height": { "desktop": 646, "mobile": 925 },
+      "elements": { "blockquotes": 4, "quoteMark": "U+201C glyph", "paragraphs": 4, "textLengths": [140, 200, 275, 240] },
+      "background": "#f2f2eb cells over #000000 (3px bottom rule)"
+    }
+  ],
+  "assets": []
+}

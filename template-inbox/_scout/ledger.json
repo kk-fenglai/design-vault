@@ -975,5 +975,637 @@
     "substitutions": [],
     "notes": "brand Tumbolo; 详见 README 验收记录",
     "id": "e43156cf05a2"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "minimal.gallery",
+    "url": "https://kal-store.com/",
+    "domain": "kal-store.com",
+    "dir": "template-inbox/kal-store.com-footer-20261105",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "页脚",
+    "title": "Weekfold · Cropped Wordmark Footer",
+    "titleZh": "Weekfold · 截断字标页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底五列 + 订阅框 + 巨型字标截断压底 + 支付图标行;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机端整页采集只保留前 14 块,页脚不在里面:把页脚之外全部隐藏后重跑 extract.js 得到两端的页脚数据",
+      "2560 宽原站页脚随视口放大(1084 vs 875px),1920 时 812 vs 777"
+    ],
+    "substitutions": [
+      "ABCDiatype → Inter;中文 Noto Sans SC",
+      "SVG 字标 → Inter 900 文字截断;圆形徽章自绘",
+      "支付 logo → 13 个自绘灰色圆角小块",
+      "底栏语言下拉 → 地区下拉,EN / 中文 开关在块右上角"
+    ],
+    "notes": "按序号 100,i18n 全过;订阅弹窗没做"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "typewolf",
+    "url": "https://www.daylight-health.com/",
+    "domain": "daylight-health.com",
+    "scope": "section",
+    "mode": "按序号",
+    "status": "达标",
+    "dir": "template-inbox/daylight-health.com-footer-20261105",
+    "sectionIndex": 10,
+    "category": "页脚",
+    "title": "Sunmere · Giant Serif Wordmark Footer",
+    "titleZh": "Sunmere · 巨型衬线字标页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "巨型衬线字标压底 + 黄色渐变 + 四列小字;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "warns": [
+      "版权行在左列订阅框下面,不在最底(照原站)",
+      "字标是实心黑,只有背景渐变在淡(照原站)",
+      "容器 max-width 96%,宽屏字标跟着放大(照原站)",
+      "订阅按钮悬停态读不到,自定",
+      "手机端整页采集只保留前 14 块,单独保留页脚重跑 extract.js"
+    ],
+    "substitutions": [
+      "字标图片 → Newsreader 300 文字,按 vw 定字号",
+      "Styrene B → DM Sans;中文 Noto Sans SC",
+      "EN / 中文 开关在块右上角"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": "S2",
+    "source": "typewolf",
+    "url": "https://www.daylight-health.com/",
+    "domain": "daylight-health.com",
+    "scope": "section",
+    "mode": "按序号",
+    "status": "达标",
+    "dir": "template-inbox/daylight-health.com-testimonials-20261105",
+    "sectionIndex": 8,
+    "category": "用户评价",
+    "title": "Sunmere · Staggered Testimonials",
+    "titleZh": "Sunmere · 错落气泡用户评价",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "错落的圆角气泡卡 + 黄橙渐变底 + 头像署名;本批用户同意放宽到 85"
+    },
+    "score": 100,
+    "warns": [
+      "初筛序号 #5 → 采集后 #8;原站 4 张卡(两对错落),不是 5 张",
+      "按钮是实心珠白胶囊带柔光,金色描边只在悬停(照原站)",
+      "块约 1024px 高,封面底部只露出按钮一角"
+    ],
+    "substitutions": [
+      "Grenette Pro → Newsreader 300(中文 Noto Serif SC);Styrene B → DM Sans",
+      "头像 → Picsum 64 / 1005 / 1027 / 832",
+      "文案重写(Sunmere)"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S3",
+    "source": "httpster",
+    "url": "https://giganticcandy.com/",
+    "domain": "giganticcandy.com",
+    "dir": "template-inbox/giganticcandy.com-footer-20261106",
+    "scope": "section",
+    "sectionIndex": 5,
+    "category": "页脚",
+    "title": "Mondo · Graffiti Wordmark Footer",
+    "titleZh": "Mondo · 涂鸦字标页脚",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 14,
+        "C": 18,
+        "D": 16,
+        "E": 19
+      },
+      "note": "珊瑚红满版 + 巨型涂鸦字标出血 + 左列小字;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "页脚不到一屏,封面下 1/3 是页面底色",
+      "只裁出页脚打分:h1 / 正文 / 按钮 / 悬停项没计分,手工量了写在 README"
+    ],
+    "substitutions": [
+      "neue-haas-grotesk-display → Inter;中文 Noto Sans SC",
+      "涂鸦字标 → Permanent Marker 排 MONDO,倾斜 −6°,CSS 画 5 滴滴落;手机端转正",
+      "社交图标自绘 SVG"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S3",
+    "source": "httpster",
+    "url": "https://www.thevillageschool.co.uk/",
+    "domain": "thevillageschool.co.uk",
+    "dir": "template-inbox/thevillageschool.co.uk-form-20261106",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "表单/登录",
+    "title": "Mapleyard · Giant Sign Up Newsletter Block",
+    "titleZh": "Mapleyard · 巨型字订阅表单",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 19,
+        "B": 16,
+        "C": 19,
+        "D": 17,
+        "E": 19
+      },
+      "note": "粉紫双栏订阅块 + 右半巨型窄体 Sign Up + 衬线标题"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "宽屏原站整块随视口放大(2560 时 2140×1070),预览封顶 1050×525,README 记为已知差异",
+      "原站 78px 按钮超出 extract.js 高度范围,按钮项没计分,手工量了一致"
+    ],
+    "substitutions": [
+      "acumin-pro-wide → Archivo(拉宽 112%);kansasnew → Fraunces",
+      "巨型字 SVG → Anton 文字 + scaleY 拉高;中文「订阅」用 Noto Sans SC 900",
+      "文案重写(Mapleyard 学校通讯)"
+    ],
+    "notes": "按序号 100,i18n 全过,表单四个状态可用"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S4",
+    "source": "httpster",
+    "url": "https://acca.melbourne/",
+    "domain": "acca.melbourne",
+    "dir": "template-inbox/acca.melbourne-nav-20261106",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Kestrel · Sidebar Nav",
+    "titleZh": "Kestrel · 侧栏导航",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 17
+      },
+      "note": "天蓝侧栏导航:字标 + 分组链接 + 搜索 + 开放时间;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站主题色随时间轮转(采集时是黄 / 橙 / 绿),预览固定为天蓝,裁后的原站色板用的也是这组值",
+      "extract.js 在原站选到的是 4736px 高的外层 header,裁成可见的 fixed 侧栏 250×900",
+      "1920+ 原站根字号升到 24px、侧栏 288px,预览保持 20.8px / 250px"
+    ],
+    "substitutions": [
+      "corporate-s → Albert Sans;中文 Noto Sans SC",
+      "字标自绘 SVG;链接、搜索占位、开放时间全部重写",
+      "轮转色相 → 固定天蓝",
+      "侧栏贴左 → 舞台正中的 fixed 面板(22% 海军蓝描边),下接 80vh 填充区;手机端折成顶栏 + 菜单按钮"
+    ],
+    "notes": "按序号 100(17/17),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S4",
+    "source": "httpster",
+    "url": "https://buck.co/",
+    "domain": "buck.co",
+    "dir": "template-inbox/buck.co-stats-20261106",
+    "scope": "section",
+    "sectionIndex": 2,
+    "category": "数据展示",
+    "title": "Kitewell · Live Office Clocks",
+    "titleZh": "Kitewell · 实时办公室时钟",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "赭石底 + 五个城市的实时时钟大字 + 地址列;同 S2 例外(85 线)"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 features→footer:预览里这块是唯一的块且链接 ≥ 6,extract.js 规则判成 footer,脚本判定假象;色板 / 字号 / 区块数无 WARN,各宽度网格和字号一致"
+    ],
+    "substitutions": [
+      "Mabry → Albert Sans;中文 Noto Sans SC",
+      "5 个城市换成虚构的里斯本 / 多伦多 / 首尔 / 墨西哥城 / 柏林,时区真实",
+      "原站随机换底色 → 固定赭石 #fbb017",
+      "大字时间按实测 52px@1440 做"
+    ],
+    "notes": "实时时钟按时区每分钟更新;i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S5",
+    "source": "httpster",
+    "url": "https://lepuzz.com/",
+    "domain": "lepuzz.com",
+    "dir": "template-inbox/lepuzz.com-footer-20261106",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "页脚",
+    "title": "Jigwell · Scalloped Newsletter Footer",
+    "titleZh": "Jigwell · 扇贝边订阅页脚",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黄底 + 灰色扇贝形邮件条 + 一行链接;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站 #6 只是页脚右栏,左边字标栏没做,预览条 1300px 对原站 910px",
+      "扇贝交汇处描边略淡"
+    ],
+    "substitutions": [
+      "自托管 Helvetica → Arimo;中文 Noto Sans SC",
+      "扇贝 PNG 背景 → CSS mask(radial-gradient 平铺)+ 1.5px 描边,随宽度变化",
+      "箭头 / 对勾自绘 SVG",
+      "手机端链接两列"
+    ],
+    "notes": "按序号 100,i18n 全过,表单可用"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S5",
+    "source": "httpster",
+    "url": "https://lamannabakery.com/",
+    "domain": "lamannabakery.com",
+    "dir": "template-inbox/lamannabakery.com-footer-20261106",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "页脚",
+    "title": "Panetto’s · Extruded Phone Footer",
+    "titleZh": "Panetto’s · 立体电话页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "粉底 + 橙黄 3D 挤出电话大字 + 米色圆弧角 + 顶部黄色条;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "黄色条其实是原站的 fixed 导航压在页脚上,模板做成页脚顶部的普通条",
+      "圆弧角只在桌面端显示(照原站)"
+    ],
+    "substitutions": [
+      "rightgrotesk / nimbus-sans-extended → Archivo 变量字(wdth125);中文 Noto Sans SC 900 / 400",
+      "老虎插画 Logo → 自绘几何 SVG;社交 / 表情 / 披萨图标自绘",
+      "电话、地址、版权全部虚构"
+    ],
+    "notes": "按序号 100(21/21),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S6",
+    "source": "minimal.gallery",
+    "url": "https://how.studio/",
+    "domain": "how.studio",
+    "dir": "template-inbox/how.studio-stats-20261106",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "数据展示",
+    "title": "Corvane · Serif Proof Stats",
+    "titleZh": "Corvane · 衬线巨型数字成果",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "米白底 + 三行堆叠浅灰长条 + 巨型衬线数字 + 等宽小字;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站加载时有全屏模糊层和 cookie 条,只在测量时隐藏",
+      "数字实测 142px(桌面)/ 64px(手机),按实测做"
+    ],
+    "substitutions": [
+      "wagram → Newsreader 300;Azeret Mono 原样;中文 Noto Sans SC",
+      "品牌 Corvane,数字 / 客户名全部虚构",
+      "新增进入视口计数动效(原站没有,README 已写);保留原站 sticky 堆叠 + 滚动缩放"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S7",
+    "source": "queue",
+    "url": "https://wearebou.com/",
+    "domain": "wearebou.com",
+    "dir": "",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "用户评价",
+    "title": "Marrow · Testimonial Slider",
+    "titleZh": "Marrow · 灰底引言轮播",
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 14,
+        "B": 14,
+        "C": 14,
+        "D": 16,
+        "E": 16
+      },
+      "note": "拼图看错了站:2×2 大写引文块其实是 vemvem.com 的;wearebou 真正的评价块是灰底单条轮播,普通"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "丢弃",
+    "warns": [
+      "brief 描述的块在原站不存在,子代理做了真正的块(灰底引言轮播),审美不达标,目录已删"
+    ],
+    "substitutions": [],
+    "notes": "教训:选中的块要单独看一次截图核对域名再写 brief"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S7",
+    "source": "queue",
+    "url": "https://vemvem.com/",
+    "domain": "vemvem.com",
+    "dir": "template-inbox/vemvem.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "用户评价",
+    "title": "Tumblewick · Uppercase Quote Poster",
+    "titleZh": "Tumblewick · 大写引文海报",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "纸色底 2×2 大写引文块 + 大引号;纯排版;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "初筛 #13 → 采集后 #12;手机端单独重跑 extract.js",
+      "引文实测 28px(不是初筛估的 18–20),窄的观感来自 -0.05em 字距",
+      "原站无揭示动效,按 brief 加了错开淡入"
+    ],
+    "substitutions": [
+      "Instrument Sans 原样(Google Fonts);中文 Noto Sans SC 500",
+      "四段引文自写,品牌 Tumblewick"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S8",
+    "source": "httpster",
+    "url": "https://lorenzodaldosso.it/",
+    "domain": "lorenzodaldosso.it",
+    "dir": "template-inbox/lorenzodaldosso.it-hero-20261106",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Nico Forsby · Pixel Wordmark Scroll Hero",
+    "titleZh": "Nico Forsby · 像素字标滚动首屏",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 17,
+        "C": 18,
+        "D": 16,
+        "E": 18
+      },
+      "note": "米黄底 + 像素字名字 + 01—04 滚动进度条 + 服务词走马灯"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "填充区 60vh 而不是 100vh(原站整页 1200px,100vh 会超出页面高度 ±30%)",
+      "extract.js 把这块猜成 footer,实际是首屏"
+    ],
+    "substitutions": [
+      "Neue Montreal + 像素展示字 → Inter Tight,o / 0 用自绘像素 SVG 字形;中文 Noto Sans SC",
+      "滚轮驱动的 Swiper 走马灯 → CSS 无限走马灯 + 随滚动位移",
+      "固定单屏 → 普通滚动 + 填充区,进度条按四分之一填充,计数 01→04",
+      "White Version 开关 → 右上角 White Edition 按钮"
+    ],
+    "notes": "按序号 100,i18n 全过;不带导航"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S10",
+    "source": "minimal.gallery",
+    "url": "https://of.domains/",
+    "domain": "of.domains",
+    "dir": "template-inbox/of.domains-pricing-20261106",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "价格表",
+    "title": "Quietmark Studio · Ledger-Style Tiered Price List",
+    "titleZh": "Quietmark Studio · 账本式分档价目表",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "米灰底 + 三档衬线档位名 + 等宽表格式价目行;同 S2 例外(85 线)"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 pricing→footer:预览里唯一一块且链接 ≥ 6,extract.js 规则判成 footer,脚本判定假象(同 Kitewell);色板 / 字号 / 区块数无 WARN"
+    ],
+    "substitutions": [
+      "自托管窄等宽 → IBM Plex Mono;Montagu Slab 同名;中文 Noto Serif SC / Noto Sans SC",
+      "域名档位 → 虚构工作室服务套餐 Flagship / Standard / Starter",
+      "Low 档 5 行 → 3/3/4 行,三块合成一块"
+    ],
+    "notes": "行悬停照原站(变黄 + 左缩进);i18n 全过;唯一 WARN 是角色猜测假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S9",
+    "source": "minimal.gallery",
+    "url": "https://ruxsoftware.com/",
+    "domain": "ruxsoftware.com",
+    "dir": "template-inbox/ruxsoftware.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 8,
+    "category": "用户评价",
+    "title": "Crewbase · Dither-edge Testimonial Carousel",
+    "titleZh": "Crewbase · 像素抖动边用户评价轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深棕底 + 巨型粗体标题 + 引文轮播 + 像素抖动渐变边;同 S2 例外(85 线)"
+    },
+    "score": 96,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "手机端 #0 列数 WARN:原站 Swiper 轨道含 8 个循环克隆算 12 列,预览 4 张真实幻灯;不加克隆节点凑分,属测量假象"
+    ],
+    "substitutions": [
+      "VC Nudge → Inter Tight;中文 Noto Sans SC",
+      "抖动边 PNG → 纯 CSS 像素抖动(15 层 conic-gradient)",
+      "Swiper 横向滑动 → 淡入淡出轮播,6 秒自动",
+      "品牌 Crewbase,引文 / 人名 / 公司全部虚构"
+    ],
+    "notes": "i18n 全过;唯一 WARN 是 Swiper 克隆节点的列数假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S11",
+    "source": "httpster",
+    "url": "https://momu.be/",
+    "domain": "momu.be",
+    "dir": "template-inbox/momu.be-form-20261106",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "表单/登录",
+    "title": "Hemline Hall · Striped Newsletter Strip",
+    "titleZh": "Hemline Hall · 红白斜纹订阅条",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 17,
+        "D": 16,
+        "E": 19
+      },
+      "note": "红白粗斜纹满版 + 一行说明 + 输入框 + 胶囊按钮;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测文案 25px、输入框方角带内阴影、红色 #e32118,按实测做",
+      "斜纹用 repeating-linear-gradient 铺满整块(原站是阴影复制的矩形,两端截断)"
+    ],
+    "substitutions": [
+      "Roobert → Manrope;中文 Noto Sans SC",
+      "加了前端校验和已订阅态",
+      "品牌 Hemline Hall(虚构时装博物馆)"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S12",
+    "source": "dark.design",
+    "url": "https://griflan.com/",
+    "domain": "griflan.com",
+    "dir": "template-inbox/griflan.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "用户评价",
+    "title": "Rookery · Tilted Quote Card Band",
+    "titleZh": "Rookery · 倾斜引文卡片带",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 衬线/斜体双行标题 + 红/米白散落旋转引文卡横向带"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站 1920/2560 未量(随宽度缩放)",
+      "标题 84px 对原站 76px(Instrument Serif 视觉偏小),在 ±12% 内"
+    ],
+    "substitutions": [
+      "压缩展示衬线 → Instrument Serif 正体 + 斜体;Inter;中文 Noto Serif SC / Noto Sans SC",
+      "滚动位移 + 右侧堆叠 → 线性滚动漂移 0→-240px;手机端原生横向滑动",
+      "引号自绘 SVG;引文 / 人名 / 公司虚构"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

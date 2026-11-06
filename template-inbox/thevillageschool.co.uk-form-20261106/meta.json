@@ -1,0 +1,12 @@
+{
+  "title": "Mapleyard · Giant Sign Up Newsletter Block",
+  "titleZh": "Mapleyard · 巨型字订阅表单",
+  "scope": "section",
+  "category": "表单/登录",
+  "tags": ["Newsletter", "Email form", "Pastel", "Giant condensed type", "Two-panel", "Serif headings", "Bilingual EN/ZH"],
+  "tagsZh": ["邮件订阅", "邮箱表单", "粉彩配色", "巨型窄体字", "左右双栏", "衬线标题", "中英双语"],
+  "description": "Two-panel newsletter sign-up on a warm grey page: a blush panel with a sans + serif two-line heading, a cream email field fused to a lilac submit button and a no-spam line; a lilac square filled edge to edge by a giant condensed plum \"Sign Up\". Front-end validation with a subscribed state; stacks on mobile; EN / 中文 switch.",
+  "descriptionZh": "暖灰底上的左右双栏订阅块：左边淡粉面板，无衬线 + 衬线两行标题，米白邮箱输入框和淡紫提交按钮拼成一条，下方一行「不发垃圾邮件」小字；右边淡紫方块被深紫色巨型窄体「Sign Up」撑满。带前端校验和「已订阅」状态，手机端上下堆叠，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Corvane · Serif Proof Stats",
+  "titleZh": "Corvane · 衬线巨型数字成果",
+  "scope": "section",
+  "category": "数据展示",
+  "tags": ["Stats", "Cream", "Giant serif numbers", "Monospace labels", "Stacked strips", "Count-up", "Bilingual EN/ZH"],
+  "tagsZh": ["数据展示", "米白", "巨型衬线数字", "等宽小字", "堆叠长条卡片", "滚动计数", "中英双语"],
+  "description": "Cream results block: a monospace caps label over three translucent rounded strips, each with a 142px light serif number, a monospace note and a right-aligned client name; strips turn lime on hover, the lower ones wait at the viewport bottom and scale up as you scroll, numbers count up on view, with an EN / 中文 switch.",
+  "descriptionZh": "米白底的成果数字区：等宽大写小标题下是三条半透明圆角长条，每条左侧一个 142px 细衬线巨型数字，中间一句等宽说明，最右是客户名；悬停变青柠色，下方两条滚动时先停在视口底部再放大归位，进入视口时数字滚动计数，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

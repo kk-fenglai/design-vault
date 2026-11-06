@@ -1,0 +1,55 @@
+{
+  "source": { "url": "see README source line", "capturedAt": "2026-11-06", "scope": "section", "sectionIndex": 3 },
+  "meta": { "title": "Corvane · Serif Proof Stats", "scope": "section", "category": "数据展示", "tags": ["Stats", "Cream", "Giant serif numbers", "Monospace labels", "Stacked strips", "Bilingual EN/ZH"], "description": "Cream results block with three stacked strips of giant light serif numbers.", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#f9f8f2", "surface": "rgba(224,221,210,0.5)", "text": "#333333", "muted": "#666666", "accent": "#ecffb4", "border": null },
+    "fonts": {
+      "serif": { "original": "wagram (custom, light serif)", "replacement": "Newsreader 300", "googleUrl": "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300&display=swap" },
+      "mono": { "original": "Azeret Mono 360", "replacement": "Azeret Mono 360 (Google Fonts, same family)" },
+      "zh": { "title": "none (numbers only, serif stays Latin)", "body": "Noto Sans SC 400", "reason": "The only Chinese text is the monospace label and notes; a mono-like neutral sans pairs with Azeret Mono. Serif editorial site would take Noto Serif SC for titles, but there is no Chinese serif text in this block." }
+    },
+    "type": {
+      "number": { "size": "142px (lg) / clamp(48px,16.4vw,112px)", "weight": "300", "lineHeight": "0.85", "letterSpacing": "-0.07em (lg) / -0.04em" },
+      "h2": { "size": "12px", "weight": "360", "lineHeight": "1.15", "transform": "uppercase" },
+      "body": { "size": "12px", "weight": "360", "lineHeight": "1.15" }
+    },
+    "layout": { "containerMaxWidth": "1768px", "paddingX": "16px", "sectionPaddingY": "80px / 48px (lg), 32px / 0", "grid": "12 columns, gap-x 16px; content in cols 2-11 from xl" },
+    "radius": { "card": "8px", "switchButton": "6px" },
+    "shadow": null
+  },
+  "patterns": [
+    { "rule": "Every non-number string is Azeret Mono 12px / 360 / 115%", "evidence": ["label", "client", "note"] },
+    { "rule": "Strips: translucent rgba(224,221,210,.5) + 40px backdrop blur, 8px radius, no border, no shadow", "evidence": ["3 strips"] },
+    { "rule": "Only one accent, lime #ecffb4, appearing on hover only", "evidence": ["strip hover"] },
+    { "rule": "Numbers dominate: 142px light serif with tight negative tracking, everything else 12px", "evidence": ["3 strips"] },
+    { "rule": "Strips separated by a 12px gap only", "evidence": ["strip list"] }
+  ],
+  "principles": [
+    { "trigger": "Need hierarchy between number and context", "decision": "Extreme size contrast (142px vs 12px) instead of weight or color", "reason": "Number reads first, monospace notes read like footnotes", "evidence": "two sizes in the whole block", "restraint": false },
+    { "trigger": "Strips need separation", "decision": "Translucent fill + gap, no borders or shadows", "reason": "Keeps the cream page calm", "evidence": "0 box-shadow, 0 border in block", "restraint": true },
+    { "trigger": "Accent color", "decision": "Lime only on hover", "reason": "Static state stays monochrome", "evidence": "#ecffb4 not visible at rest", "restraint": true },
+    { "trigger": "Stats layout", "decision": "Full-width stacked rows, not a 3-column stat grid", "reason": "Gives the numbers room to be huge", "evidence": "rows 1171px wide", "restraint": true }
+  ],
+  "motion": {
+    "enter": null,
+    "scrollReveal": null,
+    "scrollScale": { "appliesTo": "strips 2 and 3", "from": "translateY(32px) scale(0.85)", "to": "none", "scrub": "progress = (innerHeight - unpinnedTop) / (stripHeight + 32)", "sticky": "each row sticky bottom 32px" },
+    "countUp": { "added": true, "note": "not on the original site; added per brief", "duration": 1.6, "ease": "easeOutCubic", "stagger": 0.12, "trigger": "IntersectionObserver threshold 0.3 once" },
+    "hover": { "card": "background -> #ecffb4, 150ms cubic-bezier(0.4,0,0.2,1), lg only" },
+    "pointer": [], "smoothScroll": null, "clipReveals": [], "marquee": false, "parallax": false
+  },
+  "sections": [
+    {
+      "role": "stats", "name": "Results", "layout": "12-col grid; label row + stacked strip list in cols 2-11 (xl)",
+      "padding": "pt-8 lg:pt-20 lg:pb-12", "background": "page", "align": "left",
+      "elements": [
+        { "kind": "label", "copy": "Numbers don't bluff" },
+        { "kind": "strips", "items": [["Nimbra", "$2.4B", "valuation of Nimbra after relaunch"], ["Holloway Pay", "$218M", "Holloway Pay acquisition"], ["Pico Dumpling", "512%", "rise in Pico Dumpling's repeat orders"]] }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "scrollScale": true, "countUp": true, "hover": "strips" }
+    }
+  ],
+  "assets": [],
+  "responsive": { "strips": "12-col row -> stacked client / number / note below lg", "number": "142px -> clamp(48px,16.4vw,112px)", "clientColor": "#666 on lg, #333 below" },
+  "substitutions": [ { "what": "font", "original": "wagram", "replacement": "Newsreader 300" }, { "what": "copy", "replacement": "fictional brand Corvane, fictional clients and numbers" } ]
+}

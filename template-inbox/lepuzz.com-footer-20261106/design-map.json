@@ -1,0 +1,32 @@
+{
+  "source": { "scope": "section", "sectionIndex": 6, "mobileSectionIndex": 13, "capturedAt": "2026-11-06", "note": "desktop #6 is the right column of the footer (form, links, fine print); the left logo column is not part of this template" },
+  "brand": "Jigwell (fictional puzzle maker)",
+  "tokens": {
+    "colors": { "page": "#c8cbcd", "footer": "#ffd931", "bar": "#c8cbcd", "ink": "#231f20", "links": "#000000" },
+    "fonts": {
+      "en": { "original": "Helvetica (self-hosted, declared weight 100, renders regular)", "replacement": "Arimo 400 (Helvetica metric-compatible); weight 100 declared, only the 400 face loaded" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "neutral grotesk footer text, no display headings → neutral sans row" }
+    },
+    "type": { "input": "18px / tracking 1px", "links": "16px / weight 100 / tracking 1px / #000", "fine": "13px / weight 100 / line 21px / tracking 0.9px", "mobileLinks": "18px", "mobileFine": "11px" },
+    "spacing": { "footerPadding": "50px 70px 50px", "barHeight": 210, "barToLinks": 57, "linksToFine": 54, "mobile": { "padding": "50px 20px 10px", "barHeight": 104, "barToFeedback": 60, "feedbackToGrid": 32, "gridRow": 46, "gridToLegal": 38 } }
+  },
+  "patterns": [
+    "Only two surface colors: #ffd931 footer on a #c8cbcd page; the subscribe bar reuses #c8cbcd",
+    "One outline color #231f20, 1.5px on the scallop edge, 1px rules on the mobile link grid",
+    "One grotesk at one rendered weight; hierarchy only by size (18 / 16 / 13px)",
+    "No buttons in the usual sense: the submit is a long thin arrow drawing",
+    "Desktop links spread edge to edge with justify-between; fine print splits left / right",
+    "No radius, no shadow, no imagery inside the block"
+  ],
+  "principles": [
+    { "trigger": "newsletter field", "decision": "draw the field as a scalloped cloud instead of a boxed input", "reason": "the playful outline is the only decoration and carries the brand voice", "evidence": "4.33:1 outlined scallop graphic, 9 bumps per edge at 910px" },
+    { "trigger": "link row", "decision": "seven plain links spread across the full width", "reason": "no columns or headings keep the footer to one line", "evidence": "nav flex, gaps ~60–110px, 16px" },
+    { "trigger": "decoration", "decision": "no shadows, gradients, radius or icons", "reason": "flat yellow print look", "evidence": "shadows [], radii [], gradients []", "restraint": true },
+    { "trigger": "motion", "decision": "no entrance or scroll animation in the footer", "reason": "static print feel", "evidence": "scroll-probe reveals []", "restraint": true }
+  ],
+  "sections": [
+    { "role": "footer", "category": "页脚", "layout": "block; mobile flex-col with order", "elements": ["lang switch (absolute top-right)", "scallop subscribe bar: input + long arrow", "7 links", "2-line feedback (left)", "Privacy · Terms · © (right)"], "mobile": "bar 104px, feedback centered, links in bordered 2-column grid (4 tracks, span 2; last spans 4), legal centered" }
+  ],
+  "motion": { "entrance": "none", "reveal": "none", "hover": "language buttons only (#231f20 ↔ #ffd931, 0.15s)" },
+  "assets": []
+}

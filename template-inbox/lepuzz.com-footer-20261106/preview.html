@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jigwell · Scalloped Newsletter Footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+html { background: #c8cbcd; color: #231f20; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+.thin { font-weight: 100; }
+
+.scallop {
+  --h: 210px; --bw: 96px; --bh: 96px; --e: 62px; --k: 0px;
+  --rx: 52%; --ry: 50%; --irx: 50.4%; --iry: 48.4%;
+  position: relative; height: var(--h); padding: 0 34px; box-sizing: border-box;
+  background: #231f20;
+}
+.scallop, .scallop::before {
+  -webkit-mask:
+    radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, #000 calc(100% - 1px), #0000 100%) left top / var(--bw) var(--bh) round no-repeat content-box,
+    radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, #000 calc(100% - 1px), #0000 100%) left bottom / var(--bw) var(--bh) round no-repeat content-box,
+    radial-gradient(ellipse calc(var(--e) - var(--k)) calc(var(--h) / 2 - var(--k)) at var(--e) 50%, #000 calc(100% - 1px), #0000 100%) left center / calc(var(--e) * 2) 100% no-repeat border-box,
+    radial-gradient(ellipse calc(var(--e) - var(--k)) calc(var(--h) / 2 - var(--k)) at var(--e) 50%, #000 calc(100% - 1px), #0000 100%) right center / calc(var(--e) * 2) 100% no-repeat border-box,
+    linear-gradient(#000 0 0) center / calc(100% - var(--e) * 2) calc(100% - var(--bh)) no-repeat border-box;
+  mask:
+    radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, #000 calc(100% - 1px), #0000 100%) left top / var(--bw) var(--bh) round no-repeat content-box,
+    radial-gradient(ellipse var(--rx) var(--ry) at 50% 50%, #000 calc(100% - 1px), #0000 100%) left bottom / var(--bw) var(--bh) round no-repeat content-box,
+    radial-gradient(ellipse calc(var(--e) - var(--k)) calc(var(--h) / 2 - var(--k)) at var(--e) 50%, #000 calc(100% - 1px), #0000 100%) left center / calc(var(--e) * 2) 100% no-repeat border-box,
+    radial-gradient(ellipse calc(var(--e) - var(--k)) calc(var(--h) / 2 - var(--k)) at var(--e) 50%, #000 calc(100% - 1px), #0000 100%) right center / calc(var(--e) * 2) 100% no-repeat border-box,
+    linear-gradient(#000 0 0) center / calc(100% - var(--e) * 2) calc(100% - var(--bh)) no-repeat border-box;
+}
+.scallop::before { content: ""; position: absolute; inset: 0; padding: inherit; box-sizing: border-box; background: #c8cbcd; --k: 1.5px; --rx: var(--irx); --ry: var(--iry); }
+@media (max-width: 767px) {
+  .scallop { --h: 104px; --bw: 42px; --bh: 44px; --e: 30px; --irx: 48.4%; --iry: 46.6%; padding: 0 16px; }
+}
+.scallop-input::placeholder { color: #231f20; opacity: 1; }
+
+.lang-group { display: inline-flex; border: 1px solid #231f20; border-radius: 25px; overflow: hidden; }
+.lang-btn { height: 28px; padding: 0 12px; font-size: 12px; letter-spacing: 1px; color: #231f20; background: transparent; transition: background-color .15s, color .15s; cursor: pointer; }
+.lang-btn[aria-pressed="true"], .lang-btn:hover { background: #231f20; color: #ffd931; }
+html[lang="zh-CN"] .lang-btn { letter-spacing: 0; }
+@media (min-width: 768px) {
+  footer .lang-group { right: max(70px, calc((100% - 1440px) / 2 + 70px)); }
+  .footer-inner { max-width: 1440px; margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Arimo,Noto Sans SC,Helvetica,Arial,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-5{right:1.25rem}.top-\[12px\]{top:12px}.z-10{z-index:10}.z-\[1\]{z-index:1}.order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.col-span-2{grid-column:span 2/span 2}.col-span-4{grid-column:span 4/span 4}.m-0{margin:0}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mb-\[16px\]{margin-bottom:16px}.mr-\[2px\]{margin-right:2px}.mt-3{margin-top:.75rem}.mt-\[32px\]{margin-top:32px}.mt-\[38px\]{margin-top:38px}.mt-\[60px\]{margin-top:60px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-\[46px\]{height:46px}.min-h-screen{min-height:100vh}.w-\[46px\]{width:46px}.w-\[56px\]{width:56px}.w-full{width:100%}.min-w-0{min-width:0}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-\[14px\]{gap:14px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(35 31 32/var(--tw-border-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(200 203 205/var(--tw-bg-opacity,1))}.bg-sun{--tw-bg-opacity:1;background-color:rgb(255 217 49/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.px-5{padding-left:1.25rem;padding-right:1.25rem}.pb-\[10px\]{padding-bottom:10px}.pl-\[14px\]{padding-left:14px}.pt-\[10vh\]{padding-top:10vh}.pt-\[50px\]{padding-top:50px}.text-center{text-align:center}.font-sans{font-family:Arimo,Noto Sans SC,Helvetica,Arial,sans-serif}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[18px\]{font-size:18px}.uppercase{text-transform:uppercase}.leading-\[18px\]{line-height:18px}.tracking-\[0\.2px\]{letter-spacing:.2px}.tracking-\[0\.9px\]{letter-spacing:.9px}.tracking-\[1px\]{letter-spacing:1px}.text-ink{--tw-text-opacity:1;color:rgb(35 31 32/var(--tw-text-opacity,1))}.text-jet{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:768px){.md\:right-\[70px\]{right:70px}.md\:order-none{order:0}.md\:float-right{float:right}.md\:float-left{float:left}.md\:mx-0{margin-left:0;margin-right:0}.md\:mb-0{margin-bottom:0}.md\:mr-4{margin-right:1rem}.md\:mt-\[54px\]{margin-top:54px}.md\:mt-\[56px\]{margin-top:56px}.md\:mt-\[57px\]{margin-top:57px}.md\:block{display:block}.md\:flex{display:flex}.md\:h-auto{height:auto}.md\:w-\[88px\]{width:88px}.md\:justify-between{justify-content:space-between}.md\:border-0{border-width:0}.md\:border-l-0{border-left-width:0}.md\:px-\[70px\]{padding-left:70px;padding-right:70px}.md\:pb-\[50px\]{padding-bottom:50px}.md\:pl-4{padding-left:1rem}.md\:pl-\[50px\]{padding-left:50px}.md\:pr-\[30px\]{padding-right:30px}.md\:text-left{text-align:left}.md\:text-\[13px\]{font-size:13px}.md\:text-\[16px\]{font-size:16px}.md\:text-\[18px\]{font-size:18px}.md\:leading-\[21px\]{line-height:21px}.md\:leading-\[24px\]{line-height:24px}.md\:tracking-\[1px\]{letter-spacing:1px}.md\:\[display\:flow-root\]{display:flow-root}}</style>
+</head>
+<body class="m-0">
+<main class="relative min-h-screen bg-page pt-[10vh] font-sans text-ink">
+  <footer class="relative bg-sun pt-[50px] pb-[10px] md:pb-[50px]">
+    <div role="group" aria-label="Language" class="lang-group absolute right-5 top-[12px] z-10">
+      <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+    </div>
+    <div class="footer-inner flex flex-col px-5 md:block md:px-[70px] md:[display:flow-root]">
+      <form id="sub" novalidate class="scallop order-1 flex items-center md:order-none">
+        <input id="sub-input" type="email" aria-label="Email address" placeholder="Email for the odd puzzle post" class="scallop-input relative z-[1] min-w-0 flex-1 bg-transparent pl-[14px] text-[15px] tracking-[1px] text-ink outline-none md:pl-4 md:text-[18px]">
+        <p id="sub-done" hidden aria-live="polite" class="scallop-input relative z-[1] min-w-0 flex-1 bg-transparent pl-[14px] text-[15px] tracking-[1px] text-ink outline-none md:pl-4 md:text-[18px] m-0">Subscribed — the next puzzle post is on its way.</p>
+        <button id="sub-btn" type="submit" aria-label="Subscribe" class="relative z-[1] mr-[2px] flex h-[46px] w-[56px] shrink-0 cursor-pointer items-center justify-center md:mr-4 md:w-[88px]">
+          <svg id="sub-arrow" class="w-full" height="46" viewBox="0 0 88 46" fill="none" stroke="#231f20" stroke-width="1.5" stroke-linecap="round"><path d="M2 23H85"/><path d="M85 23C77 21 72 15 70 6"/><path d="M85 23C77 25 72 31 70 40"/></svg>
+          <svg id="sub-check" style="display:none" viewBox="0 0 46 46" fill="none" stroke="#231f20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-[46px] w-[46px]"><path d="M8 24l10 10L38 12"/></svg>
+        </button>
+      </form>
+      <p id="sub-err" role="alert" hidden class="order-1 mt-3 text-center text-[13px] tracking-[0.9px] text-ink md:order-none md:text-left md:pl-[50px]">Please enter a valid email address.</p>
+      <nav aria-label="Footer" class="order-3 -mx-5 mt-[32px] grid grid-cols-4 border-t border-ink md:order-none md:mx-0 md:mt-[57px] md:flex md:justify-between md:border-0 md:pr-[30px]">
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px]">About</a>
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px] border-l md:border-l-0">Journal</a>
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px]">Help</a>
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px] border-l md:border-l-0">Find a Shop</a>
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px]">Say Hello</a>
+      <a href="#" class="thin col-span-2 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px] border-l md:border-l-0">Delivery &amp; Returns</a>
+      <a href="#" class="thin col-span-4 flex h-[46px] items-center justify-center border-b border-ink text-[18px] tracking-[0.2px] text-jet md:h-auto md:border-0 md:text-[16px] md:leading-[24px] md:tracking-[1px]">Trade</a>
+      </nav>
+      <p class="thin order-2 mt-[60px] text-center text-[11px] leading-[18px] tracking-[0.9px] text-ink md:order-none md:float-left md:mt-[54px] md:text-left md:text-[13px] md:leading-[21px]">Happy with your puzzle? Tell your friends.<br>Not happy? Tell us at <a href="mailto:hello@jigwell.co" class="uppercase">hello@jigwell.co</a></p>
+      <p class="thin order-4 mt-[38px] mb-[16px] flex justify-center gap-[14px] text-[11px] leading-[18px] tracking-[0.9px] text-ink md:order-none md:float-right md:mb-0 md:mt-[56px] md:pr-[30px] md:text-[13px]"><a href="#">Privacy</a><a href="#">Terms</a><span>© 2026 Jigwell Puzzle Co.</span></p>
+    </div>
+  </footer>
+</main>
+<script>
+  (function () {
+    const form = document.getElementById("sub"), input = document.getElementById("sub-input"), err = document.getElementById("sub-err");
+    const done = document.getElementById("sub-done"), btn = document.getElementById("sub-btn");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+      if (!ok) { err.hidden = false; input.focus(); return; }
+      err.hidden = true;
+      input.hidden = true; done.hidden = false;
+      document.getElementById("sub-arrow").style.display = "none";
+      document.getElementById("sub-check").style.display = "";
+      btn.disabled = true; btn.style.cursor = "default";
+      btn.setAttribute("aria-label", document.documentElement.lang === "zh-CN" ? "已订阅" : "Subscribed");
+    });
+    input.addEventListener("input", function () { err.hidden = true; });
+  })();
+</script>
+<script>const I18N = { zh: {
+  "Email for the odd puzzle post": "留个邮箱，偶尔收到拼图来信",
+  "Email address": "邮箱地址",
+  "Subscribe": "订阅",
+  "Subscribed": "已订阅",
+  "Please enter a valid email address.": "请填写有效的邮箱地址。",
+  "Subscribed — the next puzzle post is on its way.": "已订阅，下一封拼图来信在路上。",
+  "Footer": "页脚导航",
+  "About": "关于我们",
+  "Journal": "拼图日志",
+  "Help": "常见问题",
+  "Find a Shop": "线下门店",
+  "Say Hello": "联系我们",
+  "Delivery & Returns": "配送与退换",
+  "Trade": "批发合作",
+  "Happy with your puzzle? Tell your friends.": "拼得开心？告诉你的朋友。",
+  "Not happy? Tell us at": "不太满意？写信告诉我们",
+  "Privacy": "隐私政策",
+  "Terms": "使用条款",
+  "Language": "语言",
+  "© 2026 Jigwell Puzzle Co.": "© 2026 Jigwell 拼图公司"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

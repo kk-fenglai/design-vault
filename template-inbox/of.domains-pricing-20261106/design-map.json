@@ -1,0 +1,43 @@
+{
+  "brand": "Quietmark Studio (fictional design studio; service menu priced per tier)",
+  "source": { "scope": "section", "sectionIndex": 6, "mergedSectionIndexes": [6, 7, 8], "mobileSectionIndexes": [9, 10, 11], "role": "pricing", "note": "three stacked tier rows merged into one pricing block" },
+  "tokens": {
+    "colors": { "page": "#f5f3ec", "panel": "#ebeae3", "ink": "#000000", "label": "#8d8c88", "hoverFill": "#f4bb40" },
+    "fonts": {
+      "serif": { "family": "Montagu Slab", "weights": [400], "original": "Montagu Slab (self-hosted)", "why": "same family is on Google Fonts" },
+      "mono": { "family": "IBM Plex Mono", "weights": [400], "original": "custom condensed monospace (self-hosted)", "why": "monospace with the same uppercase ledger feel; 18px still fits the 292px price cells" },
+      "zh": { "heading": "Noto Serif SC 400 (tier names)", "body": "Noto Sans SC 400 (price rows)", "why": "衬线标题 + 等宽/无衬线正文,按 SKILL 气质表第一行" }
+    },
+    "type": {
+      "tierName": "32px / 40px, weight 400, letter-spacing -1px, serif",
+      "rows": "18px / 20px, weight 400, uppercase, letter-spacing 0, monospace"
+    },
+    "layout": {
+      "container": "max-width 1240px, centered (100px side margins at 1440)",
+      "tier": "grid 2 x 1fr, gap 8px; tiers stacked with 8px gaps",
+      "leftPanel": "#ebeae3, padding 8px, stretches to right panel height; mobile fixed 192px content height",
+      "rightPanel": "#ebeae3, padding 4px 8px",
+      "row": "bar: border-top + border-bottom 1px #000 (first row no top border), padding 4px 0 1px, flex space-between; cells: grid 2 x 1fr gap 16px, padding 1px 0 4px, each cell padding 4px 0; 0.5px black divider at right -9px of cell 1; 16px gap after each row except last"
+    },
+    "radii": "none",
+    "shadows": "none"
+  },
+  "patterns": [
+    "Every surface is a flat #ebeae3 panel on #f5f3ec page; separation is only the 8px page-colour gap",
+    "Monospace uppercase 18/20 for every data line; serif only for the tier names",
+    "Two text colours: black for names and prices, warm grey #8d8c88 for labels and actions",
+    "Black 1px rules frame each row bar; a 0.5px vertical rule splits the two price cells",
+    "Zero radius, zero shadow, zero icons"
+  ],
+  "principles": [
+    { "trigger": "price list with many rows", "decision": "ledger lines instead of cards", "reason": "reads like a printed rate sheet", "evidence": "1px rules above/below each row bar, no card boxes" },
+    { "trigger": "need for emphasis", "decision": "one yellow #f4bb40 fill appears only on hover", "reason": "keeps the page monochrome at rest", "evidence": "row bar :hover background + 8px indent, 0.3s" },
+    { "trigger": "left half of each tier", "decision": "left panel holds only the tier name and stays empty", "reason": "white space gives the serif name weight", "evidence": "616px panel with a single 32px line", "restraint": true },
+    { "trigger": "motion", "decision": "no entrance or scroll animation", "reason": "static rate sheet", "evidence": "scroll-probe found 0 reveals", "restraint": true }
+  ],
+  "motion": { "entrance": "none", "scrollReveal": "none", "hover": ["row bar: background #f4bb40, padding-left 8px, action text black, transition 0.3s", "quote link: grey -> black"] },
+  "sections": [
+    { "role": "pricing", "tiers": 3, "rows": [3, 3, 4], "columns": 2, "copy": "fictional studio services and prices" }
+  ],
+  "assets": []
+}

@@ -1,0 +1,37 @@
+{
+  "source": { "scope": "section", "sectionIndex": 7, "role": "form", "category": "表单/登录", "capturedAt": "2026-11-06" },
+  "brand": "Hemline Hall",
+  "tokens": {
+    "colors": { "page": "#ffffff", "stripe": "#e32118", "ink": "#000000", "field": "#ffffff", "fieldBorder": "#ececec", "placeholder": "#767676" },
+    "fonts": {
+      "en": { "original": "Roobert", "replacement": "Manrope", "weight": 400, "reason": "商业字体;几何无衬线,按映射表取 Manrope" },
+      "zh": { "heading": "Noto Sans SC", "body": "Noto Sans SC", "weight": 400, "reason": "中性无衬线、整站只用 400 字重" }
+    },
+    "type": { "message": "25px / 33px (mobile 23px / 32px)", "button": "25px (mobile 23px)", "srHeading": "37.5px (mobile 34.5px), visually hidden" },
+    "radii": { "pill": "100px", "field": "0" },
+    "shadows": { "pill": "8px 10px 37px rgba(0,0,0,.2)", "pillHover": "8px 10px 37px rgba(227,33,24,.43)", "fieldInset": "inset 1px 2px 30px rgba(0,0,0,.13)" }
+  },
+  "patterns": [
+    "整宽块,没有容器圆角和描边,底纹是 45° 红白粗斜条(红 100px / 白 75px,垂直于条纹量)",
+    "全站只有 400 一种字重,不用粗体和大写",
+    "只有一个品牌强调色(信号红),其余黑白",
+    "可点的元素是白色胶囊 + 大而柔的偏移投影,悬停时投影染红",
+    "输入框是直角白框 + 浅灰 2px 边 + 内阴影,和胶囊按钮形成方圆对比",
+    "表单本身窄(660px)而居中,文字左对齐;手机端文字居中、控件整宽堆叠"
+  ],
+  "principles": [
+    { "trigger": "底纹已经足够强烈", "decision": "表单区不加白色面板或遮罩,文字直接压在条纹上", "reason": "保持海报感", "evidence": "原站说明文字直接叠在红白条上" },
+    { "trigger": "整站排版靠字号而不是字重", "decision": "只用 400", "reason": "克制,版面靠颜色和形状说话", "evidence": "computed font-weight 全部 400" },
+    { "trigger": "克制项", "decision": "不做入场 / 滚动动画,只有投影悬停", "reason": "条纹本身是视觉焦点", "evidence": "scroll-probe 在这一块没有 reveal" }
+  ],
+  "sections": [
+    {
+      "role": "form",
+      "layout": "full-width stripe band, padding 175px (mobile 100px); form max 660px centered; message line + [input flex-1 | 20px | pill button]; mobile stacked, 15px gap",
+      "elements": { "srHeading": 1, "message": 1, "input": 1, "button": 1, "langSwitch": 1 },
+      "copyLengths": { "message": 56, "placeholder": 19, "button": 7 },
+      "animation": { "enter": "none", "scrollReveal": "none", "hover": "button shadow turns red, 0.2s ease-out" }
+    }
+  ],
+  "assets": []
+}

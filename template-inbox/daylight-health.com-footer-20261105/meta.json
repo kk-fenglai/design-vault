@@ -1,0 +1,26 @@
+{
+  "title": "Sunmere · Giant Serif Wordmark Footer",
+  "titleZh": "Sunmere · 巨型衬线字标页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": [
+    "Footer",
+    "Warm gradient",
+    "Giant wordmark",
+    "Serif",
+    "Newsletter",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "页脚",
+    "暖色渐变",
+    "巨型字标",
+    "衬线",
+    "订阅表单",
+    "中英双语"
+  ],
+  "description": "Pale-yellow-to-gold footer: a newsletter column with an underlined email field and outlined pill button, three small uppercase link columns, a thin divider and a full-width light serif wordmark pressed against the bottom edge, plus an EN / 中文 switch.",
+  "descriptionZh": "浅黄到金黄渐变的页脚：左列是下划线邮箱输入框和描边胶囊订阅按钮，右侧三列小号大写链接，一道细分隔线下是占满整宽、压在底边的细衬线品牌字标，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

@@ -1,5 +1,13 @@
 # 更改记录
 
+## 2026-11-06 · 合并 claude/upbeat-rubin-95dh1x:16 个功能区模板草稿进 main
+
+- 分支新增 28 个提交:`template-inbox/` 下 16 个功能区模板(都是 draft,未上传),site-scout skill 文档小改,`extract.js` 页脚判定改为「最后一块且链接多」只在页面 ≥ 3 块时成立
+- 达标(100 分)13 个:Weekfold 截断字标页脚(kal-store.com)、Sunmere 巨型衬线字标页脚 + 错落气泡用户评价(daylight-health.com)、Mondo 涂鸦字标页脚(giganticcandy.com)、Mapleyard 巨型字订阅表单(thevillageschool.co.uk)、Kestrel 侧栏导航(acca.melbourne)、Jigwell 扇贝边订阅页脚(lepuzz.com)、Panetto’s 立体电话页脚(lamannabakery.com)、Corvane 衬线巨型数字成果(how.studio)、Tumblewick 大写引文海报(vemvem.com)、Nico Forsby 像素字标滚动首屏(lorenzodaldosso.it)、Hemline Hall 红白斜纹订阅条(momu.be)、Rookery 倾斜引文卡片带(griflan.com)
+- 未达标 3 个(台账标「未达标」,待用户定):Kitewell 实时办公室时钟(buck.co,95)、Quietmark Studio 账本式分档价目表(of.domains,95)、Crewbase 像素抖动边用户评价轮播(ruxsoftware.com,96)
+- 冲突只在 `_scout/ledger.json`、`_scout/queue.json`(两边都往数组追加):按条目三方合并(ledger 按 `dir`,queue 按 `url + source`),两边新增和修改都保留,没有真冲突;合并后 ledger 45 条、queue 1197 条
+- 本地未提交的第 9 批进度(CLAUDE.md「进行中的工作」、queue 里 sketch.com / glyphsapp.com 两条选块)合并前先 stash,合并后放回,仍保持未提交
+
 ## 2026-11-05 · 后台上传发布 3 个 Tumbolo 功能区模板(chaosmos.studio:Hero 首屏、产品/作品网格、页脚)
 
 - 用户要求走 Chrome 上传:在已登录的线上后台页面加临时文件框,file_upload 塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,页面里依次 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知)。上传前查重无 Tumbolo / chaosmos 条目

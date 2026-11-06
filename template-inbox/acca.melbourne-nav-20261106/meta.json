@@ -1,0 +1,12 @@
+{
+  "title": "Kestrel · Sidebar Nav",
+  "titleZh": "Kestrel · 侧栏导航",
+  "scope": "section",
+  "category": "导航栏",
+  "tags": ["Navbar", "Sidebar", "Vertical nav", "Art institute", "Monochrome", "Bilingual EN/ZH"],
+  "tagsZh": ["导航栏", "侧栏", "竖排导航", "艺术机构", "单色", "中英双语"],
+  "description": "Full-height sky-blue sidebar for an art institute: lowercase wordmark over a four-line full name, three link groups split only by blank lines, a newsletter link, search field and opening hours pinned to the bottom; links dip to 70% opacity on hover. Collapses to a Menu / wordmark / search bar on phones, with an EN / 中文 switch.",
+  "descriptionZh": "艺术机构风格的整列天蓝侧栏：小写字标下接四行机构全名，三组链接只靠空行分隔，再加一条订阅，底部固定搜索框和开放时间；悬停时链接透明度降到 70%。手机端折叠成「菜单 / 字标 / 搜索」顶栏，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

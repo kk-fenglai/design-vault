@@ -737,7 +737,8 @@
         "E": 17
       },
       "note": "纯排版黑白粗体,版式单调但复刻价值高"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://la29sofa.com/",
@@ -794,7 +795,8 @@
         "E": 12
       },
       "note": "黄色大字块 + 产品网格 + 自定义光标;产品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lunchbox.io/",
@@ -849,7 +851,8 @@
         "E": 15
       },
       "note": "Stabil Grotesk + 黑黄;产品截图多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://marrammontauk.com/",
@@ -905,7 +908,8 @@
         "E": 12
       },
       "note": "赤陶 + 米白,190px 宽体,照片拼贴;靠摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://glyphsapp.com/",
@@ -961,7 +965,8 @@
         "E": 15
       },
       "note": "荧光绿 + 彩色功能卡 + 仿制界面;SaaS"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://victionary.com/",
@@ -1016,7 +1021,8 @@
         "E": 13
       },
       "note": "深色首屏 + 描边几何分类标签(多边形框、旋转六边形、弧形字);书店,书封照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daylight-health.com/",
@@ -1076,7 +1082,40 @@
         "E": 15
       },
       "note": "黄色渐变 + 衬线 + 线描图标;医疗健康"
-    }
+    },
+    "pick": [
+      {
+        "index": 10,
+        "category": "页脚",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "巨型衬线字标压底 + 黄色渐变 + 四列小字;纯 CSS"
+        }
+      },
+      {
+        "index": 5,
+        "category": "用户评价",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 17,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "错落的圆角气泡卡 + 黄橙渐变底 + 头像署名"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.overpass.com/",
@@ -1131,7 +1170,8 @@
         "E": 14
       },
       "note": "蓝黄粉几何 + SaaS 卡片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://damngoodbrands.com/",
@@ -1187,7 +1227,8 @@
         "E": 11
       },
       "note": "大字首屏;靠 3D 渲染物件和照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daniellelevitt.com/",
@@ -1242,7 +1283,8 @@
         "E": 13
       },
       "note": "品红巨字 + 散落照片;内容太薄"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://board.fun",
@@ -1303,7 +1345,8 @@
         "E": 12
       },
       "note": "ITC Kabel + 多色;钉屏 8 幕;产品视频和游戏插画多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://crumpler.com/",
@@ -1359,7 +1402,8 @@
         "E": 12
       },
       "note": "粗野红字,动效多;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.sketch.com/",
@@ -1414,7 +1458,8 @@
         "E": 13
       },
       "note": "精致 SaaS;产品截图多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://magasinsgeneraux.com/en/",
@@ -1524,7 +1569,8 @@
         "E": 15
       },
       "note": "墨绿 + 几何线框 + 分色带;品牌咨询"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thevillageschool.co.uk/",
@@ -1580,7 +1626,25 @@
         "E": 13
       },
       "note": "米白 + 淡紫 + 166px 窄体;课程卡"
-    }
+    },
+    "pick": [
+      {
+        "index": 13,
+        "category": "表单/登录",
+        "taste": {
+          "total": 90,
+          "scores": {
+            "A": 19,
+            "B": 16,
+            "C": 19,
+            "D": 17,
+            "E": 19
+          },
+          "note": "粉紫双栏订阅块 + 右半巨型窄体 Sign Up + 衬线标题;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.francomariaricci.com/",
@@ -1635,7 +1699,8 @@
         "E": 13
       },
       "note": "Bodoni 编辑感;产品摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://oxide.computer/",
@@ -1690,7 +1755,8 @@
         "E": 14
       },
       "note": "深色硬件 + 终端;克制"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://giganticcandy.com/",
@@ -1746,7 +1812,25 @@
         "E": 13
       },
       "note": "大字 + 产品盒照片;涂鸦字标"
-    }
+    },
+    "pick": [
+      {
+        "index": 5,
+        "category": "页脚",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 19,
+            "B": 14,
+            "C": 18,
+            "D": 16,
+            "E": 19
+          },
+          "note": "珊瑚红满版 + 巨型涂鸦字标出血 + 左列小字;字标要换展示字"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://carolanneward.com/",
@@ -1915,7 +1999,8 @@
         "E": 13
       },
       "note": "黄色几何块 + 彩色胶囊;作品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://possiblemonuments.se/",
@@ -1971,7 +2056,8 @@
         "E": 14
       },
       "note": "编辑感网格 + 衬线人名"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.studio-iron.com/",
@@ -2028,7 +2114,8 @@
         "E": 12
       },
       "note": "101px 衬线;动效少;产品摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.handsomefrank.com/",
@@ -2084,7 +2171,8 @@
         "E": 9
       },
       "note": "插画经纪,靠插画"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.huddle.works/",
@@ -2195,7 +2283,8 @@
         "E": 12
       },
       "note": "青色底 + 剪贴拼贴"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.e-types.com/",
@@ -2360,7 +2449,8 @@
         "E": 12
       },
       "note": "大字 Think + 产品照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.jamesbraund.com/",
@@ -2525,7 +2615,8 @@
         "E": 13
       },
       "note": "衬线 + 酒瓶产品"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lamannabakery.com/",
@@ -2580,7 +2671,25 @@
         "E": 12
       },
       "note": "橙黄巨字,照片多"
-    }
+    },
+    "pick": [
+      {
+        "index": 13,
+        "category": "页脚",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "粉底 + 橙黄 3D 挤出电话大字 + 米色圆弧角 + 顶部黄色跑马灯条;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://dunderville.se/",
@@ -2636,7 +2745,8 @@
         "E": 11
       },
       "note": "123px 窄体字标 + 视频"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://point.app/",
@@ -2693,7 +2803,8 @@
         "E": 11
       },
       "note": "深色钉屏,照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ref.digital/",
@@ -2751,7 +2862,8 @@
         "E": 11
       },
       "note": "米灰 + 钉屏,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://madremezcal.com/",
@@ -2863,7 +2975,8 @@
         "E": 12
       },
       "note": "黑底大字 + 案例照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://willo.farm/",
@@ -2919,7 +3032,8 @@
         "E": 12
       },
       "note": "衬线 + 产品包装照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://worldsfavouritecolour.info/",
@@ -3086,7 +3200,8 @@
         "E": 12
       },
       "note": "展示字标 + 室内照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hypetype.studio/",
@@ -3141,7 +3256,8 @@
         "E": 12
       },
       "note": "走马灯格;作品照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thyme.co.uk/",
@@ -3197,7 +3313,8 @@
         "E": 11
       },
       "note": "衬线 + 视频首屏,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artificial-images.com/",
@@ -3253,7 +3370,8 @@
         "E": 10
       },
       "note": "作品网格,靠作品图"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://menkind.co/",
@@ -3310,7 +3428,8 @@
         "E": 11
       },
       "note": "男性健康,人物照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.eirdis.com/",
@@ -3367,7 +3486,8 @@
         "E": 9
       },
       "note": "油画首屏,靠艺术作品"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://dreamhouseproductions.net/",
@@ -3482,7 +3602,8 @@
         "E": 10
       },
       "note": "圆角字 + 作品照片网格"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://every.to",
@@ -3541,7 +3662,8 @@
         "E": 11
       },
       "note": "编辑感杂志;插画密集"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.kerridgesbarandgrill.co.uk/",
@@ -3596,7 +3718,8 @@
         "E": 11
       },
       "note": "餐厅,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thomasdemonaco.com/",
@@ -3651,7 +3774,8 @@
         "E": 11
       },
       "note": "香水,弹窗遮挡,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://useless.london/",
@@ -3706,7 +3830,8 @@
         "E": 15
       },
       "note": "珊瑚红单屏 + 蓝色变形字"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://mothdrinks.com/",
@@ -3762,7 +3887,8 @@
         "E": 12
       },
       "note": "年龄弹窗挡住,饮料"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.wilderfields.com/",
@@ -3817,7 +3943,8 @@
         "E": 11
       },
       "note": "大字标叠食物照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.tiltongroup.com/en/",
@@ -3872,7 +3999,8 @@
         "E": 12
       },
       "note": "128px 字;产品视频"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://unionboulangerie.com/en/",
@@ -3929,7 +4057,8 @@
         "E": 11
       },
       "note": "面包店,照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://a24films.com/",
@@ -3984,7 +4113,8 @@
         "E": 10
       },
       "note": "超大字压电影剧照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lepuzz.com/",
@@ -4039,7 +4169,25 @@
         "E": 9
       },
       "note": "插画密集,换掉就空"
-    }
+    },
+    "pick": [
+      {
+        "index": 6,
+        "category": "页脚",
+        "taste": {
+          "total": 87,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 19,
+            "D": 17,
+            "E": 18
+          },
+          "note": "黄底 + 灰色波浪扇贝形邮件条 + 一行链接;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://shopmrbeast.com/",
@@ -4754,7 +4902,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://howmanyplants.com/",
@@ -4888,7 +5037,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://muda.co/",
@@ -5721,7 +5871,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://pryzm.design/",
@@ -5911,7 +6062,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://trionn.com/",
@@ -6293,7 +6445,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.cocoonblanket.com/",
@@ -6340,7 +6493,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.yves-salomon.com/",
@@ -6388,7 +6542,8 @@
         "A": 8,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://tomo-clothing.com/",
@@ -6481,7 +6636,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://fusalp.com/",
@@ -6529,7 +6685,8 @@
         "A": 12,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://maticrobots.com/",
@@ -6576,7 +6733,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.maisonlabiche.com/",
@@ -6715,7 +6873,8 @@
         "A": 12,
         "B": 12
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://vivienscreative.com.au/",
@@ -8105,7 +8264,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://petertalisman.quest/",
@@ -8326,7 +8486,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://wastenot.world/",
@@ -8415,7 +8576,8 @@
         "A": 14,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://sometimesalways.com.au/",
@@ -8459,7 +8621,8 @@
         "A": 8,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://byborre.com/",
@@ -8637,7 +8800,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://viens-la.com/",
@@ -8951,7 +9115,8 @@
         "A": 8,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://staffansundstrom.com/",
@@ -9395,7 +9560,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://bannach.eu/",
@@ -9484,7 +9650,8 @@
         "A": 14,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://themakersguild.com/",
@@ -9752,7 +9919,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.uy-studio.com/",
@@ -9885,7 +10053,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://gras.co/",
@@ -10074,7 +10243,8 @@
         "E": 16
       },
       "note": "衬线人名列表 + 巨型粗黑字标;单屏"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.itsallfluff.com/",
@@ -10835,7 +11005,8 @@
         "A": 16,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lenclume.co.uk/",
@@ -10924,7 +11095,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hotelpeterandpaul.com/",
@@ -10969,7 +11141,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ahotels.com.au/",
@@ -11103,7 +11276,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.blackandwood.fr/",
@@ -11147,7 +11321,8 @@
         "A": 14,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://materialarchiv.ch/",
@@ -11590,7 +11765,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://pioneerworks.org/",
@@ -11767,7 +11943,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.sucrerestaurant.com/",
@@ -11822,7 +11999,8 @@
         "E": 13
       },
       "note": "等宽字 + 餐厅照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://apracticeforeverydaylife.com/",
@@ -11955,7 +12133,8 @@
         "A": 14,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://studioband.com.au/",
@@ -12088,7 +12267,8 @@
         "A": 14,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://pitchforkmusicfestival.fr/",
@@ -12176,7 +12356,8 @@
         "A": 14,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://margotleveque.com/",
@@ -12221,7 +12402,8 @@
         "A": 6,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.vibrant.vc/",
@@ -12353,7 +12535,8 @@
         "A": 8,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://handsomebrookfarms.com/",
@@ -12397,7 +12580,8 @@
         "A": 14,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://cfs.energy/",
@@ -12707,7 +12891,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.getproper.com/",
@@ -13152,7 +13337,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://passionevino.co.uk/",
@@ -13197,7 +13383,8 @@
         "A": 14,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.archier.com.au/",
@@ -13522,7 +13709,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.davidwilliambaum.com/",
@@ -13744,7 +13932,8 @@
         "A": 4,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.magdabutrym.com/",
@@ -13790,7 +13979,8 @@
         "A": 6,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.kopiko.nz/",
@@ -14274,7 +14464,8 @@
         "A": 14,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.britishstandardtype.xyz/",
@@ -14363,7 +14554,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.marcoicecream.com/",
@@ -14540,7 +14732,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.sneakerfreaker.com/",
@@ -14893,7 +15086,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.glamora.it/",
@@ -14939,7 +15133,8 @@
         "A": 12,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://anothertomorrow.co/",
@@ -14984,7 +15179,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ayakaito.com/",
@@ -15073,7 +15269,8 @@
         "A": 8,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.deemjournal.com/",
@@ -15117,7 +15314,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.rickymichiels.com/",
@@ -15339,7 +15537,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lesarestaurant.com.au/",
@@ -15517,7 +15716,8 @@
         "A": 12,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hihayk.github.io/wheel/",
@@ -15650,7 +15850,8 @@
         "A": 14,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lettersfromsweden.se/",
@@ -16140,7 +16341,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ardor.cloud/retro-computer/",
@@ -16278,7 +16480,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thursdayschild.global/",
@@ -16413,7 +16616,8 @@
         "A": 16,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://atomicdust.com/",
@@ -16551,7 +16755,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://causal.so/",
@@ -16596,7 +16801,8 @@
         "A": 8,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://driessenarchitectuur.nl/",
@@ -16642,7 +16848,8 @@
         "A": 12,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://astapable.com/",
@@ -16827,7 +17034,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://how.studio/",
@@ -16872,7 +17080,25 @@
         "A": 14,
         "B": 7
       }
-    }
+    },
+    "pick": [
+      {
+        "index": 3,
+        "category": "数据展示",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 19,
+            "B": 13,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "米白底 + 三行堆叠的浅灰长条卡,左边巨型衬线数字,右边等宽小字说明;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://drasa.uk/",
@@ -16917,7 +17143,8 @@
         "A": 14,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://spek.app/",
@@ -17008,7 +17235,8 @@
         "A": 12,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.flowlife.com/",
@@ -17285,7 +17513,8 @@
         "A": 8,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://wearebou.com/",
@@ -17331,7 +17560,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.unifygtm.com/",
@@ -17377,7 +17607,8 @@
         "A": 12,
         "B": 7
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://michaelgatt.com/",
@@ -17514,7 +17745,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.esrbespoke.au/",
@@ -17560,7 +17792,8 @@
         "A": 8,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://bswt.tv/",
@@ -17743,7 +17976,8 @@
         "A": 12,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://uff.cfda.com/",
@@ -18018,7 +18252,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.goodside.studio/",
@@ -18109,7 +18344,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://buena.com/en/home",
@@ -18155,7 +18391,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://honest.fi/",
@@ -18532,7 +18769,8 @@
         "E": 14
       },
       "note": "品红光束 + 黄色块;视频依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://andmade.jp/",
@@ -18623,7 +18861,8 @@
         "A": 10,
         "B": 7
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://readymag.website/5818315",
@@ -18714,7 +18953,8 @@
         "A": 14,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hellomatik.com/",
@@ -18771,7 +19011,8 @@
         "E": 15
       },
       "note": "AI 节点流程首屏,后段普通"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://sevengrid.app/",
@@ -18816,7 +19057,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.jasonbergh.com/",
@@ -18908,7 +19150,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://kaiblamey.com/",
@@ -19273,7 +19516,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.eleken.co/",
@@ -19318,7 +19562,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.contentarchitecture.dev/",
@@ -19605,7 +19850,8 @@
         "E": 13
       },
       "note": "黑色拱形字标 + 细线网格;下半段靠照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.rorystiff.co.uk",
@@ -19788,7 +20034,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artemartemartem.com/",
@@ -20064,7 +20311,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ekaterinabusygina.com/",
@@ -20155,7 +20403,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://konolee.com/",
@@ -20382,7 +20631,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://arkitektkontoretvest.no/",
@@ -20472,7 +20722,8 @@
         "A": 6,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.letsplayfight.com/",
@@ -20565,7 +20816,8 @@
         "A": 16,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ordernchaos.aiziza.com/",
@@ -20749,7 +21001,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.belenjones.com/",
@@ -20852,7 +21105,8 @@
         "E": 12
       },
       "note": "深色豪车 + 斜体衬线点缀;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://offmute.basedesign.com/",
@@ -20987,7 +21241,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.cantor8.io/",
@@ -21168,7 +21423,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://index-georgia.com/",
@@ -21259,7 +21515,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://noteworthy.studio",
@@ -21397,7 +21654,8 @@
         "A": 8,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.grid9.ru/",
@@ -21443,7 +21701,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ulyssesdesanti.com",
@@ -21535,7 +21794,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ma5a.com/",
@@ -21763,7 +22023,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://doberman.co/",
@@ -21855,7 +22116,8 @@
         "A": 16,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://obys.agency/",
@@ -22176,7 +22438,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hx.clinic/en/",
@@ -22222,7 +22485,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.behaviorai.eu",
@@ -22451,7 +22715,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://itomdev.com",
@@ -23139,7 +23404,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://brunocis.co",
@@ -23184,7 +23450,8 @@
         "A": 16,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://nogood.studio",
@@ -23241,7 +23508,8 @@
         "E": 14
       },
       "note": "荧光绿编辑网格 + 复古科技插画;插画依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.molo.com/",
@@ -23287,7 +23555,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.dailydispatch.app/",
@@ -23561,7 +23830,8 @@
         "A": 6,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.tayte.co/",
@@ -23744,7 +24014,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.oldtomcapital.com/",
@@ -23789,7 +24060,8 @@
         "A": 14,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.ko-collective.com",
@@ -24109,7 +24381,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.vogel.haus/",
@@ -24382,7 +24655,8 @@
         "A": 12,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://jacksonalexander.com.au/",
@@ -24700,7 +24974,8 @@
         "A": 14,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.studioprimal.com/",
@@ -24757,7 +25032,8 @@
         "E": 13
       },
       "note": "黑黄大字;作品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://mock.nyc/",
@@ -24803,7 +25079,8 @@
         "A": 8,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://bobbi.space",
@@ -24895,7 +25172,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.letta.com",
@@ -24986,7 +25264,8 @@
         "A": 16,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daylman.com/",
@@ -25766,7 +26045,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://kaanarchitecten.com/",
@@ -25904,7 +26184,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://every.gay/",
@@ -26189,7 +26470,8 @@
         "A": 12,
         "B": 7
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://newdays.work/",
@@ -26519,7 +26801,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://kal-store.com/",
@@ -26576,7 +26859,25 @@
         "E": 18
       },
       "note": "米白电商 + 蓝/酒红/绿色块 + 日历卡片(CSS 可画)"
-    }
+    },
+    "pick": [
+      {
+        "index": 10,
+        "category": "页脚",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 17,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "黑底五列 + 订阅框 + 巨型字标截断压底 + 支付图标行"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.gulled.se/",
@@ -26668,7 +26969,8 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.riseplasma.com/",
@@ -26850,7 +27152,25 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true,
+    "pick": [
+      {
+        "index": 13,
+        "category": "用户评价",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 13,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "米白底 2×2 大写窄体引文块,每块左上一个大引号;纯排版"
+        }
+      }
+    ]
   },
   {
     "url": "https://www.temporal.xyz/",
@@ -26895,7 +27215,8 @@
         "A": 16,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://godaylight.com/",
@@ -26953,7 +27274,8 @@
         "E": 14
       },
       "note": "米白网格 + 橙色块;懒加载多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.hyllhotel.com",
@@ -26999,7 +27321,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://layer9.com/",
@@ -27044,7 +27367,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.superkeen.studio/",
@@ -27134,7 +27458,8 @@
         "A": 12,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://emelecollab.com/",
@@ -27541,7 +27866,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artifacts.is",
@@ -27723,7 +28049,8 @@
         "A": 14,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.groth.studio/",
@@ -28089,7 +28416,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://waabi.ai/",
@@ -28135,7 +28463,8 @@
         "A": 14,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://arturistic.world/",
@@ -28319,7 +28648,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://newapology.com/",
@@ -28365,7 +28695,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://jsnrynlds.xyz/",
@@ -28548,5 +28879,6835 @@
         "B": 5
       }
     }
+  },
+  {
+    "url": "https://griflan.com/",
+    "title": "Griflan",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/griflan-1779823369569",
+    "domain": "griflan.com",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 7,
+        "category": "用户评价",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 15,
+            "C": 19,
+            "D": 17,
+            "E": 18
+          },
+          "note": "黑底 + 衬线/斜体双行标题 + 红/米白散落旋转的引文卡(像告白卡),横向溢出;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
+    "url": "https://www.momu.be/en/",
+    "title": "MoMu Antwerp",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/momu-antwerp/",
+    "domain": "momu.be",
+    "industries": [
+      "作品集"
+    ],
+    "pick": [
+      {
+        "index": 7,
+        "category": "表单/登录",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 18,
+            "B": 16,
+            "C": 17,
+            "D": 16,
+            "E": 19
+          },
+          "note": "红白粗斜纹满版 + 居中一行说明 + 灰输入框 + 白色胶囊按钮;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
+    "url": "https://of.domains/",
+    "title": "Open Field",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "of.domains",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 6,
+        "category": "价格表",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "米灰底 + 三档衬线档位名 + 等宽表格式价目行(买断 / 订阅两栏,右侧 Apply now);编辑感价目表"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
+    "url": "https://ruxsoftware.com/",
+    "title": "RUX Software",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "ruxsoftware.com",
+    "industries": [
+      "SaaS"
+    ],
+    "pick": [
+      {
+        "index": 8,
+        "category": "用户评价",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "深棕底 + 左边巨型粗体标题 + 右边引文轮播 + 底部像素抖动渐变;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
+    "url": "https://www.lorenzodaldosso.it/",
+    "title": "Lorenzo Dal Dosso",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/lorenzodaldosso/",
+    "domain": "lorenzodaldosso.it",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 0,
+        "category": "Hero 首屏",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 17,
+            "C": 18,
+            "D": 16,
+            "E": 18
+          },
+          "note": "米黄底 + 像素字名字 + 01—04 滚动进度条 + 服务词走马灯;纯 CSS + 一点 JS"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
+    "url": "https://acca.melbourne/",
+    "title": "ACCA",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/acca-melbourne/",
+    "domain": "acca.melbourne",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": "nav",
+        "category": "导航栏",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 19,
+            "D": 17,
+            "E": 17
+          },
+          "note": "天蓝侧栏导航:字标 + 分组链接 + 搜索 + 开放时间,整列侧边"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://buck.co/",
+    "title": "Buck",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/buck/",
+    "domain": "buck.co",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 2,
+        "category": "数据展示",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 18,
+            "B": 17,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "赭石底 + 五个城市的实时时钟大字 + 地址列;纯 CSS,时钟会走"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://oracal.world/",
+    "title": "Oracal",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "oracal.world",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://waste.space/",
+    "title": "waste.space",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "waste.space",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://limeiq.com/",
+    "title": "LimeIQ",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "limeiq.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://linusrogge.com/",
+    "title": "Linus Rogge",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "linusrogge.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.folio.blue/",
+    "title": "Folio Blue",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "folio.blue",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://bassbcn.com/",
+    "title": "Barcelona Arts Summer School",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "bassbcn.com",
+    "industries": [
+      "教育"
+    ]
+  },
+  {
+    "url": "https://www.nofear.com",
+    "title": "No Fear",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "nofear.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "http://mariecodina.com",
+    "title": "Marie Codina",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mariecodina.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://sofaknows.com",
+    "title": "SofaKnows",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "sofaknows.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://mammothbrands.com/",
+    "title": "Mammoth Brands",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mammothbrands.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://kyoso.com",
+    "title": "Kyoso",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "kyoso.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://melodydigital.co/",
+    "title": "Melody Digital",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "melodydigital.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://letude.group",
+    "title": "L&#8217;Étude",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "letude.group",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.dandyweng.com",
+    "title": "Dandy Weng",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "dandyweng.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://lab46.de/en",
+    "title": "Lab46",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "lab46.de",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://plombtype.com/savate/",
+    "title": "Savate Specimen",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "plombtype.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://andrewalfordcreative.com",
+    "title": "Andrew Alford Creative",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "andrewalfordcreative.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://mainrose.com/",
+    "title": "Main Rose",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mainrose.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://georgebadea.com/",
+    "title": "George Badea",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "georgebadea.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://exactly.ai",
+    "title": "exactly.ai",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "exactly.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://www.hardsun.com/",
+    "title": "Hard Sun",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "hardsun.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://thenewindustrials.com/",
+    "title": "The New Industrials",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "thenewindustrials.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.jonhowell.com/",
+    "title": "Jon Howell",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "jonhowell.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://parallel.ai/",
+    "title": "Parallel Web Systems",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "parallel.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://tiffanydevos.be",
+    "title": "Tiffany Devos",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "tiffanydevos.be",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "http://essential.com/",
+    "title": "Essential",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "essential.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.early.works/",
+    "title": "Early Works",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "early.works",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.gardenintel.com/",
+    "title": "Garden",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "gardenintel.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://lavoie.studio",
+    "title": "Brandon Lavoie",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "lavoie.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://mattrothenberg.com/",
+    "title": "Matt Rothenberg",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mattrothenberg.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.thebrandt.amsterdam",
+    "title": "The Brandt",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "thebrandt.amsterdam",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://ivanageev.com/",
+    "title": "Ivan Ageev",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "ivanageev.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.monikamichalczyk.com/",
+    "title": "Monika Michalczyk",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "monikamichalczyk.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://coveomusic.com/",
+    "title": "COVEO Music",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "coveomusic.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.roxoseco.com/",
+    "title": "Roxoseco Rural",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "roxoseco.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.cregg-paris.com/",
+    "title": "Cregg Paris",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "cregg-paris.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://joshjamili.com/",
+    "title": "Josh Jamili",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "joshjamili.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.studiochen.co/",
+    "title": "Studio Chen",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "studiochen.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://ova-investment.com",
+    "title": "OVA investment",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "ova-investment.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://murmure.me/",
+    "title": "MURMURE",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "murmure.me",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.jonite.com/",
+    "title": "Jonite",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "jonite.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.commuting.to/",
+    "title": "Commuting",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "commuting.to",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.spacing.co/",
+    "title": "Spacing",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "spacing.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.folkkombucha.dk/",
+    "title": "Folk Kombucha",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "folkkombucha.dk",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://richstapleton.com/",
+    "title": "Rich Stapleton",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "richstapleton.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.deepjudge.ai/",
+    "title": "DeepJudge",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "deepjudge.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://www.abgd.it/",
+    "title": "AB/ GD Portfolio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "abgd.it",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://studiopingpong.com/",
+    "title": "Studio Ping Pong",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "studiopingpong.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.mclaneteitel.com",
+    "title": "McLane Teitel",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mclaneteitel.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://borisverks.com",
+    "title": "Boris Verks",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "borisverks.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://dotconnect.vc",
+    "title": "(dot)connect",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "dotconnect.vc",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.sidestage.vc/",
+    "title": "Side Stage Ventures",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "sidestage.vc",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://modeinspect.com",
+    "title": "Modeinspect",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "modeinspect.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shed.design/",
+    "title": "Shed",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "shed.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://moremud.co/",
+    "title": "Mud",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "moremud.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.cassettemusic.com/",
+    "title": "Cassette Music",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "cassettemusic.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.lifetime.life/",
+    "title": "Life Time",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "lifetime.life",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://posthog.com/",
+    "title": "Post Hog",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "posthog.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://newland.tv",
+    "title": "New Land",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "newland.tv",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jonnybelton.co/",
+    "title": "Jonny Belton",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "jonnybelton.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://minorstep.com/",
+    "title": "Minorstep",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "minorstep.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://giantowl.co.uk/",
+    "title": "Giant Owl",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "giantowl.co.uk",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://operate.so/",
+    "title": "Operate",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "operate.so",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://tempo.xyz/",
+    "title": "Tempo",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "tempo.xyz",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://gridsgallery.com/",
+    "title": "Grids Gallery",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "gridsgallery.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.abhaysingh.in",
+    "title": "Abhay Singh",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "abhaysingh.in",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://cultholdings.co/",
+    "title": "Cult Holdings Co.",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "cultholdings.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.lovably.com",
+    "title": "Lovably",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "lovably.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.guillermoseis.com/",
+    "title": "Guillermo Folio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "guillermoseis.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.tfortroels.com",
+    "title": "T For Troels",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "tfortroels.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://caliper.studio",
+    "title": "Caliper Studios",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "caliper.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.einride.tech/",
+    "title": "Einride",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "einride.tech",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://diecarz.com/",
+    "title": "Die Carz",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "diecarz.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://composite.nyc/",
+    "title": "Composite",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "composite.nyc",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.edoardolunardi.dev/",
+    "title": "Edoardo Lunardi",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "edoardolunardi.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.unevenobjects.com/",
+    "title": "Uneven Objects",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "unevenobjects.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jacktheobald.com/",
+    "title": "Jack Theobald",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "jacktheobald.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.project3.agency/",
+    "title": "Project 3 Agency",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "project3.agency",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://driftime.com/",
+    "title": "Driftime®",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "driftime.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "http://nils.io",
+    "title": "Nils Helmersson",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "nils.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.abhijitrout.in/",
+    "title": "Abhijit Rout",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "abhijitrout.in",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://leocalzoni.com/",
+    "title": "Leo Calzoni",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "leocalzoni.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.folk.app/",
+    "title": "Folk",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "folk.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://www.clicktherapeutics.com",
+    "title": "Click Therapeutics",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "clicktherapeutics.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.ntgent.be/en",
+    "title": "NTGent",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "ntgent.be",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://digitalsolitude.guillaumeslizewicz.com/",
+    "title": "Digital Solitude",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "digitalsolitude.guillaumeslizewicz.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.futuresnoops.com/en",
+    "title": "Future Snoops",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "futuresnoops.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://sunriserobotics.co/",
+    "title": "Sunrise Robotics",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "sunriserobotics.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shelbykay.dev",
+    "title": "Shelby Kay",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "shelbykay.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.anecdotarural.com/",
+    "title": "Anècdota Rural",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "anecdotarural.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://sarthakmishra.com/",
+    "title": "Sarthak Mishra",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "sarthakmishra.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.faulknerarchitects.com/",
+    "title": "Faulkner Architects",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "faulknerarchitects.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "http://atlason.com",
+    "title": "Atlason",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "atlason.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://studio12.paris/",
+    "title": "Studio 12",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "studio12.paris",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://composio.dev/",
+    "title": "Composio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "composio.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.tusaro.studio",
+    "title": "Tusaro Studio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "tusaro.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://otonove.studiokhi.com/",
+    "title": "Oto Nove Fest",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "otonove.studiokhi.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.creech.co/",
+    "title": "Creech",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "creech.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://marianualart.com/",
+    "title": "Maria Nualart",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "marianualart.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://raworkshop.org/",
+    "title": "R.A. Workshop",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "raworkshop.org",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://mikkisindhunata.com",
+    "title": "Mikki Sindhunata",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mikkisindhunata.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://alexezhov.com/",
+    "title": "Alex Ezhov",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "alexezhov.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.palmer-dinnerware.com/",
+    "title": "Palmer",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "palmer-dinnerware.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://comet.perplexity.ai/",
+    "title": "Comet",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "comet.perplexity.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://outpacestudios.com",
+    "title": "Outpace Studios",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "outpacestudios.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.notestoself.club/",
+    "title": "Notes to self",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "notestoself.club",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.normalcomputing.com/",
+    "title": "Normal Computing",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "normalcomputing.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.cinedept.com",
+    "title": "CINEDEPT",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "cinedept.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.withremark.com",
+    "title": "Remark",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "withremark.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://chckn.app",
+    "title": "CHCKN",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "chckn.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://www.mindrop.app/en",
+    "title": "Mindrop",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "mindrop.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://essesi.com/",
+    "title": "ESSESI",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "essesi.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://andreadominici.com/",
+    "title": "Andrea Dominici",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "andreadominici.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://intl.nothing.tech/",
+    "title": "Nothing",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "intl.nothing.tech",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://heyorbi.com/",
+    "title": "Orbi",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "heyorbi.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.eathungrytiger.com/",
+    "title": "Hungry Tiger",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "eathungrytiger.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.singularforms.com/",
+    "title": "Singular Forms",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "singularforms.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://adero.netlify.app/",
+    "title": "Daniel Adero",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "adero.netlify.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://layer.com",
+    "title": "Layer",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "layer.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://pattrn.io",
+    "title": "Pattrn",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "pattrn.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.jkane.co/",
+    "title": "Jkane Portfolio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "jkane.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://suvreesstudio.de/",
+    "title": "suvrees studio &#8211; watch_001",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "suvreesstudio.de",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://misatostudio.com",
+    "title": "Misato Studio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "misatostudio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://temper.studio/",
+    "title": "Temper Studio",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "temper.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://apossible.com/",
+    "title": "Apossible",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "apossible.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.adaline.ai/",
+    "title": "Adaline",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "adaline.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://antimetal.com/",
+    "title": "Antimetal",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "antimetal.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://barkas.com/",
+    "title": "Barakas",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "barkas.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.diabrowser.com/",
+    "title": "Dia",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "diabrowser.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://geminiservic.es/",
+    "title": "Gemini Services",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "geminiservic.es",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.tiempo.fitness/",
+    "title": "Tiempo",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "tiempo.fitness",
+    "industries": [
+      "医疗健康"
+    ]
+  },
+  {
+    "url": "https://hackfirst.io/",
+    "title": "HackFirst: Cyberattack Simulations",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "hackfirst.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://itprenewables.com/",
+    "title": "ITP Renewables",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "itprenewables.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.new-gen.ai/",
+    "title": "New Generation",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "new-gen.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://verde.io/",
+    "title": "VERDE",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "verde.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://risdmuseum.org/",
+    "title": "RISD Museum",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/risd-museum/",
+    "domain": "risdmuseum.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.madeleinedalla.com/",
+    "title": "Madeleine Dalla",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/madeleine-dalla/",
+    "domain": "madeleinedalla.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.nottinghamcontemporary.org/",
+    "title": "Nottingham Contemporary",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nottingham-contemporary/",
+    "domain": "nottinghamcontemporary.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.noguchi.org/",
+    "title": "Noguchi Museum",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/noguchi-museum/",
+    "domain": "noguchi.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://ronmandos.nl/",
+    "title": "Ron Mandos",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ron-mados/",
+    "domain": "ronmandos.nl",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://island-is.land/",
+    "title": "Island Island",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/island-island/",
+    "domain": "island-is.land",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://fifteenwords.com/",
+    "title": "Fifteen Words",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/fifteen-words/",
+    "domain": "fifteenwords.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://zachleung.com/",
+    "title": "Zach Leung",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/zach-leung/",
+    "domain": "zachleung.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://wepresent.wetransfer.com/",
+    "title": "WePresent",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/wepresent-wetransfer/",
+    "domain": "wepresent.wetransfer.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.itsnicethat.com/",
+    "title": "It's Nice That",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/its-nice-that/",
+    "domain": "itsnicethat.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://mccahonhouse.org.nz/",
+    "title": "McCahon House",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/mccahon-house/",
+    "domain": "mccahonhouse.org.nz",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://hannahmiles.com/",
+    "title": "Hannah Miles",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hannah-miles/",
+    "domain": "hannahmiles.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.hugoandmarie.com/",
+    "title": "Hugo & Marie",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hugo-marie/",
+    "domain": "hugoandmarie.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jackywinter.com/",
+    "title": "Jacky Winter",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jacky-winter/",
+    "domain": "jackywinter.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.kingandmcgaw.com/",
+    "title": "King & McGaw",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/king-and-mcgaw/",
+    "domain": "kingandmcgaw.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://squad.agency/",
+    "title": "Squad",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/squad-agency/",
+    "domain": "squad.agency",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://wadeandleta.com/",
+    "title": "Wade & Leta",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/wade-and-leta/",
+    "domain": "wadeandleta.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://adasokol.com/",
+    "title": "Ada Sokol",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ada-sokol/",
+    "domain": "adasokol.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jontydavies.com/",
+    "title": "Jonty Davis",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jonty-davis/",
+    "domain": "jontydavies.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.creativeboom.com/",
+    "title": "Creative Boom",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/creative-boom/",
+    "domain": "creativeboom.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://humankindmgmt.com/",
+    "title": "Humankind",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/humankind-representation/",
+    "domain": "humankindmgmt.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://goulburnregionalartgallery.com.au/",
+    "title": "Goulburn Regional Art Gallery",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/goulburn-regional-art-gallery/",
+    "domain": "goulburnregionalartgallery.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://cisternerne.dk/",
+    "title": "Cisternerne",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cisternerne/",
+    "domain": "cisternerne.dk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://germanshible.ca/",
+    "title": "German Shible",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/german-shible/",
+    "domain": "germanshible.ca",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://editions.jordansowers.com/",
+    "title": "Jordan Sowers: Editions",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/editions-jordan-sowers/",
+    "domain": "editions.jordansowers.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://juliecristobal.com/",
+    "title": "Julie Cristobal",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/julie-cristobal/",
+    "domain": "juliecristobal.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://customlane.co/",
+    "title": "Custom Lane",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/custom-lane/",
+    "domain": "customlane.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://agneslloydplatt.com/",
+    "title": "Agnes Lloyd Platt",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/agnes-lloyd-platt/",
+    "domain": "agneslloydplatt.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.artandhistory.museum/",
+    "title": "Art & History Museum",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/art-history-museum/",
+    "domain": "artandhistory.museum",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.stephen-wells.com/",
+    "title": "Stephen Wells",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/stephen-wells/",
+    "domain": "stephen-wells.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.pittoridicinema.it/",
+    "title": "Pittori di Cinema",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pittori-di-cinema/",
+    "domain": "pittoridicinema.it",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.saramarandi.com/",
+    "title": "Sara Marandi",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/sara-marandi/",
+    "domain": "saramarandi.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://openhouse-magazine.com/",
+    "title": "Openhouse Magazine",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/openhouse-magazine/",
+    "domain": "openhouse-magazine.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.cupofcouple.com/",
+    "title": "Cup of Couple",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cup-of-couple/",
+    "domain": "cupofcouple.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://hollow.org.uk/",
+    "title": "Hollow",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hollow-uk/",
+    "domain": "hollow.org.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.richgilligan.com/",
+    "title": "Rich Gillian",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/rich-gillian/",
+    "domain": "richgilligan.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://global-studio.eu/",
+    "title": "Global",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/global-studio/",
+    "domain": "global-studio.eu",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://mathery.it/",
+    "title": "Mathery",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/mathery/",
+    "domain": "mathery.it",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://katieshillingford.com/",
+    "title": "Katie Shillingford",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/katie-shillingford/",
+    "domain": "katieshillingford.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://shortwood.be/",
+    "title": "Philippe Corthout",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/philippe-corthout/",
+    "domain": "shortwood.be",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://creamco.net/",
+    "title": "Cream Co.",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cream-co/",
+    "domain": "creamco.net",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.michaelferire.com/",
+    "title": "Michael Ferire",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/michael-ferire/",
+    "domain": "michaelferire.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://wangsoderstrom.com/",
+    "title": "Wang & Söderström",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/wang-and-soderstrom/",
+    "domain": "wangsoderstrom.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jessicahanson.com.au/",
+    "title": "Jessica Hanson",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jessica-hanson/",
+    "domain": "jessicahanson.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://gmunk.com/",
+    "title": "GMunk",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gmunk/",
+    "domain": "gmunk.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://letasobierajski.com/",
+    "title": "Leta Sobierajski",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/leta-sobierajski/",
+    "domain": "letasobierajski.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jackdavison.co.uk/",
+    "title": "Jack Davison",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jack-davison/",
+    "domain": "jackdavison.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.rezaharek.nl/",
+    "title": "Reza Harek",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/reza-harek/",
+    "domain": "rezaharek.nl",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://stilletto.studio/",
+    "title": "Stilletto",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/stilletto-studio/",
+    "domain": "stilletto.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.stedelijk.nl/",
+    "title": "Stedelijk Museum Amsterdam",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/stedelijk-museum-amsterdam/",
+    "domain": "stedelijk.nl",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.designspiration.net/",
+    "title": "Designspiration",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/designspiration/",
+    "domain": "designspiration.net",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://concreterep.com/",
+    "title": "Concrete",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/concrete/",
+    "domain": "concreterep.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://vol.co/",
+    "title": "Volume",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/volume/",
+    "domain": "vol.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://viennesemodernism2018.info/",
+    "title": "Viennese Modernism 2018",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/viennese-modernism-2018/",
+    "domain": "viennesemodernism2018.info",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://oneandother.com.au/",
+    "title": "One & Other",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/one-and-other/",
+    "domain": "oneandother.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://how-i-experience-web-today.com/",
+    "title": "How I experience web today",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/how-i-experience-web-today/",
+    "domain": "how-i-experience-web-today.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://posthuman.studio/",
+    "title": "Posthuman",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/posthuman/",
+    "domain": "posthuman.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://re-forme.com.au/",
+    "title": "Re-Forme",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/re-forme/",
+    "domain": "re-forme.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://beth-emily.com/",
+    "title": "Beth-Emily",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/beth-emily/",
+    "domain": "beth-emily.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://palazzomonti.org/",
+    "title": "Palazzo Monti",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/palazzo-monti/",
+    "domain": "palazzomonti.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.thisismoment.com/",
+    "title": "Moment Studio",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/moment-studio/",
+    "domain": "thisismoment.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.unspokenagreement.com/",
+    "title": "Unspoken Agreement",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/unspoken-agreement/",
+    "domain": "unspokenagreement.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://catherinepeacock.com/",
+    "title": "Catherine Peacock",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/catherine-peacock/",
+    "domain": "catherinepeacock.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://beaustudio.fr/",
+    "title": "Beaustudio",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/beaustudio/",
+    "domain": "beaustudio.fr",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://phippscharlie.com/",
+    "title": "Charlie Phipps",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/charlie-phipps/",
+    "domain": "phippscharlie.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.aufi.com/",
+    "title": "Ask Us For Ideas",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/aks-us-for-ideas/",
+    "domain": "aufi.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.josieyoung.co/",
+    "title": "Josie Young",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/josie-young/",
+    "domain": "josieyoung.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://felicianotype.com/",
+    "title": "Feliciano Type",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/feliciano-type/",
+    "domain": "felicianotype.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://geo-nyc.com/",
+    "title": "Garrett Elizabeth Office",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/garrett-elizabeth-office/",
+    "domain": "geo-nyc.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.madebyfolk.com/",
+    "title": "Made by Folk",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/made-by-folk/",
+    "domain": "madebyfolk.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://wearegolden.co.uk/",
+    "title": "Golden",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/golden/",
+    "domain": "wearegolden.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.anopenunderstanding.com/",
+    "title": "An Open Understanding",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/open-understanding/",
+    "domain": "anopenunderstanding.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.mockup.maison/",
+    "title": "Mockup Maison",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/mockup-maison/",
+    "domain": "mockup.maison",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://brunoarizio.com/",
+    "title": "Studio–BA",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/studio-ba/",
+    "domain": "brunoarizio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.driesbos.com/",
+    "title": "Dries Bos",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/dries-bos/",
+    "domain": "driesbos.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://youngjerks.com/",
+    "title": "The Young Jerks",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/young-jerks/",
+    "domain": "youngjerks.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.norgram.co/",
+    "title": "Norgram",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/norgram/",
+    "domain": "norgram.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://various-formats.com/",
+    "title": "Various Formats",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/various-formats/",
+    "domain": "various-formats.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.gfsmith.com/",
+    "title": "GF Smith",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gf-smith/",
+    "domain": "gfsmith.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://baillat.ca/",
+    "title": "Baillat",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/baillat/",
+    "domain": "baillat.ca",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://grandmatter.com/",
+    "title": "Grand Matter",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/grand-matter/",
+    "domain": "grandmatter.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://simontype.com/",
+    "title": "Simon Type",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/simon-type/",
+    "domain": "simontype.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.motley.fi/",
+    "title": "Motley",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/motley/",
+    "domain": "motley.fi",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://aster.studio/",
+    "title": "Aster",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/Aster-Andy-Murray/",
+    "domain": "aster.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://standards.site/",
+    "title": "Standards Site",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/standards-site-2020/",
+    "domain": "standards.site",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://gt-flexa.com/",
+    "title": "GT Flexa",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gt-flexa/",
+    "domain": "gt-flexa.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.bedow.se/",
+    "title": "Bedow",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bedow/",
+    "domain": "bedow.se",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://opticalarts.studio/",
+    "title": "Optical Arts",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/optical-arts-studio/",
+    "domain": "opticalarts.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.bastardatype.com/",
+    "title": "Bastarda",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bastarda-type/",
+    "domain": "bastardatype.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://decadenewyork.com/",
+    "title": "Decade",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/decade/",
+    "domain": "decadenewyork.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://radix.bio/",
+    "title": "Radix",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/Radix/",
+    "domain": "radix.bio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://typefoundry.directory/",
+    "title": "Type Foundry Directory",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/type-foundry-directory/",
+    "domain": "typefoundry.directory",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.thisisjamhot.com/",
+    "title": "Jamhot",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jamhot/",
+    "domain": "thisisjamhot.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://thursday.studio/",
+    "title": "Thursday",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/thursday/",
+    "domain": "thursday.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://nacachedesign.com/",
+    "title": "Nacache Design",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nacachedesign/",
+    "domain": "nacachedesign.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://tra.co.nz/",
+    "title": "TRA",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/tra/",
+    "domain": "tra.co.nz",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.sheridan.com.au/sheridan-life/",
+    "title": "Sheridan Life",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/sheridan-life/",
+    "domain": "sheridan.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://gt-america.com/",
+    "title": "GT America",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gt-america/",
+    "domain": "gt-america.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://lucyobrien.co.uk/",
+    "title": "Lucy O'Brien",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/lucy-obrien/",
+    "domain": "lucyobrien.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://rebeccalloydevans.com/",
+    "title": "Rebecca Lloyd-Evans",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/rebecca-lloyd-evans/",
+    "domain": "rebeccalloydevans.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://preview.a-g-i.org/",
+    "title": "AGI: Preview",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/agi-preview/",
+    "domain": "preview.a-g-i.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://germansoftness.com/",
+    "title": "Muun: German Softness",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/muun-german-softness/",
+    "domain": "germansoftness.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.pocketpenguins.com/",
+    "title": "Pocket Penguins",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pocket-penguins/",
+    "domain": "pocketpenguins.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.everlane.com/ankle-boots/",
+    "title": "Everlane: Ankle Boots",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/everlane-ankle-boots/",
+    "domain": "everlane.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://nikoskoulis.gr/",
+    "title": "Nikos Koulis",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nikos-koulis/",
+    "domain": "nikoskoulis.gr",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://2xelliott.co.uk/",
+    "title": "Two Times Elliot",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/two-times-elliott-2016/",
+    "domain": "2xelliott.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://dogma.eu/",
+    "title": "Dogma",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/dogma/",
+    "domain": "dogma.eu",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://gt-eesti.com/",
+    "title": "GT Eesti",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gt-eesti/",
+    "domain": "gt-eesti.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://sastairs.com.au/",
+    "title": "S&A Stairs",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/sastairs/",
+    "domain": "sastairs.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://persona.co/",
+    "title": "Persona",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/persona/",
+    "domain": "persona.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://etc.journal-standard.jp/",
+    "title": "ETC Journal Standard",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/etc-journal-standard/",
+    "domain": "etc.journal-standard.jp",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://libertine-libertine.com/",
+    "title": "Libertine - Libertine",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/libertine-libertine/",
+    "domain": "libertine-libertine.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.unoknokke.be/",
+    "title": "Uno Knokke",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/uno-knokke/",
+    "domain": "unoknokke.be",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.1-ok.club/",
+    "title": "1-OK Club",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/1-ok-club/",
+    "domain": "1-ok.club",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://forrestlesssleepers.com/",
+    "title": "For Restless Sleepers",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/for-restless-sleepers/",
+    "domain": "forrestlesssleepers.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://16ss.andreajiapeili.com/",
+    "title": "Andrea Jiapei Li",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/andrea-jiapei-li/",
+    "domain": "16ss.andreajiapeili.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.cartelandco.com/",
+    "title": "Cartel & Co",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cartel-and-co/",
+    "domain": "cartelandco.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://capitolcouture.pn/",
+    "title": "Capitol Couture",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/capitol-couture/",
+    "domain": "capitolcouture.pn",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thisisarc.com/",
+    "title": "ARC",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/arc/",
+    "domain": "thisisarc.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.sevenbrieflessons.com/",
+    "title": "Seven Brief Lessons",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/seven-brief-lessons/",
+    "domain": "sevenbrieflessons.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://88and90lex.com/",
+    "title": "88&90 Lexington Avenue",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/88-90-lexington-avenue/",
+    "domain": "88and90lex.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://hi-res.net/",
+    "title": "Hi-ReS! London",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hi-res-london/",
+    "domain": "hi-res.net",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://heybaby.tv/",
+    "title": "Hey Baby Films",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/hey-baby-films/",
+    "domain": "heybaby.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://fireogenhalv.no/",
+    "title": "4 1/2",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/fireogenhalv/",
+    "domain": "fireogenhalv.no",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://karenatherley.com/",
+    "title": "Karen Atherley",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/karen-atherley/",
+    "domain": "karenatherley.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://delaneau.com/",
+    "title": "Delaneau",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/delaneau/",
+    "domain": "delaneau.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.praesens.co/",
+    "title": "Praesens",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/praesens/",
+    "domain": "praesens.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.bloombergmedia.com/",
+    "title": "Bloomberg Media",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bloomberg-media/",
+    "domain": "bloombergmedia.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.everythingthatmatters.com/",
+    "title": "Everything That Matters",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/everything-that-matters/",
+    "domain": "everythingthatmatters.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://elitemodel.fr/",
+    "title": "Elite Model",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/elite-model/",
+    "domain": "elitemodel.fr",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://baumbaueractors.com/",
+    "title": "Baumbauer Actors",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/baumbauer-actors/",
+    "domain": "baumbaueractors.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://post-office.co/",
+    "title": "Post Office",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/post-office/",
+    "domain": "post-office.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://gt-cinetype.com/",
+    "title": "Grilli-type: GT Cinetype",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/grilli-type-gt-cinetype/",
+    "domain": "gt-cinetype.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.giacomorelli.com/",
+    "title": "Giacomorelli",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/giacomorelli/",
+    "domain": "giacomorelli.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.harukimurakami.com/",
+    "title": "Haruki Murakami",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/haruki-murakami/",
+    "domain": "harukimurakami.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.alecdudson.co.uk/",
+    "title": "Alec Dudson",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/alec-dudson/",
+    "domain": "alecdudson.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://showcase.commercialtype.com/",
+    "title": "Commercial Type: Showcase",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/commercial-type-showcase/",
+    "domain": "showcase.commercialtype.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.radianboston.com/",
+    "title": "Radian Boston",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/radian-boston/",
+    "domain": "radianboston.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.computerviruscatalog.com/",
+    "title": "Computer Virus Catalog",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/computer-virus-catalog/",
+    "domain": "computerviruscatalog.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://meaning-generator.com/",
+    "title": "The Meaning Generator",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-meaning-generator/",
+    "domain": "meaning-generator.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://noord.ch/de/",
+    "title": "Noord",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/noord/",
+    "domain": "noord.ch",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.publicis-modem.fr/",
+    "title": "Publicis Modem Paris",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/publicis-modem-paris/",
+    "domain": "publicis-modem.fr",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.benoitchalland.com/",
+    "title": "Benoit Challand",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/benoit-challand-2014/",
+    "domain": "benoitchalland.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://patrikhansson.se/",
+    "title": "Patrik Hansson",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/patrik-hansson/",
+    "domain": "patrikhansson.se",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://nunocoelhosantos.com/",
+    "title": "Nuno Coelho Santos",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nuno-coelho-santos-2/",
+    "domain": "nunocoelhosantos.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://hugoopdal.no/",
+    "title": "Studio Hugo Opdal",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/studio-hugo-opdal/",
+    "domain": "hugoopdal.no",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.catgarciaphoto.com/",
+    "title": "Cat Garcia Photography",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cat-garcia-photography/",
+    "domain": "catgarciaphoto.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://uva.co.uk/",
+    "title": "United Visual Artists",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/united-visual-artists/",
+    "domain": "uva.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://weareadaptable.com/",
+    "title": "We Are Adaptable",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/we-are-adaptable/",
+    "domain": "weareadaptable.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://nishiyamasilk.com/",
+    "title": "Nishiyama Silk",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nishiyama-silk/",
+    "domain": "nishiyamasilk.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://pollenlondon.com/",
+    "title": "Pollen",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pollen-2014/",
+    "domain": "pollenlondon.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.conduitstudio.com/",
+    "title": "Conduit",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/conduit/",
+    "domain": "conduitstudio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://dylan-tull.com/",
+    "title": "Dylan Tull",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/dylan-tull/",
+    "domain": "dylan-tull.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.visualartists.co/",
+    "title": "Visual Artist",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/visual-artist/",
+    "domain": "visualartists.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.rydersalon.com/",
+    "title": "Ryder",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ryder/",
+    "domain": "rydersalon.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.howellsstudio.com/",
+    "title": "Howells",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/howells/",
+    "domain": "howellsstudio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://huppe-studio.com/",
+    "title": "Huppe Studio",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/huppe-studio/",
+    "domain": "huppe-studio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.manueltocanne.com/",
+    "title": "Manuel Tocanne",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/manuel-tocanne/",
+    "domain": "manueltocanne.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://frankchimero.com/",
+    "title": "Frank Chimero",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/frank-chimero-2014/",
+    "domain": "frankchimero.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://other.ro/",
+    "title": "Other",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/other-story/",
+    "domain": "other.ro",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://andrewtarcon.com/",
+    "title": "Andrew Tarcon",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/andrew-tarcon/",
+    "domain": "andrewtarcon.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://takeagency.com/",
+    "title": "Take Agency",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/take-agency/",
+    "domain": "takeagency.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.peterlindbergh.com/",
+    "title": "Peter Lindbergh",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/peterlindbergh/",
+    "domain": "peterlindbergh.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://raggededge.com/",
+    "title": "Ragged Edge",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ragged-edge/",
+    "domain": "raggededge.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://theindex.la/",
+    "title": "Index",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/index/",
+    "domain": "theindex.la",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://lesi.wearecollins.com/",
+    "title": "LESI",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/lesi/",
+    "domain": "lesi.wearecollins.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thieb.co/",
+    "title": "Thieb",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/thieb/",
+    "domain": "thieb.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.blueparis.fr/",
+    "title": "Blue Paris",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/blue-paris/",
+    "domain": "blueparis.fr",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://shanesigler.com/",
+    "title": "Shane Sigler",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/shane-sigler/",
+    "domain": "shanesigler.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://derepublica.com.au/",
+    "title": "De Republica",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/de-republica/",
+    "domain": "derepublica.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://oskstudio.com/",
+    "title": "Osk",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/osk/",
+    "domain": "oskstudio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://decon.co/",
+    "title": "Decon",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/decon/",
+    "domain": "decon.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://imperial.tv/",
+    "title": "Imperial Woodpecker",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/imperial-woodpecker/",
+    "domain": "imperial.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://neversitstill.tv/",
+    "title": "Never Sit Still",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/never-sit-still/",
+    "domain": "neversitstill.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://velvet.la/",
+    "title": "Velvet",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/velvet/",
+    "domain": "velvet.la",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://arkade.london/",
+    "title": "Arkade London",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/arkade-london/",
+    "domain": "arkade.london",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.anonymous.paris/",
+    "title": "anonymous",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/anonymous/",
+    "domain": "anonymous.paris",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://controlfilms.tv/",
+    "title": "Control Films",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/control-films-2/",
+    "domain": "controlfilms.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://whitelist.tv/",
+    "title": "Whitelist",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/whitelist/",
+    "domain": "whitelist.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://moreandmoreltd.com/",
+    "title": "More and More",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/more-and-more/",
+    "domain": "moreandmoreltd.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://party.animade.tv/",
+    "title": "Animade: Party Pooper",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/animade-party-pooper/",
+    "domain": "party.animade.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://resn.co.nz/",
+    "title": "Resn",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/resn/",
+    "domain": "resn.co.nz",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://projettsunami.com/",
+    "title": "Projet Tsunami",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/projet-tsunami/",
+    "domain": "projettsunami.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://scienceonscreen.org/",
+    "title": "Science on Screen",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/science-on-screen/",
+    "domain": "scienceonscreen.org",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.field.io/",
+    "title": "FIELD",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/field-2016/",
+    "domain": "field.io",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://mssngpeces.com/",
+    "title": "M ss ng Pe ces",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/m-ss-ng-pe-ces/",
+    "domain": "mssngpeces.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://kidstudio.co/",
+    "title": "Kid Studio",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/kid-studio/",
+    "domain": "kidstudio.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.collider.com.au/",
+    "title": "Collider",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/collider/",
+    "domain": "collider.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://priestley.co/",
+    "title": "Priestley",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/priestley/",
+    "domain": "priestley.co",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://animade.tv/",
+    "title": "Animade",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/animade/",
+    "domain": "animade.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://nerval.ch/",
+    "title": "Nerval / Pierre Georges",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nerval-pierre-georges/",
+    "domain": "nerval.ch",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.large-creative.com/",
+    "title": "Large",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/large/",
+    "domain": "large-creative.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.amy-movie.com/",
+    "title": "Amy — Official Movie Site",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/amy-official-movie-site/",
+    "domain": "amy-movie.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://iconfilms.ro/",
+    "title": "Icon Films",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/icon-films/",
+    "domain": "iconfilms.ro",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://artsandsciences.com/",
+    "title": "Art & Sciences",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/art-and-sciences/",
+    "domain": "artsandsciences.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://boneandgold.com/",
+    "title": "Bone & Gold",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bone-and-gold/",
+    "domain": "boneandgold.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://kurokawawonderland.jp/",
+    "title": "Kurokawa Wonderland",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/kurokawa-wonderland/",
+    "domain": "kurokawawonderland.jp",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://cartelle.nl/",
+    "title": "Cartelle",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/cartelle/",
+    "domain": "cartelle.nl",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://bluebook.is/",
+    "title": "Bluebook",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bluebook/",
+    "domain": "bluebook.is",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://exmachina-movie.com/",
+    "title": "Ex Machina",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ex-machina/",
+    "domain": "exmachina-movie.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://christopherireland.net/",
+    "title": "Christopher Ireland",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/christopher-ireland/",
+    "domain": "christopherireland.net",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.neonsigns.hk/",
+    "title": "Neon Signs HK",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/neon-signs-hk/",
+    "domain": "neonsigns.hk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://mmmatt.com/",
+    "title": "Matthew Miller",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/matthew-miller/",
+    "domain": "mmmatt.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jviewz.com/",
+    "title": "The DNA Project",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-dna-project/",
+    "domain": "jviewz.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://charleswilliams.com.au/",
+    "title": "Charles Williams",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/charles-williams/",
+    "domain": "charleswilliams.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://undercontrolfilms.tv/",
+    "title": "Under Control",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/under-control/",
+    "domain": "undercontrolfilms.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://exitfilm.jp/",
+    "title": "Exit Film",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/exit-film/",
+    "domain": "exitfilm.jp",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://toothandclaw.com.au/",
+    "title": "Tooth & Claw",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/tooth-claw/",
+    "domain": "toothandclaw.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.timewarner.com/",
+    "title": "Time Warner",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/time-warner/",
+    "domain": "timewarner.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://matterproductions.com/",
+    "title": "Matter",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/matter/",
+    "domain": "matterproductions.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://lookaway.sbtrkt.com/",
+    "title": "Sbtrkt: Look Away",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/sbtrkt-lookaway/",
+    "domain": "lookaway.sbtrkt.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://studiobema.com/",
+    "title": "Studio Bema",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/studio-bema/",
+    "domain": "studiobema.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://epochfilms.com/",
+    "title": "Epoch Films",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/epoch-films/",
+    "domain": "epochfilms.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://jamiedelaney.com/",
+    "title": "Jamie Delaney",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/jamie-delany/",
+    "domain": "jamiedelaney.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thecreativeclass.tv/",
+    "title": "The Creative Class",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-creative-class/",
+    "domain": "thecreativeclass.tv",
+    "industries": [
+      "作品集",
+      "教育"
+    ]
+  },
+  {
+    "url": "http://www.studiobreeder.com/",
+    "title": "Breeder",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/breeder/",
+    "domain": "studiobreeder.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.votd.tv/",
+    "title": "VOTD",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/votd/",
+    "domain": "votd.tv",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://lookfilms.co.uk/",
+    "title": "Look Films",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/look-films/",
+    "domain": "lookfilms.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://robingunther.com/",
+    "title": "Robin Günther",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/robin-gunther/",
+    "domain": "robingunther.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://dougaitkenthesource.com/",
+    "title": "The Source",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-source/",
+    "domain": "dougaitkenthesource.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://www.manuel-rueda.com/",
+    "title": "Manuel Rueda",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/manuel-rueda/",
+    "domain": "manuel-rueda.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thenailpolishinferno.com/",
+    "title": "The Nail Polish Inferno",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-nail-polish-inferno/",
+    "domain": "thenailpolishinferno.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thisplacejournal.com/",
+    "title": "This Place",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/this-place/",
+    "domain": "thisplacejournal.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://doubledayandcartwright.com/",
+    "title": "Doubleday & Cartwright",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/doubleday-and-cartwright/",
+    "domain": "doubledayandcartwright.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://drewdorseycine.com/",
+    "title": "Drew Dorsey",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/drew-dorsey/",
+    "domain": "drewdorseycine.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://the-most.com/",
+    "title": "What Matters Most",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/what-matters-most/",
+    "domain": "the-most.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://chance-maker.jp/",
+    "title": "Chance Maker",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/chance-maker/",
+    "domain": "chance-maker.jp",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://simonmcquoid.com/",
+    "title": "Simon McQuoid",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/simon-mcquoid/",
+    "domain": "simonmcquoid.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://thekingsofsummermovie.com/",
+    "title": "The Kings of Summer",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-kings-of-summer/",
+    "domain": "thekingsofsummermovie.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.andtradition.com/",
+    "title": "&Tradition",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/andtradition/",
+    "domain": "andtradition.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.busterandpunch.com/",
+    "title": "Buster + Punch",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/buster-and-punch/",
+    "domain": "busterandpunch.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.eham.de/",
+    "title": "EHAM",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/eham/",
+    "domain": "eham.de",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.gantri.com/",
+    "title": "Gantri",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/gantri/",
+    "domain": "gantri.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://bensen.com/",
+    "title": "Bensen",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/bensen/",
+    "domain": "bensen.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://studiogorman.com/",
+    "title": "Studio Gorman",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/studio-gorman/",
+    "domain": "studiogorman.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "http://seetheunseen.co.uk/",
+    "title": "TheUnseen",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/the-unseen/",
+    "domain": "seetheunseen.co.uk",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://westcoastindustries.com/",
+    "title": "West Coast Industries",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/west-coast-industries/",
+    "domain": "westcoastindustries.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://nakashimawoodworkers.com/",
+    "title": "George Nakashima Woodworkers",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/nakashima-woodworkers/",
+    "domain": "nakashimawoodworkers.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://tempusturner.com.au/",
+    "title": "Tempus: The Turner Copperstones",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/tempus-the-turner-copperstones/",
+    "domain": "tempusturner.com.au",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.plngroup.co.nz/",
+    "title": "PLN Group",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pln-group/",
+    "domain": "plngroup.co.nz",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://archiebolden.com/",
+    "title": "Archie Bolden",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/archie-bolden/",
+    "domain": "archiebolden.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://pelizzari.com/",
+    "title": "Pelizzari",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/pelizzari/",
+    "domain": "pelizzari.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://ark-shelter.com/",
+    "title": "Ark Shelter",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/ark-shelter/",
+    "domain": "ark-shelter.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://kaiyo.com/",
+    "title": "Kaiyo",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/kaiyo/",
+    "domain": "kaiyo.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://fjordfiesta.com/",
+    "title": "Fjordfiesta",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/fjordfiesta/",
+    "domain": "fjordfiesta.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://erik-joergensen.com/",
+    "title": "Erik Joergensen",
+    "source": "httpster",
+    "tags": [],
+    "via": "https://httpster.net/website/erik-joergensen/",
+    "domain": "erik-joergensen.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://x.ai/",
+    "title": "xAI",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/xai-1780559223114",
+    "domain": "x.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://mainframe.app/",
+    "title": "Mainframe",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/mainframe-1780069525324",
+    "domain": "mainframe.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://inkgames.com/",
+    "title": "Ink Games",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ink-games-1779823723412",
+    "domain": "inkgames.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://mohitsingh.cloud/",
+    "title": "Mohit Singh",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/personal-website-1779568410212",
+    "domain": "mohitsingh.cloud",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://fora.so/",
+    "title": "Fora",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/fora-1779538794991",
+    "domain": "fora.so",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://app.reve.com/",
+    "title": "Reve",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/reve-1778967142686",
+    "domain": "app.reve.com",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://titangatequity.com/",
+    "title": "TitanGate Equity",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/titangate-equity-1778967044124",
+    "domain": "titangatequity.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.runlayer.com/",
+    "title": "Runlayer",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/runlayer-1778966932843",
+    "domain": "runlayer.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.1820productions.com/",
+    "title": "1820 Productions",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/1820-productions-1778965399116",
+    "domain": "1820productions.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://definedvc.com/",
+    "title": "Defined",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/defined-1778938116697",
+    "domain": "definedvc.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://thisiswahba.com/",
+    "title": "Wahba",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/wahba-1778329850073",
+    "domain": "thisiswahba.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.khroma.co/",
+    "title": "Khroma",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/khroma-1778329715936",
+    "domain": "khroma.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://capetowndamlevels.co.za/",
+    "title": "Cape Town Dam Levels Today",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/cape-town-dam-levels-today-1778329561283",
+    "domain": "capetowndamlevels.co.za",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.cedric.design/",
+    "title": "Cédric",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/c-dric-1778329491053",
+    "domain": "cedric.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://supercommon.systems/",
+    "title": "Supercommon Systems",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/supercommon-systems-1775978366853",
+    "domain": "supercommon.systems",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.feyapp.com/",
+    "title": "Fey App",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/fey",
+    "domain": "feyapp.com",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://www.stellar.work/",
+    "title": "Stellar",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/stellar",
+    "domain": "stellar.work",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://umbrel.com/",
+    "title": "Umbrel",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/umbrel",
+    "domain": "umbrel.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://lazy.so/",
+    "title": "Lazy",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/lazy",
+    "domain": "lazy.so",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://resend.com/",
+    "title": "Resend",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/resend",
+    "domain": "resend.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://wope.com/",
+    "title": "Wope",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/wope",
+    "domain": "wope.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.twingate.com",
+    "title": "Twingate",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/twingate",
+    "domain": "twingate.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://solreader.com/",
+    "title": "Sol",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/sol",
+    "domain": "solreader.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://madebyarticle.com/",
+    "title": "Article",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/article",
+    "domain": "madebyarticle.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.coronel.design/",
+    "title": "Coronel",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/coronel",
+    "domain": "coronel.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://tome.app/",
+    "title": "Tome",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/tome",
+    "domain": "tome.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://timestwo.design/",
+    "title": "TIMES TWO",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/times-two",
+    "domain": "timestwo.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://yannglt.com/",
+    "title": "Yann-Edern Gillet",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/yann-edern-gillet",
+    "domain": "yannglt.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://wonderlandams.com/",
+    "title": "Wonderland",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/wonderland",
+    "domain": "wonderlandams.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.strv.com/",
+    "title": "STRV",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/strv",
+    "domain": "strv.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://cncpt.ca/",
+    "title": "Cncpt",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/cncpt",
+    "domain": "cncpt.ca",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shape.xyz/",
+    "title": "Shape",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/shape",
+    "domain": "shape.xyz",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://nextgennow.canopyplanet.org/",
+    "title": "Canopy",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/canopy",
+    "domain": "nextgennow.canopyplanet.org",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://journey.zajno.com/",
+    "title": "Journey of Zajno",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/journey-of-zajno",
+    "domain": "journey.zajno.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.flammini.design/",
+    "title": "Marco Flammini",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/marco-flammini",
+    "domain": "flammini.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://opalcamera.com/opal-composer",
+    "title": "Opal Composer",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/opal-composer",
+    "domain": "opalcamera.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://openai.com/",
+    "title": "Open AI",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/open-ai",
+    "domain": "openai.com",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://vanderlanth.io/",
+    "title": "Nicolas Lanthemann",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/nicolas-lanthemann",
+    "domain": "vanderlanth.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://arrival.com/",
+    "title": "Arrival",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/arrival",
+    "domain": "arrival.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://framer.university/",
+    "title": "Framer University",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/framer-university",
+    "domain": "framer.university",
+    "industries": [
+      "教育"
+    ]
+  },
+  {
+    "url": "https://specifyapp.com/launchweek",
+    "title": "Specify Launch",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/specify-launch",
+    "domain": "specifyapp.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.haydenbleasel.com/",
+    "title": "Hayden Bleasel",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/hayden-bleasel",
+    "domain": "haydenbleasel.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://makepill.com/en",
+    "title": "Makepill",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/makepill",
+    "domain": "makepill.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://thenetworkstate.company/",
+    "title": "The Network State Company",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/the-network-state-company",
+    "domain": "thenetworkstate.company",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://bonsai.fyi/",
+    "title": "BonsAI",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/bonsai",
+    "domain": "bonsai.fyi",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://minhpham.design/",
+    "title": "Minhpham",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/minhpham",
+    "domain": "minhpham.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://wantedfornothing.com/",
+    "title": "Wanted for Nothing",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/wanted-for-nothing",
+    "domain": "wantedfornothing.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://paullapkin.design/",
+    "title": "Paul Lapkin",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/paul-lapkin",
+    "domain": "paullapkin.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.morrow.nl/",
+    "title": "Morrow",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/morrow",
+    "domain": "morrow.nl",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://ultramail.ai/",
+    "title": "Ultra Mail",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ultra-mail",
+    "domain": "ultramail.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://www.dimension.dev",
+    "title": "Dimension",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/dimension",
+    "domain": "dimension.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://arcade.la/",
+    "title": "Arcade",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/arcade",
+    "domain": "arcade.la",
+    "industries": [
+      "游戏"
+    ]
+  },
+  {
+    "url": "https://orion.tube/",
+    "title": "Orion",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/orion",
+    "domain": "orion.tube",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://gitness.com/",
+    "title": "Gitness",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/gitness",
+    "domain": "gitness.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://procreate.com/dreams",
+    "title": "Procreate",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/procreate",
+    "domain": "procreate.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://multiversx.com/",
+    "title": "Multiversx",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/multiversx",
+    "domain": "multiversx.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.halodhimas.com/",
+    "title": "Halodhimas",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/halodhimas",
+    "domain": "halodhimas.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.justinfarrugia.com/",
+    "title": "Justin Farrugia",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/justin-farrugia",
+    "domain": "justinfarrugia.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://gsap.com/",
+    "title": "GSAP",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/gsap",
+    "domain": "gsap.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://charge.cars/",
+    "title": "Charge Cars",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/charge-cars",
+    "domain": "charge.cars",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://moth3r.com/",
+    "title": "Moth3r",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/moth3r",
+    "domain": "moth3r.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://midday.ai/en",
+    "title": "Midday",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/midday",
+    "domain": "midday.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://electronicmaterialsoffice.com/",
+    "title": "Electronic Materials Office",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/electronic-materials-office",
+    "domain": "electronicmaterialsoffice.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://incident.framer.website/",
+    "title": "Incident",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/incident",
+    "domain": "incident.framer.website",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://endlesstools.io/",
+    "title": "Endless Tools",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/endless-tools",
+    "domain": "endlesstools.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://ethcap.co/",
+    "title": "ETH Cap",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/eth-cap",
+    "domain": "ethcap.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://mubien.com/",
+    "title": "Mubien",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/mubien",
+    "domain": "mubien.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://komandin.com/en",
+    "title": "Anton Komandin",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/anton-komandin",
+    "domain": "komandin.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.halfpastnine.io/",
+    "title": "Half Past Nine",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/half-past-nine",
+    "domain": "halfpastnine.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://capsule.video/",
+    "title": "Capsule",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/capsule",
+    "domain": "capsule.video",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://andagain.uk/",
+    "title": "And Again",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/and-again",
+    "domain": "andagain.uk",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://spellar.ai/",
+    "title": "Spellar",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/spellar",
+    "domain": "spellar.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://nav.supply/",
+    "title": "Nav Supply",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/nav-supply",
+    "domain": "nav.supply",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://avara.xyz/",
+    "title": "Avara",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/avara",
+    "domain": "avara.xyz",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.authkit.com/",
+    "title": "AuthKit",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/authkit",
+    "domain": "authkit.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://arrowdynamics.dev/",
+    "title": "Arrow Dynamics",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/arrow-dynamics",
+    "domain": "arrowdynamics.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.ozone.pro/",
+    "title": "Ozone",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ozone",
+    "domain": "ozone.pro",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.seda.xyz/",
+    "title": "Seda",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/seda",
+    "domain": "seda.xyz",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.st33p.com/",
+    "title": "ST33P",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/st33p",
+    "domain": "st33p.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://tr.af/",
+    "title": "Traf",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/traf",
+    "domain": "tr.af",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://deepmind.google/technologies/gemini/",
+    "title": "Google Gemini",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/google-gemini",
+    "domain": "deepmind.google",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://oval.earth/",
+    "title": "Oval",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/oval",
+    "domain": "oval.earth",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://usedaybox.com/",
+    "title": "Daybox",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/daybox",
+    "domain": "usedaybox.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://benjaminhoppe.co/",
+    "title": "Benjamin Hoppe",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/benjamin-hoppe",
+    "domain": "benjaminhoppe.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://099.supply/",
+    "title": "099",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/099",
+    "domain": "099.supply",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.guruduttperi.com",
+    "title": "Gurudutt Perichetla",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/gurudutt-perichetla",
+    "domain": "guruduttperi.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.verse.sh/",
+    "title": "Verse",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/verse",
+    "domain": "verse.sh",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://ped.ro/",
+    "title": "Pedro Duarte",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/pedro-duarte",
+    "domain": "ped.ro",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://morningstar.ventures/",
+    "title": "Morningstar",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/morningstar",
+    "domain": "morningstar.ventures",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shift-a.design/",
+    "title": "Shift A",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/shift-a",
+    "domain": "shift-a.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.joinmita.com/",
+    "title": "Mita",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/mita",
+    "domain": "joinmita.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.pinnacledesignlab.com/",
+    "title": "Pinnacle Design Lab",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/pinnacle-design-lab",
+    "domain": "pinnacledesignlab.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.fabianalbert.com/",
+    "title": "Fabian Albert",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/fabian-albert",
+    "domain": "fabianalbert.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://para.co/",
+    "title": "Para",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/para",
+    "domain": "para.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://algo.tv/api",
+    "title": "Algo API",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/algo-api",
+    "domain": "algo.tv",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://lucasporterbakker.com/",
+    "title": "LPB",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/lpb",
+    "domain": "lucasporterbakker.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.nkay.design/",
+    "title": "Nikita",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/nikita",
+    "domain": "nkay.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.ander.agency/",
+    "title": "Ander",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ander",
+    "domain": "ander.agency",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.marckuiper.com/",
+    "title": "Marc Kuiper",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/marc-kuiper",
+    "domain": "marckuiper.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://coreframework.com/",
+    "title": "Core Framework",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/core-framework",
+    "domain": "coreframework.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://motion.page/",
+    "title": "Motion",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/motion",
+    "domain": "motion.page",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://sharonlee.design/",
+    "title": "Sharon Lee",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/sharon-lee",
+    "domain": "sharonlee.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://nexis.network/",
+    "title": "Nexis",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/nexis",
+    "domain": "nexis.network",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://atio.studio/",
+    "title": "Atio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/atio",
+    "domain": "atio.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://findyourvana.com/",
+    "title": "Vana",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/vana",
+    "domain": "findyourvana.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://langbase.com/",
+    "title": "Langbase",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/langbase",
+    "domain": "langbase.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://cp-agency.eu/en",
+    "title": "CP",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/cp",
+    "domain": "cp-agency.eu",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.timetorefokus.com/",
+    "title": "Time to Refokus",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/time-to-refokus",
+    "domain": "timetorefokus.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://joincobalt.com/",
+    "title": "Cobalt",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/cobalt",
+    "domain": "joincobalt.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.thesmallsquare.com/",
+    "title": "Small Square",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/small-square",
+    "domain": "thesmallsquare.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://satellitor.com/",
+    "title": "Satellitor",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/satellitor",
+    "domain": "satellitor.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://alxmurashko.com/",
+    "title": "Alex Murashko",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/alex-murashko",
+    "domain": "alxmurashko.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.droplette.app/",
+    "title": "Droplette",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/droplette",
+    "domain": "droplette.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://animated-abstract.wannathis.one/",
+    "title": "G3DAAS",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/g3daas",
+    "domain": "animated-abstract.wannathis.one",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.sun-rise.com/",
+    "title": "Sun-Rise",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/sun-rise",
+    "domain": "sun-rise.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.justbuild.app/",
+    "title": "Just Build",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/just-build",
+    "domain": "justbuild.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://simarrolozano.com/",
+    "title": "Simarro Lozano",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/simarro-lozano",
+    "domain": "simarrolozano.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jschachterle.com/",
+    "title": "Jim Schachterle",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/jim-schachterle",
+    "domain": "jschachterle.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://creme.com/",
+    "title": "Creme",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/creme",
+    "domain": "creme.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://reflektor.digital/",
+    "title": "Reflektor",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/reflektor",
+    "domain": "reflektor.digital",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://o-p-e-n.com/",
+    "title": "Open",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/open",
+    "domain": "o-p-e-n.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://guillaumeazadian.com/",
+    "title": "Guillaume Azadian",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/guillaume-azadian",
+    "domain": "guillaumeazadian.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.kevinbhagat.com/",
+    "title": "Kevin Bhagat",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/kevin-bhagat",
+    "domain": "kevinbhagat.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://roudstudio.com/",
+    "title": "Roud Studio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/roud-studio",
+    "domain": "roudstudio.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.moresleep.net/",
+    "title": "More Sleep",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/more-sleep",
+    "domain": "moresleep.net",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.hypercard.com/",
+    "title": "Hyper Card",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/hyper-card",
+    "domain": "hypercard.com",
+    "industries": [
+      "金融科技"
+    ]
+  },
+  {
+    "url": "https://www.ferrari-movie.com/",
+    "title": "Ferrari Movie",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ferrari-movie",
+    "domain": "ferrari-movie.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.studio-arde.com/",
+    "title": "Studio Arde",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/studio-arde",
+    "domain": "studio-arde.com",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.elapse.ai/",
+    "title": "Elapse",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/elapse",
+    "domain": "elapse.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://www.davidanthonychenault.com/",
+    "title": "David Anthony Chenault",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/david-anthony-chenault",
+    "domain": "davidanthonychenault.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://dokument.studio/",
+    "title": "Dokument",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/dokument",
+    "domain": "dokument.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://knob.design/",
+    "title": "Knob",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/knob",
+    "domain": "knob.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://robertborghesi.is/",
+    "title": "Robert Borghesi",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/robert-borghesi",
+    "domain": "robertborghesi.is",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://brilliant.xyz/",
+    "title": "Brilliant",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/brilliant",
+    "domain": "brilliant.xyz",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.somefolk.co/",
+    "title": "Somefolk",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/somefolk",
+    "domain": "somefolk.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jessicamillearchitecte.com/",
+    "title": "Jessica Mille",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/jessica-mille",
+    "domain": "jessicamillearchitecte.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.halo-lab.com/",
+    "title": "Halo Lab",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/halo-lab",
+    "domain": "halo-lab.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jeffkoonsmoonphases.com/",
+    "title": "Jeff Koons",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/jeff-koons",
+    "domain": "jeffkoonsmoonphases.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.oda.services/",
+    "title": "ODA",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/oda",
+    "domain": "oda.services",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://modul.es/",
+    "title": "Modules",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/modules",
+    "domain": "modul.es",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.sageeast.com/",
+    "title": "Sageeast",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/sageeast",
+    "domain": "sageeast.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://integrated-reasoning.com/",
+    "title": "IR",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/integrated-reasoning",
+    "domain": "integrated-reasoning.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.metalab.com/",
+    "title": "Metalab",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/metalab",
+    "domain": "metalab.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://nikitalabutin.com/",
+    "title": "Nikita Labutin",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/nikita-labutin",
+    "domain": "nikitalabutin.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.ithacaprotocol.io/",
+    "title": "Ithaca",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ithaca",
+    "domain": "ithacaprotocol.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://knowmore.so/",
+    "title": "KnowMore",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/knowmore",
+    "domain": "knowmore.so",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.noon.ai/",
+    "title": "Noon",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/noon",
+    "domain": "noon.ai",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://studio.ai/",
+    "title": "Studio AI",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/studio-ai",
+    "domain": "studio.ai",
+    "industries": [
+      "AI",
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://pp-fragment.com/",
+    "title": "PP Fragment Font",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/pp-fragment-font",
+    "domain": "pp-fragment.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.unicorn.studio/",
+    "title": "Unicorn Studio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/unicorn-studio",
+    "domain": "unicorn.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.eleveight.supply/",
+    "title": "Eleveight",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/eleveight",
+    "domain": "eleveight.supply",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://wearegradient.net/",
+    "title": "We are Gradient",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/we-are-gradient",
+    "domain": "wearegradient.net",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.september.works/",
+    "title": "September",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/september",
+    "domain": "september.works",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://keywordsai.co",
+    "title": "Keywords AI",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/keywords-ai",
+    "domain": "keywordsai.co",
+    "industries": [
+      "AI"
+    ]
+  },
+  {
+    "url": "https://frame.io/v4",
+    "title": "Frame v4",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/frame-v4",
+    "domain": "frame.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.pacolui.com/",
+    "title": "Paco Lui",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/paco-lui",
+    "domain": "pacolui.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://kaisermann.me/",
+    "title": "Kaisermann",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/kaisermann",
+    "domain": "kaisermann.me",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://flareum.io/",
+    "title": "Flareum",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/flareum",
+    "domain": "flareum.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://aimpie.design/",
+    "title": "Aimpie",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/aimpie",
+    "domain": "aimpie.design",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.raycast.com/",
+    "title": "Raycast",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/raycast",
+    "domain": "raycast.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://designengineer.io/",
+    "title": "Design Engineer",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/design-engineer",
+    "domain": "designengineer.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.chaingpt.org/",
+    "title": "ChainGPT",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/chaingpt",
+    "domain": "chaingpt.org",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.angellist.com/2023",
+    "title": "AngelList 2023",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/angellist-2023",
+    "domain": "angellist.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://remotejobs.com/",
+    "title": "Remote Jobs",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/remote-jobs",
+    "domain": "remotejobs.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shawnlukas.com/",
+    "title": "Shawn Lukas",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/shawn-lukas",
+    "domain": "shawnlukas.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://storytime.xyzal.com/",
+    "title": "Storytime",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/storytime",
+    "domain": "storytime.xyzal.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.torontotechweek2024.com",
+    "title": "Toronto Tech Week",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/toronto-tech-week",
+    "domain": "torontotechweek2024.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.blitzit.app/",
+    "title": "Blitzit",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/blitzit",
+    "domain": "blitzit.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://fura.com/",
+    "title": "Fura",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/fura",
+    "domain": "fura.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://arocksworld.com/",
+    "title": "Arock",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/arock",
+    "domain": "arocksworld.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://vanschneider.com/",
+    "title": "Van Schneider",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/van-schneider",
+    "domain": "vanschneider.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://rekki.com/",
+    "title": "Rekki",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/rekki",
+    "domain": "rekki.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.eseagency.ch/en?via=dark.design",
+    "title": "ESE",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/ese",
+    "domain": "eseagency.ch",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://yinger.dev/?via=dark.design",
+    "title": "Yinger",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/yinger",
+    "domain": "yinger.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://onmi.io/",
+    "title": "Onmi",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/onmi",
+    "domain": "onmi.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://shuttle.zip/",
+    "title": "Shuttle",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/shuttle",
+    "domain": "shuttle.zip",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://linear.app/homepage",
+    "title": "Linear",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/linear",
+    "domain": "linear.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://www.pixelwrld.co/droppable",
+    "title": "Droppable",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/droppable",
+    "domain": "pixelwrld.co",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.gopidge.com/",
+    "title": "GoPidge",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/gopidge",
+    "domain": "gopidge.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.t72t.com/",
+    "title": "TYPO72TYPO",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/typo72typo",
+    "domain": "t72t.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://jinsupark.com/",
+    "title": "Jin Su Park",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/jin-su-park",
+    "domain": "jinsupark.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://gokulkrishnan.com/",
+    "title": "Gokul Krishnan",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/gokul-krishnan",
+    "domain": "gokulkrishnan.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.lapz.io/",
+    "title": "Lapz",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/lapz",
+    "domain": "lapz.io",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://trigger.dev/",
+    "title": "Trigger",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/trigger",
+    "domain": "trigger.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.zbs.capital/",
+    "title": "ZBS",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/zbs",
+    "domain": "zbs.capital",
+    "industries": [
+      "金融科技"
+    ]
+  },
+  {
+    "url": "https://www.heyvalentin.club/",
+    "title": "Hey Valentin",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/hey-valentin",
+    "domain": "heyvalentin.club",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.shotwithkino.com/",
+    "title": "Kino",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/kino",
+    "domain": "shotwithkino.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://festina.vc/",
+    "title": "Festina",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/festina",
+    "domain": "festina.vc",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://retool.com/",
+    "title": "Retool",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/retool",
+    "domain": "retool.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://blok.so/",
+    "title": "Blok",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/blok",
+    "domain": "blok.so",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://playlist.studio/",
+    "title": "Playlist Studio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/playlist-studio",
+    "domain": "playlist.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.timedrift.live/",
+    "title": "Time Drift",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/time-drift",
+    "domain": "timedrift.live",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.hyperstudio.org/",
+    "title": "Hyperstudio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/hyperstudio",
+    "domain": "hyperstudio.org",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.warp.dev/",
+    "title": "Warp",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/warp",
+    "domain": "warp.dev",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://deeo.studio/",
+    "title": "Deeo",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/deeo",
+    "domain": "deeo.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.squarespace.com/refresh",
+    "title": "Refresh 2024",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/refresh-2024",
+    "domain": "squarespace.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://hex.tech/",
+    "title": "HEX",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/hex",
+    "domain": "hex.tech",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://height.app/",
+    "title": "Height",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/height",
+    "domain": "height.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://framer.studio/",
+    "title": "Framer Studio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/framer-studio",
+    "domain": "framer.studio",
+    "industries": [
+      "作品集"
+    ]
+  },
+  {
+    "url": "https://www.shareio.app/",
+    "title": "Shareio",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/shareio",
+    "domain": "shareio.app",
+    "industries": [
+      "SaaS"
+    ]
+  },
+  {
+    "url": "https://modal.com/",
+    "title": "Modal",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/modal",
+    "domain": "modal.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.13g.fr/",
+    "title": "13g",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/13g",
+    "domain": "13g.fr",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.cursor.com/",
+    "title": "Cursor",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/cursor",
+    "domain": "cursor.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://betterstack.com/",
+    "title": "Better Stack",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/better-stack",
+    "domain": "betterstack.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://blocks.shawnlukas.com/",
+    "title": "Blocks",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/blocks",
+    "domain": "blocks.shawnlukas.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.osmo.supply/",
+    "title": "Osmo",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/osmo",
+    "domain": "osmo.supply",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.fey.com/features/earnings",
+    "title": "Fey Earnings",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/fey-earnings",
+    "domain": "fey.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://www.slash.com/",
+    "title": "Slash",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/slash",
+    "domain": "slash.com",
+    "industries": [
+      "其他"
+    ]
+  },
+  {
+    "url": "https://usetool.bar/",
+    "title": "Toolbar",
+    "source": "dark.design",
+    "tags": [],
+    "via": "https://www.dark.design/site/toolbar",
+    "domain": "usetool.bar",
+    "industries": [
+      "餐饮"
+    ]
   }
 ]

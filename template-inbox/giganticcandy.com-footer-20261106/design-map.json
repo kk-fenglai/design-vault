@@ -1,0 +1,43 @@
+{
+  "source": { "scope": "section", "sectionIndex": 5, "role": "footer", "capturedAt": "2026-11-06", "viewports": [1440, 390] },
+  "brand": { "name": "Mondo", "lockupSub": "Sweet Supreme", "industry": "candy / confectionery e-commerce (fictional)" },
+  "tokens": {
+    "colors": { "page": "#ffffff", "panel": "#ff634b", "ink": "#231f20", "bottomBar": "#231f20", "wordmark": "#ffffff", "bottomText": "#ffffff" },
+    "fonts": {
+      "en": { "family": "Inter", "replaces": "neue-haas-grotesk-display (commercial, Adobe Fonts)", "weights": [400, 500, 700] },
+      "tag": { "family": "Permanent Marker", "replaces": "graffiti wordmark image (not copied)" },
+      "zh": { "heading": "Noto Sans SC", "body": "Noto Sans SC", "weights": [400, 500, 700], "reason": "footer text is plain uppercase grotesk; brand lockup stays Latin" }
+    },
+    "type": {
+      "heading": "18px / 500 / uppercase / tracking 0.8px / lh 1",
+      "productLink": "14px / 400 / uppercase / tracking 0.8px, 27px pitch (26px mobile)",
+      "standaloneLink": "18px / 500 / uppercase",
+      "bottomBar": "16px (12px mobile) / uppercase / white, 1px white left-border separators",
+      "tag": "Permanent Marker, 21.5u (u = min(1vw, 15.8px)), rotate -6deg",
+      "sub": "Inter 500, 8.2u, tracking -0.035em"
+    },
+    "radii": [], "shadows": "none", "gradients": "none"
+  },
+  "patterns": [
+    "Three colors only: coral panel, near-black ink, white",
+    "All footer text uppercase at two sizes (14 / 18px)",
+    "Wordmark fills ~77% width on the right, tilted, bleeding past the edge and hanging over the black bar",
+    "Square corners everywhere; no shadows or gradients",
+    "Mobile keeps two columns: links left, wordmark rotated upright on the right"
+  ],
+  "principles": [
+    { "trigger": "Brand recall at page end", "decision": "Giant graffiti wordmark instead of extra columns", "reason": "Identity carries the footer", "evidence": "wordmark image 1108x419 at 1440, 77% width" },
+    { "trigger": "Footer links", "decision": "One product list + two standalone links + 3 socials", "reason": "Short catalogue, nothing more", "evidence": "14 links, 1 h2", "restraint": true },
+    { "trigger": "Coral panel", "decision": "No radius, shadow, gradient", "reason": "Flat poster look", "evidence": "radii [] shadows [] gradients [] in footer", "restraint": true },
+    { "trigger": "Hover", "decision": "Underline on links, 1.07 icon scale; colors fixed", "reason": "Measured from stylesheet", "evidence": ":hover rules underline 0.3rem, scale(1.07) 0.3s" }
+  ],
+  "sections": [
+    {
+      "role": "footer", "category": "页脚",
+      "layout": { "desktop": "flex: 266px link column + flex-1 wordmark column (29vw, cap 458px), pl 50px, pt 80px", "mobile": "two equal halves, gap 8px, pt 30px; wordmark rotated -90deg" },
+      "elements": ["h2 column title", "5 product links", "2 standalone links", "3 social icons (custom SVG)", "graffiti tag + 5 CSS drips + sans sub-line", "black bottom bar: copyright + 3 links", "EN / 中文 switch top-right"],
+      "motion": { "enter": "none", "scrollReveal": "none", "hover": "links underline (offset 3px, 0.3s), icons scale 1.07 0.3s" }
+    }
+  ],
+  "assets": []
+}

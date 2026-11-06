@@ -435,7 +435,7 @@
     let confidence = "low";
     const cls = (typeof el.className === "string" ? el.className : "") + " " + el.id;
     if (tag === "nav" || (tag === "header" && (r.height < 160 || q("a").length >= 3)) || (index === 0 && r.height < 140)) { role = "nav"; confidence = "high"; }
-    else if (tag === "footer" || el.querySelector("footer") || (index === flat.length - 1 && q("a").length >= 6)) { role = "footer"; confidence = "high"; }
+    else if (tag === "footer" || el.querySelector("footer") || (index === flat.length - 1 && flat.length >= 3 && q("a").length >= 6)) { role = "footer"; confidence = "high"; } // 「最后一块且链接多」只在页面有 ≥ 3 块时才算页脚:功能区模板的预览只有一块,不能按位置判
     else if (h1.length && index <= 2) { role = "hero"; confidence = "high"; }
     else if (q("details, [aria-expanded]").length >= 3 || /faq|frequently/i.test(cls)) { role = "faq"; confidence = "medium"; }
     else if ((text.match(/[$€£¥]\s?\d/g) || []).length >= 2 || /pricing|price/i.test(cls)) { role = "pricing"; confidence = "medium"; }

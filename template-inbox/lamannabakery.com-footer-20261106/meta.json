@@ -1,0 +1,12 @@
+{
+  "title": "Panetto's · Extruded Phone Footer",
+  "titleZh": "Panetto's · 立体电话页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": ["Footer", "Blush pink", "Extruded 3D type", "Giant phone number", "Bakery", "Retro poster", "Bilingual EN/ZH"],
+  "tagsZh": ["页脚", "樱花粉", "立体挤出字", "超大电话号码", "烘焙店", "复古海报", "中英双语"],
+  "description": "Blush-pink full-bleed bakery footer: a sun-yellow strip with Shop merch / brand / Order online in extended black caps, two cream corner arcs, a centered square geometric logo, a giant yellow phone number with a 45-layer flame-orange text-shadow extrusion that scales with the viewport, a three-line address, six social icons, a copyright line and a back-to-top chevron. EN / 中文 switch.",
+  "descriptionZh": "樱花粉满版的烘焙店页脚：顶部一条明黄细栏，左「周边小铺」、中间品牌名、右「在线下单」，用宽体黑体大写；左上和右下各一块米色大圆弧；正中是方形几何 Logo，下面一行超大黄色电话号码，用 45 层橙红 text-shadow 叠出 3D 挤出效果，字号随屏宽缩放；再往下是三行地址、六个社交图标、版权小字和右下角的回顶箭头。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

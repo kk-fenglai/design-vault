@@ -1,0 +1,37 @@
+{
+  "source": { "scope": "section", "sectionIndex": 13, "role": "footer", "capturedAt": "2026-11-06", "viewports": [1440, 390], "mobileSectionIndex": 12 },
+  "brand": { "name": "Panetto's", "industry": "neighbourhood bakery / pizzeria (fictional)" },
+  "tokens": {
+    "colors": { "page": "#ffc700", "panel": "#fdbeba", "flame": "#ff4100", "sun": "#ffc700", "cream": "#ffe3c3", "hoverInk": "#292a2c" },
+    "fonts": {
+      "en": { "family": "Archivo (variable, wdth 125)", "display": "wdth 125 / wght 900 via font-variation-settings, font-weight 400", "body": "wdth 125 / wght 400", "replaces": "rightgrotesk-spatialblack (display) and nimbus-sans-extended (body), both commercial" },
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400", "reason": "poster-style bold display row of the table (粗体展示、海报)" }
+    },
+    "type": {
+      "phone": "h2, min(9.17vw,132px) / lh 0.833 / sun yellow, 0.015em flame stroke, 45 × 0.01em flame text-shadow steps (0.45em deep)",
+      "address": "h3, clamp(24px,3.75vw,54px) desktop, 24px mobile / lh 0.926 / flame",
+      "strip": "30px (11px mobile) uppercase, sun yellow with 6px (2px mobile) stepped flame shadow",
+      "copyright": "21px (14px mobile) wide regular, flame"
+    },
+    "containerMaxWidth": "1230px",
+    "radii": ["9999px (language pill)", "50% (corner arcs)"],
+    "shadows": "none (text-shadow only)",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Four flat colors: sun yellow, blush, flame orange-red, cream",
+    "Every heading and label in one extended black grotesk",
+    "Depth only from stepped text-shadow extrusion, flame on yellow, down-right",
+    "Everything centered on one axis; decoration lives in the corners (arcs, back-to-top)",
+    "No box-shadows, no gradients, no rounded cards"
+  ],
+  "principles": [
+    { "trigger": "A footer usually lists many links", "decision": "Only phone, address and socials", "reason": "Footer works as a call-to-visit poster", "evidence": "original footer has 8 links total" },
+    { "trigger": "Need emphasis on the phone", "decision": "Stepped text-shadow extrusion, scaled in em", "reason": "Retro sign-painting look without images", "evidence": "original text-shadow 1px…Npx #ff4100 on #ffc700 text" },
+    { "trigger": "Restraint", "decision": "No animation, no box-shadow, no gradient", "reason": "Flat print palette", "evidence": "scroll-probe found no reveals in the footer; tokens.shadows / gradients empty" }
+  ],
+  "sections": [
+    { "role": "footer", "height": 1158, "layout": "strip (3 equal columns) + centered column", "elements": ["strip: 3 links", "2 corner arcs", "logo 269px square", "phone h2", "address h3 (3 lines)", "6 social icons", "copyright p", "back-to-top chevron"], "animation": "none", "hover": "strip links color → #292a2c, .2s linear" }
+  ],
+  "assets": []
+}

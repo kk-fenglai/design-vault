@@ -1,0 +1,12 @@
+{
+  "title": "Hemline Hall · Striped Newsletter Strip",
+  "titleZh": "Hemline Hall · 红白斜纹订阅条",
+  "scope": "section",
+  "category": "表单/登录",
+  "tags": ["Newsletter", "Email form", "Diagonal stripes", "Red and white", "Pill button", "Full-width", "Bilingual EN/ZH"],
+  "tagsZh": ["邮件订阅", "邮箱表单", "斜条纹", "红白配色", "胶囊按钮", "整宽通栏", "中英双语"],
+  "description": "A full-width newsletter strip on bold 45° red-and-white stripes drawn in pure CSS: one line of black sans copy, a square white email field with an inset shadow and a white pill \"Sign up\" button whose soft shadow turns red on hover. Front-end validation with a subscribed state; stacks on mobile; EN / 中文 switch.",
+  "descriptionZh": "整宽邮件订阅条，底纹是纯 CSS 画的 45° 红白粗斜纹：一行黑色无衬线说明文字，下方是带内阴影的直角白色邮箱输入框和白色胶囊「Sign up」按钮，悬停时柔和投影变红。带前端校验和「已订阅」状态，手机端上下堆叠，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

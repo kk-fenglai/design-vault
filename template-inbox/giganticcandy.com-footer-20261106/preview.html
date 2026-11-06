@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondo · Graffiti Wordmark Footer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Permanent+Marker&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #231f20; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+
+  /* giant wordmark lockup */
+  .lockup { --u: min(1vw, 15.8px); position: absolute; right: -15px; bottom: calc(var(--u) * -1.6); width: calc(var(--u) * 77); height: calc(var(--u) * 29); pointer-events: none; color: #ffffff; }
+  .lockup-tag { position: absolute; left: calc(var(--u) * 0.5); top: calc(var(--u) * 5); font-family: "Permanent Marker", cursive; font-size: calc(var(--u) * 21.5); line-height: 0.8; letter-spacing: -0.01em; white-space: nowrap; transform: rotate(-6deg); transform-origin: 0 100%; }
+  .lockup-sub { position: absolute; left: calc(var(--u) * 13); bottom: 0; font-family: "Inter", sans-serif; font-weight: 500; font-size: calc(var(--u) * 8.2); line-height: 0.82; letter-spacing: -0.035em; white-space: nowrap; }
+  .drip { position: absolute; width: 0.044em; border-radius: 0 0 0.023em 0.023em; background: #ffffff; }
+  .drip::after { content: ""; position: absolute; left: 50%; bottom: -0.021em; width: 0.063em; height: 0.063em; border-radius: 50%; background: #ffffff; transform: translateX(-50%); }
+  @media (max-width: 767px) {
+    .lockup { right: auto; bottom: auto; left: 50%; top: 50%; width: 112vw; height: 44vw; transform: translate(-50%, -50%) translate(2px, -34px) rotate(-90deg); }
+    .lockup-tag { top: 10vw; font-size: 27vw; }
+    .lockup-sub { left: 16vw; font-size: 11.6vw; }
+  }
+</style>
+
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-\[14px\]{right:14px}.top-\[14px\]{top:14px}.z-10{z-index:10}.mb-\[20px\]{margin-bottom:20px}.mb-\[45px\]{margin-bottom:45px}.mr-\[8px\]{margin-right:8px}.mt-\[10px\]{margin-top:10px}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.size-\[24px\]{width:24px;height:24px}.h-\[10vh\]{height:10vh}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.max-w-\[1540px\]{max-width:1540px}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.gap-\[10px\]{gap:10px}.gap-\[30px\]{gap:30px}.gap-\[8px\]{gap:8px}.overflow-x-clip{overflow-x:clip}.border-2{border-width:2px}.border-l{border-left-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(35 31 32/var(--tw-border-opacity,1))}.border-paper{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-coral{--tw-bg-opacity:1;background-color:rgb(255 99 75/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(35 31 32/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.px-\[30px\]{padding-left:30px;padding-right:30px}.py-\[17px\]{padding-top:17px;padding-bottom:17px}.pl-\[30px\]{padding-left:30px}.pl-\[7px\]{padding-left:7px}.pt-\[30px\]{padding-top:30px}.pt-\[40px\]{padding-top:40px}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[18px\]{font-size:18px}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[16px\]{line-height:16px}.leading-\[17px\]{line-height:17px}.leading-\[20px\]{line-height:20px}.leading-\[22px\]{line-height:22px}.leading-none{line-height:1}.tracking-\[0\.8px\]{letter-spacing:.8px}.text-ink{--tw-text-opacity:1;color:rgb(35 31 32/var(--tw-text-opacity,1))}.text-paper{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline-offset-\[3px\]{text-underline-offset:3px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:scale-\[1\.07\]:hover{--tw-scale-x:1.07;--tw-scale-y:1.07;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:underline:hover{text-decoration-line:underline}@media not all and (min-width:768px){.max-md\:mt-\[-9px\]{margin-top:-9px}}@media (min-width:768px){.md\:right-\[30px\]{right:30px}.md\:top-\[24px\]{top:24px}.md\:mb-\[76px\]{margin-bottom:76px}.md\:mt-\[9px\]{margin-top:9px}.md\:size-\[30px\]{width:30px;height:30px}.md\:h-\[min\(29vw\2c 458px\)\]{height:min(29vw,458px)}.md\:w-\[266px\]{width:266px}.md\:w-auto{width:auto}.md\:flex-1{flex:1 1 0%}.md\:shrink-0{flex-shrink:0}.md\:gap-\[11px\]{gap:11px}.md\:gap-\[16px\]{gap:16px}.md\:gap-\[40px\]{gap:40px}.md\:pl-\[max\(50px\2c calc\(\(100\%-1480px\)\/2\+50px\)\)\]{padding-left:max(50px,calc(50% - 690px))}.md\:pt-\[70px\]{padding-top:70px}.md\:pt-\[80px\]{padding-top:80px}.md\:text-\[12px\]{font-size:12px}.md\:text-\[16px\]{font-size:16px}.md\:leading-\[20px\]{line-height:20px}.md\:leading-\[27px\]{line-height:27px}}</style>
+</head>
+<body class="min-h-screen bg-page font-sans text-ink">
+<div data-s2t-ignore class="h-[10vh]"></div>
+<footer class="relative overflow-x-clip bg-coral pt-[30px] text-ink md:pt-[80px]">
+  <div class="pl-[30px] md:pl-[max(50px,calc((100%-1480px)/2+50px))]">
+    <div class="flex max-w-[1540px] gap-[8px] md:gap-[16px]">
+      <div class="flex w-1/2 flex-col md:w-[266px] md:shrink-0">
+        <h2 class="mb-[20px] text-[18px] font-medium uppercase leading-none tracking-[0.8px]">Shop Sweet Supreme</h2>
+        <ul class="flex flex-col gap-[10px] md:gap-[11px]">
+          <li><a href="#" class="foot-link block text-[14px] uppercase leading-[16px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Mixed Crate</a></li>
+          <li><a href="#" class="foot-link block text-[14px] uppercase leading-[16px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Burnt Caramel</a></li>
+          <li><a href="#" class="foot-link block text-[14px] uppercase leading-[16px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Yuzu Fizz</a></li>
+          <li><a href="#" class="foot-link block text-[14px] uppercase leading-[16px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Toasted Sesame</a></li>
+          <li><a href="#" class="foot-link block text-[14px] uppercase leading-[16px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Triple Cocoa Crunch</a></li>
+          <li class="mt-[10px] md:mt-[9px]"><a href="#" class="block text-[18px] font-medium uppercase leading-[20px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Questions</a></li>
+          <li class="mt-[10px] md:mt-[9px]"><a href="#" class="block text-[18px] font-medium uppercase leading-[20px] tracking-[0.8px] underline-offset-[3px] transition-all duration-300 hover:underline">Find a Shop</a></li>
+        </ul>
+        <ul class="mb-[45px] mt-auto flex gap-[30px] pt-[40px] md:mb-[76px] md:gap-[40px] md:pt-[70px]">
+          <li><a href="#" aria-label="Instagram" class="block"><svg class="size-[24px] transition-transform duration-300 hover:scale-[1.07] md:size-[30px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="#" aria-label="TikTok" class="block"><svg class="size-[24px] transition-transform duration-300 hover:scale-[1.07] md:size-[30px]" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2h3.1c.3 2.3 1.7 3.8 4 4.1v3.1c-1.5 0-2.8-.4-4-1.2v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .6 0 .9.1v3.2a3 3 0 1 0 2.1 2.8V2z"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube" class="block"><svg class="size-[24px] transition-transform duration-300 hover:scale-[1.07] md:size-[30px]" viewBox="0 0 24 24" fill="currentColor"><path d="M22.4 7.2a2.8 2.8 0 0 0-2-2C18.7 4.7 12 4.7 12 4.7s-6.7 0-8.4.5a2.8 2.8 0 0 0-2 2C1.2 8.9 1.2 12 1.2 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.1V8.9l5.6 3.1-5.6 3.1z"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="relative w-1/2 md:h-[min(29vw,458px)] md:w-auto md:flex-1" aria-hidden="true">
+        <div class="lockup">
+          <div class="lockup-tag">MONDO
+            <span class="drip" style="left:0.112em;top:0.66em;height:0.214em"></span>
+            <span class="drip" style="left:0.726em;top:0.66em;height:0.121em"></span>
+            <span class="drip" style="left:1.256em;top:0.68em;height:0.251em"></span>
+            <span class="drip" style="left:2.186em;top:0.66em;height:0.14em"></span>
+            <span class="drip" style="left:2.698em;top:0.67em;height:0.195em"></span>
+          </div>
+          <div class="lockup-sub">Sweet Supreme</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bg-ink py-[17px] max-md:mt-[-9px]">
+    <div class="px-[30px] text-[10px] leading-[17px] md:pl-[max(50px,calc((100%-1480px)/2+50px))] md:text-[12px] md:leading-[20px]">
+      <p class="text-[12px] uppercase leading-[22px] tracking-[0.8px] text-paper md:text-[16px] md:leading-[27px]">
+        <span class="mr-[8px] inline-block leading-[16px]">© 2026 Mondo</span>
+        <a href="#" class="mr-[8px] inline-block border-l border-paper pl-[7px] leading-[16px] underline-offset-[3px] hover:underline">Privacy</a>
+        <a href="#" class="mr-[8px] inline-block border-l border-paper pl-[7px] leading-[16px] underline-offset-[3px] hover:underline">Terms of sale</a>
+        <a href="#" class="inline-block border-l border-paper pl-[7px] leading-[16px] underline-offset-[3px] hover:underline">Say hello</a>
+      </p>
+    </div>
+  </div>
+  <div role="group" aria-label="Language" class="absolute right-[14px] top-[14px] z-10 flex border-2 border-ink md:right-[30px] md:top-[24px]">
+    <button type="button" data-lang="en" aria-pressed="true" class="lang-btn">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn">中文</button>
+  </div>
+</footer>
+<style>
+  .lang-btn { height: 30px; padding: 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #231f20; background: #ff634b; transition: background-color .2s, color .2s; }
+  .lang-btn[aria-pressed="true"] { background: #231f20; color: #ffffff; }
+  .lang-btn[aria-pressed="false"]:hover { background: #ffffff; }
+  html[lang="zh-CN"] .lang-btn { letter-spacing: 0; }
+</style>
+<script>const I18N = { zh: {"Shop Sweet Supreme": "选购 Sweet Supreme 系列", "Mixed Crate": "什锦糖盒", "Burnt Caramel": "焦香焦糖", "Yuzu Fizz": "柚子气泡", "Toasted Sesame": "烘烤芝麻", "Triple Cocoa Crunch": "三重可可脆", "Questions": "常见问题", "Find a Shop": "附近门店", "Privacy": "隐私政策", "Terms of sale": "销售条款", "Say hello": "联系我们", "Language": "语言", "Mondo · Graffiti Wordmark Footer": "Mondo · 涂鸦字标页脚"} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
