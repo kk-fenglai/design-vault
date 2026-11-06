@@ -1,0 +1,69 @@
+{
+  "source": { "scope": "section", "sectionIndex": 13, "mobileSectionIndex": 12, "role": "form", "category": "表单/登录", "capturedAt": "2026-11-06" },
+  "brand": "Mapleyard",
+  "tokens": {
+    "colors": {
+      "page": "#efeee8",
+      "blush": "#fde7fe",
+      "lilac": "#d2c9f7",
+      "cream": "#fffaf0",
+      "plum": "#4f384f",
+      "ink": "#281926",
+      "rose": "#fd665c"
+    },
+    "fonts": {
+      "en": {
+        "sans": { "original": "acumin-pro-wide (Adobe Fonts)", "replacement": "Archivo, wdth 112, 400" },
+        "serif": { "original": "kansasnew (commercial)", "replacement": "Fraunces 400, opsz auto" },
+        "display": { "original": "custom condensed wordmark drawn as SVG path", "replacement": "Anton 400, scaleY(2.1)" }
+      },
+      "zh": {
+        "heading": { "font": "Noto Serif SC 400", "why": "serif line of the heading — editorial school newsletter, serif row of the table" },
+        "body": { "font": "Noto Sans SC 400 / 900", "why": "English body is a sans; the giant word uses Noto Sans SC 900 (bold poster row) to stay within two Chinese fonts" }
+      }
+    },
+    "type": {
+      "h2Sans": { "desktop": "40px/1.3, 400, -0.03em", "mobile": "24px/1.3" },
+      "h2Serif": { "desktop": "43px/1.1, 400", "mobile": "26px/1.1" },
+      "input": { "desktop": "19.5px", "mobile": "16px" },
+      "button": { "desktop": "19.5px, 400", "mobile": "16px" },
+      "fine": { "desktop": "11.7px/1.3, -0.02em", "mobile": "9.75px" },
+      "giant": "Anton, font-size 30% of panel width, line-height 1, scaleY 2.1"
+    },
+    "radii": { "block": "3px", "form": "3px", "inputs": "0" },
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Two flat colour fields side by side, no borders, no shadows; the only rounding is a 3px clip on the whole block and on the form",
+    "Only plum #4f384f for text on pastel; ink #281926 only inside the form (input text, button label, privacy link)",
+    "Sans line + serif line stacked into a single heading, same colour, same weight 400",
+    "Input and button are fused into one bar with no gap, both 78px tall on desktop, stacked full width on mobile",
+    "Lilac #d2c9f7 is both the right panel and the button fill; hover inverts the button to plum fill + lilac text"
+  ],
+  "principles": [
+    { "trigger": "block needs a focal point", "decision": "one giant condensed word filling the right square", "reason": "type acts as the illustration, so no image is needed", "evidence": "SVG word 467x333 inside 525x525 panel", "restraint": false },
+    { "trigger": "panels need separation", "decision": "colour change only", "reason": "pastel fields read as blocks on their own", "evidence": "0 borders, 0 box-shadows in the block", "restraint": true },
+    { "trigger": "form needs emphasis", "decision": "no icons, no rounded pill, no gradient", "reason": "the bar stays a flat rectangle like the panels", "evidence": "input and button radius 0 inside a 3px clip", "restraint": true },
+    { "trigger": "no motion", "decision": "no enter or scroll animation in this block; only 0.3s colour hover", "reason": "static poster feel", "evidence": "scroll probe found no reveal group in this block", "restraint": true }
+  ],
+  "sections": [
+    {
+      "role": "form",
+      "layout": "flex flex-row-reverse flex-wrap; right lilac panel aspect-square on sm+, 4:3 on mobile (comes first when stacked); left blush panel flex-col p-4 md:p-10",
+      "container": "width min(1050px, 100% - 32px), centered on #efeee8 page with 10vh above and below; rounded 3px overflow hidden",
+      "height": { "desktop": 525, "mobile": 581 },
+      "elements": ["h2 (sans line + serif span)", "form: email input + submit button fused", "fine print with privacy link", "giant two-word display", "EN / 中文 switch top-right"],
+      "copy": {
+        "kicker": "The Mapleyard Post",
+        "headline": "Fresh classroom news, monthly.",
+        "placeholder": "Your email address",
+        "button": "Count me in",
+        "fine": "We never send junk mail. See our Privacy Policy for details.",
+        "giant": "Sign Up"
+      },
+      "motion": { "enter": "none", "scrollReveal": "none", "hover": "button bg #d2c9f7→#4f384f, text #281926→#d2c9f7, 0.3s; privacy link #281926→#fd665c 0.3s" }
+    }
+  ],
+  "assets": []
+}

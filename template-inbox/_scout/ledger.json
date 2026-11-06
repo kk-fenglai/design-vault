@@ -941,5 +941,42 @@
       "社交图标自绘 SVG"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S3",
+    "source": "httpster",
+    "url": "https://www.thevillageschool.co.uk/",
+    "domain": "thevillageschool.co.uk",
+    "dir": "template-inbox/thevillageschool.co.uk-form-20261106",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "表单/登录",
+    "title": "Mapleyard · Giant Sign Up Newsletter Block",
+    "titleZh": "Mapleyard · 巨型字订阅表单",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 19,
+        "B": 16,
+        "C": 19,
+        "D": 17,
+        "E": 19
+      },
+      "note": "粉紫双栏订阅块 + 右半巨型窄体 Sign Up + 衬线标题"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "宽屏原站整块随视口放大(2560 时 2140×1070),预览封顶 1050×525,README 记为已知差异",
+      "原站 78px 按钮超出 extract.js 高度范围,按钮项没计分,手工量了一致"
+    ],
+    "substitutions": [
+      "acumin-pro-wide → Archivo(拉宽 112%);kansasnew → Fraunces",
+      "巨型字 SVG → Anton 文字 + scaleY 拉高;中文「订阅」用 Noto Sans SC 900",
+      "文案重写(Mapleyard 学校通讯)"
+    ],
+    "notes": "按序号 100,i18n 全过,表单四个状态可用"
   }
 ]
