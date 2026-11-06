@@ -1129,5 +1129,42 @@
       "电话、地址、版权全部虚构"
     ],
     "notes": "按序号 100(21/21),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S6",
+    "source": "minimal.gallery",
+    "url": "https://how.studio/",
+    "domain": "how.studio",
+    "dir": "template-inbox/how.studio-stats-20261106",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "数据展示",
+    "title": "Corvane · Serif Proof Stats",
+    "titleZh": "Corvane · 衬线巨型数字成果",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "米白底 + 三行堆叠浅灰长条 + 巨型衬线数字 + 等宽小字;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站加载时有全屏模糊层和 cookie 条,只在测量时隐藏",
+      "数字实测 142px(桌面)/ 64px(手机),按实测做"
+    ],
+    "substitutions": [
+      "wagram → Newsreader 300;Azeret Mono 原样;中文 Noto Sans SC",
+      "品牌 Corvane,数字 / 客户名全部虚构",
+      "新增进入视口计数动效(原站没有,README 已写);保留原站 sticky 堆叠 + 滚动缩放"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
   }
 ]
