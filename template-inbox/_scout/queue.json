@@ -1,5 +1,35 @@
 [
   {
+    "url": "https://of.domains/",
+    "title": "Open Field",
+    "source": "minimal.gallery",
+    "tags": [
+      "minimal"
+    ],
+    "domain": "of.domains",
+    "industries": [
+      "其他"
+    ],
+    "pick": [
+      {
+        "index": 6,
+        "category": "价格表",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "米灰底 + 三档衬线档位名 + 等宽表格式价目行(买断 / 订阅两栏,右侧 Apply now);编辑感价目表"
+        }
+      }
+    ],
+    "sectionScreened": true
+  },
+  {
     "url": "https://ruxsoftware.com/",
     "title": "RUX Software",
     "source": "minimal.gallery",
