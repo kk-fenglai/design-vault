@@ -1,0 +1,12 @@
+{
+  "title": "Shoal · Monochrome Pixel Shark Background",
+  "titleZh": "Shoal · 黑白像素鲨鱼背景",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Animated background", "Pixel mosaic", "Canvas animation", "Monochrome", "Interactive", "Bilingual EN/ZH"],
+  "tagsZh": ["动态背景", "像素马赛克", "Canvas 动画", "黑白灰", "可交互", "中英双语"],
+  "description": "Drop-in full-screen animated background: a white pixel ocean where fish schools drawn as short grey bars swim, scatter from the cursor and flee light-grey sharks built from square cells. Strictly monochrome, no letters on the canvas. A floating pill picker swaps the species — classic, hammerhead, great hammerhead, tiger, zebra, mako, thresher, nurse. Runs the MIT ascii-sharks engine with a light renderer; EN / 中文 switch.",
+  "descriptionZh": "可直接放进页面的全屏动态背景：白色像素海洋里，灰色短横组成的鱼群游动、被鼠标惊散、躲避浅灰方块拼成的鲨鱼。全程只有黑白灰，画面上没有字符。底部悬浮的胶囊选择器可以切换鲨鱼种类：经典鲨、锤头鲨、大锤头鲨、虎鲨、斑马鲨、灰鲭鲨、长尾鲨、铰口鲨。动画基于 MIT 开源的 ascii-sharks 引擎，改成了浅色画法，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

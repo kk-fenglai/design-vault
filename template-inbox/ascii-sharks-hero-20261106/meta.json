@@ -1,0 +1,12 @@
+{
+  "title": "Undertow · Monochrome Pixel Shark Hero",
+  "titleZh": "Undertow · 黑白像素鲨鱼首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Hero", "Pixel mosaic", "Canvas animation", "Monochrome", "Interactive", "Bilingual EN/ZH"],
+  "tagsZh": ["首屏", "像素马赛克", "Canvas 动画", "黑白灰", "可交互", "中英双语"],
+  "description": "Full-screen hero on a white pixel ocean: four light-grey sharks built from square cells hunt schools of fish drawn as short grey bars, the fish scatter from the cursor and a click makes a splash. Strictly monochrome, no letters on the canvas. A big near-black headline, two pill buttons and a live-ocean badge sit in the lower-left over a white vignette. Runs the MIT ascii-sharks engine with a light renderer; EN / 中文 switch.",
+  "descriptionZh": "白色像素海洋铺满整屏：四条浅灰方块拼成的鲨鱼追着灰色短横组成的鱼群，鼠标靠近鱼群就散开，点击能激起水花。全程只有黑白灰，画面上没有字符。左下角的白色渐隐处放深色大标题、两颗胶囊按钮和「实时海洋」小标签。动画基于 MIT 开源的 ascii-sharks 引擎，改成了浅色画法，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

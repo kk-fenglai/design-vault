@@ -1,10 +1,25 @@
 # 更改记录
 
+## 2026-11-06 · 上传发布 2 个黑白像素鲨鱼模板
+
+- 用户要求直接发布。走 Chrome 里已登录的线上后台:页面加临时文件框塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,逐个 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知);提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
+- Hero 首屏:Undertow · 黑白像素鲨鱼首屏 `2e37f662155e`、Shoal · 黑白像素鲨鱼背景 `3b902b9125cb`
+- 验证(不登录):两个详情页、封面、预览文件都是 200,线上预览文件和本地字节数一致;`GET /api/items` 里 status=published、中文标题和标签都在,线上共 86 个条目。新增 R2 占用约 140 KB
+- 两个模板 README 末尾加了「上传记录」;MIT 署名目前只在源码、提示词和简介里,详情页没有单独提示(待用户决定要不要做)
+
 ## 2026-11-06 · Stillshore(f7a8db211316)换 Hero 模特
 
 - 用户不喜欢原来的 Hero 人物,从 16 张 Unsplash 候选里选了 1 号:Hannah Popowski 的金发女子回头照(`photo-1695830042175-af833fd6d982`,Unsplash License)。本地模板在 `front_end/template-inbox/clearpath-template.framer.website-20261030/`,preview.html、App.tsx、prompt.md、design-map.json、README 同步改了地址、中英 alt 和署名
 - 新照片人物偏右,手机竖屏加了 `img.stage-photo { object-position: 60% 30% }`(1024px 以下),桌面不变;截图核对 1440、390、2560;封面按首屏整屏重新生成,用户确认后替换
 - 线上:Chrome 已登录后台,`/api/uploads` → PUT R2 → `PUT /api/items/f7a8db211316/files` 换预览和封面(旧文件已删),`PATCH` 更新提示词和源码;不登录验证详情页、封面、预览都是 200。没有重跑 compare.js
+
+## 2026-11-06 · 两个鲨鱼海洋模板改成白底、无字符、黑白灰版本
+
+- 用户看过黑底版后要求:白底、鲨鱼浅色、画面上不要字符,后来又要求去掉所有彩色点和小点
+- 引擎模拟部分(math / species / world / engine)不动,只改 renderer:白底 + 极淡格子;鲨鱼只画中性浅灰方块、眼睛 #4a4a4a,不画字符,去掉彩色点缀和各品种色调;鱼群画成灰色短横;去掉尾迹小点和吃鱼闪点。MIT 注释里注明 renderer 已修改
+- UI 改成白底深色字:黑色主按钮、浅灰描边次按钮和切换器;标题改为 Undertow · 黑白像素鲨鱼首屏 / Shoal · 黑白像素鲨鱼背景,标签换成 Pixel mosaic / Monochrome;prompt.md 第 3 节逐条写明 renderer 改动
+- 验收:tsc 严格模式通过;i18n-check 全部通过;1440/1920/2560/390 中英 16 张截图彩色像素 0、无溢出、无 JS 报错;8 种鲨鱼各 4 帧彩色像素 0。封面已重做。仍未上传
+- 中途用户看到的「彩色点」实测是纯灰尾迹点(截图里彩色像素为 0),按用户意思一并删除
 
 ## 2026-11-06 · 新增 2 个 ASCII 鲨鱼海洋模板(基于 MIT 开源 ascii-sharks)
 

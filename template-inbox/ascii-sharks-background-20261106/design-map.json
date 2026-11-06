@@ -1,0 +1,66 @@
+{
+  "source": {
+    "url": "https://github.com/stackedlol/ascii-sharks",
+    "commit": "a0074c16a106f0abc665fe9712ca445f8f98ad8e",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 drewdi",
+    "capturedAt": "2026-11-06",
+    "scope": "section",
+    "mode": "code reuse under MIT; simulation unchanged, renderer modified (light, glyph-free, monochrome); UI layer original"
+  },
+  "meta": {
+    "title": "Shoal · Monochrome Pixel Shark Background",
+    "category": "Hero 首屏",
+    "tags": [
+      "Animated background",
+      "Pixel mosaic",
+      "Canvas animation",
+      "Monochrome",
+      "Interactive",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Drop-in full-screen animated background: a white pixel ocean where fish schools drawn as short grey bars swim, scatter from the cursor and flee light-grey sharks built from square cells. Strictly monochrome, no letters on the canvas. A floating pill picker swaps the species — classic, hammerhead, great hammerhead, tiger, zebra, mako, thresher, nurse. Runs the MIT ascii-sharks engine with a light renderer; EN / 中文 switch.",
+    "scope": "section",
+    "language": "en",
+    "brand": "Shoal"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ffffff",
+      "grid": "rgba(0,0,0,0.05)",
+      "sharkGreys": "#9a9a9a-#ececec (lightTone, species tint ignored)",
+      "sharkEye": "#4a4a4a",
+      "fish": "rgba(55,55,55,0.28-0.9)",
+      "text": "#171717 / neutral-600 / neutral-400",
+      "button": "#171717 on white",
+      "accents": "none (strictly monochrome)"
+    },
+    "fonts": {
+      "display": "Geist 600",
+      "mono": "Geist Mono (UI labels, canvas cell sizing)",
+      "zh": {
+        "heading": "Noto Sans SC 600",
+        "body": "Noto Sans SC 400"
+      }
+    },
+    "canvasText": "none (no fillText calls)"
+  },
+  "engine": {
+    "api": "new OceanEngine(canvas, sharks?: SharkSpec[]) / destroy()",
+    "files": [
+      "src/math.ts",
+      "src/species.ts",
+      "src/world.ts",
+      "src/renderer.ts (modified)",
+      "src/engine.ts"
+    ],
+    "removed": [
+      "glyphs",
+      "colour accents",
+      "wake dots",
+      "heat flashes",
+      "species tints"
+    ],
+    "sharks": "4 x selected kind (1, 0.84, 0.77, 0.7); picker remounts the engine"
+  }
+}
