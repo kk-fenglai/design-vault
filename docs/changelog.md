@@ -1,5 +1,19 @@
 # 更改记录
 
+## 2026-11-06 · Stillshore(f7a8db211316)换 Hero 模特
+
+- 用户不喜欢原来的 Hero 人物,从 16 张 Unsplash 候选里选了 1 号:Hannah Popowski 的金发女子回头照(`photo-1695830042175-af833fd6d982`,Unsplash License)。本地模板在 `front_end/template-inbox/clearpath-template.framer.website-20261030/`,preview.html、App.tsx、prompt.md、design-map.json、README 同步改了地址、中英 alt 和署名
+- 新照片人物偏右,手机竖屏加了 `img.stage-photo { object-position: 60% 30% }`(1024px 以下),桌面不变;截图核对 1440、390、2560;封面按首屏整屏重新生成,用户确认后替换
+- 线上:Chrome 已登录后台,`/api/uploads` → PUT R2 → `PUT /api/items/f7a8db211316/files` 换预览和封面(旧文件已删),`PATCH` 更新提示词和源码;不登录验证详情页、封面、预览都是 200。没有重跑 compare.js
+
+## 2026-11-06 · 新增 2 个 ASCII 鲨鱼海洋模板(基于 MIT 开源 ascii-sharks)
+
+- 用户要求把 GitHub 项目 stackedlol/ascii-sharks(MIT,Copyright (c) 2026 drewdi,1.4k 星)做成模板,并确认可以直接用它的代码;选「两个都做、保持原版配色」
+- `template-inbox/ascii-sharks-hero-20261106/`:Undertow · ASCII 鲨鱼海洋首屏(左下角大标题 + 两颗按钮 + 压暗渐变)
+- `template-inbox/ascii-sharks-background-20261106/`:Shoal · ASCII 鲨鱼海洋背景(底部胶囊切换 8 种鲨鱼,换种类时重建引擎)
+- 两个都放「Hero 首屏」分类(分类表里没有「背景」)。引擎五个文件原样合并进 App.tsx,MIT 全文保留在源码和预览里;不是视觉重建,所以没跑 compare.js,验收为 tsc 严格模式、i18n-check、1440/1920/2560/390 中英截图。尚未上传
+- 待定:站点通用许可写的是「模板为原创重建、不得再分发」,这两个模板的引擎部分是 MIT 第三方代码;`licenseExceptions` 只适合有限制的情况,要不要给 MIT 署名单独做一种提示,等用户决定
+
 ## 2026-11-06 · 后台上传发布 13 个功能区模板
 
 - 用户看过预览后要求「除了删掉的,其他全都上传发布」。走 Chrome 里已登录的线上后台:页面加临时文件框塞入各模板的 meta.json / preview.html / cover.webp / prompt.md / App.tsx,逐个 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知);提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
