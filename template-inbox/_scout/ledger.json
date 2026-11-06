@@ -1198,5 +1198,42 @@
     ],
     "substitutions": [],
     "notes": "教训:选中的块要单独看一次截图核对域名再写 brief"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S7",
+    "source": "queue",
+    "url": "https://vemvem.com/",
+    "domain": "vemvem.com",
+    "dir": "template-inbox/vemvem.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "用户评价",
+    "title": "Tumblewick · Uppercase Quote Poster",
+    "titleZh": "Tumblewick · 大写引文海报",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "纸色底 2×2 大写引文块 + 大引号;纯排版;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "初筛 #13 → 采集后 #12;手机端单独重跑 extract.js",
+      "引文实测 28px(不是初筛估的 18–20),窄的观感来自 -0.05em 字距",
+      "原站无揭示动效,按 brief 加了错开淡入"
+    ],
+    "substitutions": [
+      "Instrument Sans 原样(Google Fonts);中文 Noto Sans SC 500",
+      "四段引文自写,品牌 Tumblewick"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
