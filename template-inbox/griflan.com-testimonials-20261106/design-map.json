@@ -1,0 +1,89 @@
+{
+  "source": {
+    "scope": "section",
+    "sectionIndex": 7,
+    "capturedAt": "2026-11-06"
+  },
+  "brand": "Rookery",
+  "tokens": {
+    "colors": {
+      "background": "#181616",
+      "ember": "#ff3831",
+      "cream": "#fffddb"
+    },
+    "fonts": {
+      "display": {
+        "original": "custom condensed display serif (self-hosted)",
+        "replacement": "Instrument Serif 400 upright + italic"
+      },
+      "body": {
+        "original": "custom grotesque (self-hosted)",
+        "replacement": "Inter 400 / 700"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 400",
+        "body": "Noto Sans SC 400 / 700",
+        "reason": "editorial serif headline -> serif Chinese headline; sans card text -> Noto Sans SC"
+      }
+    },
+    "type": {
+      "h2": {
+        "desktop": "84px / 98.8px (original 76px / 98.8px, optically smaller face)",
+        "mobile": "48px / 56px (original 43.16px)"
+      },
+      "quote": "17.6px / 22px (mobile 16px)",
+      "caption": "12px / 18px, name 700"
+    },
+    "radius": "8px cards, 5px switch pill",
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Only three colors: near-black, red #ff3831, cream #fffddb",
+    "Cards alternate red-on-cream and cream-on-red",
+    "Every card is tilted 3-5 degrees; top row counter-clockwise, bottom row clockwise",
+    "No shadows, borders or gradients; depth from tilt and overlap only",
+    "Serif display only in the headline; all card text is a plain grotesque",
+    "Band is full-bleed and clipped at both screen edges"
+  ],
+  "principles": [
+    {
+      "trigger": "many testimonials",
+      "decision": "one horizontal band of overlapping tilted cards",
+      "reason": "reads as a pile of notes rather than a grid",
+      "evidence": "11 cards, 315px step, 438px width, 245px row drop"
+    },
+    {
+      "trigger": "dark page",
+      "decision": "cards are solid flat color blocks",
+      "reason": "contrast without shadows",
+      "evidence": "box-shadow none on all cards",
+      "restraint": true
+    },
+    {
+      "trigger": "motion",
+      "decision": "only a slow scroll-linked horizontal drift",
+      "reason": "keeps cards legible",
+      "evidence": "transform translateX shifts ~0.11-0.14px per scrolled px; no reveal, no hover",
+      "restraint": true
+    }
+  ],
+  "sections": [
+    {
+      "role": "testimonials",
+      "category": "用户评价",
+      "layout": "centered 2-line h2, then flex band of 11 cards (zig-zag on desktop, swipe row on mobile)",
+      "heights": {
+        "desktop": 851,
+        "mobile": 578
+      },
+      "motion": {
+        "entrance": "none",
+        "reveal": "none",
+        "hover": "none",
+        "scroll": "band translateX 0 -> -240px across section viewport pass (md+)"
+      }
+    }
+  ],
+  "assets": []
+}

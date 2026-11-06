@@ -1383,5 +1383,42 @@
       "品牌 Hemline Hall(虚构时装博物馆)"
     ],
     "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S12",
+    "source": "dark.design",
+    "url": "https://griflan.com/",
+    "domain": "griflan.com",
+    "dir": "template-inbox/griflan.com-testimonials-20261106",
+    "scope": "section",
+    "sectionIndex": 7,
+    "category": "用户评价",
+    "title": "Rookery · Tilted Quote Card Band",
+    "titleZh": "Rookery · 倾斜引文卡片带",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 衬线/斜体双行标题 + 红/米白散落旋转引文卡横向带"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站 1920/2560 未量(随宽度缩放)",
+      "标题 84px 对原站 76px(Instrument Serif 视觉偏小),在 ±12% 内"
+    ],
+    "substitutions": [
+      "压缩展示衬线 → Instrument Serif 正体 + 斜体;Inter;中文 Noto Serif SC / Noto Sans SC",
+      "滚动位移 + 右侧堆叠 → 线性滚动漂移 0→-240px;手机端原生横向滑动",
+      "引号自绘 SVG;引文 / 人名 / 公司虚构"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
