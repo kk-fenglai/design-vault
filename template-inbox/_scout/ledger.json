@@ -1092,5 +1092,42 @@
       "手机端链接两列"
     ],
     "notes": "按序号 100,i18n 全过,表单可用"
+  },
+  {
+    "date": "2026-11-06",
+    "batch": "S5",
+    "source": "httpster",
+    "url": "https://lamannabakery.com/",
+    "domain": "lamannabakery.com",
+    "dir": "template-inbox/lamannabakery.com-footer-20261106",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "页脚",
+    "title": "Panetto’s · Extruded Phone Footer",
+    "titleZh": "Panetto’s · 立体电话页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "粉底 + 橙黄 3D 挤出电话大字 + 米色圆弧角 + 顶部黄色条;同 S2 例外(85 线)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "黄色条其实是原站的 fixed 导航压在页脚上,模板做成页脚顶部的普通条",
+      "圆弧角只在桌面端显示(照原站)"
+    ],
+    "substitutions": [
+      "rightgrotesk / nimbus-sans-extended → Archivo 变量字(wdth125);中文 Noto Sans SC 900 / 400",
+      "老虎插画 Logo → 自绘几何 SVG;社交 / 表情 / 披萨图标自绘",
+      "电话、地址、版权全部虚构"
+    ],
+    "notes": "按序号 100(21/21),i18n 全过"
   }
 ]
