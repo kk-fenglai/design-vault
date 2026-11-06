@@ -1409,7 +1409,8 @@
         "E": 13
       },
       "note": "黄色几何块 + 彩色胶囊;作品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://possiblemonuments.se/",
@@ -1465,7 +1466,8 @@
         "E": 14
       },
       "note": "编辑感网格 + 衬线人名"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.studio-iron.com/",
@@ -1522,7 +1524,8 @@
         "E": 12
       },
       "note": "101px 衬线;动效少;产品摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.handsomefrank.com/",
@@ -1578,7 +1581,8 @@
         "E": 9
       },
       "note": "插画经纪,靠插画"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.huddle.works/",
@@ -1689,7 +1693,8 @@
         "E": 12
       },
       "note": "青色底 + 剪贴拼贴"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.e-types.com/",
@@ -1854,7 +1859,8 @@
         "E": 12
       },
       "note": "大字 Think + 产品照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.jamesbraund.com/",
@@ -2019,7 +2025,8 @@
         "E": 13
       },
       "note": "衬线 + 酒瓶产品"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lamannabakery.com/",
@@ -2091,7 +2098,8 @@
           "note": "粉底 + 橙黄 3D 挤出电话大字 + 米色圆弧角 + 顶部黄色跑马灯条;纯 CSS"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://dunderville.se/",
@@ -2147,7 +2155,8 @@
         "E": 11
       },
       "note": "123px 窄体字标 + 视频"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://point.app/",
@@ -2204,7 +2213,8 @@
         "E": 11
       },
       "note": "深色钉屏,照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ref.digital/",
@@ -2262,7 +2272,8 @@
         "E": 11
       },
       "note": "米灰 + 钉屏,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://madremezcal.com/",
@@ -2374,7 +2385,8 @@
         "E": 12
       },
       "note": "黑底大字 + 案例照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://willo.farm/",
@@ -2430,7 +2442,8 @@
         "E": 12
       },
       "note": "衬线 + 产品包装照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://worldsfavouritecolour.info/",
@@ -2597,7 +2610,8 @@
         "E": 12
       },
       "note": "展示字标 + 室内照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hypetype.studio/",
@@ -2652,7 +2666,8 @@
         "E": 12
       },
       "note": "走马灯格;作品照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thyme.co.uk/",
@@ -2708,7 +2723,8 @@
         "E": 11
       },
       "note": "衬线 + 视频首屏,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artificial-images.com/",
@@ -2764,7 +2780,8 @@
         "E": 10
       },
       "note": "作品网格,靠作品图"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://menkind.co/",
@@ -2821,7 +2838,8 @@
         "E": 11
       },
       "note": "男性健康,人物照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.eirdis.com/",
@@ -2878,7 +2896,8 @@
         "E": 9
       },
       "note": "油画首屏,靠艺术作品"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://dreamhouseproductions.net/",
@@ -2993,7 +3012,8 @@
         "E": 10
       },
       "note": "圆角字 + 作品照片网格"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://every.to",
@@ -3052,7 +3072,8 @@
         "E": 11
       },
       "note": "编辑感杂志;插画密集"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.kerridgesbarandgrill.co.uk/",
@@ -3107,7 +3128,8 @@
         "E": 11
       },
       "note": "餐厅,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thomasdemonaco.com/",
@@ -3162,7 +3184,8 @@
         "E": 11
       },
       "note": "香水,弹窗遮挡,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://useless.london/",
@@ -3217,7 +3240,8 @@
         "E": 15
       },
       "note": "珊瑚红单屏 + 蓝色变形字"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://mothdrinks.com/",
@@ -3273,7 +3297,8 @@
         "E": 12
       },
       "note": "年龄弹窗挡住,饮料"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.wilderfields.com/",
@@ -3328,7 +3353,8 @@
         "E": 11
       },
       "note": "大字标叠食物照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.tiltongroup.com/en/",
@@ -3383,7 +3409,8 @@
         "E": 12
       },
       "note": "128px 字;产品视频"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://unionboulangerie.com/en/",
@@ -3440,7 +3467,8 @@
         "E": 11
       },
       "note": "面包店,照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://a24films.com/",
@@ -3495,7 +3523,8 @@
         "E": 10
       },
       "note": "超大字压电影剧照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lepuzz.com/",
@@ -3567,7 +3596,8 @@
           "note": "黄底 + 灰色波浪扇贝形邮件条 + 一行链接;纯 CSS"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://shopmrbeast.com/",
@@ -16408,7 +16438,24 @@
         "A": 14,
         "B": 7
       }
-    }
+    },
+    "pick": [
+      {
+        "index": 3,
+        "category": "数据展示",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 19,
+            "B": 13,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "米白底 + 三行堆叠的浅灰长条卡,左边巨型衬线数字,右边等宽小字说明;纯 CSS"
+        }
+      }
+    ]
   },
   {
     "url": "https://drasa.uk/",
@@ -16822,7 +16869,8 @@
         "A": 8,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://wearebou.com/",
@@ -17555,7 +17603,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.goodside.studio/",
@@ -19695,7 +19744,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://konolee.com/",
@@ -20289,7 +20339,8 @@
         "A": 10,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.belenjones.com/",
@@ -26457,7 +26508,8 @@
         "A": 16,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://godaylight.com/",
@@ -27698,7 +27750,8 @@
         "A": 14,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://arturistic.world/",
