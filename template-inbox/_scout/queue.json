@@ -4312,7 +4312,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://howmanyplants.com/",
@@ -5851,7 +5852,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.cocoonblanket.com/",
@@ -5898,7 +5900,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.yves-salomon.com/",
@@ -6274,7 +6277,8 @@
         "A": 12,
         "B": 12
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://vivienscreative.com.au/",
@@ -10395,7 +10399,8 @@
         "A": 16,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lenclume.co.uk/",
@@ -14901,7 +14906,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lesarestaurant.com.au/",
@@ -15704,7 +15710,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ardor.cloud/retro-computer/",
@@ -16116,7 +16123,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://causal.so/",
@@ -16161,7 +16169,8 @@
         "A": 8,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://driessenarchitectuur.nl/",
@@ -16393,7 +16402,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://how.studio/",
@@ -16455,7 +16465,8 @@
           "note": "米白底 + 三行堆叠的浅灰长条卡,左边巨型衬线数字,右边等宽小字说明;纯 CSS"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://drasa.uk/",
@@ -16916,7 +16927,24 @@
         "A": 12,
         "B": 8
       }
-    }
+    },
+    "pick": [
+      {
+        "index": 7,
+        "category": "用户评价",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 13,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "米白底 2×2 大写窄体引文块,每块左上一个大引号;纯排版"
+        }
+      }
+    ]
   },
   {
     "url": "https://www.unifygtm.com/",
@@ -17099,7 +17127,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.esrbespoke.au/",
@@ -17145,7 +17174,8 @@
         "A": 8,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://bswt.tv/",
@@ -17328,7 +17358,8 @@
         "A": 12,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://uff.cfda.com/",
@@ -18301,7 +18332,8 @@
         "A": 14,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hellomatik.com/",
@@ -18496,7 +18528,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://kaiblamey.com/",
@@ -18906,7 +18939,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.contentarchitecture.dev/",
@@ -19653,7 +19687,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ekaterinabusygina.com/",
@@ -19972,7 +20007,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://arkitektkontoretvest.no/",
@@ -20155,7 +20191,8 @@
         "A": 16,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ordernchaos.aiziza.com/",
@@ -20579,7 +20616,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.cantor8.io/",
@@ -20851,7 +20889,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://noteworthy.studio",
@@ -21035,7 +21074,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ulyssesdesanti.com",
@@ -21447,7 +21487,8 @@
         "A": 16,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://obys.agency/",
@@ -21768,7 +21809,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hx.clinic/en/",
@@ -22731,7 +22773,8 @@
         "A": 12,
         "B": 10
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://brunocis.co",
@@ -23155,7 +23198,8 @@
         "A": 6,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.tayte.co/",
@@ -23338,7 +23382,8 @@
         "A": 14,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.oldtomcapital.com/",
@@ -23703,7 +23748,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.vogel.haus/",
@@ -23976,7 +24022,8 @@
         "A": 12,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://jacksonalexander.com.au/",
@@ -24490,7 +24537,8 @@
         "A": 12,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.letta.com",
@@ -24581,7 +24629,8 @@
         "A": 16,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daylman.com/",
@@ -26614,7 +26663,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://layer9.com/",
@@ -27156,7 +27206,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artifacts.is",
@@ -27935,7 +27986,8 @@
         "A": 10,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://newapology.com/",
@@ -27981,7 +28033,8 @@
         "A": 10,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://jsnrynlds.xyz/",
