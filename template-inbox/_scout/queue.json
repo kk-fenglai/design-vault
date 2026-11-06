@@ -147,7 +147,8 @@
         "E": 17
       },
       "note": "纯排版黑白粗体,版式单调但复刻价值高"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://la29sofa.com/",
@@ -204,7 +205,8 @@
         "E": 12
       },
       "note": "黄色大字块 + 产品网格 + 自定义光标;产品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.lunchbox.io/",
@@ -259,7 +261,8 @@
         "E": 15
       },
       "note": "Stabil Grotesk + 黑黄;产品截图多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://marrammontauk.com/",
@@ -315,7 +318,8 @@
         "E": 12
       },
       "note": "赤陶 + 米白,190px 宽体,照片拼贴;靠摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://glyphsapp.com/",
@@ -371,7 +375,8 @@
         "E": 15
       },
       "note": "荧光绿 + 彩色功能卡 + 仿制界面;SaaS"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://victionary.com/",
@@ -426,7 +431,8 @@
         "E": 13
       },
       "note": "深色首屏 + 描边几何分类标签(多边形框、旋转六边形、弧形字);书店,书封照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daylight-health.com/",
@@ -518,7 +524,8 @@
           "note": "错落的圆角气泡卡 + 黄橙渐变底 + 头像署名"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.overpass.com/",
@@ -573,7 +580,8 @@
         "E": 14
       },
       "note": "蓝黄粉几何 + SaaS 卡片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://damngoodbrands.com/",
@@ -629,7 +637,8 @@
         "E": 11
       },
       "note": "大字首屏;靠 3D 渲染物件和照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.daniellelevitt.com/",
@@ -684,7 +693,8 @@
         "E": 13
       },
       "note": "品红巨字 + 散落照片;内容太薄"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://board.fun",
@@ -745,7 +755,8 @@
         "E": 12
       },
       "note": "ITC Kabel + 多色;钉屏 8 幕;产品视频和游戏插画多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://crumpler.com/",
@@ -801,7 +812,8 @@
         "E": 12
       },
       "note": "粗野红字,动效多;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.sketch.com/",
@@ -856,7 +868,8 @@
         "E": 13
       },
       "note": "精致 SaaS;产品截图多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://magasinsgeneraux.com/en/",
@@ -966,7 +979,8 @@
         "E": 15
       },
       "note": "墨绿 + 几何线框 + 分色带;品牌咨询"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thevillageschool.co.uk/",
@@ -1039,7 +1053,8 @@
           "note": "粉紫双栏订阅块 + 右半巨型窄体 Sign Up + 衬线标题;纯 CSS"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.francomariaricci.com/",
@@ -1094,7 +1109,8 @@
         "E": 13
       },
       "note": "Bodoni 编辑感;产品摄影"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://oxide.computer/",
@@ -1149,7 +1165,8 @@
         "E": 14
       },
       "note": "深色硬件 + 终端;克制"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://giganticcandy.com/",
@@ -1222,7 +1239,8 @@
           "note": "珊瑚红满版 + 巨型涂鸦字标出血 + 左列小字;字标要换展示字"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://carolanneward.com/",
@@ -2056,7 +2074,24 @@
         "E": 12
       },
       "note": "橙黄巨字,照片多"
-    }
+    },
+    "pick": [
+      {
+        "index": 13,
+        "category": "页脚",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "粉底 + 橙黄 3D 挤出电话大字 + 米色圆弧角 + 顶部黄色跑马灯条;纯 CSS"
+        }
+      }
+    ]
   },
   {
     "url": "https://dunderville.se/",
@@ -3515,7 +3550,24 @@
         "E": 9
       },
       "note": "插画密集,换掉就空"
-    }
+    },
+    "pick": [
+      {
+        "index": 6,
+        "category": "页脚",
+        "taste": {
+          "total": 87,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 19,
+            "D": 17,
+            "E": 18
+          },
+          "note": "黄底 + 灰色波浪扇贝形邮件条 + 一行链接;纯 CSS"
+        }
+      }
+    ]
   },
   {
     "url": "https://shopmrbeast.com/",
@@ -6005,7 +6057,8 @@
         "A": 12,
         "B": 17
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://maticrobots.com/",
@@ -9550,7 +9603,8 @@
         "E": 16
       },
       "note": "衬线人名列表 + 巨型粗黑字标;单屏"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.itsallfluff.com/",
@@ -11298,7 +11352,8 @@
         "E": 13
       },
       "note": "等宽字 + 餐厅照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://apracticeforeverydaylife.com/",
@@ -14415,7 +14470,8 @@
         "A": 12,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://anothertomorrow.co/",
@@ -14993,7 +15049,8 @@
         "A": 12,
         "B": 15
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hihayk.github.io/wheel/",
@@ -15126,7 +15183,8 @@
         "A": 14,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://lettersfromsweden.se/",
@@ -15889,7 +15947,8 @@
         "A": 16,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://atomicdust.com/",
@@ -16118,7 +16177,8 @@
         "A": 12,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://astapable.com/",
@@ -16484,7 +16544,8 @@
         "A": 12,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.flowlife.com/",
@@ -18008,7 +18069,8 @@
         "E": 14
       },
       "note": "品红光束 + 黄色块;视频依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://andmade.jp/",
@@ -18247,7 +18309,8 @@
         "E": 15
       },
       "note": "AI 节点流程首屏,后段普通"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://sevengrid.app/",
@@ -19081,7 +19144,8 @@
         "E": 13
       },
       "note": "黑色拱形字标 + 细线网格;下半段靠照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.rorystiff.co.uk",
@@ -20328,7 +20392,8 @@
         "E": 12
       },
       "note": "深色豪车 + 斜体衬线点缀;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://offmute.basedesign.com/",
@@ -22660,7 +22725,8 @@
         "A": 16,
         "B": 13
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://nogood.studio",
@@ -22717,7 +22783,8 @@
         "E": 14
       },
       "note": "荧光绿编辑网格 + 复古科技插画;插画依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.molo.com/",
@@ -24233,7 +24300,8 @@
         "E": 13
       },
       "note": "黑黄大字;作品照片多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://mock.nyc/",
@@ -26069,7 +26137,8 @@
           "note": "黑底五列 + 订阅框 + 巨型字标截断压底 + 支付图标行"
         }
       }
-    ]
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.gulled.se/",
@@ -26446,7 +26515,8 @@
         "E": 14
       },
       "note": "米白网格 + 橙色块;懒加载多"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.hyllhotel.com",
