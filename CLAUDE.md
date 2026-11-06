@@ -65,3 +65,13 @@
 批量找站用 `/site-scout`(`.claude/skills/site-scout/`):按仓库缺口去画廊找候选、初筛,再逐个起子代理跑 site-to-template,台账在 `template-inbox/_scout/ledger.json`;一批 3 个,不达标不停、最后汇总给用户定。「补功能区」走它的功能区模式:`scout.mjs --section` 从 navbar.gallery / footer.design / saaslandingpage 分类页找,`screen.mjs --sections` 逐块截图打分,每块一个功能区模板;导航栏模板的预览是舞台式(整页铺 Hero 底色、导航居中、下接填充区看吸顶)。
 
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,再到 `/admin/upload` 手动上传。只借视觉语言,不复制对方代码、文案、素材。
+
+## 进行中的工作
+
+**功能区第 9 批(2026-11-05 暂停,用户要求全部跑完再汇总,不中途问):**
+- 缺口:数据展示 0、表单/登录 0、功能介绍 1、用户评价 1、FAQ 1。找了两轮只有 2 块 ≥ 90,本批记「达标候选不足」,不降线
+- 选中的两块写在 `template-inbox/_scout/queue.json` 最前两条的 `pick` 里:
+  1. sketch.com · #7(连同 #10)功能介绍 · 便当格功能卡 + 仿制 UI 小部件(开关、天气卡、连续天数柱状图、协作光标)· 90 → `template-inbox/sketch.com-features-20261105/`。子代理暂停前已启动,可能没做完
+  2. glyphsapp.com · #2 用户评价 · 荧光绿引语卡压在黑白人像条上 + 箭头轮播 · 90 → `template-inbox/glyphsapp.com-testimonials-20261105/`,还没开始
+- 继续时:先查 sketch 目录 7 个文件(prompt.md、App.tsx、preview.html、cover.webp、design-map.json、meta.json、README.md)和 README 验收记录是否齐全,半截就整个删掉重跑;子代理 brief 用 site-scout `references/brief.md` 的「功能区 brief」,品牌名避开库里已有的。两块各记台账(batch 9、`scope: "section"`)、核对域名泄漏、commit,最后 push,给用户汇总表并写 changelog
+- 做完后删掉这一节
