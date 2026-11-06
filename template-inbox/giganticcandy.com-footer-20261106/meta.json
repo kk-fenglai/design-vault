@@ -1,0 +1,12 @@
+{
+  "title": "Mondo · Graffiti Wordmark Footer",
+  "titleZh": "Mondo · 涂鸦字标页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": ["Footer", "Coral", "Giant wordmark", "Graffiti type", "Uppercase links", "Candy brand", "Bilingual EN/ZH"],
+  "tagsZh": ["页脚", "珊瑚红", "巨型字标", "涂鸦字体", "大写链接", "糖果品牌", "中英双语"],
+  "description": "Coral full-bleed footer for a candy brand: a narrow column of small uppercase product links, two standalone links and three social icons, next to a giant white graffiti wordmark with CSS drips that bleeds off the right edge, a bold sans sub-line pressed under it, and a thin black legal bar. On mobile the wordmark turns upright; EN / 中文 switch.",
+  "descriptionZh": "珊瑚红满版的糖果品牌页脚：左侧一列小号大写的产品链接、两个独立链接和三个社交图标，右侧是白色巨型涂鸦字标，带 CSS 画的滴落，右端出血裁切，下方压一行粗无衬线副标，底部一条黑色细栏放版权和条款。手机端字标竖排，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
