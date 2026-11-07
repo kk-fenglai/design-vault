@@ -12975,6 +12975,7 @@
     "via": "https://httpster.net/website/passione-vino/",
     "domain": "passionevino.co.uk",
     "industries": [
+      "餐饮",
       "其他"
     ],
     "ok": true,
@@ -13011,7 +13012,18 @@
         "B": 3
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 73,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 16,
+        "D": 15,
+        "E": 13
+      },
+      "note": "米白 + 拍立得 + 放射纹海报;照片依赖"
+    }
   },
   {
     "url": "https://www.archier.com.au/",
@@ -16782,7 +16794,18 @@
         "B": 3
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 84,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "品红首屏几何字标 + 浅紫 / 米白色块段 + 彩色头像网格 + 橙色作品卡;studio,CSS 可画"
+    }
   },
   {
     "url": "https://spek.app/",
@@ -17937,6 +17960,17 @@
         "A": 6,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 16,
+        "B": 12,
+        "C": 15,
+        "D": 15,
+        "E": 12
+      },
+      "note": "巨型衬线字标 + 作品照片;常规"
     }
   },
   {
