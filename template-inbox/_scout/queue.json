@@ -8167,6 +8167,7 @@
     "via": "https://httpster.net/website/sometimes-always/",
     "domain": "sometimesalways.com.au",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -8202,7 +8203,18 @@
         "B": 8
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "橙红 + 奶黄 + 绿色复古海报风酒铺,爆炸贴标签 + 商品网格;酒瓶照片可换"
+    }
   },
   {
     "url": "https://byborre.com/",
@@ -15590,6 +15602,17 @@
         "A": 10,
         "B": 6
       }
+    },
+    "taste": {
+      "total": 67,
+      "scores": {
+        "A": 16,
+        "B": 12,
+        "C": 14,
+        "D": 14,
+        "E": 11
+      },
+      "note": "黑底客户名单列表 + 3D 人像;内容薄"
     }
   },
   {
@@ -18960,6 +18983,17 @@
         "A": 10,
         "B": 6
       }
+    },
+    "taste": {
+      "total": 65,
+      "scores": {
+        "A": 15,
+        "B": 11,
+        "C": 14,
+        "D": 15,
+        "E": 10
+      },
+      "note": "黄底 + 名画;版权画作"
     }
   },
   {
@@ -21468,6 +21502,17 @@
         "A": 8,
         "B": 8
       }
+    },
+    "taste": {
+      "total": 67,
+      "scores": {
+        "A": 16,
+        "B": 12,
+        "C": 14,
+        "D": 14,
+        "E": 11
+      },
+      "note": "巨型字标 + 家具照片"
     }
   },
   {
@@ -50738,6 +50783,7 @@
     ],
     "domain": "burner.pro",
     "industries": [
+      "Web3",
       "其他"
     ],
     "ok": true,
@@ -50774,7 +50820,18 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/burner.pro.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/burner.pro.jpg",
+    "taste": {
+      "total": 71,
+      "scores": {
+        "A": 15,
+        "B": 13,
+        "C": 15,
+        "D": 16,
+        "E": 12
+      },
+      "note": "米白衬线 + 产品照片;常规"
+    }
   },
   {
     "url": "https://vazzi.fun/",
@@ -52572,6 +52629,7 @@
     ],
     "domain": "hex.inc",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -52608,7 +52666,18 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/hex.inc.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/hex.inc.jpg",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "深绿黑底 + 薄荷绿几何字标 + 彩色案例卡;studio,案例图可用色块"
+    }
   },
   {
     "url": "https://openinghours.studio",
