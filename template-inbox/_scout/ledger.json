@@ -1657,5 +1657,40 @@
       "GSAP 标题动画 → clip-path 擦入"
     ],
     "notes": "按序号 99,i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F3",
+    "source": "minimal.gallery",
+    "url": "https://www.temporal.xyz/",
+    "domain": "temporal.xyz",
+    "dir": "template-inbox/temporal.xyz-20261107",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Epochline · Dark Dot-Field Web3 Research Lab Site",
+    "titleZh": "Epochline · 暗色点阵风 Web3 研究实验室官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "黑底 + 薄荷绿强调 + 点阵球体 + 代码块;链上交易研发公司,CSS 可画"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "达标",
+    "warns": [
+      "桌面按序号 6/6 全过;手机端用 --mobile-map(原站手机首屏里多两块 nav 容器),不用 map 是 94"
+    ],
+    "substitutions": [
+      "Rand → Inter;JetBrains Mono 原样;中文 Noto Sans SC",
+      "点阵球 / 点阵波浪自写 canvas(斐波那契球 + 透视网格正弦波)",
+      "代码块 → 自写伪 CLI;logo 自绘;文章卡色块"
+    ],
+    "notes": "桌面 100,手机 --mobile-map 100,i18n 全过"
   }
 ]

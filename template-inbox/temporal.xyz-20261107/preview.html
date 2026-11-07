@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epochline · On-chain infrastructure research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;1,14..32,400&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+html { background: #0a0a0a; color: #ffffff; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; font-weight: 400; letter-spacing: -0.004em; }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+.caption { font-size: 11px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; }
+html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .caption { letter-spacing: 0 !important; }
+html[lang="zh-CN"] h1, html[lang="zh-CN"] h2 { line-height: 1.3 !important; }
+html[lang="zh-CN"] h3 { line-height: 1.35 !important; }
+html[lang="zh-CN"] .sp { display: none; }
+html[lang="zh-CN"] .hl-a { display: block; }
+html[lang="zh-CN"] .hl-b { white-space: nowrap; }
+html[lang="zh-CN"] .zh-h1 { font-size: clamp(48px, 7.8vw, 116px) !important; }
+html[lang="zh-CN"] .zh-h2 { font-size: clamp(36px, 4.4vw, 64px) !important; }
+html[lang="zh-CN"] h1 em, html[lang="zh-CN"] h2 em { padding-right: 0 !important; }
+.hairline { background: rgba(110, 240, 220, 0.18); border: 1px solid rgba(110, 240, 220, 0.18); gap: 1px; }
+.hairline > * { background: #0a0a0a; }
+.hairline > .bg-code { background: #050505; }
+.breathe-glow::before, .glow-layer { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 78% 70%, rgba(110, 240, 220, 0.07), rgba(110, 240, 220, 0) 70%), radial-gradient(40% 40% at 12% 20%, rgba(110, 240, 220, 0.035), rgba(110, 240, 220, 0) 70%); animation: breatheGlow 7s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
+.glow-layer.slow { animation-duration: 14s; background: radial-gradient(70% 60% at 50% 100%, rgba(110, 240, 220, 0.06), rgba(110, 240, 220, 0) 70%); }
+@keyframes breatheGlow { from { opacity: 0.55; } to { opacity: 1; } }
+.pulse-dot { width: 8px; height: 8px; border-radius: 9999px; background: #6ef0dc; animation: pulseDot 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(110, 240, 220, 0.45); } 100% { box-shadow: 0 0 0 8px rgba(110, 240, 220, 0); } }
+.breathe { display: inline-block; animation: breathe 5.2s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; transform-origin: 30% 60%; }
+@keyframes breathe { from { scale: 1; } to { scale: 1.0175; } }
+/* motion → CSS */
+@keyframes navIn { from { opacity: 0; } to { opacity: 1; } }
+.nav-in { animation: navIn 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s); }
+.reveal.y40 { transform: translateY(40px); }
+.reveal.in { opacity: 1; transform: none; }
+#nav.scrolled { background: rgba(10, 10, 10, 0.86); border-color: rgba(110, 240, 220, 0.14); }
+.lang-btn { height: 32px; padding: 0 10px; font-size: 15px; line-height: 1; color: #8c8c8c; transition: color 120ms, background-color 120ms; }
+.lang-btn:hover { color: #ffffff; }
+.lang-btn[aria-pressed="true"] { background: #6ef0dc; color: #0a0a0a; }
+@media (prefers-reduced-motion: reduce) { .breathe, .breathe-glow::before, .glow-layer, .pulse-dot, .rise, .nav-in { animation: none !important; } .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1\/2{left:50%}.top-0{top:0}.top-\[68px\]{top:68px}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.ml-4{margin-left:1rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-10{width:2.5rem;height:2.5rem}.size-\[22px\]{width:22px;height:22px}.size-\[7px\]{width:7px;height:7px}.size-full{width:100%;height:100%}.h-10{height:2.5rem}.h-\[0\.86em\]{height:.86em}.h-\[42px\]{height:42px}.h-\[51px\]{height:51px}.h-\[520px\]{height:520px}.h-\[68px\]{height:68px}.h-full{height:100%}.min-h-\[260px\]{min-height:260px}.min-h-\[360px\]{min-height:360px}.min-h-\[380px\]{min-height:380px}.min-h-screen{min-height:100vh}.w-\[0\.86em\]{width:.86em}.w-full{width:100%}.max-w-\[1280px\]{max-width:1280px}.max-w-\[1344px\]{max-width:1344px}.max-w-\[1440px\]{max-width:1440px}.max-w-\[560px\]{max-width:560px}.max-w-\[600px\]{max-width:600px}.max-w-\[660px\]{max-width:660px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[0\.18em\]{gap:.18em}.gap-\[0\.25em\]{gap:.25em}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[rgba\(110\2c 240\2c 220\2c 0\.14\)\]{border-color:rgba(110,240,220,.14)}.border-\[rgba\(110\2c 240\2c 220\2c 0\.5\)\]{border-color:rgba(110,240,220,.5)}.border-rule{--tw-border-opacity:1;border-color:rgb(35 35 35/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[rgba\(10\2c 10\2c 10\2c 0\.96\)\]{background-color:hsla(0,0%,4%,.96)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(110 240 220/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(10 10 10/var(--tw-bg-opacity,1))}.bg-code{--tw-bg-opacity:1;background-color:rgb(5 5 5/var(--tw-bg-opacity,1))}.bg-faint{--tw-bg-opacity:1;background-color:rgb(90 90 90/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-12{padding-bottom:3rem}.pb-20{padding-bottom:5rem}.pb-24{padding-bottom:6rem}.pb-\[160px\]{padding-bottom:160px}.pr-\[0\.04em\]{padding-right:.04em}.pr-\[0\.06em\]{padding-right:.06em}.pt-24{padding-top:6rem}.pt-32{padding-top:8rem}.pt-8{padding-top:2rem}.pt-\[160px\]{padding-top:160px}.font-mono{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[19px\]{font-size:19px}.text-\[20px\]{font-size:20px}.text-\[clamp\(20px\2c 2vw\2c 28px\)\]{font-size:clamp(20px,2vw,28px)}.text-\[clamp\(28px\2c 3\.2vw\2c 48px\)\]{font-size:clamp(28px,3.2vw,48px)}.text-\[clamp\(32px\2c 6\.4vw\2c 92px\)\]{font-size:clamp(32px,6.4vw,92px)}.text-\[clamp\(40px\2c 5vw\2c 72px\)\]{font-size:clamp(40px,5vw,72px)}.text-\[clamp\(52px\2c 16\.4vw\2c 236px\)\]{font-size:clamp(52px,16.4vw,236px)}.text-\[clamp\(64px\2c 9vw\2c 144px\)\]{font-size:clamp(64px,9vw,144px)}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.95\]{line-height:.95}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.65\]{line-height:1.65}.leading-\[1\.6\]{line-height:1.6}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.14em\]{letter-spacing:.14em}.text-\[\#e5e5e5\]{--tw-text-opacity:1;color:rgb(229 229 229/var(--tw-text-opacity,1))}.text-accent{--tw-text-opacity:1;color:rgb(110 240 220/var(--tw-text-opacity,1))}.text-background{--tw-text-opacity:1;color:rgb(10 10 10/var(--tw-text-opacity,1))}.text-dim{--tw-text-opacity:1;color:rgb(140 140 140/var(--tw-text-opacity,1))}.text-faint{--tw-text-opacity:1;color:rgb(90 90 90/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(184 184 184/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-dim{accent-color:#8c8c8c}.opacity-60{opacity:.6}.shadow-\[0_0_60px_rgba\(110\2c 240\2c 220\2c 0\.06\)\2c 0_0_120px_rgba\(110\2c 240\2c 220\2c 0\.04\)\]{--tw-shadow:0 0 60px rgba(110,240,220,.06),0 0 120px rgba(110,240,220,.04);--tw-shadow-colored:0 0 60px var(--tw-shadow-color),0 0 120px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background-color\2c border-color\]{transition-property:background-color,border-color;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-\[120ms\]{transition-duration:.12s}.duration-\[220ms\]{transition-duration:.22s}.ease-\[cubic-bezier\(0\.22\2c 1\2c 0\.36\2c 1\)\]{transition-timing-function:cubic-bezier(.22,1,.36,1)}.hover\:bg-accent-dim:hover{--tw-bg-opacity:1;background-color:rgb(79 184 168/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(110 240 220/var(--tw-text-opacity,1))}.hover\:text-background:hover{--tw-text-opacity:1;color:rgb(10 10 10/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:justify-between{justify-content:space-between}.sm\:p-12{padding:3rem}.sm\:p-8{padding:2rem}.sm\:px-12{padding-left:3rem;padding-right:3rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:text-\[13px\]{font-size:13px}}@media (min-width:1024px){.lg\:inset-x-auto{left:auto;right:auto}.lg\:right-0{right:0}.lg\:top-0{top:0}.lg\:mt-24{margin-top:6rem}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}.lg\:h-full{height:100%}.lg\:w-\[56\%\]{width:56%}.lg\:w-\[min\(760px\2c 48\.6vw\)\]{width:min(760px,48.6vw)}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-\[1\.1fr_1fr\]{grid-template-columns:1.1fr 1fr}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-\[192px\]{padding-top:192px;padding-bottom:192px}.lg\:pb-\[100px\]{padding-bottom:100px}.lg\:pb-\[224px\]{padding-bottom:224px}.lg\:pt-\[128px\]{padding-top:128px}.lg\:pt-\[192px\]{padding-top:192px}.lg\:pt-\[200px\]{padding-top:200px}.lg\:opacity-100{opacity:1}}</style>
+</head>
+<body class="bg-background text-foreground font-sans">
+<header id="nav" class="nav-in fixed inset-x-0 top-0 z-50 h-[68px] border-b border-transparent bg-transparent transition-[background-color,border-color] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)]">
+  <div class="relative mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 lg:px-12">
+    <a href="#" class="flex items-center gap-2.5 text-white"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-[22px]"><path d="M5 2h14l-3 5H2z"/><path d="M8 9.5h14l-3 5H5z" opacity=".7"/><path d="M5 17h14l-3 5H2z" opacity=".4"/></svg><span class="text-[19px] tracking-[-0.02em]">Epochline</span></a>
+    <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-12 lg:flex"><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Team</a><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Slipstream</a><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Validators</a><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Notes</a><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Open source</a><a href="#" class="caption text-muted hover:text-accent transition-colors duration-[120ms]">Press</a></nav>
+    <div class="flex items-center gap-6">
+      <a href="#" class="hidden items-center gap-2 caption text-muted transition-colors duration-[120ms] hover:text-accent lg:inline-flex">Careers <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <div role="group" aria-label="Language" class="flex border border-rule">
+        <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+      </div>
+      <button id="menuBtn" type="button" class="grid size-10 place-items-center text-white lg:hidden" aria-label="Open menu" aria-expanded="false"><svg class="ic-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg><svg class="ic-x hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+  </div>
+  <div id="menuPanel" class="fixed inset-x-0 top-[68px] hidden border-b border-[rgba(110,240,220,0.14)] bg-[rgba(10,10,10,0.96)] px-6 py-6 lg:hidden"><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Team</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Slipstream</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Validators</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Notes</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Open source</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Press</a><a href="#" class="block py-3 text-[13px] uppercase tracking-[0.14em] text-muted hover:text-accent transition-colors duration-[120ms]">Careers</a></div>
+</header>
+<main class="relative min-h-screen bg-background text-foreground font-sans">
+  <section class="relative overflow-hidden">
+    <canvas id="sphere" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[520px] w-full opacity-60 lg:inset-x-auto lg:right-0 lg:top-0 lg:h-full lg:w-[56%] lg:opacity-100"></canvas>
+    <div class="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-6 pb-24 pt-[160px] lg:grid-cols-2 lg:px-12 lg:pt-[192px]">
+      <div>
+        <h1 class="rise text-[clamp(64px,9vw,144px)] leading-[0.95] tracking-[-0.035em] text-white lg:w-[min(760px,48.6vw)] zh-h1"><span class="hl-a">Redrawing the limits of on‑chain</span><span class="sp"> </span><span class="hl-b"><em id="heroEm" class="breathe pr-[0.06em] italic text-accent">speed</em><span data-zh="的极限。">.</span></span></h1>
+        <p class="rise mt-12 max-w-[660px] text-[20px] leading-[1.6] text-muted" style="--d:.08s">An independent research lab working where market microstructure, consensus networking and applied cryptography meet. Low-latency engineers shipping production systems for validators, trading desks and the protocols that come next.</p>
+        <div class="rise mt-12 flex flex-wrap gap-3" style="--d:.16s">
+          <a href="#slipstream" class="btn inline-flex items-center gap-2 bg-accent text-background transition-colors duration-[120ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-dim h-[51px] px-7 text-[17px]">Explore Slipstream <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="#notes" class="btn inline-flex items-center gap-2 border border-white text-white transition-colors duration-[120ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:text-background h-[51px] px-7 text-[17px]">Read the notes</a>
+        </div>
+      </div>
+      <div class="hidden lg:block"></div>
+    </div>
+  </section>
+
+  <section id="slipstream" class="breathe-glow relative overflow-hidden py-24 lg:py-[192px]">
+    <div class="relative mx-auto max-w-[1440px] px-6 lg:px-12">
+      <div class="reveal y40 flex items-center gap-3 text-[15px] text-accent" style="--d:.12s"><span class="pulse-dot"></span>Slipstream</div>
+      <div class="hairline mt-10 grid grid-cols-1 shadow-[0_0_60px_rgba(110,240,220,0.06),0_0_120px_rgba(110,240,220,0.04)] lg:grid-cols-2">
+        <div class="px-6 py-14 sm:p-12">
+          <h2 class="reveal y40 text-[clamp(40px,5vw,72px)] leading-none tracking-[-0.03em] text-white zh-h2" style="--d:.18s"><span class="hl-a">The shortest, steadiest path to</span><span class="sp"> </span><span class="hl-b"><em class="italic text-accent">settle</em><span class="sp"> </span>orders under live load.</span></h2>
+          <p class="reveal y40 mt-8 max-w-[560px] text-[20px] leading-[1.6] text-muted" style="--d:.24s">Made for bots, market makers, routers and desks that need inclusion to stay predictable when every block is contested.</p>
+          <div class="reveal y40 mt-10 flex flex-wrap gap-3" style="--d:.3s">
+            <a href="#" class="btn inline-flex items-center gap-2 bg-accent text-background transition-colors duration-[120ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-dim h-[42px] px-5 text-[15px]">Try Slipstream <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="#" class="btn inline-flex items-center gap-2 border border-white text-white transition-colors duration-[120ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white hover:text-background h-[42px] px-5 text-[15px]">Learn more</a>
+          </div>
+        </div>
+        <div class="reveal bg-code flex min-h-[380px] flex-col" style="--d:.18s">
+          <div class="flex h-10 items-center border-b border-rule px-4"><span class="flex gap-2"><span class="size-[7px] rounded-full bg-faint"></span><span class="size-[7px] rounded-full bg-faint"></span><span class="size-[7px] rounded-full bg-faint"></span></span><span class="ml-4 flex-1 text-[12px] text-dim">slipstream.toml</span></div>
+<pre class="overflow-x-auto p-6 font-mono text-[12px] leading-[1.65] text-[#e5e5e5] sm:p-8 sm:text-[13px]"><span class="italic text-faint"># Submit a signed order through Slipstream</span>
+$ slip submit --endpoint <span class="text-accent">https://relay.example/v1</span> \
+    --key $SLIP_KEY --tx ./order.bin \
+    --priority <span class="text-accent">auto</span> --region fra1
+
+<span class="italic text-faint"># median: same block · p90: +1 block</span>
+&gt; <span class="text-accent">accepted ✓</span>  id: 7Qm2…aZ4
+&gt; block <span class="text-accent">18_204_377</span>
+&gt; roundtrip <span class="text-accent">39ms</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" class="px-6 pb-[160px] pt-24 lg:px-12 lg:pb-[224px] lg:pt-[128px]">
+    <div class="notes-preview mx-auto flex max-w-[1344px] flex-col gap-8 pb-12 sm:flex-row sm:items-end sm:justify-between">
+      <div class="reveal">
+        <p class="caption text-dim">Notes</p>
+        <h2 class="mt-6 max-w-[600px] text-[clamp(28px,3.2vw,48px)] leading-[1.1] tracking-[-0.02em] text-white">Papers, field notes &amp; engineering<span class="sp"> </span><span class="hl-b"><em class="pr-[0.04em] italic text-accent">teardowns</em><span data-zh="。">.</span></span></h2>
+      </div>
+      <div class="reveal" style="--d:.08s"><a href="#" class="inline-flex items-center gap-2 text-[15px] text-muted transition-colors duration-[120ms] hover:text-accent">Browse all notes <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+    <article class="notes-preview hairline mx-auto grid max-w-[1344px] grid-cols-1 lg:grid-cols-[1.1fr_1fr]">
+      <div class="px-6 py-12 sm:px-12 sm:py-20">
+        <div class="reveal flex gap-3"><span class="caption bg-accent px-3 py-1.5 text-background">Featured</span><span class="border border-[rgba(110,240,220,0.5)] px-2.5 py-1 text-[13px] leading-none text-accent">economics</span></div>
+        <h3 class="reveal mt-6 text-[clamp(28px,3.2vw,48px)] leading-[1.1] tracking-[-0.02em] text-white">Blockspace Is a Product. Right Now the Market Prices It at Almost Zero.</h3>
+        <p class="reveal mt-6 text-[20px] leading-[1.6] text-muted" style="--d:.06s">Our protocol lead has written up the complete argument for a fee floor on scarce execution. A full hour of contested compute can clear for less than a sandwich, and the essay traces what that underpricing does downstream: quoting desks burning budget just to stay visible, arbitrage bots capturing spreads at no real cost, and programs with zero incentive to get leaner.</p>
+        <div class="reveal mt-10 flex items-center gap-3 text-[15px] text-accent" style="--d:.12s"><span>Sep 12, 2026</span><span class="text-faint">/</span><span>Ines Calder</span></div>
+      </div>
+      <div class="relative min-h-[360px] overflow-hidden"><canvas id="wave" aria-hidden="true" class="reveal absolute inset-0 size-full" style="--d:.18s"></canvas></div>
+    </article>
+    <ul class="notes-preview hairline mx-auto mt-12 grid max-w-[1344px] grid-cols-1 lg:grid-cols-3"><li class="reveal flex min-h-[260px] flex-col p-8" style="--d:0.0s">
+<div class="flex items-center gap-3"><span class="border border-[rgba(110,240,220,0.5)] px-2 py-0.5 text-[12px] text-accent">economics</span><span class="text-[15px] text-accent">Aug 28, 2026</span></div>
+<h3 class="mt-5 text-[clamp(20px,2vw,28px)] leading-[1.1] tracking-[-0.01em] text-white">Fees Should Track Contention, Not Bytes. A Proposal for Metered Execution.</h3>
+<p class="mt-auto pt-8 text-[15px] text-accent">Ines Calder</p></li><li class="reveal flex min-h-[260px] flex-col p-8" style="--d:0.08s">
+<div class="flex items-center gap-3"><span class="border border-[rgba(110,240,220,0.5)] px-2 py-0.5 text-[12px] text-accent">research</span><span class="text-[15px] text-accent">Mar 03, 2026</span></div>
+<h3 class="mt-5 text-[clamp(20px,2vw,28px)] leading-[1.1] tracking-[-0.01em] text-white">Deterministic Ordering Through Sealed Batch Auctions (SBAs)</h3>
+<p class="mt-auto pt-8 text-[15px] text-accent">Ines Calder &amp; Tomas Reyna</p></li><li class="reveal flex min-h-[260px] flex-col p-8" style="--d:0.16s">
+<div class="flex items-center gap-3"><span class="border border-[rgba(110,240,220,0.5)] px-2 py-0.5 text-[12px] text-accent">postmortem</span><span class="text-[15px] text-accent">Nov 18, 2025</span></div>
+<h3 class="mt-5 text-[clamp(20px,2vw,28px)] leading-[1.1] tracking-[-0.01em] text-white">Signature Verification Drift: A Root Cause Walkthrough</h3>
+<p class="mt-auto pt-8 text-[15px] text-accent">Tomas Reyna</p></li></ul>
+  </section>
+</main>
+<footer class="relative overflow-hidden border-t border-[rgba(110,240,220,0.14)]">
+  <div class="glow-layer slow" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-[1280px] px-6 pb-20 pt-32 lg:px-12 lg:pb-[100px] lg:pt-[200px]">
+    <p class="text-[15px] text-accent">Start a conversation.</p>
+    <a href="#" class="mt-6 inline-flex items-center gap-[0.25em] text-[clamp(32px,6.4vw,92px)] leading-none tracking-[-0.03em] text-white transition-colors duration-[120ms] hover:text-accent">team@epochline.dev<svg xmlns="http://www.w3.org/2000/svg" width="0.8em" height="0.8em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <div aria-hidden="true" class="mt-16 flex items-center gap-[0.18em] text-[clamp(52px,16.4vw,236px)] leading-[0.9] tracking-[-0.04em] text-accent lg:mt-24"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-[0.86em] w-[0.86em] shrink-0"><path d="M5 2h14l-3 5H2z"/><path d="M8 9.5h14l-3 5H5z" opacity=".7"/><path d="M5 17h14l-3 5H2z" opacity=".4"/></svg><span>Epochline</span></div>
+  </div>
+  <div class="relative border-t border-[rgba(110,240,220,0.14)]">
+    <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-6 lg:px-12">
+      <div class="flex gap-6 text-[15px] text-muted"><a href="#" class="transition-colors duration-[120ms] hover:text-white">X</a><a href="#" class="transition-colors duration-[120ms] hover:text-white">LinkedIn</a><a href="#" class="transition-colors duration-[120ms] hover:text-white">GitHub</a><a href="#" class="transition-colors duration-[120ms] hover:text-white">Docs</a></div>
+      <p class="text-[15px] text-faint">©2026 Epochline</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.getElementById("nav");
+  function onScroll() {
+    var on = scrollY > 8;
+    nav.classList.toggle("scrolled", on);
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  var btn = document.getElementById("menuBtn"), panel = document.getElementById("menuPanel");
+  function setMenu(open) { panel.classList.toggle("hidden", !open); btn.setAttribute("aria-expanded", String(open)); btn.querySelector(".ic-menu").classList.toggle("hidden", open); btn.querySelector(".ic-x").classList.toggle("hidden", !open); }
+  btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
+  panel.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  function fit(c) { var r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); c.width = Math.max(1, r.width * dpr); c.height = Math.max(1, r.height * dpr); var x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return { x: x, w: r.width, h: r.height }; }
+  // dot sphere
+  var sc = document.getElementById("sphere"), N = 5200, pts = [];
+  for (var i = 0; i < N; i++) { var y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * 2.39996; pts.push([Math.cos(th) * r + (Math.random() - 0.5) * 0.024, y + (Math.random() - 0.5) * 0.024, Math.sin(th) * r + (Math.random() - 0.5) * 0.024]); }
+  var S = fit(sc), tilt = 0.35, ct = Math.cos(tilt), st = Math.sin(tilt);
+  function drawSphere(t) {
+    var x = S.x, w = S.w, h = S.h, R = 0.46 * Math.min(w, h), cx = w / 2, cy = h / 2, a = t * 0.08, ca = Math.cos(a), sa = Math.sin(a);
+    x.clearRect(0, 0, w, h);
+    for (var i = 0; i < N; i++) { var p = pts[i], X = p[0] * ca + p[2] * sa, Z = -p[0] * sa + p[2] * ca, Y = p[1] * ct - Z * st; Z = p[1] * st + Z * ct;
+      x.fillStyle = "rgba(110,240,220," + (0.22 + 0.68 * (Z + 1) / 2).toFixed(3) + ")"; x.fillRect(cx + X * R, cy + Y * R, 1.5, 1.5); }
+  }
+  // dot wave
+  var wc = document.getElementById("wave"), W = fit(wc);
+  function drawWave(t) {
+    var x = W.x, w = W.w, h = W.h; x.clearRect(0, 0, w, h);
+    for (var j = 0; j < 46; j++) { var z = 4 - j * (3.8 / 45), k = z + 0.9;
+      for (var i = 0; i < 90; i++) { var X = -1.6 + i * (3.2 / 89), hh = 0.28 * Math.sin(1.7 * X + t * 0.6) * Math.cos(1.1 * z - t * 0.4) + 0.12 * Math.sin(2.3 * z + X), s = 1.6 / k;
+        x.fillStyle = "rgba(110,240,220," + (0.85 * (1 - z / 4.4)).toFixed(3) + ")"; x.fillRect(w / 2 + X * w * 0.62 / k, h * 0.3 + (0.55 - hh) * h * 0.62 / k, s, s); } }
+  }
+  addEventListener("resize", function () { S = fit(sc); W = fit(wc); if (reduce) { drawSphere(0); drawWave(0); } });
+  // pointer follow on the italic word
+  var em = document.getElementById("heroEm"), px = innerWidth / 2, py = innerHeight / 2, ex = 0, ey = 0, er = 0;
+  addEventListener("pointermove", function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+  function clamp(v) { return Math.max(-4, Math.min(4, v)); }
+  function frame(ms) {
+    var t = ms / 1000; drawSphere(t); drawWave(t);
+    var cx = innerWidth / 2, cy = innerHeight / 2;
+    ex += (clamp((px - cx) * 0.002) - ex) * 0.1; ey += (clamp((py - cy) * 0.002) - ey) * 0.1; er += ((px - cx) / cx * 0.6 - er) * 0.1;
+    em.style.transform = "translate(" + ex.toFixed(2) + "px, " + ey.toFixed(2) + "px) rotate(" + er.toFixed(3) + "deg)";
+    requestAnimationFrame(frame);
+  }
+  if (reduce) { drawSphere(0); drawWave(0); } else requestAnimationFrame(frame);
+})();
+</script>
+<script>const I18N = { zh: {
+"Team": "团队",
+"Validators": "验证节点",
+"Notes": "文章",
+"Open source": "开源",
+"Press": "媒体报道",
+"Careers": "加入我们",
+"Open menu": "打开菜单",
+"Language": "语言",
+"Redrawing the limits of on‑chain": "改写链上",
+"speed": "速度",
+"An independent research lab working where market microstructure, consensus networking and applied cryptography meet. Low-latency engineers shipping production systems for validators, trading desks and the protocols that come next.": "一家独立研究实验室，站在市场微观结构、共识网络与应用密码学的交汇处。我们是做低延迟的工程师，为验证节点、交易团队和下一代协议交付生产级系统。",
+"Explore Slipstream": "了解 Slipstream",
+"Read the notes": "阅读文章",
+"The shortest, steadiest path to": "即使全网拥堵，",
+"settle": "结算",
+"orders under live load.": "依旧快而稳。",
+"Made for bots, market makers, routers and desks that need inclusion to stay predictable when every block is contested.": "为机器人、做市商、路由器和交易团队而做：每个区块都在争抢时，上链结果依然可以预期。",
+"Try Slipstream": "试用 Slipstream",
+"Learn more": "了解更多",
+"# Submit a signed order through Slipstream": "# 通过 Slipstream 提交一笔已签名的订单",
+"# median: same block · p90: +1 block": "# 中位数：同一区块 · p90：晚 1 个区块",
+"Papers, field notes & engineering": "论文、现场笔记与工程",
+"teardowns": "拆解",
+"Browse all notes": "查看全部文章",
+"Featured": "精选",
+"economics": "经济",
+"research": "研究",
+"postmortem": "复盘",
+"Blockspace Is a Product. Right Now the Market Prices It at Almost Zero.": "区块空间是一种商品，而眼下市场几乎没给它定价。",
+"Our protocol lead has written up the complete argument for a fee floor on scarce execution. A full hour of contested compute can clear for less than a sandwich, and the essay traces what that underpricing does downstream: quoting desks burning budget just to stay visible, arbitrage bots capturing spreads at no real cost, and programs with zero incentive to get leaner.": "我们的协议负责人完整写下了为稀缺执行资源设定费用下限的理由。一整个小时的竞争性算力，成交价可能还不如一个三明治。文章顺着这种低估往下追：报价团队烧预算只为保持可见，套利机器人几乎零成本拿走价差，链上程序则毫无动力变得更精简。",
+"Sep 12, 2026": "2026 年 9 月 12 日",
+"Aug 28, 2026": "2026 年 8 月 28 日",
+"Mar 03, 2026": "2026 年 3 月 3 日",
+"Nov 18, 2025": "2025 年 11 月 18 日",
+"Fees Should Track Contention, Not Bytes. A Proposal for Metered Execution.": "费用应该跟着拥堵走，而不是跟着字节走：一份按量计费的执行方案。",
+"Deterministic Ordering Through Sealed Batch Auctions (SBAs)": "用密封批量拍卖（SBA）实现确定性排序",
+"Signature Verification Drift: A Root Cause Walkthrough": "签名校验漂移：一次根因排查全记录",
+"Start a conversation.": "和我们聊聊。",
+"Docs": "文档"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
