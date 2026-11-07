@@ -9094,6 +9094,7 @@
     "via": "https://httpster.net/website/cabi-foods/",
     "domain": "cabifoods.com",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -9130,7 +9131,18 @@
         "B": 6
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "米白 + 橙红 + 日式调味品;照片依赖"
+    }
   },
   {
     "url": "https://bannach.eu/",
@@ -14919,7 +14931,18 @@
         "B": 6
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 69,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 15,
+        "D": 15,
+        "E": 12
+      },
+      "note": "黑白衬线期刊;常规"
+    }
   },
   {
     "url": "https://www.rickymichiels.com/",
@@ -47538,6 +47561,7 @@
     ],
     "domain": "greenlock.io",
     "industries": [
+      "金融科技",
       "其他"
     ],
     "ok": true,
@@ -47574,7 +47598,18 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/greenlock.io.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/greenlock.io.jpg",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 15
+      },
+      "note": "淡紫 + 深绿扇形几何首屏 + 衬线标题 + 浅灰卡 + 产品列表;财富管理,几何 CSS 可画"
+    }
   },
   {
     "url": "https://shortsentence.com/",
@@ -54189,6 +54224,7 @@
     ],
     "domain": "diana.lu",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -54225,7 +54261,18 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/diana.lu.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/diana.lu.jpg",
+    "taste": {
+      "total": 69,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 14,
+        "D": 14,
+        "E": 12
+      },
+      "note": "彩色 DDD 字标单屏 + 作品墙"
+    }
   },
   {
     "url": "https://burkinow.com/en#a",
