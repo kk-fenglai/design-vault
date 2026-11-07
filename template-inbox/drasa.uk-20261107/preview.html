@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tondo — Studio + Fieldwork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root { --margin: clamp(20px, 4vw, 56px); --gutter: clamp(16px, 1.4vw, 24px); --section-y: clamp(85px, 10.85vw, 180px); }
+html { background: #0e0e0c; color: #121212; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: var(--font-sans); }
+.display { font-size: clamp(48px, 7.5vw, 112px); font-weight: 500; line-height: 0.95; letter-spacing: -0.035em; max-width: 6.73em; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="zh-CN"] .display { line-height: 1.3; letter-spacing: 0; }
+@keyframes mark-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.mark-in { animation: mark-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mark-in-2 { animation-delay: 0.12s; }
+@keyframes caret { 50% { opacity: 0; } }
+.caret { display: inline-block; width: 0.06em; height: 0.85em; margin-left: 0.06em; vertical-align: -0.06em; background: currentColor; animation: caret 1s steps(1) infinite; }
+.card-cta { opacity: 0; transform: translateY(72px); transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .card-cta { opacity: 1; transform: none; }
+.pop { opacity: 0; transform: translateY(12px) scale(0.92); transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.pop.in { opacity: 1; transform: none; }
+@keyframes menu-in { from { transform: translateY(-100%); } to { transform: none; } }
+.menu-in { animation: menu-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 1000; transition: top 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.skip:focus { top: 16px; }
+.lang-btn { border-radius: 9999px; padding: 6px 10px; font-size: 13px; font-weight: 500; line-height: 1; color: #1b1700; transition: background-color 0.22s ease, color 0.22s ease; }
+.lang-btn[aria-pressed="true"] { background: #1b1700; color: #ffffff; }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .pop { opacity: 1; transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.bottom-5{bottom:1.25rem}.bottom-6{bottom:1.5rem}.bottom-\[14px\]{bottom:14px}.left-0{left:0}.left-1\/2{left:50%}.right-5{right:1.25rem}.right-6{right:1.5rem}.right-8{right:2rem}.right-\[26px\]{right:26px}.top-0{top:0}.top-8{top:2rem}.z-0{z-index:0}.z-10{z-index:10}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[5\]{z-index:5}.z-\[90\]{z-index:90}.col-span-12{grid-column:span 12/span 12}.col-span-6{grid-column:span 6/span 6}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-6{margin-top:-1.5rem}.mb-11{margin-bottom:2.75rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-\[0\.18em\]{margin-top:.18em}.mt-\[22px\]{margin-top:22px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[0\.8\/1\]{aspect-ratio:.8/1}.aspect-\[1\.2\/1\]{aspect-ratio:1.2/1}.aspect-\[1\.79\/1\]{aspect-ratio:1.79/1}.size-1\.5{width:.375rem;height:.375rem}.size-12{width:3rem;height:3rem}.size-14{width:3.5rem;height:3.5rem}.size-\[45px\]{width:45px;height:45px}.size-full{width:100%;height:100%}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-\[171px\]{height:171px}.h-\[380px\]{height:380px}.h-\[45px\]{height:45px}.h-\[49px\]{height:49px}.h-\[calc\(min\(100vw-50px\2c 100vh\)\+24px\)\]{height:calc(min(100vw - 50px,100vh) + 24px)}.h-auto{height:auto}.h-full{height:100%}.min-h-\[3\.15em\]{min-height:3.15em}.w-\[50px\]{width:50px}.w-\[calc\(50\%-6px\)\]{width:calc(50% - 6px)}.w-\[min\(730px\2c calc\(100vw-40px\)\)\]{width:min(730px,calc(100vw - 40px))}.w-full{width:100%}.w-px{width:1px}.\!max-w-none{max-width:none!important}.max-w-\[1440px\]{max-width:1440px}.max-w-\[403px\]{max-width:403px}.max-w-\[467px\]{max-width:467px}.max-w-\[552px\]{max-width:552px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.translate-y-4{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-start{scroll-snap-align:start}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-6{gap:1.5rem}.gap-\[30px\]{gap:30px}.gap-\[5px\]{gap:5px}.gap-x-\[var\(--gutter\)\]{-moz-column-gap:var(--gutter);column-gap:var(--gutter)}.gap-y-10{row-gap:2.5rem}.gap-y-14{row-gap:3.5rem}.gap-y-8{row-gap:2rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded-\[100px\]{border-radius:100px}.rounded-\[20px\]{border-radius:20px}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.rounded-t-\[24px\]{border-top-left-radius:24px;border-top-right-radius:24px}.border{border-width:1px}.border-b-2{border-bottom-width:2px}.border-ink{--tw-border-opacity:1;border-color:rgb(18 18 18/var(--tw-border-opacity,1))}.border-line{border-color:hsla(0,0%,7%,.12)}.bg-canvas{--tw-bg-opacity:1;background-color:rgb(248 247 243/var(--tw-bg-opacity,1))}.bg-chip{background-color:hsla(0,0%,7%,.05)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(18 18 18/var(--tw-bg-opacity,1))}.bg-ink2{--tw-bg-opacity:1;background-color:rgb(27 23 0/var(--tw-bg-opacity,1))}.bg-lavender{--tw-bg-opacity:1;background-color:rgb(204 215 255/var(--tw-bg-opacity,1))}.bg-line{background-color:hsla(0,0%,7%,.12)}.bg-magenta{--tw-bg-opacity:1;background-color:rgb(255 72 164/var(--tw-bg-opacity,1))}.bg-night{--tw-bg-opacity:1;background-color:rgb(14 14 12/var(--tw-bg-opacity,1))}.bg-stone{--tw-bg-opacity:1;background-color:rgb(239 237 230/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-5{padding:1.25rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.p-\[var\(--margin\)\]{padding:var(--margin)}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[18px\]{padding-left:18px;padding-right:18px}.px-\[22px\]{padding-left:22px;padding-right:22px}.px-\[var\(--margin\)\]{padding-left:var(--margin);padding-right:var(--margin)}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-\[9px\]{padding-top:9px;padding-bottom:9px}.py-\[var\(--section-y\)\]{padding-top:var(--section-y);padding-bottom:var(--section-y)}.pb-1\.5{padding-bottom:.375rem}.pb-10{padding-bottom:2.5rem}.pb-\[clamp\(24px\2c 6\.5vw\2c 110px\)\]{padding-bottom:clamp(24px,6.5vw,110px)}.pb-\[var\(--section-y\)\]{padding-bottom:var(--section-y)}.pl-2{padding-left:.5rem}.pr-1\.5{padding-right:.375rem}.pr-\[72px\]{padding-right:72px}.pt-0\.5{padding-top:.125rem}.pt-20{padding-top:5rem}.pt-8{padding-top:2rem}.pt-\[10px\]{padding-top:10px}.pt-\[clamp\(24px\2c 6\.9vw\2c 115px\)\]{padding-top:clamp(24px,6.9vw,115px)}.pt-\[var\(--section-y\)\]{padding-top:var(--section-y)}.font-mono{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13px\]{font-size:13px}.text-\[17px\]{font-size:17px}.text-\[44px\]{font-size:44px}.text-\[clamp\(18px\2c 1\.6vw\2c 23\.04px\)\]{font-size:clamp(18px,1.6vw,23.04px)}.text-\[clamp\(20px\2c 1\.8vw\2c 25\.92px\)\]{font-size:clamp(20px,1.8vw,25.92px)}.text-\[clamp\(20px\2c 1\.9vw\2c 27\.36px\)\]{font-size:clamp(20px,1.9vw,27.36px)}.text-\[clamp\(20px\2c 4\.3vw\2c 62px\)\]{font-size:clamp(20px,4.3vw,62px)}.text-\[clamp\(24px\2c 2\.4vw\2c 34\.56px\)\]{font-size:clamp(24px,2.4vw,34.56px)}.text-\[clamp\(28px\2c 3\.333vw\2c 48px\)\]{font-size:clamp(28px,3.333vw,48px)}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.\!leading-\[1\.05\]{line-height:1.05!important}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.22\]{line-height:1.22}.leading-\[1\.55\]{line-height:1.55}.leading-\[1\.5\]{line-height:1.5}.leading-none{line-height:1}.tracking-\[-0\.005em\]{letter-spacing:-.005em}.tracking-\[-0\.015em\]{letter-spacing:-.015em}.tracking-\[-0\.025em\]{letter-spacing:-.025em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.1em\]{letter-spacing:.1em}.text-\[rgba\(27\2c 23\2c 0\2c 0\.55\)\]{color:rgba(27,23,0,.55)}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-canvas{--tw-text-opacity:1;color:rgb(248 247 243/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(18 18 18/var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity:1;color:rgb(27 23 0/var(--tw-text-opacity,1))}.text-magenta{--tw-text-opacity:1;color:rgb(255 72 164/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(90 90 88/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/30{color:hsla(0,0%,100%,.3)}.text-white\/45{color:hsla(0,0%,100%,.45)}.text-white\/55{color:hsla(0,0%,100%,.55)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-\[0_-40px_80px_-30px_rgba\(0\2c 0\2c 0\2c 0\.18\)\]{--tw-shadow:0 -40px 80px -30px rgba(0,0,0,.18);--tw-shadow-colored:0 -40px 80px -30px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_8px_rgba\(0\2c 0\2c 0\2c 0\.10\)\2c 0_8px_40px_rgba\(0\2c 0\2c 0\2c 0\.26\)\]{--tw-shadow:0 2px 8px rgba(0,0,0,.1),0 8px 40px rgba(0,0,0,.26);--tw-shadow-colored:0 2px 8px var(--tw-shadow-color),0 8px 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_8px_32px_rgba\(0\2c 0\2c 0\2c 0\.18\)\]{--tw-shadow:0 8px 32px rgba(0,0,0,.18);--tw-shadow-colored:0 8px 32px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background\2c color\2c transform\]{transition-property:background,color,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background\2c color\]{transition-property:background,color;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background\]{transition-property:background;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[opacity\2c transform\]{transition-property:opacity,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-transform{transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-\[220ms\]{transition-duration:.22s}.duration-\[400ms\]{transition-duration:.4s}.ease-\[cubic-bezier\(0\.22\2c 1\2c 0\.36\2c 1\)\]{transition-timing-function:cubic-bezier(.22,1,.36,1)}.ease-\[cubic-bezier\(0\.65\2c 0\2c 0\.35\2c 1\)\]{transition-timing-function:cubic-bezier(.65,0,.35,1)}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-\[var\(--card\)\]:hover{background-color:var(--card)}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(18 18 18/var(--tw-bg-opacity,1))}.hover\:text-muted:hover{--tw-text-opacity:1;color:rgb(90 90 88/var(--tw-text-opacity,1))}.hover\:text-white\/55:hover{color:hsla(0,0%,100%,.55)}.group:hover .group-hover\:-translate-y-0\.5{--tw-translate-y:-0.125rem}.group:hover .group-hover\:-translate-y-0\.5,.group:hover .group-hover\:translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem}.group:hover .group-hover\:opacity-0{opacity:0}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:768px){.md\:bottom-7{bottom:1.75rem}.md\:right-10{right:2.5rem}.md\:right-7{right:1.75rem}.md\:top-10{top:2.5rem}.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-6{grid-column:span 6/span 6}.md\:col-start-7{grid-column-start:7}.md\:col-start-8{grid-column-start:8}.md\:row-span-2{grid-row:span 2/span 2}.md\:mb-\[85px\]{margin-bottom:85px}.md\:ml-\[20\.7\%\]{margin-left:20.7%}.md\:mt-8{margin-top:2rem}.md\:mt-\[100px\]{margin-top:100px}.md\:mt-\[34px\]{margin-top:34px}.md\:mt-\[72px\]{margin-top:72px}.md\:mt-\[86px\]{margin-top:86px}.md\:block{display:block}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:size-\[100px\]{width:100px;height:100px}.md\:h-\[274px\]{height:274px}.md\:w-\[68\.15\%\]{width:68.15%}.md\:w-\[calc\(\(100\%-48px\)\/4\)\]{width:calc(25% - 12px)}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-nowrap{flex-wrap:nowrap}.md\:gap-4{gap:1rem}.md\:gap-x-\[11\.9\%\]{-moz-column-gap:11.9%;column-gap:11.9%}.md\:gap-y-24{row-gap:6rem}.md\:p-12{padding:3rem}.md\:p-7{padding:1.75rem}.md\:p-\[43\.2px\]{padding:43.2px}.md\:pt-28{padding-top:7rem}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}</style>
+</head>
+<body class="font-sans">
+<a href="#content" class="skip inline-flex h-[45px] items-center rounded-full bg-ink px-[18px] text-sm font-medium text-canvas">Skip to content</a>
+<main id="top" class="relative z-10">
+  <h1 class="sr-only">Tondo — independent brand, type and motion studio</h1>
+  <div class="relative z-10">
+    <section class="sticky top-0 z-0 h-[calc(min(100vw-50px,100vh)+24px)] bg-magenta text-black">
+      <div class="flex h-full flex-col">
+        <div class="px-[10px] pt-[10px]">
+          <div class="mark-in">
+<svg viewBox="0 0 1420 250" fill="currentColor" role="img" aria-label="Tondo" class="block h-auto w-full">
+  <path d="M0 0h250v80H165v170H85V80H0z"/>
+  <path d="M0 80h85a85 85 0 0 1-85 85z"/>
+  <path fill-rule="evenodd" d="M405 0a125 125 0 1 1 0 250a125 125 0 1 1 0-250zM370 90v70h70V90z"/>
+  <path d="M560 0h80v250h-80zM730 0h80v250h-80zM640 0l90 170v80L640 80z"/>
+  <path fill-rule="evenodd" d="M840 0h125a125 125 0 0 1 0 250H840zM920 70v110h35a55 55 0 0 0 0-110z"/>
+  <path fill-rule="evenodd" d="M1120 0h190v30h30v30h30v190h-250zM1245 65a60 60 0 1 1 0 120a60 60 0 1 1 0-120z"/>
+  <path fill-rule="evenodd" d="M1398 4a18 18 0 1 1 0 36a18 18 0 1 1 0-36zM1398 10a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"/>
+  <path d="M1394 18h8v8h-8z"/>
+</svg>
+          </div>
+          <p class="mark-in mark-in-2 mt-[0.18em] text-[clamp(20px,4.3vw,62px)] font-semibold uppercase leading-none tracking-[-0.02em]">Studio + Fieldwork</p>
+        </div>
+        <div class="flex-1"></div>
+      </div>
+    </section>
+    <div id="content" class="relative z-10 -mt-6 rounded-t-[24px] bg-canvas shadow-[0_-40px_80px_-30px_rgba(0,0,0,0.18)]">
+      <section class="py-[var(--section-y)]">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)] grid grid-cols-12 gap-x-[var(--gutter)] gap-y-10">
+          <h2 class="display col-span-12 md:col-span-6"><span class="block">A stubborn</span><span class="block text-muted">Practice.</span></h2>
+          <div class="col-span-12 md:col-start-8 md:col-span-5">
+            <p class="text-[17px] leading-[1.5] tracking-[-0.005em] md:text-lg">Tondo is a studio and a shared workbench. We help cultural brands find a shape of their own, using the same sketch-first methods our members trust every day.</p>
+            <a href="#" class="group inline-flex items-center gap-3 border-b-2 border-ink pb-1.5 pt-0.5 text-[clamp(20px,1.8vw,25.92px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink mt-8 md:mt-[34px]">Read our working notes<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="text-magenta transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="pb-[var(--section-y)]">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)] grid grid-cols-12 items-center gap-x-[var(--gutter)] gap-y-10">
+          <div class="col-span-12 aspect-[0.8/1] overflow-hidden rounded-[24px] bg-stone md:col-span-5"><img src="https://picsum.photos/id/1027/1084/1355" alt="Portrait of Margit Olander" class="size-full object-cover"></div>
+          <div class="col-span-12 md:col-start-7 md:col-span-5">
+            <span class="inline-flex items-center gap-2 rounded-[100px] bg-chip px-3 py-[9px] font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink"><span class="size-1.5 rounded-full bg-magenta"></span>Our founder</span>
+            <h2 class="display mt-6 md:mt-8"><span class="block">Margit</span><span class="block">Olander.</span></h2>
+            <p class="mt-6 max-w-[552px] text-[17px] leading-[1.5] tracking-[-0.005em] md:mt-8 md:text-lg">A Budapest-born art director, type designer and teacher who uses drawing, systems thinking and twenty years of print work to help teams see their brand plainly and make bolder calls.</p>
+            <a href="#" class="group inline-flex items-center gap-3 border-b-2 border-ink pb-1.5 pt-0.5 text-[clamp(20px,1.8vw,25.92px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink mt-8">Read her story<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="text-magenta transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="bg-lavender py-[var(--section-y)] text-ink2">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)] flex flex-col gap-3 md:gap-4">
+          <div class="mb-11 flex flex-wrap items-end justify-between gap-6 md:mb-[85px]">
+            <h2 class="display"><span class="block">Made by</span><span class="block">the truly</span><span class="block text-magenta">Curious.</span></h2>
+            <a href="#" class="group inline-flex items-center gap-3 border-b-2 border-ink pb-1.5 pt-0.5 text-[clamp(20px,1.8vw,25.92px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink ">Meet the members<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="text-magenta transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+          <div class="flex flex-wrap gap-3 md:flex-nowrap md:gap-4">
+          <a href="#" style="--card:#f0daff" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23f0daff%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M28%2072V28l22%2022%2022-22v44H60V50L50%2060%2040%2050v22z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%23f0daff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M28%2072V28l22%2022%2022-22v44H60V50L50%2060%2040%2050v22z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Maren</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Brand Strategy</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ff48a4" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%232b2b2b%22%20fill-rule%3D%22evenodd%22%20d%3D%22M34%2028h32v10H56v24h10v10H34V62h10V38H34z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%232b2b2b%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M34%2028h32v10H56v24h10v10H34V62h10V38H34z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Idris</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Motion Design</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#9e8a0f" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%239e8a0f%22%2F%3E%3Cpath%20fill%3D%22%23f0daff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M50%2028a22%2022%200%201%201%200%2044a22%2022%200%201%201%200-44zM50%2041a9%209%200%201%200%200%2018a9%209%200%201%200%200-18z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23f0daff%22%2F%3E%3Cpath%20fill%3D%22%239e8a0f%22%20fill-rule%3D%22evenodd%22%20d%3D%22M50%2028a22%2022%200%201%201%200%2044a22%2022%200%201%201%200-44zM50%2041a9%209%200%201%200%200%2018a9%209%200%201%200%200-18z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Oona</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Type & Lettering</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ccd7ff" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20fill-rule%3D%22evenodd%22%20d%3D%22M26%2028h48v14H57v30H43V42H26z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M26%2028h48v14H57v30H43V42H26z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Teo</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Creative Code</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          </div>
+          <div class="flex flex-wrap gap-3 md:flex-nowrap md:gap-4">
+          <a href="#" style="--card:#cdff4e" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%232b2b2b%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h40v12H42v6h28v26H30V60h28v-6H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%232b2b2b%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h40v12H42v6h28v26H30V60h28v-6H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Saskia</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Illustration</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ff5a25" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h22a14%2014%200%200%201%200%2028h-2l16%2016H54L40%2058v14h-8z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h22a14%2014%200%200%201%200%2028h-2l16%2016H54L40%2058v14h-8z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Ravi</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">3D & Spatial</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ff48a4" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h12v32h24v12H32zM62%2030a6%206%200%201%201%200%2012a6%206%200%201%201%200-12z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h12v32h24v12H32zM62%2030a6%206%200%201%201%200%2012a6%206%200%201%201%200-12z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Lumi</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Photography</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ff5a25" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h20a11%2011%200%200%201%200%2022a11%2011%200%200%201%200%2022H32zM44%2037v4h6a2%202%200%200%200%200-4zM44%2059v4h6a2%202%200%200%200%200-4z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h20a11%2011%200%200%201%200%2022a11%2011%200%200%201%200%2022H32zM44%2037v4h6a2%202%200%200%200%200-4zM44%2059v4h6a2%202%200%200%200%200-4z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Benedikt</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Product Design</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          </div>
+          <div class="flex flex-wrap gap-3 md:flex-nowrap md:gap-4">
+          <a href="#" style="--card:#ccd7ff" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%232b2b2b%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h12v18l16-18h14L54%2050l18%2022H58L42%2054v18H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%232b2b2b%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h12v18l16-18h14L54%2050l18%2022H58L42%2054v18H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Kaia</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Sound Design</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#9e8a0f" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%239e8a0f%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2072V28h12l16%2024V28h12v44H58L42%2048v24z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%239e8a0f%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2072V28h12l16%2024V28h12v44H58L42%2048v24z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Nils</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Editorial Design</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#cdff4e" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h20a13%2013%200%200%201%200%2026h-8v18H32zM44%2037v8h6a4%204%200%200%200%200-8z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h20a13%2013%200%200%201%200%2026h-8v18H32zM44%2037v8h6a4%204%200%200%200%200-8z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Priya</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Research & Naming</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#f0daff" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23f0daff%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20fill-rule%3D%22evenodd%22%20d%3D%22M56%2028h12v28a16%2016%200%200%201-32%200v-4h12v4a4%204%200%200%200%208%200z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23f0daff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M56%2028h12v28a16%2016%200%200%201-32%200v-4h12v4a4%204%200%200%200%208%200z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Joaquin</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Art Direction</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          </div>
+          <div class="flex flex-wrap gap-3 md:flex-nowrap md:gap-4">
+          <a href="#" style="--card:#f0daff" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23f0daff%22%2F%3E%3Cpath%20fill%3D%22%239e8a0f%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h12v16h16V28h12v44H58V56H42v16H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%239e8a0f%22%2F%3E%3Cpath%20fill%3D%22%23f0daff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M30%2028h12v16h16V28h12v44H58V56H42v16H30z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Hedda</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Packaging</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#cdff4e" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h36v12H44v8h18v12H44v12H32z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20fill-rule%3D%22evenodd%22%20d%3D%22M32%2028h36v12H44v8h18v12H44v12H32z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Femi</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Engineering</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <a href="#" style="--card:#ff48a4" class="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">
+            <span class="relative size-14 rounded-[100px] md:size-[100px]"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M26%2028h12l6%2024%206-16%206%2016%206-24h12L64%2072H54l-4-12-4%2012H36z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full transition-opacity duration-300 group-hover:opacity-0"><img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M26%2028h12l6%2024%206-16%206%2016%206-24h12L64%2072H54l-4-12-4%2012H36z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+            <span><span class="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">Wren</span><span class="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">Studio Operations</span></span>
+            <span class="card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          </a>
+          <span aria-hidden="true" class="hidden md:block md:w-[calc((100%-48px)/4)]"></span>
+          </div>
+        </div>
+      </section>
+      <section class="pb-[clamp(24px,6.5vw,110px)] pt-[var(--section-y)]">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)] flex flex-col">
+          <h2 class="display"><span class="block">Where we</span><span class="block text-muted">spend our hours.</span></h2>
+          <div class="mt-14 grid grid-cols-1 gap-6 md:mt-[86px] md:grid-cols-2">
+            <article class="rounded-[24px] border border-line bg-white p-7 md:p-[43.2px]"><span class="inline-flex items-center gap-2 rounded-[100px] bg-chip px-3 py-[9px] font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink"><span class="size-1.5 rounded-full bg-magenta"></span>Identity</span><h3 class="mt-6 text-[clamp(24px,2.4vw,34.56px)] font-medium leading-[1.1] tracking-[-0.025em] md:mt-8">Identity &amp; Type Lab</h3><p class="mt-5 max-w-[467px] text-base leading-[1.55] text-muted">Brand systems · Custom lettering · Naming workshops · Guidelines</p></article>
+            <article class="rounded-[24px] border border-line bg-white p-7 md:p-[43.2px]"><span class="inline-flex items-center gap-2 rounded-[100px] bg-chip px-3 py-[9px] font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink"><span class="size-1.5 rounded-full bg-magenta"></span>Motion</span><h3 class="mt-6 text-[clamp(24px,2.4vw,34.56px)] font-medium leading-[1.1] tracking-[-0.025em] md:mt-8">Motion &amp; Screen Lab</h3><p class="mt-5 max-w-[467px] text-base leading-[1.55] text-muted">Title sequences · Product films · Interface motion · Sound logos · Editing</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="pb-[var(--section-y)] pt-[clamp(24px,6.9vw,115px)]">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)] flex flex-col">
+          <header class="flex flex-wrap items-end justify-between gap-6">
+            <h2 class="display"><span class="block">Recent</span><span class="block text-muted">Work.</span></h2>
+            <a href="#" class="group inline-flex items-center gap-3 border-b-2 border-ink pb-1.5 pt-0.5 text-[clamp(20px,1.8vw,25.92px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink ">Full archive<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="text-magenta transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </header>
+          <div class="mt-12 grid grid-cols-1 gap-y-14 md:mt-[72px] md:grid-cols-2 md:gap-x-[11.9%] md:gap-y-24">
+          <a href="#" class="group block md:col-span-2 md:w-[68.15%]">
+            <div class="relative overflow-hidden rounded-[20px] aspect-[1.79/1]" style="background-color:#ff5a25">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20179%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22179%22%20height%3D%22100%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20d%3D%22M10%2010h36v36H10z%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20d%3D%22M10%2046L46%2010v36z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20179%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22179%22%20height%3D%22100%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20d%3D%22M10%2010h36v36H10z%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20d%3D%22M10%2046L46%2010v36z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </div>
+            <span class="mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted">Culture</span>
+            <h3 class="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">Saltmarsh Gallery</h3>
+          </a>
+          <a href="#" class="group block md:row-span-2">
+            <div class="relative overflow-hidden rounded-[20px] aspect-[0.8/1]" style="background-color:#cdff4e">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2280%22%20height%3D%22100%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff5a25%22%20d%3D%22M10%2090V64h40v26zM18%2064V48h24v16zM30%2030a8%208%200%201%201%200%2016a8%208%200%201%201%200-16z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%2280%22%20height%3D%22100%22%20fill%3D%22%23ff5a25%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20d%3D%22M10%2090V64h40v26zM18%2064V48h24v16zM30%2030a8%208%200%201%201%200%2016a8%208%200%201%201%200-16z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </div>
+            <span class="mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted">Transport</span>
+            <h3 class="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">Northbound Ferries</h3>
+          </a>
+          <a href="#" class="group block ">
+            <div class="relative overflow-hidden rounded-[20px] aspect-[1.2/1]" style="background-color:#ff48a4">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23ff48a4%22%2F%3E%3Cpath%20fill%3D%22%23cdff4e%22%20d%3D%22M60%2026h34v34H82V38H60zM60%2066h12v12H60z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23cdff4e%22%2F%3E%3Cpath%20fill%3D%22%23ff48a4%22%20d%3D%22M60%2026h34v34H82V38H60zM60%2066h12v12H60z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </div>
+            <span class="mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted">Audio</span>
+            <h3 class="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">Lowtide FM</h3>
+          </a>
+          <a href="#" class="group block ">
+            <div class="relative overflow-hidden rounded-[20px] aspect-[1.2/1]" style="background-color:#ccd7ff">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23ccd7ff%22%2F%3E%3Cpath%20fill%3D%22%23333333%22%20d%3D%22M30%2072V52h10v20zM46%2072V40h10v32zM62%2072V28h10v44zM84%2024a6%206%200%201%201%200%2012a6%206%200%201%201%200-12z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22120%22%20height%3D%22100%22%20fill%3D%22%23333333%22%2F%3E%3Cpath%20fill%3D%22%23ccd7ff%22%20d%3D%22M30%2072V52h10v20zM46%2072V40h10v32zM62%2072V28h10v44zM84%2024a6%206%200%201%201%200%2012a6%206%200%201%201%200-12z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </div>
+            <span class="mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted">Publishing</span>
+            <h3 class="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">Paperweight Press</h3>
+          </a>
+          <a href="#" class="group block md:col-span-2 md:ml-[20.7%] md:w-[68.15%]">
+            <div class="relative overflow-hidden rounded-[20px] aspect-[1.79/1]" style="background-color:#9e8a0f">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20179%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22179%22%20height%3D%22100%22%20fill%3D%22%239e8a0f%22%2F%3E%3Cpath%20fill%3D%22%23f0daff%22%20d%3D%22M70%2030h40v10H70zM70%2072a20%2020%200%200%201%2040%200z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full">
+              <img loading="lazy" decoding="async" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20179%20100%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22179%22%20height%3D%22100%22%20fill%3D%22%23f0daff%22%2F%3E%3Cpath%20fill%3D%22%239e8a0f%22%20d%3D%22M70%2030h40v10H70zM70%2072a20%2020%200%200%201%2040%200z%22%2F%3E%3C%2Fsvg%3E" class="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span class="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </div>
+            <span class="mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted">Education</span>
+            <h3 class="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">Atlas Night School</h3>
+          </a>
+          </div>
+        </div>
+      </section>
+      <section class="overflow-hidden bg-night py-[var(--section-y)] text-white">
+        <div class="mx-auto flex max-w-[1440px] items-end justify-between gap-6 px-[var(--margin)]">
+          <h2 class="display"><span class="block">What</span><span class="block text-white/45">clients say.</span></h2>
+          <div class="flex shrink-0 gap-3">
+            <button id="q-prev" aria-label="Previous quote" class="grid size-12 place-items-center rounded-full bg-white/10 text-white/30 transition-[background,color] duration-300" disabled><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button id="q-next" aria-label="Next quote" class="grid size-12 place-items-center rounded-full bg-canvas text-ink transition-[background,color] duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div id="q-track" class="no-bar mt-14 flex snap-x gap-[30px] overflow-x-auto px-[var(--margin)] md:mt-[86px]">
+        <figure class="relative flex h-[380px] w-[min(730px,calc(100vw-40px))] shrink-0 snap-start flex-col justify-between rounded-[24px] bg-canvas p-8 text-ink md:p-12">
+          <svg viewBox="0 0 50 36" fill="currentColor" class="absolute right-8 top-8 h-9 w-[50px] text-magenta md:right-10 md:top-10"><path d="M0 36V18C0 7 6 1 18 0v8c-6 1-9 5-9 10h9v18zM28 36V18C28 7 34 1 46 0v8c-6 1-9 5-9 10h9v18z"/></svg>
+          <blockquote class="pr-[72px] text-[clamp(20px,1.9vw,27.36px)] font-medium leading-[1.22] tracking-[-0.015em]">Working with Margit and the members changed how our whole team talks about the gallery. They found a mark that feels like the building and the sea at once.</blockquote>
+          <figcaption class="pt-8"><span class="block text-base font-medium">Ottilie Brandt</span><span class="block text-sm text-muted">Director, Saltmarsh Gallery</span></figcaption>
+        </figure>
+        <figure class="relative flex h-[380px] w-[min(730px,calc(100vw-40px))] shrink-0 snap-start flex-col justify-between rounded-[24px] bg-canvas p-8 text-ink md:p-12">
+          <svg viewBox="0 0 50 36" fill="currentColor" class="absolute right-8 top-8 h-9 w-[50px] text-magenta md:right-10 md:top-10"><path d="M0 36V18C0 7 6 1 18 0v8c-6 1-9 5-9 10h9v18zM28 36V18C28 7 34 1 46 0v8c-6 1-9 5-9 10h9v18z"/></svg>
+          <blockquote class="pr-[72px] text-[clamp(20px,1.9vw,27.36px)] font-medium leading-[1.22] tracking-[-0.015em]">Tondo took a timetable-heavy brand and gave it a pulse. Every screen, ticket and hull livery now speaks with one calm, confident voice.</blockquote>
+          <figcaption class="pt-8"><span class="block text-base font-medium">Kwame Asante</span><span class="block text-sm text-muted">Head of Brand, Northbound Ferries</span></figcaption>
+        </figure>
+        <figure class="relative flex h-[380px] w-[min(730px,calc(100vw-40px))] shrink-0 snap-start flex-col justify-between rounded-[24px] bg-canvas p-8 text-ink md:p-12">
+          <svg viewBox="0 0 50 36" fill="currentColor" class="absolute right-8 top-8 h-9 w-[50px] text-magenta md:right-10 md:top-10"><path d="M0 36V18C0 7 6 1 18 0v8c-6 1-9 5-9 10h9v18zM28 36V18C28 7 34 1 46 0v8c-6 1-9 5-9 10h9v18z"/></svg>
+          <blockquote class="pr-[72px] text-[clamp(20px,1.9vw,27.36px)] font-medium leading-[1.22] tracking-[-0.015em]">They listened to hours of our shows before drawing a single line. The identity sounds like us, which is a strange thing to say about a logo.</blockquote>
+          <figcaption class="pt-8"><span class="block text-base font-medium">Mira Okafor</span><span class="block text-sm text-muted">Founder, Lowtide FM</span></figcaption>
+        </figure>
+        <figure class="relative flex h-[380px] w-[min(730px,calc(100vw-40px))] shrink-0 snap-start flex-col justify-between rounded-[24px] bg-canvas p-8 text-ink md:p-12">
+          <svg viewBox="0 0 50 36" fill="currentColor" class="absolute right-8 top-8 h-9 w-[50px] text-magenta md:right-10 md:top-10"><path d="M0 36V18C0 7 6 1 18 0v8c-6 1-9 5-9 10h9v18zM28 36V18C28 7 34 1 46 0v8c-6 1-9 5-9 10h9v18z"/></svg>
+          <blockquote class="pr-[72px] text-[clamp(20px,1.9vw,27.36px)] font-medium leading-[1.22] tracking-[-0.015em]">Patient, sharp and genuinely funny to work with. Our new covers sold out the first print run in nine days.</blockquote>
+          <figcaption class="pt-8"><span class="block text-base font-medium">Jonas Halvorsen</span><span class="block text-sm text-muted">Publisher, Paperweight Press</span></figcaption>
+        </figure>
+        <figure class="relative flex h-[380px] w-[min(730px,calc(100vw-40px))] shrink-0 snap-start flex-col justify-between rounded-[24px] bg-canvas p-8 text-ink md:p-12">
+          <svg viewBox="0 0 50 36" fill="currentColor" class="absolute right-8 top-8 h-9 w-[50px] text-magenta md:right-10 md:top-10"><path d="M0 36V18C0 7 6 1 18 0v8c-6 1-9 5-9 10h9v18zM28 36V18C28 7 34 1 46 0v8c-6 1-9 5-9 10h9v18z"/></svg>
+          <blockquote class="pr-[72px] text-[clamp(20px,1.9vw,27.36px)] font-medium leading-[1.22] tracking-[-0.015em]">The motion lab built us a title system our tutors actually enjoy using. Enrolment films finally look like the school feels.</blockquote>
+          <figcaption class="pt-8"><span class="block text-base font-medium">Celia Moreau</span><span class="block text-sm text-muted">Dean, Atlas Night School</span></figcaption>
+        </figure>
+        </div>
+      </section>
+      <section id="cta" class="py-[var(--section-y)] text-ink2" style="background-color:#e8d4c4;transition:background-color 1.2s ease">
+        <div class="mx-auto max-w-[1440px] px-[var(--margin)]">
+          <h2 class="display min-h-[3.15em] !max-w-none !leading-[1.05]"><span id="typed"></span><span class="caret"></span></h2>
+          <div class="pop mt-10 inline-block"><a href="#" class="inline-flex h-[49px] items-center rounded-full bg-ink2 px-[22px] text-sm font-medium text-canvas transition-[background,color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-ink">Start a project</a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="footer" class="fixed inset-x-0 bottom-0 z-[5]">
+  <footer class="bg-night text-white">
+    <div class="mx-auto flex max-w-[1440px] flex-col px-[var(--margin)] pb-10 pt-20 md:pt-28">
+<svg viewBox="0 0 1420 250" fill="currentColor" role="img" aria-label="Tondo" class="block h-auto w-full">
+  <path d="M0 0h250v80H165v170H85V80H0z"/>
+  <path d="M0 80h85a85 85 0 0 1-85 85z"/>
+  <path fill-rule="evenodd" d="M405 0a125 125 0 1 1 0 250a125 125 0 1 1 0-250zM370 90v70h70V90z"/>
+  <path d="M560 0h80v250h-80zM730 0h80v250h-80zM640 0l90 170v80L640 80z"/>
+  <path fill-rule="evenodd" d="M840 0h125a125 125 0 0 1 0 250H840zM920 70v110h35a55 55 0 0 0 0-110z"/>
+  <path fill-rule="evenodd" d="M1120 0h190v30h30v30h30v190h-250zM1245 65a60 60 0 1 1 0 120a60 60 0 1 1 0-120z"/>
+  <path fill-rule="evenodd" d="M1398 4a18 18 0 1 1 0 36a18 18 0 1 1 0-36zM1398 10a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"/>
+  <path d="M1394 18h8v8h-8z"/>
+</svg>
+      <p class="mt-[0.18em] text-[clamp(20px,4.3vw,62px)] font-semibold uppercase leading-none tracking-[-0.02em]">Studio + Fieldwork</p>
+      <div class="mt-14 grid grid-cols-12 gap-x-[var(--gutter)] gap-y-8 md:mt-[100px]">
+        <p class="col-span-12 max-w-[403px] text-base leading-[1.55] text-white/55 md:col-span-5">An independent brand, type and motion studio for teams ready to make the less timid version of the work. Run calmly, by senior makers.</p>
+        <div class="col-span-6 md:col-span-2 md:col-start-7"><span class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-white/45">Studio</span><ul class="mt-4 flex flex-col gap-[5px]"><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Work</a></li><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Approach</a></li><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Members</a></li><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Start a project</a></li></ul></div>
+        <div class="col-span-6 md:col-span-2"><span class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-white/45">Social</span><ul class="mt-4 flex flex-col gap-[5px]"><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Instagram</a></li><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Are.na</a></li></ul></div>
+        <div class="col-span-6 md:col-span-2"><span class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-white/45">Legal</span><ul class="mt-4 flex flex-col gap-[5px]"><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Privacy policy</a></li><li><a href="#" class="text-[13px] font-medium uppercase tracking-[0.04em] text-white transition-colors duration-150 hover:text-white/55">Accessibility</a></li></ul></div>
+      </div>
+      <p class="mt-14 font-mono text-xs font-medium uppercase tracking-[0.1em] text-white/45 md:mt-[100px]">© 2026 Tondo Studio. An independent collective of designers, animators and writers.</p>
+    </div>
+  </footer>
+</div>
+<header class="fixed bottom-6 left-1/2 z-[100] -translate-x-1/2">
+  <div class="flex items-center gap-1 rounded-full bg-white py-1.5 pl-2 pr-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.10),0_8px_40px_rgba(0,0,0,0.26)]">
+    <nav id="pill" class="relative hidden md:flex">
+      <span id="ind" class="absolute inset-y-0 left-0 rounded-full bg-ink2" style="transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),width 0.4s cubic-bezier(0.22,1,0.36,1)"></span>
+      <a href="#" class="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[220ms] ease-[cubic-bezier(0.65,0,0.35,1)] text-white">Home</a>
+      <a href="#" class="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[220ms] ease-[cubic-bezier(0.65,0,0.35,1)] text-ink2 hover:text-muted">Work</a>
+      <a href="#" class="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[220ms] ease-[cubic-bezier(0.65,0,0.35,1)] text-ink2 hover:text-muted">Approach</a>
+      <a href="#" class="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[220ms] ease-[cubic-bezier(0.65,0,0.35,1)] text-ink2 hover:text-muted">Members</a>
+      <a href="#" class="relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-[220ms] ease-[cubic-bezier(0.65,0,0.35,1)] text-ink2 hover:text-muted">Start a project</a>
+    </nav>
+    <button id="menu-open" class="px-4 py-2 text-sm font-medium text-ink2 md:hidden" aria-expanded="false">Menu</button>
+    <span class="mx-1 h-5 w-px bg-line"></span>
+    <div role="group" aria-label="Language" class="flex items-center"><button data-lang="en" class="lang-btn" aria-pressed="true">EN</button><button data-lang="zh" class="lang-btn" aria-pressed="false">中文</button></div>
+  </div>
+</header>
+<button id="to-top" aria-label="Back to top" class="pointer-events-none fixed bottom-[14px] right-[26px] z-[90] hidden size-[45px] translate-y-4 place-items-center rounded-full bg-white text-ink2 opacity-0 shadow-[0_8px_32px_rgba(0,0,0,0.18)] transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:grid"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<div id="menu" class="fixed inset-0 z-[110] hidden flex-col bg-night p-[var(--margin)] text-white md:hidden">
+  <div class="flex justify-end"><button id="menu-close" aria-label="Close menu"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <nav class="mt-10 flex flex-col gap-2">
+    <a href="#" class="text-[44px] font-medium leading-[1.1] tracking-[-0.035em]">Home</a>
+    <a href="#" class="text-[44px] font-medium leading-[1.1] tracking-[-0.035em]">Work</a>
+    <a href="#" class="text-[44px] font-medium leading-[1.1] tracking-[-0.035em]">Approach</a>
+    <a href="#" class="text-[44px] font-medium leading-[1.1] tracking-[-0.035em]">Members</a>
+    <a href="#" class="text-[44px] font-medium leading-[1.1] tracking-[-0.035em]">Start a project</a>
+  </nav>
+</div>
+<script>
+(function () {
+  // footer reveal: main gets a bottom margin equal to the fixed footer's height
+  var main = document.getElementById("top"), foot = document.getElementById("footer"), toTop = document.getElementById("to-top");
+  var fh = 0;
+  function sizeFooter() { fh = foot.offsetHeight; main.style.marginBottom = fh + "px"; onScroll(); }
+  function onScroll() {
+    var show = window.scrollY > document.documentElement.scrollHeight - window.innerHeight - fh;
+    ["pointer-events-none", "translate-y-4", "opacity-0"].forEach(function (c) { toTop.classList.toggle(c, !show); });
+  }
+  if (window.ResizeObserver) new ResizeObserver(sizeFooter).observe(foot);
+  sizeFooter();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // pill nav sliding indicator
+  var pill = document.getElementById("pill"), ind = document.getElementById("ind");
+  var links = Array.prototype.slice.call(pill.querySelectorAll("a")), active = 0;
+  function place() { var a = links[active]; ind.style.width = a.offsetWidth + "px"; ind.style.transform = "translateX(" + a.offsetLeft + "px)"; }
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); active = i;
+      links.forEach(function (b, j) { b.classList.toggle("text-white", j === i); b.classList.toggle("text-ink2", j !== i); b.classList.toggle("hover:text-muted", j !== i); });
+      place();
+    });
+  });
+  window.addEventListener("resize", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  place();
+
+  // mobile menu
+  var menu = document.getElementById("menu"), openBtn = document.getElementById("menu-open");
+  function setMenu(open) { menu.classList.toggle("hidden", !open); menu.classList.toggle("flex", open); menu.classList.toggle("menu-in", open); openBtn.setAttribute("aria-expanded", String(open)); }
+  openBtn.addEventListener("click", function () { setMenu(true); });
+  document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
+  menu.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+
+  // quotes carousel (scrollLeft, no transforms)
+  var track = document.getElementById("q-track"), prev = document.getElementById("q-prev"), next = document.getElementById("q-next");
+  function style(b, on) { b.disabled = !on; b.classList.toggle("bg-canvas", on); b.classList.toggle("text-ink", on); b.classList.toggle("bg-white/10", !on); b.classList.toggle("text-white/30", !on); }
+  function edges() { style(prev, track.scrollLeft > 2); style(next, track.scrollLeft + track.clientWidth < track.scrollWidth - 2); }
+  function go(d) { var c = track.firstElementChild; track.scrollBy({ left: d * (c.offsetWidth + 30), behavior: "smooth" }); }
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  track.addEventListener("scroll", edges, { passive: true });
+  edges();
+
+  // scroll reveal (.pop)
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "-80px" });
+  document.querySelectorAll(".pop").forEach(function (el) { io.observe(el); });
+})();
+</script>
+<script>const I18N = { zh: {
+  "Tondo — Studio + Fieldwork": "Tondo——工作室 + 田野创作",
+  "Skip to content": "跳到正文",
+  "Tondo — independent brand, type and motion studio": "Tondo——独立品牌、字体与动态设计工作室",
+  "Studio + Fieldwork": "工作室 + 田野创作",
+  "A stubborn": "一种固执的",
+  "Practice.": "做法。",
+  "Tondo is a studio and a shared workbench. We help cultural brands find a shape of their own, using the same sketch-first methods our members trust every day.": "Tondo 是一间工作室，也是一张共用的工作台。我们帮文化品牌找到属于自己的形状，用的就是成员们每天都在用的「先画草图」的方法。",
+  "Read our working notes": "读读我们的工作笔记",
+  "Portrait of Margit Olander": "Margit Olander 的肖像",
+  "Our founder": "创始人",
+  "A Budapest-born art director, type designer and teacher who uses drawing, systems thinking and twenty years of print work to help teams see their brand plainly and make bolder calls.": "出生于布达佩斯的艺术总监、字体设计师和老师。她用手绘、系统思维和二十年的印刷经验，帮团队把自己的品牌看清楚，再做更大胆的决定。",
+  "Read her story": "读她的故事",
+  "Made by": "成就它的，",
+  "the truly": "是一群真正",
+  "Curious.": "好奇的人。",
+  "Meet the members": "认识成员",
+  "Brand Strategy": "品牌策略",
+  "Motion Design": "动态设计",
+  "Type & Lettering": "字体与手写字",
+  "Creative Code": "创意编程",
+  "Illustration": "插画",
+  "3D & Spatial": "三维与空间",
+  "Photography": "摄影",
+  "Product Design": "产品设计",
+  "Sound Design": "声音设计",
+  "Editorial Design": "编辑设计",
+  "Research & Naming": "研究与命名",
+  "Art Direction": "艺术指导",
+  "Packaging": "包装设计",
+  "Engineering": "工程开发",
+  "Studio Operations": "工作室运营",
+  "Where we": "我们把时间",
+  "spend our hours.": "花在这里。",
+  "Identity": "识别",
+  "Identity & Type Lab": "识别与字体实验室",
+  "Brand systems · Custom lettering · Naming workshops · Guidelines": "品牌系统 · 定制字体 · 命名工作坊 · 品牌规范",
+  "Motion": "动态",
+  "Motion & Screen Lab": "动态与屏幕实验室",
+  "Title sequences · Product films · Interface motion · Sound logos · Editing": "片头字幕 · 产品短片 · 界面动效 · 声音标识 · 剪辑",
+  "Recent": "近期",
+  "Work.": "作品。",
+  "Full archive": "全部作品",
+  "Culture": "文化",
+  "Transport": "交通",
+  "Audio": "音频",
+  "Publishing": "出版",
+  "Education": "教育",
+  "What": "客户",
+  "clients say.": "怎么说。",
+  "Previous quote": "上一条",
+  "Next quote": "下一条",
+  "Working with Margit and the members changed how our whole team talks about the gallery. They found a mark that feels like the building and the sea at once.": "和 Margit 及成员们合作之后，我们整个团队谈论美术馆的方式都变了。他们找到的标志，既像这栋建筑，也像门外的海。",
+  "Director, Saltmarsh Gallery": "Saltmarsh Gallery 馆长",
+  "Tondo took a timetable-heavy brand and gave it a pulse. Every screen, ticket and hull livery now speaks with one calm, confident voice.": "Tondo 把一个满是时刻表的品牌做出了心跳。现在每块屏幕、每张船票、每艘船的涂装，都用同一种沉稳而自信的语气说话。",
+  "Head of Brand, Northbound Ferries": "Northbound Ferries 品牌负责人",
+  "They listened to hours of our shows before drawing a single line. The identity sounds like us, which is a strange thing to say about a logo.": "他们先听了好几个小时我们的节目，才落下第一笔。这套识别「听起来」就像我们——拿这个词形容标志有点怪，但事实如此。",
+  "Founder, Lowtide FM": "Lowtide FM 创始人",
+  "Patient, sharp and genuinely funny to work with. Our new covers sold out the first print run in nine days.": "耐心、敏锐，合作起来还真的很有趣。换上新封面后，第一版印量九天就卖完了。",
+  "Publisher, Paperweight Press": "Paperweight Press 出版人",
+  "The motion lab built us a title system our tutors actually enjoy using. Enrolment films finally look like the school feels.": "动态实验室给我们做了一套片头系统，老师们是真心喜欢用。招生短片终于和学校给人的感觉一致了。",
+  "Dean, Atlas Night School": "Atlas Night School 院长",
+  "Let's make the bolder version.": "一起做更大胆的那一版。",
+  "Let's draw your next shape.": "一起画出你的下一个形状。",
+  "Let's name the next big thing.": "一起给下一件大事起名。",
+  "Let's move people, literally.": "一起让画面真的动起来。",
+  "Let's start with a sketch.": "从一张草图开始吧。",
+  "Let's build something brave.": "一起做点勇敢的事。",
+  "Start a project": "开始合作",
+  "An independent brand, type and motion studio for teams ready to make the less timid version of the work. Run calmly, by senior makers.": "一间独立的品牌、字体与动态设计工作室，服务那些愿意把作品做得不那么保守的团队。由资深创作者从容运营。",
+  "Studio": "工作室",
+  "Social": "社交",
+  "Legal": "法务",
+  "Work": "作品",
+  "Approach": "方法",
+  "Members": "成员",
+  "Privacy policy": "隐私政策",
+  "Accessibility": "无障碍",
+  "© 2026 Tondo Studio. An independent collective of designers, animators and writers.": "© 2026 Tondo Studio。一个由设计师、动画师和写作者组成的独立集体。",
+  "Home": "首页",
+  "Menu": "菜单",
+  "Close menu": "关闭菜单",
+  "Language": "语言",
+  "Back to top": "回到顶部"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+<script>
+(function () {
+  // typing CTA: phrases follow <html lang>, background follows the phrase
+  var P = [{"en":"Let's make the bolder version.","zh":"一起做更大胆的那一版。","bg":"#e8d4c4"},{"en":"Let's draw your next shape.","zh":"一起画出你的下一个形状。","bg":"#dccb30"},{"en":"Let's name the next big thing.","zh":"一起给下一件大事起名。","bg":"#f0daff"},{"en":"Let's move people, literally.","zh":"一起让画面真的动起来。","bg":"#ff5a25"},{"en":"Let's start with a sketch.","zh":"从一张草图开始吧。","bg":"#cdff4e"},{"en":"Let's build something brave.","zh":"一起做点勇敢的事。","bg":"#ff48a4"}];
+  var typed = document.getElementById("typed"), cta = document.getElementById("cta");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var idx = 0, n = 0, del = false, timer = 0;
+  function phrase() { return Array.from(document.documentElement.lang === "zh-CN" ? P[idx].zh : P[idx].en); }
+  function tick() {
+    var p = phrase();
+    if (!del) {
+      n++; typed.textContent = p.slice(0, n).join("");
+      if (n >= p.length) { del = true; timer = setTimeout(tick, 1600); return; }
+      timer = setTimeout(tick, 70);
+    } else {
+      n--; typed.textContent = p.slice(0, n).join("");
+      if (n <= 0) { del = false; idx = (idx + 1) % P.length; cta.style.backgroundColor = P[idx].bg; }
+      timer = setTimeout(tick, n <= 0 ? 300 : 35);
+    }
+  }
+  function start() {
+    clearTimeout(timer); idx = 0; n = 0; del = false; cta.style.backgroundColor = P[0].bg;
+    if (reduce) { typed.textContent = phrase().join(""); return; }
+    typed.textContent = ""; timer = setTimeout(tick, 400);
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(start, 0); }); });
+  start();
+})();
+</script>
+</body>
+</html>

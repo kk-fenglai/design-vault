@@ -2001,5 +2001,38 @@
       "16 个客户 logo → 虚构字标;视频去掉;放射纹 CSS"
     ],
     "notes": "按序号 100(65/65),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F9",
+    "source": "minimal.gallery",
+    "url": "https://drasa.uk/",
+    "domain": "drasa.uk",
+    "dir": "template-inbox/drasa.uk-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Tondo · Magenta Geometric-Wordmark Studio & Collective Site",
+    "titleZh": "Tondo · 品红几何字标设计工作室与创意集体官网",
+    "taste": {
+      "total": 84,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "品红首屏几何字标 + 浅紫 / 米白色块段 + 彩色头像网格 + 橙色作品卡;studio,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "几何字标 → 自绘 TONDO SVG;成员头像 / 字母图标 → 15 个自绘几何字母 SVG;作品缩略图 → 色块 + 几何",
+      "Geist / Geist Mono 原样;中文 Noto Sans SC",
+      "创始人照 → Picsum;奖项徽章去掉"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
