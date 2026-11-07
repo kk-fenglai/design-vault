@@ -2069,5 +2069,40 @@
       "客户 logo → 17 个虚构字标"
     ],
     "notes": "按序号 100(78/78),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F10",
+    "source": "httpster",
+    "url": "https://sometimesalways.com.au/",
+    "domain": "sometimesalways.com.au",
+    "dir": "template-inbox/sometimesalways.com.au-20261107",
+    "scope": "site",
+    "category": "电商",
+    "title": "Now & Often · Retro Poster Wine Shop",
+    "titleZh": "Now & Often · 复古海报风葡萄酒网店",
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "橙红 + 奶黄 + 绿色复古海报风酒铺,爆炸贴标签 + 商品网格;酒瓶照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "商品网格实测 4×9(初筛估 4×4)"
+    ],
+    "substitutions": [
+      "Founders Grotesk → Schibsted Grotesk;Sunset Serial → Young Serif;手写海报字 → Bowlby One + 描边 + 叠影,草书 Leckerli One;中文 Noto Sans SC",
+      "酒瓶 → 自绘 SVG(4 瓶形 × 6 标签 × 不同色);灯芯绒沙发 → 纯 CSS;爆炸贴自绘 20 角星",
+      "Black Friday 文案 → 虚构品牌春季发布 + 任选六瓶 75 折;36 个酒名自写"
+    ],
+    "notes": "按序号 100(69/69),i18n 全过,tsc --strict 通过"
   }
 ]

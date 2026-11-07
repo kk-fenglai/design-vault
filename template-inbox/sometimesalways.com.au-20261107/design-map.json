@@ -1,0 +1,78 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Now & Often · Retro Poster Wine Shop",
+    "scope": "site",
+    "category": "电商",
+    "tags": ["Cream & tomato red", "Retro poster lettering", "Starburst stickers", "Drawn bottles", "Edge-to-edge ruled grid", "Bilingual EN/ZH"],
+    "language": "en"
+  },
+  "tokens": {
+    "colors": { "background": "#ffecbd", "hero": "#ff3409", "promo": "#f8a500", "honey": "#eba900", "honeyHover": "#d29700", "sofa": "#f37121", "chat": "#eb6e15", "text": "#000000", "textSoft": "#1a1a1a", "navHighlight": "#e63946", "panel": "#fcecc2", "paleGreen": "#cce499", "backdrop": "rgba(89,97,29,0.5)", "woodTint": "#b4581f", "table": "#f2d21b", "lettering": ["#f8a500", "#fff3dc", "#1f9d45", "#9b5de5"] },
+    "fonts": {
+      "sans": { "original": "Founders Grotesk (commercial)", "replacement": "Schibsted Grotesk 400/500", "reason": "closest Google grotesk with the same 1920s-style proportions" },
+      "serif": { "original": "Sunset Serial Light (commercial)", "replacement": "Young Serif 400", "reason": "soft retro serif for the promo bar and copyright line" },
+      "display": { "original": "hand-lettered poster type inside images", "replacement": "Bowlby One + stacked text-shadow", "reason": "chunky rounded poster face from the requested shortlist" },
+      "script": { "original": "hand-lettered script inside images", "replacement": "Leckerli One", "reason": "thick retro script" },
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400/500", "reason": "table row 粗体展示、潮流、海报" }
+    },
+    "type": {
+      "h2": { "size": "25px", "weight": "500", "note": "big-card captions; the 52px Best Sellers heading and 60px newsletter heading are h2 too" },
+      "h3": { "size": "25px", "weight": "500", "tw": "text-[25px] font-medium uppercase leading-none" },
+      "body": { "size": "20px", "weight": "400" },
+      "button": { "size": "20px", "weight": "400" },
+      "nav": { "size": "16px", "weight": "500" },
+      "mobile": "15px body / captions / buttons"
+    },
+    "layout": { "containerMaxWidth": "1420px (footer only)", "rows": "full-bleed, 1px black rules between rows and columns", "cellPadding": "20px (12px mobile)" },
+    "radius": { "art": "20px", "cartButton": "40px", "pill": "9999px", "drawerAdd": "0px" },
+    "shadow": { "only": "chat button 0 8px 24px rgba(0,0,0,0.16)" },
+    "buttons": {
+      "primary": { "tw": "h-[62px] rounded-[40px] border border-transparent px-5 text-[20px] underline", "hover": "bg #eba900 + ink border", "count": 36 },
+      "secondary": { "tw": "h-[31px] w-[120px] bg-[#eba900] text-[15px] (square)", "where": "cart drawer suggestions", "count": 5 }
+    }
+  },
+  "patterns": [
+    "Every block is separated by 1px solid black rules; rows and columns touch edge to edge, no gutters",
+    "All art frames are 20px rounded squares; nothing else is rounded except pills and the cart/form buttons",
+    "Poster lettering = Bowlby One with a 2–3px ink stroke and a stacked 4–8px ink text-shadow; never a bold sans",
+    "Every product/category tile carries the same black 20-point starburst sticker in marigold type",
+    "Two red marquee bands (30s / 32s) frame the category and card area",
+    "UI text stays at 400/500 weight; only the display faces carry visual weight",
+    "One warm palette: cream base, tomato red, marigold / honey, sofa orange; no cool accents in UI"
+  ],
+  "principles": [
+    { "trigger": "retro poster mood", "decision": "depth only from stacked text-shadows on lettering", "reason": "print-poster look", "evidence": "only one box-shadow on the original (chat bubble)", "restraint": true },
+    { "trigger": "dense catalogue", "decision": "ruled grid with 1px black lines instead of cards", "reason": "reads like a printed price list", "evidence": "product and category columns are divided by border-right/bottom lines, cards have no background", "restraint": true },
+    { "trigger": "promotional energy", "decision": "starburst stickers and marquees carry the promo, layout stays static", "reason": "motion is limited to marquees and 0.2s image fades", "evidence": "scroll-probe: only opacity / scale(0.9) image reveals at 0.2s; no sticky header", "restraint": true },
+    { "trigger": "type hierarchy", "decision": "grotesk UI at 400/500 vs. heavy display faces", "reason": "contrast between catalogue text and posters", "evidence": "h2/h3/body all weight 400 Founders Grotesk Medium/Regular" }
+  ],
+  "sections": [
+    { "index": 0, "role": "decor", "note": "paper-grain layer covering the full page (absolute inset-0)" },
+    { "role": "nav", "height": 60, "position": "static", "links": 10, "right": "search / wishlist / cart star / EN-中文; mobile: Menu text button" },
+    { "role": "promo", "height": 42, "bg": "#f8a500", "font": "serif 18px", "motion": "fade 0.6s" },
+    { "index": 1, "role": "hero", "height": "580 (clamp to 724)", "radius": 20, "bg": "#ff3409", "content": "2 poster lines + script word + starburst + pill button" },
+    { "role": "marquee", "height": 42, "duration": "30s" },
+    { "index": 2, "role": "features", "columns": 4, "height": 446, "content": "square art (wood + table + bottle + label + sticker), h3 caption, arrows" },
+    { "index": 3, "role": "content", "columns": 2, "height": 789, "content": "corduroy sofa art + poster title + sticker, h2 caption, SHOP NOW" },
+    { "index": 4, "role": "content", "columns": 2, "height": 789 },
+    { "role": "marquee", "height": 42, "duration": "32s", "tracking": "0.08em" },
+    { "index": 5, "role": "heading", "tag": "h2", "height": 100 },
+    { "index": 6, "role": "grid", "columns": "36 items, 4 per row", "cardHeight": 651, "content": "name, struck price + price, tag pill, heart, sticker, bottle, Add to Cart" },
+    { "index": 7, "role": "newsletter", "columns": 2, "height": 720 },
+    { "index": 8, "role": "faq", "rows": 6, "rowHeight": 62, "bg": "#eba900" },
+    { "index": 9, "role": "footer", "links": 11, "legal": 4 }
+  ],
+  "motion": {
+    "entry": "promo text fade 0.6s ease-in-out; hero fade 0.4s ease-out",
+    "scrollReveal": "photos opacity 0→1 0.2s; product bottles opacity 0→1 + scale 0.9→1 0.2s",
+    "loops": "marquee 30s / 32s linear",
+    "hover": "Add to Cart fills #eba900; yellow buttons darken to #d29700; product stage tints #fcecc2",
+    "appliesTo": ["promo", "hero", "categories", "bigCards", "grid", "newsletter", "faq"]
+  },
+  "assets": [
+    { "slot": "category wood wall", "kind": "image", "url": "https://picsum.photos/id/307/640/640", "author": "Keith Misner", "source": "https://unsplash.com/photos/h0Vxgz5tyXA" },
+    { "slot": "newsletter photo", "kind": "image", "url": "https://picsum.photos/id/63/1360/1360", "author": "Justin Leibow", "source": "https://unsplash.com/photos/ZJsseAxEcqM" },
+    { "slot": "bottles, cans, stickers, sofa, logo", "kind": "drawn", "url": null }
+  ]
+}
