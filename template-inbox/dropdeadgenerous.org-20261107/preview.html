@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passalong · A Global Micro-Grant Experiment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&family=Silkscreen:wght@700&family=Jacquard+12&family=Noto+Sans+SC:wght@400;500;900&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #f1f1f2; color: #2c2c2c; -webkit-font-smoothing: antialiased; }
+  body {
+    background-color: #f1f1f2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cpath d='M80 80l4 4M84 80l-4 4' stroke='%23c4c4c8' stroke-width='1.3'/%3E%3C/svg%3E");
+  }
+  /* glitch / swapped glyphs */
+  .gl-px { font-family: "Silkscreen", "Noto Sans SC", monospace; font-weight: 700; font-size: .86em; line-height: 0; }
+  .gl-bl { font-family: "Jacquard 12", "Noto Sans SC", serif; font-size: 1.18em; line-height: 0; }
+  .gl-heavy { font-weight: 900; }
+  .gl-shift { position: relative; display: inline-block; -webkit-text-fill-color: transparent; }
+  .gl-shift::before, .gl-shift::after { content: attr(data-ch); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor; }
+  .gl-shift::before { clip-path: inset(0 0 52% 0); transform: translateX(-0.07em); }
+  .gl-shift::after { clip-path: inset(48% 0 0 0); transform: translateX(0.09em); }
+  .zh-only { display: none; }
+  html[lang="zh-CN"] .zh-only { display: inline; }
+  html[lang="zh-CN"] .en-only { display: none; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .display-zh { line-height: 1.3; }
+  /* highlighter swipe */
+  .hl { background-image: linear-gradient(transparent 0 8px, var(--hl) 8px calc(100% - 8px), transparent calc(100% - 8px) 100%); background-repeat: no-repeat; background-size: 0% 100%; padding: 0 8px; margin: 0 -2px; animation: hlSwipe 1.4s cubic-bezier(0.23, 1, 0.32, 1) both paused; }
+  .hl.in { animation-play-state: running; }
+  @keyframes hlSwipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @media (max-width: 639px) { .hl { background-image: linear-gradient(transparent 0 2.8px, var(--hl) 2.8px calc(100% - 2.8px), transparent calc(100% - 2.8px) 100%); padding: 0 3px; } }
+  /* reveal for the invite window */
+  .reveal { opacity: 0; transform: translateY(20px) scale(0.985); transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.32s cubic-bezier(0.19, 1, 0.22, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  /* marquees */
+  .marquee-team { animation: slideThird 60s linear infinite; }
+  @keyframes slideThird { to { transform: translateX(-33.3333%); } }
+  .marquee-row { display: inline-block; white-space: nowrap; animation: slideHalf 80s linear infinite; }
+  .marquee-row.rev { animation-direction: reverse; animation-duration: 95s; }
+  @keyframes slideHalf { to { transform: translateX(-50%); } }
+  .fade-edges { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+  /* nav pills */
+  .nav-btn[data-active="grants"] { background: #fcff51; }
+  .nav-btn[data-active="talks"] { background: #9887ff; }
+  .nav-btn[data-active="dispatches"] { background: #55bd74; }
+  .lang-btn { height: 30px; padding: 0 10px; border-radius: 4px; font-size: 15px; color: #2c2c2c; background: #ffffff; transition: background-color .2s ease, color .2s ease; }
+  .lang-btn[aria-pressed="true"] { background: #2c2c2c; color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .hl { background-size: 100% 100%; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-x-4{left:1rem;right:1rem}.inset-x-8{left:2rem;right:2rem}.-bottom-3{bottom:-.75rem}.-bottom-6{bottom:-1.5rem}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-3{bottom:.75rem}.bottom-8{bottom:2rem}.left-0{left:0}.left-1\/2{left:50%}.left-\[10\%\]{left:10%}.left-\[10px\]{left:10px}.left-\[19\%\]{left:19%}.left-\[20px\]{left:20px}.left-\[21\%\]{left:21%}.left-\[23\%\]{left:23%}.left-\[38\%\]{left:38%}.left-\[4\%\]{left:4%}.left-\[46\%\]{left:46%}.left-\[54\%\]{left:54%}.left-\[6\%\]{left:6%}.left-\[60\%\]{left:60%}.left-\[60px\]{left:60px}.left-\[70\%\]{left:70%}.left-\[78\%\]{left:78%}.left-\[8\%\]{left:8%}.left-\[80\%\]{left:80%}.left-\[83\%\]{left:83%}.right-10{right:2.5rem}.right-3{right:.75rem}.right-6{right:1.5rem}.right-\[-12px\]{right:-12px}.right-\[90px\]{right:90px}.top-0{top:0}.top-6{top:1.5rem}.top-\[1010px\]{top:1010px}.top-\[1075px\]{top:1075px}.top-\[1080px\]{top:1080px}.top-\[10px\]{top:10px}.top-\[1520px\]{top:1520px}.top-\[1710px\]{top:1710px}.top-\[1960px\]{top:1960px}.top-\[2050px\]{top:2050px}.top-\[2090px\]{top:2090px}.top-\[20px\]{top:20px}.top-\[2300px\]{top:2300px}.top-\[2480px\]{top:2480px}.top-\[270px\]{top:270px}.top-\[380px\]{top:380px}.top-\[440px\]{top:440px}.top-\[52\%\]{top:52%}.top-\[520px\]{top:520px}.top-\[58\%\]{top:58%}.top-\[620px\]{top:620px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.col-start-1{grid-column-start:1}.row-start-1{grid-row-start:1}.mx-\[0\.02em\]{margin-left:.02em;margin-right:.02em}.mx-\[0\.25em\]{margin-left:.25em;margin-right:.25em}.mx-auto{margin-left:auto;margin-right:auto}.-mt-\[70px\]{margin-top:-70px}.mb-3{margin-bottom:.75rem}.ml-2{margin-left:.5rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-\[110px\]{margin-top:110px}.mt-\[26px\]{margin-top:26px}.mt-\[86px\]{margin-top:86px}.mt-\[90px\]{margin-top:90px}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[0\.77\]{aspect-ratio:.77}.aspect-\[0\.83\]{aspect-ratio:.83}.aspect-\[0\.84\]{aspect-ratio:.84}.aspect-\[0\.8\]{aspect-ratio:.8}.aspect-\[1\.17\]{aspect-ratio:1.17}.aspect-\[1\.34\]{aspect-ratio:1.34}.aspect-\[1\.5\]{aspect-ratio:1.5}.aspect-\[1\.78\]{aspect-ratio:1.78}.aspect-square{aspect-ratio:1/1}.size-10{width:2.5rem;height:2.5rem}.size-5{width:1.25rem;height:1.25rem}.size-6{width:1.5rem;height:1.5rem}.size-\[128px\]{width:128px;height:128px}.size-\[164px\]{width:164px;height:164px}.size-\[184px\]{width:184px;height:184px}.\!h-6{height:1.5rem!important}.h-24{height:6rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[0\.62em\]{height:.62em}.h-\[0\.74em\]{height:.74em}.h-\[10\%\]{height:10%}.h-\[180px\]{height:180px}.h-\[2800px\]{height:2800px}.h-\[38px\]{height:38px}.h-screen{height:100vh}.min-h-\[640px\]{min-height:640px}.w-\[0\.7em\]{width:.7em}.w-\[0\.8em\]{width:.8em}.w-\[110px\]{width:110px}.w-\[124px\]{width:124px}.w-\[150px\]{width:150px}.w-\[160px\]{width:160px}.w-\[164px\]{width:164px}.w-\[178px\]{width:178px}.w-\[180px\]{width:180px}.w-\[190px\]{width:190px}.w-\[200px\]{width:200px}.w-\[230px\]{width:230px}.w-\[272px\]{width:272px}.w-\[288px\]{width:288px}.w-\[320px\]{width:320px}.w-\[410px\]{width:410px}.w-\[470px\]{width:470px}.w-\[80px\]{width:80px}.w-\[92px\]{width:92px}.w-\[96px\]{width:96px}.w-\[calc\(100\%-20px\)\]{width:calc(100% - 20px)}.w-\[calc\(100\%-24px\)\]{width:calc(100% - 24px)}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.max-w-\[1120px\]{max-width:1120px}.max-w-\[1872px\]{max-width:1872px}.max-w-\[340px\]{max-width:340px}.max-w-\[420px\]{max-width:420px}.max-w-\[640px\]{max-width:640px}.max-w-\[655px\]{max-width:655px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-\[0\.04em\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-\[0\.04em\]{--tw-translate-y:-0.04em}.-rotate-12{--tw-rotate:-12deg}.-rotate-12,.-rotate-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-2{--tw-rotate:-2deg}.-rotate-3{--tw-rotate:-3deg}.-rotate-3,.-rotate-6{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-6{--tw-rotate:-6deg}.-rotate-\[4deg\]{--tw-rotate:-4deg}.-rotate-\[4deg\],.rotate-12{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-12{--tw-rotate:12deg}.rotate-\[2deg\]{--tw-rotate:2deg}.rotate-\[2deg\],.rotate-\[3deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-\[3deg\]{--tw-rotate:3deg}.rotate-\[4deg\]{--tw-rotate:4deg}.rotate-\[4deg\],.rotate-\[5deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-\[5deg\]{--tw-rotate:5deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[1fr_128px\]{grid-template-columns:1fr 128px}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-\[10px\]{gap:10px}.gap-\[2px\]{gap:2px}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[2\.08px\]{border-radius:2.08px}.rounded-\[2px\]{border-radius:2px}.rounded-\[4px\]{border-radius:4px}.rounded-\[8px\]{border-radius:8px}.rounded-full{border-radius:9999px}.rounded-b-\[8px\]{border-bottom-right-radius:8px;border-bottom-left-radius:8px}.border{border-width:1px}.border-\[5px\]{border-width:5px}.border-b{border-bottom-width:1px}.border-dashed{border-style:dashed}.border-ink{--tw-border-opacity:1;border-color:rgb(44 44 44/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(217 217 217/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-canvas{--tw-bg-opacity:1;background-color:rgb(241 241 242/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(44 44 44/var(--tw-bg-opacity,1))}.bg-iris{--tw-bg-opacity:1;background-color:rgb(152 135 255/var(--tw-bg-opacity,1))}.bg-mint{--tw-bg-opacity:1;background-color:rgb(85 189 116/var(--tw-bg-opacity,1))}.bg-smoke{--tw-bg-opacity:1;background-color:rgb(97 97 97/var(--tw-bg-opacity,1))}.bg-sun{--tw-bg-opacity:1;background-color:rgb(252 255 81/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-canvas{--tw-gradient-to:#f1f1f2 var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-\[10px\]{padding:10px}.p-\[6px\]{padding:6px}.\!px-2{padding-left:.5rem!important;padding-right:.5rem!important}.px-1{padding-left:.25rem;padding-right:.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[13px\]{padding-left:13px;padding-right:13px}.px-\[22px\]{padding-left:22px;padding-right:22px}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-\[160px\]{padding-top:160px;padding-bottom:160px}.py-\[80px\]{padding-top:80px;padding-bottom:80px}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-\[120px\]{padding-bottom:120px}.pb-\[160px\]{padding-bottom:160px}.pb-\[192px\]{padding-bottom:192px}.pb-\[80px\]{padding-bottom:80px}.pl-1{padding-left:.25rem}.pl-\[22\%\]{padding-left:22%}.pt-12{padding-top:3rem}.pt-4{padding-top:1rem}.pt-\[150px\]{padding-top:150px}.pt-\[70px\]{padding-top:70px}.pt-\[96px\]{padding-top:96px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.\!text-\[12px\]{font-size:12px!important}.text-\[106px\]{font-size:106px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[150px\]{font-size:150px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18\.08px\]{font-size:18.08px}.text-\[18px\]{font-size:18px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[40px\]{font-size:40px}.text-\[64px\]{font-size:64px}.text-\[80px\]{font-size:80px}.font-black{font-weight:900}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-\[0\.82\]{line-height:.82}.leading-\[1\.02\]{line-height:1.02}.leading-\[19\.5px\]{line-height:19.5px}.leading-\[1\]{line-height:1}.leading-\[23\.5px\]{line-height:23.5px}.leading-\[24px\]{line-height:24px}.leading-\[29px\]{line-height:29px}.leading-\[86px\]{line-height:86px}.leading-\[96px\]{line-height:96px}.leading-none{line-height:1}.tracking-\[-0\.0175em\]{letter-spacing:-.0175em}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.01em\]{letter-spacing:.01em}.tracking-\[0\.02em\]{letter-spacing:.02em}.tracking-\[0\.04em\]{letter-spacing:.04em}.text-ink{--tw-text-opacity:1;color:rgb(44 44 44/var(--tw-text-opacity,1))}.text-smoke{--tw-text-opacity:1;color:rgb(97 97 97/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-\[0_0_4px_rgba\(0\2c 0\2c 0\2c 0\.16\)\]{--tw-shadow:0 0 4px rgba(0,0,0,.16);--tw-shadow-colored:0 0 4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[1px_1px_1px_rgba\(0\2c 0\2c 0\2c 0\.25\)\]{--tw-shadow:1px 1px 1px rgba(0,0,0,.25);--tw-shadow-colored:1px 1px 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.outline-1{outline-width:1px}.outline-ink{outline-color:#2c2c2c}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[10px\]{--tw-backdrop-blur:blur(10px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.ease-\[cubic-bezier\(0\.445\2c 0\.05\2c 0\.55\2c 0\.95\)\]{transition-timing-function:cubic-bezier(.445,.05,.55,.95)}.hover\:-translate-y-px:hover{--tw-translate-y:-1px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-smoke:hover{--tw-border-opacity:1;border-color:rgb(97 97 97/var(--tw-border-opacity,1))}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(44 44 44/var(--tw-bg-opacity,1))}.hover\:text-sun:hover{--tw-text-opacity:1;color:rgb(252 255 81/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media not all and (min-width:640px){.max-sm\:bottom-5{bottom:1.25rem}.max-sm\:left-\[2\%\]{left:2%}.max-sm\:left-\[3\%\]{left:3%}.max-sm\:left-\[4\%\]{left:4%}.max-sm\:left-\[40\%\]{left:40%}.max-sm\:left-\[48\%\]{left:48%}.max-sm\:left-\[55\%\]{left:55%}.max-sm\:left-\[58\%\]{left:58%}.max-sm\:left-\[60\%\]{left:60%}.max-sm\:left-\[66\%\]{left:66%}.max-sm\:left-\[78\%\]{left:78%}.max-sm\:left-\[8\%\]{left:8%}.max-sm\:top-\[180px\]{top:180px}.max-sm\:top-\[2200px\]{top:2200px}.max-sm\:top-\[2480px\]{top:2480px}.max-sm\:top-\[2560px\]{top:2560px}.max-sm\:top-\[700px\]{top:700px}.max-sm\:-mt-\[40px\]{margin-top:-40px}.max-sm\:mt-14{margin-top:3.5rem}.max-sm\:mt-16{margin-top:4rem}.max-sm\:mt-3{margin-top:.75rem}.max-sm\:mt-5{margin-top:1.25rem}.max-sm\:mt-\[28px\]{margin-top:28px}.max-sm\:hidden{display:none}.max-sm\:size-3{width:.75rem;height:.75rem}.max-sm\:size-\[130px\]{width:130px;height:130px}.max-sm\:h-\[100px\]{height:100px}.max-sm\:w-\[110px\]{width:110px}.max-sm\:w-\[130px\]{width:130px}.max-sm\:w-\[140px\]{width:140px}.max-sm\:w-\[150px\]{width:150px}.max-sm\:w-\[170px\]{width:170px}.max-sm\:w-\[180px\]{width:180px}.max-sm\:w-\[190px\]{width:190px}.max-sm\:w-\[220px\]{width:220px}.max-sm\:w-\[70px\]{width:70px}.max-sm\:w-\[84px\]{width:84px}.max-sm\:w-\[calc\(100\%-32px\)\]{width:calc(100% - 32px)}.max-sm\:max-w-\[480px\]{max-width:480px}.max-sm\:flex-1{flex:1 1 0%}.max-sm\:grid-cols-\[1fr_130px\]{grid-template-columns:1fr 130px}.max-sm\:justify-center{justify-content:center}.max-sm\:border-\[3px\]{border-width:3px}.max-sm\:p-\[12px\]{padding:12px}.max-sm\:px-2{padding-left:.5rem;padding-right:.5rem}.max-sm\:px-4{padding-left:1rem;padding-right:1rem}.max-sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.max-sm\:px-\[10px\]{padding-left:10px;padding-right:10px}.max-sm\:px-\[14px\]{padding-left:14px;padding-right:14px}.max-sm\:px-\[4px\]{padding-left:4px;padding-right:4px}.max-sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.max-sm\:py-7{padding-top:1.75rem;padding-bottom:1.75rem}.max-sm\:pb-0{padding-bottom:0}.max-sm\:pb-10{padding-bottom:2.5rem}.max-sm\:pb-20{padding-bottom:5rem}.max-sm\:pb-28{padding-bottom:7rem}.max-sm\:pb-\[80px\]{padding-bottom:80px}.max-sm\:pt-10{padding-top:2.5rem}.max-sm\:pt-12{padding-top:3rem}.max-sm\:pt-14{padding-top:3.5rem}.max-sm\:pt-16{padding-top:4rem}.max-sm\:pt-24{padding-top:6rem}.max-sm\:pt-8{padding-top:2rem}.max-sm\:text-\[15px\]{font-size:15px}.max-sm\:text-\[16px\]{font-size:16px}.max-sm\:text-\[18px\]{font-size:18px}.max-sm\:text-\[20px\]{font-size:20px}.max-sm\:text-\[22px\]{font-size:22px}.max-sm\:text-\[28px\]{font-size:28px}.max-sm\:text-\[30px\]{font-size:30px}.max-sm\:text-\[34px\]{font-size:34px}.max-sm\:text-\[40px\]{font-size:40px}.max-sm\:text-\[64px\]{font-size:64px}.max-sm\:leading-\[1\.1\]{line-height:1.1}.max-sm\:leading-\[19\.8px\]{line-height:19.8px}.max-sm\:leading-\[20px\]{line-height:20px}.max-sm\:leading-\[28px\]{line-height:28px}.max-sm\:leading-\[36px\]{line-height:36px}.max-sm\:leading-\[42px\]{line-height:42px}}@media (min-width:640px){.sm\:flex{display:flex}.sm\:hidden{display:none}}@media (min-width:1024px){.lg\:block{display:block}}</style>
+</head>
+<body class="font-sans text-ink">
+
+<!-- mobile letter strip -->
+<div class="sm:hidden flex h-8 items-center justify-between bg-white px-3 text-[13px]">
+  <span><a href="#letter" class="underline underline-offset-2">Join our letter</a>. Weekly-ish.</span>
+  <div role="group" aria-label="Language" class="flex gap-1">
+    <button type="button" data-lang="en" class="lang-btn !h-6 !px-2 !text-[12px]" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" class="lang-btn !h-6 !px-2 !text-[12px]" aria-pressed="false">中文</button>
+  </div>
+</div>
+
+<main class="relative">
+
+  <!-- 0 · Hero -->
+  <section id="top" class="relative flex h-screen min-h-[640px] flex-col items-center justify-center bg-sun px-4 text-center">
+    <div class="-mt-[70px] max-sm:-mt-[40px]">
+      <div class="display-zh text-[106px] leading-[1] tracking-[0.02em] uppercase max-sm:text-[40px]">
+        <span class="en-only" data-zh="">Every [kin<span data-zh="" class="gl-bl">d</span>] <span data-zh="" class="gl-px">a</span>ct<br>finds an e<span data-zh="" class="gl-heavy">c</span><span data-zh="" class="gl-shift" data-ch="H">h</span>o</span>
+        <span class="zh-only">每一份<span class="gl-heavy">善</span>意，<br>都会有<span class="gl-shift" data-ch="回">回</span>响</span>
+      </div>
+      <div class="mt-[26px] text-[24px] tracking-[0.02em] uppercase max-sm:mt-5 max-sm:px-6 max-sm:text-[22px] max-sm:leading-[1.1]">Tracking what happens after people give</div>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[10%] bg-gradient-to-b from-transparent to-canvas"></div>
+  </section>
+
+  <!-- 1 · Statement -->
+  <section id="about" class="mx-auto mt-16 w-[calc(100%-20px)] max-w-[1872px] px-[22px] max-sm:mt-16 max-sm:max-w-[480px] max-sm:px-[14px]">
+    <h1 class="max-w-[1120px] text-[80px] leading-[86px] tracking-[0.01em] uppercase max-sm:text-[28px] max-sm:leading-[28px]">Passalong is an open-ended test of human kindness.</h1>
+    <h2 class="mt-[86px] max-w-[1120px] text-[80px] leading-[86px] tracking-[0.01em] uppercase max-sm:mt-[28px] max-sm:text-[28px] max-sm:leading-[28px]">We back small good ideas with <a href="#grants" class="hl" style="--hl:#fcff51">$400 grants</a> → study what follows → tell the story on <a href="#talks" class="hl" style="--hl:#9887ff">stage</a> → and write it all down in <a href="#dispatches" class="hl" style="--hl:#55bd74">field notes</a></h2>
+  </section>
+
+  <!-- 2 · Grants -->
+  <section id="grants" class="mx-auto w-[calc(100%-20px)] max-w-[1872px] py-[160px] max-sm:max-w-[480px] max-sm:pb-0 max-sm:pt-14">
+    <div class="mx-auto w-full max-w-[655px] max-sm:px-[4px]">
+      <div class="relative overflow-hidden rounded-[8px] border border-ink bg-white shadow-[0_0_4px_rgba(0,0,0,0.16)]">
+        <div class="flex h-9 items-center px-3 text-[16px]">first_payout_day.mov</div>
+        <img src="https://picsum.photos/id/129/655/819" alt="Two friends on a bench looking out at the hills" class="aspect-[0.8] w-full object-cover">
+        <div class="absolute bottom-3 right-3 flex flex-col gap-2">
+          <span class="grid size-10 place-items-center rounded-[4px] border border-line bg-white/80 text-ink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span>
+          <span class="grid size-10 place-items-center rounded-[4px] border border-line bg-sun text-ink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+          <span class="grid size-10 place-items-center rounded-[4px] border border-line bg-white/80 text-ink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></span>
+        </div>
+      </div>
+      <h2 class="mt-10 inline-block rounded-[2px] bg-sun px-1 text-[18.08px] leading-[23.5px] tracking-[0.04em] uppercase">Grants</h2>
+      <div class="mt-5 space-y-6 text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[19.8px]">
+        <p>Passalong began with a question scribbled on a napkin: what happens if strangers simply trust each other with a little money? We suspect the answer is better than most people expect.</p>
+        <p>We are giving away $400,000 as $400 grants to 1,000 people across the planet. Nobody has told us what they will do with it.</p>
+        <p>We're betting it turns out well.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 + 4 · Pinned counter with scattered polaroids -->
+  <section id="wall" class="relative mx-auto h-[2800px] w-[calc(100%-20px)] max-w-[1872px] max-sm:max-w-[480px]">
+    <div class="sticky top-0 grid h-screen place-items-center text-center">
+      <p data-count="0" class="col-start-1 row-start-1 text-[80px] leading-[86px] tracking-[0.01em] uppercase max-sm:px-4 max-sm:text-[34px] max-sm:leading-[36px]"><span>412</span> people funded</p>
+      <p data-count="1" class="col-start-1 row-start-1 text-[80px] leading-[86px] tracking-[0.01em] uppercase opacity-0 max-sm:px-4 max-sm:text-[34px] max-sm:leading-[36px]">$<span>235,200</span> still to go</p>
+    </div>
+    <div class="pointer-events-none absolute inset-0 z-10">
+      <div class="absolute left-[8%] top-[380px] -rotate-3 max-sm:left-[2%] max-sm:w-[150px]"><img src="https://picsum.photos/id/64/360/450" alt="Woman in sunglasses holding wild daisies" class="aspect-[0.8] w-[180px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[150px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0130</span></div>
+      <div class="absolute left-[46%] top-[440px] rotate-[4deg] max-sm:left-[40%]"><img src="https://picsum.photos/id/325/360/450" alt="Barefoot walk through the woods in a white dress" class="aspect-[0.8] w-[180px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[130px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0297</span></div>
+      <div class="absolute left-[54%] top-[270px] -rotate-2 max-sm:left-[48%] max-sm:top-[180px]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/832/940/700" alt="Woman reading on a sunny afternoon" class="aspect-[1.34] w-[470px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[190px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0285</span></div>
+      <div class="absolute left-[23%] top-[1080px] rotate-[3deg] max-sm:left-[4%]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/669/544/364" alt="Hiker in a knit hat and amber jacket" class="aspect-[1.5] w-[272px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[180px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0025</span></div>
+      <div class="absolute left-[70%] top-[1075px] -rotate-[4deg] max-sm:left-[58%]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/838/356/428" alt="Mother and daughter hugging on a cobbled street" class="aspect-[0.83] w-[178px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[140px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0311</span></div>
+      <div class="absolute left-[10%] top-[1520px] rotate-[2deg] max-sm:left-[3%]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/777/820/700" alt="Woman sitting on rocks at golden hour" class="aspect-[1.17] w-[410px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[220px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0260</span></div>
+      <div class="absolute left-[60%] top-[1710px] -rotate-3 max-sm:left-[55%]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/633/320/380" alt="Camper reading by the trees" class="aspect-[0.84] w-[160px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[140px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0183</span></div>
+      <div class="absolute left-[21%] top-[2090px] rotate-[4deg] max-sm:left-[8%]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/1012/328/220" alt="Two friends and a dog resting in tall grass" class="aspect-[1.5] w-[164px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[150px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0147</span></div>
+      <div class="absolute left-[80%] top-[620px] rotate-[3deg] max-sm:left-[66%] max-sm:top-[700px]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/375/300/390" alt="Person in a hoodie among daisies" class="aspect-[0.77] w-[150px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[110px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0402</span></div>
+      <div class="absolute left-[38%] top-[1960px] -rotate-2 max-sm:left-[40%] max-sm:top-[2200px]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/177/400/500" alt="Backpacker overlooking a misty valley" class="aspect-[0.8] w-[200px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[150px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0058</span></div>
+      <div class="absolute left-[78%] top-[2300px] rotate-[5deg] max-sm:left-[60%] max-sm:top-[2480px]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/883/380/380" alt="Traveller standing by a mountain lake" class="aspect-square w-[190px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[130px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0219</span></div>
+      <div class="absolute left-[4%] top-[2480px] -rotate-[4deg] max-sm:top-[2560px]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/646/460/344" alt="Girl walking through a sunlit meadow" class="aspect-[1.34] w-[230px] rounded-[8px] border-[5px] border-white object-cover outline outline-1 outline-ink max-sm:w-[170px]"><span class="absolute bottom-2 right-[-12px] rounded-[2.08px] bg-white/25 px-1 text-[17px] text-white backdrop-blur-[10px]">#0366</span></div>
+      <!-- stickers -->
+      <svg class="absolute left-[6%] top-[520px] w-[110px] -rotate-12 max-sm:hidden" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2c2c2c" stroke-width="3"><circle cx="50" cy="50" r="26" fill="#fcff51"/><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9" stroke-linecap="round"/></g><circle cx="42" cy="46" r="3" fill="#2c2c2c"/><circle cx="58" cy="46" r="3" fill="#2c2c2c"/><path d="M40 57q10 9 20 0" fill="none" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="absolute left-[83%] top-[1010px] w-[96px] rotate-12 max-sm:left-[78%] max-sm:w-[70px]" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90S8 64 8 36a21 21 0 0 1 42-8 21 21 0 0 1 42 8c0 28-42 54-42 54z" fill="#9887ff" stroke="#2c2c2c" stroke-width="3"/><path d="M50 76S20 57 20 38a13 13 0 0 1 30-5 13 13 0 0 1 30 5c0 19-30 38-30 38z" fill="#55bd74"/><path d="M50 62S32 50 32 40a7 7 0 0 1 18-3 7 7 0 0 1 18 3c0 10-18 22-18 22z" fill="#fcff51"/></svg>
+      <svg class="absolute left-[19%] top-[2050px] w-[80px] -rotate-6 max-sm:hidden" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z" fill="#55bd74" stroke="#2c2c2c" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- 5 · Invite window -->
+  <section id="invite" class="mx-auto w-[calc(100%-20px)] max-w-[1872px] pb-[160px] pt-[70px] max-sm:max-w-[480px] max-sm:pb-[80px] max-sm:pt-10">
+    <div class="reveal relative mx-auto max-w-[640px]">
+      <div class="absolute inset-x-8 -bottom-6 h-24 rounded-b-[8px] border border-ink bg-sun"></div>
+      <div class="absolute inset-x-4 -bottom-3 h-24 rounded-b-[8px] border border-ink bg-sun"></div>
+      <div class="relative overflow-hidden rounded-[8px] border border-ink bg-sun">
+        <div class="flex h-9 items-center bg-white px-3 text-[16px]">Invite_Window_v2</div>
+        <div class="px-6 pb-14 pt-12 text-center max-sm:px-4 max-sm:pb-10 max-sm:pt-8">
+          <div class="display-zh text-[64px] leading-[1] tracking-[0.02em] uppercase max-sm:text-[40px]">
+            <span class="en-only" data-zh="">Y<span data-zh="" class="gl-px">o</span>ur turn t<span data-zh="" class="gl-bl">o</span><br>pass <span data-zh="" class="gl-shift" data-ch="I">i</span>t o<span data-zh="" class="gl-px">n</span></span>
+            <span class="zh-only">轮到<span class="gl-heavy">你</span>，<br>把它<span class="gl-shift" data-ch="传">传</span>下去</span>
+          </div>
+          <svg class="mx-auto mt-12 w-[92px]" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86S4 58 4 28A23 23 0 0 1 50 16a23 23 0 0 1 46 12c0 30-46 58-46 58z" fill="#ef2b2b"/><ellipse cx="74" cy="26" rx="7" ry="11" transform="rotate(-30 74 26)" fill="#ffffff" opacity=".75"/></svg>
+          <p class="mx-auto mt-12 max-w-[420px] text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[20px]">Got an idea that $400 could set in motion? We'll stick with you from start to finish.</p>
+          <div class="mx-auto mt-10 flex w-fit justify-center gap-2">
+            <a href="#dispatches" class="btn inline-flex h-[38px] items-center rounded-[4px] border border-line bg-white px-[13px] text-[18px] shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-colors duration-200 ease-[cubic-bezier(0.445,0.05,0.55,0.95)] hover:border-smoke hover:bg-ink hover:text-white max-sm:px-[10px] max-sm:text-[15px]">Browse funded ideas</a>
+            <a href="#letter" class="btn inline-flex h-[38px] items-center rounded-[4px] border border-ink bg-ink px-[13px] text-[18px] text-white shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-px max-sm:px-[10px] max-sm:text-[15px]">Apply for a grant</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Talks -->
+  <section id="talks" class="relative mx-auto w-[calc(100%-20px)] max-w-[1872px] pb-[80px] max-sm:max-w-[480px] max-sm:pb-0">
+    <div class="mx-auto w-full max-w-[655px] max-sm:px-[4px]">
+      <h2 class="inline-block rounded-[2px] bg-iris px-1 text-[18.08px] leading-[23.5px] tracking-[0.04em] uppercase">Talks</h2>
+      <div class="mt-5 space-y-6 text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[19.8px]">
+        <p>We bring the experiment into offices and conference halls, sharing what the grants have taught us about trust at work.</p>
+        <p>Teams get a front-row view of a live experiment in giving: the surprises, the stumbles and the stories. Want the full rundown on sessions? There's a separate page for that.</p>
+      </div>
+      <div class="mt-10 overflow-hidden rounded-[8px] border border-ink shadow-[0_0_4px_rgba(0,0,0,0.16)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/692/1170/1040" alt="Crowd moving through a grand hall with tall arched windows" class="aspect-[1.5] w-full object-cover"></div>
+      <blockquote class="display-zh mt-4 rounded-[8px] border border-ink bg-iris px-8 py-10 text-center text-[64px] leading-[1.02] tracking-[0.01em] text-white uppercase max-sm:px-4 max-sm:py-7 max-sm:text-[30px]">
+        <span class="en-only" data-zh="">Every speaking f<span data-zh="" class="gl-px">e</span>e<br>goes back <span data-zh="" class="gl-heavy">i</span>nto<br>gr<span data-zh="" class="gl-shift" data-ch="A">a</span>nts</span>
+        <span class="zh-only">每一笔<span class="gl-heavy">演讲</span>费，<br>都回到<span class="gl-shift" data-ch="资">资</span>助里</span>
+      </blockquote>
+      <div class="mt-6 flex justify-center"><a href="#letter" class="btn inline-flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-smoke px-4 text-[18px] text-white shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>Book a talk</a></div>
+    </div>
+    <div class="absolute left-[60px] top-[52%] hidden size-[184px] lg:block" aria-hidden="true">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/504/368/368" alt="" class="absolute left-0 top-0 size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/504/368/368" alt="" class="absolute left-[10px] top-[10px] size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/504/368/368" alt="" class="absolute left-[20px] top-[20px] size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+    </div>
+  </section>
+
+  <!-- 7 · Field notes -->
+  <section id="dispatches" class="mx-auto w-[calc(100%-20px)] max-w-[1872px] py-[80px] max-sm:max-w-[480px] max-sm:pb-0 max-sm:pt-16">
+    <div class="mx-auto w-full max-w-[655px] max-sm:px-[4px]">
+      <div>
+        <h2 class="inline-block rounded-[2px] bg-mint px-1 text-[18.08px] leading-[23.5px] tracking-[0.04em] uppercase">Field notes</h2>
+        <p class="mt-5 text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[19.8px]">Our newsletter is where we think out loud about what the grants are teaching us, week by week.</p>
+      </div>
+      <div class="mt-10 overflow-hidden rounded-[8px] border border-ink shadow-[0_0_4px_rgba(0,0,0,0.16)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/1062/1310/874" alt="A pug wrapped in a blanket on the bed" class="aspect-[1.5] w-full object-cover"></div>
+      <div class="mt-10 space-y-4">
+        <article>
+          <span class="inline-block bg-mint px-1 text-[18px] tracking-[0.04em] uppercase">Field notes</span>
+          <div class="border border-line bg-white px-[10px] pb-2 pt-4">
+            <p class="text-[18px] leading-[23.5px]">Why are so many grantees night owls?</p>
+            <blockquote class="text-[18px] leading-[23.5px] text-smoke">And what late-night habits might reveal about the people who choose to give.</blockquote>
+            <div class="mt-4 grid grid-cols-2 items-center">
+              <a href="#letter" class="inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px]">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+              <span class="text-right text-[14px] text-smoke">4 min read</span>
+            </div>
+          </div>
+        </article>
+        <article>
+          <span class="inline-block bg-mint px-1 text-[18px] tracking-[0.04em] uppercase">Field notes</span>
+          <div class="border border-line bg-white px-[10px] pb-2 pt-4">
+            <p class="text-[18px] leading-[23.5px]">A $400 picnic that fed an entire street</p>
+            <blockquote class="text-[18px] leading-[23.5px] text-smoke">Grantee #0174 planned lunch for twelve neighbours. Ninety turned up, and nobody went home hungry.</blockquote>
+            <div class="mt-4 grid grid-cols-2 items-center">
+              <a href="#letter" class="inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px]">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+              <span class="text-right text-[14px] text-smoke">6 min read</span>
+            </div>
+          </div>
+        </article>
+        <article>
+          <span class="inline-block bg-mint px-1 text-[18px] tracking-[0.04em] uppercase">Field notes</span>
+          <div class="border border-line bg-white px-[10px] pb-2 pt-4">
+            <p class="text-[18px] leading-[23.5px]">Twelve months, one experiment</p>
+            <blockquote class="text-[18px] leading-[23.5px] text-smoke">Our first birthday is close, so here is an honest look back at what worked and what didn't.</blockquote>
+            <div class="mt-4 grid grid-cols-2 items-center">
+              <a href="#letter" class="inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px]">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+              <span class="text-right text-[14px] text-smoke">9 min read</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="mt-6 flex justify-center"><a href="#letter" class="btn inline-flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-smoke px-4 text-[18px] text-white shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Join the letter</a></div>
+    </div>
+  </section>
+
+  <!-- 8 · Crew -->
+  <section id="crew" class="mx-auto w-[calc(100%-20px)] max-w-[1872px] py-[80px] max-sm:max-w-[480px] max-sm:py-10">
+    <div class="mx-auto w-full max-w-[655px] max-sm:px-[4px]">
+      <h2 class="inline-block rounded-[2px] bg-smoke px-1 text-[18.08px] leading-[23.5px] tracking-[0.04em] text-white uppercase">Our crew</h2>
+      <div class="mt-5 space-y-6 text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[19.8px]">
+        <p>A tiny core crew runs things day to day, with a long tail of volunteers spread around the globe.</p>
+        <p>Like what we're up to? Say hello.</p>
+      </div>
+    </div>
+    <div class="fade-edges mt-12 overflow-hidden">
+      <div class="marquee-team flex w-max gap-4" id="crewTrack"></div>
+    </div>
+  </section>
+
+  <!-- 9 · Press -->
+  <section id="press" class="relative mx-auto w-[calc(100%-20px)] max-w-[1872px] py-[80px] max-sm:max-w-[480px] max-sm:py-10">
+    <div class="mx-auto w-full max-w-[655px] max-sm:px-[4px]">
+      <div>
+        <h2 class="inline-block rounded-[2px] bg-smoke px-1 text-[18.08px] leading-[23.5px] tracking-[0.04em] text-white uppercase">Press</h2>
+        <p class="mt-5 text-[22px] font-medium leading-[24px] tracking-[-0.0175em] max-sm:text-[18px] max-sm:leading-[19.8px]">A handful of newsrooms and podcasts have covered us so far, which has been lovely.</p>
+      </div>
+      <div class="mt-10 grid grid-cols-2 gap-[10px]">
+        <div class="grid h-[180px] place-items-center rounded-[8px] border border-ink bg-sun shadow-[0_0_4px_rgba(0,0,0,0.16)] max-sm:h-[100px]"><span class="whitespace-nowrap text-[30px] font-black lowercase leading-none tracking-[-0.04em] max-sm:text-[16px]">the morning ledger</span></div>
+        <div class="grid h-[180px] place-items-center rounded-[8px] border border-ink bg-mint shadow-[0_0_4px_rgba(0,0,0,0.16)] max-sm:h-[100px]"><span class="flex items-center gap-2 whitespace-nowrap text-[32px] font-black leading-none tracking-[-0.03em] max-sm:text-[16px]"><span class="size-5 rounded-full border-[5px] border-ink max-sm:size-3 max-sm:border-[3px]"></span>Harbour Radio</span></div>
+        <div class="grid h-[180px] place-items-center rounded-[8px] border border-ink bg-ink shadow-[0_0_4px_rgba(0,0,0,0.16)] max-sm:h-[100px]"><span class="text-[40px] font-medium italic leading-none tracking-[-0.02em] text-white max-sm:text-[20px]">civic/wire</span></div>
+        <div class="grid h-[180px] place-items-center rounded-[8px] border border-ink bg-iris shadow-[0_0_4px_rgba(0,0,0,0.16)] max-sm:h-[100px]"><span class="whitespace-nowrap text-[30px] font-black lowercase leading-none tracking-[-0.04em] max-sm:text-[16px]">small <span class="bg-sun px-1">wins</span> weekly</span></div>
+      </div>
+      <div class="mt-5 space-y-4">
+        <div class="grid grid-cols-[1fr_128px] gap-4 rounded-[2px] border border-line bg-white p-[10px] max-sm:grid-cols-[1fr_130px] max-sm:p-[12px]">
+          <div class="flex flex-col"><p class="text-[18px] leading-[23.5px] text-smoke">Harbour Radio</p><p class="text-[18px] leading-[23.5px]">Retired teacher turns $400 into a free bike repair stall</p><a href="#press" class="mt-auto inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px] max-sm:mt-3">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>
+          <img loading="lazy" decoding="async" src="https://picsum.photos/id/225/256/256" alt="Tea brewing in a glass pot" class="size-[128px] object-cover max-sm:size-[130px]">
+        </div>
+        <div class="grid grid-cols-[1fr_128px] gap-4 rounded-[2px] border border-line bg-white p-[10px] max-sm:grid-cols-[1fr_130px] max-sm:p-[12px]">
+          <div class="flex flex-col"><p class="text-[18px] leading-[23.5px] text-smoke">Small Wins Weekly</p><p class="text-[18px] leading-[23.5px]">What would you build with a small grant?</p><a href="#press" class="mt-auto inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px] max-sm:mt-3">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>
+          <img loading="lazy" decoding="async" src="https://picsum.photos/id/239/256/256" alt="Hand holding a dandelion clock" class="size-[128px] object-cover max-sm:size-[130px]">
+        </div>
+        <div class="grid grid-cols-[1fr_128px] gap-4 rounded-[2px] border border-line bg-white p-[10px] max-sm:grid-cols-[1fr_130px] max-sm:p-[12px]">
+          <div class="flex flex-col"><p class="text-[18px] leading-[23.5px] text-smoke">Civic Wire</p><p class="text-[18px] leading-[23.5px]">Inside the kindness experiment</p><a href="#press" class="mt-auto inline-flex h-6 w-fit items-center gap-1 rounded-[2px] bg-canvas pl-1 text-[18px] max-sm:mt-3">Read more <span class="grid size-5 place-items-center rounded-[2.08px] bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a></div>
+          <img loading="lazy" decoding="async" src="https://picsum.photos/id/659/256/256" alt="Husky dog in a harness" class="size-[128px] object-cover max-sm:size-[130px]">
+        </div>
+      </div>
+      <div class="mt-6 flex justify-center"><a href="#press" class="btn inline-flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-smoke px-4 text-[18px] text-white shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>Send a press note</a></div>
+    </div>
+    <div class="absolute right-[90px] top-[58%] hidden size-[184px] lg:block" aria-hidden="true">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/742/368/368" alt="" class="absolute left-0 top-0 size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/742/368/368" alt="" class="absolute left-[10px] top-[10px] size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+      <img loading="lazy" decoding="async" src="https://picsum.photos/id/742/368/368" alt="" class="absolute left-[20px] top-[20px] size-[164px] rounded-[4px] border border-ink object-cover grayscale">
+    </div>
+  </section>
+
+  <!-- 10 · Funded ideas marquee -->
+  <section id="ideas" class="mx-auto w-[calc(100%-20px)] max-w-[1872px] overflow-hidden pb-[192px] pt-[96px] max-sm:max-w-[480px] max-sm:pb-20 max-sm:pt-12" aria-label="Funded ideas">
+    <div class="text-[80px] leading-[96px] uppercase max-sm:text-[34px] max-sm:leading-[42px]"><div class="marquee-row" data-row="0"></div></div>
+    <div class="text-[80px] leading-[96px] uppercase max-sm:text-[34px] max-sm:leading-[42px]"><div class="marquee-row rev" data-row="1"></div></div>
+  </section>
+
+  <!-- 11 · Footer -->
+  <div role="contentinfo" class="relative mx-auto mb-3 w-[calc(100%-24px)] max-w-[1872px] rounded-[8px] bg-ink px-6 pb-[120px] pt-[150px] text-center text-white max-sm:max-w-[480px] max-sm:pb-28 max-sm:pt-24">
+    <button type="button" id="toTop" class="absolute right-6 top-6 w-[124px] text-ink max-sm:w-[84px]" aria-label="Back to top">
+      <svg viewBox="0 0 120 120"><path d="M60 4l9 16 17-8 1 19 19-1-8 17 16 9-16 9 8 17-19-1-1 19-17-8-9 16-9-16-17 8-1-19-19 1 8-17-16-9 16-9-8-17 19 1 1-19 17 8z" fill="#fcff51"/><text x="60" y="56" text-anchor="middle" font-family="Inter" font-size="15" font-weight="500" transform="rotate(14 60 60)">BACK TO</text><text x="60" y="74" text-anchor="middle" font-family="Inter" font-size="15" font-weight="500" transform="rotate(14 60 60)">TOP</text></svg>
+    </button>
+    <div>
+    <div class="mx-auto w-fit text-left text-[150px] font-black uppercase leading-[0.82] tracking-[-0.03em] max-sm:text-[64px]" aria-label="Passalong">
+      <div class="pl-[22%]">Pass</div>
+      <div class="flex items-center">Al<svg class="mx-[0.02em] h-[0.74em] w-[0.8em]" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88S2 58 2 27A24 24 0 0 1 50 14a24 24 0 0 1 48 13c0 31-48 61-48 61z" fill="#ffffff"/></svg>ng</div>
+    </div>
+    <div class="mt-[110px] text-[18px] leading-[24px] max-sm:mt-16">
+      <div class="uppercase">Say hello</div>
+      <div class="mx-auto max-w-[340px]">Got an idea, a partnership or just a question?</div>
+      <a href="mailto:hello@passalong.example" class="mt-4 inline-block border-b border-dashed border-white">hello@passalong.example</a>
+    </div>
+    <div class="mt-[90px] text-[18px] leading-[29px] max-sm:mt-14">
+      <div class="uppercase">Explore</div>
+      <a href="#grants" class="block transition-colors duration-200 hover:text-sun">The grant experiment</a>
+      <a href="#talks" class="block transition-colors duration-200 hover:text-sun">Talks &amp; sessions</a>
+      <a href="#dispatches" class="block transition-colors duration-200 hover:text-sun">Field notes letter</a>
+      <a href="#crew" class="block transition-colors duration-200 hover:text-sun">Meet the crew</a>
+    </div>
+    <div class="mt-[90px] text-[18px] text-white/40">© Passalong 2026</div>
+    </div>
+  </div>
+</main>
+
+<!-- fixed pill nav -->
+<nav aria-label="Sections" class="fixed bottom-8 left-1/2 z-50 flex -translate-x-1/2 gap-[2px] max-sm:bottom-5 max-sm:w-[calc(100%-32px)]">
+  <a href="#top" class="flex h-[38px] items-center rounded-[4px] bg-black px-3 max-sm:flex-1 max-sm:justify-center" aria-label="Passalong home">
+    <svg width="58" height="20" viewBox="0 0 72 24" fill="#ffffff" aria-hidden="true"><path d="M12 2C12 2 4 11 4 16a8 8 0 0 0 16 0c0-5-8-14-8-14z"/><circle cx="36" cy="13" r="6"/><path d="M36 1v4M36 21v2M25 13h-2M49 13h-2M28 5l2 2M44 5l-2 2" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M60 22s-9-5.8-9-11.5a4.6 4.6 0 0 1 9-1.6 4.6 4.6 0 0 1 9 1.6C69 16.2 60 22 60 22z"/></svg>
+  </a>
+  <a href="#grants" data-spy="grants" class="nav-btn flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-white px-[13px] text-[18px] shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-colors duration-200 ease-[cubic-bezier(0.445,0.05,0.55,0.95)] hover:border-smoke hover:bg-ink hover:text-white max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:text-[16px]"><svg class="max-sm:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Grants</a>
+  <a href="#talks" data-spy="talks" class="nav-btn flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-white px-[13px] text-[18px] shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-colors duration-200 ease-[cubic-bezier(0.445,0.05,0.55,0.95)] hover:border-smoke hover:bg-ink hover:text-white max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:text-[16px]"><svg class="max-sm:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Talks</a>
+  <a href="#dispatches" data-spy="dispatches" class="nav-btn flex h-[38px] items-center gap-2 rounded-[4px] border border-line bg-white px-[13px] text-[18px] shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-colors duration-200 ease-[cubic-bezier(0.445,0.05,0.55,0.95)] hover:border-smoke hover:bg-ink hover:text-white max-sm:flex-1 max-sm:justify-center max-sm:px-2 max-sm:text-[16px]"><svg class="max-sm:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>Notes</a>
+  <div role="group" aria-label="Language" class="ml-2 hidden h-[38px] items-center gap-1 rounded-[4px] border border-line bg-white px-1 shadow-[1px_1px_1px_rgba(0,0,0,0.25)] sm:flex">
+    <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+  </div>
+</nav>
+
+<!-- fixed letter card -->
+<aside id="letter" class="fixed bottom-8 right-10 z-40 hidden w-[320px] rounded-[8px] border border-ink bg-canvas p-[10px] lg:block">
+  <div class="flex items-center justify-between"><span class="text-[17px] uppercase tracking-[0.02em]">The letter</span><button type="button" id="letterClose" class="grid size-6 place-items-center" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="mt-4 text-[15px]">Good news, sent weekly. Mostly.</div>
+  <img loading="lazy" decoding="async" src="https://picsum.photos/id/996/596/336" alt="Woman with her hand in her hair in soft pink light" class="mt-4 aspect-[1.78] w-full rounded-[4px] border border-ink object-cover">
+  <a href="#letter" class="btn mt-3 flex h-[38px] items-center justify-center rounded-[4px] border border-line bg-smoke text-[18px] text-white shadow-[1px_1px_1px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-px">Subscribe by email</a>
+</aside>
+
+<script>
+  // crew marquee (5 people, rendered 3x for a seamless loop)
+  const CREW = [
+    ["Mara Okonjo", "Founder / Big ideas", 1005],
+    ["Dev Anand", "Co-founder / Community", 1027],
+    ["Lucia Ferreira", "Community lead", 65],
+    ["Tomas Brek", "Partnerships", 804],
+    ["Ada Nwosu", "Talks lead", 1011],
+  ];
+  const arrow = '<span class="grid size-5 shrink-0 place-items-center bg-sun"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>';
+  document.getElementById("crewTrack").innerHTML = [0, 1, 2].map((k) => CREW.map(([n, r, id]) =>
+    `<div class="w-[288px] shrink-0 rounded-[8px] bg-white p-[6px] pb-3"${k ? ' aria-hidden="true"' : ""}><img loading="lazy" decoding="async" src="https://picsum.photos/id/${id}/552/690" alt="Portrait of ${n}" class="aspect-[0.8] w-full rounded-[4px] object-cover"><div class="mt-2 flex items-start justify-between gap-2"><h3 class="text-[15px] leading-[19.5px] tracking-[-0.01em] uppercase">${n}</h3>${arrow}</div><p class="text-[15px] leading-[19.5px] text-smoke">${r}</p></div>`
+  ).join("")).join("");
+
+  // funded ideas marquee rows
+  const ROWS = [
+    ["A free bike repair stall", "Karaoke night for the night shift", "A fridge anyone can fill", "Swim lessons for grandparents"],
+    ["The bus stop book swap", "Tea for the whole tower block", "A mural for #KindStreet", "Hot meals on wheels"],
+  ];
+  const heart = '<svg class="mx-[0.25em] inline-block h-[0.62em] w-[0.7em] -translate-y-[0.04em] align-middle" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 86S4 58 4 28A23 23 0 0 1 50 16a23 23 0 0 1 46 12c0 30-46 58-46 58z" fill="#ef2b2b"/></svg>';
+  document.querySelectorAll("[data-row]").forEach((el) => {
+    const items = ROWS[+el.dataset.row];
+    const run = items.map((t) => `<span>${t}</span>${heart}`).join("");
+    el.innerHTML = run + run;
+  });
+
+  // reveal + highlighter swipe
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".reveal, .hl").forEach((el) => io.observe(el));
+
+  // pinned counter: first line for the first half of the wall, second line after
+  const wall = document.getElementById("wall");
+  const lines = wall.querySelectorAll("[data-count]");
+  // scroll-spy for the pill nav
+  const spy = [["grants", "grants", "invite"], ["talks", "talks", "talks"], ["dispatches", "dispatches", "dispatches"]];
+  function onScroll() {
+    const r = wall.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    lines[0].style.opacity = p < 0.5 ? "1" : "0";
+    lines[1].style.opacity = p < 0.5 ? "0" : "1";
+    const mid = innerHeight / 2;
+    let active = "";
+    spy.forEach(([key, from, to]) => {
+      const a = document.getElementById(from).getBoundingClientRect(), b = document.getElementById(to).getBoundingClientRect();
+      if (a.top <= mid && b.bottom >= mid) active = key;
+    });
+    document.querySelectorAll("[data-spy]").forEach((b) => b.dataset.active === active || (b.dataset.spy === active ? b.setAttribute("data-active", active) : b.removeAttribute("data-active")));
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  document.getElementById("letterClose").addEventListener("click", () => { document.getElementById("letter").style.display = "none"; });
+  document.getElementById("toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+</script>
+<script>
+const I18N = { zh: {
+ "Passalong · A Global Micro-Grant Experiment": "Passalong · 一场全球小额资助实验",
+ "Join our letter": "订阅我们的周报",
+ ". Weekly-ish.": "，大概每周一封。",
+ "Tracking what happens after people give": "记录人们给予之后发生的一切",
+ "Passalong is an open-ended test of human kindness.": "Passalong 是一场没有终点的人类善意实验。",
+ "We back small good ideas with": "我们用",
+ "$400 grants": "400 美元小额资助",
+ "→ study what follows → tell the story on": "扶持善意的小点子 → 追踪后续 → 把故事讲上",
+ "stage": "讲台",
+ "→ and write it all down in": "→ 再把一切写进",
+ "field notes": "田野笔记",
+ "first_payout_day.mov": "首次发放日_录像",
+ "Grants": "资助",
+ "Passalong began with a question scribbled on a napkin: what happens if strangers simply trust each other with a little money? We suspect the answer is better than most people expect.": "Passalong 起源于餐巾纸上潦草写下的一个问题：如果陌生人之间愿意把一点钱托付给彼此，会发生什么？我们猜，答案会比大多数人想的更好。",
+ "We are giving away $400,000 as $400 grants to 1,000 people across the planet. Nobody has told us what they will do with it.": "我们正把 40 万美元拆成 1,000 份、每份 400 美元，送给世界各地的人。没人告诉我们他们会拿它做什么。",
+ "We're betting it turns out well.": "我们赌它会有个好结果。",
+ "people funded": "人已获资助",
+ "still to go": "美元待送出",
+ "Invite_Window_v2": "邀请窗口_v2",
+ "Got an idea that $400 could set in motion? We'll stick with you from start to finish.": "有个 400 美元就能启动的点子？从头到尾，我们都陪着你。",
+ "Browse funded ideas": "看看已资助的点子",
+ "Apply for a grant": "申请资助",
+ "Talks": "演讲",
+ "We bring the experiment into offices and conference halls, sharing what the grants have taught us about trust at work.": "我们把这场实验带进办公室和会场，分享资助教会我们的事：职场里的信任是怎么回事。",
+ "Teams get a front-row view of a live experiment in giving: the surprises, the stumbles and the stories. Want the full rundown on sessions? There's a separate page for that.": "团队可以坐在第一排，看一场正在进行的给予实验：惊喜、波折和故事都有。想了解每场演讲的详情？我们另有一页专门介绍。",
+ "Book a talk": "预约演讲",
+ "Field notes": "田野笔记",
+ "Our newsletter is where we think out loud about what the grants are teaching us, week by week.": "我们的周报是一边想一边写的地方：每周记下这些资助又教会了我们什么。",
+ "Why are so many grantees night owls?": "为什么这么多受助人是夜猫子？",
+ "And what late-night habits might reveal about the people who choose to give.": "以及深夜习惯能告诉我们，选择给予的都是些什么人。",
+ "Read more": "阅读全文",
+ "4 min read": "4 分钟读完",
+ "A $400 picnic that fed an entire street": "一场 400 美元的野餐，喂饱了整条街",
+ "Grantee #0174 planned lunch for twelve neighbours. Ninety turned up, and nobody went home hungry.": "0174 号受助人原本只准备了十二位邻居的午饭，结果来了九十个人，没有一个饿着肚子回家。",
+ "6 min read": "6 分钟读完",
+ "Twelve months, one experiment": "十二个月，一场实验",
+ "Our first birthday is close, so here is an honest look back at what worked and what didn't.": "一周年快到了，我们老老实实回头看看：哪些做对了，哪些没有。",
+ "9 min read": "9 分钟读完",
+ "Join the letter": "订阅周报",
+ "Our crew": "我们的团队",
+ "A tiny core crew runs things day to day, with a long tail of volunteers spread around the globe.": "日常运转靠一个很小的核心团队，背后还有散落在世界各地的一大群志愿者。",
+ "Like what we're up to? Say hello.": "喜欢我们在做的事？来打个招呼吧。",
+ "Founder / Big ideas": "创始人 / 大点子",
+ "Co-founder / Community": "联合创始人 / 社区",
+ "Community lead": "社区负责人",
+ "Partnerships": "合作伙伴",
+ "Talks lead": "演讲负责人",
+ "Press": "媒体报道",
+ "A handful of newsrooms and podcasts have covered us so far, which has been lovely.": "到目前为止，已有几家媒体和播客报道过我们，这让人很开心。",
+ "Retired teacher turns $400 into a free bike repair stall": "退休老师用 400 美元开了个免费修车摊",
+ "What would you build with a small grant?": "如果有一笔小额资助，你会做点什么？",
+ "Inside the kindness experiment": "走进这场善意实验",
+ "Send a press note": "媒体联系",
+ "A free bike repair stall": "免费修车摊",
+ "Karaoke night for the night shift": "夜班工人的卡拉 OK 之夜",
+ "A fridge anyone can fill": "人人都能补货的共享冰箱",
+ "Swim lessons for grandparents": "给爷爷奶奶的游泳课",
+ "The bus stop book swap": "公交站换书角",
+ "Tea for the whole tower block": "请整栋楼喝茶",
+ "A mural for #KindStreet": "#KindStreet 街头壁画",
+ "Hot meals on wheels": "流动热饭车",
+ "BACK TO": "回到",
+ "TOP": "顶部",
+ "Say hello": "打个招呼",
+ "Got an idea, a partnership or just a question?": "有点子、想合作，或者只是有个问题？",
+ "Explore": "浏览",
+ "The grant experiment": "资助实验",
+ "Talks & sessions": "演讲与分享",
+ "Field notes letter": "田野笔记周报",
+ "Meet the crew": "认识团队",
+ "Notes": "笔记",
+ "The letter": "周报",
+ "Good news, sent weekly. Mostly.": "好消息，每周一封。大多数时候。",
+ "Subscribe by email": "邮件订阅",
+ "Language": "语言",
+ "Two friends on a bench looking out at the hills": "两位朋友坐在长椅上眺望山丘",
+ "Woman in sunglasses holding wild daisies": "戴墨镜、手捧野雏菊的女人",
+ "Barefoot walk through the woods in a white dress": "穿白裙赤脚走在林间",
+ "Woman reading on a sunny afternoon": "午后阳光里读书的女人",
+ "Hiker in a knit hat and amber jacket": "戴毛线帽、穿琥珀色外套的徒步者",
+ "Mother and daughter hugging on a cobbled street": "在石板街上相拥的母女",
+ "Woman sitting on rocks at golden hour": "黄昏时坐在岩石上的女人",
+ "Camper reading by the trees": "在树旁读书的露营者",
+ "Two friends and a dog resting in tall grass": "躺在高草里休息的两个朋友和一只狗",
+ "Person in a hoodie among daisies": "雏菊丛中穿连帽衫的人",
+ "Backpacker overlooking a misty valley": "俯瞰雾中山谷的背包客",
+ "Traveller standing by a mountain lake": "站在高山湖边的旅人",
+ "Girl walking through a sunlit meadow": "走过阳光草地的女孩",
+ "Crowd moving through a grand hall with tall arched windows": "人群穿过有高大拱窗的大厅",
+ "A pug wrapped in a blanket on the bed": "床上裹着毯子的巴哥犬",
+ "Portrait of Mara Okonjo": "Mara Okonjo 的照片",
+ "Portrait of Dev Anand": "Dev Anand 的照片",
+ "Portrait of Lucia Ferreira": "Lucia Ferreira 的照片",
+ "Portrait of Tomas Brek": "Tomas Brek 的照片",
+ "Portrait of Ada Nwosu": "Ada Nwosu 的照片",
+ "Tea brewing in a glass pot": "玻璃壶里正在泡的茶",
+ "Hand holding a dandelion clock": "手里的蒲公英绒球",
+ "Husky dog in a harness": "戴着胸背带的哈士奇",
+ "Funded ideas": "已资助的点子",
+ "Back to top": "回到顶部",
+ "Sections": "栏目",
+ "Passalong home": "Passalong 首页",
+ "Close": "关闭"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

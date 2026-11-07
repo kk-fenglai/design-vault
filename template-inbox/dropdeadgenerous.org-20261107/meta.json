@@ -1,0 +1,26 @@
+{
+  "title": "Passalong · Highlighter-Yellow Micro-Grant Experiment Site",
+  "titleZh": "Passalong · 荧光黄小额资助公益实验官网",
+  "scope": "site",
+  "category": "其他",
+  "tags": [
+    "Highlighter yellow",
+    "Giant uppercase statements",
+    "Pixel glyph swaps",
+    "Pinned counter with polaroids",
+    "Floating pill nav",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "荧光黄",
+    "超大全大写宣言",
+    "像素字形替换",
+    "钉住的计数 + 拍立得墙",
+    "悬浮胶囊导航",
+    "中英双语"
+  ],
+  "description": "One-page site for a global micro-grant experiment: a highlighter-yellow hero whose headline swaps single letters for pixel glyphs, 80px uppercase statements with yellow / purple / green highlighter words, a film-still window for the grants story, a pinned counter with tilted polaroids scrolling over it, a stacked yellow invite window, talks with a purple quote card, field-note cards, a crew marquee, press tiles, an ideas marquee and a dark wordmark footer, all steered by a floating bottom pill nav.",
+  "descriptionZh": "全球小额资助实验的单页官网：荧光黄首屏，标题里个别字母换成像素字形；80px 全大写宣言，配黄、紫、绿荧光笔高亮词；资助故事放在一个电影剧照窗口里；滚动时一张张倾斜的拍立得从钉住的计数上划过；叠层黄色邀请窗口、带紫色引言卡的演讲区、田野笔记卡片、团队走马灯、媒体色块、点子走马灯和深色大字标页脚，全部由底部悬浮胶囊导航串起。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

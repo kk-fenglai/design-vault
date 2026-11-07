@@ -1762,5 +1762,38 @@
       "品牌 Lumenroot,不写疗效承诺"
     ],
     "notes": "97.6,两条 WARN 都是语义标记差异(色板 / 字号 / 区块数无 WARN),等用户定例外"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F4",
+    "source": "minimal.gallery",
+    "url": "https://www.dropdeadgenerous.org",
+    "domain": "dropdeadgenerous.org",
+    "dir": "template-inbox/dropdeadgenerous.org-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Passalong · Highlighter-Yellow Micro-Grant Experiment Site",
+    "titleZh": "Passalong · 荧光黄小额资助公益实验官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 15,
+        "E": 15
+      },
+      "note": "荧光黄 + 荧光笔高亮词 + 毛刺字形 + 散落拍立得;公益实验,照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Inter 原样;替换字形 Silkscreen + Jacquard 12,毛刺用 CSS 换字形 + 伪元素错位;中文 Noto Sans SC",
+      "剧照 GIF / 受助人照片 → Picsum 拍立得 + 自绘贴纸;媒体 logo → 虚构字标",
+      "荧光笔高亮 CSS 擦入"
+    ],
+    "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过"
   }
 ]
