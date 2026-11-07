@@ -2034,5 +2034,40 @@
       "创始人照 → Picsum;奖项徽章去掉"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F10",
+    "source": "minimal.gallery",
+    "url": "https://www.hex.inc/",
+    "domain": "hex.inc",
+    "dir": "template-inbox/hex.inc-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "QUAD · Mint-on-Ink Creative Studio Case Index",
+    "titleZh": "QUAD · 墨绿底薄荷绿创意工作室案例长列表",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "深绿黑底 + 薄荷绿几何字标 + 彩色案例卡;studio,案例图可用色块"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "案例 23 条 → 15 条,页面总高保持 ±30% 内"
+    ],
+    "substitutions": [
+      "Lausanne → Inter Tight;中文 Noto Sans SC",
+      "首屏几何 / 像素字标自绘 SVG;24 个视频 → 彩色外框 + 自绘抽象图形 + 虚构客户字标",
+      "客户 logo → 17 个虚构字标"
+    ],
+    "notes": "按序号 100(78/78),i18n 全过"
   }
 ]
