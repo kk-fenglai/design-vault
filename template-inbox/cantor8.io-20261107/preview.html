@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halyard — Settlement-Grade Rails for the Strata Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #044ab3; color: #fff; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { background: #044ab3; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+  /* type scale: vw-based, scales with the viewport */
+  .t-h1 { font-size: 3.9vw; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+  .t-h2 { font-size: 5vw; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+  .t-h2s { font-size: 4.5vw; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+  .t-h2xl { font-size: 6vw; line-height: 1; font-weight: 400; letter-spacing: -0.02em; }
+  .t-h2m { font-size: 2.875vw; line-height: 1.05; font-weight: 400; letter-spacing: -0.015em; }
+  .t-h3 { font-size: 2.3vw; line-height: 1.02; font-weight: 400; letter-spacing: -0.015em; }
+  .t-h3u { font-size: 2.875vw; line-height: 1; font-weight: 400; letter-spacing: -0.015em; }
+  .t-card { font-size: 1.25vw; line-height: 1.05; font-weight: 400; }
+  .t-news { font-size: 1.4vw; line-height: 1.12; font-weight: 400; }
+  .t-body { font-size: 0.95vw; line-height: 1.25; font-weight: 400; }
+  .t-xs { font-size: 0.8vw; line-height: 1.3; }
+  .t-nav { font-size: 0.9vw; line-height: 1; }
+  .t-mono { font-family: "Fragment Mono", "Noto Sans SC", ui-monospace, monospace; font-size: 0.82vw; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; font-weight: 400; }
+  .t-chip { font-family: "Fragment Mono", "Noto Sans SC", ui-monospace, monospace; font-size: 0.6vw; line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
+
+  /* nav panels */
+  .nav-panel { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 4px; background: var(--panel, rgba(3,45,110,0.75)); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); transition: background-color .42s cubic-bezier(.22,1,.36,1); }
+  header[data-tone="ink"] { --panel: #0e0e0e; }
+  header[data-tone="paper"] { --panel: #044ab3; }
+  .nav-link { display: flex; align-items: center; height: 2.3vw; padding: 0 1vw; border-radius: 2.2px; color: #fff; transition: background-color .3s ease, color .3s ease; }
+  .nav-link:hover { background-color: rgba(255,255,255,0.12); }
+  .nav-link.is-active { background: #fff; color: #044ab3; }
+  .logo-link { transition: opacity .3s ease; }
+  .logo-link:hover { opacity: .8; }
+  header[data-tone="paper"] .logo-link { color: #044ab3; }
+
+  /* buttons */
+  .btn { display: flex; width: fit-content; align-items: center; justify-content: space-between; gap: 2.2vw; height: 3.125vw; padding: 0 0.18vw 0 0.95vw; border-radius: 2.5px; background: #fff; color: #044ab3; font-size: 0.95vw; font-weight: 500; transition: background-color .42s cubic-bezier(.22,1,.36,1); }
+  .btn:hover { background-color: #e6edf8; }
+  .btn-blue { background: #044ab3; color: #fff; }
+  .btn-blue:hover { background-color: #0a3f94; }
+  .btn-label { padding-right: 0.4vw; white-space: nowrap; }
+  .btn-arrow { position: relative; display: grid; place-items: center; width: 2.8vw; height: 2.8vw; border-radius: 2px; background: #044ab3; color: #fff; overflow: hidden; flex: none; }
+  .btn-blue .btn-arrow { background: #fff; color: #044ab3; }
+  .btn-nav { display: inline-flex; align-items: center; gap: 0.9vw; height: 2.3vw; padding: 0 0.15vw 0 0.6vw; border-radius: 2.2px; background: #fff; color: #044ab3; font-size: 0.82vw; font-weight: 500; transition: background-color .42s cubic-bezier(.22,1,.36,1); }
+  .btn-nav:hover { background-color: #e6edf8; }
+  .btn-nav .btn-arrow { width: 1.8vw; height: 1.8vw; }
+  .arrow-a, .arrow-b { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  .arrow-b { transform: translate(-110%, 110%); }
+  .btn:hover .arrow-a, .btn-nav:hover .arrow-a, .card:hover .arrow-a { transform: translate(110%, -110%); }
+  .btn:hover .arrow-b, .btn-nav:hover .arrow-b, .card:hover .arrow-b { transform: none; }
+  .arrow-a svg, .arrow-b svg { width: 42%; height: 42%; }
+
+  /* language switch */
+  .lang-btn { font-family: "Fragment Mono", "Noto Sans SC", monospace; font-size: 0.78vw; padding: 0 0.45vw; height: 2.3vw; color: rgba(255,255,255,0.55); transition: color .3s ease; }
+  .lang-btn[aria-pressed="true"] { color: #fff; }
+  .lang-btn:hover { color: #fff; }
+
+  /* partner tiles */
+  .partner { display: grid; place-items: center; height: 9.24vw; border-radius: 4px; background-color: rgba(241,241,241,0.15); transition: background-color .4s ease; }
+  .partner:hover { background-color: rgba(241,241,241,0.07); }
+  .partner img { width: 80%; height: 70%; object-fit: contain; }
+
+  /* product cards */
+  .card { position: absolute; display: flex; flex-direction: column; border-radius: 5.4px; background: #044ab3; padding: 1.2vw; color: #fff; }
+  .card .btn-arrow { width: 2.5vw; height: 2.5vw; background: #fff; color: #044ab3; }
+  .chip { display: inline-flex; align-items: center; height: 1.4vw; padding: 0 0.45vw; border-radius: 2px; background: rgba(255,255,255,0.25); }
+
+  /* news */
+  .news-card { display: flex; flex-direction: column; gap: 0.95vw; padding: 1vw; background: rgba(4,74,179,0.08); color: #044ab3; transition: background-color .4s ease; }
+  .news-card:hover { background-color: rgba(4,74,179,0.14); }
+  .news-tag { display: inline-flex; align-items: center; height: 1.65vw; padding: 0 0.55vw; background: rgba(4,74,179,0.1); font-size: 0.78vw; }
+
+  /* bullets */
+  .sq { display: inline-block; width: 5px; height: 5px; background: currentColor; flex: none; }
+
+  /* pixel transition bands */
+  .cubes { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 5; pointer-events: none; }
+  .cubes-grid { position: absolute; left: 0; right: 0; top: calc(var(--up) * -4vw); display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); }
+  .cubes-grid i { display: block; aspect-ratio: 1 / 1; }
+
+  /* orb */
+  .orb-spin { transform-origin: 0 0; animation: orb-spin 120s linear infinite; }
+  @keyframes orb-spin { to { transform: rotate(360deg); } }
+  .flicker { animation: flicker 1.2s ease-in-out infinite; }
+  @keyframes flicker { 0%, 100% { opacity: .35; } 40% { opacity: .9; } 55% { opacity: .2; } 70% { opacity: .75; } }
+
+  /* hero entrance: headline lines slide up from a mask */
+  .line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .line-in { display: block; transform: translateY(105%); animation: line-up .95s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes line-up { to { transform: none; } }
+  .fade-in { opacity: 0; animation: fade-up .62s cubic-bezier(.22,1,.36,1) .45s forwards; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .62s cubic-bezier(.22,1,.36,1), transform .62s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .flow path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1), opacity .6s ease; }
+  .flow.in path { stroke-dashoffset: 0; opacity: 1; }
+
+  /* mobile menu */
+  .m-menu { clip-path: inset(0 0 100% 0); transition: clip-path .5s cubic-bezier(.22,1,.36,1); }
+  .m-menu.open { clip-path: inset(0 0 0 0); }
+
+  @media (max-width: 1023px) {
+    .t-h1 { font-size: 8.4vw; }
+    .line-mask, .line-in { display: inline; }
+    .line-in { transform: none; opacity: 0; animation: fade-up .62s cubic-bezier(.22,1,.36,1) forwards; }
+    html[lang="zh-CN"] .line-mask, html[lang="zh-CN"] .line-in { display: block; }
+    .t-h2 { font-size: 8.5vw; line-height: 1.08; }
+    .t-h2s { font-size: 10vw; line-height: 1.05; }
+    .t-h2xl { font-size: 15vw; }
+    .t-h2m { font-size: 8vw; }
+    .t-h3 { font-size: 6.5vw; line-height: 1.08; }
+    .t-h3u { font-size: 7.5vw; line-height: 1.05; }
+    .t-card { font-size: 5vw; }
+    .t-news { font-size: 5.2vw; }
+    .t-body { font-size: 3.6vw; line-height: 1.3; }
+    .t-xs { font-size: 3.2vw; }
+    .t-mono { font-size: 3.2vw; }
+    .t-chip { font-size: 2.4vw; }
+    .btn { height: 48px; width: 100%; font-size: 14px; padding: 0 4px 0 16px; }
+    .btn-arrow { width: 40px; height: 40px; }
+    .card { position: relative; padding: 16px; }
+    .card .btn-arrow { width: 36px; height: 36px; }
+    .chip { height: 18px; padding: 0 6px; }
+    .partner { height: 24vw; }
+    .news-card { gap: 12px; padding: 12px; }
+    .news-tag { height: 22px; padding: 0 8px; font-size: 11px; }
+    .lang-btn { font-size: 12px; height: 28px; padding: 0 6px; }
+  }
+
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .t-h1, html[lang="zh-CN"] .t-h2, html[lang="zh-CN"] .t-h2s, html[lang="zh-CN"] .t-h2xl, html[lang="zh-CN"] .t-h2m, html[lang="zh-CN"] .t-h3, html[lang="zh-CN"] .t-h3u { line-height: 1.3; }
+  html[lang="zh-CN"] .t-mono { letter-spacing: 0.04em; }
+  html[lang="zh-CN"] .t-h1, html[lang="zh-CN"] .t-h2, html[lang="zh-CN"] .t-h2s, html[lang="zh-CN"] .t-h2xl, html[lang="zh-CN"] .t-h2m, html[lang="zh-CN"] .t-h3, html[lang="zh-CN"] .t-h3u { letter-spacing: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .fade-in { opacity: 1; transform: none; }
+    .line-in { transform: none; }
+    .flow path { stroke-dashoffset: 0; opacity: 1; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Work Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Fragment Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0;right:0}.-left-\[14px\]{left:-14px}.bottom-\[-2\%\]{bottom:-2%}.bottom-\[36px\]{bottom:36px}.left-1\/2{left:50%}.left-\[64\%\]{left:64%}.right-\[-14\%\]{right:-14%}.right-\[28px\]{right:28px}.top-0{top:0}.top-\[-2px\]{top:-2px}.top-\[180px\]{top:180px}.top-\[22\%\]{top:22%}.top-\[22vw\]{top:22vw}.top-\[2px\]{top:2px}.top-\[330px\]{top:330px}.top-\[44\%\]{top:44%}.top-\[51px\]{top:51px}.z-0{z-index:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.mx-auto{margin-left:auto;margin-right:auto}.my-auto{margin-top:auto;margin-bottom:auto}.mb-2{margin-bottom:.5rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-\[300px\]{margin-top:300px}.mt-\[340px\]{margin-top:340px}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[1\.2\/1\]{aspect-ratio:1.2/1}.aspect-\[1\.28\/1\]{aspect-ratio:1.28/1}.aspect-square{aspect-ratio:1/1}.size-2{width:.5rem;height:.5rem}.h-40{height:10rem}.h-\[100svh\]{height:100svh}.h-\[116vw\]{height:116vw}.h-\[22px\]{height:22px}.h-\[300px\]{height:300px}.h-\[420px\]{height:420px}.h-\[44px\]{height:44px}.h-\[51px\]{height:51px}.h-\[52\%\]{height:52%}.h-\[94vw\]{height:94vw}.h-\[calc\(100svh\+4px\)\]{height:calc(100svh + 4px)}.h-\[calc\(100svh-51px\)\]{height:calc(100svh - 51px)}.h-full{height:100%}.w-\[84vw\]{width:84vw}.w-\[88vw\]{width:88vw}.w-\[92\%\]{width:92%}.w-auto{width:auto}.w-full{width:100%}.max-w-\[300px\]{max-width:300px}.max-w-\[86vw\]{max-width:86vw}.max-w-\[90vw\]{max-width:90vw}.max-w-\[92vw\]{max-width:92vw}.max-w-\[95vw\]{max-width:95vw}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-start{scroll-snap-align:start}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-\[10px\]{gap:10px}.gap-\[14px\]{gap:14px}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-10{row-gap:2.5rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-l{border-left-width:1px}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.bg-cobalt{--tw-bg-opacity:1;background-color:rgb(4 74 179/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(21 21 21/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.object-contain{-o-object-fit:contain;object-fit:contain}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-14{padding-bottom:3.5rem}.pb-16{padding-bottom:4rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-1{padding-left:.25rem}.pl-2{padding-left:.5rem}.pt-10{padding-top:2.5rem}.pt-14{padding-top:3.5rem}.pt-16{padding-top:4rem}.pt-24{padding-top:6rem}.pt-6{padding-top:1.5rem}.pt-\[84px\]{padding-top:84px}.text-center{text-align:center}.font-mono{font-family:Fragment Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Work Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[1\.45\]{line-height:1.45}.leading-none{line-height:1}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-\[0\.18em\]{letter-spacing:.18em}.text-cobalt{--tw-text-opacity:1;color:rgb(4 74 179/var(--tw-text-opacity,1))}.text-steel{--tw-text-opacity:1;color:rgb(91 91 91/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/50{color:hsla(0,0%,100%,.5)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/90{color:hsla(0,0%,100%,.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.placeholder\:text-white\/50::-moz-placeholder{color:hsla(0,0%,100%,.5)}.placeholder\:text-white\/50::placeholder{color:hsla(0,0%,100%,.5)}.hover\:bg-\[\#0a3f94\]:hover{--tw-bg-opacity:1;background-color:rgb(10 63 148/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:text-white\/60:hover{color:hsla(0,0%,100%,.6)}@media (min-width:1024px){.lg\:absolute{position:absolute}.lg\:sticky{position:sticky}.lg\:-left-\[1\.25vw\]{left:-1.25vw}.lg\:bottom-\[24px\]{bottom:24px}.lg\:bottom-\[60px\]{bottom:60px}.lg\:left-0{left:0}.lg\:left-\[106\.6vw\]{left:106.6vw}.lg\:left-\[137vw\]{left:137vw}.lg\:left-\[15\.4vw\]{left:15.4vw}.lg\:left-\[167\.4vw\]{left:167.4vw}.lg\:left-\[197\.8vw\]{left:197.8vw}.lg\:left-\[22\.5vw\]{left:22.5vw}.lg\:left-\[28px\]{left:28px}.lg\:left-\[29\.4vw\]{left:29.4vw}.lg\:left-\[41\.8vw\]{left:41.8vw}.lg\:left-\[45\.8vw\]{left:45.8vw}.lg\:left-\[50vw\]{left:50vw}.lg\:left-\[56\.2vw\]{left:56.2vw}.lg\:left-\[76\.2vw\]{left:76.2vw}.lg\:right-\[28px\]{right:28px}.lg\:top-0{top:0}.lg\:top-1\/2{top:50%}.lg\:top-\[0\.5vw\]{top:.5vw}.lg\:top-\[104vw\]{top:104vw}.lg\:top-\[115px\]{top:115px}.lg\:top-\[12vw\]{top:12vw}.lg\:top-\[16vw\]{top:16vw}.lg\:top-\[18\.9vw\]{top:18.9vw}.lg\:top-\[20vw\]{top:20vw}.lg\:top-\[21vw\]{top:21vw}.lg\:top-\[24\.3vw\]{top:24.3vw}.lg\:top-\[27vw\]{top:27vw}.lg\:top-\[52vw\]{top:52vw}.lg\:top-\[75vw\]{top:75vw}.lg\:order-1{order:1}.lg\:order-2{order:2}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-start-1{grid-column-start:1}.lg\:col-start-2{grid-column-start:2}.lg\:col-start-3{grid-column-start:3}.lg\:col-start-4{grid-column-start:4}.lg\:col-start-5{grid-column-start:5}.lg\:col-start-6{grid-column-start:6}.lg\:row-start-1{grid-row-start:1}.lg\:row-start-2{grid-row-start:2}.lg\:row-start-3{grid-row-start:3}.lg\:mb-\[0\.6vw\]{margin-bottom:.6vw}.lg\:ml-\[48\.1vw\]{margin-left:48.1vw}.lg\:mr-auto{margin-right:auto}.lg\:mt-0{margin-top:0}.lg\:mt-\[0\.8vw\]{margin-top:.8vw}.lg\:mt-\[1\.1vw\]{margin-top:1.1vw}.lg\:mt-\[1\.2vw\]{margin-top:1.2vw}.lg\:mt-\[1\.3vw\]{margin-top:1.3vw}.lg\:mt-\[1\.4vw\]{margin-top:1.4vw}.lg\:mt-\[1\.6vw\]{margin-top:1.6vw}.lg\:mt-\[1\.9vw\]{margin-top:1.9vw}.lg\:mt-\[124px\]{margin-top:124px}.lg\:mt-\[244px\]{margin-top:244px}.lg\:mt-\[31px\]{margin-top:31px}.lg\:mt-\[72px\]{margin-top:72px}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:inline-flex{display:inline-flex}.lg\:grid{display:grid}.lg\:contents{display:contents}.lg\:hidden{display:none}.lg\:h-\[1\.55vw\]{height:1.55vw}.lg\:h-\[118\.9vw\]{height:118.9vw}.lg\:h-\[2\.65vw\]{height:2.65vw}.lg\:h-\[2\.9vw\]{height:2.9vw}.lg\:h-\[24\.2vw\]{height:24.2vw}.lg\:h-\[25\.8vw\]{height:25.8vw}.lg\:h-\[28\.2vw\]{height:28.2vw}.lg\:h-\[28\.9vw\]{height:28.9vw}.lg\:h-\[30\.4vw\]{height:30.4vw}.lg\:h-\[66px\]{height:66px}.lg\:h-\[67\.85vw\]{height:67.85vw}.lg\:h-\[78\.1vw\]{height:78.1vw}.lg\:h-\[calc\(100vh\+4px\)\]{height:calc(100vh + 4px)}.lg\:h-\[calc\(3780\/1440\*100vw\)\]{height:262.5vw}.lg\:h-full{height:100%}.lg\:h-screen{height:100vh}.lg\:w-\[21\.6vw\]{width:21.6vw}.lg\:w-\[22\.2vw\]{width:22.2vw}.lg\:w-\[23\.3vw\]{width:23.3vw}.lg\:w-\[24\.2vw\]{width:24.2vw}.lg\:w-\[24\.8vw\]{width:24.8vw}.lg\:w-\[24\.9vw\]{width:24.9vw}.lg\:w-\[25\.8vw\]{width:25.8vw}.lg\:w-\[25vw\]{width:25vw}.lg\:w-\[26\.1vw\]{width:26.1vw}.lg\:w-\[26vw\]{width:26vw}.lg\:w-\[27\.8vw\]{width:27.8vw}.lg\:w-\[37\.5vw\]{width:37.5vw}.lg\:w-\[50vw\]{width:50vw}.lg\:w-\[52vw\]{width:52vw}.lg\:w-\[62\.5vw\]{width:62.5vw}.lg\:w-\[8vw\]{width:8vw}.lg\:w-auto{width:auto}.lg\:min-w-\[11\.6vw\]{min-width:11.6vw}.lg\:min-w-\[12\.6vw\]{min-width:12.6vw}.lg\:min-w-\[13\.2vw\]{min-width:13.2vw}.lg\:min-w-\[13\.9vw\]{min-width:13.9vw}.lg\:min-w-\[15\.6vw\]{min-width:15.6vw}.lg\:max-w-\[21vw\]{max-width:21vw}.lg\:max-w-\[29\.9vw\]{max-width:29.9vw}.lg\:max-w-\[33vw\]{max-width:33vw}.lg\:max-w-\[34vw\]{max-width:34vw}.lg\:max-w-\[45vw\]{max-width:45vw}.lg\:max-w-\[50vw\]{max-width:50vw}.lg\:max-w-none{max-width:none}.lg\:snap-none{scroll-snap-type:none}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:grid-cols-\[27vw_1fr\]{grid-template-columns:27vw 1fr}.lg\:grid-cols-\[48\.1vw_27vw_1fr\]{grid-template-columns:48.1vw 27vw 1fr}.lg\:flex-row{flex-direction:row}.lg\:flex-row-reverse{flex-direction:row-reverse}.lg\:items-end{align-items:flex-end}.lg\:justify-between{justify-content:space-between}.lg\:gap-0{gap:0}.lg\:gap-\[0\.75vw\]{gap:.75vw}.lg\:gap-\[1\.75vw\]{gap:1.75vw}.lg\:gap-\[1vw\]{gap:1vw}.lg\:gap-x-\[1vw\]{-moz-column-gap:1vw;column-gap:1vw}.lg\:gap-y-\[2vw\]{row-gap:2vw}.lg\:gap-y-\[4\.6vw\]{row-gap:4.6vw}.lg\:overflow-visible{overflow:visible}.lg\:px-0{padding-left:0;padding-right:0}.lg\:px-\[0\.85vw\]{padding-left:.85vw;padding-right:.85vw}.lg\:px-\[28px\]{padding-left:28px;padding-right:28px}.lg\:py-\[100\.8px\]{padding-top:100.8px;padding-bottom:100.8px}.lg\:pb-0{padding-bottom:0}.lg\:pb-\[190\.8px\]{padding-bottom:190.8px}.lg\:pb-\[191px\]{padding-bottom:191px}.lg\:pb-\[24px\]{padding-bottom:24px}.lg\:pb-\[36px\]{padding-bottom:36px}.lg\:pb-\[80px\]{padding-bottom:80px}.lg\:pl-\[54\.8vw\]{padding-left:54.8vw}.lg\:pt-\[100\.8px\]{padding-top:100.8px}.lg\:pt-\[187px\]{padding-top:187px}.lg\:pt-\[191px\]{padding-top:191px}.lg\:pt-\[19vw\]{padding-top:19vw}.lg\:pt-\[500px\]{padding-top:500px}.lg\:pt-\[64px\]{padding-top:64px}.lg\:pt-\[94px\]{padding-top:94px}.lg\:text-\[0\.9vw\]{font-size:.9vw}.lg\:text-\[1\.05vw\]{font-size:1.05vw}.lg\:text-\[1\.95vw\]{font-size:1.95vw}.lg\:text-\[2\.1vw\]{font-size:2.1vw}.lg\:leading-\[1\.6\]{line-height:1.6}}</style>
+</head>
+<body class="bg-cobalt font-sans text-white">
+
+<!-- Navigation -->
+<header id="top-nav" data-tone="cobalt" class="fixed inset-x-0 top-0 z-50 flex h-[51px] items-center justify-between px-4 lg:h-[66px] lg:px-[28px]">
+  <a href="#" class="logo-link flex items-center gap-[10px] text-white" aria-label="Halyard home">
+    <svg class="h-[22px] w-auto lg:h-[1.55vw]" viewBox="0 0 28 22" fill="currentColor" aria-hidden="true">
+      <rect x="0" y="6" width="5" height="5" opacity=".45"/><rect x="5" y="1" width="5" height="5"/><rect x="5" y="11" width="5" height="5" opacity=".7"/><rect x="10" y="6" width="5" height="10"/><rect x="15" y="1" width="5" height="5" opacity=".45"/><rect x="15" y="16" width="5" height="5"/><rect x="20" y="6" width="5" height="5" opacity=".7"/><rect x="20" y="11" width="5" height="10"/>
+    </svg>
+    <span class="font-mono text-[15px] uppercase tracking-[0.18em] lg:text-[1.05vw]">Halyard</span>
+  </a>
+  <nav class="nav-panel t-nav absolute left-1/2 hidden -translate-x-1/2 lg:flex" aria-label="Primary">
+    <a href="#" class="nav-link is-active">Home</a>
+    <a href="#products" class="nav-link">Products</a>
+    <a href="#partners" class="nav-link">Partners</a>
+    <a href="#news" class="nav-link">News</a>
+    <a href="#news" class="nav-link">Blog</a>
+  </nav>
+  <div class="flex items-center gap-2">
+    <div class="nav-panel t-nav hidden lg:flex">
+      <a href="#" class="nav-link">Careers</a>
+      <a href="#about" class="nav-link">Company</a>
+      <a href="#contact" class="btn-nav"><span class="btn-label">Get in Touch</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      <div role="group" aria-label="Language" class="flex items-center border-l border-white/20 pl-1">
+        <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <div role="group" aria-label="Language" class="flex items-center lg:hidden">
+      <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+    </div>
+    <button type="button" id="burger" class="burger flex items-center gap-3 pl-2 text-[15px] lg:hidden" aria-expanded="false" aria-controls="m-menu">
+      <span>Menu</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="6" height="6"/><rect x="10" y="0" width="6" height="6"/><rect x="0" y="10" width="6" height="6"/><rect x="10" y="10" width="6" height="6"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu (below lg) -->
+<div id="m-menu" class="m-menu fixed inset-x-0 top-[51px] z-40 bg-cobalt lg:hidden">
+  <div class="flex h-[calc(100svh-51px)] flex-col justify-between px-4 pb-8 pt-6">
+    <div class="flex flex-col gap-4 text-[28px] leading-none">
+      <a href="#" class="flex items-center gap-3"><span class="sq"></span><span>Home</span></a>
+      <a href="#products" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>Products</span></a>
+      <a href="#partners" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>Partners</span></a>
+      <a href="#news" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>News</span></a>
+      <a href="#news" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>Blog</span></a>
+      <a href="#" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>Careers</span></a>
+      <a href="#about" class="flex items-center gap-3"><span class="sq opacity-0"></span><span>Company</span></a>
+    </div>
+    <a href="#contact" class="btn"><span class="btn-label">Get in Touch</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+  </div>
+</div>
+
+<div class="page relative">
+
+  <!-- Hero -->
+  <main class="hero relative z-10" data-tone="cobalt">
+    <div class="relative flex h-[100svh] flex-col justify-end px-4 pb-6 lg:h-screen lg:px-[28px] lg:pb-[36px]">
+      <h1 class="t-h1 max-w-[95vw] lg:max-w-[45vw]"><span class="line-mask"><span class="line-in">Settlement-Grade Rails</span></span> <span class="line-mask"><span class="line-in" style="animation-delay:.08s">for the Strata Network</span></span></h1>
+      <div class="fade-in mt-5 lg:mt-[1.3vw]">
+        <a href="#contact" class="btn lg:min-w-[13.2vw]"><span class="btn-label">Get in Touch</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      </div>
+      <small class="t-mono absolute bottom-[36px] right-[28px] hidden text-white/60 lg:block">Scroll down</small>
+    </div>
+  </main>
+
+  <!-- Hero background: radial line orb -->
+  <div class="hero-bg pointer-events-none absolute inset-x-0 top-[-2px] z-0 h-[calc(100svh+4px)] lg:h-[calc(100vh+4px)]" aria-hidden="true">
+    <div class="absolute left-1/2 top-[44%] aspect-square w-[84vw] -translate-x-1/2 -translate-y-1/2 lg:top-1/2 lg:w-[37.5vw]">
+      <svg id="orb" class="h-full w-full overflow-visible" viewBox="-300 -300 600 600"></svg>
+      <span class="t-mono flicker absolute right-[-14%] top-[22%] text-white/50">Indexing...</span>
+      <span class="t-mono flicker absolute bottom-[-2%] left-[64%] text-white/80" style="animation-delay:.5s">Routing...</span>
+    </div>
+  </div>
+
+  <!-- Foundation + partners -->
+  <section id="about" class="built relative" data-tone="cobalt">
+    <div class="bf-a relative px-4 pb-16 pt-16 lg:px-[28px] lg:pb-[191px] lg:pt-[191px]">
+      <div class="bf-head relative z-10">
+        <p class="t-mono reveal flex items-center gap-[10px] lg:inline-flex"><span class="sq"></span><span>Foundation</span></p>
+        <h2 class="t-h2 reveal mt-5 max-w-[92vw] lg:mt-[31px] lg:max-w-[50vw]">Engineered for Regulated Capital</h2>
+      </div>
+      <div class="bf-lines pointer-events-none absolute inset-x-0 top-[180px] h-[420px] lg:top-[115px] lg:h-[67.85vw]" aria-hidden="true">
+        <svg class="flow h-full w-full" viewBox="0 0 1440 977" preserveAspectRatio="xMidYMid slice" fill="none" data-flow="foundation"></svg>
+      </div>
+      <div class="bf-exec relative z-10 mt-[300px] lg:mt-[244px] lg:pl-[54.8vw]">
+        <div class="lg:w-[25.8vw]">
+          <h3 class="t-h3 reveal">From minting to final settlement on one programmable stack</h3>
+          <p class="t-body reveal mt-4 lg:mt-[1.2vw]">Halyard gives regulated institutions a single operating layer on Strata, joining token issuance, safekeeping and trade execution in one stack they can configure. Every module is permissioned by design, so teams set their own approval paths, roles and settlement rules while plugging into the core banking and treasury systems they already run.</p>
+          <div class="reveal mt-6 lg:mt-[1.6vw]">
+            <a href="#about" class="btn lg:min-w-[13.9vw]"><span class="btn-label">About Us</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="partners" class="bf-b relative px-4 pb-24 pt-10 lg:px-[28px] lg:pb-[191px] lg:pt-[191px]">
+      <div class="bf-phead text-center">
+        <h2 class="t-h2s mx-auto max-w-[90vw] lg:max-w-[33vw]">Backed by market builders</h2>
+        <p class="t-body mx-auto mt-5 max-w-[86vw] lg:mt-[1.6vw] lg:max-w-[29.9vw]">Our network reaches past the lab. We sponsor open-source tooling, fund research grants and run workshops, hackathons and meetups that bring engineers face to face with live settlement problems, so everything we ship is tested against both peer review and production load.</p>
+      </div>
+      <div class="bf-grid mt-10 grid grid-cols-2 gap-[10px] lg:mt-[124px] lg:grid-cols-6 lg:gap-[1vw]">
+        <a href="#" class="partner lg:col-start-3 lg:row-start-1"><img data-art="logo-0" alt="Torva" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-1 lg:row-start-2"><img data-art="logo-1" alt="Halden Ledger Society" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-2 lg:row-start-2"><img data-art="logo-2" alt="Strata" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-4 lg:row-start-2"><img loading="lazy" decoding="async" data-art="logo-3" alt="Pellam Labs" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-5 lg:row-start-2"><img loading="lazy" decoding="async" data-art="logo-4" alt="Ostrom Capital" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-6 lg:row-start-2"><img loading="lazy" decoding="async" data-art="logo-5" alt="Ledger Guild" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-3 lg:row-start-3"><img loading="lazy" decoding="async" data-art="logo-6" alt="Wexford Chain Society" width="200" height="100"></a>
+        <a href="#" class="partner lg:col-start-5 lg:row-start-3"><img loading="lazy" decoding="async" data-art="logo-7" alt="Silvan Partners" width="200" height="100"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="products relative bg-ink" data-tone="ink">
+    <div class="cubes" aria-hidden="true"><div class="cubes-grid" data-above="#151515" data-below="#044ab3" data-up="3" data-down="2" data-seed="11"></div></div>
+    <div class="prod-pin relative pb-12 pt-[84px] lg:h-[calc(3780/1440*100vw)] lg:pb-0 lg:pt-[187px]">
+      <div class="prod-head relative px-4 lg:px-[28px]">
+        <h2 class="t-h2xl reveal lg:w-[50vw]">Platform<br>Modules</h2>
+        <div class="mt-8 lg:absolute lg:right-[28px] lg:top-0 lg:mt-0 lg:w-[26.1vw]">
+          <p class="t-body reveal">A full set of configurable modules that let institutions plug into the Strata Network and its guarantees. Together they cover the whole journey of a digital asset, from compliant issuance through servicing, safekeeping and transfer.</p>
+          <div class="reveal mt-6 lg:mt-[1.4vw]">
+            <a href="#products" class="btn lg:min-w-[15.6vw]"><span class="btn-label">Explore Modules</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="prod-stage mt-12 overflow-hidden lg:sticky lg:top-0 lg:mt-[72px] lg:h-screen">
+        <div id="prod-row" class="prod-row flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 lg:block lg:h-full lg:snap-none lg:gap-0 lg:overflow-visible lg:px-0">
+          <!-- cards: left/top/width/height as vw at 1440 -->
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[15.4vw] lg:top-[16vw] lg:h-[30.4vw] lg:w-[26vw]" data-drift="6">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Custody</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-0" alt="Circuit drawing of a processor core" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">HL Vault Wallet</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Self-custody wallet built for institutional desks, with policy controls and multi-party approval.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[45.8vw] lg:top-[24.3vw] lg:h-[28.9vw] lg:w-[24.8vw]" data-drift="10">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Issuance</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-1" alt="Circuit drawing of nested traces with nodes" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">HL Mint</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Compliant issuance engine for creating, servicing and governing digital assets with rules embedded in contract logic.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[76.2vw] lg:top-[18.9vw] lg:h-[25.8vw] lg:w-[22.2vw]" data-drift="8">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Yield</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-2" alt="Circuit drawing of concentric squares" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">HL Reserve</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Staking and yield rails that give institutions access to compliant returns across the Strata Network.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[106.6vw] lg:top-[12vw] lg:h-[28.2vw] lg:w-[23.3vw]" data-drift="14">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Settlement</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-3" alt="Circuit drawing of a routed bus with a gate" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">Confidential Transfer Rails</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Move digital assets with configurable privacy, selective disclosure and dependable settlement across multi-party workflows.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[137vw] lg:top-[20vw] lg:h-[28.2vw] lg:w-[24.2vw]" data-drift="12">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Contracts</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-4" alt="Circuit drawing of overlapping register blocks" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">Smart Contract Engineering</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Bespoke contract development so institutions can ship applications with audited logic, fine-grained control and tailored rollout.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[167.4vw] lg:top-[27vw] lg:h-[28.2vw] lg:w-[24.2vw]" data-drift="16">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Network</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-5" alt="Circuit drawing of stepped trace bundles" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">Validator Operations</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Strata Network infrastructure for institutional validation with steady uptime, hardened operations and fast onboarding.</p>
+          </a>
+          <a href="#" class="card w-[88vw] shrink-0 snap-start h-[116vw] lg:left-[197.8vw] lg:top-[21vw] lg:h-[24.2vw] lg:w-[21.6vw]" data-drift="12">
+            <div class="flex items-start justify-between"><span class="chip t-chip">Liquidity</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div>
+            <img loading="lazy" decoding="async" data-art="chip-6" alt="Circuit drawing of two crossing trace bundles" class="mx-auto my-auto h-[52%] w-[92%] object-contain" width="300" height="220">
+            <h3 class="t-card">Swap &amp; Exchange Kit</h3>
+            <p class="t-xs mt-2 text-white/90 lg:mt-[0.8vw]">Swap infrastructure that lets institutions trade assets with privacy, full audit trails and final settlement.</p>
+          </a>
+        </div>
+        <div id="prod-dots" class="mt-5 flex justify-center gap-[10px] lg:hidden" aria-hidden="true">
+          <i class="block size-2 rounded-full bg-white"></i><i class="block size-2 rounded-full bg-white/30"></i><i class="block size-2 rounded-full bg-white/30"></i><i class="block size-2 rounded-full bg-white/30"></i><i class="block size-2 rounded-full bg-white/30"></i><i class="block size-2 rounded-full bg-white/30"></i><i class="block size-2 rounded-full bg-white/30"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-sides relative px-4 py-14 lg:px-[28px] lg:py-[100.8px]">
+      <div class="flex flex-col gap-8 lg:flex-row lg:gap-[1.75vw]">
+        <img loading="lazy" decoding="async" data-art="towers" alt="Line drawing of three office towers seen from below" class="aspect-[1.2/1] w-full lg:w-[62.5vw]" width="900" height="750">
+        <div class="flex flex-col justify-between gap-8 lg:w-[27.8vw]">
+          <h2 class="t-h2m reveal">Made for the systems markets already run on</h2>
+          <div>
+            <p class="t-body reveal">Halyard lets institutions run digital assets inside governed, auditable environments. From first issuance to final execution, each component is built to slot into the financial systems and processes teams rely on today.</p>
+            <div class="reveal mt-6 lg:mt-[1.4vw]">
+              <a href="#partners" class="btn lg:min-w-[11.6vw]"><span class="btn-label">Partners</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use cases -->
+  <section class="cutting relative bg-cobalt pb-16 pt-24 lg:pb-[80px] lg:pt-[500px]" data-tone="cobalt">
+    <div class="cubes" aria-hidden="true"><div class="cubes-grid" data-above="#044ab3" data-below="#151515" data-up="2" data-down="2" data-seed="23"></div></div>
+    <div class="cut-inner relative px-4 lg:h-[118.9vw] lg:px-[28px]">
+      <h2 class="t-h2 reveal relative z-10 max-w-[92vw] lg:w-[52vw] lg:max-w-none">Leading the shift to on-chain operations</h2>
+      <div class="cut-lines pointer-events-none absolute inset-x-0 top-[22vw] hidden h-[94vw] lg:block" aria-hidden="true">
+        <svg class="flow h-full w-full" viewBox="0 0 1440 1354" fill="none" data-flow="cases"></svg>
+      </div>
+      <div class="mt-12 flex flex-col gap-12 lg:mt-0 lg:block">
+        <div class="case reveal relative lg:absolute lg:left-[56.2vw] lg:top-[21vw] lg:w-[25vw]">
+          <span class="sq absolute -left-[14px] top-[2px] lg:-left-[1.25vw]"></span>
+          <p class="t-h3u" role="heading" aria-level="3">Tokenised Securities</p>
+          <p class="t-body mt-3 text-white/80 lg:mt-[1.1vw]">Issue and service digital securities and real-world assets with compliance, permissions and controls enforced in the contract itself. Built for layered ownership, transfer restrictions and multi-jurisdiction rules.</p>
+        </div>
+        <div class="case reveal relative lg:absolute lg:left-[22.5vw] lg:top-[52vw] lg:w-[25vw]">
+          <span class="sq absolute -left-[14px] top-[2px] lg:-left-[1.25vw]"></span>
+          <p class="t-h3u" role="heading" aria-level="3">Treasury Management</p>
+          <p class="t-body mt-3 text-white/80 lg:mt-[1.1vw]">Private, secure movement of cash between entities, counterparties and regions. Gives treasury teams command of liquidity, sweeps and settlement with full visibility and reporting.</p>
+        </div>
+        <div class="case reveal relative lg:absolute lg:left-[41.8vw] lg:top-[75vw] lg:w-[25vw]">
+          <span class="sq absolute -left-[14px] top-[2px] lg:-left-[1.25vw]"></span>
+          <p class="t-h3u" role="heading" aria-level="3">Payroll &amp; Disbursements</p>
+          <p class="t-body mt-3 text-white/80 lg:mt-[1.1vw]">Automated payouts of digital assets to staff, suppliers and partners, with scheduled runs, approval chains and reporting tailored to institutional operations.</p>
+        </div>
+        <div class="case reveal relative lg:absolute lg:left-[22.5vw] lg:top-[104vw] lg:w-[25vw]">
+          <span class="sq absolute -left-[14px] top-[2px] lg:-left-[1.25vw]"></span>
+          <p class="t-h3u" role="heading" aria-level="3">Trading &amp; Clearing</p>
+          <p class="t-body mt-3 text-white/80 lg:mt-[1.1vw]">High-throughput rails for exchange, execution and final clearing. Built for heavy volume with deterministic outcomes, audit trails and integration into existing trading venues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="newsroom relative bg-white text-cobalt" data-tone="paper">
+    <div class="cubes" aria-hidden="true"><div class="cubes-grid" data-above="#ffffff" data-below="#044ab3" data-up="2" data-down="1" data-seed="37"></div></div>
+    <div class="px-4 pb-24 pt-16 lg:px-[28px] lg:pb-[190.8px] lg:pt-[100.8px]">
+      <h2 class="t-h2s">Latest News</h2>
+      <div class="overflow-hidden">
+      <div class="news-list mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto lg:mt-[1.9vw] lg:grid lg:grid-cols-3 lg:gap-x-[1vw] lg:gap-y-[2vw] lg:overflow-visible">
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:w-auto">
+          <img loading="lazy" decoding="async" data-art="news-0" alt="Line drawing of a room full of laptops" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Event</span><span class="news-tag">10.14.26</span></div>
+          <h3 class="t-news">Inside the largest in-person Strata builders weekend of 2026</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:w-auto">
+          <img loading="lazy" decoding="async" data-art="news-1" alt="Line drawing of a tower sending signal rings" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Research</span><span class="news-tag">06.02.26</span></div>
+          <h3 class="t-news">Harborline settles $1.2B in tokenised repo: lessons from the pilot</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:w-auto">
+          <img loading="lazy" decoding="async" data-art="news-2" alt="Line drawing of arrows crossing a corridor" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Partnership</span><span class="news-tag">05.19.26</span></div>
+          <h3 class="t-news">Halyard backs a $40M mobile-money corridor with Kesho Pay</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:hidden">
+          <img loading="lazy" decoding="async" data-art="news-3" alt="Line drawing of a globe with meridians" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Product</span><span class="news-tag">04.08.26</span></div>
+          <h3 class="t-news">HL Vault Wallet adds policy-based approvals for treasury desks</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:hidden">
+          <img loading="lazy" decoding="async" data-art="news-4" alt="Line drawing of a rising bar chart" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Research</span><span class="news-tag">03.21.26</span></div>
+          <h3 class="t-news">What a year of on-chain collateral taught us about intraday liquidity</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:hidden">
+          <img loading="lazy" decoding="async" data-art="news-5" alt="Line drawing of concentric rings" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Event</span><span class="news-tag">02.12.26</span></div>
+          <h3 class="t-news">Halyard engineers host a validator workshop for university labs</h3>
+        </a>
+        <a href="#" class="news-card w-[88vw] shrink-0 snap-start lg:hidden">
+          <img loading="lazy" decoding="async" data-art="news-6" alt="Line drawing of stacked blocks" class="aspect-[1.28/1] w-full" width="512" height="400">
+          <div class="flex gap-1"><span class="news-tag">Company</span><span class="news-tag">01.06.26</span></div>
+          <h3 class="t-news">Opening our Singapore engineering office</h3>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="cta relative bg-white text-cobalt" data-tone="paper">
+    <div class="cta-inner relative px-4 pb-14 pt-16 lg:h-[78.1vw] lg:px-[28px] lg:pb-0 lg:pt-[94px]">
+      <div class="cta-lines pointer-events-none absolute inset-x-0 top-[330px] h-[300px] lg:top-0 lg:h-full" aria-hidden="true">
+        <svg class="flow h-full w-full" viewBox="0 0 1440 1125" preserveAspectRatio="xMidYMid slice" fill="none" data-flow="cta"></svg>
+      </div>
+      <div class="cta-flex relative z-10">
+        <p class="t-mono reveal flex items-center gap-[10px] lg:absolute lg:left-0 lg:top-[0.5vw] lg:inline-flex"><span class="sq"></span><span>Let's talk</span></p>
+        <div class="mt-8 lg:ml-[48.1vw] lg:mt-0">
+          <h2 class="t-h2s reveal max-w-[92vw] lg:max-w-[34vw]">Ship on Strata with Halyard</h2>
+          <div class="reveal mt-6 lg:mt-[1.4vw]">
+            <a href="mailto:hello@halyard.example" class="btn btn-blue lg:min-w-[12.6vw]"><span class="btn-label">Get in Touch</span><span class="btn-arrow"><span class="arrow-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span><span class="arrow-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+          </div>
+        </div>
+      </div>
+      <p class="t-body relative z-10 mt-[340px] max-w-[300px] lg:absolute lg:bottom-[60px] lg:left-[28px] lg:mt-0 lg:max-w-[21vw]">One operating layer for institutions working at scale. Our engineers sit alongside partner teams to deliver solutions shaped around live financial systems.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative bg-ink text-white" data-tone="ink">
+    <div class="foot-main grid gap-12 px-4 pb-10 pt-14 lg:grid-cols-[48.1vw_27vw_1fr] lg:gap-0 lg:px-[28px] lg:pb-0 lg:pt-[64px]">
+      <div>
+        <p class="text-[28px] leading-none lg:text-[1.95vw]">Speak with<br>the Halyard team</p>
+        <form class="mt-6 flex flex-col gap-3 lg:mt-[1.2vw] lg:flex-row lg:gap-[0.75vw]" onsubmit="return false">
+          <input type="email" placeholder="Work email" aria-label="Work email" class="h-[44px] w-full rounded-[2px] border border-white/25 bg-transparent px-3 text-[14px] text-white placeholder:text-white/50 lg:h-[2.65vw] lg:w-[24.9vw] lg:px-[0.85vw] lg:text-[0.9vw]">
+          <button type="submit" class="h-[44px] rounded-[2px] bg-cobalt px-6 text-[14px] font-medium transition-colors duration-300 hover:bg-[#0a3f94] lg:h-[2.65vw] lg:w-[8vw] lg:text-[0.9vw]">Subscribe</button>
+        </form>
+      </div>
+      <div class="foot-cols col-span-1 grid grid-cols-2 gap-x-4 gap-y-10 text-[14px] leading-[1.45] lg:col-span-2 lg:grid-cols-[27vw_1fr] lg:gap-y-[4.6vw] lg:text-[0.9vw]">
+        <div>
+          <p class="mb-2 text-steel lg:mb-[0.6vw]">Company</p>
+          <ul><li><a href="#" class="hover:text-white/60 transition-colors">Home</a></li><li><a href="#products" class="hover:text-white/60 transition-colors">Products</a></li><li><a href="#partners" class="hover:text-white/60 transition-colors">Partners</a></li><li><a href="#about" class="hover:text-white/60 transition-colors">Company</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Careers</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Docs</a></li></ul>
+        </div>
+        <div>
+          <p class="mb-2 text-steel lg:mb-[0.6vw]">Products</p>
+          <ul><li><a href="#" class="hover:text-white/60 transition-colors">HL Vault Wallet</a></li><li><a href="#" class="hover:text-white/60 transition-colors">HL Mint</a></li><li><a href="#" class="hover:text-white/60 transition-colors">HL Reserve</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Confidential Transfer Rails</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Smart Contract Engineering</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Validator Operations</a></li><li><a href="#" class="hover:text-white/60 transition-colors">Swap &amp; Exchange Kit</a></li></ul>
+        </div>
+        <div>
+          <p class="mb-2 text-steel lg:mb-[0.6vw]">Media</p>
+          <ul><li><a href="#news" class="hover:text-white/60 transition-colors">News</a></li><li><a href="#news" class="hover:text-white/60 transition-colors">Blog</a></li></ul>
+        </div>
+        <div>
+          <p class="mb-2 text-steel lg:mb-[0.6vw]">Social</p>
+          <ul><li><a href="#" class="hover:text-white/60 transition-colors">LinkedIn, Halyard</a></li><li><a href="#" class="hover:text-white/60 transition-colors">X, Halyard</a></li><li><a href="#" class="hover:text-white/60 transition-colors">X, HL Vault</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-last relative flex flex-col gap-8 px-4 pb-8 pt-16 lg:flex-row-reverse lg:items-end lg:justify-between lg:px-[28px] lg:pb-[24px] lg:pt-[19vw]">
+      <div class="flex justify-between gap-4 text-[12px] text-white/50 lg:contents lg:text-[0.9vw]">
+        <span class="lg:order-1">All rights reserved.</span>
+        <span class="lg:absolute lg:bottom-[24px] lg:left-[29.4vw]">©2026 Halyard</span>
+      </div>
+      <ul class="flex flex-col gap-1 text-[13px] text-white/50 lg:absolute lg:bottom-[24px] lg:left-[50vw] lg:text-[0.9vw] lg:leading-[1.6]">
+        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li><li><a href="#" class="hover:text-white transition-colors">Terms of Use</a></li><li><a href="#" class="hover:text-white transition-colors">Cookie Settings</a></li>
+      </ul>
+      <a href="#" class="logo-link flex items-center gap-[14px] lg:order-2 lg:mr-auto" aria-label="Halyard home">
+        <svg class="h-[44px] w-auto lg:h-[2.9vw]" viewBox="0 0 28 22" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="5" height="5" opacity=".45"/><rect x="5" y="1" width="5" height="5"/><rect x="5" y="11" width="5" height="5" opacity=".7"/><rect x="10" y="6" width="5" height="10"/><rect x="15" y="1" width="5" height="5" opacity=".45"/><rect x="15" y="16" width="5" height="5"/><rect x="20" y="6" width="5" height="5" opacity=".7"/><rect x="20" y="11" width="5" height="10"/></svg>
+        <span class="font-mono text-[30px] uppercase leading-none tracking-[0.16em] lg:text-[2.1vw]">Halyard</span>
+      </a>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  // ---------- seeded random so every render draws the same art ----------
+  function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const svgUri = (s) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+
+  // ---------- hero orb: curved spokes from the centre + a dotted rim, slowly rotating ----------
+  (function orb() {
+    const el = document.getElementById("orb"); if (!el) return;
+    const r = rng(7), R = 270, N = 220; let paths = "";
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 + r() * 0.05;
+      const x = Math.cos(a) * R, y = Math.sin(a) * R;
+      const bend = (r() * 1.4 - 0.7);
+      const ca = a + bend, cr = R * (0.35 + r() * 0.35);
+      paths += `<path d="M0 0 Q${(Math.cos(ca) * cr).toFixed(1)} ${(Math.sin(ca) * cr).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+    }
+    let dots = "";
+    for (let i = 0; i < 120; i++) { const a = (i / 120) * Math.PI * 2; dots += `<circle cx="${(Math.cos(a) * (R + 6)).toFixed(1)}" cy="${(Math.sin(a) * (R + 6)).toFixed(1)}" r="${(1.5 + r() * 1.4).toFixed(2)}"/>`; }
+    el.innerHTML = `<g class="orb-spin"><g fill="none" stroke="#fff" stroke-opacity=".42" stroke-width=".6">${paths}</g><g fill="#fff">${dots}</g><circle r="2.4" fill="#fff"/></g>`;
+  })();
+
+  // ---------- double-line circuit flows with rounded corners ----------
+  function rounded(pts, rad) {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i - 1], [x, y] = pts[i], [nx, ny] = pts[i + 1];
+      const r1 = Math.min(rad, Math.hypot(x - px, y - py) / 2, Math.hypot(nx - x, ny - y) / 2);
+      const ax = x - Math.sign(x - px) * r1, ay = y - Math.sign(y - py) * r1;
+      const bx = x + Math.sign(nx - x) * r1, by = y + Math.sign(ny - y) * r1;
+      d += ` L${ax} ${ay} Q${x} ${y} ${bx} ${by}`;
+    }
+    const l = pts[pts.length - 1]; return d + ` L${l[0]} ${l[1]}`;
+  }
+  const FLOWS = {
+    foundation: { color: "#fff", lines: [[[1480, 205], [1330, 205], [1330, 465], [720, 465], [720, 650], [480, 650], [480, 930], [60, 930], [-40, 930]]] },
+    cases: { color: "#fff", lines: [[[-40, 150], [215, 150], [215, 420], [790, 420], [790, 640], [1010, 640], [1010, 960], [1480, 960]], [[1480, 1060], [990, 1060], [990, 1240], [300, 1240], [300, 1380]]] },
+    cta: { color: "#044ab3", lines: [[[-40, 330], [200, 330], [200, 480], [430, 480], [430, 680], [905, 680], [905, 575], [1135, 575], [1135, 840], [1480, 840]], [[-40, 560], [290, 560], [290, 1180]], [[515, 1180], [515, 715], [900, 715], [900, 1180]]] },
+  };
+  document.querySelectorAll("[data-flow]").forEach((svg) => {
+    const f = FLOWS[svg.dataset.flow]; let out = "";
+    f.lines.forEach((pts) => {
+      out += `<path pathLength="1" d="${rounded(pts, 18)}" stroke="${f.color}" stroke-opacity=".55" stroke-width="1"/>`;
+      out += `<path pathLength="1" d="${rounded(pts.map(([x, y]) => [x + 20, y + 16]), 18)}" stroke="${f.color}" stroke-opacity=".28" stroke-width="1"/>`;
+    });
+    if (svg.dataset.flow === "cta") {
+      out += `<g font-family="Fragment Mono, Noto Sans SC, monospace" font-size="10.5" letter-spacing=".08em" fill="#044ab3"><text x="348" y="530">SAFEKEEPING</text><text x="160" y="600">MINTING</text><text x="1040" y="620">EXECUTION</text><text x="930" y="1080">CLEARING &amp; VALIDATION</text></g>`;
+    }
+    svg.innerHTML = out;
+  });
+
+  // ---------- pixel transition bands ----------
+  // rows above the seam get cells in the colour of the section below (denser near the seam);
+  // rows below the seam get cells in the colour of the section above (sparser away from it); ~5% signal cyan
+  document.querySelectorAll(".cubes-grid").forEach((g) => {
+    const up = +g.dataset.up, down = +g.dataset.down, r = rng(+g.dataset.seed); let html = "";
+    g.style.setProperty("--up", up);
+    for (let y = 0; y < up + down; y++) for (let x = 0; x < 25; x++) {
+      const v = r(); let c = "transparent";
+      const p = y < up ? (y + 1) / (up + 1) : (up + down - y) / (down + 2);
+      const fill = y < up ? g.dataset.above : g.dataset.below;
+      if (v > 0.95) c = "#70e3fe"; else if (v < p * 0.85) c = fill;
+      html += `<i style="background:${c}"></i>`;
+    }
+    g.innerHTML = html;
+  });
+
+  // ---------- line art (logos, circuit chips, towers, news) ----------
+  const W = 'stroke="#fff" fill="none" stroke-width="1.2"';
+  function bundle(x, y, dx, dy, n, gap) { let s = ""; for (let i = 0; i < n; i++) { const o = i * gap; s += `<path d="M${x + (dy ? o : 0)} ${y + (dx ? o : 0)} l${dx} ${dy}"/>`; } return s; }
+  function stairs(x, y, n, gap, steps) { let s = ""; for (let i = 0; i < n; i++) { let d = `M${x} ${y + i * gap}`; let cx = x, cy = y + i * gap; steps.forEach(([sx, sy], k) => { cx += sx + (k % 2 ? 0 : i * gap * 0); cy += sy; d += ` L${cx + (sy ? i * gap : 0)} ${cy}`; }); s += `<path d="${d}"/>`; } return s; }
+  const ART = {
+    "logo-0": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><text x="100" y="62" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#fff" letter-spacing="1">TORVA</text></svg>`,
+    "logo-1": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><g stroke="#fff" fill="none" stroke-width="1"><path d="M70 40 L100 22 L130 40 M85 31 L115 31"/><circle cx="70" cy="40" r="2" fill="#fff"/><circle cx="100" cy="22" r="2" fill="#fff"/><circle cx="130" cy="40" r="2" fill="#fff"/></g><text x="100" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#fff" letter-spacing="1">HALDEN</text><text x="100" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="7" fill="#fff" letter-spacing="2">LEDGER SOCIETY</text></svg>`,
+    "logo-2": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><g fill="#fff"><rect x="34" y="38" width="22" height="5"/><rect x="34" y="47" width="22" height="5" opacity=".7"/><rect x="34" y="56" width="22" height="5" opacity=".45"/></g><text x="64" y="60" font-family="Arial, sans-serif" font-size="26" fill="#fff">strata</text></svg>`,
+    "logo-3": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><text x="100" y="58" text-anchor="middle" font-family="Courier New, monospace" font-size="20" fill="#fff" letter-spacing="3">PELLAM/LABS</text></svg>`,
+    "logo-4": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><g stroke="#fff" stroke-width="3"><path d="M84 18v26M94 18v26M104 18v26M114 18v26"/><path d="M78 16h42M78 46h42" stroke-width="2"/></g><text x="100" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#fff" letter-spacing="2">OSTROM CAPITAL</text></svg>`,
+    "logo-5": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><text x="100" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#fff">Ledger Guild</text></svg>`,
+    "logo-6": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><g stroke="#fff" fill="none" stroke-width="1"><path d="M60 42 L80 30 L100 38 L120 26 L140 42"/></g><text x="100" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#fff" letter-spacing="5">WEXFORD</text><text x="100" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#fff" letter-spacing="2">CHAIN SOCIETY</text></svg>`,
+    "logo-7": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><text x="40" y="60" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="#fff">silvan</text><g fill="#fff"><circle cx="134" cy="38" r="2.4"/><circle cx="142" cy="34" r="2.4"/><circle cx="142" cy="43" r="2.4"/><circle cx="150" cy="38" r="2.4"/></g><text x="41" y="72" font-family="Arial, sans-serif" font-size="7" fill="#fff" letter-spacing="1.5">PARTNERS</text></svg>`,
+  };
+  // circuit chips (viewBox 300×220)
+  (function chips() {
+    const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g ${W} stroke-opacity=".9">${body}</g></svg>`;
+    let a = `<rect x="115" y="75" width="70" height="70"/>`;
+    for (let i = 0; i < 6; i++) { const o = 85 + i * 10; a += `<path d="M${o} 0 v40 h${(i - 2.5) * 6} v35"/><path d="M${o} 220 v-40 h${(2.5 - i) * 6} v-35"/><path d="M0 ${o - 5} h40 v${(i - 2.5) * 4} h75"/><path d="M300 ${o - 5} h-40 v${(2.5 - i) * 4} h-75"/>`; }
+    ART["chip-0"] = svg(a);
+    let b = ""; for (let i = 0; i < 5; i++) { const o = i * 7; b += `<rect x="${60 + o}" y="${40 + o}" width="${170 - o * 2}" height="${130 - o * 2}" rx="${8 - i}"/>`; }
+    b += `<path d="M0 95 h60 M0 102 h60 M0 109 h60 M240 80 h60 M240 87 h60"/><rect x="40" y="88" width="14" height="14"/><rect x="226" y="40" width="14" height="14"/><rect x="226" y="150" width="14" height="14"/><rect x="128" y="160" width="14" height="14"/>`;
+    ART["chip-1"] = svg(b);
+    let c = ""; for (let i = 0; i < 8; i++) { const o = i * 6; c += `<rect x="${100 + o}" y="${40 + o}" width="${140 - o * 2}" height="${140 - o * 2}"/>`; }
+    c += `<path d="M0 102 h100 M0 108 h100 M0 114 h100"/>`;
+    ART["chip-2"] = svg(c);
+    let d = ""; for (let i = 0; i < 4; i++) { const o = i * 7; d += `<path d="M${110 + o} 0 v50 h${70 - o * 2} v60 h${-60 + o} v50 h${70 - o} v60"/>`; }
+    d += `<rect x="128" y="95" width="30" height="30"/><rect x="176" y="180" width="26" height="26"/>`;
+    ART["chip-3"] = svg(d);
+    let e = `<rect x="60" y="30" width="80" height="80"/><rect x="74" y="44" width="40" height="40"/><path d="M60 64 h80 M100 30 v80"/><rect x="110" y="80" width="120" height="110"/><rect x="140" y="105" width="65" height="65"/><path d="M110 120 h120 M165 80 v110 M135 80 v30 M190 80 v25"/>`;
+    for (let i = 0; i < 4; i++) e += `<path d="M${140 + i * 8} ${64 + i * 6} H${200 + i * 8} V${80}"/><path d="M${240 + i * 7} 90 V${200 + i * 4} H${130}"/>`;
+    ART["chip-4"] = svg(e);
+    let f = ""; for (let i = 0; i < 5; i++) { const o = i * 9; f += `<path d="M20 ${150 + o} H${120 - o} V${90 - o} H${190 - o} V${40 - o * 0.3} H300"/><path d="M60 ${130 + o} H${150 - o} V${70 + o * 0.2} H300"/>`; }
+    ART["chip-5"] = svg(f);
+    let g = ""; for (let i = 0; i < 4; i++) { const o = i * 7; g += `<path d="M0 ${70 + o} H${110 - o} V${30 + o} H${230 + o} V${70 + o} H300"/><path d="M0 ${150 + o} H${100 + o} V${110 + o} H${200 - o} V${80 + o} H300"/>`; }
+    ART["chip-6"] = svg(g);
+  })();
+  // towers + news art (blue panel, white strokes)
+  (function panels() {
+    const panel = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#044ab3"/><g stroke="#fff" fill="none" stroke-width="1.2" stroke-opacity=".85">${body}</g></svg>`;
+    // three towers seen from below: converging verticals
+    let t = ""; const towers = [[120, 340, 750, -60], [380, 300, 610, 20], [600, 280, 900, -40]];
+    towers.forEach(([x, w, h, lean], k) => {
+      const topY = 60 + k * 70, x2 = x + w; const tl = x + lean + w * 0.25, tr = x2 + lean - w * 0.25;
+      t += `<path d="M${x} 750 L${tl} ${topY} L${tr} ${topY} L${x2} 750"/>`;
+      for (let i = 1; i < 14; i++) { const f = i / 14; t += `<path d="M${x + (tl - x) * f} ${750 - (750 - topY) * f} L${x2 + (tr - x2) * f} ${750 - (750 - topY) * f}" stroke-opacity=".35"/>`; }
+      for (let i = 1; i < 6; i++) { const f = i / 6; t += `<path d="M${x + w * f} 750 L${tl + (tr - tl) * f} ${topY}" stroke-opacity=".3"/>`; }
+    });
+    ART.towers = panel(900, 750, t);
+    const n = [];
+    let s0 = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x = 50 + c * 70 + (r % 2) * 20, y = 90 + r * 70; s0 += `<path d="M${x} ${y} l40 0 l10 22 l-60 0 z"/><circle cx="${x + 20}" cy="${y - 16}" r="9"/>`; } n.push(s0);
+    let s1 = `<path d="M256 380 V120 L246 120 L256 60 L266 120 L256 120"/><path d="M226 380 L246 150 M286 380 L266 150 M236 250 h40 M231 300 h50"/>`; for (let i = 1; i < 6; i++) s1 += `<path d="M${256 - i * 34} ${90 - i * 6} A${i * 40} ${i * 40} 0 0 1 ${256 + i * 34} ${90 - i * 6}" stroke-opacity="${1 - i * 0.15}"/>`; n.push(s1);
+    let s2 = ""; for (let i = 0; i < 6; i++) { const y = 70 + i * 50; s2 += `<path d="M40 ${y} H${300 + i * 20} l20 20 l-20 20 H40"/>`; } n.push(s2);
+    let s3 = `<circle cx="256" cy="200" r="150"/>`; for (let i = 1; i < 6; i++) s3 += `<ellipse cx="256" cy="200" rx="${i * 26}" ry="150"/><path d="M106 ${200 - 150 + i * 50} H406" />`; n.push(s3);
+    let s4 = `<path d="M60 360 H460"/>`; [80, 120, 150, 200, 240, 290, 330].forEach((h, i) => { s4 += `<rect x="${80 + i * 54}" y="${360 - h}" width="36" height="${h}"/>`; }); n.push(s4);
+    let s5 = ""; for (let i = 1; i < 9; i++) s5 += `<circle cx="256" cy="200" r="${i * 20}" stroke-opacity="${1 - i * 0.08}"/>`; n.push(s5);
+    let s6 = ""; for (let r = 0; r < 4; r++) for (let c = 0; c < 4 - r; c++) s6 += `<rect x="${120 + c * 70 + r * 35}" y="${300 - r * 64}" width="70" height="64"/>`; n.push(s6);
+    n.forEach((b, i) => (ART["news-" + i] = panel(512, 400, b)));
+  })();
+  document.querySelectorAll("img[data-art]").forEach((img) => { const s = ART[img.dataset.art]; if (s) img.src = svgUri(s); });
+
+  // ---------- smooth scroll (Lenis, lerp 0.1) ----------
+  let lenis = null;
+  if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  }
+
+  // ---------- nav tone follows the section under it ----------
+  const nav = document.getElementById("top-nav");
+  const toned = Array.from(document.querySelectorAll("[data-tone]")).filter((e) => e !== nav);
+  // ---------- pinned horizontal product track (lg and up) ----------
+  const pin = document.querySelector(".prod-pin"), stage = document.querySelector(".prod-stage"), row = document.getElementById("prod-row");
+  const cards = Array.from(row.querySelectorAll(".card"));
+  function onScroll() {
+    const y = 33; let tone = "cobalt";
+    for (const s of toned) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) tone = s.dataset.tone; }
+    nav.dataset.tone = tone;
+    if (innerWidth >= 1024) {
+      const head = pin.querySelector(".prod-head"), pr = pin.getBoundingClientRect();
+      // natural (unstuck) offset of the sticky stage inside the pin wrapper
+      const off = head.offsetTop + head.offsetHeight + parseFloat(getComputedStyle(stage).marginTop), travel = pr.height - off - innerHeight;
+      const p = Math.min(1, Math.max(0, (-pr.top - off) / travel));
+      const maxX = innerWidth * (2.194 - 1) + innerWidth * 0.02; // last card right edge (219.4vw) + 2vw margin
+      row.style.transform = `translateX(${(-p * maxX).toFixed(1)}px)`;
+      cards.forEach((c) => { c.style.transform = `translateY(${(-p * (+c.dataset.drift) * innerWidth / 100).toFixed(1)}px)`; });
+    } else { row.style.transform = ""; cards.forEach((c) => (c.style.transform = "")); }
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+  // ---------- mobile carousel dots ----------
+  const dots = Array.from(document.querySelectorAll("#prod-dots i"));
+  row.addEventListener("scroll", () => { if (innerWidth >= 1024) return; const i = Math.round(row.scrollLeft / (cards[0].offsetWidth + 12)); dots.forEach((d, k) => { d.classList.toggle("bg-white", k === i); d.classList.toggle("bg-white/30", k !== i); }); }, { passive: true });
+
+  // ---------- mobile menu ----------
+  const burger = document.getElementById("burger"), menu = document.getElementById("m-menu");
+  burger.addEventListener("click", () => { const open = !menu.classList.contains("open"); menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+
+  // ---------- scroll reveals ----------
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px" });
+  document.querySelectorAll(".reveal, .flow").forEach((el) => io.observe(el));
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Halyard — Settlement-Grade Rails for the Strata Network": "Halyard — 为 Strata 网络打造的结算级基础设施",
+  "Home": "首页",
+  "Products": "产品",
+  "Partners": "合作伙伴",
+  "News": "新闻",
+  "Blog": "博客",
+  "Careers": "招聘",
+  "Company": "公司",
+  "Get in Touch": "联系我们",
+  "Menu": "菜单",
+  "Settlement-Grade Rails": "为 Strata 网络打造",
+  "for the Strata Network": "结算级基础设施",
+  "Scroll down": "向下滚动",
+  "Indexing...": "索引中...",
+  "Routing...": "路由中...",
+  "Foundation": "基础",
+  "Engineered for Regulated Capital": "为受监管资本而生",
+  "From minting to final settlement on one programmable stack": "从铸造到最终结算，一套可编程技术栈全部覆盖",
+  "Halyard gives regulated institutions a single operating layer on Strata, joining token issuance, safekeeping and trade execution in one stack they can configure. Every module is permissioned by design, so teams set their own approval paths, roles and settlement rules while plugging into the core banking and treasury systems they already run.": "Halyard 为受监管机构在 Strata 上提供统一的运营层，把代币发行、资产托管与交易执行放进同一套可配置的技术栈。每个模块默认带权限控制，团队可以自定审批流程、角色与结算规则，同时接入现有的核心银行和资金系统。",
+  "About Us": "关于我们",
+  "Backed by market builders": "市场建设者的选择",
+  "Our network reaches past the lab. We sponsor open-source tooling, fund research grants and run workshops, hackathons and meetups that bring engineers face to face with live settlement problems, so everything we ship is tested against both peer review and production load.": "我们的合作不止于实验室：赞助开源工具、资助研究课题，举办工作坊、黑客松与线下聚会，让工程师直接面对真实的结算难题。我们交付的每一项能力，都同时经过同行评审和生产负载的检验。",
+  "Platform": "平台",
+  "Modules": "模块",
+  "A full set of configurable modules that let institutions plug into the Strata Network and its guarantees. Together they cover the whole journey of a digital asset, from compliant issuance through servicing, safekeeping and transfer.": "一整套可配置模块，让机构直接接入 Strata 网络及其保障。从合规发行到日常管理、托管与转移，覆盖数字资产的完整生命周期。",
+  "Explore Modules": "查看全部模块",
+  "Custody": "托管",
+  "HL Vault Wallet": "HL Vault 钱包",
+  "Self-custody wallet built for institutional desks, with policy controls and multi-party approval.": "为机构交易台打造的自托管钱包，支持策略控制与多方审批。",
+  "Issuance": "发行",
+  "Compliant issuance engine for creating, servicing and governing digital assets with rules embedded in contract logic.": "合规发行引擎：创建、管理并治理数字资产，规则直接写入合约逻辑。",
+  "Yield": "收益",
+  "Staking and yield rails that give institutions access to compliant returns across the Strata Network.": "质押与收益通道，让机构在 Strata 网络上获取合规回报。",
+  "Settlement": "结算",
+  "Confidential Transfer Rails": "保密转账通道",
+  "Move digital assets with configurable privacy, selective disclosure and dependable settlement across multi-party workflows.": "以可配置的隐私、选择性披露和可靠结算，在多方流程中转移数字资产。",
+  "Contracts": "合约",
+  "Smart Contract Engineering": "智能合约开发",
+  "Bespoke contract development so institutions can ship applications with audited logic, fine-grained control and tailored rollout.": "定制合约开发，帮助机构上线经过审计、控制精细、按需部署的应用。",
+  "Network": "网络",
+  "Validator Operations": "验证节点运维",
+  "Strata Network infrastructure for institutional validation with steady uptime, hardened operations and fast onboarding.": "面向机构验证的 Strata 网络基础设施：稳定在线、安全运维、快速接入。",
+  "Liquidity": "流动性",
+  "Swap & Exchange Kit": "兑换与交易套件",
+  "Swap infrastructure that lets institutions trade assets with privacy, full audit trails and final settlement.": "兑换基础设施，让机构在保护隐私、全程留痕的前提下完成交易与最终结算。",
+  "Made for the systems markets already run on": "为市场正在运行的系统而设计",
+  "Halyard lets institutions run digital assets inside governed, auditable environments. From first issuance to final execution, each component is built to slot into the financial systems and processes teams rely on today.": "Halyard 让机构在受治理、可审计的环境中运营数字资产。从首次发行到最终执行，每个组件都能嵌入团队今天依赖的金融系统与流程。",
+  "Leading the shift to on-chain operations": "引领机构业务全面上链",
+  "Tokenised Securities": "代币化证券",
+  "Issue and service digital securities and real-world assets with compliance, permissions and controls enforced in the contract itself. Built for layered ownership, transfer restrictions and multi-jurisdiction rules.": "发行并管理数字证券与现实资产，合规、权限与控制直接在合约中执行。支持多层持有结构、转让限制和跨司法辖区规则。",
+  "Treasury Management": "资金管理",
+  "Private, secure movement of cash between entities, counterparties and regions. Gives treasury teams command of liquidity, sweeps and settlement with full visibility and reporting.": "在主体、交易对手与地区之间私密、安全地调拨资金。资金团队可以统筹流动性、归集与结算，并获得完整的可见性与报表。",
+  "Payroll & Disbursements": "薪酬与付款",
+  "Automated payouts of digital assets to staff, suppliers and partners, with scheduled runs, approval chains and reporting tailored to institutional operations.": "按计划向员工、供应商与合作方自动发放数字资产，审批链与报表按机构运营需求定制。",
+  "Trading & Clearing": "交易与清算",
+  "High-throughput rails for exchange, execution and final clearing. Built for heavy volume with deterministic outcomes, audit trails and integration into existing trading venues.": "面向兑换、执行与最终清算的高吞吐通道。为大交易量而建，结果确定、全程留痕，并能接入现有交易场所。",
+  "Latest News": "最新动态",
+  "Event": "活动",
+  "Inside the largest in-person Strata builders weekend of 2026": "回顾 2026 年规模最大的 Strata 线下开发者周末",
+  "Research": "研究",
+  "Harborline settles $1.2B in tokenised repo: lessons from the pilot": "Harborline 完成 12 亿美元代币化回购结算：试点复盘",
+  "Partnership": "合作",
+  "Halyard backs a $40M mobile-money corridor with Kesho Pay": "Halyard 携手 Kesho Pay，支持 4000 万美元移动支付通道",
+  "Product": "产品",
+  "HL Vault Wallet adds policy-based approvals for treasury desks": "HL Vault 钱包为资金团队上线基于策略的审批",
+  "What a year of on-chain collateral taught us about intraday liquidity": "链上抵押品运行一年，我们对日内流动性的新认识",
+  "Halyard engineers host a validator workshop for university labs": "Halyard 工程师为高校实验室举办验证节点工作坊",
+  "Opening our Singapore engineering office": "新加坡工程中心正式启用",
+  "SAFEKEEPING": "托管",
+  "MINTING": "铸造",
+  "EXECUTION": "执行",
+  "CLEARING & VALIDATION": "清算与验证",
+  "Let's talk": "开始合作",
+  "Ship on Strata with Halyard": "与 Halyard 一起在 Strata 上线",
+  "One operating layer for institutions working at scale. Our engineers sit alongside partner teams to deliver solutions shaped around live financial systems.": "为规模化运营的机构准备的统一运营层。我们的工程师与合作方团队并肩工作，交付贴合真实金融系统的方案。",
+  "Speak with": "与 Halyard",
+  "the Halyard team": "团队聊聊",
+  "Subscribe": "订阅",
+  "Docs": "文档",
+  "Media": "媒体",
+  "Social": "社交媒体",
+  "LinkedIn, Halyard": "领英 · Halyard",
+  "X, Halyard": "X · Halyard",
+  "X, HL Vault": "X · HL Vault",
+  "All rights reserved.": "保留所有权利。",
+  "©2026 Halyard": "©2026 Halyard",
+  "Privacy Policy": "隐私政策",
+  "Terms of Use": "使用条款",
+  "Cookie Settings": "Cookie 设置",
+  "Halyard home": "Halyard 首页",
+  "Primary": "主导航",
+  "Language": "语言",
+  "Circuit drawing of a processor core": "处理器核心的电路线稿",
+  "Circuit drawing of nested traces with nodes": "带节点的嵌套走线电路线稿",
+  "Circuit drawing of concentric squares": "同心方框电路线稿",
+  "Circuit drawing of a routed bus with a gate": "带门节点的总线走线线稿",
+  "Circuit drawing of overlapping register blocks": "重叠寄存器块的电路线稿",
+  "Circuit drawing of stepped trace bundles": "阶梯状走线束线稿",
+  "Circuit drawing of two crossing trace bundles": "两组交错走线束线稿",
+  "Line drawing of three office towers seen from below": "仰视三座写字楼的线稿",
+  "Line drawing of a room full of laptops": "满屋笔记本电脑的线稿",
+  "Line drawing of a tower sending signal rings": "发射信号波纹的高塔线稿",
+  "Line drawing of arrows crossing a corridor": "箭头穿过通道的线稿",
+  "Line drawing of a globe with meridians": "带经线的地球线稿",
+  "Line drawing of a rising bar chart": "上升柱状图线稿",
+  "Line drawing of concentric rings": "同心圆环线稿",
+  "Line drawing of stacked blocks": "堆叠方块线稿",
+  "Work email": "工作邮箱"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

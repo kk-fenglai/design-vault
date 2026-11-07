@@ -1,0 +1,86 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": { "title": "Halyard · Cobalt Pixel-Seam Web3 Infrastructure Site", "scope": "site", "category": "Web3", "tags": ["Cobalt blue", "Radial line orb", "Pixel-cube transitions", "Pinned horizontal cards", "Circuit line art", "Bilingual EN/ZH"], "description": "Cobalt / ink / white institutional Web3 site with a rotating radial-line orb hero, double-line circuit flows, pixel-cube section seams and a pinned horizontal product track.", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#044ab3", "ink": "#151515", "paper": "#ffffff", "text": "#ffffff", "textOnPaper": "#044ab3", "accentDecor": "#70e3fe", "muted": "rgba(255,255,255,0.8)", "footerHeading": "#5b5b5b", "tile": "rgba(241,241,241,0.15)", "newsCard": "rgba(4,74,179,0.08)", "inputBorder": "rgba(255,255,255,0.25)", "navPanel": { "cobalt": "rgba(3,45,110,0.75)", "ink": "#0e0e0e", "paper": "#044ab3" } },
+    "fonts": {
+      "sans": { "original": "PP Neue Montreal", "replacement": "Work Sans", "reason": "commercial font; mapping table Neue Montreal → Work Sans", "googleUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap" },
+      "mono": { "original": "Fragment Mono", "replacement": "Fragment Mono", "reason": "already on Google Fonts" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "neutral grotesk, tech / finance row of the table; English is 400 so no extra weight; zh headings line-height 1.3, letter-spacing 0" }
+    },
+    "type": {
+      "h1": { "size": "3.9vw (56.16px @1440, 8.4vw mobile)", "weight": "400", "lineHeight": "1", "tw": "t-h1" },
+      "h2": { "size": "5vw (72px)", "weight": "400", "lineHeight": "1", "tw": "t-h2", "variants": { "t-h2s": "4.5vw", "t-h2xl": "6vw", "t-h2m": "2.875vw" } },
+      "h3": { "size": "2.3vw / 2.875vw (use cases)", "weight": "400", "tw": "t-h3 / t-h3u" },
+      "body": { "size": "0.95vw (13.68px)", "lineHeight": "1.25", "tw": "t-body" },
+      "small": { "size": "0.82vw (11.8px) Fragment Mono uppercase", "tw": "t-mono" },
+      "button": { "size": "0.95vw / 500 (nav CTA 0.82vw)", "tw": "btn / btn-nav" }
+    },
+    "layout": { "containerMaxWidth": "none (full bleed, 28px gutters = 1.94vw)", "paddingX": "28px desktop / 16px mobile", "sectionPaddingY": "191px (foundation blocks), 100.8px (sides, news)" },
+    "radius": { "tile": "4px", "card": "5.4px", "button": "2.5px", "navButton": "2.2px", "chip": "2px", "newsCard": "0" },
+    "shadow": "none",
+    "buttons": {
+      "primary": { "tw": "btn: flex, h 3.125vw (45px), white, cobalt label 0.95vw/500, 40px cobalt arrow tile, radius 2.5px" },
+      "secondary": { "tw": "btn-nav: h 2.3vw (33px), white, 0.82vw/500, radius 2.2px" },
+      "blue": { "tw": "btn btn-blue: cobalt fill, white arrow tile" }
+    }
+  },
+  "effects": [
+    { "name": "radial-line orb", "css": "SVG: 220 quadratic spokes from the centre + 120 rim dots, .orb-spin 120s linear infinite", "usedIn": ["hero"] },
+    { "name": "circuit flows", "css": "double 1px lines (55% / 28% opacity, second copy offset 20/16px), 18px rounded corners, stroke-dashoffset draw-in 1.8s", "usedIn": ["foundation", "use cases", "cta"] },
+    { "name": "pixel seams", "css": "25-column grid of 4vw square cells, colours of the neighbouring sections + 5% #70e3fe", "usedIn": ["products top", "use cases top", "news top"] },
+    { "name": "nav panels", "css": "backdrop-filter blur(7px); background follows the section under y=33px, .42s cubic-bezier(.22,1,.36,1)", "usedIn": ["nav"] }
+  ],
+  "patterns": [
+    { "rule": "Every section is one flat full-bleed colour: cobalt #044ab3, ink #151515 or white; no gradients", "evidence": ["hero", "foundation", "products", "use cases", "news", "cta", "footer"] },
+    { "rule": "Section colour changes happen through a pixel-cube seam (rows of 58px squares)", "evidence": ["blue→ink before products", "ink→blue before use cases", "blue→white before news"] },
+    { "rule": "All buttons are the split button: label left, square arrow tile right, ~2.5px radius", "evidence": ["hero", "foundation", "products", "sides", "cta", "nav"] },
+    { "rule": "Type scales with the viewport (vw); headings 400 weight with line-height 1", "evidence": ["h1 3.9vw", "h2 5vw / 4.5vw / 6vw"] },
+    { "rule": "Small labels are Fragment Mono uppercase ~11.8px with a 5px square bullet", "evidence": ["Foundation eyebrow", "Let's talk eyebrow", "orb labels", "Scroll down"] },
+    { "rule": "Illustration is white line art only (circuit traces, wireframes)", "evidence": ["orb", "product chips", "flows"] },
+    { "rule": "Corners nearly square: 2–5.4px", "evidence": ["tiles 4px", "cards 5.4px", "buttons 2.5px"] }
+  ],
+  "principles": [
+    { "trigger": "Need depth on flat colour", "decision": "translucent tiles and 1px lines, no shadows", "reason": "keeps the poster-flat cobalt field", "evidence": "0 box-shadows on the original", "restraint": true },
+    { "trigger": "Transition between colour sections", "decision": "hard pixel seams instead of fades", "reason": "reads as digital / on-chain", "evidence": "three cube bands, no CSS gradients", "restraint": true },
+    { "trigger": "Single accent", "decision": "cobalt is the brand; cyan appears only inside the seams", "reason": "white on cobalt carries all content", "evidence": "cyan < 1% area", "restraint": true },
+    { "trigger": "Product presentation", "decision": "scattered cards on a pinned horizontal track that drift upward", "reason": "turns a list into motion without a carousel UI on desktop", "evidence": "sticky 900px stage, 2448px travel", "restraint": false }
+  ],
+  "motion": {
+    "enter": { "hero h1 lines": "translateY(105%)→0, 0.95s cubic-bezier(.16,1,.3,1), stagger .08", "hero button": "opacity 0,y 16 → 1,0, 0.62s cubic-bezier(.22,1,.36,1), delay .45" },
+    "scrollReveal": { "initial": { "opacity": 0, "y": 40 }, "transition": { "duration": 0.62, "ease": [0.22, 1, 0.36, 1] }, "once": true, "appliesTo": ["foundation block A", "products head", "sides", "use cases", "cta"], "paths": "circuit flows draw in (original: path opacity reveals at two heights)" },
+    "hover": { "primaryButton": "bg → #e6edf8 + arrow swap .45s", "card": "arrow swap", "partnerTile": "bg rgba(241,241,241,.15) → .07, .4s", "navLink": "bg white/12" },
+    "sticky": ["nav (fixed)", "product stage (sticky 100vh)"],
+    "pointer": "none reproduced (original arrow micro-shift is approximated by the hover arrow swap)",
+    "smoothScroll": { "lib": "lenis", "options": { "lerp": 0.1, "smoothWheel": true, "wheelMultiplier": 1 } },
+    "loops": ["orb rotation 120s", "orb label flicker 1.2s"],
+    "clipReveals": ["mobile menu inset(0 0 100% 0) → inset(0) .5s"],
+    "marquee": false
+  },
+  "sections": [
+    { "role": "nav", "layout": "logo left, centred pill (5 links), right pill (2 links + CTA + EN/中文); mobile: logo + EN/中文 + Menu" },
+    { "role": "hero", "layout": "100vh, headline + button bottom-left, orb centred behind, Scroll down bottom-right" },
+    { "role": "content", "name": "Foundation", "layout": "eyebrow + h2 top-left, circuit flow, text block at 54.8vw" },
+    { "role": "grid", "name": "Partners", "layout": "centred h2 + p, 6-column staggered grid of 8 tiles (2 columns mobile)" },
+    { "role": "grid", "name": "Products", "layout": "ink; h2 left + text right; sticky stage with 7 absolute cards on a horizontal track; mobile scroll-snap carousel + dots" },
+    { "role": "showcase", "name": "Sides", "layout": "62.5vw line-art image + text column (h2 top, p + button bottom)" },
+    { "role": "content", "name": "Use cases", "layout": "cobalt; h2 + four staggered cases along circuit flows" },
+    { "role": "grid", "name": "News", "layout": "white; h2 + 3 cards (mobile 7-card carousel)" },
+    { "role": "cta", "layout": "white; eyebrow left, h2 + blue button at 48vw, blue circuit flows with mono labels, closing paragraph bottom-left" },
+    { "role": "footer", "layout": "ink; heading + email form left, 4 link columns right, big logo + © + legal + rights bottom" }
+  ],
+  "responsive": { "nav": "pills hidden below 1024px, Menu button opens a clip-path menu", "grids": "partners 6→2, news 3→carousel, products pinned track→carousel", "h1": "3.9vw → 8.4vw", "buttons": "full width, 48px" },
+  "assets": [
+    { "slot": "hero visual", "kind": "svg", "source": "generated in code (orb)" },
+    { "slot": "partner logos", "kind": "svg data URI", "source": "fictional wordmarks drawn in code" },
+    { "slot": "product chips", "kind": "svg data URI", "source": "circuit line art drawn in code" },
+    { "slot": "sides image (original: skyscraper photo)", "kind": "svg data URI", "source": "tower wireframe line art drawn in code (no photos by request)" },
+    { "slot": "news images (original: photos)", "kind": "svg data URI", "source": "line drawings on cobalt drawn in code" }
+  ],
+  "substitutions": [
+    { "what": "font", "original": "PP Neue Montreal", "replacement": "Work Sans" },
+    { "what": "hero canvas", "original": "2D canvas radial lines", "replacement": "SVG orb generated in code" },
+    { "what": "photos", "original": "skyscraper + news photos", "replacement": "white line art on cobalt" },
+    { "what": "partner logos", "original": "real logos", "replacement": "fictional wordmarks" }
+  ]
+}
