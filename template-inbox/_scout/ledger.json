@@ -1692,5 +1692,38 @@
       "代码块 → 自写伪 CLI;logo 自绘;文章卡色块"
     ],
     "notes": "桌面 100,手机 --mobile-map 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F3",
+    "source": "minimal.gallery",
+    "url": "https://wearewoodid.com/",
+    "domain": "wearewoodid.com",
+    "dir": "template-inbox/wearewoodid.com-20261107",
+    "scope": "site",
+    "category": "电商",
+    "title": "Burlwood · Cream & Orange Engraved Trophy Shop",
+    "titleZh": "Burlwood · 米白橙色木质奖杯定制网店",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "米白 + 橙 + 深棕色块,奖牌 / 木牌商品卡;产品图可自绘 SVG"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "General Sans → Manrope;Melun High → Plus Jakarta Sans 800;中文 Noto Sans SC 900",
+      "开箱照 → Picsum + 深棕遮罩 + 自绘爆炸贴;木牌商品图 → 自绘 SVG(10 路线 × 4 底色)",
+      "法语文案 / 赛事 / 价格全部虚构重写"
+    ],
+    "notes": "按序号 100(101/101),i18n 全过,tsc --strict 通过"
   }
 ]

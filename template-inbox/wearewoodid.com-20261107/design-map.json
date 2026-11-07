@@ -1,0 +1,108 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Burlwood · Cream & Orange Engraved Trophy Shop",
+    "scope": "site",
+    "category": "电商",
+    "tags": ["Cream & orange", "Colour-block sections", "Rounded photo hero", "Product grid", "Carousels", "Bilingual EN/ZH"],
+    "description": "E-commerce site for engraved wooden race trophies with cream, ink and orange colour blocks.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": { "background": "#fff5e9", "surface": "#ffffff", "peach": "#ffe7d2", "text": "#201100", "muted": "#7a7a7a", "accent": "#ff6500", "line": "#ededed", "mist": "#d9d9d9", "hoverOrangeButton": "#3b2208", "hoverDarkCard": "#c24d00" },
+    "fonts": {
+      "sans": { "original": "General Sans", "replacement": "Manrope", "reason": "commercial font; mapping table row GT America/General Sans → Manrope (geometric)", "googleUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" },
+      "display": { "original": "Melun High", "replacement": "Plus Jakarta Sans 800", "reason": "not in the mapping table; chunky rounded geometric display → closest Google font with an 800 weight" },
+      "zh": { "heading": "Noto Sans SC 900", "body": "Noto Sans SC 400/500/700", "reason": "bold display / sporty retail tone → table row 粗体展示、运动" }
+    },
+    "type": {
+      "h1": { "size": "30px", "weight": "800", "lineHeight": "36px", "letterSpacing": "-0.02em", "tw": "font-display text-[30px] font-extrabold leading-[36px] tracking-[-0.02em]" },
+      "h2": { "size": "30px", "weight": "800", "lineHeight": "36px", "tw": "font-display text-[30px] font-extrabold leading-[36px] tracking-[-0.02em]" },
+      "h3": { "size": "24px / 20px / 18px", "weight": "800 / 800 / 700" },
+      "body": { "size": "12–14px", "weight": "500", "lineHeight": "1.4", "tw": "text-[14px] font-medium leading-[20px]" },
+      "small": { "size": "10px", "weight": "400", "lineHeight": "15px" },
+      "button": { "size": "14px", "weight": "700" }
+    },
+    "layout": { "containerMaxWidth": "1680px", "tw": "max-w-[1680px] grid-cols-24 gap-x-[15px]", "paddingX": "45px (15px mobile)", "sectionPaddingY": "60px" },
+    "radius": { "card": "10px", "button": "5px", "chip": "9999px", "iconCircle": "50%" },
+    "shadow": { "card": "none", "note": "only an inset 0 transparent ring on the white button" },
+    "buttons": {
+      "primary": { "tw": "h-10 rounded-[5px] bg-ink px-[15px] text-[14px] font-bold text-white hover:bg-orange" },
+      "secondary": { "tw": "h-10 rounded-[5px] bg-orange px-[15px] text-[14px] font-bold text-white hover:bg-[#3b2208]" },
+      "white": { "tw": "h-10 rounded-[5px] border border-mist bg-white text-ink hover:shadow-[inset_0_0_0_2px_#201100]" }
+    }
+  },
+  "effects": [
+    { "name": "marquee", "css": ".marquee-track { animation: marquee 20s linear infinite } @keyframes marquee { to { transform: translateX(-50%) } }", "usedIn": ["hero", "footer"] },
+    { "name": "starburst sticker", "css": "SVG polygon, 18 points, orange #ff6500 with an ink #201100 small burst", "usedIn": ["hero", "gift guide badge"] }
+  ],
+  "patterns": [
+    { "rule": "Every card, panel, image and photo box has a 10px radius and no shadow", "evidence": ["gift guide", "products", "cta", "why", "reviews", "photos", "footer"] },
+    { "rule": "Only one accent colour, orange #ff6500; everything else is cream, ink #201100 or white", "evidence": ["all sections"] },
+    { "rule": "Buttons are 40px tall, 5px radius, 14px bold; ink buttons hover to orange and orange buttons hover to dark brown", "evidence": ["header", "hero", "gift guide", "products", "steps", "faq", "story"] },
+    { "rule": "Each section is a centred 13px bold eyebrow + 30px display heading + 14px paragraph, then content", "evidence": ["gift guide", "products", "steps", "cta", "why", "reviews", "faq", "story"] },
+    { "rule": "Sections alternate full-bleed colour blocks: cream → ink → orange → cream", "evidence": ["steps", "cta"] },
+    { "rule": "Layout is a 24-column grid, max 1680px, 15px gutters, 45px side padding, 60px vertical padding", "evidence": ["all content sections"] },
+    { "rule": "Images fade in (opacity 0 → 1, 0.1s); no slide-up reveals", "evidence": ["scroll probe: 10 reveal groups, all img opacity 0.1s"] }
+  ],
+  "principles": [
+    { "trigger": "Cards need separation from the cream page", "decision": "white or ink fills, no borders, no shadows", "reason": "flat colour blocks read as playful retail packaging", "evidence": "0 drop shadows measured", "restraint": true },
+    { "trigger": "Need for emphasis", "decision": "a single orange #ff6500 for CTAs, prices, stickers, marquee and one full section", "reason": "the orange becomes the brand signal", "evidence": "orange is the only saturated colour", "restraint": true },
+    { "trigger": "Motion", "decision": "only the marquee, image fade, 5px card lift and carousel slide", "reason": "the product grid stays calm and fast", "evidence": "no entrance or parallax animations found", "restraint": true },
+    { "trigger": "Price promotion", "decision": "starburst stickers with crossed old price", "reason": "street-market energy against the clean grid", "evidence": "hero and best-seller badge", "restraint": false }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": { "initial": { "opacity": 0 }, "transition": { "duration": 0.1, "ease": "easeOut" }, "once": true, "appliesTo": ["all images"] },
+    "hover": {
+      "primaryButton": "background #201100 → #ff6500, 150ms",
+      "secondaryButton": "background #ff6500 → #3b2208, 150ms",
+      "whiteButton": "inset ring 0 → 2px #201100, 150ms",
+      "card": "gift cards translateY(-5px), 300ms",
+      "ctaCard": "background #201100 → #c24d00, 150ms",
+      "productCard": "Personalise button becomes visible",
+      "navLink": "color → #ff6500, 150ms"
+    },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": { "duration": "20s", "ease": "linear", "appliesTo": ["hero strip", "footer strip"] },
+    "carousels": { "reviews": { "card": "315px", "gap": "10px", "start": "-88px" }, "photos": { "card": "418px", "gap": "10px", "start": "-361px" }, "transition": "0.5s easeOut" },
+    "parallax": false,
+    "note": "interaction-probe reported an opposite-direction pointer factor on the reassurance strip; it is the marquee moving on its own, not parallax"
+  },
+  "sections": [
+    { "role": "nav", "name": "Header", "layout": "30px ink promo bar + 100px 24-col row: CTA + 2 links / centred logo / question, search, cart, EN-中文", "position": "absolute" },
+    { "role": "hero", "name": "Hero", "layout": "rounded-top photo box 650px with centred h1, paragraph, two buttons, price starburst; orange marquee strip 69px below", "elements": [{ "kind": "image", "ratio": "2.05:1" }] },
+    { "role": "content", "name": "Countdown bar", "layout": "57px ink rounded bar, title with two orange number chips + two translucent chips" },
+    { "role": "features", "name": "Gift guide", "layout": "24-col grid, 6 cards × col-span-8, third card ink with best-seller badge" },
+    { "role": "grid", "name": "Products", "layout": "heading col-span-12 centred, 10 product cards × col-span-6 (image box 0.93:1, chips, title, meta, prices, colour dots), orange button" },
+    { "role": "features", "name": "Steps", "layout": "full-bleed ink block, 4 steps × col-span-6 with illustrations 0.91:1" },
+    { "role": "content", "name": "Orange CTA", "layout": "full-bleed orange block, two ink link cards 198px tall × col-span-6" },
+    { "role": "content", "name": "Why order", "layout": "3 photo cards 0.86:1 × col-span-7 with centred overlay text" },
+    { "role": "content", "name": "Reviews heading", "layout": "eyebrow, h2, paragraph + link" },
+    { "role": "content", "name": "Reviews carousel", "layout": "full-bleed flex track of 11 cards 315×307, orange summary card, orange round arrows, dash dots" },
+    { "role": "other", "name": "Photo carousel", "layout": "full-bleed flex track of 13 photos 418px 1.01:1, arrows, dash dots" },
+    { "role": "faq", "name": "FAQ", "layout": "white panel col-span-14 with 7 accordion rows, ink button" },
+    { "role": "content", "name": "Our story", "layout": "white block 85% width, two columns: centred text + photo 1.13:1" },
+    { "role": "footer", "name": "Footer", "layout": "4 reassurance icons, orange marquee, ink panel with logo, socials, 5 link columns, legal row, payment badges" }
+  ],
+  "assets": [
+    { "slot": "hero", "ratio": "2.05:1", "source": "picsum", "url": "https://picsum.photos/id/998/1600/800", "credit": "Joanna Kosinska — https://unsplash.com/photos/B6yDtYs2IgY" },
+    { "slot": "why-1", "ratio": "0.86:1", "source": "picsum", "url": "https://picsum.photos/id/177/800/930", "credit": "Danka & Peter — https://unsplash.com/photos/tvicgTdh7Fg" },
+    { "slot": "why-2", "ratio": "0.86:1", "source": "picsum", "url": "https://picsum.photos/id/490/800/930", "credit": "Todd Quackenbush — https://unsplash.com/photos/x5SRhkFajrA" },
+    { "slot": "why-3", "ratio": "0.86:1", "source": "picsum", "url": "https://picsum.photos/id/1001/800/930", "credit": "Danielle MacInnes — https://unsplash.com/photos/1DkWWN1dr-s" },
+    { "slot": "story", "ratio": "1.13:1", "source": "picsum", "url": "https://picsum.photos/id/491/1210/1070", "credit": "Todd Quackenbush — https://unsplash.com/photos/IClZBVw5W5A" },
+    { "slot": "photo-strip", "ratio": "1.01:1", "source": "picsum", "url": "https://picsum.photos/id/{455,1011,685,770,858,307,64,1035,1044,1012,1043,1015,65}/840/830", "credit": "see README" },
+    { "slot": "products / steps", "source": "placeholder", "placeholder": "self-drawn SVG wooden block trophies and step illustrations" }
+  ],
+  "responsive": { "nav": "logo + orange category button + search + icon cart + EN/中文 below md", "grids": "all 24-col children become col-span-24 below md", "h1": "30px at every width", "hero": "text above the photo below md" },
+  "substitutions": [
+    { "what": "body font", "original": "General Sans", "replacement": "Manrope" },
+    { "what": "display font", "original": "Melun High", "replacement": "Plus Jakarta Sans 800" },
+    { "what": "product photos of wooden trophies", "replacement": "self-drawn SVG blocks with engraved route lines" },
+    { "what": "hero unboxing photo", "replacement": "Picsum parcels photo + ink scrim + orange starburst sticker" },
+    { "what": "third-party review platform and fitness-app badge", "replacement": "generic star squares and 'Works with any GPX file'" }
+  ]
+}
