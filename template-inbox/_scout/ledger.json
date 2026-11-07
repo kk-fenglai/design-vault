@@ -1554,5 +1554,39 @@
       "整页随滚动换强调色 → 每段固定强调色,导航跟随"
     ],
     "notes": "按序号 100(77/77),无 WARN,i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://kyivcc.de/",
+    "domain": "kyivcc.de",
+    "dir": "template-inbox/kyivcc.de-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Crankside Cycle Club · Green Poster Membership Club Page",
+    "titleZh": "Crankside Cycle Club · 满版绿色海报风会员俱乐部官网",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 16
+      },
+      "note": "绿色海报式大字 + 剪纸贴纸 + 倾斜白条 + FAQ 列表 + 表单;纯 CSS 可画(主题换成社区俱乐部)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "主题从大麻俱乐部改成城市骑行俱乐部,文案 / 权益 / 表单 / FAQ 全部重写",
+      "KTF Concrete → Archivo 800 / Archivo Black;中文 Noto Sans SC 900 / 700",
+      "黑色剪纸贴纸 → 自绘自行车 / 树 / 太阳 / 心形 SVG",
+      "倾斜白条按钮和歪斜输入框用 clip-path + rotate"
+    ],
+    "notes": "按序号 100(51/51),i18n 全过"
   }
 ]

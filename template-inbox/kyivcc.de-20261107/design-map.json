@@ -1,0 +1,56 @@
+{
+  "source": { "capturedAt": "2026-11-07", "viewport": [1440, 900], "pageHeight": 6274, "mobilePageHeight": 5187, "is3d": false },
+  "theme": { "original": "membership social club (Berlin)", "rebuilt": "Crankside Cycle Club — city community cycling club", "category": "其他" },
+  "tokens": {
+    "colors": { "forest": "#347e3d", "lime": "#7baa27", "pine": "#00664e", "paper": "#ffffff", "ink": "#000000", "hint": "#b3b3b3" },
+    "fonts": {
+      "display": { "original": "KTF Concrete (commercial)", "replacement": "Archivo 800 uppercase", "reason": "商业字体;Archivo 粗体大写最接近这种宽硬的海报字" },
+      "body": { "original": "Arial Black 900", "replacement": "Archivo 900", "reason": "统一一个家族,字重照原值 900" },
+      "button": { "original": "KTF Concrete 400 @114px", "replacement": "Archivo Black 400", "reason": "原站按钮字重 400 但字形很黑,Archivo Black 的 400 就是黑体" },
+      "zh": { "title": "Noto Sans SC 900", "body": "Noto Sans SC 700", "reason": "粗体海报气质 → 表里「粗体展示、海报」一行;只用一款中文字体" }
+    },
+    "type": {
+      "h1": { "desktop": "112px / 7.78vw", "mobile": "43.68px / 11.2vw", "lineHeight": 0.93, "weight": 700, "case": "upper" },
+      "h2": { "desktop": "96px / 6.67vw", "mobile": "46.8px / 12vw", "lineHeight": 0.99, "weight": 700 },
+      "h2Promise": { "desktop": "110px / 7.64vw", "mobile": "49.92px / 12.8vw", "lineHeight": 0.9 },
+      "body": { "desktop": "30px / 2.08vw", "mobile": "20.8px / 5.33vw", "lineHeight": 1, "weight": 900, "letterSpacing": "-1.5px" },
+      "button": { "desktop": "114px / 7.92vw", "mobile": "34.32px / 8.8vw", "weight": 400 }
+    },
+    "spacing": { "sectionPadX": "40px / 2.78vw (mobile 12.48px / 3.2vw)", "containerMaxWidth": "1088px (headline + answers)" },
+    "radii": "none",
+    "shadows": ["0 4px 34px rgba(0,0,0,.25)"]
+  },
+  "sections": [
+    { "role": "hero", "bg": "#347e3d", "height": 815, "layout": "h1 top-left 5 lines (3 white + 2 black); logo wordmark top-right; full-width white chamfered strip button rotated -6deg below headline; language switch bottom-right in big white caps", "mobile": "logo top-left, language top-right, strip rotated -20deg, sticker bottom-right" },
+    { "role": "content", "bg": "#7baa27", "height": 941, "layout": "3-line black h2, three body paragraphs ~660px wide bottom-left with underlined links, black cut-paper sticker cluster bottom-right", "motion": "stickers fade in (opacity 0 -> 1) when scrolled into view" },
+    { "role": "content", "bg": "#00664e", "height": 903, "layout": "7-line h2: 2 black lines + 5 white lines; large white polygon heart sticker right with 3 rotated black words" },
+    { "role": "features", "bg": "#347e3d", "height": 909, "layout": "black 3-line title top-left, two big black stickers middle-left, five white uppercase benefit lines right with staircase indent" },
+    { "role": "form", "bg": "#7baa27", "height": 1015, "layout": "one-line black h2 + white subline; five white input bands, each slightly rotated (-1.5..0.6deg) with its own left offset and width, grey uppercase placeholders, last one a select with triangle", "motion": "submit strip slides in rotated -7deg" },
+    { "role": "faq", "bg": "#347e3d", "height": 1061, "layout": "six black uppercase questions ~62px with a heavy plus at the right edge", "motion": "accordion, plus rotates" },
+    { "role": "footer", "bg": "#00664e", "height": 630, "layout": "wordmark top-left, sticker cluster centre, email top-right underlined, two links bottom-left, privacy bottom-right", "mobile": "links rotated -8deg in a row" }
+  ],
+  "patterns": [
+    "每个区块一种整块纯色底,只在三档绿 #347e3d / #7baa27 / #00664e 之间轮换,区块之间无分隔线",
+    "所有标题全大写、粗体、行高 ≤ 1,长标题用黑白两色分段(上黑下白或上白下黑)",
+    "装饰只有黑色(或白色)直边剪纸贴纸,没有照片",
+    "可点的白色元素(主按钮、提交按钮、输入框)都是倾斜的白色长条,切角或不规则边",
+    "全站没有圆角,没有渐变",
+    "所有尺寸随视口宽度缩放(vw),左右内边距 40px"
+  ],
+  "principles": [
+    { "trigger": "需要层次", "decision": "靠三档绿色整块切换和黑白字色分段", "reason": "海报式满版,不需要卡片", "evidence": "全站没有卡片、没有描边", "restraint": true },
+    { "trigger": "需要视觉焦点", "decision": "把唯一的 CTA 做成横穿整屏的倾斜白条", "reason": "绿底上白色面积最大的元素就是焦点", "evidence": "首屏白条宽 ~1400px", "restraint": false },
+    { "trigger": "需要插图", "decision": "只用纯黑剪纸贴纸", "reason": "保持两色印刷感", "evidence": "无照片、无视频、无渐变", "restraint": true },
+    { "trigger": "需要动效", "decision": "几乎不做:只有贴纸淡入、提交条滑入和手风琴", "reason": "海报静态感", "evidence": "scroll-probe 只有 2 组揭示,无吸顶、无走马灯、无平滑滚动", "restraint": true }
+  ],
+  "motion": {
+    "entrance": "none",
+    "scrollReveal": [{ "section": "content#1", "from": { "opacity": 0 }, "to": { "opacity": 1 }, "duration": "0.6s" }, { "section": "form", "element": "submit strip", "from": "rotate(-7deg) translateX(-60px), opacity 0", "duration": "0.5s" }],
+    "hover": { "links": "color -> #fff 0.3s", "strip": "letter-spacing 0.3s, rotate 0.5s", "faqPlus": "rotate 45deg 0.5s" },
+    "interactions": "none (no smooth scroll, no parallax, no clip-path reveal)"
+  },
+  "assets": [
+    { "slot": "stickers", "kind": "svg", "source": "self-drawn cut-paper SVG (bike, tree, pine, sun, heart, plus)", "note": "原站剪纸贴纸不复制" }
+  ],
+  "copy": "全部按城市骑行俱乐部重写,见 prompt.md"
+}

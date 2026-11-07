@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crankside Cycle Club — Community riding for the whole city</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Archivo+Black&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #347e3d; color: #000000; -webkit-font-smoothing: antialiased; }
+  body { background: #347e3d; margin: 0; }
+  .poster { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; }
+  .copy { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -0.01em; }
+  .copy a, .foot-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .3s ease; }
+  .copy a:hover, .foot-link:hover { color: #ffffff; }
+  html[lang="zh-CN"] .poster, html[lang="zh-CN"] .copy, html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .poster { font-weight: 900; }
+  html[lang="zh-CN"] .zh-tall { line-height: 1.3; }
+  html[lang="zh-CN"] .zh-h1 { max-width: 58vw; }
+  @media (min-width: 768px) { html[lang="zh-CN"] .perk-last { margin-left: 0; } html[lang="zh-CN"] .zh-h1 { max-width: 44vw; } html[lang="zh-CN"] .zh-h2 { font-size: 5.8vw; } }
+  html[lang="zh-CN"] .copy { line-height: 1.35; font-weight: 700; }
+
+  /* tilted white strip button */
+  .cta-btn { position: absolute; font-family: "Archivo Black", "Noto Sans SC", sans-serif; font-weight: 400; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; transform: rotate(-6deg);
+    clip-path: polygon(3% 0, 97% 0, 100% 32%, 99% 72%, 96% 100%, 4% 100%, 0 70%, 1% 30%); transition: transform .5s ease; }
+  .cta-btn span { font-family: "Archivo Black", "Noto Sans SC", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; transition: letter-spacing .3s ease; }
+  .cta-btn:hover { transform: rotate(-4deg); }
+  .cta-btn:hover span { letter-spacing: 0.03em; }
+  @media (max-width: 767px) { .cta-btn { transform: rotate(-20deg); } .cta-btn:hover { transform: rotate(-18deg); } }
+
+  /* language switch */
+  .lang-btn { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1; color: #000000; transition: color .3s ease, opacity .3s ease; cursor: pointer; background: none; border: 0; padding: 0; }
+  .lang-btn[aria-pressed="true"] { color: #ffffff; }
+  .lang-btn:hover { opacity: .7; }
+
+  /* skewed paper inputs */
+  .field { position: relative; display: block; background: #ffffff; box-shadow: 0 4px 34px rgba(0,0,0,.25); }
+  .field input, .field select { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; appearance: none; -webkit-appearance: none; color: #000000;
+    font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; font-size: inherit; padding: 0 1em; cursor: text; }
+  .field select { cursor: pointer; }
+  .field-hint { position: absolute; left: 1em; top: 50%; transform: translateY(-50%); color: #b3b3b3; pointer-events: none; font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; transition: opacity .3s ease; white-space: nowrap; }
+  .field input:not(:placeholder-shown) ~ .field-hint, .field select:valid ~ .field-hint { opacity: 0; }
+  .field:focus-within { outline: 4px solid #000000; outline-offset: 0; }
+
+  .send-btn { display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; cursor: pointer; border: 0;
+    clip-path: polygon(3% 0, 97% 0, 100% 35%, 98% 100%, 2% 100%, 0 65%); transform: rotate(-7deg) translateX(-60px); opacity: 0; transition: transform .5s ease, opacity .5s ease, letter-spacing .3s ease; }
+  .send-btn.in { transform: rotate(-7deg); opacity: 1; }
+  .send-btn:hover { letter-spacing: 0.03em; }
+
+  /* FAQ */
+  .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+  .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+  .faq-plus { transition: transform .5s ease; flex: none; }
+  .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+  /* sticker fade-in */
+  .sticker { opacity: 0; transition: opacity .6s ease; }
+  .sticker.in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .sticker, .send-btn { opacity: 1; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Archivo,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.bottom-0{bottom:0}.bottom-\[2\%\]{bottom:2%}.bottom-\[4\%\]{bottom:4%}.bottom-\[4vw\]{bottom:4vw}.left-0{left:0}.left-\[-4\%\]{left:-4%}.left-\[30\%\]{left:30%}.left-\[3vw\]{left:3vw}.right-0{right:0}.right-\[-6\%\]{right:-6%}.right-\[1em\]{right:1em}.right-\[3\.2vw\]{right:3.2vw}.right-\[6vw\]{right:6vw}.top-0{top:0}.top-1\/2{top:50%}.top-\[112vw\]{top:112vw}.top-\[18\%\]{top:18%}.top-\[2vw\]{top:2vw}.top-\[30\%\]{top:30%}.top-\[4vw\]{top:4vw}.mx-auto{margin-left:auto;margin-right:auto}.ml-\[1vw\]{margin-left:1vw}.ml-\[2vw\]{margin-left:2vw}.ml-\[5vw\]{margin-left:5vw}.ml-\[8vw\]{margin-left:8vw}.mt-\[0\.6vw\]{margin-top:.6vw}.mt-\[1vw\]{margin-top:1vw}.mt-\[2\.4vw\]{margin-top:2.4vw}.mt-\[3vw\]{margin-top:3vw}.mt-\[4vw\]{margin-top:4vw}.mt-\[6vw\]{margin-top:6vw}.mt-\[8vw\]{margin-top:8vw}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-\[0\.5em\]{height:.5em}.h-\[13vw\]{height:13vw}.h-\[16vw\]{height:16vw}.h-\[17vw\]{height:17vw}.h-\[36vw\]{height:36vw}.h-\[50vw\]{height:50vw}.h-\[52vw\]{height:52vw}.h-\[6vw\]{height:6vw}.h-\[8\.5vw\]{height:8.5vw}.h-\[86vw\]{height:86vw}.h-full{height:100%}.min-h-\[176vw\]{min-height:176vw}.w-\[0\.6em\]{width:.6em}.w-\[104\%\]{width:104%}.w-\[22\%\]{width:22%}.w-\[34\%\]{width:34%}.w-\[36\%\]{width:36%}.w-\[36vw\]{width:36vw}.w-\[40\%\]{width:40%}.w-\[44vw\]{width:44vw}.w-\[47\%\]{width:47%}.w-\[48\%\]{width:48%}.w-\[50vw\]{width:50vw}.w-\[56\%\]{width:56%}.w-\[6vw\]{width:6vw}.w-\[8\.5vw\]{width:8.5vw}.w-\[80\%\]{width:80%}.w-\[80vw\]{width:80vw}.w-\[84\%\]{width:84%}.w-\[84vw\]{width:84vw}.w-\[86vw\]{width:86vw}.w-\[94\%\]{width:94%}.w-\[96\%\]{width:96%}.w-full{width:100%}.max-w-\[1088px\]{max-width:1088px}.max-w-\[80vw\]{max-width:80vw}.-translate-y-1\/2{--tw-translate-y:-50%}.-rotate-\[0\.6deg\],.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-\[0\.6deg\]{--tw-rotate:-0.6deg}.-rotate-\[1\.5deg\]{--tw-rotate:-1.5deg}.-rotate-\[10deg\],.-rotate-\[1\.5deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-\[10deg\]{--tw-rotate:-10deg}.-rotate-\[12deg\]{--tw-rotate:-12deg}.-rotate-\[12deg\],.-rotate-\[5deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-\[5deg\]{--tw-rotate:-5deg}.-rotate-\[8deg\]{--tw-rotate:-8deg}.-rotate-\[8deg\],.rotate-\[0\.5deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-\[0\.5deg\]{--tw-rotate:0.5deg}.rotate-\[0\.6deg\]{--tw-rotate:0.6deg}.rotate-\[0\.6deg\],.rotate-\[14deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-\[14deg\]{--tw-rotate:14deg}.rotate-\[4deg\]{--tw-rotate:4deg}.rotate-\[4deg\],.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.gap-\[2vw\]{gap:2vw}.gap-\[3vw\]{gap:3vw}.gap-\[4vw\]{gap:4vw}.gap-y-\[4vw\]{row-gap:4vw}.space-y-\[3\.4vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3.4vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3.4vw*var(--tw-space-y-reverse))}.space-y-\[4vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4vw*var(--tw-space-y-reverse))}.space-y-\[5vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(5vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(5vw*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.border{border-width:1px}.bg-forest{--tw-bg-opacity:1;background-color:rgb(52 126 61/var(--tw-bg-opacity,1))}.bg-lime{--tw-bg-opacity:1;background-color:rgb(123 170 39/var(--tw-bg-opacity,1))}.bg-pine{--tw-bg-opacity:1;background-color:rgb(0 102 78/var(--tw-bg-opacity,1))}.px-\[3\.2vw\]{padding-left:3.2vw;padding-right:3.2vw}.py-\[6vw\]{padding-top:6vw;padding-bottom:6vw}.py-\[8vw\]{padding-top:8vw;padding-bottom:8vw}.pb-\[10vw\]{padding-bottom:10vw}.pb-\[12vw\]{padding-bottom:12vw}.pb-\[8vw\]{padding-bottom:8vw}.pt-\[3vw\]{padding-top:3vw}.pt-\[4vw\]{padding-top:4vw}.pt-\[6vw\]{padding-top:6vw}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-cta{font-family:Archivo Black,Noto Sans SC,sans-serif}.font-sans{font-family:Archivo,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[11\.2vw\]{font-size:11.2vw}.text-\[12\.8vw\]{font-size:12.8vw}.text-\[12vw\]{font-size:12vw}.text-\[4\.2vw\]{font-size:4.2vw}.text-\[4\.6vw\]{font-size:4.6vw}.text-\[4\.9vw\]{font-size:4.9vw}.text-\[5\.33vw\]{font-size:5.33vw}.text-\[5vw\]{font-size:5vw}.text-\[6\.2vw\]{font-size:6.2vw}.text-\[7\.2vw\]{font-size:7.2vw}.text-\[7vw\]{font-size:7vw}.text-\[8\.8vw\]{font-size:8.8vw}.text-\[9vw\]{font-size:9vw}.uppercase{text-transform:uppercase}.leading-\[0\.82\]{line-height:.82}.leading-\[0\.88\]{line-height:.88}.leading-\[0\.93\]{line-height:.93}.leading-\[0\.94\]{line-height:.94}.leading-\[0\.99\]{line-height:.99}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.02\]{line-height:1.02}.leading-none{line-height:1}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-paper{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:768px){.md\:static{position:static}.md\:absolute{position:absolute}.md\:bottom-\[3\.2vw\]{bottom:3.2vw}.md\:bottom-\[4vw\]{bottom:4vw}.md\:bottom-\[62px\]{bottom:62px}.md\:left-\[1\.7vw\]{left:1.7vw}.md\:left-\[18vw\]{left:18vw}.md\:left-\[2\.78vw\]{left:2.78vw}.md\:left-\[21vw\]{left:21vw}.md\:left-\[24vw\]{left:24vw}.md\:left-\[2vw\]{left:2vw}.md\:right-0{right:0}.md\:right-\[2\.78vw\]{right:2.78vw}.md\:right-\[4\.9vw\]{right:4.9vw}.md\:right-\[5vw\]{right:5vw}.md\:right-auto{right:auto}.md\:top-\[1vw\]{top:1vw}.md\:top-\[2\.78vw\]{top:2.78vw}.md\:top-\[21vw\]{top:21vw}.md\:top-\[30vw\]{top:30vw}.md\:top-\[37vw\]{top:37vw}.md\:top-\[4\.4vw\]{top:4.4vw}.md\:top-\[62px\]{top:62px}.md\:top-auto{top:auto}.md\:-ml-\[19vw\]{margin-left:-19vw}.md\:ml-0{margin-left:0}.md\:ml-\[0\.7vw\]{margin-left:.7vw}.md\:ml-\[1\.2vw\]{margin-left:1.2vw}.md\:ml-\[12\.2vw\]{margin-left:12.2vw}.md\:ml-\[2vw\]{margin-left:2vw}.md\:ml-\[37\.5vw\]{margin-left:37.5vw}.md\:ml-\[4\.6vw\]{margin-left:4.6vw}.md\:ml-\[48vw\]{margin-left:48vw}.md\:ml-\[6\.9vw\]{margin-left:6.9vw}.md\:ml-\[6vw\]{margin-left:6vw}.md\:mt-0{margin-top:0}.md\:mt-\[0\.4vw\]{margin-top:.4vw}.md\:mt-\[0\.6vw\]{margin-top:.6vw}.md\:mt-\[1\.05vw\]{margin-top:1.05vw}.md\:mt-\[100px\]{margin-top:100px}.md\:mt-\[2\.8vw\]{margin-top:2.8vw}.md\:mt-\[4vw\]{margin-top:4vw}.md\:block{display:block}.md\:contents{display:contents}.md\:hidden{display:none}.md\:h-\[13\.5vw\]{height:13.5vw}.md\:h-\[33vw\]{height:33vw}.md\:h-\[4\.2vw\]{height:4.2vw}.md\:h-\[40vw\]{height:40vw}.md\:h-\[43\.75vw\]{height:43.75vw}.md\:h-\[51\.5vw\]{height:51.5vw}.md\:h-\[52\.5vw\]{height:52.5vw}.md\:h-\[6\.6vw\]{height:6.6vw}.md\:h-\[8\.4vw\]{height:8.4vw}.md\:h-auto{height:auto}.md\:min-h-\[56\.6vw\]{min-height:56.6vw}.md\:min-h-\[62\.7vw\]{min-height:62.7vw}.md\:w-\[21vw\]{width:21vw}.md\:w-\[22vw\]{width:22vw}.md\:w-\[37\.5vw\]{width:37.5vw}.md\:w-\[39vw\]{width:39vw}.md\:w-\[4\.2vw\]{width:4.2vw}.md\:w-\[41vw\]{width:41vw}.md\:w-\[42vw\]{width:42vw}.md\:w-\[45vw\]{width:45vw}.md\:w-\[52vw\]{width:52vw}.md\:w-\[64vw\]{width:64vw}.md\:w-\[71\.7vw\]{width:71.7vw}.md\:w-\[86\.3vw\]{width:86.3vw}.md\:w-\[91\.7vw\]{width:91.7vw}.md\:w-\[97vw\]{width:97vw}.md\:w-auto{width:auto}.md\:max-w-\[1088px\]{max-width:1088px}.md\:max-w-\[45vw\]{max-width:45vw}.md\:max-w-\[47vw\]{max-width:47vw}.md\:max-w-\[54vw\]{max-width:54vw}.md\:max-w-\[71vw\]{max-width:71vw}.md\:gap-\[1\.6vw\]{gap:1.6vw}.md\:gap-\[1vw\]{gap:1vw}.md\:space-y-\[1\.05vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.05vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.05vw*var(--tw-space-y-reverse))}.md\:space-y-\[3\.6vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3.6vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3.6vw*var(--tw-space-y-reverse))}.md\:space-y-\[4\.6vw\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4.6vw*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4.6vw*var(--tw-space-y-reverse))}.md\:px-\[2\.78vw\]{padding-left:2.78vw;padding-right:2.78vw}.md\:py-\[40px\]{padding-top:40px;padding-bottom:40px}.md\:py-\[62px\]{padding-top:62px;padding-bottom:62px}.md\:pb-\[100px\]{padding-bottom:100px}.md\:pb-\[170px\]{padding-bottom:170px}.md\:pb-\[60px\]{padding-bottom:60px}.md\:pb-\[80px\]{padding-bottom:80px}.md\:pt-\[1\.4vw\]{padding-top:1.4vw}.md\:pt-\[2\.78vw\]{padding-top:2.78vw}.md\:pt-\[40px\]{padding-top:40px}.md\:pt-\[53px\]{padding-top:53px}.md\:text-left{text-align:left}.md\:text-\[2\.08vw\]{font-size:2.08vw}.md\:text-\[2\.5vw\]{font-size:2.5vw}.md\:text-\[2\.8vw\]{font-size:2.8vw}.md\:text-\[3\.9vw\]{font-size:3.9vw}.md\:text-\[4\.3vw\]{font-size:4.3vw}.md\:text-\[4\.4vw\]{font-size:4.4vw}.md\:text-\[4vw\]{font-size:4vw}.md\:text-\[6\.4vw\]{font-size:6.4vw}.md\:text-\[6\.67vw\]{font-size:6.67vw}.md\:text-\[7\.64vw\]{font-size:7.64vw}.md\:text-\[7\.78vw\]{font-size:7.78vw}.md\:text-\[7\.92vw\]{font-size:7.92vw}}</style>
+</head>
+<body class="font-sans">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-bike" viewBox="0 0 200 200">
+      <g fill="none" stroke="#000000" stroke-width="14" stroke-linejoin="miter" stroke-linecap="butt">
+        <polygon points="87,150 65,172 35,172 13,150 13,120 35,98 65,98 87,120"/>
+        <polygon points="187,150 165,172 135,172 113,150 113,120 135,98 165,98 187,120"/>
+        <path d="M50 135 L92 135 L132 80 L74 80 Z M92 135 L68 50 M150 135 L124 42 M52 50 L86 50 M108 38 L144 46"/>
+      </g>
+      <polygon points="82,125 102,125 102,145 82,145" fill="#000000"/>
+    </symbol>
+    <symbol id="s-tree" viewBox="0 0 200 200">
+      <polygon fill="#000000" points="100,8 128,22 150,18 160,44 182,58 170,84 186,108 160,122 140,142 112,132 100,150 86,132 58,144 40,122 14,108 30,84 18,58 42,44 52,18 74,22"/>
+      <polygon fill="#000000" points="90,128 110,128 116,196 84,196"/>
+      <path d="M100 160 L100 56 M100 104 L66 76 M100 90 L134 62 M100 124 L130 106" fill="none" stroke="var(--cut)" stroke-width="9" stroke-linejoin="miter"/>
+      <polygon fill="var(--cut)" points="56,66 68,48 78,70"/>
+      <polygon fill="var(--cut)" points="132,88 150,78 148,100"/>
+    </symbol>
+    <symbol id="s-pine" viewBox="0 0 200 200">
+      <polygon fill="#000000" points="100,4 120,30 108,32 134,62 116,64 146,98 124,100 156,138 112,140 114,196 86,196 88,140 44,138 76,100 54,98 84,64 66,62 92,32 80,30"/>
+      <path d="M100 40 L100 176" fill="none" stroke="var(--cut)" stroke-width="8"/>
+    </symbol>
+    <symbol id="s-sun" viewBox="0 0 200 200">
+      <g fill="#000000">
+        <polygon points="88,49 100,6 111,49"/><polygon points="127,55 166,33 144,72"/><polygon points="150,88 194,100 150,111"/><polygon points="144,127 166,166 127,144"/>
+        <polygon points="111,150 100,194 88,150"/><polygon points="72,144 33,166 55,127"/><polygon points="49,111 6,100 49,88"/><polygon points="55,72 33,33 72,55"/>
+        <polygon points="138,116 116,138 83,138 61,116 61,83 83,61 116,61 138,83"/>
+      </g>
+      <polygon fill="var(--cut)" points="80,92 92,92 92,104 80,104"/><polygon fill="var(--cut)" points="108,92 120,92 120,104 108,104"/>
+      <polygon fill="var(--cut)" points="80,116 120,116 112,126 88,126"/>
+    </symbol>
+    <symbol id="s-plus" viewBox="0 0 60 60">
+      <polygon fill="#000000" points="23,2 37,4 36,23 58,23 57,37 37,36 38,58 23,57 24,37 2,38 3,23 23,24"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="relative">
+
+  <!-- 1 · Hero -->
+  <section class="relative min-h-[176vw] overflow-hidden bg-forest px-[3.2vw] pt-[4vw] md:min-h-[56.6vw] md:px-[2.78vw] md:pt-[2.78vw]" style="--cut:#347e3d">
+    <a href="#" aria-label="Crankside Cycle Club home" class="flex items-start gap-[2vw] md:absolute md:right-[2.78vw] md:top-[2.78vw] md:gap-[1vw]">
+      <svg viewBox="0 0 200 200" class="hidden h-[8.5vw] w-[8.5vw] md:block" aria-hidden="true"><use href="#s-bike"/></svg>
+      <span class="poster block text-[9vw] leading-[0.82] md:text-[3.9vw]"><span class="block">Crankside</span><span class="block">Cycle</span><span class="block">Club</span></span>
+    </a>
+    <h1 class="poster zh-tall zh-h1 mt-[3vw] max-w-[80vw] text-[11.2vw] leading-[0.93] md:mt-0 md:max-w-[71vw] md:text-[7.78vw]">
+      <span class="block text-paper">City-wide community cycling club</span>
+      <span class="block text-ink">with night-ride roots</span>
+    </h1>
+    <a href="#apply" class="cta-btn left-[3vw] top-[112vw] h-[17vw] w-[84vw] text-[8.8vw] md:left-[1.7vw] md:top-[37vw] md:h-[13.5vw] md:w-[97vw] md:text-[7.92vw]">
+      <span>Join the ride</span>
+    </a>
+    <svg viewBox="0 0 200 200" class="absolute bottom-[4vw] right-[6vw] h-[36vw] w-[36vw] md:hidden" aria-hidden="true"><use href="#s-tree"/></svg>
+    <div role="group" aria-label="Language" class="absolute right-[3.2vw] top-[4vw] flex gap-[3vw] md:bottom-[3.2vw] md:right-[2.78vw] md:top-auto md:gap-[1.6vw]">
+      <button type="button" data-lang="en" class="lang-btn text-[6.2vw] md:text-[4vw]">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn text-[6.2vw] md:text-[4vw]">中文</button>
+    </div>
+  </section>
+
+  <!-- 2 · Manifesto -->
+  <section class="relative overflow-hidden bg-lime px-[3.2vw] pb-[10vw] pt-[6vw] md:px-[2.78vw] md:pb-[80px] md:pt-[40px]" style="--cut:#7baa27">
+    <h2 class="poster zh-tall zh-h2 max-w-[1088px] text-[12vw] leading-[0.99] md:text-[6.67vw]">We ride together and keep our streets moving</h2>
+    <div class="stickers mt-[8vw] flex h-[86vw] items-end justify-between md:absolute md:bottom-[4vw] md:right-[4.9vw] md:mt-0 md:h-[40vw] md:w-[37.5vw]">
+      <div class="sticker relative h-full w-[48%]">
+        <svg viewBox="0 0 200 200" class="absolute left-0 top-[18%] w-[56%]" aria-hidden="true"><use href="#s-sun"/></svg>
+        <svg viewBox="0 0 200 200" class="absolute bottom-0 right-[-6%] w-[96%]" aria-hidden="true"><use href="#s-tree"/></svg>
+      </div>
+      <div class="sticker relative h-full w-[48%]" style="transition-delay:.15s">
+        <svg viewBox="0 0 200 200" class="absolute right-0 top-0 w-[84%] rotate-[14deg]" aria-hidden="true"><use href="#s-pine"/></svg>
+        <svg viewBox="0 0 200 200" class="absolute bottom-[2%] left-[-4%] w-[104%] -rotate-[8deg]" aria-hidden="true"><use href="#s-bike"/></svg>
+      </div>
+    </div>
+    <div class="copy mt-[8vw] space-y-[4vw] text-[5.33vw] md:mt-[100px] md:max-w-[47vw] md:space-y-[1.05vw] md:text-[2.08vw]">
+      <p>We are a crew of everyday riders from the river district who have been reclaiming city streets for bikes since 2011</p>
+      <p>Our volunteers drew up the first protected-lane petition in town, ran free repair nights under the railway bridge, and hosted winter workshops and <a href="#">open-air film screenings</a> to make riding safer for commuters, kids and couriers.</p>
+    </div>
+    <div class="copy mt-[4vw] text-[5.33vw] md:mt-[1.05vw] md:max-w-[47vw] md:text-[2.08vw]">
+      <p>Our Lights On campaign in 2023 was backed by <a href="#">Bike Kitchen Collective</a><span data-zh="、">, </span><a href="#">Street Space Weekly</a><span data-zh="、">, </span><a href="#">The Commuter Gazette</a> and others.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Promise -->
+  <section class="relative bg-pine px-[3.2vw] pb-[12vw] pt-[6vw] md:min-h-[62.7vw] md:px-[2.78vw] md:pb-[170px] md:pt-[40px]" style="--cut:#00664e">
+    <h2 class="poster zh-tall text-[12.8vw] leading-[0.9] md:text-[7.64vw]">
+      <span class="block text-ink">Our routes are hand-picked</span>
+      <span class="block text-paper md:max-w-[54vw]">We only lead rides we'd want to join ourselves</span>
+    </h2>
+    <div class="relative mx-auto mt-[8vw] w-[86vw] md:absolute md:right-[5vw] md:top-[30vw] md:mt-0 md:w-[39vw]">
+      <svg viewBox="0 0 200 180" class="block w-full" aria-hidden="true"><polygon fill="#ffffff" points="30,22 70,8 100,36 130,6 174,18 194,58 180,102 102,176 22,104 6,60"/></svg>
+      <p class="poster zh-tall absolute left-0 right-0 top-[30%] -rotate-[5deg] text-center text-[9vw] leading-[0.9] md:text-[4.4vw]"><span class="block">Steady</span><span class="block">Social</span><span class="block">Scenic</span></p>
+    </div>
+  </section>
+
+  <!-- 4 · Perks -->
+  <section class="relative overflow-hidden bg-forest px-[3.2vw] pb-[8vw] pt-[6vw] md:px-[2.78vw] md:pb-[100px] md:pt-[53px]" style="--cut:#347e3d">
+    <div class="relative md:h-[52.5vw]">
+      <h3 class="poster zh-tall max-w-[80vw] text-[11.2vw] leading-[0.88] md:max-w-[45vw] md:text-[6.4vw]"><span class="block">Membership perks</span><span class="block" data-zh="（16 岁起）">(16+)</span></h3>
+      <div class="relative mt-[4vw] h-[52vw] md:static md:mt-0 md:h-auto">
+        <svg viewBox="0 0 200 200" class="absolute left-0 top-0 w-[44vw] md:left-[2vw] md:top-[30vw] md:w-[21vw]" aria-hidden="true"><use href="#s-tree"/></svg>
+        <svg viewBox="0 0 200 200" class="absolute right-0 top-[2vw] w-[50vw] -rotate-[12deg] md:left-[21vw] md:right-auto md:top-[21vw] md:w-[22vw]" aria-hidden="true"><use href="#s-bike"/></svg>
+      </div>
+      <ul class="poster mt-[4vw] space-y-[3.4vw] text-[4.9vw] leading-[1.02] text-paper md:absolute md:right-0 md:top-[1vw] md:mt-0 md:w-[41vw] md:space-y-[3.6vw] md:text-[2.5vw]">
+        <li class="md:ml-[6vw]">A weekly calendar of social, gravel and night routes for every pace</li>
+        <li class="md:ml-[4.6vw]">Learn new skills at our monthly repair and tune-up nights</li>
+        <li class="md:ml-[2vw]">Ride easy knowing every route is scouted and marshalled</li>
+        <li class="md:ml-0">Meet and ride with friendly neighbours across the city</li>
+        <li class="perk-last md:-ml-[19vw]">Discounted parts and service at partner workshops</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 · Apply -->
+  <section id="apply" class="relative bg-lime px-[3.2vw] pb-[10vw] pt-[6vw] md:px-[2.78vw] md:pb-[60px] md:pt-[40px]">
+    <h2 class="poster zh-tall text-[11.2vw] leading-[0.99] md:text-[6.67vw]">Request a membership</h2>
+    <p class="poster mt-[1vw] text-[4.6vw] leading-none text-paper md:mt-[0.4vw] md:text-[2.5vw]">No fees to start. We never share your details.</p>
+    <form class="mt-[6vw] flex flex-col md:mt-[2.8vw] md:h-[51.5vw]" onsubmit="event.preventDefault(); this.querySelector('.send-btn span').textContent = document.documentElement.lang === 'zh-CN' ? I18N.zh['Thanks — see you out there'] : 'Thanks — see you out there'">
+      <label class="field h-[13vw] w-[94%] -rotate-[1.5deg] text-[4.2vw] md:ml-[0.7vw] md:h-[6.6vw] md:w-[91.7vw] md:text-[2.8vw]"><input type="text" placeholder=" " required aria-label="Full name"><span class="field-hint">Full name*</span></label>
+      <label class="field mt-[2.4vw] ml-[5vw] h-[13vw] w-[80%] rotate-[0.6deg] text-[4.2vw] md:ml-[37.5vw] md:mt-[0.6vw] md:h-[6.6vw] md:w-[45vw] md:text-[2.8vw]"><input type="text" placeholder=" " required aria-label="Neighbourhood"><span class="field-hint">Neighbourhood*</span></label>
+      <label class="field mt-[2.4vw] ml-[1vw] h-[13vw] w-[96%] -rotate-[0.6deg] text-[4.2vw] md:ml-[12.2vw] md:mt-[0.6vw] md:h-[6.6vw] md:w-[71.7vw] md:text-[2.8vw]"><input type="email" placeholder=" " required aria-label="Email"><span class="field-hint">Email*</span></label>
+      <label class="field mt-[2.4vw] h-[13vw] w-[96%] rotate-[0.5deg] text-[4.2vw] md:ml-[1.2vw] md:mt-[0.6vw] md:h-[6.6vw] md:w-[86.3vw] md:text-[2.8vw]"><input type="text" placeholder=" " aria-label="Phone or messenger"><span class="field-hint">Phone or messenger</span></label>
+      <label class="field mt-[2.4vw] ml-[2vw] h-[13vw] w-[94%] -rotate-[1.5deg] text-[4.2vw] md:ml-[6.9vw] md:mt-[0.6vw] md:h-[6.6vw] md:w-[64vw] md:text-[2.8vw]">
+        <select required aria-label="Usual riding pace"><option value="" disabled selected hidden></option><option>Easy cruiser</option><option>Steady commuter</option><option>Fast and far</option></select>
+        <span class="field-hint">Usual riding pace*</span>
+        <svg viewBox="0 0 20 16" class="pointer-events-none absolute right-[1em] top-1/2 h-[0.5em] w-[0.6em] -translate-y-1/2" aria-hidden="true"><polygon points="0,0 20,0 10,16" fill="#b3b3b3"/></svg>
+      </label>
+      <button type="submit" class="send-btn mt-[8vw] ml-[8vw] h-[16vw] w-[80vw] md:ml-[48vw] md:mt-[4vw] md:h-[8.4vw] md:w-[42vw]"><span class="font-cta text-[7vw] uppercase leading-none md:text-[4.4vw]">Send request</span></button>
+    </form>
+  </section>
+
+  <!-- 6 · FAQ -->
+  <section class="relative bg-forest px-[3.2vw] py-[6vw] md:px-[2.78vw] md:py-[40px]">
+    <div class="faq-list space-y-[5vw] md:space-y-[4.6vw]">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">Who can join Crankside Cycle Club?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">Anyone aged 16 or over who lives, works or studies in the city. Under-18s ride with a signed parent form.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">How much does membership cost?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">Joining is free. Supporting members chip in four euros a month, which pays for tools, lights and route maps.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">Do I need my own bike or special gear?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">Any working bike is fine. We lend helmets and lights, and the repair crew can get an old bike rolling again.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">When does the riding season start?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">We ride all year. Spring opens with a big group ride on the first Sunday of March.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">Can I bring a friend along?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">Yes. Every member can bring a guest to two rides before they decide to sign up.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false" class="flex w-full items-start justify-between gap-[4vw] text-left"><span class="poster zh-tall text-[7.2vw] leading-[0.94] md:text-[4.3vw]">What happens if it rains on ride day?</span><svg viewBox="0 0 60 60" class="faq-plus mt-[0.6vw] h-[6vw] w-[6vw] md:h-[4.2vw] md:w-[4.2vw]" aria-hidden="true"><use href="#s-plus"/></svg></button>
+        <div class="faq-panel"><div class="overflow-hidden"><p class="copy pt-[3vw] text-[5vw] md:max-w-[1088px] md:pt-[1.4vw] md:text-[2.08vw]">Light rain, we roll. Storm warning, we move to the workshop for coffee and a repair session.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Footer -->
+  <footer class="relative bg-pine px-[3.2vw] py-[8vw] md:h-[43.75vw] md:px-[2.78vw] md:py-[62px]" style="--cut:#00664e">
+    <p class="poster text-[9vw] leading-[0.82] md:text-[3.9vw]"><span class="block">Crankside</span><span class="block">Cycle</span><span class="block">Club</span></p>
+    <div class="relative mx-auto mt-[4vw] h-[50vw] w-[86vw] md:absolute md:left-[24vw] md:top-[4.4vw] md:mt-0 md:h-[33vw] md:w-[52vw]" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="absolute bottom-0 left-0 w-[36%]"><use href="#s-tree"/></svg>
+      <svg viewBox="0 0 200 200" class="absolute bottom-[4%] left-[30%] w-[34%] rotate-[4deg]"><use href="#s-pine"/></svg>
+      <svg viewBox="0 0 200 200" class="absolute right-0 top-0 w-[22%]"><use href="#s-sun"/></svg>
+      <svg viewBox="0 0 200 200" class="absolute bottom-0 right-0 w-[40%] -rotate-[10deg]"><use href="#s-bike"/></svg>
+    </div>
+    <div class="mt-[8vw] flex -rotate-[8deg] flex-wrap justify-between gap-y-[4vw] md:contents">
+      <a href="mailto:ride@crankside.club" class="copy foot-link w-[47%] text-[4.6vw] md:absolute md:right-[2.78vw] md:top-[62px] md:w-auto md:text-[2.08vw]">ride@crankside.club</a>
+      <a href="#" class="copy foot-link w-[47%] text-right text-[4.6vw] md:absolute md:bottom-[62px] md:left-[2.78vw] md:w-auto md:text-left md:text-[2.08vw]">Instagram</a>
+      <a href="#" class="copy foot-link w-[47%] text-[4.6vw] md:absolute md:bottom-[62px] md:left-[18vw] md:w-auto md:text-[2.08vw]">Strava</a>
+      <a href="#" class="copy foot-link w-[47%] text-right text-[4.6vw] md:absolute md:bottom-[62px] md:right-[2.78vw] md:w-auto md:text-[2.08vw]">Privacy &amp; Terms</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // stickers fade in, send strip slides in
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".sticker, .send-btn").forEach((el) => io.observe(el));
+  // FAQ accordion
+  document.querySelectorAll(".faq-item > button").forEach((b) => b.addEventListener("click", () => {
+    const item = b.parentElement, open = !item.classList.contains("open");
+    item.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+  }));
+</script>
+<script>const I18N = { zh: {
+  "Crankside Cycle Club — Community riding for the whole city": "Crankside Cycle Club — 全城街坊一起骑",
+  "City-wide community cycling club": "全城街坊的骑行俱乐部",
+  "with night-ride roots": "从夜骑起家",
+  "Join the ride": "一起来骑",
+  "We ride together and keep our streets moving": "一起骑车，让街道保持流动",
+  "We are a crew of everyday riders from the river district who have been reclaiming city streets for bikes since 2011": "我们是一群来自河畔街区的日常骑手，从 2011 年起一直在为自行车争取城市街道",
+  "Our volunteers drew up the first protected-lane petition in town, ran free repair nights under the railway bridge, and hosted winter workshops and": "我们的志愿者发起了城里第一份保护性车道请愿，在铁路桥下办免费修车夜，还组织冬季工作坊和",
+  "open-air film screenings": "露天电影放映",
+  "to make riding safer for commuters, kids and couriers.": "，让通勤族、孩子和送件骑手都骑得更安全。",
+  "Our Lights On campaign in 2023 was backed by": "我们 2023 年的「亮灯骑行」行动得到了",
+  "and others.": "等媒体和团体的支持。",
+  "Our routes are hand-picked": "每条路线都亲自踩过",
+  "We only lead rides we'd want to join ourselves": "只带我们自己也想骑的路",
+  "Steady": "稳当",
+  "Social": "热闹",
+  "Scenic": "风景好",
+  "Membership perks": "会员福利",
+  "A weekly calendar of social, gravel and night routes for every pace": "每周排满社交骑、砂石路和夜骑路线，快慢都有",
+  "Learn new skills at our monthly repair and tune-up nights": "每月修车夜，学会自己调车补胎",
+  "Ride easy knowing every route is scouted and marshalled": "每条路线都提前踩点、有人护航，骑得安心",
+  "Meet and ride with friendly neighbours across the city": "认识全城的热心街坊，结伴出发",
+  "Discounted parts and service at partner workshops": "合作车行的配件和保养都有折扣",
+  "Request a membership": "申请入会",
+  "No fees to start. We never share your details.": "入会免费，个人信息绝不外传。",
+  "Full name*": "姓名*",
+  "Neighbourhood*": "所在街区*",
+  "Email*": "邮箱*",
+  "Phone or messenger": "电话或聊天账号",
+  "Easy cruiser": "悠闲慢骑",
+  "Steady commuter": "稳定通勤",
+  "Fast and far": "又快又远",
+  "Usual riding pace*": "平时的骑行节奏*",
+  "Send request": "提交申请",
+  "Thanks — see you out there": "收到啦，路上见",
+  "Who can join Crankside Cycle Club?": "谁可以加入 Crankside Cycle Club？",
+  "Anyone aged 16 or over who lives, works or studies in the city. Under-18s ride with a signed parent form.": "年满 16 岁、在本市生活、工作或上学的人都可以。未满 18 岁需要家长签署同意书。",
+  "How much does membership cost?": "会员要交多少钱？",
+  "Joining is free. Supporting members chip in four euros a month, which pays for tools, lights and route maps.": "入会免费。支持会员每月出 4 欧元，用来添置工具、车灯和路线图。",
+  "Do I need my own bike or special gear?": "需要自己的车或专业装备吗？",
+  "Any working bike is fine. We lend helmets and lights, and the repair crew can get an old bike rolling again.": "能骑的车就行。头盔和车灯可以借，修车组也能帮你把旧车修好。",
+  "When does the riding season start?": "骑行季什么时候开始？",
+  "We ride all year. Spring opens with a big group ride on the first Sunday of March.": "我们全年都骑。春季在三月第一个周日用一场大型集体骑行开场。",
+  "Can I bring a friend along?": "可以带朋友一起来吗？",
+  "Yes. Every member can bring a guest to two rides before they decide to sign up.": "可以。每位会员都能带朋友试骑两次，再决定要不要入会。",
+  "What happens if it rains on ride day?": "骑行当天下雨怎么办？",
+  "Light rain, we roll. Storm warning, we move to the workshop for coffee and a repair session.": "小雨照骑；有暴雨预警就改去车间，喝咖啡、修车。",
+  "Privacy & Terms": "隐私与条款",
+  "Crankside Cycle Club home": "Crankside Cycle Club 首页",
+  "Language": "语言",
+  "Full name": "姓名",
+  "Neighbourhood": "所在街区",
+  "Email": "邮箱",
+  "Usual riding pace": "平时的骑行节奏",
+  "(16+)": "（16 岁起）",
+  ", ": "、"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
