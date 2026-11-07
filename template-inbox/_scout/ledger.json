@@ -1966,5 +1966,40 @@
       "logo 墙 → 8 个虚构字标;芯片 / 新闻图 → 自绘线条 SVG"
     ],
     "notes": "按序号 100(99/99),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F8",
+    "source": "minimal.gallery",
+    "url": "https://www.cassettemusic.com/",
+    "domain": "cassettemusic.com",
+    "dir": "template-inbox/cassettemusic.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Spindle · Black & Neon-Yellow Music Curation Studio Site",
+    "titleZh": "Spindle · 黑底荧光黄音乐策划工作室官网",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "黑底 + 荧光黄巨型字标 + 拼贴照片 + 五条彩色色带服务列表;音乐品牌机构,色带 CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "1920/2560 原站拼贴随宽度放大,模板不变"
+    ],
+    "substitutions": [
+      "Apercu → DM Sans / DM Mono;字标 Archivo 900 宽体 SVG text;中文 Noto Sans SC",
+      "拼贴 → Picsum 灰度 + multiply 色块 + 自绘磁带 / 撕纸 / 笔刷 SVG",
+      "16 个客户 logo → 虚构字标;视频去掉;放射纹 CSS"
+    ],
+    "notes": "按序号 100(65/65),i18n 全过"
   }
 ]
