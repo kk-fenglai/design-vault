@@ -1,0 +1,60 @@
+{
+  "source": { "scope": "site", "category": "教育", "pageHeight": 4804, "viewport": "1440x900", "is3d": false },
+  "brand": { "name": "Sill & Sprout", "kind": "fictional houseplant care guide (education)" },
+  "tokens": {
+    "colors": {
+      "background": "#f9f5f1", "surface": "#fffef9", "ink": "#222222", "olive": "#bfb33b",
+      "teal": "#025050", "cream": "#f9f5f1",
+      "decor": { "leaf": "#8a9a3c", "moss": "#5f7a2e", "fern": "#a9bf4f", "lilac": "#e8d1eb", "blush": "#f3c9b6", "petal": "#f3e3dc", "coral": "#f2826b", "sun": "#f2b632", "sky": "#3d6be0", "sage": "#a9c2ad", "lime": "#a3b72a" }
+    },
+    "fonts": {
+      "display": { "original": "Hellenic Typewriter (custom)", "replacement": "Courier Prime 400/700 + italic", "reason": "commercial typewriter face; closest Google typewriter with a true italic" },
+      "sans": { "original": "Chromatica (commercial geometric sans)", "replacement": "Outfit 400/500", "reason": "geometric sans with round bowls" },
+      "zh": { "heading": "LXGW WenKai 400 (hand-made / illustrated lifestyle row of the table)", "body": "Noto Sans SC 400/500", "reason": "illustrated, hand-drawn plant guide → 手作、文艺、生活方式行" }
+    },
+    "type": {
+      "logo_h2": "Courier Prime 36px/48px weight 500 uppercase (mobile 22px/36px)",
+      "card_h2": "Courier Prime 36px/48px weight 500 (mobile 22px/36px)",
+      "h1": "visually hidden page title, Courier Prime 28px/32px weight 500 (mobile 18px/24px)",
+      "button": "Courier Prime italic 24px (mobile 16px)",
+      "footer_h3": "Outfit 36px/40px weight 500 for the first heading, 24px/32px for column headings (mobile 24px)",
+      "body": "Outfit 20px/32px weight 400 (mobile 16px/24px)",
+      "footer_body": "Courier Prime 18px/32px",
+      "hero_letters": "Outfit 500, 172px (mobile 80px), line-height 0.72, black #222222"
+    },
+    "container": "max-w-[1376px] mx-auto px-8 (mobile px-4)",
+    "shadow": "6px 6px 0 0 #bfb33b on buttons only (mobile 4px 4px)",
+    "radius": "0 everywhere"
+  },
+  "patterns": [
+    "Every box is square-cornered: shelf rows, cards, buttons, input — no border-radius anywhere",
+    "Line work is olive #bfb33b: 4px shelf borders, shelf lines and flat olive silhouettes; colour (pink, yellow, coral, blue) only appears inside small objects",
+    "The only shadow is a hard, unblurred 6px olive offset under the outlined buttons",
+    "Typewriter (Courier Prime) for brand, card titles, buttons and footer text; geometric sans (Outfit) for nav, body copy and footer headings",
+    "Two greys only: ink #222222 on cream / white, cream on deep teal footer",
+    "Content rows alternate illustration left / card right, then card left / illustration right",
+    "Thin 1px ink rules separate promo bar and top bar; nothing else has dividers"
+  ],
+  "principles": [
+    { "trigger": "the wordmark is the hero", "decision": "six bordered shelf rows with giant letters and a shelf line drawn over the letters", "reason": "the page reads as a bookshelf of plants; letters are objects on the shelf", "evidence": "rows 168px tall, 48px apart, 4px olive border, letters 170px", "restraint": false },
+    { "trigger": "illustration carries the colour", "decision": "UI chrome stays cream/white/ink/olive", "reason": "pink, yellow, coral stay small so plants pop", "evidence": "decor colours under 5% of area", "restraint": true },
+    { "trigger": "depth needed for buttons", "decision": "hard 6px olive offset, no blur, no gradients", "reason": "printed, risograph feel", "evidence": "one box-shadow token on the whole page, 0 gradients", "restraint": true },
+    { "trigger": "motion", "decision": "no entrance or scroll-reveal animation; only one hanging plant sways with the pointer (±4°)", "reason": "calm reading page", "evidence": "scroll probe: 0 reveals, 0 sticky; interaction probe: one tilt element, rotMax 3.92°", "restraint": true }
+  ],
+  "sections": [
+    { "role": "promo", "height": 58, "notes": "centered italic typewriter 20px line with two sprout icons and an underlined link, 1px ink bottom rule; not counted as a section (under 80px)" },
+    { "role": "nav", "height": 96, "layout": "grid 3 columns", "content": "left: 3 uppercase links with hand-drawn underline marks (blue squiggle, olive bar, lilac highlight); centre: typewriter wordmark h2; right: pill link inside a coral blob outline, teal search icon + label, EN/中文 switch", "mobile": "56px: menu button (three coloured wavy lines), wordmark 22px, search icon, switch; drawer with links" },
+    { "role": "hero", "rows": 6, "rowHeight": 168, "gap": 48, "content": "bordered shelf rows, olive bookend block, shelf line over giant letters, flat olive objects and colourful geometric plants that overflow the row edges", "mobile": "rows 88px, gap 16px, letters 80px" },
+    { "role": "content", "count": 4, "layout": "grid 2 columns gap-x 32px", "heights": [632, 693, 536, 693], "content": "geometric illustration + white card (title 36px typewriter, 20px paragraph, outlined button overlapping the card's bottom edge)", "alternate": "illustration left on rows 1 and 3" },
+    { "role": "footer", "height": 616, "background": "#025050", "layout": "grid 2 columns (400px / 1fr), gap 16px 80px, padding 96px / 160px", "content": "subscribe column (h3 36px, typewriter paragraph, underline input with arrow), three link columns, copyright bottom-right, lime leaf illustration bleeding off the right edge" }
+  ],
+  "motion": {
+    "entrance": "none",
+    "scrollReveal": "none",
+    "hover": "nav links and footer links change opacity; buttons have no hover change (original stylesheet has none)",
+    "pointer": "hanging plant in hero row 2 rotates around its top: rotate = (pointerX / innerWidth − 0.5) × 8deg, spring stiffness 120 damping 20"
+  },
+  "assets": [
+    { "slot": "all illustrations", "source": "inline SVG drawn for this template (circles, ellipses, simple paths)", "note": "no photos, no copied illustrations" }
+  ]
+}

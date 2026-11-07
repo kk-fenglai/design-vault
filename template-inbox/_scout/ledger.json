@@ -2104,5 +2104,40 @@
       "Black Friday 文案 → 虚构品牌春季发布 + 任选六瓶 75 折;36 个酒名自写"
     ],
     "notes": "按序号 100(69/69),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F11",
+    "source": "httpster",
+    "url": "https://howmanyplants.com/",
+    "domain": "howmanyplants.com",
+    "dir": "template-inbox/howmanyplants.com-20261107",
+    "scope": "site",
+    "category": "教育",
+    "title": "Sill & Sprout · Bookshelf Wordmark Plant Care Guide",
+    "titleZh": "Sill & Sprout · 书架字标植物养护指南",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 13
+      },
+      "note": "米白 + 橄榄绿线描植物架 + 巨型字标 + 插画卡;教育(植物指南);插画要自绘"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "中文打字机字用 LXGW WenKai(jsDelivr),artifact 查看器里会被拦"
+    ],
+    "substitutions": [
+      "Hellenic Typewriter → Courier Prime;Chromatica → Outfit;中文 LXGW WenKai / Noto Sans SC",
+      "手绘植物插画 → 自绘几何 SVG;书架字标 → 巨型 Outfit 字母 + 橄榄绿架线",
+      "h1 改为视觉隐藏的页面标题"
+    ],
+    "notes": "按序号 100(62/62),i18n 全过"
   }
 ]
