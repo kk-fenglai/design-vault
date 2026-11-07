@@ -20523,6 +20523,7 @@
     ],
     "domain": "theprintloft.art",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -20559,7 +20560,18 @@
         "B": 15
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 13,
+        "C": 15,
+        "D": 15,
+        "E": 12
+      },
+      "note": "红底插画 + 画框照片;照片依赖"
+    }
   },
   {
     "url": "https://www.belenjones.com/",
@@ -21037,6 +21049,7 @@
     ],
     "domain": "bymonolog.com",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -21073,7 +21086,18 @@
         "B": 10
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 16,
+        "B": 13,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "米白 + 巨型黑 grotesk + 黑段;照片卡"
+    }
   },
   {
     "url": "https://noteworthy.studio",
@@ -23857,6 +23881,7 @@
     ],
     "domain": "bajgartoffice.com",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -23892,6 +23917,17 @@
         "A": 14,
         "B": 9
       }
+    },
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 15,
+        "D": 16,
+        "E": 14
+      },
+      "note": "白底衬线 + 作品网格;常规"
     }
   },
   {
@@ -24178,6 +24214,7 @@
     ],
     "domain": "wearewoodid.com",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -24213,7 +24250,18 @@
         "B": 11
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "米白 + 橙 + 深棕色块,奖牌 / 木牌商品卡;产品图可自绘 SVG"
+    }
   },
   {
     "url": "https://jacksonalexander.com.au/",
@@ -26738,6 +26786,7 @@
     ],
     "domain": "temporal.xyz",
     "industries": [
+      "Web3",
       "其他"
     ],
     "ok": true,
@@ -26773,7 +26822,18 @@
         "B": 9
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "黑底 + 薄荷绿强调 + 点阵球体 + 代码块;链上交易研发公司,CSS 可画"
+    }
   },
   {
     "url": "https://godaylight.com/",
