@@ -1862,5 +1862,41 @@
       "筛选弹窗 → 行内可用筛选胶囊"
     ],
     "notes": "按序号 100(72/72),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F6",
+    "source": "httpster",
+    "url": "https://www.campaignmonitor.com/company/annual-report/2016/",
+    "domain": "campaignmonitor.com",
+    "dir": "template-inbox/campaignmonitor.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Brightwire · Flat Blue Five-Chapter Annual Report",
+    "titleZh": "Brightwire · 满版蓝五章年度报告长页",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 19,
+        "D": 17,
+        "E": 17
+      },
+      "note": "2016 年报长页:纯蓝 / 绿 / 紫色块 + 巨型章节数字 + 白色线条图标 + 大数据数字;纯 CSS / SVG"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "达标",
+    "warns": [
+      "25 块压缩成 20 块(首屏 + 5 章 + 致谢),--map 对齐 100,按序号 78",
+      "原站区块随视口高度放大,模板固定 740px"
+    ],
+    "substitutions": [
+      "Graphik → Plus Jakarta Sans;章节数字 Archivo 800 + background-clip 分色填充;中文 Noto Sans SC",
+      "手机 / 邮件 / 团队照 → HTML/CSS 手机、卡片、色带缩略图,无照片",
+      "白色线条图标自绘 SVG"
+    ],
+    "notes": "--map 100(55/55),i18n 全过"
   }
 ]
