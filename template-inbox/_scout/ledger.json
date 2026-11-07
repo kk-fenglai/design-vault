@@ -1420,5 +1420,38 @@
       "引号自绘 SVG;引文 / 人名 / 公司虚构"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://nogood.studio/",
+    "domain": "nogood.studio",
+    "dir": "template-inbox/nogood.studio-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Offkey · Neon Editorial Illustrator Studio Site",
+    "titleZh": "Offkey · 荧光绿编辑网格插画工作室官网",
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 14
+      },
+      "note": "荧光绿编辑网格 + 复古科技插画;插画依赖"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Untitled Sans → Inter;Offbit 像素字 → Pixelify Sans;PP Supply Mono → JetBrains Mono;中文 Noto Sans SC + 站酷庆科黄油体",
+      "复古科技插画 → 4 张自绘几何 SVG 海报 + Picsum 单色叠印;Patreon / 电台 / 书 / 周边图全部自绘或 Picsum",
+      "比特币主题 → 咖啡打赏 / 印刷队列"
+    ],
+    "notes": "按序号 100(70/70),i18n 全过,tsc --strict 0 错"
   }
 ]

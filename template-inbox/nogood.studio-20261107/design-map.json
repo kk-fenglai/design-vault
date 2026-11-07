@@ -1,0 +1,369 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Offkey · Neon Editorial Illustrator Studio Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": [
+      "Neon green & black",
+      "Editorial line grid",
+      "Pixel display type",
+      "Masonry work grid",
+      "Marquee strips",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Illustrator studio site on a full-bleed neon-green and black line grid.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "lime": "#d0fa66",
+      "ink": "#1c1c1c",
+      "ink2": "#2c2c2c",
+      "cream": "#fbfaf3 (page background)",
+      "sand": "#e9e5db",
+      "signal": "#e94736 (status dots)",
+      "ember": "#f2762e (poster orange, decorative)",
+      "slate": "#677483 (link hover)",
+      "moss": "#4caf50 (online dot)",
+      "gold": "#c9a45c (one product artwork)"
+    },
+    "fonts": {
+      "sans": {
+        "original": "UntitledSans-Regular",
+        "replacement": "Inter 400",
+        "reason": "商业字体,中性 grotesk → 映射表第 1 行"
+      },
+      "pixel": {
+        "original": "Offbit (Bold / Regular)",
+        "replacement": "Pixelify Sans 400",
+        "reason": "商业像素展示字;表里没有,按『展示字』挑 Google Fonts 里最接近的像素字"
+      },
+      "mono": {
+        "original": "PP Supply Mono",
+        "replacement": "JetBrains Mono 400",
+        "reason": "商业等宽字 → 映射表等宽行"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 400(h1/h2 陈述句)+ ZCOOL QingKe HuangYou(只用于像素大标题:书名、电台名、页脚大字、走马灯)",
+        "body": "Noto Sans SC 400",
+        "reason": "版面是中性无衬线 + 海报感像素展示字 → 气质表『粗体展示、潮流、海报』行;窄长的 ZCOOL QingKe HuangYou 对应像素字,小号像素标签退回 Noto Sans SC"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "48px",
+        "weight": "400",
+        "lineHeight": "48px",
+        "letterSpacing": "-0.48px",
+        "tw": "text-[48px] leading-[48px] tracking-[-0.48px]"
+      },
+      "h2": {
+        "size": "32px",
+        "weight": "400",
+        "lineHeight": "35.2px",
+        "letterSpacing": "-0.32px"
+      },
+      "h3": {
+        "size": "24px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "0.8px",
+        "family": "pixel, uppercase"
+      },
+      "display": {
+        "size": "88px",
+        "family": "pixel",
+        "lineHeight": "0.9"
+      },
+      "body": {
+        "size": "20.8px",
+        "weight": "400",
+        "lineHeight": "30.4px",
+        "letterSpacing": "-0.16px"
+      },
+      "small": {
+        "size": "12.8px",
+        "weight": "400"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "400",
+        "letterSpacing": "0.8px",
+        "family": "pixel, uppercase"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "none at ≤1728px (body capped at 1728px on wider screens)",
+      "paddingX": "10px",
+      "gutter": "10px",
+      "dividers": "1px #1c1c1c"
+    },
+    "radius": {
+      "tag": "2px",
+      "row": "2px",
+      "button": "2px",
+      "pill": "9999px",
+      "dot": "50%"
+    },
+    "shadow": {
+      "card": "none"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "h-[30px] rounded-[2px] bg-ink text-cream font-pixel text-[16px] uppercase hover:bg-slate"
+      },
+      "secondary": {
+        "tw": "h-[30px] rounded-[2px] bg-cream text-ink font-pixel text-[16px] uppercase hover:bg-lime"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "marquee",
+      "css": ".marquee-track{display:flex;width:max-content;animation:marquee var(--dur) linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}",
+      "usedIn": [
+        "announcement 45s",
+        "project names 30s",
+        "shop 20s"
+      ]
+    },
+    {
+      "name": "overprint",
+      "css": "photo box solid bg + img grayscale contrast-125 mix-blend-multiply",
+      "usedIn": [
+        "hero",
+        "work",
+        "book",
+        "patreon",
+        "radio"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "整页无容器、满宽,所有区块用 1px #1c1c1c 线分隔,内边距一律 10px",
+      "evidence": [
+        "hero",
+        "strip",
+        "patreon",
+        "radio",
+        "shop",
+        "footer"
+      ]
+    },
+    {
+      "rule": "只有三种底:荧光绿 #d0fa66、近黑 #1c1c1c、米白 #fbfaf3;橙色只在插画里",
+      "evidence": [
+        "hero/radio/footer 绿",
+        "strip/work/book 黑",
+        "patreon/shop 米白"
+      ]
+    },
+    {
+      "rule": "标签、按钮、列表行:2px 小圆角 + 1px 描边或实底,全大写像素字",
+      "evidence": [
+        "supporters",
+        "work tags",
+        "book buttons",
+        "radio badges"
+      ]
+    },
+    {
+      "rule": "大陈述句用 48px / 32px 常规字重 Inter,大标题用 88px 像素字",
+      "evidence": [
+        "hero h1",
+        "strip h2",
+        "book",
+        "radio"
+      ]
+    },
+    {
+      "rule": "三条走马灯分隔内容区",
+      "evidence": [
+        "顶部公告",
+        "项目名",
+        "商店"
+      ]
+    },
+    {
+      "rule": "系统日志 / 状态面板 / 打赏行这类等宽小字界面元素",
+      "evidence": [
+        "nav status",
+        "hero log",
+        "radio tips"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "区块需要分隔",
+      "decision": "只用 1px 黑线和实色底块",
+      "reason": "编辑感网格,像排版稿",
+      "evidence": "全站 0 处 box-shadow",
+      "restraint": true
+    },
+    {
+      "trigger": "想要层次",
+      "decision": "不加容器、不留侧边距,满宽 10px 间距",
+      "reason": "让网格线贯穿整页",
+      "evidence": "containerMaxWidth none",
+      "restraint": true
+    },
+    {
+      "trigger": "字重",
+      "decision": "全站只用 400",
+      "reason": "层级靠字号和字体切换(无衬线 / 像素),不靠加粗",
+      "evidence": "h1–button 全是 400",
+      "restraint": true
+    },
+    {
+      "trigger": "动效",
+      "decision": "只有走马灯、作品格滚动淡入(0.6s, y16)、少量循环小动画",
+      "reason": "信息站,不抢插画",
+      "evidence": "scroll-probe 3 组 reveal,其中 2 组在作品网格",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 16
+      },
+      "transition": {
+        "duration": 0.6,
+        "ease": "ease"
+      },
+      "once": true,
+      "appliesTo": [
+        "work grid tiles"
+      ]
+    },
+    "loops": [
+      "marquee 45/30/20s linear",
+      "badge spin 24s",
+      "blink 1s steps(1)",
+      "soundbar 1.6s",
+      "book slideshow 8s steps(1)"
+    ],
+    "hover": {
+      "navLink": "color → #677483",
+      "tag": "bg → #d0fa66",
+      "productArt": "scale 1.03, 400ms",
+      "primaryButton": "bg → #677483"
+    }
+  },
+  "sections": [
+    {
+      "role": "announcement marquee",
+      "height": 34
+    },
+    {
+      "role": "nav",
+      "height": 57,
+      "position": "static"
+    },
+    {
+      "role": "hero",
+      "layout": "grid 50% / 1fr / 20%",
+      "height": 979
+    },
+    {
+      "role": "content (featured strip)",
+      "layout": "grid 2",
+      "height": 228
+    },
+    {
+      "role": "marquee (project names)",
+      "height": 66
+    },
+    {
+      "role": "grid (work, masonry 3 col)",
+      "height": 1366
+    },
+    {
+      "role": "content (book sale, flex 39.5% / 1fr)",
+      "height": 871
+    },
+    {
+      "role": "content (Patreon 3 col)",
+      "height": 732
+    },
+    {
+      "role": "content (radio header 3 col)",
+      "height": 248
+    },
+    {
+      "role": "showcase (radio visual + player)",
+      "height": 818
+    },
+    {
+      "role": "marquee (shop)",
+      "height": 77
+    },
+    {
+      "role": "pricing (shop 2×2)",
+      "height": 1072
+    },
+    {
+      "role": "footer (collage + 3 col)",
+      "height": 848
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero photo",
+      "kind": "image",
+      "ratio": "0.73",
+      "url": "https://picsum.photos/id/366/800/1100",
+      "credit": "Rayi Christian Wicaksono — https://unsplash.com/photos/6PF6DaiWz48"
+    },
+    {
+      "slot": "work: Low Battery",
+      "kind": "image",
+      "ratio": "0.8",
+      "url": "https://picsum.photos/id/26/920/1150",
+      "credit": "Vadim Sherbakov — https://unsplash.com/photos/tCICLJ5ktBE"
+    },
+    {
+      "slot": "work: Repair Shop",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://picsum.photos/id/60/920/1373",
+      "credit": "Vadim Sherbakov — https://unsplash.com/photos/Hi9GSwWkCJk"
+    },
+    {
+      "slot": "book slide B",
+      "kind": "image",
+      "ratio": "1",
+      "url": "https://picsum.photos/id/24/1200/1200",
+      "credit": "Alejandro Escamilla — https://unsplash.com/photos/cZhUxIQjILg"
+    },
+    {
+      "slot": "Patreon latest card",
+      "kind": "image",
+      "ratio": "1.67",
+      "url": "https://picsum.photos/id/160/680/408",
+      "credit": "Thom — https://unsplash.com/photos/Zdcq3iKly6g"
+    },
+    {
+      "slot": "radio visual",
+      "kind": "image",
+      "ratio": "1.78",
+      "url": "https://picsum.photos/id/1078/1600/900",
+      "credit": "Vladimir Kudinov — https://unsplash.com/photos/KBX9XHk266s"
+    },
+    {
+      "slot": "posters ×4, book stack, line drawing, products ×4, sticker collage, logo, badge",
+      "kind": "svg",
+      "source": "self-drawn inline SVG (geometry only, no text except brand)"
+    }
+  ]
+}

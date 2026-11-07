@@ -1,0 +1,26 @@
+{
+  "title": "Offkey · Neon Editorial Illustrator Studio Site",
+  "titleZh": "Offkey · 荧光绿编辑网格插画工作室官网",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Neon green & black",
+    "Editorial line grid",
+    "Pixel display type",
+    "Masonry work grid",
+    "Marquee strips",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "荧光绿配黑",
+    "编辑式线框网格",
+    "像素展示字",
+    "瀑布流作品墙",
+    "走马灯",
+    "中英双语"
+  ],
+  "description": "Illustrator studio site on a full-bleed neon-green and black line grid: a three-column hero with photo, statement and system log, a masonry work grid of abstract posters with category tags, a black art-book sale block, Patreon and pirate-radio panels with a player overlay, a 2×2 merch shop between marquee strips, and a sticker-collage footer.",
+  "descriptionZh": "满宽荧光绿与黑色线框网格的插画工作室官网：三栏首屏（照片、宣言、系统日志），带分类标签的抽象海报瀑布流作品墙，黑底画集售卖区，Patreon 与海盗电台面板（含播放器浮层），走马灯之间的 2×2 周边商店，以及贴纸拼贴页脚。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
