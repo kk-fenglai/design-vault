@@ -1621,5 +1621,41 @@
       "GSAP 跨区块包装袋 → 首屏随滚动位移"
     ],
     "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "dir": "template-inbox/labs.chaingpt.org-20261107",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Nodewell Labs · Pixel-Grid Web3 Accelerator Site",
+    "titleZh": "Nodewell Labs · 像素网格 Web3 加速器官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 16,
+        "E": 13
+      },
+      "note": "像素 / 终端风大字 + 白底网格 + 橙色点缀;机器人渲染要换几何 SVG"
+    },
+    "score": 99,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机端 #8 列数:原站 Swiper 轨道 22 张,模板 3 篇文章"
+    ],
+    "substitutions": [
+      "LabsAmiga → Silkscreen;RobotoMono → Roboto Mono;中文站酷庆科黄油体 / Noto Sans SC",
+      "机器人 3D / 橙色装置 / 视频 → 自绘几何 SVG + CSS 循环动画",
+      "logo 墙 → 虚构文字字标;头像 / 团队照 → Picsum 灰度",
+      "GSAP 标题动画 → clip-path 擦入"
+    ],
+    "notes": "按序号 99,i18n 全过,tsc --strict 通过"
   }
 ]
