@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pogo — Tinplate Type</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #6bbcff; color: #000000; -webkit-font-smoothing: antialiased; }
+  body { background: #6bbcff; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .sample { line-height: 1.35; }
+  html[lang="zh-CN"] .zh-loose { line-height: 1.3; }
+  /* nav tone */
+  .site-nav { --nav-fg: #fffb73; --nav-bg: #6bbcff; color: var(--nav-fg); transition: color .3s ease; }
+  .site-nav[data-tone="dark"] { --nav-fg: #01283f; --nav-bg: #ffffff; }
+  .nav-link { transition: transform .2s, opacity .2s, color .1s; }
+  .nav-link:hover { transform: scale(1.02); }
+  .lang-btn { height: 22px; padding: 0 8px; border: 1px solid currentColor; border-radius: 9999px; font-size: 11px; line-height: 20px; }
+  .lang-btn[aria-pressed="true"] { background: var(--nav-fg); color: var(--nav-bg); border-color: var(--nav-fg); }
+  /* sticker button */
+  .sticker { display: inline-flex; height: 42px; align-items: center; padding: 0 10.8px; border-radius: 7.19px; background-color: #fffb73;
+    background-image: linear-gradient(185deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 34%, rgba(255,255,255,0) 67%);
+    background-size: 100% 300%; background-position: 0 0; background-repeat: no-repeat;
+    color: #ff1f3d; font-family: Rubik, "ZCOOL KuaiLe", sans-serif; font-weight: 700; font-size: 21.6px; text-transform: uppercase; white-space: nowrap;
+    transform: rotate(-4deg); box-shadow: 0 2.7px 2.7px rgba(0,0,0,.25);
+    transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, background-position .6s ease-in-out; }
+  .sticker:hover { background-position: 0 5rem; transform: rotate(-3.65deg) scale(1.06); box-shadow: 0 .25em .25em .05em rgba(0,0,0,.15); }
+  .sticker-xl { height: auto; padding: .18em .3em; font-size: clamp(34px, 5.6vw, 80px); border-radius: .14em; }
+  /* tester */
+  .tb { display: inline-flex; }
+  .tb-btn { display: inline-flex; height: 24px; min-width: 24px; align-items: center; justify-content: center; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-size: 13px; line-height: 1; }
+  .tb-btn.is-on { background: #ff1f3d; border-color: #ff1f3d; color: #ffffff; }
+  .sample { font-size: calc(var(--base) * var(--scale, 1)); outline: none; }
+  /* green rows: tight boxes, spacing from margins */
+  .row { font-family: Rubik, "ZCOOL KuaiLe", sans-serif; color: #19b846; white-space: nowrap; font-size: 7.8vw; line-height: .62; margin-bottom: 1.5em; }
+  @media (min-width: 768px) { .row { margin-bottom: .85em; } }
+  .row:last-child { margin-bottom: .3em; }
+  .y { color: #fffb73; }
+  /* glyph cells */
+  .cell { height: 56px; border-radius: 10.4px; background: rgba(25,184,70,.12); font-family: Rubik, sans-serif; font-size: 28px; color: #000000; }
+  .cell:hover { background: rgba(25,184,70,.3); }
+  .cell.is-on { background: rgba(25,184,70,.7); }
+  @media (min-width: 768px) { .cell { height: 78px; font-size: 40px; } }
+  .acc[aria-expanded="false"] .chev { transform: rotate(0deg); }
+  .acc[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  /* loops */
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee { animation: marquee 40s linear infinite; }
+  @keyframes squish { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.72); } }
+  .spring-l, .spring-r { transform-box: view-box; animation: squish 1.5s ease-in-out infinite; }
+  .spring-l { transform-origin: 470px 160px; }
+  .spring-r { transform-origin: 830px 160px; animation-delay: .75s; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-1\/2{left:50%}.right-5{right:1.25rem}.top-0{top:0}.top-\[150px\]{top:150px}.top-\[16vh\]{top:16vh}.top-\[22\%\]{top:22%}.top-\[26\%\]{top:26%}.top-\[40\%\]{top:40%}.top-\[52\%\]{top:52%}.top-\[74\%\]{top:74%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.order-1{order:1}.order-2{order:2}.col-span-12{grid-column:span 12/span 12}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-auto{margin-left:auto}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.size-7{width:1.75rem;height:1.75rem}.size-\[30px\]{width:30px;height:30px}.h-6{height:1.5rem}.h-\[0\.5em\]{height:.5em}.h-\[240px\]{height:240px}.h-\[72px\]{height:72px}.h-\[min\(92vw\2c 640px\)\]{height:min(92vw,640px)}.h-auto{height:auto}.h-full{height:100%}.max-h-\[6\.9em\]{max-height:6.9em}.max-h-\[9\.6em\]{max-height:9.6em}.min-h-\[523px\]{min-height:523px}.min-h-\[calc\(100svh-64px\)\]{min-height:calc(100svh - 64px)}.min-h-screen{min-height:100vh}.w-3\/4{width:75%}.w-32{width:8rem}.w-48{width:12rem}.w-\[24vw\]{width:24vw}.w-\[270px\]{width:270px}.w-\[280px\]{width:280px}.w-\[390px\]{width:390px}.w-\[400px\]{width:400px}.w-\[78vw\]{width:78vw}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-\[min\(360px\2c 85vw\)\]{width:min(360px,85vw)}.w-\[min\(70vw\2c 360px\)\]{width:min(70vw,360px)}.w-auto{width:auto}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.max-w-\[1200px\]{max-width:1200px}.max-w-\[1300px\]{max-width:1300px}.max-w-\[1728px\]{max-width:1728px}.max-w-\[420px\]{max-width:420px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-3{row-gap:.75rem}.gap-y-4{row-gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-\[21\.6px\]{border-radius:21.6px}.rounded-\[4px\]{border-radius:4px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-clover{--tw-border-opacity:1;border-color:rgb(25 184 70/var(--tw-border-opacity,1))}.border-clover\/70{border-color:rgba(25,184,70,.7)}.border-current{border-color:currentColor}.bg-\[\#f3f3f3\]{--tw-bg-opacity:1;background-color:rgb(243 243 243/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-cherry{--tw-bg-opacity:1;background-color:rgb(255 31 61/var(--tw-bg-opacity,1))}.bg-clover{--tw-bg-opacity:1;background-color:rgb(25 184 70/var(--tw-bg-opacity,1))}.bg-lemon{--tw-bg-opacity:1;background-color:rgb(255 251 115/var(--tw-bg-opacity,1))}.bg-navy\/30{background-color:rgba(1,40,63,.3)}.bg-paper{--tw-bg-opacity:1;background-color:rgb(247 240 240/var(--tw-bg-opacity,1))}.bg-pool{--tw-bg-opacity:1;background-color:rgb(107 188 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pb-24{padding-bottom:6rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pb-\[74px\]{padding-bottom:74px}.pr-4{padding-right:1rem}.pr-\[0\.4em\]{padding-right:.4em}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-16{padding-top:4rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-display{font-family:Rubik,ZCOOL KuaiLe,Noto Sans SC,sans-serif}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[11vw\]{font-size:11vw}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[13vw\]{font-size:13vw}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[15vw\]{font-size:15vw}.text-\[18\.5vw\]{font-size:18.5vw}.text-\[18px\]{font-size:18px}.text-\[21vw\]{font-size:21vw}.text-\[22px\]{font-size:22px}.text-\[32px\]{font-size:32px}.text-\[38vw\]{font-size:38vw}.text-\[8vw\]{font-size:8vw}.text-\[min\(64vw\2c 460px\)\]{font-size:min(64vw,460px)}.text-base{font-size:1rem;line-height:1.5rem}.font-\[350\]{font-weight:350}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-\[0\.82\]{line-height:.82}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.12\]{line-height:1.12}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.35\]{line-height:1.35}.leading-\[16px\]{line-height:16px}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[0\.02em\]{letter-spacing:.02em}.tracking-\[0\.04em\]{letter-spacing:.04em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-cherry{--tw-text-opacity:1;color:rgb(255 31 61/var(--tw-text-opacity,1))}.text-clover{--tw-text-opacity:1;color:rgb(25 184 70/var(--tw-text-opacity,1))}.text-lemon{--tw-text-opacity:1;color:rgb(255 251 115/var(--tw-text-opacity,1))}.text-navy{--tw-text-opacity:1;color:rgb(1 40 63/var(--tw-text-opacity,1))}.text-pool{--tw-text-opacity:1;color:rgb(107 188 255/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#ff1f3d\]{accent-color:#ff1f3d}.opacity-70{opacity:.7}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.\[--base\:12\.5vw\]{--base:12.5vw}.\[--base\:26px\]{--base:26px}.\[--base\:30px\]{--base:30px}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:inline{display:inline}}@media (min-width:768px){.md\:sticky{position:sticky}.md\:bottom-8{bottom:2rem}.md\:right-8{right:2rem}.md\:top-24{top:6rem}.md\:top-\[110px\]{top:110px}.md\:order-1{order:1}.md\:order-2{order:2}.md\:col-span-1{grid-column:span 1/span 1}.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-6{grid-column:span 6/span 6}.md\:col-span-7{grid-column:span 7/span 7}.md\:mr-\[14vw\]{margin-right:14vw}.md\:mt-0{margin-top:0}.md\:block{display:block}.md\:inline{display:inline}.md\:hidden{display:none}.md\:min-h-\[1178px\]{min-height:1178px}.md\:min-h-\[590px\]{min-height:590px}.md\:min-h-\[676px\]{min-height:676px}.md\:min-h-\[680px\]{min-height:680px}.md\:min-h-\[720px\]{min-height:720px}.md\:w-\[24vw\]{width:24vw}.md\:w-\[46vw\]{width:46vw}.md\:max-w-\[640px\]{max-width:640px}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-9{grid-template-columns:repeat(9,minmax(0,1fr))}.md\:gap-8{gap:2rem}.md\:gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.md\:pt-\[120px\]{padding-top:120px}.md\:text-right{text-align:right}.md\:text-\[14\.17vw\]{font-size:14.17vw}.md\:text-\[44px\]{font-size:44px}.md\:text-\[7\.7vw\]{font-size:7.7vw}.md\:text-\[7\.9vw\]{font-size:7.9vw}.md\:text-\[9\.4vw\]{font-size:9.4vw}.md\:\[--base\:10\.4vw\]{--base:10.4vw}.md\:\[--base\:4\.2vw\]{--base:4.2vw}.md\:\[--base\:4\.45vw\]{--base:4.45vw}}@media (min-width:1440px){.min-\[1440px\]\:text-\[204px\]{font-size:204px}}@media (min-width:1728px){.min-\[1728px\]\:text-\[656px\]{font-size:656px}}</style>
+</head>
+<body class="min-h-screen bg-pool font-sans text-black">
+
+<header data-nav data-tone="light" class="site-nav fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between px-4 md:px-6">
+  <div class="flex items-center gap-4">
+    <button type="button" data-menu-open aria-label="Open menu" class="grid size-[30px] place-items-center rounded-[4px] border border-current text-base font-normal"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <h1 class="hidden text-base font-[350] tracking-[0.02em] md:block"><a href="#top" class="nav-link inline-block">Pogo</a></h1>
+  </div>
+  <a href="#top" aria-label="Tinplate Type home" class="nav-link absolute left-1/2 flex -translate-x-1/2 items-center gap-2"><svg viewBox="0 0 32 32" class="size-7" aria-hidden="true"><circle cx="9" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="23" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="14" y="10" width="4" height="18" rx="2" fill="currentColor"/><rect x="10" y="22" width="12" height="4" rx="2" fill="currentColor"/></svg><span class="hidden font-display text-[22px] font-extrabold lowercase italic tracking-[-0.02em] sm:inline">tinplate type</span></a>
+  <div class="flex items-center gap-2">
+    <div role="group" aria-label="Language" class="flex gap-1"><button type="button" data-lang="en" class="lang-btn">EN</button><button type="button" data-lang="zh" class="lang-btn">中文</button></div>
+    <a href="#get" aria-label="Basket" class="grid size-[30px] place-items-center rounded-full border border-current text-[13px]">0</a>
+  </div>
+</header>
+
+<div id="menu" class="fixed inset-0 z-[60] hidden">
+  <div data-menu-close class="absolute inset-0 bg-navy/30 backdrop-blur-[2px]"></div>
+  <nav class="absolute left-0 top-0 h-full w-[min(360px,85vw)] bg-lemon p-6 text-navy">
+    <button type="button" data-menu-close aria-label="Close menu" class="grid size-[30px] place-items-center rounded-[4px] border border-current"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <div class="mt-10 text-[13px] opacity-70">Fonts</div>
+    <ul class="mt-2 space-y-1"><li><a href="#" class="font-display text-[32px] font-semibold leading-tight hover:underline">Pogo</a></li><li><a href="#" class="font-display text-[32px] font-semibold leading-tight hover:underline">Marzipan</a></li><li><a href="#" class="font-display text-[32px] font-semibold leading-tight hover:underline">Ribbon</a></li></ul>
+    <ul class="mt-10 space-y-2"><li><a href="#" class="text-[15px] hover:underline">About</a></li><li><a href="#" class="text-[15px] hover:underline">Trial fonts</a></li><li><a href="#" class="text-[15px] hover:underline">Licences</a></li><li><a href="#" class="text-[15px] hover:underline">Contact</a></li></ul>
+  </nav>
+</div>
+
+<a href="#get" class="sticker fixed bottom-5 right-5 z-40 md:bottom-8 md:right-8">GET THE FONT!</a>
+
+<main id="top">
+  <div data-tone="light" class="relative overflow-hidden bg-pool pb-[74px]">
+    <div class="absolute inset-0" aria-hidden="true">
+      <div class="absolute left-1/2 top-[150px] w-[78vw] -translate-x-1/2 md:top-[110px] md:w-[46vw] md:max-w-[640px]"><svg viewBox="0 0 600 800" fill="none" aria-hidden="true" class="h-auto w-full"><rect x="284" y="430" width="32" height="300" rx="16" fill="#01283f"/><polyline points="300,600 338,622 262,643 338,665 262,687 338,708 300,730" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="420" width="50" height="150" rx="25" fill="#19b846"/><rect x="318" y="420" width="50" height="150" rx="25" fill="#19b846"/><rect x="200" y="560" width="200" height="26" rx="13" fill="#01283f"/><rect x="130" y="270" width="90" height="40" rx="20" fill="#ff1f3d" transform="rotate(-30 175 290)"/><rect x="380" y="270" width="90" height="40" rx="20" fill="#ff1f3d" transform="rotate(30 425 290)"/><circle cx="128" cy="250" r="30" fill="#ffffff"/><circle cx="472" cy="250" r="30" fill="#ffffff"/><rect x="200" y="250" width="200" height="210" rx="70" fill="#ff1f3d"/><circle cx="300" cy="360" r="26" fill="#ffffff"/><rect x="400" y="335" width="56" height="16" fill="#01283f"/><circle cx="476" cy="318" r="24" stroke="#01283f" stroke-width="14"/><circle cx="476" cy="368" r="24" stroke="#01283f" stroke-width="14"/><circle cx="300" cy="170" r="90" fill="#ffffff"/><circle cx="268" cy="165" r="11" fill="#01283f"/><circle cx="332" cy="165" r="11" fill="#01283f"/><path d="M270 205q30 24 60 0" stroke="#01283f" stroke-width="9" stroke-linecap="round"/><circle cx="240" cy="198" r="13" fill="#ff1f3d" fill-opacity=".55"/><circle cx="360" cy="198" r="13" fill="#ff1f3d" fill-opacity=".55"/><polygon points="300,40 248,108 352,108" fill="#19b846"/><circle cx="300" cy="38" r="14" fill="#ff1f3d"/></svg></div>
+    </div>
+    <div class="relative mt-8 flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden">
+      <h2 class="font-display text-[15vw] font-bold uppercase leading-none text-lemon md:text-[14.17vw] min-[1440px]:text-[204px]">Pogo</h2>
+    </div>
+    <div class="relative mx-auto grid w-[calc(100%-2rem)] max-w-[1728px] grid-cols-12 gap-x-4 pt-12 font-display text-[22px] leading-[1.25] text-lemon md:gap-x-8 md:text-[44px]">
+      <ul class="col-span-12 md:col-span-6"><li style="font-weight:300">Pogo Light</li><li style="font-weight:400">Pogo Regular</li><li style="font-weight:500">Pogo Medium</li><li style="font-weight:600">Pogo Semibold</li><li style="font-weight:700">Pogo Bold</li><li style="font-weight:800">Pogo Extrabold</li><li style="font-weight:900">Pogo Black</li></ul>
+      <ul class="col-span-12 mt-6 md:col-span-6 md:mt-0 md:text-right"><li style="font-weight:300;font-style:italic">Pogo Light Italic</li><li style="font-weight:400;font-style:italic">Pogo Italic</li><li style="font-weight:500;font-style:italic">Pogo Medium Italic</li><li style="font-weight:600;font-style:italic">Pogo Semibold Italic</li><li style="font-weight:700;font-style:italic">Pogo Bold Italic</li><li style="font-weight:800;font-style:italic">Pogo Extrabold Italic</li><li style="font-weight:900;font-style:italic">Pogo Black Italic</li></ul>
+    </div>
+  </div>
+
+  <section data-tone="dark" class="bg-white px-4 py-4">
+    <div class="text-center font-display text-[38vw] font-black leading-[0.82] tracking-[-0.02em] text-navy min-[1728px]:text-[656px]">1957</div>
+  </section>
+
+  <section data-tester data-tone="dark" class="flex min-h-[523px] flex-col justify-between bg-lemon px-4 pb-6 pt-16 md:min-h-[720px] md:px-6 md:pt-[120px]">
+    <div data-sample contenteditable="true" spellcheck="false" class="sample zh-loose mx-auto w-full font-display leading-[1.05] text-clover [--base:12.5vw] md:[--base:10.4vw]" style="font-weight:800;font-style:normal;text-align:center">Captain Bubblegum</div>
+    <div class="mt-10 text-center"><div class="tb flex-wrap items-center gap-x-5 gap-y-3 text-cherry justify-center"><select data-weight aria-label="Weight" class="h-6 w-48 rounded-[4px] bg-cherry px-1.5 text-[13px] text-white outline-none"><option value="300">Light</option><option value="300i">Light Italic</option><option value="400">Regular</option><option value="400i">Italic</option><option value="500">Medium</option><option value="500i">Medium Italic</option><option value="600">Semibold</option><option value="600i">Semibold Italic</option><option value="700">Bold</option><option value="700i">Bold Italic</option><option value="800" selected>Extrabold</option><option value="800i">Extrabold Italic</option><option value="900">Black</option><option value="900i">Black Italic</option></select><span class="tb inline-flex gap-1"><button type="button" data-case="upper" class="tb-btn">AG</button><button type="button" data-case="normal" class="tb-btn is-on">Ag</button></span><label class="tb inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/></svg><input data-size type="range" min="50" max="150" value="100" aria-label="Text size" class="w-32 accent-[#ff1f3d]"></label><span class="tb inline-flex gap-1"><button type="button" data-align="left" aria-label="Align left" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="15" x2="3" y1="12" y2="12"/><line x1="17" x2="3" y1="18" y2="18"/></svg></button><button type="button" data-align="center" aria-label="Align center" class="tb-btn is-on"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="17" x2="7" y1="12" y2="12"/><line x1="19" x2="5" y1="18" y2="18"/></svg></button><button type="button" data-align="right" aria-label="Align right" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="21" x2="9" y1="12" y2="12"/><line x1="21" x2="7" y1="18" y2="18"/></svg></button></span></div></div>
+  </section>
+
+  <section data-tester data-tone="dark" class="flex flex-col bg-white px-4 pb-6 pt-8 md:min-h-[1178px] md:px-6">
+    <svg viewBox="0 0 1200 320" fill="none" aria-hidden="true" class="mx-auto h-auto w-full max-w-[1200px]"><path d="M120 70Q600 10 1080 70" stroke="#01283f" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="52" x2="200" y2="160" stroke="#01283f" stroke-width="3"/><polygon points="200.0,148.0 216.5,187.3 259.0,190.8 226.6,218.7 236.4,260.2 200.0,238.0 163.6,260.2 173.4,218.7 141.0,190.8 183.5,187.3" fill="#ff1f3d" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="360" y1="25" x2="360" y2="90" stroke="#01283f" stroke-width="3"/><circle cx="360" cy="140" r="50" fill="#fffb73" stroke="#01283f" stroke-width="4"/><line x1="520" y1="12" x2="520" y2="200" stroke="#01283f" stroke-width="3"/><polygon points="520,200 580,300 460,300" fill="#6bbcff" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="690" y1="12" x2="690" y2="110" stroke="#01283f" stroke-width="3"/><polygon points="690.0,98.0 706.5,137.3 749.0,140.8 716.6,168.7 726.4,210.2 690.0,188.0 653.6,210.2 663.4,168.7 631.0,140.8 673.5,137.3" fill="#fffb73" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="860" y1="28" x2="860" y2="180" stroke="#01283f" stroke-width="3"/><circle cx="860" cy="230" r="50" fill="#19b846" stroke="#01283f" stroke-width="4"/><line x1="1010" y1="54" x2="1010" y2="100" stroke="#01283f" stroke-width="3"/><rect x="970" y="110" width="80" height="80" fill="#ff1f3d" stroke="#01283f" stroke-width="4" transform="rotate(45 1010 150)"/></svg>
+    <div data-sample contenteditable="true" spellcheck="false" class="sample mt-6 max-h-[9.6em] overflow-hidden font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]" style="font-weight:400;font-style:normal;text-align:left">DAYTON, OHIO. — “I bounce a little higher every morning. By next summer I will clear the garden fence.” So said Lou Pemberton, nine years old and the newest hope of the neighbourhood pogo league. He practises behind the bakery on Elm Street, where the pavement is smooth and the baker keeps score on a chalkboard.</div>
+    <div class="mt-auto pt-8 text-center"><div class="tb flex-wrap items-center gap-x-5 gap-y-3 text-cherry justify-center"><select data-weight aria-label="Weight" class="h-6 w-48 rounded-[4px] bg-cherry px-1.5 text-[13px] text-white outline-none"><option value="300">Light</option><option value="300i">Light Italic</option><option value="400" selected>Regular</option><option value="400i">Italic</option><option value="500">Medium</option><option value="500i">Medium Italic</option><option value="600">Semibold</option><option value="600i">Semibold Italic</option><option value="700">Bold</option><option value="700i">Bold Italic</option><option value="800">Extrabold</option><option value="800i">Extrabold Italic</option><option value="900">Black</option><option value="900i">Black Italic</option></select><span class="tb inline-flex gap-1"><button type="button" data-case="upper" class="tb-btn">AG</button><button type="button" data-case="normal" class="tb-btn is-on">Ag</button></span><label class="tb inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/></svg><input data-size type="range" min="50" max="150" value="100" aria-label="Text size" class="w-32 accent-[#ff1f3d]"></label><span class="tb inline-flex gap-1"><button type="button" data-align="left" aria-label="Align left" class="tb-btn is-on"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="15" x2="3" y1="12" y2="12"/><line x1="17" x2="3" y1="18" y2="18"/></svg></button><button type="button" data-align="center" aria-label="Align center" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="17" x2="7" y1="12" y2="12"/><line x1="19" x2="5" y1="18" y2="18"/></svg></button><button type="button" data-align="right" aria-label="Align right" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="21" x2="9" y1="12" y2="12"/><line x1="21" x2="7" y1="18" y2="18"/></svg></button></span></div></div>
+  </section>
+
+  <section data-tone="dark" class="overflow-hidden bg-lemon px-4 pb-12 pt-10 md:min-h-[720px]">
+    <div class="whitespace-nowrap text-center font-display text-[18.5vw] font-black leading-[0.9] text-cherry">BOING!!!</div>
+    <div class="mt-10"><svg viewBox="0 0 1300 320" fill="none" aria-hidden="true" class="mx-auto h-auto w-full max-w-[1300px]"><g class="spring-l"><polyline points="150,160 190,230 230,90 270,230 310,90 350,230 390,90 430,230 470,160" stroke="#6bbcff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="160" r="34" fill="#6bbcff"/></g><g class="spring-r"><polyline points="830,160 870,230 910,90 950,230 990,90 1030,230 1070,90 1110,230 1150,160" stroke="#6bbcff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1170" cy="160" r="34" fill="#6bbcff"/></g><path d="M20 120h60M10 160h70M20 200h60M1220 120h60M1220 160h70M1220 200h60" stroke="#19b846" stroke-width="12" stroke-linecap="round"/><polygon points="650.0,5.0 671.2,80.8 727.5,25.8 708.0,102.0 784.2,82.5 729.2,138.8 805.0,160.0 729.2,181.2 784.2,237.5 708.0,218.0 727.5,294.2 671.2,239.2 650.0,315.0 628.8,239.2 572.5,294.2 592.0,218.0 515.8,237.5 570.8,181.2 495.0,160.0 570.8,138.8 515.8,82.5 592.0,102.0 572.5,25.8 628.8,80.8" fill="#ff1f3d"/><circle cx="650" cy="160" r="52" fill="#ffffff"/></svg></div>
+  </section>
+
+  <div data-tone="dark" class="relative bg-white pt-8">
+    <div class="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+      <div class="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]"><svg viewBox="0 0 400 560" fill="none" aria-hidden="true" class="h-auto w-full"><polyline points="200,220 246,241 154,263 246,284 154,306 246,327 154,349 200,370" stroke="#ff1f3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="360" width="240" height="170" rx="18" fill="#01283f"/><polygon points="200.0,391.0 214.1,425.6 251.4,428.3 222.8,452.4 231.7,488.7 200.0,469.0 168.3,488.7 177.2,452.4 148.6,428.3 185.9,425.6" fill="#fffb73"/><rect x="60" y="330" width="150" height="26" rx="13" fill="#19b846" transform="rotate(-24 60 350)"/><circle cx="200" cy="140" r="72" fill="#ff1f3d"/><circle cx="176" cy="132" r="10" fill="#ffffff"/><circle cx="224" cy="132" r="10" fill="#ffffff"/><path d="M178 170q22 16 44 0" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><polygon points="200,18 160,80 240,80" fill="#19b846"/><circle cx="200" cy="16" r="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/></svg></div>
+    </div>
+    <div class="relative overflow-hidden px-4 pb-8 md:px-6"><div class="row" style="font-weight:300;font-style:normal">Lighthouse Keeper</div><div class="row" style="font-weight:300;font-style:italic">Raspberry ripple</div><div class="row" style="font-weight:400;font-style:normal">Seventh Heaven</div><div class="row" style="font-weight:400;font-style:italic">Marmalade Sky</div><div class="row" style="font-weight:500;font-style:normal">Paper Lanterns</div><div class="row" style="font-weight:500;font-style:italic">Cartwheel season</div><div class="row" style="font-weight:600;font-style:normal">Saturday Matinee</div><div class="row" style="font-weight:600;font-style:italic">Wobbly jelly physics</div><div class="row" style="font-weight:700;font-style:normal">Bicycle Kick Club</div><div class="row" style="font-weight:700;font-style:italic">Funfair at midnight</div><div class="row" style="font-weight:800;font-style:normal">Rocket Pop Parade</div><div class="row" style="font-weight:800;font-style:italic">Hot-air balloon</div><div class="row" style="font-weight:900;font-style:normal">Spinning Top Derby</div><div class="row" style="font-weight:900;font-style:italic">Bouncy castle rules</div></div>
+  </div>
+
+  <section data-tone="dark" class="flex flex-col justify-center bg-pool px-4 py-10 font-display text-[8vw] leading-[1.12] text-navy md:min-h-[676px] md:px-6 md:text-[7.9vw]" style="font-weight:500">
+    <div><span class="y">[</span>№3<span class="y">]</span> <span class="y">“</span><i>Bounce</i></div>
+    <div>Twice, Then Fly<span class="y">”</span></div>
+    <div>12<span class="y">×</span>4 Springs <span class="y">→</span> $6</div>
+    <div><span class="y">*</span>Doors open 7<span class="y">:</span>30 PM</div>
+  </section>
+
+  <section data-tester data-tone="dark" class="grid grid-cols-1 gap-4 bg-white p-4 md:min-h-[680px] md:grid-cols-12 md:gap-8">
+    <div class="flex flex-col md:col-span-7">
+      <div class="tb flex-wrap items-center gap-x-5 gap-y-3 text-cherry justify-start"><select data-weight aria-label="Weight" class="h-6 w-48 rounded-[4px] bg-cherry px-1.5 text-[13px] text-white outline-none"><option value="300">Light</option><option value="300i">Light Italic</option><option value="400">Regular</option><option value="400i">Italic</option><option value="500">Medium</option><option value="500i">Medium Italic</option><option value="600">Semibold</option><option value="600i" selected>Semibold Italic</option><option value="700">Bold</option><option value="700i">Bold Italic</option><option value="800">Extrabold</option><option value="800i">Extrabold Italic</option><option value="900">Black</option><option value="900i">Black Italic</option></select><span class="tb inline-flex gap-1"><button type="button" data-case="upper" class="tb-btn">AG</button><button type="button" data-case="normal" class="tb-btn is-on">Ag</button></span><label class="tb inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/></svg><input data-size type="range" min="50" max="150" value="100" aria-label="Text size" class="w-32 accent-[#ff1f3d]"></label><span class="tb inline-flex gap-1"><button type="button" data-align="left" aria-label="Align left" class="tb-btn is-on"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="15" x2="3" y1="12" y2="12"/><line x1="17" x2="3" y1="18" y2="18"/></svg></button><button type="button" data-align="center" aria-label="Align center" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="17" x2="7" y1="12" y2="12"/><line x1="19" x2="5" y1="18" y2="18"/></svg></button><button type="button" data-align="right" aria-label="Align right" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="21" x2="9" y1="12" y2="12"/><line x1="21" x2="7" y1="18" y2="18"/></svg></button></span></div>
+      <div data-sample contenteditable="true" spellcheck="false" class="sample mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]" style="font-weight:600;font-style:italic;text-align:left">Jump Higher… In Just 7 Days! Send For Our 2 Free Spring Secrets Today — Only $1 For The Booklet, $5 For The Full Kit</div>
+    </div>
+    <div class="flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:col-span-5"><svg viewBox="0 0 400 400" fill="none" aria-hidden="true" class="h-auto w-3/4"><path d="M70 330q-30-140 40-250M330 330q30-140-40-250" stroke="#6bbcff" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/><rect x="190" y="60" width="20" height="280" rx="10" fill="#01283f"/><rect x="120" y="58" width="160" height="28" rx="14" fill="#ff1f3d"/><rect x="110" y="56" width="34" height="32" rx="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/><rect x="256" y="56" width="34" height="32" rx="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/><rect x="130" y="244" width="140" height="24" rx="12" fill="#19b846"/><polyline points="200,272 226,283 174,293 226,304 174,315 226,325 200,336" stroke="#ff1f3d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="352" r="16" fill="#01283f"/></svg></div>
+  </section>
+
+  <section data-tester data-tone="dark" class="grid grid-cols-1 gap-4 bg-white p-4 md:min-h-[680px] md:grid-cols-12 md:gap-8">
+    <div class="order-2 flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:order-1 md:col-span-5"><svg viewBox="0 0 400 400" fill="none" aria-hidden="true" class="h-auto w-3/4"><ellipse cx="200" cy="350" rx="130" ry="16" stroke="#6bbcff" stroke-width="7" stroke-dasharray="10 14"/><rect x="189" y="96" width="22" height="90" rx="11" fill="#01283f"/><polygon points="90,190 310,190 200,340" fill="#fffb73" stroke="#01283f" stroke-width="5" stroke-linejoin="round"/><polygon points="126,240 274,240 254,268 146,268" fill="#ff1f3d"/><polygon points="165,300 235,300 218,324 182,324" fill="#19b846"/><ellipse cx="200" cy="190" rx="112" ry="30" fill="#ff1f3d" stroke="#01283f" stroke-width="5"/><path d="M40 150q-22 40 0 80M360 150q22 40 0 80" stroke="#19b846" stroke-width="9" stroke-linecap="round"/></svg></div>
+    <div class="order-1 flex flex-col md:order-2 md:col-span-7">
+      <div class="tb flex-wrap items-center gap-x-5 gap-y-3 text-cherry justify-start"><select data-weight aria-label="Weight" class="h-6 w-48 rounded-[4px] bg-cherry px-1.5 text-[13px] text-white outline-none"><option value="300">Light</option><option value="300i">Light Italic</option><option value="400">Regular</option><option value="400i">Italic</option><option value="500" selected>Medium</option><option value="500i">Medium Italic</option><option value="600">Semibold</option><option value="600i">Semibold Italic</option><option value="700">Bold</option><option value="700i">Bold Italic</option><option value="800">Extrabold</option><option value="800i">Extrabold Italic</option><option value="900">Black</option><option value="900i">Black Italic</option></select><span class="tb inline-flex gap-1"><button type="button" data-case="upper" class="tb-btn">AG</button><button type="button" data-case="normal" class="tb-btn is-on">Ag</button></span><label class="tb inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/></svg><input data-size type="range" min="50" max="150" value="100" aria-label="Text size" class="w-32 accent-[#ff1f3d]"></label><span class="tb inline-flex gap-1"><button type="button" data-align="left" aria-label="Align left" class="tb-btn is-on"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="15" x2="3" y1="12" y2="12"/><line x1="17" x2="3" y1="18" y2="18"/></svg></button><button type="button" data-align="center" aria-label="Align center" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="17" x2="7" y1="12" y2="12"/><line x1="19" x2="5" y1="18" y2="18"/></svg></button><button type="button" data-align="right" aria-label="Align right" class="tb-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="21" x2="3" y1="6" y2="6"/><line x1="21" x2="9" y1="12" y2="12"/><line x1="21" x2="7" y1="18" y2="18"/></svg></button></span></div>
+      <div data-sample contenteditable="true" spellcheck="false" class="sample mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]" style="font-weight:500;font-style:normal;text-align:left">Learn Amazing—Even Daring Pogo Tricks In Minutes — Bounce Like A Champion Without Leaving Your Yard</div>
+    </div>
+  </section>
+
+  <section data-tone="light" class="bg-cherry px-4 py-8 text-center font-display text-[11vw] leading-[1.15] md:min-h-[590px] md:text-[9.4vw]">
+    <div class="font-black text-white">Somersault</div>
+    <div class="whitespace-nowrap"><svg viewBox="0 0 120 80" class="inline-block h-[0.5em] w-auto align-middle" aria-hidden="true"><polyline points="10,40 27,62 43,18 60,62 77,18 93,62 110,40" fill="none" stroke="#6bbcff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="font-light text-pool">Skip</span> <svg viewBox="0 0 80 80" class="inline-block h-[0.5em] w-auto align-middle" aria-hidden="true"><polygon points="40.0,4.0 50.0,28.2 76.1,30.3 56.2,47.3 62.3,72.7 40.0,59.0 17.7,72.7 23.8,47.3 3.9,30.3 30.0,28.2" fill="#19b846"/></svg> <span class="font-light italic text-clover">Leap</span></div>
+    <div class="font-semibold text-lemon">Double Dutch</div>
+  </section>
+
+  <section data-tone="dark" class="bg-[#f3f3f3] px-4 pb-6 pt-4">
+    <h3 class="mb-3 inline-block rounded-[4px] bg-black px-2 py-0.5 text-[12px] font-normal uppercase text-white">Pogo in use</h3>
+    <div class="overflow-hidden"><div class="marquee flex w-max gap-4 pr-4"><figure class="shrink-0"><svg viewBox="0 0 270 240" class="h-[240px] w-[270px] shrink-0" aria-hidden="true"><rect width="270" height="240" rx="16" fill="#01283f"/><circle cx="30" cy="30" r="14" fill="#6bbcff"/><circle cx="72" cy="30" r="14" fill="#6bbcff"/><circle cx="114" cy="30" r="14" fill="#6bbcff"/><circle cx="156" cy="30" r="14" fill="#6bbcff"/><circle cx="198" cy="30" r="14" fill="#6bbcff"/><circle cx="240" cy="30" r="14" fill="#6bbcff"/><circle cx="30" cy="72" r="14" fill="#6bbcff"/><circle cx="72" cy="72" r="14" fill="#6bbcff"/><circle cx="114" cy="72" r="14" fill="#6bbcff"/><circle cx="156" cy="72" r="14" fill="#6bbcff"/><circle cx="198" cy="72" r="14" fill="#6bbcff"/><circle cx="240" cy="72" r="14" fill="#6bbcff"/><circle cx="30" cy="114" r="14" fill="#6bbcff"/><circle cx="72" cy="114" r="14" fill="#6bbcff"/><circle cx="114" cy="114" r="14" fill="#6bbcff"/><circle cx="156" cy="114" r="14" fill="#6bbcff"/><circle cx="198" cy="114" r="14" fill="#6bbcff"/><circle cx="240" cy="114" r="14" fill="#6bbcff"/><circle cx="30" cy="156" r="14" fill="#6bbcff"/><circle cx="72" cy="156" r="14" fill="#6bbcff"/><circle cx="114" cy="156" r="14" fill="#6bbcff"/><circle cx="156" cy="156" r="14" fill="#6bbcff"/><circle cx="198" cy="156" r="14" fill="#6bbcff"/><circle cx="240" cy="156" r="14" fill="#6bbcff"/><circle cx="30" cy="198" r="14" fill="#6bbcff"/><circle cx="72" cy="198" r="14" fill="#6bbcff"/><circle cx="114" cy="198" r="14" fill="#6bbcff"/><circle cx="156" cy="198" r="14" fill="#6bbcff"/><circle cx="198" cy="198" r="14" fill="#6bbcff"/><circle cx="240" cy="198" r="14" fill="#6bbcff"/><text x="60" y="214" font-family="Rubik, sans-serif" font-weight="900" font-size="230" fill="#fffb73">P</text></svg><figcaption class="mt-1.5 text-[11px] text-black">Spring Fête poster. Atelier Mirabel</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 400 240" class="h-[240px] w-[400px] shrink-0" aria-hidden="true"><rect width="400" height="240" rx="16" fill="#fffb73"/><circle cx="120" cy="120" r="88" fill="#ff1f3d"/><circle cx="210" cy="120" r="88" fill="#6bbcff" fill-opacity=".9"/><circle cx="300" cy="120" r="88" fill="#19b846" fill-opacity=".85"/><polygon points="210.0,80.0 220.6,105.4 248.0,107.6 227.1,125.6 233.5,152.4 210.0,138.0 186.5,152.4 192.9,125.6 172.0,107.6 199.4,105.4" fill="#ffffff"/></svg><figcaption class="mt-1.5 text-[11px] text-black">Jelly Bar menu. Otto Varga</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 280 240" class="h-[240px] w-[280px] shrink-0" aria-hidden="true"><rect width="280" height="240" rx="16" fill="#19b846"/><circle cx="208" cy="66" r="38" fill="#ff1f3d"/><polyline points="20,160 50,194 80,126 110,194 140,126 170,194 200,126 230,194 260,160" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption class="mt-1.5 text-[11px] text-black">Bounce Club zine. Studio Pell</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 390 240" class="h-[240px] w-[390px] shrink-0" aria-hidden="true"><rect width="390" height="240" rx="16" fill="#ff1f3d"/><rect y="150" width="390" height="34" fill="#fffb73"/><polygon points="20,140 90,20 160,140" fill="#6bbcff"/><polygon points="120,140 190,40 260,140" fill="#01283f"/><text x="250" y="170" font-family="Rubik, sans-serif" font-style="italic" font-weight="800" font-size="200" fill="#ffffff">g</text></svg><figcaption class="mt-1.5 text-[11px] text-black">Kite Week signage. Nanna Holm</figcaption></figure><div class="flex gap-4" aria-hidden="true"><figure class="shrink-0"><svg viewBox="0 0 270 240" class="h-[240px] w-[270px] shrink-0" aria-hidden="true"><rect width="270" height="240" rx="16" fill="#01283f"/><circle cx="30" cy="30" r="14" fill="#6bbcff"/><circle cx="72" cy="30" r="14" fill="#6bbcff"/><circle cx="114" cy="30" r="14" fill="#6bbcff"/><circle cx="156" cy="30" r="14" fill="#6bbcff"/><circle cx="198" cy="30" r="14" fill="#6bbcff"/><circle cx="240" cy="30" r="14" fill="#6bbcff"/><circle cx="30" cy="72" r="14" fill="#6bbcff"/><circle cx="72" cy="72" r="14" fill="#6bbcff"/><circle cx="114" cy="72" r="14" fill="#6bbcff"/><circle cx="156" cy="72" r="14" fill="#6bbcff"/><circle cx="198" cy="72" r="14" fill="#6bbcff"/><circle cx="240" cy="72" r="14" fill="#6bbcff"/><circle cx="30" cy="114" r="14" fill="#6bbcff"/><circle cx="72" cy="114" r="14" fill="#6bbcff"/><circle cx="114" cy="114" r="14" fill="#6bbcff"/><circle cx="156" cy="114" r="14" fill="#6bbcff"/><circle cx="198" cy="114" r="14" fill="#6bbcff"/><circle cx="240" cy="114" r="14" fill="#6bbcff"/><circle cx="30" cy="156" r="14" fill="#6bbcff"/><circle cx="72" cy="156" r="14" fill="#6bbcff"/><circle cx="114" cy="156" r="14" fill="#6bbcff"/><circle cx="156" cy="156" r="14" fill="#6bbcff"/><circle cx="198" cy="156" r="14" fill="#6bbcff"/><circle cx="240" cy="156" r="14" fill="#6bbcff"/><circle cx="30" cy="198" r="14" fill="#6bbcff"/><circle cx="72" cy="198" r="14" fill="#6bbcff"/><circle cx="114" cy="198" r="14" fill="#6bbcff"/><circle cx="156" cy="198" r="14" fill="#6bbcff"/><circle cx="198" cy="198" r="14" fill="#6bbcff"/><circle cx="240" cy="198" r="14" fill="#6bbcff"/><text x="60" y="214" font-family="Rubik, sans-serif" font-weight="900" font-size="230" fill="#fffb73">P</text></svg><figcaption class="mt-1.5 text-[11px] text-black">Spring Fête poster. Atelier Mirabel</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 400 240" class="h-[240px] w-[400px] shrink-0" aria-hidden="true"><rect width="400" height="240" rx="16" fill="#fffb73"/><circle cx="120" cy="120" r="88" fill="#ff1f3d"/><circle cx="210" cy="120" r="88" fill="#6bbcff" fill-opacity=".9"/><circle cx="300" cy="120" r="88" fill="#19b846" fill-opacity=".85"/><polygon points="210.0,80.0 220.6,105.4 248.0,107.6 227.1,125.6 233.5,152.4 210.0,138.0 186.5,152.4 192.9,125.6 172.0,107.6 199.4,105.4" fill="#ffffff"/></svg><figcaption class="mt-1.5 text-[11px] text-black">Jelly Bar menu. Otto Varga</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 280 240" class="h-[240px] w-[280px] shrink-0" aria-hidden="true"><rect width="280" height="240" rx="16" fill="#19b846"/><circle cx="208" cy="66" r="38" fill="#ff1f3d"/><polyline points="20,160 50,194 80,126 110,194 140,126 170,194 200,126 230,194 260,160" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption class="mt-1.5 text-[11px] text-black">Bounce Club zine. Studio Pell</figcaption></figure><figure class="shrink-0"><svg viewBox="0 0 390 240" class="h-[240px] w-[390px] shrink-0" aria-hidden="true"><rect width="390" height="240" rx="16" fill="#ff1f3d"/><rect y="150" width="390" height="34" fill="#fffb73"/><polygon points="20,140 90,20 160,140" fill="#6bbcff"/><polygon points="120,140 190,40 260,140" fill="#01283f"/><text x="250" y="170" font-family="Rubik, sans-serif" font-style="italic" font-weight="800" font-size="200" fill="#ffffff">g</text></svg><figcaption class="mt-1.5 text-[11px] text-black">Kite Week signage. Nanna Holm</figcaption></figure></div></div></div>
+  </section>
+
+  <div data-tone="dark" class="overflow-hidden bg-clover py-3">
+    <div class="marquee flex w-max"><span class="whitespace-nowrap pr-[0.4em] font-display text-[13vw] font-medium uppercase leading-none text-white md:text-[7.7vw]">Type specimen • Glyph map • Type specimen • Glyph map •</span><span aria-hidden="true" class="whitespace-nowrap pr-[0.4em] font-display text-[13vw] font-medium uppercase leading-none text-white md:text-[7.7vw]">Type specimen • Glyph map • Type specimen • Glyph map •</span></div>
+  </div>
+
+  <section id="glyphs" data-tone="dark" class="grid grid-cols-1 gap-8 bg-white px-4 pb-12 pt-10 md:grid-cols-2 md:px-6">
+    <div><div class="border-t border-black py-3"><button type="button" data-acc aria-expanded="true" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Uppercase basics</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">26</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 grid grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="A" class="cell is-on">A</button><button type="button" data-glyph="B" class="cell">B</button><button type="button" data-glyph="C" class="cell">C</button><button type="button" data-glyph="D" class="cell">D</button><button type="button" data-glyph="E" class="cell">E</button><button type="button" data-glyph="F" class="cell">F</button><button type="button" data-glyph="G" class="cell">G</button><button type="button" data-glyph="H" class="cell">H</button><button type="button" data-glyph="I" class="cell">I</button><button type="button" data-glyph="J" class="cell">J</button><button type="button" data-glyph="K" class="cell">K</button><button type="button" data-glyph="L" class="cell">L</button><button type="button" data-glyph="M" class="cell">M</button><button type="button" data-glyph="N" class="cell">N</button><button type="button" data-glyph="O" class="cell">O</button><button type="button" data-glyph="P" class="cell">P</button><button type="button" data-glyph="Q" class="cell">Q</button><button type="button" data-glyph="R" class="cell">R</button><button type="button" data-glyph="S" class="cell">S</button><button type="button" data-glyph="T" class="cell">T</button><button type="button" data-glyph="U" class="cell">U</button><button type="button" data-glyph="V" class="cell">V</button><button type="button" data-glyph="W" class="cell">W</button><button type="button" data-glyph="X" class="cell">X</button><button type="button" data-glyph="Y" class="cell">Y</button><button type="button" data-glyph="Z" class="cell">Z</button></div></div><div class="border-t border-black py-3"><button type="button" data-acc aria-expanded="true" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Lowercase basics</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">26</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 grid grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="a" class="cell">a</button><button type="button" data-glyph="b" class="cell">b</button><button type="button" data-glyph="c" class="cell">c</button><button type="button" data-glyph="d" class="cell">d</button><button type="button" data-glyph="e" class="cell">e</button><button type="button" data-glyph="f" class="cell">f</button><button type="button" data-glyph="g" class="cell">g</button><button type="button" data-glyph="h" class="cell">h</button><button type="button" data-glyph="i" class="cell">i</button><button type="button" data-glyph="j" class="cell">j</button><button type="button" data-glyph="k" class="cell">k</button><button type="button" data-glyph="l" class="cell">l</button><button type="button" data-glyph="m" class="cell">m</button><button type="button" data-glyph="n" class="cell">n</button><button type="button" data-glyph="o" class="cell">o</button><button type="button" data-glyph="p" class="cell">p</button><button type="button" data-glyph="q" class="cell">q</button><button type="button" data-glyph="r" class="cell">r</button><button type="button" data-glyph="s" class="cell">s</button><button type="button" data-glyph="t" class="cell">t</button><button type="button" data-glyph="u" class="cell">u</button><button type="button" data-glyph="v" class="cell">v</button><button type="button" data-glyph="w" class="cell">w</button><button type="button" data-glyph="x" class="cell">x</button><button type="button" data-glyph="y" class="cell">y</button><button type="button" data-glyph="z" class="cell">z</button></div></div><div class="border-t border-black py-3"><button type="button" data-acc aria-expanded="true" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Figures</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">10</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 grid grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="0" class="cell">0</button><button type="button" data-glyph="1" class="cell">1</button><button type="button" data-glyph="2" class="cell">2</button><button type="button" data-glyph="3" class="cell">3</button><button type="button" data-glyph="4" class="cell">4</button><button type="button" data-glyph="5" class="cell">5</button><button type="button" data-glyph="6" class="cell">6</button><button type="button" data-glyph="7" class="cell">7</button><button type="button" data-glyph="8" class="cell">8</button><button type="button" data-glyph="9" class="cell">9</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Uppercase extended</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">214</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="À" class="cell">À</button><button type="button" data-glyph="Á" class="cell">Á</button><button type="button" data-glyph="Â" class="cell">Â</button><button type="button" data-glyph="Ä" class="cell">Ä</button><button type="button" data-glyph="Å" class="cell">Å</button><button type="button" data-glyph="Ç" class="cell">Ç</button><button type="button" data-glyph="É" class="cell">É</button><button type="button" data-glyph="È" class="cell">È</button><button type="button" data-glyph="Ñ" class="cell">Ñ</button><button type="button" data-glyph="Ö" class="cell">Ö</button><button type="button" data-glyph="Ø" class="cell">Ø</button><button type="button" data-glyph="Ü" class="cell">Ü</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Lowercase extended</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">236</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="à" class="cell">à</button><button type="button" data-glyph="á" class="cell">á</button><button type="button" data-glyph="â" class="cell">â</button><button type="button" data-glyph="ä" class="cell">ä</button><button type="button" data-glyph="å" class="cell">å</button><button type="button" data-glyph="ç" class="cell">ç</button><button type="button" data-glyph="é" class="cell">é</button><button type="button" data-glyph="è" class="cell">è</button><button type="button" data-glyph="ñ" class="cell">ñ</button><button type="button" data-glyph="ö" class="cell">ö</button><button type="button" data-glyph="ø" class="cell">ø</button><button type="button" data-glyph="ü" class="cell">ü</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Fractions</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">9</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="½" class="cell">½</button><button type="button" data-glyph="¼" class="cell">¼</button><button type="button" data-glyph="¾" class="cell">¾</button><button type="button" data-glyph="⅓" class="cell">⅓</button><button type="button" data-glyph="⅔" class="cell">⅔</button><button type="button" data-glyph="⅛" class="cell">⅛</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Punctuation</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">41</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="!" class="cell">!</button><button type="button" data-glyph="?" class="cell">?</button><button type="button" data-glyph="&amp;" class="cell">&amp;</button><button type="button" data-glyph="@" class="cell">@</button><button type="button" data-glyph="#" class="cell">#</button><button type="button" data-glyph="(" class="cell">(</button><button type="button" data-glyph=")" class="cell">)</button><button type="button" data-glyph="“" class="cell">“</button><button type="button" data-glyph="”" class="cell">”</button><button type="button" data-glyph="¿" class="cell">¿</button><button type="button" data-glyph="¡" class="cell">¡</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Currency symbols</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">18</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="$" class="cell">$</button><button type="button" data-glyph="€" class="cell">€</button><button type="button" data-glyph="£" class="cell">£</button><button type="button" data-glyph="¥" class="cell">¥</button><button type="button" data-glyph="¢" class="cell">¢</button><button type="button" data-glyph="₩" class="cell">₩</button></div></div><div class="border-t border-black py-2.5"><button type="button" data-acc aria-expanded="false" class="acc flex w-full items-center justify-between text-left"><span class="flex items-center gap-2"><h3 class="text-[12px] font-normal uppercase tracking-[0.02em]">Math symbols</h3><span class="rounded-full bg-clover px-1.5 text-[10px] leading-[16px] text-white">21</span></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="glyph-grid mt-3 hidden grid-cols-6 gap-1.5 md:grid-cols-9"><button type="button" data-glyph="+" class="cell">+</button><button type="button" data-glyph="−" class="cell">−</button><button type="button" data-glyph="×" class="cell">×</button><button type="button" data-glyph="÷" class="cell">÷</button><button type="button" data-glyph="=" class="cell">=</button><button type="button" data-glyph="≠" class="cell">≠</button><button type="button" data-glyph="≈" class="cell">≈</button><button type="button" data-glyph="%" class="cell">%</button></div></div></div>
+    <div>
+      <div class="overflow-hidden rounded-[21.6px] border border-clover md:sticky md:top-24">
+        <div class="relative h-[min(92vw,640px)]">
+          <div class="absolute inset-x-0 top-[22%] border-t border-dashed border-clover/70"></div>
+          <div class="absolute inset-x-0 top-[26%] border-t border-dashed border-clover/70"></div>
+          <div class="absolute inset-x-0 top-[40%] border-t border-dashed border-clover/70"></div>
+          <div class="absolute inset-x-0 top-[74%] border-t border-dashed border-clover/70"></div>
+          <div data-glyph-big class="absolute inset-0 flex items-center justify-center font-display text-[min(64vw,460px)] leading-none text-clover">A</div>
+        </div>
+        <div class="grid grid-cols-2 border-t border-clover px-5 py-3 text-[12px] text-black">
+          <div><div>Name</div><div data-glyph-name class="text-[14px]">A</div></div>
+          <div><div>Unicode</div><div data-glyph-code class="text-[14px]">U+0041</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-tone="dark" class="grid grid-cols-1 gap-10 bg-white px-4 pb-24 text-black md:grid-cols-2 md:px-6">
+    <div>
+      <div class="grid grid-cols-2 gap-x-8 gap-y-4"><div><div class="text-[11px] uppercase tracking-[0.04em]">Design</div><div class="text-[14px]">Ines Calloway</div></div><div><div class="text-[11px] uppercase tracking-[0.04em]">Release</div><div class="text-[14px]">March 2026</div></div><div><div class="text-[11px] uppercase tracking-[0.04em]">Engineering</div><div class="text-[14px]">Tomas Rehn</div></div><div><div class="text-[11px] uppercase tracking-[0.04em]">Last updated</div><div class="text-[14px]">—</div></div><div><div class="text-[11px] uppercase tracking-[0.04em]">Graphic design</div><div class="text-[14px]">Ines Calloway, Juno Abara</div></div><div></div><div><div class="text-[11px] uppercase tracking-[0.04em]">Formats</div><div class="text-[14px]">Statics (OTF, TTF, WOFF2), Variable (TTF)</div></div></div>
+      <div class="mt-16 flex items-center justify-between border-y border-black py-2 text-[11px] uppercase tracking-[0.04em]"><span>Language support</span><span>214 Latin languages</span></div>
+    </div>
+    <div>
+      <div class="text-[11px] uppercase tracking-[0.04em]">About</div>
+      <p class="mt-1 text-[18px] font-[350] leading-[1.35]">Pogo is a rounded display sans with soft corners and springy, top-heavy proportions. Its name comes from the jumping stick, and the letters keep a little of that bounce: wide bowls, short descenders and terminals that look squeezed between two fingers. Seven weights from Light to Black, each with a true italic, cover everything from tiny labels to shouty posters.</p>
+      <p class="mt-5 text-[18px] font-[350] leading-[1.35]">Pogo began in 2019 as a lettering set for a children’s theatre and was redrawn from scratch for this release. The new version adds extended Latin, fractions, a full set of currency signs and a variable font, so one file can travel from a menu board to a festival poster.</p>
+    </div>
+  </section>
+
+  <section id="get" data-tone="light" class="bg-pool px-4 py-24 text-center text-white">
+    <div class="relative mx-auto w-[min(70vw,360px)]">
+      <svg viewBox="0 0 360 360" fill="none" aria-hidden="true" class="h-auto w-full"><circle cx="180" cy="190" r="128" fill="#ff1f3d"/><polygon points="286.0,18.0 301.3,53.0 339.3,56.7 310.7,82.0 318.9,119.3 286.0,100.0 253.1,119.3 261.3,82.0 232.7,56.7 270.7,53.0" fill="#19b846"/><circle cx="140" cy="170" r="12" fill="#ffffff"/><circle cx="220" cy="170" r="12" fill="#ffffff"/><path d="M140 225q40 30 80 0" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><rect x="40" y="250" width="60" height="16" rx="8" fill="#01283f" transform="rotate(-20 70 258)"/></svg>
+      <div class="absolute inset-x-0 top-[52%] flex justify-center"><a href="#get" class="sticker sticker-xl">GET THE FONT!</a></div>
+    </div>
+    <div class="mt-14 space-y-4 text-[14px]">
+      <div>Or try it first in the testers above.</div>
+      <div>Pogo is released under the SIL Open Font License, Version 1.1.<br>Use it freely in print, on screen and in apps — personal or commercial.</div>
+      <div><a href="#" class="underline underline-offset-2">Download the sources and the full specimen PDF.</a></div>
+    </div>
+  </section>
+</main>
+
+<footer data-tone="light" class="overflow-hidden bg-pool px-4 pb-6 pt-10 text-lemon md:px-6">
+  <div class="grid grid-cols-2 gap-8 md:grid-cols-12">
+    <div class="col-span-2 max-w-[420px] text-[13px] md:col-span-5">Tinplate Type is an independent type foundry run by Ines Calloway and Juno Abara in Ghent, Belgium.</div>
+    <div class="hidden md:col-span-1 md:block"></div>
+    <div class="md:col-span-2"><div class="mb-2 text-[13px] opacity-70">Fonts</div><ul class="space-y-1 text-[13px]"><li><a href="#" class="hover:underline">Pogo</a></li><li><a href="#" class="hover:underline">Marzipan</a></li><li><a href="#" class="hover:underline">Ribbon</a></li></ul></div><div class="md:col-span-2"><div class="mb-2 text-[13px] opacity-70">Studio</div><ul class="space-y-1 text-[13px]"><li><a href="#" class="hover:underline">About</a></li><li><a href="#" class="hover:underline">Trial fonts</a></li><li><a href="#" class="hover:underline">Licences</a></li></ul></div><div class="md:col-span-2"><div class="mb-2 text-[13px] opacity-70">Support</div><ul class="space-y-1 text-[13px]"><li><a href="#" class="hover:underline">FAQ</a></li><li><a href="#" class="hover:underline">Contact</a></li><li><a href="#" class="hover:underline">Newsletter</a></li></ul></div>
+  </div>
+  <div class="mt-16 whitespace-nowrap text-center font-display text-[21vw] font-black lowercase leading-[0.9] tracking-[-0.04em]">tinplate</div>
+  <div class="mt-8 flex items-center justify-between gap-4 text-[12px]">
+    <a href="#top" class="inline-flex items-center gap-1 hover:underline"><span>Back to top</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+    <span class="hidden md:inline">© 2026 Tinplate Type. All rights reserved.</span>
+    <span class="flex gap-3"><a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></a><a href="#" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="#" aria-label="RSS feed"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></span>
+  </div>
+  <div class="mt-3 text-[12px] md:hidden">© 2026 Tinplate Type. All rights reserved.</div>
+</footer>
+
+<script>
+  // nav tone follows the block under the bar
+  (function () {
+    const nav = document.querySelector("[data-nav]");
+    const blocks = Array.from(document.querySelectorAll("main [data-tone], footer[data-tone]"));
+    const tone = () => {
+      const b = blocks.find((el) => { const r = el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36; });
+      nav.dataset.tone = b ? b.dataset.tone : "light";
+    };
+    addEventListener("scroll", tone, { passive: true }); tone();
+  })();
+  // menu drawer
+  (function () {
+    const m = document.getElementById("menu");
+    const open = document.querySelector("[data-menu-open]");
+    const set = (v) => { m.classList.toggle("hidden", !v); open.setAttribute("aria-expanded", String(v)); };
+    open.addEventListener("click", () => set(true));
+    m.querySelectorAll("[data-menu-close]").forEach((b) => b.addEventListener("click", () => set(false)));
+    addEventListener("keydown", (ev) => ev.key === "Escape" && set(false));
+  })();
+  // type testers
+  document.querySelectorAll("[data-tester]").forEach((t) => {
+    const s = t.querySelector("[data-sample]");
+    const sel = t.querySelector("[data-weight]");
+    sel.addEventListener("change", () => { s.style.fontWeight = parseInt(sel.value, 10); s.style.fontStyle = sel.value.endsWith("i") ? "italic" : "normal"; });
+    t.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", () => {
+      t.querySelectorAll("[data-case]").forEach((x) => x.classList.toggle("is-on", x === b));
+      s.style.textTransform = b.dataset.case === "upper" ? "uppercase" : "none";
+    }));
+    t.querySelector("[data-size]").addEventListener("input", (ev) => s.style.setProperty("--scale", ev.target.value / 100));
+    t.querySelectorAll("[data-align]").forEach((b) => b.addEventListener("click", () => {
+      t.querySelectorAll("[data-align]").forEach((x) => x.classList.toggle("is-on", x === b));
+      s.style.textAlign = b.dataset.align;
+    }));
+  });
+  // glyph map
+  (function () {
+    const big = document.querySelector("[data-glyph-big]"), nm = document.querySelector("[data-glyph-name]"), code = document.querySelector("[data-glyph-code]");
+    const cells = document.querySelectorAll("[data-glyph]");
+    cells.forEach((c) => c.addEventListener("click", () => {
+      cells.forEach((x) => x.classList.toggle("is-on", x === c));
+      const g = c.dataset.glyph;
+      big.textContent = g; nm.textContent = g;
+      code.textContent = "U+" + g.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+    }));
+    document.querySelectorAll("[data-acc]").forEach((b) => b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      const grid = b.nextElementSibling; grid.classList.toggle("hidden", !open); grid.classList.toggle("grid", open);
+    }));
+  })();
+</script>
+<script>const I18N = { zh: {
+"Pogo — Tinplate Type": "Pogo — Tinplate Type 字体样张",
+"Open menu": "打开菜单",
+"Close menu": "关闭菜单",
+"Basket": "购物袋",
+"Tinplate Type home": "Tinplate Type 首页",
+"Language": "语言",
+"GET THE FONT!": "免费下载！",
+"Fonts": "字体",
+"Studio": "工作室",
+"Support": "帮助",
+"About": "关于",
+"Trial fonts": "试用字体",
+"Licences": "授权",
+"Contact": "联系",
+"FAQ": "常见问题",
+"Newsletter": "订阅通讯",
+"Weight": "字重",
+"Text size": "字号",
+"Align left": "左对齐",
+"Align center": "居中",
+"Align right": "右对齐",
+"AG": "大写",
+"Ag": "常规",
+"Captain Bubblegum": "泡泡糖船长",
+"DAYTON, OHIO. — “I bounce a little higher every morning. By next summer I will clear the garden fence.” So said Lou Pemberton, nine years old and the newest hope of the neighbourhood pogo league. He practises behind the bakery on Elm Street, where the pavement is smooth and the baker keeps score on a chalkboard.": "俄亥俄州代顿讯——“我每天早上都比前一天跳得高一点，明年夏天我就能跳过花园的篱笆。”说这话的是九岁的卢·彭伯顿，街坊弹簧杆联赛最新的希望之星。他每天在榆树街面包店后面练习，那里的路面最平整，面包师傅还会在小黑板上替他记分。",
+"BOING!!!": "嘭！！！",
+"Bounce": "先弹两下，",
+"Twice, Then Fly": "然后起飞",
+"4 Springs": "4 根弹簧",
+"Doors open 7": "晚上 7",
+"30 PM": "30 开门",
+"Jump Higher… In Just 7 Days! Send For Our 2 Free Spring Secrets Today — Only $1 For The Booklet, $5 For The Full Kit": "一周之内……跳得更高！今天就来信索取 2 个免费弹跳秘诀——小册子只要 $1，全套工具只要 $5",
+"Learn Amazing—Even Daring Pogo Tricks In Minutes — Bounce Like A Champion Without Leaving Your Yard": "几分钟学会惊人又大胆的弹簧杆花样——不出自家院子，也能像冠军一样蹦得老高",
+"Somersault": "翻跟头",
+"Skip": "蹦一蹦",
+"Leap": "跳一跳",
+"Double Dutch": "跳双绳",
+"Pogo in use": "Pogo 应用实例",
+"Spring Fête poster. Atelier Mirabel": "春季游园会海报。Atelier Mirabel",
+"Jelly Bar menu. Otto Varga": "果冻吧菜单。Otto Varga",
+"Bounce Club zine. Studio Pell": "弹跳俱乐部小志。Studio Pell",
+"Kite Week signage. Nanna Holm": "风筝周导视。Nanna Holm",
+"Type specimen • Glyph map • Type specimen • Glyph map •": "字体样张 • 字符总览 • 字体样张 • 字符总览 •",
+"Uppercase basics": "大写基础字母",
+"Lowercase basics": "小写基础字母",
+"Figures": "数字",
+"Uppercase extended": "大写扩展",
+"Lowercase extended": "小写扩展",
+"Fractions": "分数",
+"Punctuation": "标点",
+"Currency symbols": "货币符号",
+"Math symbols": "数学符号",
+"Name": "名称",
+"Unicode": "码位",
+"Design": "设计",
+"Engineering": "工程",
+"Graphic design": "平面设计",
+"Formats": "格式",
+"Release": "发布",
+"Last updated": "最近更新",
+"Statics (OTF, TTF, WOFF2), Variable (TTF)": "静态字体（OTF、TTF、WOFF2）、可变字体（TTF）",
+"March 2026": "2026 年 3 月",
+"Pogo is a rounded display sans with soft corners and springy, top-heavy proportions. Its name comes from the jumping stick, and the letters keep a little of that bounce: wide bowls, short descenders and terminals that look squeezed between two fingers. Seven weights from Light to Black, each with a true italic, cover everything from tiny labels to shouty posters.": "Pogo 是一款圆头展示无衬线体，转角柔软，重心偏上，像随时要弹起来。名字来自弹簧杆，字形也留着一点弹性：字怀宽，下伸部短，收笔像被两根手指捏过。从细体到超粗体共七个字重，每个都配真正的斜体，小到标签、大到吼叫式海报都能用。",
+"Pogo began in 2019 as a lettering set for a children’s theatre and was redrawn from scratch for this release. The new version adds extended Latin, fractions, a full set of currency signs and a variable font, so one file can travel from a menu board to a festival poster.": "Pogo 最早是 2019 年给一家儿童剧场画的标题字，这次发布前从头重画。新版补上了扩展拉丁字母、分数、整套货币符号和可变字体，一个文件就能从菜单板一路用到音乐节海报。",
+"Language support": "语言支持",
+"214 Latin languages": "214 种拉丁字母语言",
+"Or try it first in the testers above.": "也可以先在上面的试打区试一试。",
+"Pogo is released under the SIL Open Font License, Version 1.1.": "Pogo 以 SIL Open Font License 1.1 版发布。",
+"Use it freely in print, on screen and in apps — personal or commercial.": "印刷、屏幕、应用都能免费用，个人或商业项目都可以。",
+"Download the sources and the full specimen PDF.": "下载源文件和完整样张 PDF。",
+"Tinplate Type is an independent type foundry run by Ines Calloway and Juno Abara in Ghent, Belgium.": "Tinplate Type 是一家独立字体厂牌，由 Ines Calloway 和 Juno Abara 在比利时根特经营。",
+"Back to top": "回到顶部",
+"© 2026 Tinplate Type. All rights reserved.": "© 2026 Tinplate Type。保留所有权利。",
+"Instagram": "Instagram",
+"Email": "邮件",
+"RSS feed": "RSS 订阅",
+"Light": "细体",
+"Light Italic": "细斜体",
+"Pogo Light": "Pogo 细体",
+"Pogo Light Italic": "Pogo 细斜体",
+"Regular": "常规体",
+"Italic": "斜体",
+"Pogo Regular": "Pogo 常规体",
+"Pogo Italic": "Pogo 斜体",
+"Medium": "中粗体",
+"Medium Italic": "中粗斜体",
+"Pogo Medium": "Pogo 中粗体",
+"Pogo Medium Italic": "Pogo 中粗斜体",
+"Semibold": "半粗体",
+"Semibold Italic": "半粗斜体",
+"Pogo Semibold": "Pogo 半粗体",
+"Pogo Semibold Italic": "Pogo 半粗斜体",
+"Bold": "粗体",
+"Bold Italic": "粗斜体",
+"Pogo Bold": "Pogo 粗体",
+"Pogo Bold Italic": "Pogo 粗斜体",
+"Extrabold": "特粗体",
+"Extrabold Italic": "特粗斜体",
+"Pogo Extrabold": "Pogo 特粗体",
+"Pogo Extrabold Italic": "Pogo 特粗斜体",
+"Black": "超粗体",
+"Black Italic": "超粗斜体",
+"Pogo Black": "Pogo 超粗体",
+"Pogo Black Italic": "Pogo 超粗斜体",
+"Lighthouse Keeper": "灯塔看守人",
+"Raspberry ripple": "覆盆子冰淇淋",
+"Seventh Heaven": "快乐似神仙",
+"Marmalade Sky": "橘子酱天空",
+"Paper Lanterns": "纸灯笼",
+"Cartwheel season": "侧手翻的季节",
+"Saturday Matinee": "周六早场电影",
+"Wobbly jelly physics": "晃悠悠的果冻",
+"Bicycle Kick Club": "倒挂金钩俱乐部",
+"Funfair at midnight": "午夜游乐场",
+"Rocket Pop Parade": "火箭冰棍游行",
+"Hot-air balloon": "热气球",
+"Spinning Top Derby": "陀螺大赛",
+"Bouncy castle rules": "充气城堡守则"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

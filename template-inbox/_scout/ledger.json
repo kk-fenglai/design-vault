@@ -1453,5 +1453,38 @@
       "比特币主题 → 咖啡打赏 / 印刷队列"
     ],
     "notes": "按序号 100(70/70),i18n 全过,tsc --strict 0 错"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://plombtype.com/savate/",
+    "domain": "plombtype.com",
+    "dir": "template-inbox/plombtype.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Pogo · Toy-Color Font Specimen Page",
+    "titleZh": "Pogo · 玩具色块单款字体样张页",
+    "taste": {
+      "total": 84,
+      "scores": {
+        "A": 19,
+        "B": 16,
+        "C": 19,
+        "D": 16,
+        "E": 14
+      },
+      "note": "彩色字样块轮换(蓝/黄/绿/红)+ 巨型字号展示;字体厂牌,但风格和 Halbfett 不同"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Savate → Rubik 300–900(带真斜体);Baudricourt → Inter;中文站酷快乐体 / Noto Sans SC",
+      "3D 玩具 / 拳击手套 → 扁平几何 SVG 玩具;5 个视频 → CSS 弹簧动画",
+      "文案全部改写成虚构字体 Pogo(游乐场主题)"
+    ],
+    "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过"
   }
 ]

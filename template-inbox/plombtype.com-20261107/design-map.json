@@ -1,0 +1,377 @@
+{
+  "source": {
+    "url": "(see README source line)",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Pogo · Toy-Color Font Specimen Page",
+    "scope": "site",
+    "category": "其他",
+    "tags": [
+      "Color-block rotation",
+      "Giant type specimen",
+      "Live type tester",
+      "Glyph map",
+      "Toy-like geometric illustrations",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Single-typeface specimen page with full-bleed color blocks and live testers.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "pool": "#6bbcff",
+      "lemon": "#fffb73",
+      "clover": "#19b846",
+      "cherry": "#ff1f3d",
+      "navy": "#01283f",
+      "white": "#ffffff",
+      "ink": "#000000",
+      "paper": "#f7f0f0",
+      "cellTint": "rgba(25,184,70,0.12)",
+      "inUseBg": "#f3f3f3"
+    },
+    "fonts": {
+      "display": {
+        "original": "Original display face (the foundry's own rounded humanist sans, reverse contrast, 8 weights + italics)",
+        "replacement": "Rubik 300–900 + italics",
+        "reason": "commercial/own font; Rubik is the closest rounded Google Font that has true italics in every weight (Fredoka and Baloo 2 have no italics)"
+      },
+      "ui": {
+        "original": "Baudricourt (commercial grotesk)",
+        "replacement": "Inter variable 300–700 (weight 350)",
+        "reason": "neutral grotesk, mapping table row 1"
+      },
+      "zh": {
+        "display": "ZCOOL KuaiLe",
+        "body": "Noto Sans SC",
+        "reason": "气质表「儿童、玩趣、圆润」行"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Inter:wght@300..700&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "16px",
+        "weight": "350",
+        "use": "font name in the nav"
+      },
+      "h2": {
+        "size": "204px (14.17vw)",
+        "weight": "700",
+        "use": "hero word"
+      },
+      "h3": {
+        "size": "12px",
+        "weight": "400",
+        "use": "uppercase labels"
+      },
+      "body": {
+        "size": "18px",
+        "weight": "350"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "400"
+      },
+      "sticker": {
+        "size": "21.6px",
+        "weight": "700"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1728px",
+      "paddingX": "16px / 24px",
+      "blocks": "full-bleed, each block one flat color"
+    },
+    "radius": {
+      "glyphCell": "10.4px",
+      "panel": "21.6px",
+      "sticker": "7.19px",
+      "toolbar": "4px"
+    },
+    "shadow": {
+      "sticker": "0 2.7px 2.7px rgba(0,0,0,.25)"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "sticker: 42px tall (55px rotated bbox), px 10.8px, radius 7.19px, #fffb73 bg, #ff1f3d 21.6px bold uppercase text, rotate(-4deg)"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "sticker",
+      "usedIn": [
+        "fixed corner button",
+        "get-the-font"
+      ]
+    },
+    {
+      "name": "row (tight line boxes)",
+      "usedIn": [
+        "green sample list"
+      ]
+    },
+    {
+      "name": "marquee",
+      "usedIn": [
+        "in use",
+        "marquee bar"
+      ]
+    },
+    {
+      "name": "squish springs",
+      "usedIn": [
+        "BOING"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "every block is one flat full-bleed color; colors rotate blue → white → yellow → white → yellow → white → blue → white → red → grey → green",
+      "evidence": [
+        "all blocks"
+      ]
+    },
+    {
+      "rule": "giant display words fill the width (14–38vw), set in one face at one weight per block",
+      "evidence": [
+        "hero",
+        "1957",
+        "BOING",
+        "rows",
+        "№3",
+        "Somersault"
+      ]
+    },
+    {
+      "rule": "text color = one other palette color per block (yellow on blue, navy on white, green on yellow, red on white, red on yellow, green on white, navy on blue, white/blue/green/yellow on red)",
+      "evidence": [
+        "all blocks"
+      ]
+    },
+    {
+      "rule": "interface text is tiny (11–18px) grotesk, uppercase labels 12px",
+      "evidence": [
+        "nav",
+        "toolbars",
+        "glyph map",
+        "info"
+      ]
+    },
+    {
+      "rule": "type testers share one red toolbar: weight select, AG/Ag, size slider, 3 align buttons",
+      "evidence": [
+        "#4",
+        "#5",
+        "#10",
+        "#11"
+      ]
+    },
+    {
+      "rule": "illustrations are playful objects sitting behind/among the type (here: flat geometric SVG)",
+      "evidence": [
+        "hero",
+        "#5",
+        "BOING",
+        "list",
+        "#10",
+        "#11",
+        "get-the-font"
+      ]
+    },
+    {
+      "rule": "no scroll-reveal, no entrance animation; only loops (marquees, springs) and hover on stickers",
+      "evidence": [
+        "scroll-probe reveals = 0"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "a specimen must show the font",
+      "decision": "every block is just one sample at huge size",
+      "reason": "the letterforms are the content",
+      "evidence": "h2 204px, figure ~38vw",
+      "restraint": false
+    },
+    {
+      "trigger": "lots of colors",
+      "decision": "one flat color per block, never gradients",
+      "reason": "toy-like primary palette stays readable",
+      "evidence": "only gradient on the sticker sheen",
+      "restraint": true
+    },
+    {
+      "trigger": "motion",
+      "decision": "no reveals; only looping toys and marquees",
+      "reason": "giant type is already loud",
+      "evidence": "reveals: []",
+      "restraint": true
+    },
+    {
+      "trigger": "depth",
+      "decision": "shadow only on the sticker button",
+      "reason": "everything else is flat print",
+      "evidence": "shadows limited to the sticker / inset",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "primaryButton": "background-position 0 5rem (0.6s) + rotate(-3.65deg) scale(1.06) + softer shadow, 0.3s ease-in-out",
+      "navLink": "scale(1.02), 0.2s"
+    },
+    "sticky": [
+      "nav (fixed, transparent)",
+      "list toy (sticky)"
+    ],
+    "loops": [
+      "marquee 40s linear",
+      "springs squash 1.5s ease-in-out (replaces the punch animations)"
+    ],
+    "pointer": "none (probe hits were marquee movement)",
+    "smoothScroll": null,
+    "clipReveals": []
+  },
+  "sections": [
+    {
+      "i": 0,
+      "role": "other",
+      "name": "hero decoration layer",
+      "height": 1382
+    },
+    {
+      "i": 1,
+      "role": "content",
+      "name": "hero word",
+      "height": 836
+    },
+    {
+      "i": 2,
+      "role": "other",
+      "name": "weights list, 12-col",
+      "height": 440
+    },
+    {
+      "i": 3,
+      "role": "other",
+      "name": "giant figure on white",
+      "height": 534
+    },
+    {
+      "i": 4,
+      "role": "other",
+      "name": "yellow tester, green phrase",
+      "height": 720
+    },
+    {
+      "i": 5,
+      "role": "other",
+      "name": "white tester, red newspaper paragraph + hanging mobile",
+      "height": 1178
+    },
+    {
+      "i": 6,
+      "role": "other",
+      "name": "yellow BOING + animated graphic",
+      "height": 720
+    },
+    {
+      "i": 7,
+      "role": "other",
+      "name": "sticky toy track",
+      "height": 2580
+    },
+    {
+      "i": 8,
+      "role": "other",
+      "name": "green sample rows",
+      "height": 2516
+    },
+    {
+      "i": 9,
+      "role": "other",
+      "name": "blue glyph-rich lines",
+      "height": 676
+    },
+    {
+      "i": 10,
+      "role": "pricing",
+      "name": "ad tester + image panel, 12-col",
+      "height": 680
+    },
+    {
+      "i": 11,
+      "role": "other",
+      "name": "image panel + ad tester, 12-col",
+      "height": 680
+    },
+    {
+      "i": 12,
+      "role": "other",
+      "name": "red multicolor lines",
+      "height": 590
+    },
+    {
+      "i": 13,
+      "role": "other",
+      "name": "in use marquee",
+      "height": 298
+    },
+    {
+      "name": "green marquee bar"
+    },
+    {
+      "name": "glyph map + preview"
+    },
+    {
+      "name": "credits + about"
+    },
+    {
+      "name": "get the font"
+    },
+    {
+      "name": "footer + giant wordmark"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "all illustrations",
+      "source": "inline SVG, drawn from circles/rects/stars/zig-zags"
+    }
+  ],
+  "responsive": {
+    "nav": "font name hides below md, menu/logo/lang/basket stay",
+    "grids": "12-col testers → 1 col; weights stack",
+    "hero": "15vw → 14.17vw"
+  },
+  "substitutions": [
+    {
+      "what": "display font",
+      "original": "foundry display face",
+      "replacement": "Rubik"
+    },
+    {
+      "what": "UI font",
+      "original": "Baudricourt",
+      "replacement": "Inter"
+    },
+    {
+      "what": "logo (blackletter wordmark)",
+      "replacement": "wind-up key SVG + Rubik italic wordmark"
+    },
+    {
+      "what": "3D toy boxer / hanging mobile / dog / boot / glove renders and 5 videos",
+      "replacement": "flat geometric SVG toys; BOING punch videos → CSS spring squash loop"
+    },
+    {
+      "what": "in-use photos",
+      "replacement": "4 geometric SVG posters in a marquee"
+    }
+  ]
+}
