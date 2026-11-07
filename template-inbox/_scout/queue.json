@@ -5632,7 +5632,18 @@
         "B": 5
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 74,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 15,
+        "E": 13
+      },
+      "note": "黑底拼贴 + 剪贴簿;照片依赖"
+    }
   },
   {
     "url": "https://trionn.com/",
@@ -23287,6 +23298,17 @@
         "A": 12,
         "B": 6
       }
+    },
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 17,
+        "D": 17,
+        "E": 13
+      },
+      "note": "报纸式米色 + 衬线 + 机器人插画;插画依赖"
     }
   },
   {
@@ -27192,7 +27214,18 @@
         "B": 6
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 15,
+        "D": 15,
+        "E": 13
+      },
+      "note": "米色衬线旅行;照片依赖"
+    }
   },
   {
     "url": "https://emelecollab.com/",
@@ -31021,7 +31054,18 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cassettemusic.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cassettemusic.com.jpg",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "黑底 + 荧光黄巨型字标 + 拼贴照片 + 五条彩色色带服务列表;音乐品牌机构,色带 CSS 可画"
+    }
   },
   {
     "url": "https://www.lifetime.life/",
