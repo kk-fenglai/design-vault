@@ -1486,5 +1486,39 @@
       "文案全部改写成虚构字体 Pogo(游乐场主题)"
     ],
     "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://www.deepjudge.ai/",
+    "domain": "deepjudge.ai",
+    "dir": "template-inbox/deepjudge.ai-20261107",
+    "scope": "site",
+    "category": "AI",
+    "title": "Clearfold · Barcode-Line Serif AI Platform Site",
+    "titleZh": "Clearfold · 条码竖线衬线字 AI 平台官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 17,
+        "D": 17,
+        "E": 13
+      },
+      "note": "米白 + 淡紫条码竖线 + 衬线标题;AI 法务,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Suisse Works → Fraunces;Suisse Intl → Inter;Mono → JetBrains Mono;中文 Noto Serif SC / Noto Sans SC",
+      "业务从法务搜索改成会计 / 审计 AI 知识平台,品牌 Clearfold",
+      "条码竖线和条纹搜索带用 CSS 公式画;文档缩略图 / 连线自绘 SVG;logo 墙 → 虚构文字字标",
+      "滚动故事 → 文档芯片随滚动向中心漂移"
+    ],
+    "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过,无照片"
   }
 ]

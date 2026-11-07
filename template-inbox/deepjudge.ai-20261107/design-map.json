@@ -1,0 +1,98 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Clearfold · Barcode-Line Serif AI Platform Site",
+    "scope": "site",
+    "category": "AI",
+    "tags": ["Warm beige", "Serif headlines", "Barcode line graphics", "Lavender accent", "Scroll story", "Bilingual EN/ZH"],
+    "description": "Enterprise AI knowledge platform site on warm beige: 96px serif hero over two rows of barcode lines, striped search band, scattered-documents scroll story, workflow cards, platform diagram, stats, dark testimonials, blog, CTA and inset footer card.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ede9e5", "sand": "#e0dbd6", "paper": "#f2f0ed", "stone": "#e6e0db", "white": "#ffffff",
+      "ink": "#1a1a1a", "coal": "#242422", "black": "#000000", "muted": "#808080",
+      "violet": "#9478fc", "lilac": "#cbc1f1", "mist": "#dbd2f4", "line": "#cfc9c2", "ring": "#f4f2ef", "overlay": "rgba(0,0,0,0.7)"
+    },
+    "fonts": {
+      "serif": { "original": "Suisse Works (commercial)", "replacement": "Fraunces 400", "reason": "commercial editorial serif → mapping table row Tiempos/Canela/Editorial → Fraunces" },
+      "sans": { "original": "Suisse Intl (commercial)", "replacement": "Inter 400", "reason": "mapping table row 1" },
+      "mono": { "original": "Suisse Intl Mono (commercial)", "replacement": "JetBrains Mono 400", "reason": "mapping table mono row" },
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 400", "reason": "serif editorial headlines + sans body → table row 1" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400;500&display=swap"
+    },
+    "type": {
+      "h1": { "size": "96px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.05em", "family": "serif", "mobile": "42px" },
+      "h2": { "size": "64px", "weight": "400", "lineHeight": "1.1", "letterSpacing": "-0.04em", "family": "serif", "mobile": "34px" },
+      "h3": { "size": "12px", "weight": "400", "lineHeight": "0.9", "letterSpacing": "-0.02em", "family": "mono uppercase" },
+      "body": { "size": "16px", "weight": "400", "lineHeight": "1.3", "letterSpacing": "-0.02em", "family": "sans" },
+      "small": { "size": "12px", "weight": "400", "lineHeight": "0.9", "family": "mono uppercase" },
+      "button": { "size": "16px / CTA buttons 12px mono uppercase", "weight": "400" }
+    },
+    "layout": { "containerMaxWidth": "1328px", "paddingX": "16px", "sectionPaddingY": "80px (160px on the workflow section)" },
+    "radius": { "button": "4px", "input": "4px", "statCard": "4px", "card": "8px", "searchPill": "9999px", "nav": "4px" },
+    "shadow": { "searchRing": "0 0 0 10px #f4f2ef (only shadow on the page)" },
+    "buttons": {
+      "primary": { "tw": "h-[45px] rounded-[4px] bg-background px-5 font-mono text-[12px] uppercase text-ink hover:text-violet transition-colors duration-200" },
+      "secondary": { "tw": "h-[45px] rounded-[4px] bg-black px-5 font-mono text-[12px] uppercase text-white hover:text-lilac transition-colors duration-200" },
+      "navCta": { "tw": "h-[27px] rounded-[4px] bg-white px-2 text-[13px] text-ink" }
+    }
+  },
+  "effects": [
+    { "name": "barcode rows", "css": "two flex rows of 41 equal cells, each holding one vertical line whose width follows max(1, round(6·|sin(i·0.37+phase)|)) px; violet lines at fixed cells; two tilted lines (±14deg); rows shift ±0.03·scrollY px (max 30px) in opposite directions", "usedIn": ["hero"] },
+    { "name": "striped band", "css": "3 rows × 96 cells of thin lines in violet / lilac / sand under a white search pill with a 10px #f4f2ef ring and a typing caret", "usedIn": ["platform intro"] },
+    { "name": "scattered documents", "css": "7 document chips (4 with a drawn barcode thumbnail) on dashed SVG curves converging toward the headline; each chip drifts up to 60px toward center with scroll progress", "usedIn": ["story"] },
+    { "name": "dashed connectors", "css": "1px dashed #cfc9c2 vertical lines with 7px violet node dots linking story stages", "usedIn": ["story", "build"] }
+  ],
+  "patterns": [
+    { "rule": "Every headline is the serif at weight 400 with negative tracking (-0.05em h1, -0.04em h2); no bold headlines anywhere", "evidence": ["hero", "platform", "story", "build", "automate", "diagram", "testimonials", "blog", "cta"] },
+    { "rule": "Labels, eyebrows, footer headings and CTA button text are 10–12px mono uppercase", "evidence": ["platform eyebrow", "testimonial firm labels", "cta", "footer"] },
+    { "rule": "Only one accent family: violet #9478fc with lilac #cbc1f1 / mist #dbd2f4 tints; everything else is beige, sand, ink", "evidence": ["hero bars", "band", "workflow card", "diagram", "blog card 2", "footer badge"] },
+    { "rule": "Buttons, inputs, stat cards and testimonial cards use 4px corners; feature / blog / footer cards use 8px; only the search fields are pills", "evidence": ["topper form", "stats", "testimonials", "blog", "footer"] },
+    { "rule": "Graphics are made of thin vertical lines and dashed connectors, never photos or illustrations", "evidence": ["hero", "band", "story", "build"] },
+    { "rule": "Long beige page that turns dark (#242422) for testimonials, blog, CTA and footer, the footer itself an inset stone card", "evidence": ["testimonials", "blog", "cta", "footer"] }
+  ],
+  "principles": [
+    { "trigger": "need a hero visual for an abstract product", "decision": "barcode lines instead of product screenshots", "reason": "lines read as 'indexed documents' and keep the page typographic", "evidence": "hero and band are pure line work", "restraint": true },
+    { "trigger": "cards need separation from beige", "decision": "flat tone shifts (paper / stone / white), no drop shadows", "reason": "keeps the paper-like calm", "evidence": "only shadow on the page is the search ring", "restraint": true },
+    { "trigger": "headlines must carry the page", "decision": "very large light serif, tight tracking, centered", "reason": "editorial authority for a professional-services buyer", "evidence": "h1 96px/400, h2 64px/400", "restraint": false },
+    { "trigger": "accent use", "decision": "violet only on a few lines, one highlighted card and the diagram core", "reason": "accent marks 'the answer'", "evidence": "violet < 5% of area", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none (no load animation captured)",
+    "scrollReveal": { "initial": { "opacity": 0, "y": 20 }, "transition": { "duration": 0.8, "ease": [0.22, 1, 0.36, 1] }, "once": true, "trigger": "top bottom-=50", "appliesTo": ["platform", "story", "build", "automate", "diagram", "stats (y 40, stagger 0.08)", "testimonials", "blog", "cta", "footer"] },
+    "hover": { "primaryButton": "text color → #9478fc, 200ms", "secondaryButton": "text color → #cbc1f1, 200ms", "navLink": "none", "card": "none" },
+    "sticky": ["nav (sticky top-0, no blur)"],
+    "loops": ["search caret blink 0.5s ease infinite", "typing 55ms per character once in view"],
+    "scrollDriven": ["hero bar rows ±0.03·scrollY", "story chips drift toward center with progress"],
+    "pointer": [], "smoothScroll": null, "clipReveals": [], "marquee": false
+  },
+  "sections": [
+    { "role": "demo drawer", "layout": "absolute panel above the page, 931px tall, translated up so only its announcement strip shows; Book demo slides it down; intro 480px + form card 600px side by side", "elements": ["serif 40px intro line", "16px paragraph", "13 fields", "beige submit", "Close button", "lilac announcement strip 40px"] },
+    { "role": "nav", "layout": "sticky 120px band, centered 800px ink pill 46px tall, 4px radius (original 740px, widened to fit EN/中文)", "elements": ["logo", "6 links (3 with chevron dropdowns)", "EN/中文 switch", "white Book demo 27px"] },
+    { "role": "overlay", "layout": "absolute 101vh black/70 at opacity 0, shown with the drawer" },
+    { "role": "hero", "layout": "centered column, pt 60 pb 160; h1 2 lines; 540px paragraph; two barcode rows 177px each" },
+    { "role": "content", "layout": "2-col grid: h2 left, eyebrow + paragraph right; 3.66:1 striped band with search pill" },
+    { "role": "story", "layout": "3083px track: heading stage 865, scattered docs 900, connectors 450/450/450/450, search stage 900, answer card stage 630" },
+    { "role": "features", "layout": "centered: connector, small line, connector, h2, paragraph, rail + 5 workflow cards" },
+    { "role": "showcase", "layout": "2-col: h2 + paragraph left, faded 2-col workflow card cluster right with one lilac card" },
+    { "role": "diagram", "layout": "centered h2 + 3-tier platform diagram with side captions" },
+    { "role": "stats", "layout": "serif 40px line + 5 stone stat cards" },
+    { "role": "logos", "layout": "caption + 7 text wordmarks" },
+    { "role": "testimonials", "layout": "dark coal; centered h2; 3 stacked 416px stone cards" },
+    { "role": "blog", "layout": "dark; h2 + View all; 3 cards (stone / lilac / white)" },
+    { "role": "cta", "layout": "dark; mono eyebrow, 96px serif line, black + beige buttons" },
+    { "role": "footer", "layout": "inset stone card 8px radius: wordmark left, 3 link columns right, legal row" }
+  ],
+  "responsive": { "nav": "links hidden below md; pill keeps logo, EN/中文 and a 'Menu' text button that opens a panel", "grids": "all collapse to one column; story stages stack in flow", "h1": "96px → 42px", "h2": "64px → 34px" },
+  "assets": [],
+  "substitutions": [
+    { "what": "font", "original": "Suisse Works", "replacement": "Fraunces" },
+    { "what": "font", "original": "Suisse Intl", "replacement": "Inter" },
+    { "what": "font", "original": "Suisse Intl Mono", "replacement": "JetBrains Mono" },
+    { "what": "barcode / document images", "replacement": "CSS lines and inline SVG" },
+    { "what": "client logos", "replacement": "fictional text wordmarks" },
+    { "what": "testimonial portraits", "replacement": "initial squares" },
+    { "what": "integration icons", "replacement": "lucide icons" }
+  ]
+}
