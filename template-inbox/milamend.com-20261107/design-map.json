@@ -1,0 +1,434 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Ovelle · Colour-Block Women's Wellness Drink Site",
+    "scope": "site",
+    "category": "医疗健康",
+    "tags": [
+      "Rounded colour blocks",
+      "Drawn product pouch",
+      "Ingredient pill marquee",
+      "Conic stat rings",
+      "Mono labels",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Women's daily drink-mix brand site built from rotating 40px-rounded colour panels.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#fffbea",
+      "lime": "#ecffc9",
+      "sprout": "#def7b0",
+      "leaf": "#a8e06c",
+      "forest": "#00403a",
+      "rust": "#be4300",
+      "rustHover": "#863d14",
+      "ocean": "#3e68a3",
+      "butter": "#fff4ca",
+      "promoText": "#003b17",
+      "forestHover": "#002b27"
+    },
+    "fonts": {
+      "sans": {
+        "original": "Hooj (custom geometric sans)",
+        "replacement": "Outfit 400/500",
+        "reason": "商业 / 自有字体;Outfit 同为圆润几何无衬线"
+      },
+      "mono": {
+        "original": "F37 Zagma Mono",
+        "replacement": "DM Mono 400/500",
+        "reason": "商业等宽"
+      },
+      "serif": {
+        "original": "ABC Arizona Mix (wordmark)",
+        "replacement": "Fraunces 500(只用于 wordmark、包装袋和徽章)",
+        "reason": "商业字体"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 500",
+        "body": "Noto Sans SC 400/500",
+        "reason": "气质表第 2 行:中性无衬线、医疗健康"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500&family=Noto+Sans+SC:wght@400;500&family=Outfit:wght@400;500&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "54px",
+        "weight": "500",
+        "lineHeight": "1.08",
+        "mobile": "28px"
+      },
+      "h2": {
+        "size": "54px",
+        "weight": "500",
+        "lineHeight": "1.08",
+        "mobile": "36px"
+      },
+      "h3": {
+        "size": "34px",
+        "weight": "500",
+        "lineHeight": "1.08"
+      },
+      "body": {
+        "size": "21px",
+        "weight": "500",
+        "lineHeight": "1.375",
+        "mobile": "18px"
+      },
+      "small": {
+        "size": "12px",
+        "weight": "500",
+        "family": "mono"
+      },
+      "button": {
+        "size": "16px mono (account icon button 18px)",
+        "weight": "500"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "984px (nav pill, community h2)",
+      "contentMeasure": "1200px via max(120px, (100% - 1200px)/2)",
+      "sectionPaddingY": "112px / 88px / 64px"
+    },
+    "radius": {
+      "panel": "40px (24px mobile)",
+      "card": "24px",
+      "statCard": "20px",
+      "button": "9999px",
+      "tile": "8px"
+    },
+    "shadow": {
+      "marqueePhoto": "0 8px 20px rgba(190,67,0,.2)"
+    },
+    "buttons": {
+      "primary": "h-14 / h-[52px] rounded-full bg-#be4300 px-5 DM Mono 16 white, hover bg #863d14 500ms",
+      "secondary": "h-7 rounded-full bg-#fff4ca border rust/20 px-3.5 mono 12, hover opacity .9 150ms"
+    }
+  },
+  "effects": [
+    {
+      "name": "essential-wash",
+      "usedIn": [
+        "essentials"
+      ]
+    },
+    {
+      "name": "peach-card",
+      "usedIn": [
+        "hormone card"
+      ]
+    },
+    {
+      "name": "lime-fade",
+      "usedIn": [
+        "trust"
+      ]
+    },
+    {
+      "name": "marquee-track + pill-dot",
+      "usedIn": [
+        "essentials"
+      ]
+    },
+    {
+      "name": "stat-ring / stat-hole / bar-fill (conic-gradient + @property --fill)",
+      "usedIn": [
+        "stats"
+      ]
+    },
+    {
+      "name": "nav pill glass bg-black/40 + blur 12px",
+      "usedIn": [
+        "header"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "每个区块都是一块大圆角色块(桌面 40px、手机 24px),底色逐段轮换:蓝 → 米白渐变 → 桃色 → 砖红 → 浅绿 → 米白 → 浅绿渐变 → 墨绿",
+      "evidence": [
+        "hero",
+        "hormone",
+        "why",
+        "stats",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "按钮、标签、导航都是全胶囊;主按钮只用砖红 #be4300,深色底上改用 white/7 玻璃胶囊",
+      "evidence": [
+        "nav",
+        "hero",
+        "hormone",
+        "cta"
+      ]
+    },
+    {
+      "rule": "标题只用 500 字重,54px / 行高 1.08;按钮与小标签一律等宽字",
+      "evidence": [
+        "all"
+      ]
+    },
+    {
+      "rule": "照片放在圆角卡或椭圆里,从不方角",
+      "evidence": [
+        "why",
+        "trust",
+        "community"
+      ]
+    },
+    {
+      "rule": "滚动揭示只做透明度 0→1,没有位移",
+      "evidence": [
+        "scroll-probe: from opacity 0, transform none"
+      ]
+    },
+    {
+      "rule": "唯一一处阴影是走马灯里的圆形图片的橙色柔影",
+      "evidence": [
+        "extract shadows: 1"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要区分十来个区块",
+      "decision": "用整块底色轮换而不是分隔线",
+      "reason": "像翻色卡一样有节奏",
+      "evidence": "8 种底色,没有 hr",
+      "restraint": false
+    },
+    {
+      "trigger": "卡片要有层次",
+      "decision": "靠底色和描边,不用阴影",
+      "reason": "色块本身已足够区分",
+      "evidence": "全站只有 1 处 box-shadow",
+      "restraint": true
+    },
+    {
+      "trigger": "强调动作",
+      "decision": "砖红只用于主按钮和标题,浅色区块不出现第二种按钮色",
+      "reason": "购买入口一眼可见",
+      "evidence": "主按钮 5 个全是 #be4300",
+      "restraint": true
+    },
+    {
+      "trigger": "进入视口",
+      "decision": "只淡入不位移",
+      "reason": "色块已经很满,动效保持安静",
+      "evidence": "reveals from opacity 0 / transform none",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "initial": {
+        "opacity": 0,
+        "y": 24
+      },
+      "animate": {
+        "opacity": 1,
+        "y": 0
+      },
+      "transition": {
+        "duration": 0.7,
+        "ease": "easeOut"
+      },
+      "stagger": 0.1,
+      "appliesTo": [
+        "nav",
+        "hero"
+      ]
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0
+      },
+      "transition": {
+        "duration": 0.8,
+        "ease": "easeOut"
+      },
+      "once": true,
+      "appliesTo": [
+        "essentials",
+        "hormone",
+        "why",
+        "stats",
+        "community",
+        "trust",
+        "cta",
+        "footer"
+      ]
+    },
+    "scrollLinked": {
+      "appliesTo": "hero pouch",
+      "y": "0 → 180px over scrollY 0–600",
+      "rotate": "4 → -6deg",
+      "note": "原站 GSAP ScrollTrigger scrub 0.3 让包装袋随滚动移动"
+    },
+    "hover": {
+      "primaryButton": "bg #be4300 → #863d14, 500ms",
+      "secondaryButton": "opacity .9, 150ms",
+      "navLink": "color → #ecffc9, 300ms",
+      "glassButtons": "bg white/7 → white/20, 300ms",
+      "arrows": "bg → rust, text → white"
+    },
+    "loops": [
+      "marquee 50s linear infinite",
+      "pill-pulse 3s ease-in-out infinite"
+    ],
+    "sticky": [
+      "header"
+    ],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": []
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "name": "Promo bar + sticky header pill"
+    },
+    {
+      "role": "hero",
+      "name": "Blue hero: h1, paragraph, Shop now, drawn pouch (scroll-linked), round portrait"
+    },
+    {
+      "role": "grid",
+      "name": "Essentials: h2 + paragraph, ingredient pill marquee (22 pills, 4 round photos)"
+    },
+    {
+      "role": "other",
+      "name": "Peach hormone card: heading, rating row, button, pouch"
+    },
+    {
+      "role": "grid",
+      "name": "Rust why block: 3 photo cards that flip to a forest-green detail face"
+    },
+    {
+      "role": "stats",
+      "name": "Lime stats: 3 sprout cards with conic pie / bars / donut"
+    },
+    {
+      "role": "other",
+      "name": "Community heading (h2 alone)"
+    },
+    {
+      "role": "other",
+      "name": "Community slide row: 5 slides, active centred, arrows + name"
+    },
+    {
+      "role": "content",
+      "name": "Trust: forest dietitian card + outlined testing card"
+    },
+    {
+      "role": "cta",
+      "name": "Photo CTA panel 3:1"
+    },
+    {
+      "role": "footer",
+      "name": "Forest footer: mark, tiles, socials / link grid, disclaimer, newsletter, bottom bar"
+    }
+  ],
+  "responsive": {
+    "nav": "390: wordmark + EN/中文 + cart + Menu button (panel)",
+    "grids": "why cards stack; stat cards scroll horizontally; footer link grid 2 columns",
+    "h1": "54px → 28px",
+    "h2": "54px → 36px"
+  },
+  "assets": [
+    {
+      "slot": "hero portrait bubble",
+      "src": "https://picsum.photos/id/1027/400/280",
+      "credit": "Lorem Picsum / Unsplash"
+    },
+    {
+      "slot": "marquee photos",
+      "src": [
+        "https://picsum.photos/id/102/320/240",
+        "https://picsum.photos/id/429/320/240"
+      ]
+    },
+    {
+      "slot": "why cards",
+      "src": [
+        "https://picsum.photos/id/225/800/1200",
+        "https://picsum.photos/id/64/800/1200",
+        "https://picsum.photos/id/326/800/1200"
+      ]
+    },
+    {
+      "slot": "community slides",
+      "src": [
+        "https://picsum.photos/id/65/844/1124",
+        "https://picsum.photos/id/1005/560/372",
+        "https://picsum.photos/id/399/844/1124",
+        "https://picsum.photos/id/777/844/1124",
+        "https://picsum.photos/id/996/844/1124"
+      ]
+    },
+    {
+      "slot": "trust ovals",
+      "src": [
+        "https://picsum.photos/id/832/750/520",
+        "https://picsum.photos/id/1060/750/520"
+      ]
+    },
+    {
+      "slot": "cta",
+      "src": "https://picsum.photos/id/778/1920/640"
+    },
+    {
+      "slot": "footer tiles",
+      "src": [
+        "https://picsum.photos/id/429/172/172",
+        "https://picsum.photos/id/225/172/172",
+        "https://picsum.photos/id/360/172/172"
+      ]
+    },
+    {
+      "slot": "product pouch",
+      "src": "inline SVG (drawn)"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Hooj",
+      "replacement": "Outfit"
+    },
+    {
+      "what": "font",
+      "original": "F37 Zagma Mono",
+      "replacement": "DM Mono"
+    },
+    {
+      "what": "font",
+      "original": "ABC Arizona Mix",
+      "replacement": "Fraunces"
+    },
+    {
+      "what": "8 videos (hero bubble, UGC carousel, expert clip, CTA background)",
+      "replacement": "Lorem Picsum still photos; video controls dropped"
+    },
+    {
+      "what": "product packaging photos",
+      "replacement": "inline SVG pouch with radial-gradient discs"
+    },
+    {
+      "what": "3D-looking stat visuals",
+      "replacement": "CSS conic-gradient pie / donut + bars, animated with @property"
+    },
+    {
+      "what": "certification badge photo",
+      "replacement": "glass chip 'Third-party tested'"
+    }
+  ]
+}

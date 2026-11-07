@@ -1588,5 +1588,38 @@
       "倾斜白条按钮和歪斜输入框用 clip-path + rotate"
     ],
     "notes": "按序号 100(51/51),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://www.milamend.com/",
+    "domain": "milamend.com",
+    "dir": "template-inbox/milamend.com-20261107",
+    "scope": "site",
+    "category": "医疗健康",
+    "title": "Ovelle · Colour-Block Women’s Wellness Drink Site",
+    "titleZh": "Ovelle · 大圆角色块女性营养冲饮官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 17,
+        "D": 17,
+        "E": 14
+      },
+      "note": "蓝 / 米 / 橙圆角色块 + 大圆角卡 + 数据圆环;照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Hooj → Outfit;F37 Zagma Mono → DM Mono;字标 → Fraunces;中文 Noto Sans SC",
+      "8 段视频 → Picsum 静态照片;产品袋 → 自绘 SVG;3D 数据图 → CSS conic-gradient 圆环",
+      "GSAP 跨区块包装袋 → 首屏随滚动位移"
+    ],
+    "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过"
   }
 ]
