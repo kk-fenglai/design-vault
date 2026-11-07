@@ -1828,5 +1828,39 @@
       "logo 自绘;同心光晕 CSS"
     ],
     "notes": "按序号 100(75/75),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F5",
+    "source": "minimal.gallery",
+    "url": "https://itprenewables.com/",
+    "domain": "itprenewables.com",
+    "dir": "template-inbox/itprenewables.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Ventmere · Gear-Tile Renewable Energy Consultancy",
+    "titleZh": "Ventmere · 彩色齿轮拼块可再生能源咨询官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "彩色齿轮拼块首屏 + 黄色条 + 橙色侧栏项目列表;能源咨询,拼块 CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "taurusGrotesk → Inter;中文 Noto Sans SC",
+      "齿轮拼块 → 自绘 6 色 SVG,mix-blend multiply,固定 13×5 排列,加弹入 + 悬停旋转",
+      "项目照片 → Picsum;logo 自绘",
+      "筛选弹窗 → 行内可用筛选胶囊"
+    ],
+    "notes": "按序号 100(72/72),i18n 全过"
   }
 ]

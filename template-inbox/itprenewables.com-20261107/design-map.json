@@ -1,0 +1,57 @@
+{
+  "scope": "site",
+  "category": "其他",
+  "brand": "Ventmere (fictional renewable energy consultancy)",
+  "tokens": {
+    "colors": { "background": "#f3f4f1", "text": "#000000", "inverse": "#ffffff", "sun": "#f2cd26", "ember": "#f97101", "rule": "#000000" },
+    "tileColors": { "pink": "#f33f6f", "yellow": "#f2cd26", "green": "#25a333", "blue": "#00bae5", "orange": "#f97101", "deepGreen": "#157a2e" },
+    "fonts": {
+      "en": { "original": "taurusGrotesk (commercial grotesk)", "replacement": "Inter 300 / 400 / 500", "reason": "商业字体;中性 grotesk 按映射表换 Inter" },
+      "zh": { "heading": "Noto Sans SC 300 / 500", "body": "Noto Sans SC 300 / 400", "reason": "中性无衬线、咨询 / 科技气质行" }
+    },
+    "type": {
+      "h1": { "size": "42px", "weight": 500, "lineHeight": "1", "letterSpacing": "-0.02em", "mobile": "30px" },
+      "h2": { "size": "42px", "weight": 300, "lineHeight": "1.05", "letterSpacing": "-0.02em", "mobile": "28px" },
+      "pageTitle": { "size": "66px", "weight": 300, "lineHeight": "1.09" },
+      "body": { "size": "18px", "weight": 300, "lineHeight": "1.33", "letterSpacing": "-0.02em", "mobile": "16px / 400" },
+      "sideLink": { "size": "30px", "weight": 300 },
+      "footerLink": { "size": "23px", "weight": 300 },
+      "button": { "size": "14px", "weight": 300 },
+      "meta": { "size": "11px", "weight": 400, "transform": "uppercase", "letterSpacing": "0.02em" }
+    },
+    "layout": { "gutter": "16px", "contentPadding": "32px", "sidebar": "25vw open / 58px collapsed", "rowHeight": "360px (540px on hover)", "grid": "12 columns, 28.8px gap" },
+    "radii": { "default": "0", "pills": "9999px" },
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "sections": [
+    { "role": "topbar", "layout": "logo left, tagline + EN/中文 right; 60px; not sticky; mobile adds Menu text button" },
+    { "role": "hero", "layout": "13x5 grid of gear tiles (mobile 4x6), tiles 120% of cell with mix-blend multiply, bottom aligned in a min(824px, 100vh-76px) area; full bleed", "motion": "tiles assemble bottom-up (0.5s, stagger 0.08s/row 0.03s/col); hover quarter turn 0.7s" },
+    { "role": "intro", "layout": "yellow band, two blocks pushed to the edges (max 608px each), h2 42/300 + paragraph 18/300 + outline button", "motion": "none" },
+    { "role": "projects", "layout": "sticky orange sidebar (logo, 4 large links, collapse chevron, 3 small links) + list column: 66px title, sticky 47px filter bar, 5 rows (h1 + h2 + tag pills + 16:9 image clipped by 360px row)", "motion": "row expands to 540px on hover revealing paragraph + Read more / Share; image opacity 0→1 0.5s on view; sidebar width transition 0.5s" },
+    { "role": "footer", "layout": "black; 343px left column (logo, copyright) + right column (4 equal links + back-to-top, search input with bottom rule, acknowledgement in 11px caps); mobile adds white gear row" }
+  ],
+  "patterns": [
+    "Everything is square-cornered; only pills (tags, filters, back-to-top) are fully round",
+    "Separation comes from 1px black rules (sidebar links, rows, filter bar, buttons), never from shadows",
+    "Headings are 300 weight with -0.02em tracking; only project titles go to 500",
+    "Flat colour fields stack: paper #f3f4f1, yellow band, orange sidebar, black footer",
+    "Buttons are 1px black outline rectangles that fill black on hover in 0.1s",
+    "Meta text (tags, filters, copyright) is 11px uppercase with 0.02em tracking",
+    "The colourful palette lives only in the gear wall; the rest of the site is black on paper"
+  ],
+  "principles": [
+    { "trigger": "首屏要有记忆点", "decision": "整面彩色齿轮拼块,不用照片也不用标题", "reason": "图形本身就是品牌", "evidence": "首屏 0 个标题、0 张图片,只有 65 个 SVG 拼块", "restraint": false },
+    { "trigger": "区块需要分隔", "decision": "1px 黑线 + 平涂色块", "reason": "保持印刷品般的平面感", "evidence": "全站 0 处 box-shadow、0 处渐变", "restraint": true },
+    { "trigger": "项目列表信息量大", "decision": "默认只露标题、标签和图片顶部,悬停才展开简介", "reason": "列表像目录一样扫读", "evidence": "行高 360px,悬停 +180px", "restraint": true },
+    { "trigger": "动效", "decision": "只有图片淡入和行展开,没有位移入场、视差、平滑滚动", "reason": "咨询公司的克制", "evidence": "scroll-probe 只有 opacity 0→1、0.5s 两组;交互探针无视差库", "restraint": true }
+  ],
+  "assets": [
+    { "slot": "project-1", "url": "https://picsum.photos/id/16/1600/900", "credit": "Paul Jarvis / Unsplash" },
+    { "slot": "project-2", "url": "https://picsum.photos/id/28/1600/900", "credit": "Jerry Adney / Unsplash" },
+    { "slot": "project-3", "url": "https://picsum.photos/id/54/1600/900", "credit": "Nicholas Swanson / Unsplash" },
+    { "slot": "project-4", "url": "https://picsum.photos/id/46/1600/900", "credit": "Jeffrey Kam / Unsplash" },
+    { "slot": "project-5", "url": "https://picsum.photos/id/10/1600/900", "credit": "Paul Jarvis / Unsplash" },
+    { "slot": "gear tiles, logo", "url": "inline SVG (drawn)", "credit": "-" }
+  ]
+}
