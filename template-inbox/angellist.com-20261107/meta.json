@@ -1,0 +1,12 @@
+{
+  "title": "Cairnfield · Ink-Green Annual Review Long Page",
+  "titleZh": "Cairnfield · 墨绿底年度回顾长页",
+  "scope": "site",
+  "category": "金融科技",
+  "tags": ["Deep ink green", "Salmon display type", "Dot-grid texture", "Odometer counters", "Outlined cards", "Bilingual EN/ZH"],
+  "tagsZh": ["深墨绿底", "鲑鱼橙超大标题", "点阵纹理", "翻牌计数动效", "描边卡片", "中英双语"],
+  "description": "Year-in-review long page for an investment platform: a giant salmon title on dotted ink green, an isometric line-art card, three counting number cards, rotating quotes, a 212 odometer with a hover-fill release list, summit talks, partners and careers cards, suite cards and an oversized sign-off. Each part swaps the single accent colour (salmon, lavender, pale lime).",
+  "descriptionZh": "投资平台的年度回顾长页：点阵墨绿底上的鲑鱼橙超大标题，等轴测线稿卡片，三张会计数的数据卡，轮播引言，212 滚轮数字配悬停填色的发布清单，峰会议程，合作伙伴与招聘卡片，产品卡片和超大落款。每个部分只换一种强调色（鲑鱼橙、薰衣草紫、淡柠檬黄）。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

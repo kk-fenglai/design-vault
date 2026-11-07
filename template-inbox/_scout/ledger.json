@@ -1520,5 +1520,39 @@
       "滚动故事 → 文档芯片随滚动向中心漂移"
     ],
     "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过,无照片"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "dark.design",
+    "url": "https://www.angellist.com/2023",
+    "domain": "angellist.com",
+    "dir": "template-inbox/angellist.com-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Cairnfield · Ink-Green Annual Review Long Page",
+    "titleZh": "Cairnfield · 墨绿底年度回顾长页",
+    "taste": {
+      "total": 82,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 14
+      },
+      "note": "深绿底 + 鲑鱼橙大字 + 等轴测插画 + 数据卡;年度回顾式金融站,插画要自绘"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "品牌 grotesk → Inter;mono → JetBrains Mono;中文 Noto Sans SC",
+      "等轴测插画 → 自绘线框立方体 / 拱 / 柱 SVG;点阵纹理 → CSS radial-gradient",
+      "JS 翻牌数字 → CSS @property 计数 + 数字滚条",
+      "整页随滚动换强调色 → 每段固定强调色,导航跟随"
+    ],
+    "notes": "按序号 100(77/77),无 WARN,i18n 全过,tsc --strict 通过"
   }
 ]
