@@ -5394,6 +5394,7 @@
     "via": "https://www.dark.design/site/railway-1786786455266",
     "domain": "railway.com",
     "industries": [
+      "SaaS",
       "其他"
     ],
     "ok": true,
@@ -5429,7 +5430,18 @@
         "B": 11
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 15,
+        "D": 16,
+        "E": 12
+      },
+      "note": "深紫插画风云 + 产品截图;SaaS 常规"
+    }
   },
   {
     "url": "https://pryzm.design/",
@@ -10025,6 +10037,17 @@
         "A": 10,
         "B": 9
       }
+    },
+    "taste": {
+      "total": 60,
+      "scores": {
+        "A": 14,
+        "B": 10,
+        "C": 13,
+        "D": 13,
+        "E": 10
+      },
+      "note": "单屏釉色网格"
     }
   },
   {
@@ -11466,6 +11489,7 @@
     "via": "https://httpster.net/website/campaign-monitor-2016/",
     "domain": "campaignmonitor.com",
     "industries": [
+      "其他",
       "教育"
     ],
     "ok": true,
@@ -11501,7 +11525,18 @@
         "B": 11
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 19,
+        "D": 17,
+        "E": 17
+      },
+      "note": "2016 年报长页:纯蓝 / 绿 / 紫色块 + 巨型章节数字 + 白色线条图标 + 大数据数字;纯 CSS / SVG"
+    }
   },
   {
     "url": "https://www.sucrerestaurant.com/",
@@ -11879,6 +11914,7 @@
     "via": "https://httpster.net/website/bloomers/",
     "domain": "bloomers.com.br",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -11914,7 +11950,18 @@
         "B": 5
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 65,
+      "scores": {
+        "A": 14,
+        "B": 11,
+        "C": 14,
+        "D": 14,
+        "E": 12
+      },
+      "note": "粉底衬线;常规"
+    }
   },
   {
     "url": "https://margotleveque.com/",
@@ -20822,6 +20869,7 @@
     ],
     "domain": "cantor8.io",
     "industries": [
+      "Web3",
       "其他"
     ],
     "ok": true,
@@ -20856,6 +20904,17 @@
         "A": 14,
         "B": 5
       }
+    },
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 15
+      },
+      "note": "钴蓝满版 + 白色放射线球 + 线路图纹理 + 黑色产品区;Web3 基础设施"
     }
   },
   {

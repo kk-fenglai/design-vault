@@ -1,0 +1,69 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": { "title": "Farlight · Navy Serif Freedom-Date Planner Landing Page", "scope": "site", "category": "金融科技", "tags": ["Navy", "Serif italic accents", "Grid background", "Live calculator", "SVG chart", "Bilingual EN/ZH"], "description": "Landing page for a fictional financial-independence date planner.", "language": "en" },
+  "tokens": {
+    "colors": { "navy": "#0d1b2e", "ink": "#12172f", "indigo": "#1e264c", "slate": "#3f476a", "mist": "#6b7394", "haze": "#9aa0ba", "paper": "#f4f6f8", "panel": "#f6f7fa", "line": "#e4e6ef", "band": "#2b3467", "positive": "#0e9f5e", "lavender": "#a9b0e6", "cardGradients": ["145deg #28335f→#1a2347", "145deg #1f4556→#182844", "145deg #34325f→#211f46", "125deg #2e3a75→#1d254d→#182044", "145deg #1e4a45→#17303a"] },
+    "fonts": {
+      "serif": { "original": "Playfair Display", "replacement": "Playfair Display", "weights": "400 roman + italic" },
+      "sans": { "original": "Inter", "replacement": "Inter", "weights": "300/400/500/600/700" },
+      "mono": { "original": "ui-monospace", "replacement": "JetBrains Mono 400", "reason": "tiny progress captions" },
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 300/400/600", "reason": "英文标题是编辑感衬线 Playfair、正文是无衬线 Inter → 按表取 Noto Serif SC 标题 + Noto Sans SC 正文;英文 400 不需要加粗" }
+    },
+    "type": {
+      "h1": { "size": "96px (52px mobile)", "weight": "400", "lineHeight": "1.02", "letterSpacing": "-0.005em" },
+      "h2": { "size": "48px (36px mobile); features 64px; closing 80px", "weight": "400", "lineHeight": "1.1" },
+      "h3": { "size": "30px; feature cards 39px; band 34px", "weight": "400", "letterSpacing": "-0.035em" },
+      "body": { "size": "16px", "weight": "300", "lineHeight": "1.7" },
+      "small": { "size": "8px mini-UI captions / 12px notes" },
+      "button": { "size": "13px nav / 16px large", "weight": "600 / 500" }
+    },
+    "layout": { "sidePadding": "56px (20px mobile)", "sectionPaddingY": "120px (hero pt 140, closing 140)", "calculatorColumns": "424px | 1fr, gap 56px", "faqMaxWidth": "1180px" },
+    "radius": { "card": "16px", "panel": "10px", "button": "4px" },
+    "shadow": { "lightPanel": "0 22px 50px rgba(3,8,29,0.24)" },
+    "buttons": { "navCta": "h-9 px-[22px] rounded-[4px] bg-white 13px/600", "large": "h-[52px] px-9 rounded-[4px] bg-white|bg-navy 16px", "hover": "opacity 0.85, 200ms" }
+  },
+  "effects": [
+    { "name": "hero-grid", "css": "80px grid of 1px rgba(255,255,255,.03) lines", "usedIn": ["hero"] },
+    { "name": "hero-glow", "css": "radial-gradient circle 560px at 88% 14%, white 4% → 0 at 65%", "usedIn": ["hero"] },
+    { "name": "cta-rings", "css": "repeating radial ellipse rings rgba(0,0,0,.12) every 66px, masked", "usedIn": ["closing cta"] },
+    { "name": "fi-range", "css": "4px track with navy fill to --p, 18px navy thumb with paper ring", "usedIn": ["calculator"] }
+  ],
+  "patterns": [
+    { "rule": "深浅交替:navy 首屏 → paper 方法 → paper 计算器 → ink 功能 → paper FAQ → navy 收尾", "evidence": ["all sections"] },
+    { "rule": "每个区块标题前有 eyebrow:28px 细线 + 11px 大写 0.18em 字距", "evidence": ["hero", "method", "calculator", "features", "faq"] },
+    { "rule": "标题全部 Playfair 400,强调词用同字体斜体 + 浅一档颜色", "evidence": ["hero", "method", "calculator", "features"] },
+    { "rule": "深色卡片:145° 两色渐变 + 1px white/10–12 描边 + 16px 圆角,无阴影", "evidence": ["method", "features"] },
+    { "rule": "产品界面全部用 HTML 画:深卡里是描边小面板,功能卡里是带阴影的浅色面板", "evidence": ["method", "features"] },
+    { "rule": "按钮只有 4px 圆角矩形一种形态,悬停只降不透明度", "evidence": ["nav", "hero", "calculator", "features", "closing"] }
+  ],
+  "principles": [
+    { "trigger": "需要强调关键词", "decision": "同字体斜体 + 浅色", "reason": "保持衬线编辑感,不靠粗体或彩色", "evidence": "首屏、方法、计算器、功能区标题", "restraint": true },
+    { "trigger": "首屏需要视觉", "decision": "只用细网格 + 一团极淡光晕,不放产品图", "reason": "让 96px 标题成为唯一焦点", "evidence": "首屏无图片", "restraint": true },
+    { "trigger": "页面需要动效", "decision": "只有首屏加载 fadeUp", "reason": "金融工具强调可信,不做花哨揭示", "evidence": "scroll-probe 0 组揭示", "restraint": true },
+    { "trigger": "绿色出现位置", "decision": "只用于正向数字和自由日期徽章", "reason": "让结果成为唯一的彩色信号", "evidence": "计算器徽章、净资产涨幅", "restraint": true }
+  ],
+  "motion": {
+    "enter": { "initial": { "opacity": 0, "y": 20 }, "animate": { "opacity": 1, "y": 0 }, "durations": [0.8, 0.9, 0.9, 0.8, 0.8], "delays": [0, 0.1, 0.2, 0.3, 0.4], "ease": "ease", "appliesTo": ["hero"] },
+    "scrollReveal": "none",
+    "hover": { "primaryButton": "opacity → 0.85, 200ms", "navLink": "color white/55 → white, 200ms", "card": "none" },
+    "sticky": ["nav (fixed, rgba(13,27,46,.92) + blur 12px)"],
+    "pointer": [], "smoothScroll": null, "clipReveals": [], "marquee": false, "parallax": false
+  },
+  "sections": [
+    { "role": "nav", "layout": "logo | 3 centered links | sign in + EN/中文 + CTA; mobile menu button" },
+    { "role": "hero", "layout": "single column left, max-w 900, min-h screen, grid + glow layers", "elements": ["eyebrow", "h1 with italic tail", "p", "button", "2 note lines"] },
+    { "role": "features", "name": "Method", "layout": "header + 3 gradient cards with mini screens" },
+    { "role": "content", "name": "Calculator", "layout": "424px inputs (5 sliders) | stat strip + progress + SVG chart + button" },
+    { "role": "features", "name": "Features", "layout": "header + 2×2 gradient cards with light panels + CTA band + disclaimer" },
+    { "role": "faq", "layout": "368px heading | 5 details" },
+    { "role": "cta", "layout": "centered 80px serif heading + button + notes, concentric rings" },
+    { "role": "footer", "layout": "logo | copyright | 5 links + LinkedIn" }
+  ],
+  "responsive": { "nav": "below md: links/sign-in/CTA hide, menu button + language switch stay", "grids": "all collapse to 1 column; stat strip below sm", "h1": "96px → 52px", "h2": "48px → 36px" },
+  "assets": [],
+  "substitutions": [
+    { "what": "产品截图(输入面板、折线图、进度条卡)", "replacement": "HTML/CSS 仿制界面 + 内联 SVG 曲线,数字虚构" },
+    { "what": "logo", "replacement": "自画圆环 + 四角星 SVG" },
+    { "what": "等宽小字", "original": "ui-monospace", "replacement": "JetBrains Mono" }
+  ]
+}

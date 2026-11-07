@@ -1795,5 +1795,38 @@
       "荧光笔高亮 CSS 擦入"
     ],
     "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F5",
+    "source": "minimal.gallery",
+    "url": "https://findyourbeacon.app/",
+    "domain": "findyourbeacon.app",
+    "dir": "template-inbox/findyourbeacon.app-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Farlight · Navy Serif Freedom-Date Planner Landing Page",
+    "titleZh": "Farlight · 海军蓝衬线风财务自由日期规划落地页",
+    "taste": {
+      "total": 82,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 17,
+        "E": 16
+      },
+      "note": "海军蓝 + 衬线斜体标题 + 仿制图表卡 + 浅底交替;金融独立计算器,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Playfair Display / Inter 同名;JetBrains Mono;中文 Noto Serif SC / Noto Sans SC",
+      "产品截图 → HTML/CSS 仿制界面 + SVG 曲线;计算器自写复利推算,滑块实时重算",
+      "logo 自绘;同心光晕 CSS"
+    ],
+    "notes": "按序号 100(75/75),i18n 全过"
   }
 ]
