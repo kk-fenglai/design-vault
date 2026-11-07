@@ -20958,6 +20958,7 @@
     ],
     "domain": "findyourbeacon.app",
     "industries": [
+      "金融科技",
       "SaaS"
     ],
     "ok": true,
@@ -20993,7 +20994,18 @@
         "B": 8
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 82,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 17,
+        "E": 16
+      },
+      "note": "海军蓝 + 衬线斜体标题 + 仿制图表卡 + 浅底交替;金融独立计算器,CSS 可画"
+    }
   },
   {
     "url": "https://index-georgia.com/",
@@ -32754,7 +32766,18 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/tusaro.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/tusaro.studio.jpg",
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 15,
+        "B": 13,
+        "C": 15,
+        "D": 15,
+        "E": 12
+      },
+      "note": "白底巨型字标 + 作品照片;常规"
+    }
   },
   {
     "url": "https://otonove.studiokhi.com/",
@@ -34386,7 +34409,18 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/itprenewables.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/itprenewables.com.jpg",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "彩色齿轮拼块首屏 + 黄色条 + 橙色侧栏项目列表;能源咨询,拼块 CSS 可画"
+    }
   },
   {
     "url": "https://www.new-gen.ai/",
@@ -42834,6 +42868,7 @@
     "via": "https://www.dark.design/site/sageeast",
     "domain": "sageeast.com",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -42870,7 +42905,18 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/sageeast.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/sageeast.com.jpg",
+    "taste": {
+      "total": 64,
+      "scores": {
+        "A": 15,
+        "B": 12,
+        "C": 13,
+        "D": 14,
+        "E": 10
+      },
+      "note": "黑底 + 视频;视频依赖"
+    }
   },
   {
     "url": "https://integrated-reasoning.com/",
