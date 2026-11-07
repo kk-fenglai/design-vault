@@ -1898,5 +1898,40 @@
       "白色线条图标自绘 SVG"
     ],
     "notes": "--map 100(55/55),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F7",
+    "source": "minimal.gallery",
+    "url": "https://www.greenlock.io",
+    "domain": "greenlock.io",
+    "dir": "template-inbox/greenlock.io-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Plumbline · Lilac Fan Serif Wealth Oversight Site",
+    "titleZh": "Plumbline · 淡紫扇叶衬线风财富监督官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 15
+      },
+      "note": "淡紫 + 深绿扇形几何首屏 + 衬线标题 + 浅灰卡 + 产品列表;财富管理,几何 CSS 可画"
+    },
+    "score": 99,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "#12 角色 other→footer:原站页脚是 <section>,模板用语义 <footer>"
+    ],
+    "substitutions": [
+      "Reckless Neue → Newsreader;Manrope 同名;中文 Noto Serif SC / Noto Sans SC",
+      "扇形位图 → 自绘 9 片 SVG 扇叶,依次展开 + 摆动",
+      "几何体 / 图标 / 月桂徽章自绘;银行 logo → 虚构字标走马灯;视频去掉"
+    ],
+    "notes": "按序号 99(70/71),i18n 全过"
   }
 ]
