@@ -4504,6 +4504,17 @@
         "A": 10,
         "B": 5
       }
+    },
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 13
+      },
+      "note": "米白 + 橄榄绿线描植物架 + 巨型字标 + 插画卡;教育(植物指南);插画要自绘"
     }
   },
   {
@@ -5738,6 +5749,17 @@
         "A": 4,
         "B": 11
       }
+    },
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 16,
+        "B": 12,
+        "C": 16,
+        "D": 16,
+        "E": 12
+      },
+      "note": "橄榄绿 / 米白 / 淡紫色块 + 衬线 + 花艺照片;照片依赖"
     }
   },
   {
@@ -13729,6 +13751,7 @@
     "via": "https://httpster.net/website/sticky-glass/",
     "domain": "stickyglass.com",
     "industries": [
+      "电商",
       "其他"
     ],
     "ok": true,
@@ -13763,6 +13786,17 @@
         "A": 10,
         "B": 5
       }
+    },
+    "taste": {
+      "total": 75,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 16,
+        "D": 15,
+        "E": 13
+      },
+      "note": "白底 + 黑色 funky 字标 + 黄色色块 + 玻璃器皿照片;照片依赖"
     }
   },
   {
@@ -30371,6 +30405,7 @@
     ],
     "domain": "murmure.me",
     "industries": [
+      "作品集",
       "其他"
     ],
     "ok": true,
@@ -30407,7 +30442,18 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/murmure.me.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/murmure.me.jpg",
+    "taste": {
+      "total": 70,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 15,
+        "D": 14,
+        "E": 11
+      },
+      "note": "黑底巨型字标 + 作品墙;21 个视频"
+    }
   },
   {
     "url": "https://www.jonite.com/",
