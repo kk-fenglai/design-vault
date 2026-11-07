@@ -1725,5 +1725,42 @@
       "法语文案 / 赛事 / 价格全部虚构重写"
     ],
     "notes": "按序号 100(101/101),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F4",
+    "source": "minimal.gallery",
+    "url": "https://www.clicktherapeutics.com",
+    "domain": "clicktherapeutics.com",
+    "dir": "template-inbox/clicktherapeutics.com-20261107",
+    "scope": "site",
+    "category": "医疗健康",
+    "title": "Lumenroot · Moire-Line Digital Therapeutics Site",
+    "titleZh": "Lumenroot · 青绿莫尔线条数字疗法官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 13
+      },
+      "note": "白底 + 青绿莫尔条纹同心圆 + 粗 grotesk + 浅蓝色块卡;数字医疗,CSS 可画"
+    },
+    "score": 97.6,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 other→hero:原站首屏区块只有 canvas 层,h1 不在里面;模板首屏带 h1,不为凑分移出",
+      "#8 角色 other→faq:模板手风琴带 aria-expanded(无障碍),脚本判成 faq;原站没有,不删"
+    ],
+    "substitutions": [
+      "Suisse Intl → Inter Tight;中文 Noto Sans SC",
+      "canvas 莫尔动画 → 自绘 SVG 径向辐条 + 同心圆",
+      "手机截图 → HTML/CSS 界面;logo 墙 → 虚构字标;配图 → CSS 线条色块",
+      "品牌 Lumenroot,不写疗效承诺"
+    ],
+    "notes": "97.6,两条 WARN 都是语义标记差异(色板 / 字号 / 区块数无 WARN),等用户定例外"
   }
 ]
