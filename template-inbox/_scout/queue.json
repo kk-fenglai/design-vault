@@ -21698,7 +21698,18 @@
         "B": 5
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 15,
+        "E": 15
+      },
+      "note": "荧光黄 + 荧光笔高亮词 + 毛刺字形 + 散落拍立得;公益实验,照片可换"
+    }
   },
   {
     "url": "https://obys.agency/",
@@ -24778,7 +24789,18 @@
         "B": 9
       }
     },
-    "sectionScreened": true
+    "sectionScreened": true,
+    "taste": {
+      "total": 72,
+      "scores": {
+        "A": 15,
+        "B": 14,
+        "C": 15,
+        "D": 15,
+        "E": 13
+      },
+      "note": "黑底波浪线 + 蓝块;常规 AI"
+    }
   },
   {
     "url": "https://www.letta.com",
@@ -32146,6 +32168,7 @@
     ],
     "domain": "clicktherapeutics.com",
     "industries": [
+      "医疗健康",
       "其他"
     ],
     "ok": true,
@@ -32181,7 +32204,18 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/clicktherapeutics.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/clicktherapeutics.com.jpg",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 13
+      },
+      "note": "白底 + 青绿莫尔条纹同心圆 + 粗 grotesk + 浅蓝色块卡;数字医疗,CSS 可画"
+    }
   },
   {
     "url": "https://www.ntgent.be/en",
