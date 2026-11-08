@@ -1,0 +1,84 @@
+{
+  "source": { "url": "see README source line", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 0 },
+  "meta": {
+    "title": "Midrange · Grain Wordmark VU-Meter Hero",
+    "scope": "section",
+    "category": "Hero 首屏",
+    "tags": ["Dark", "Yellow accent", "Extended wordmark", "Film grain", "VU meter", "Bilingual EN/ZH"],
+    "description": "Near-black one-screen hero for a sound studio: full-width grainy yellow wordmark, four mono city names, rotating gear logo with six yellow pill links, a white one-line tagline and an animated 8-column VU meter.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": { "background": "#19181a", "text": "#f5f4f0", "accent": "#f0e226", "pillText": "#000000", "pillHover": "#272727" },
+    "fonts": {
+      "display": { "original": "custom extended black wordmark (image)", "replacement": "Archivo wdth 125 / wght 900, stretched with scaleX to the container width", "reason": "原站字标是图片;Archivo 带 wdth 轴,是 Google Fonts 里最宽的黑体之一" },
+      "sans": { "original": "Apercu Pro", "replacement": "DM Sans 400", "reason": "商业字体;同为几何无衬线" },
+      "mono": { "original": "Apercu Mono Pro", "replacement": "JetBrains Mono 400", "reason": "商业字体;映射表等宽首选" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "粗体展示 / 海报气质 → 表中第三行;字标是品牌名保持英文,中文只出现在标语、城市名和胶囊里,字重跟英文 400" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap"
+    },
+    "type": {
+      "h1": { "size": "60px", "weight": "400", "lineHeight": "1.2", "family": "DM Sans", "tw": "text-[60px] leading-[1.2] font-normal max-md:text-[46.8px] max-md:leading-[0.9]" },
+      "wordmark": { "size": "12.6vw", "weight": "900", "lineHeight": "0.8", "family": "Archivo wdth 125", "note": "cap height ≈ 125px at 1440" },
+      "button": { "size": "12.5px", "weight": "400", "lineHeight": "16.25px", "family": "JetBrains Mono", "tw": "text-[12.5px] leading-[16.25px] uppercase" },
+      "small": { "size": "12.5px", "weight": "400", "family": "JetBrains Mono", "usedFor": "city names" }
+    },
+    "layout": { "containerMaxWidth": "1402px (full width minus 19.2px padding)", "paddingX": "19.2px", "paddingY": "19.2px", "height": "100vh" },
+    "radius": { "button": "9999px" },
+    "shadow": null,
+    "buttons": {
+      "primary": { "tw": "h-8 rounded-full bg-[#f0e226] px-[13px] text-[12.5px] uppercase text-black transition-colors duration-200 hover:bg-[#272727] hover:text-[#f0e226]" }
+    }
+  },
+  "effects": [
+    { "name": "grain", "css": "feTurbulence fractalNoise SVG data-URI overlay; black speckles multiplied over yellow (heavy on meter bars, light on wordmark) and faint white speckles over the whole background", "usedIn": ["hero"] }
+  ],
+  "patterns": [
+    { "rule": "只有一种强调色 #f0e226:字标、Logo、胶囊、均衡器横条;其余只有近黑 #19181a 和米白 #f5f4f0", "evidence": ["字标", "胶囊", "均衡器"] },
+    { "rule": "所有可点元素都是全圆角胶囊,12.5px 等宽大写字", "evidence": ["6 个导航胶囊", "手机 MENU 按钮"] },
+    { "rule": "大面积黄色都带颗粒噪点,像丝网印刷", "evidence": ["字标", "横条"] },
+    { "rule": "版面贴边:左右都只留 19.2px,字标宽度撑满容器", "evidence": ["字标", "城市行", "均衡器"] },
+    { "rule": "字重只有两种:标语 / 胶囊 / 城市 400,字标 900", "evidence": ["整块"] }
+  ],
+  "principles": [
+    { "trigger": "首屏需要视觉焦点", "decision": "用一个撑满全宽的字标和会跳的均衡器,不用照片", "reason": "声音品牌用'声音的图形'说话", "evidence": "首屏 0 张照片", "restraint": true },
+    { "trigger": "层次", "decision": "只用颜色和尺寸拉开,不用阴影、发光、模糊", "reason": "印刷感", "evidence": "box-shadow 0 处、backdrop-filter 0 处", "restraint": true },
+    { "trigger": "导航", "decision": "导航不做顶栏,而是首屏中段的两行胶囊", "reason": "字标占满顶边", "evidence": "nav 为 null", "restraint": false },
+    { "trigger": "配色", "decision": "不加第二强调色、不用渐变", "reason": "黄黑对比本身已经够响", "evidence": "首屏只有 3 种颜色", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "loop": [
+      { "appliesTo": "gear logo", "css": "rotate 360deg → 0 (counter-clockwise), 8s linear infinite" },
+      { "appliesTo": "VU meter", "rule": "8 columns × 8 bars; every 160ms each column's lit level = clamp(round(4.5 + 3.5·sin(t·0.42 − i·0.75) + 1.5·sin(t·0.17 + i·1.3)), 0, 8); bar opacity 0↔1 with 80ms transition; reduced motion → static levels 0,1,6,8,8,8,6,1" }
+    ],
+    "hover": { "primaryButton": "bg → #272727, text → #f0e226, 200ms" },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null
+  },
+  "sections": [
+    {
+      "role": "hero", "name": "Hero", "layout": "flex column justify-between, 100vh, p-[19.2px]; top: wordmark + 4 cities (flex justify-between); middle: logo + 2×3 pills left, tagline right; bottom: 8-column VU meter",
+      "background": "#19181a + grain overlay",
+      "elements": [
+        { "kind": "wordmark", "copy": "MIDRANGE" },
+        { "kind": "cities", "items": ["Montreal", "Berlin", "Seoul", "Lisbon"] },
+        { "kind": "logo", "svg": "6-arm gear/asterisk with hub hole, 66px" },
+        { "kind": "pills", "items": ["Studio", "Credits", "Crew", "Methods", "Booking", "FAQ"] },
+        { "kind": "h1", "copy": "Sonic identity, tuned true." },
+        { "kind": "meter", "columns": 8, "rows": 8, "bar": "156×26 at 1440 (column gap 22px, row gap 11px)" }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "pills" }
+    }
+  ],
+  "responsive": { "nav": "below md the six pills collapse behind a 45px MENU pill that opens them wrapped", "meter": "below md 6 columns, right 72% width, bars 6px tall", "h1": "60px → 46.8px, wraps to two lines", "wordmark": "scales with container width" },
+  "substitutions": [
+    { "what": "wordmark image", "replacement": "Archivo 900 wdth 125 text stretched by scaleX" },
+    { "what": "Apercu Pro / Apercu Mono Pro", "replacement": "DM Sans / JetBrains Mono" },
+    { "what": "Lottie VU meter", "replacement": "8×8 div bars driven by setInterval + sine levels" },
+    { "what": "grain textures (raster)", "replacement": "SVG feTurbulence data-URI overlays" }
+  ],
+  "assets": []
+}

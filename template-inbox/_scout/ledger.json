@@ -2803,5 +2803,45 @@
       "7 组问答自写(硬件孵化器)"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S21",
+    "source": "minimal.gallery",
+    "url": "https://www.cassettemusic.com/",
+    "domain": "cassettemusic.com",
+    "dir": "template-inbox/cassettemusic.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Midrange · Grain Wordmark VU-Meter Hero",
+    "titleZh": "Midrange · 颗粒字标电平表首屏",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑色颗粒底,通栏超大黄色字标,胶囊标签导航 + 右侧标语,底部黄色均衡器条"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "初筛写均衡器两列 5 条,采集是 8×8 动态电平表,按采集做",
+      "手机端按原站:胶囊折进 MENU,右侧 6 列电平",
+      "语言开关放城市行下方右侧(字标顶满页顶)"
+    ],
+    "substitutions": [
+      "字标图片 → Archivo 900 wdth 125 + JS scaleX 撑满 + SVG 噪点 background-clip",
+      "Apercu Pro → DM Sans;Apercu Mono → JetBrains Mono;中文 Noto Sans SC",
+      "Lottie 均衡器 → 8×8 div 正弦驱动(减少动态时静止)",
+      "位图颗粒 → 3 层 SVG feTurbulence",
+      "星形 Logo → 自绘 6 臂齿轮 SVG 慢转"
+    ],
+    "notes": "按序号 100(第一轮 93,胶囊圆角修正后 100),i18n 全过"
   }
 ]
