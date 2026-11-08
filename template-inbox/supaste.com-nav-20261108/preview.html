@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipnest · Hanging Tab Navbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+html { background: #ffffff; color: #000000; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+.stage {
+  background: linear-gradient(180deg, #1a33b8 0%, #0670ef 22%, #3aa8ff 50%, #8cd9ff 82%, #a2dffc 100%);
+}
+.stage-glow { position: absolute; filter: blur(40px); pointer-events: none; }
+.nav-dock {
+  position: fixed; top: 0; left: 50%; z-index: 50;
+  width: 710px; max-width: calc(100% - 40px);
+  transform: translate(-50%, var(--dock, 0px));
+}
+.nav-dock.dock-ease { transition: transform 300ms ease; }
+.tab::before, .tab::after {
+  content: ""; position: absolute; top: 0; width: 20px; height: 20px; pointer-events: none;
+}
+.tab::before { left: -20px; background: radial-gradient(circle at 0 100%, transparent 19.5px, #000 20px); }
+.tab::after { right: -20px; background: radial-gradient(circle at 100% 100%, transparent 19.5px, #000 20px); }
+.nav-link { color: #ffffff; transition: color 250ms ease; }
+.nav-link:hover { color: rgba(255, 255, 255, 0.8); }
+.cta { background: #ffffff; transition: background-color 250ms ease; }
+.cta:hover { background: #e3e3e3; }
+.burger span { position: absolute; left: 10px; width: 20px; height: 2px; border-radius: 10px; background: #757575; transition: transform 250ms ease, opacity 250ms ease; }
+.burger span:nth-child(1) { top: 12px; }
+.burger span:nth-child(2) { top: 19px; }
+.burger span:nth-child(3) { top: 26px; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-in { animation: menuIn 250ms ease both; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.lang-pill { border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.app-icon { background: linear-gradient(180deg, #7cc4ff 0%, #2f6bff 45%, #0a2fe6 100%); box-shadow: none; }
+.lang-btn { color: rgba(255, 255, 255, 0.85); transition: background-color 200ms ease, color 200ms ease; }
+.lang-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.92); color: #0b2fb8; }
+@media (prefers-reduced-motion: reduce) { .nav-dock.dock-ease, .menu-in, .nav-link, .cta, .burger span { transition: none; animation: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.right-5{right:1.25rem}.top-5{top:1.25rem}.z-10{z-index:10}.mt-\[51px\]{margin-top:51px}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-\[28px\]{height:28px}.h-\[30px\]{height:30px}.h-\[33px\]{height:33px}.h-\[80vh\]{height:80vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-\[30px\]{width:30px}.w-full{width:100%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-\[10px\]{gap:10px}.gap-\[20px\]{gap:20px}.gap-\[30px\]{gap:30px}.gap-\[40px\]{gap:40px}.gap-\[6px\]{gap:6px}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[8px\]{border-radius:8px}.rounded-full{border-radius:9999px}.rounded-b-\[18px\]{border-bottom-right-radius:18px;border-bottom-left-radius:18px}.border{border-width:1px}.bg-bar{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-filler{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-\[10px\]{padding:10px}.px-\[12px\]{padding-left:12px;padding-right:12px}.px-\[16px\]{padding-left:16px;padding-right:16px}.pb-\[5px\]{padding-bottom:5px}.pl-\[30px\]{padding-left:30px}.pt-\[49px\]{padding-top:49px}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[24px\]{font-size:24px}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-\[29px\]{line-height:29px}.leading-none{line-height:1}.tracking-\[-0\.28px\]{letter-spacing:-.28px}.tracking-\[-0\.32px\]{letter-spacing:-.32px}.tracking-\[-0\.48px\]{letter-spacing:-.48px}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-60{opacity:.6}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (max-width:809px){.max-\[809px\]\:h-\[40px\]{height:40px}.max-\[809px\]\:px-\[10px\]{padding-left:10px;padding-right:10px}.max-\[809px\]\:py-\[5px\]{padding-top:5px;padding-bottom:5px}}@media (min-width:810px){.min-\[810px\]\:flex{display:flex}.min-\[810px\]\:inline-flex{display:inline-flex}.min-\[810px\]\:hidden{display:none}}</style>
+</head>
+<body class="font-sans">
+<div class="nav-dock" id="dock">
+  <nav aria-label="Primary" class="tab relative bg-bar rounded-b-[18px] p-[10px] max-[809px]:px-[10px] max-[809px]:py-[5px]">
+    <div class="flex items-center justify-between gap-[40px] h-[33px] max-[809px]:h-[40px]">
+      <a href="#" aria-label="Clipnest home" class="flex items-center gap-[10px] shrink-0">
+        <span class="app-icon relative grid place-items-center w-[30px] h-[30px] rounded-[8px] shrink-0" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0" y="0" width="22" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.92"/><rect x="4" y="11" width="14" height="2.4" rx="1.2" fill="#ffffff" fill-opacity="0.75"/><rect x="4" y="16" width="9" height="2.4" rx="1.2" fill="#ffffff" fill-opacity="0.55"/></svg></span>
+        <span class="text-white text-[16px] font-semibold tracking-[-0.32px] leading-none">Clipnest</span>
+      </a>
+      <ul class="hidden min-[810px]:flex items-center gap-[20px] opacity-60">
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Features</a></li>
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Shelf</a></li>
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Changelog</a></li>
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Recorder</a></li>
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Help</a></li>
+        <li><a href="#" class="nav-link text-[14px] font-medium tracking-[-0.28px] whitespace-nowrap">Pricing</a></li>
+      </ul>
+      <a href="#" class="cta hidden min-[810px]:inline-flex items-center gap-[6px] h-[33px] px-[16px] rounded-[8px] text-black text-[12px] font-semibold whitespace-nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Get the app</span></a>
+      <button type="button" id="burger" aria-label="Toggle menu" aria-expanded="false" class="burger relative w-10 h-10 min-[810px]:hidden"><span></span><span></span><span></span></button>
+    </div>
+    <div id="menu" class="menu-in min-[810px]:hidden pt-[49px] pb-[5px]" hidden>
+      <ul class="flex flex-col gap-[30px] pl-[30px] opacity-60">
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Features</a></li>
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Shelf</a></li>
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Changelog</a></li>
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Recorder</a></li>
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Help</a></li>
+        <li><a href="#" class="nav-link block text-[24px] leading-[29px] font-normal tracking-[-0.48px]">Pricing</a></li>
+      </ul>
+      <a href="#" class="cta mt-[51px] flex items-center justify-center gap-[6px] h-[33px] w-full rounded-[8px] text-black text-[12px] font-semibold"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Get the app</span></a>
+    </div>
+  </nav>
+</div>
+
+<div data-s2t-ignore class="stage relative min-h-screen overflow-hidden">
+  <span class="stage-glow" style="width:640px;height:420px;left:4%;top:12%;background:radial-gradient(closest-side, rgba(120,210,255,0.55), rgba(120,210,255,0))"></span>
+  <span class="stage-glow" style="width:580px;height:400px;right:2%;top:48%;background:radial-gradient(closest-side, rgba(255,255,255,0.45), rgba(255,255,255,0))"></span>
+  <div role="group" aria-label="Language" class="lang-pill absolute top-5 right-5 z-10 flex items-center rounded-full">
+    <button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-[28px] px-[12px] text-[12px] font-medium">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-[28px] px-[12px] text-[12px] font-medium">中文</button>
+  </div>
+</div>
+<div data-s2t-ignore class="h-[80vh] bg-filler" aria-hidden="true"></div>
+
+<script>
+(function () {
+  const dock = document.getElementById("dock");
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  let open = false, t;
+  function place() {
+    const closed = innerWidth >= 810 ? 53 : 50;
+    const y = open ? 0 : Math.max(0, innerHeight / 2 - closed / 2 - scrollY);
+    dock.style.setProperty("--dock", y + "px");
+  }
+  function ease() { dock.classList.add("dock-ease"); clearTimeout(t); t = setTimeout(() => dock.classList.remove("dock-ease"), 320); }
+  function setOpen(v) { open = v; burger.setAttribute("aria-expanded", String(v)); menu.hidden = !v; ease(); place(); }
+  burger.addEventListener("click", () => setOpen(!open));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  addEventListener("scroll", place, { passive: true });
+  addEventListener("resize", () => { if (innerWidth >= 810 && open) setOpen(false); place(); });
+  place();
+})();
+</script>
+<script>const I18N = { zh: {
+  "Clipnest home": "Clipnest 首页",
+  "Primary": "主导航",
+  "Features": "功能",
+  "Shelf": "收纳架",
+  "Changelog": "更新日志",
+  "Recorder": "录屏",
+  "Help": "帮助",
+  "Pricing": "价格",
+  "Get the app": "下载应用",
+  "Toggle menu": "展开或收起菜单",
+  "Language": "语言"
+}
+ };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

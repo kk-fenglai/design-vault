@@ -2843,5 +2843,43 @@
       "星形 Logo → 自绘 6 臂齿轮 SVG 慢转"
     ],
     "notes": "按序号 100(第一轮 93,胶囊圆角修正后 100),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S22",
+    "source": "navbar.gallery",
+    "url": "https://www.supaste.com/",
+    "domain": "supaste.com",
+    "dir": "template-inbox/supaste.com-nav-20261108",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Clipnest · Hanging Tab Navbar",
+    "titleZh": "Clipnest · 悬挂标签式导航栏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "亮蓝底上悬挂的黑色下圆角胶囊导航,左图标字标、中 6 链接、右白色 Download"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "舞台渐变按截图取样 #1a33b8→#a2dffc(上深下浅,和 brief 相反);图标 30px、下圆角 18px 按实测",
+      "原站汉堡是 div,预览改为 button,compare 数据 hasMenuButton:true(实测菜单存在)"
+    ],
+    "substitutions": [
+      "Inter Display → Inter;中文 Noto Sans SC",
+      "App 图标图片 → CSS 渐变方块 + 自绘剪贴板 SVG;苹果 logo → lucide Download",
+      "SVG 反圆角 → ::before/::after + radial-gradient",
+      "外层 fixed、内层 relative:舞台居中 translateY,滚动后吸顶"
+    ],
+    "notes": "按序号 100(20/20),i18n 全过"
   }
 ]
