@@ -1442,7 +1442,8 @@
         "E": 15
       },
       "note": "粉底 + 191px 粗体,服务清单"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://jsandrieu.com/",
@@ -1785,7 +1786,8 @@
         "E": 14
       },
       "note": "卡片渐变;钉屏 4 幕"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://abbotsfordconvent.com.au/",
@@ -1951,7 +1953,8 @@
         "E": 12
       },
       "note": "深色 + TICKETS 箭头走马灯"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thinkpack.co.nz/",
@@ -3857,7 +3860,8 @@
         "E": 10
       },
       "note": "巨字 + 人物照"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.assemblyhotels.com/",
@@ -4564,7 +4568,8 @@
         "A": 10,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://neuralink.com/",
@@ -6971,7 +6976,8 @@
         "A": 8,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://maelanlemeur.com/",
@@ -7027,7 +7033,8 @@
         "E": 0
       },
       "note": "整页截图空白,未评"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ot.studio/",
@@ -7204,7 +7211,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://nosajthing.com/",
@@ -7516,7 +7524,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.brandsite.design/",
@@ -8142,7 +8151,8 @@
         "A": 8,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.graza.co/",
@@ -11348,7 +11358,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://outrider.org/",
@@ -12143,7 +12154,8 @@
         "A": 14,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://saskiawilson.com/",
@@ -12992,7 +13004,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://sveasolar.com/",
@@ -13230,7 +13243,8 @@
         "A": 16,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.peststopboys.co.uk/",
@@ -14637,7 +14651,8 @@
         "A": 14,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://denken.studio/",
@@ -16648,7 +16663,8 @@
         "A": 12,
         "B": 7
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://elihorn.ca/",
@@ -17649,7 +17665,8 @@
         "A": 10,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.joshuabaker.com/",
@@ -18446,7 +18463,8 @@
         "A": 10,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://allagi.music",
@@ -19919,7 +19937,8 @@
         "A": 12,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.aspensearch.com/",
@@ -25409,7 +25428,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://equipo-exe.com/",
@@ -27041,7 +27061,25 @@
         "A": 10,
         "B": 5
       }
-    }
+    },
+    "pick": [
+      {
+        "index": 4,
+        "category": "页脚",
+        "taste": {
+          "total": 88,
+          "scores": {
+            "A": 19,
+            "B": 14,
+            "C": 18,
+            "D": 18,
+            "E": 19
+          },
+          "note": "米白底 + 深红等宽小字(订阅框、链接)+ 巨型深红粗衬线字标出血;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://vemvem.com/",
@@ -27507,7 +27545,8 @@
         "A": 2,
         "B": 14
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ogfeed.com",
@@ -31971,7 +32010,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/tfortroels.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/tfortroels.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://caliper.studio",
@@ -34006,7 +34046,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/heyorbi.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/heyorbi.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.eathungrytiger.com/",
@@ -40913,7 +40954,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/oval.earth.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/oval.earth.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://usedaybox.com/",
@@ -41619,7 +41661,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/coreframework.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/coreframework.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://motion.page/",
@@ -43157,7 +43200,8 @@
         "B": 10
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/jessicamillearchitecte.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/jessicamillearchitecte.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.halo-lab.com/",
@@ -43772,7 +43816,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/eleveight.supply.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/eleveight.supply.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://wearegradient.net/",
@@ -44003,7 +44048,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/pacolui.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/pacolui.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://kaisermann.me/",
@@ -44396,7 +44442,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/shawnlukas.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/shawnlukas.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://storytime.xyzal.com/",
@@ -44504,7 +44551,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/blitzit.app.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/blitzit.app.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://fura.com/",
@@ -47010,7 +47058,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gentle.systems.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gentle.systems.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://mushstudios.co/",
@@ -49303,7 +49352,8 @@
         "E": 13
       },
       "note": "米白衬线 + 照片故事"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://estudiodiir.com/",
@@ -49740,7 +49790,25 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gonefishing.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gonefishing.studio.jpg",
+    "pick": [
+      {
+        "index": 5,
+        "category": "CTA 横幅",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 17,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "黑底 + 两行白标题 + 一个占满整宽的米白巨型胶囊按钮「GET IN TOUCH」+ 底部小链接;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.fooror.com/en",
@@ -50167,7 +50235,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/dothingsnyc.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/dothingsnyc.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://boringdice.app",
@@ -52707,7 +52776,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/caboodle.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/caboodle.studio.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://freitag.ch",
