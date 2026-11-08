@@ -2494,5 +2494,41 @@
       "文案、地址、导航名称全部自写(虚构活菌茶酿造坊 Tove)"
     ],
     "notes": "按序号 100(21/21),i18n 1440/390 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S18",
+    "source": "minimal.gallery",
+    "url": "https://www.gonefishing.studio/",
+    "domain": "gonefishing.studio",
+    "dir": "template-inbox/gonefishing.studio-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 5,
+    "category": "CTA 横幅",
+    "title": "Slackwater · Giant Pill Contact CTA",
+    "titleZh": "Slackwater · 巨型胶囊联系 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 两行白标题 + 一个占满整宽的米白巨型胶囊按钮「GET IN TOUCH」+ 底部小链接;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站 DOM 是 <footer>,按 CTA 横幅做;手机端序号 #10"
+    ],
+    "substitutions": [
+      "Gerstner Programm → Instrument Sans 400/500",
+      "中文 → Noto Sans SC",
+      "文案、邮箱、社交平台全部自写(虚构品牌 Slackwater)"
+    ],
+    "notes": "按序号 100(单块基准),i18n 全过;仓库首个 CTA 横幅"
   }
 ]

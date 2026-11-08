@@ -1,0 +1,12 @@
+{
+  "title": "Slackwater · Giant Pill Contact CTA",
+  "titleZh": "Slackwater · 巨型胶囊联系 CTA",
+  "scope": "section",
+  "category": "CTA 横幅",
+  "tags": ["CTA", "Black band", "Full-width pill button", "Uppercase", "Two-color", "Bilingual EN/ZH"],
+  "tagsZh": ["CTA", "黑底横幅", "整宽胶囊按钮", "大写字母", "双色", "中英双语"],
+  "description": "Full-bleed black contact band: a two-line cream headline, a full-width 224px-tall cream pill button with an 80px uppercase label that turns terracotta on hover, and an underlined email plus two social links underneath, with an EN / 中文 switch.",
+  "descriptionZh": "整宽黑底联系横幅：两行米白标题，下面是占满整宽、224px 高的米白巨型胶囊按钮（80px 大写字，悬停变陶土橙），底部一行带下划线的邮箱和两个社交链接，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
