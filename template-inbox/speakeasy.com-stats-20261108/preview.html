@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sablegate — Stats ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,500&family=Inter:wght@300;600&family=IBM+Plex+Mono:wght@300&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300&display=swap" rel="stylesheet">
+
+<style>
+  :root { --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace; }
+html {
+  background-color: #0f0a07;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+html, body { overflow-x: clip; margin: 0; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+html[lang="zh-CN"] .sg-title { line-height: 1.3; font-weight: 300; }
+html[lang="zh-CN"] p, html[lang="zh-CN"] span { text-wrap: pretty; }
+.sg-eyebrow { font-family: var(--font-mono); font-size: 14px; font-weight: 300; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+.sg-num { font-variant-numeric: lining-nums; }
+.sg-frame { position: relative; border-top: 1px solid rgba(250,250,250,0.25); }
+.sg-row { position: relative; border-bottom: 1px solid rgba(250,250,250,0.25); }
+.sg-ext { position: absolute; display: none; width: 40px; height: 1px; pointer-events: none; }
+.sg-ext.t { top: -1px; }
+.sg-ext.b { bottom: -1px; }
+.sg-ext.l { right: 100%; background: linear-gradient(to left, rgba(250,250,250,0.25), rgba(250,250,250,0)); }
+.sg-ext.r { left: 100%; background: linear-gradient(to right, rgba(250,250,250,0.25), rgba(250,250,250,0)); }
+@media (min-width: 1024px) { .sg-ext { display: block; } }
+.sg-node { position: absolute; z-index: 2; width: 7px; height: 7px; box-sizing: border-box; border: 1px solid rgba(250,250,250,0.25); background: #0f0a07; }
+.sg-node.l { left: -4px; }
+.sg-node.r { right: -4px; }
+.sg-node.t { top: -4px; }
+.sg-node.b { bottom: -4px; }
+.sg-node.mid { border-color: #242424; background: #000000; }
+.sg-node::before, .sg-node::after { content: ""; position: absolute; left: 2px; width: 1px; height: 40px; pointer-events: none; display: none; }
+@media (min-width: 1024px) { .sg-node::before, .sg-node::after { display: block; } }
+.sg-node::before { bottom: 100%; background: linear-gradient(to top, rgba(250,250,250,0.2), rgba(250,250,250,0)); }
+.sg-node::after { top: 100%; background: linear-gradient(to bottom, rgba(250,250,250,0.2), rgba(250,250,250,0)); }
+.sg-node.t::after { display: none !important; }
+.sg-node.end::before { display: none !important; }
+.sg-lang-btn[aria-pressed="true"] { background: rgba(250,250,250,0.12); color: #fafafa; }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-4{right:1rem}.top-4{top:1rem}.isolate{isolation:isolate}.-z-10{z-index:-10}.z-10{z-index:10}.m-0{margin:0}.mx-auto{margin-left:auto;margin-right:auto}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mt-10{margin-top:2.5rem}.mt-2\.5{margin-top:.625rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.h-6{height:1.5rem}.min-h-screen{min-height:100vh}.max-w-\[1920px\]{max-width:1920px}.max-w-\[560px\]{max-width:560px}.shrink-0{flex-shrink:0}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.items-center{align-items:center}.gap-0\.5{gap:.125rem}.gap-1\.5{gap:.375rem}.gap-12{gap:3rem}.text-wrap{text-wrap:wrap}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-bone\/30{border-color:hsla(0,0%,98%,.3)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(15 10 7/var(--tw-bg-opacity,1))}.p-0\.5{padding:.125rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pl-6{padding-left:1.5rem}.font-display{font-family:Newsreader,Noto Serif SC,ui-serif,Georgia,serif}.font-mono{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[20px\]{font-size:20px}.text-\[clamp\(2\.25rem\2c 4\.6vw\2c 4\.5rem\)\]{font-size:clamp(2.25rem,4.6vw,4.5rem)}.text-\[clamp\(3rem\2c 4vw\2c 4\.25rem\)\]{font-size:clamp(3rem,4vw,4.25rem)}.font-extralight{font-weight:200}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.35\]{line-height:1.35}.leading-none{line-height:1}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.08em\]{letter-spacing:.08em}.text-bone{--tw-text-opacity:1;color:rgb(250 250 250/var(--tw-text-opacity,1))}.text-bone\/50{color:hsla(0,0%,98%,.5)}.text-bone\/60{color:hsla(0,0%,98%,.6)}.text-bone\/70{color:hsla(0,0%,98%,.7)}.underline{text-decoration-line:underline}.decoration-1{text-decoration-thickness:1px}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-90{opacity:.9}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:text-bone:hover{--tw-text-opacity:1;color:rgb(250 250 250/var(--tw-text-opacity,1))}.hover\:opacity-70:hover{opacity:.7}@media (min-width:1024px){.lg\:right-6{right:1.5rem}.lg\:top-6{top:1.5rem}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:gap-24{gap:6rem}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:pl-8{padding-left:2rem}.lg\:pl-\[4\.8\%\]{padding-left:4.8%}.lg\:pt-1\.5{padding-top:.375rem}}</style>
+</head>
+<body>
+<main class="relative isolate min-h-screen py-[10vh] font-sans text-bone">
+  <div aria-hidden="true" data-s2t-ignore class="absolute inset-0 -z-10 bg-ink"></div>
+  <section class="relative mx-auto max-w-[1920px] bg-ink px-6 py-16 text-bone lg:px-12 lg:py-24">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24">
+      <div>
+        <h2 class="sg-title mb-8 font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-extralight leading-[1.05] tracking-[-0.035em]">
+          <span class="block">When data is trusted,</span>
+          <span class="block">usage compounds</span>
+        </h2>
+        <p class="m-0 max-w-[560px] text-[20px] font-light leading-[1.35] text-bone/70">Figures from teams on the catalog every day: company-wide access in weeks, pipelines audited by default, and queries that climb once approvals stop queueing.</p>
+        <a href="#" class="sg-eyebrow mt-10 inline-block text-bone underline decoration-1 underline-offset-4 transition-opacity duration-200 hover:opacity-70">Read the Brisa story</a>
+      </div>
+      <div class="lg:pl-[4.8%] lg:pt-1.5">
+        <div class="sg-frame">
+          <span class="sg-ext t l" aria-hidden="true"></span><span class="sg-ext t r" aria-hidden="true"></span><span class="sg-node t l" aria-hidden="true"></span><span class="sg-node t r" aria-hidden="true"></span>
+            <div class="sg-row py-8 pl-6 lg:pl-8">
+              <span class="sg-ext b l" aria-hidden="true"></span><span class="sg-ext b r" aria-hidden="true"></span><span class="sg-node b l mid" aria-hidden="true"></span><span class="sg-node b r mid" aria-hidden="true"></span>
+              <p class="sg-num m-0 font-display text-[clamp(3rem,4vw,4.25rem)] font-extralight leading-none tracking-[-0.035em]" data-count="100" data-suffix="%">100%</p>
+              <p class="sg-eyebrow mt-4 text-bone/50">Analysts with self-serve access</p>
+              <div class="mt-2.5 flex items-center gap-1.5 text-[16px] font-light leading-6 text-bone/70">
+                <span class="inline-flex h-6 shrink-0 items-center text-bone opacity-90"><span class="font-display text-[15px] font-medium uppercase tracking-[0.06em]">HALCYNE</span></span>
+                <span>opened the warehouse to every analyst.</span>
+              </div>
+            </div>
+            <div class="sg-row py-8 pl-6 lg:pl-8">
+              <span class="sg-ext b l" aria-hidden="true"></span><span class="sg-ext b r" aria-hidden="true"></span><span class="sg-node b l mid" aria-hidden="true"></span><span class="sg-node b r mid" aria-hidden="true"></span>
+              <p class="sg-num m-0 font-display text-[clamp(3rem,4vw,4.25rem)] font-extralight leading-none tracking-[-0.035em]" data-count="48" data-suffix="K">48K</p>
+              <p class="sg-eyebrow mt-4 text-bone/50">Queries audited per day</p>
+              <div class="mt-2.5 flex items-center gap-1.5 text-[16px] font-light leading-6 text-bone/70">
+                <span class="inline-flex h-6 shrink-0 items-center text-bone opacity-90"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="7" cy="9" r="5"/><circle cx="13.5" cy="3" r="2"/></svg><span class="ml-1 font-sans text-[15px] font-semibold tracking-[-0.02em]">Brisa</span></span>
+                <span>traces every query back to an owner.</span>
+              </div>
+            </div>
+            <div class="sg-row py-8 pl-6 lg:pl-8">
+              <span class="sg-ext b l" aria-hidden="true"></span><span class="sg-ext b r" aria-hidden="true"></span><span class="sg-node b l end" aria-hidden="true"></span><span class="sg-node b r end" aria-hidden="true"></span>
+              <p class="sg-num m-0 font-display text-[clamp(3rem,4vw,4.25rem)] font-extralight leading-none tracking-[-0.035em]" data-count="300" data-suffix="%">300%</p>
+              <p class="sg-eyebrow mt-4 text-bone/50">Pipeline growth year over year</p>
+              <div class="mt-2.5 flex items-center gap-1.5 text-[16px] font-light leading-6 text-bone/70">
+                <span class="inline-flex h-6 shrink-0 items-center text-bone opacity-90"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M3.5 12.5 L12.5 3.5" stroke="#0f0a07" stroke-width="2"/></svg><span class="ml-1 font-sans text-[15px] font-semibold tracking-[-0.02em]">Kelpie</span></span>
+                <span>now ships pipelines without a review queue.</span>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div role="group" aria-label="Language" data-s2t-ignore class="absolute right-4 top-4 z-10 flex items-center gap-0.5 rounded-full border border-bone/30 p-0.5 lg:right-6 lg:top-6">
+      <button type="button" data-lang="en" class="sg-lang-btn rounded-full px-2.5 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.08em] text-bone/60 transition-colors duration-200 hover:text-bone">EN</button>
+      <button type="button" data-lang="zh" class="sg-lang-btn rounded-full px-2.5 py-1 font-mono text-[11px] uppercase leading-none tracking-[0.08em] text-bone/60 transition-colors duration-200 hover:text-bone">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+  // Count-up: numbers start at their final value; when 50% visible (once) they count 0 → value in 1.6s, easeOutQuart.
+  (function () {
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var ease = function (t) { return 1 - Math.pow(1 - t, 4); };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, to = +el.dataset.count, suffix = el.dataset.suffix || "", t0 = performance.now();
+        el.textContent = "0" + suffix;
+        (function frame(now) {
+          var p = Math.min(1, (now - t0) / 1600);
+          el.textContent = Math.round(to * ease(p)) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+        })(t0);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll("[data-count]").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+const I18N = { zh: {
+  "When data is trusted,": "数据一旦可信，",
+  "usage compounds": "用量就会滚雪球",
+  "Figures from teams on the catalog every day: company-wide access in weeks, pipelines audited by default, and queries that climb once approvals stop queueing.": "数字来自每天都在用数据目录的团队：几周内全公司开放取数，管道默认留痕审计；审批不再排队，查询量随之上涨。",
+  "Read the Brisa story": "阅读 Brisa 的故事",
+  "Analysts with self-serve access": "分析师自助取数覆盖率",
+  "Queries audited per day": "每日审计查询数",
+  "Pipeline growth year over year": "数据管道同比增长",
+  "opened the warehouse to every analyst.": "为每位分析师开放了数仓。",
+  "traces every query back to an owner.": "每条查询都能追溯到负责人。",
+  "now ships pipelines without a review queue.": "上线新管道再也不用排队等审批。",
+  "Language": "语言",
+  "Sablegate — Stats ledger": "Sablegate — 数据展示"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

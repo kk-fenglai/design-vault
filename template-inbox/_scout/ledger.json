@@ -3233,5 +3233,42 @@
       "文案改为虚构云计算平台 Ferrite"
     ],
     "notes": "按序号 100(31/31),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S28",
+    "source": "typewolf",
+    "url": "https://www.speakeasy.com",
+    "domain": "speakeasy.com",
+    "dir": "template-inbox/speakeasy.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "数据展示",
+    "title": "Sablegate · Blueprint-framed Stats Ledger",
+    "titleZh": "Sablegate · 图纸框数据台账",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "深棕黑底,左侧衬线大标题 + 正文 + 等宽下划线链接,右侧三行衬线大数字 + 等宽大写说明,细线分格带角点标记"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "底色实测纯色 #0f0a07、分隔线 rgba(250,250,250,.25),非 brief 猜的渐变 / #2a2420",
+      "#12 超出 extract.js 14 块上限,手机端单独重跑"
+    ],
+    "substitutions": [
+      "Tobias 100 → Newsreader 200;ABC Diatype → Inter 300;Mono → IBM Plex Mono 300;中文 Noto Serif SC / Noto Sans SC 300",
+      "3 个客户 logo → 虚构文字 / SVG 字标",
+      "文案与数字全部重写(数据治理主题)"
+    ],
+    "notes": "按序号 100(16/16),i18n 全过"
   }
 ]
