@@ -5675,7 +5675,9 @@
     "A": 4,
     "B": 5
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://rectangles.fm/",
@@ -9431,6 +9433,19 @@
     "A": 6,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    5,
+    7
+   ],
+   "页脚": [
+    10
+   ]
   }
  },
  {
@@ -10225,6 +10240,18 @@
     "A": 6,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    4
+   ],
+   "FAQ": [
+    13
+   ]
   }
  },
  {
@@ -16009,7 +16036,9 @@
     "A": 6,
     "B": 3
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://studioaugmenta.com/",
@@ -19983,6 +20012,21 @@
     "A": 4,
     "B": 6
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    2
+   ],
+   "CTA 横幅": [
+    3
+   ],
+   "页脚": [
+    4
+   ]
   }
  },
  {
@@ -35228,7 +35272,28 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/pattrn.io.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/pattrn.io.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    2
+   ],
+   "功能介绍": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "页脚": [
+    7
+   ]
+  }
  },
  {
   "url": "https://www.jkane.co/",
@@ -52016,7 +52081,13 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studiounity.tilda.ws.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studiounity.tilda.ws.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://sefikmujkic.com/",
@@ -53223,7 +53294,16 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/panelkinostalgia.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/panelkinostalgia.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    8
+   ]
+  }
  },
  {
   "url": "https://monolithstudio.com",
@@ -54075,7 +54155,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/konkat.studio.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/konkat.studio.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    2
+   ],
+   "页脚": [
+    3
+   ]
+  }
  },
  {
   "url": "https://www.pong.design/en/",
@@ -55173,7 +55262,23 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/lorenzwoehr.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/lorenzwoehr.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    1,
+    2
+   ],
+   "页脚": [
+    3
+   ]
+  }
  },
  {
   "url": "https://notations.xyz/",
@@ -55640,7 +55745,19 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gjphenry.be.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/gjphenry.be.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    2
+   ],
+   "产品/作品网格": [
+    4
+   ]
+  }
  },
  {
   "url": "https://character.studio/",
