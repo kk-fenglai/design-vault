@@ -107364,5 +107364,908 @@
   "sectionTypes": {},
   "sectionScreened": true,
   "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://www.eastdining.com.au/",
+  "title": "East Dining",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/east-dining/",
+  "domain": "eastdining.com.au",
+  "industries": [
+   "餐饮"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.eastdining.com.au/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://www.aidaeats.com/",
+  "title": "Aida",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/aida/",
+  "domain": "aidaeats.com",
+  "industries": [
+   "餐饮"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.aidaeats.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "http://www.sylion.com/flightcard/",
+  "title": "Flight Card",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/flight-card/",
+  "domain": "sylion.com",
+  "industries": [
+   "旅行",
+   "金融科技"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.sylion.com/flightcard/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://veles.com/",
+  "title": "Veles",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/veles/",
+  "domain": "veles.com",
+  "industries": [
+   "医疗健康",
+   "游戏"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(Just a moment...)"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://salusbody.com.au/",
+  "title": "Salus Body",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/salus-body/",
+  "domain": "salusbody.com.au",
+  "industries": [
+   "医疗健康",
+   "游戏"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "3 个区块,6185px → 行业整站",
+   "功能区:导航栏(nav) 页脚(5)"
+  ],
+  "status": 200,
+  "pageHeight": 6185,
+  "sections": [
+   {
+    "index": 0,
+    "role": "nav",
+    "confidence": "high",
+    "top": 44,
+    "height": 90,
+    "columns": 1,
+    "cards": 0,
+    "images": 4,
+    "buttons": 5,
+    "links": 3,
+    "inputs": 0,
+    "background": "#ffffff",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "content",
+    "confidence": "low",
+    "top": 134,
+    "height": 3599,
+    "columns": 2,
+    "cards": 0,
+    "images": 11,
+    "buttons": 0,
+    "links": 20,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": true
+   },
+   {
+    "index": 2,
+    "role": "content",
+    "confidence": "low",
+    "top": 3733,
+    "height": 720,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 4453,
+    "height": 455,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#f3f2f1",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "content",
+    "confidence": "low",
+    "top": 4909,
+    "height": 721,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "footer",
+    "confidence": "high",
+    "top": 5630,
+    "height": 555,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 23,
+    "inputs": 1,
+    "background": "#000000 @0%",
+    "color": "#808080",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 3,
+  "h1": null,
+  "textLength": 1898,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 32,
+   "displayFont": "UntitledSans",
+   "systemFont": false,
+   "palette": 3,
+   "reveals": 5,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 8
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b75/salusbody.com.au.jpg",
+  "nav": {
+   "height": 90,
+   "position": "sticky",
+   "backdropFilter": "none",
+   "background": "#ffffff",
+   "linkCount": 3,
+   "hasCta": false,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    5
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://minnalife.com/",
+  "title": "Minna",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/minna/",
+  "domain": "minnalife.com",
+  "industries": [
+   "医疗健康",
+   "游戏"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "10 个区块,9056px → 行业整站",
+   "功能区:导航栏(nav) Hero 首屏(0) 数据展示(3) 产品/作品网格(4) 价格表(5) 用户评价(10) 功能介绍(11) FAQ(12) 页脚(13)"
+  ],
+  "status": 200,
+  "pageHeight": 9056,
+  "sections": [
+   {
+    "index": 0,
+    "role": "hero",
+    "confidence": "high",
+    "top": 95,
+    "height": 620,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": true,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 715,
+    "height": 290,
+    "columns": 4,
+    "cards": 0,
+    "images": 4,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "content",
+    "confidence": "low",
+    "top": 1105,
+    "height": 160,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "stats",
+    "confidence": "low",
+    "top": 1396,
+    "height": 593,
+    "columns": 2,
+    "cards": 6,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "grid",
+    "confidence": "low",
+    "top": 2089,
+    "height": 925,
+    "columns": 9,
+    "cards": 9,
+    "images": 9,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": true,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "pricing",
+    "confidence": "medium",
+    "top": 3014,
+    "height": 831,
+    "columns": 4,
+    "cards": 4,
+    "images": 4,
+    "buttons": 4,
+    "links": 4,
+    "inputs": 0,
+    "background": "#ffffff",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "content",
+    "confidence": "low",
+    "top": 3845,
+    "height": 350,
+    "columns": 2,
+    "cards": 0,
+    "images": 22,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#ffffff",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 4345,
+    "height": 130,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "other",
+    "confidence": "low",
+    "top": 4545,
+    "height": 952,
+    "columns": 2,
+    "cards": 8,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": true,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "other",
+    "confidence": "low",
+    "top": 5647,
+    "height": 290,
+    "columns": 4,
+    "cards": 0,
+    "images": 4,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "testimonials",
+    "confidence": "medium",
+    "top": 5937,
+    "height": 528,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 4,
+    "links": 0,
+    "inputs": 0,
+    "background": "#ede9e3",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 11,
+    "role": "features",
+    "confidence": "low",
+    "top": 6465,
+    "height": 824,
+    "columns": 2,
+    "cards": 3,
+    "images": 1,
+    "buttons": 0,
+    "links": 5,
+    "inputs": 0,
+    "background": "#ede9e3",
+    "color": "#4d4d4d",
+    "gradient": true,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 12,
+    "role": "faq",
+    "confidence": "medium",
+    "top": 7289,
+    "height": 1265,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 10,
+    "links": 0,
+    "inputs": 0,
+    "background": "#ede9e3",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 13,
+    "role": "footer",
+    "confidence": "high",
+    "top": 8584,
+    "height": 442,
+    "columns": 1,
+    "cards": 0,
+    "images": 3,
+    "buttons": 1,
+    "links": 13,
+    "inputs": 2,
+    "background": "#000000 @0%",
+    "color": "#4d4d4d",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 7,
+  "backgrounds": 7,
+  "h1": "50px",
+  "textLength": 7778,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 50,
+   "displayFont": "Instrument Sans",
+   "systemFont": false,
+   "palette": 7,
+   "reveals": 0,
+   "hoverTransitions": 0.93,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b75/minnalife.com.jpg",
+  "nav": {
+   "height": 74,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#ffffff",
+   "linkCount": 17,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "数据展示": [
+    3
+   ],
+   "产品/作品网格": [
+    4
+   ],
+   "价格表": [
+    5
+   ],
+   "用户评价": [
+    10
+   ],
+   "功能介绍": [
+    11
+   ],
+   "FAQ": [
+    12
+   ],
+   "页脚": [
+    13
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "截图被弹窗遮住"
+ },
+ {
+  "url": "https://www.shopskin.co.uk/",
+  "title": "ShopSkin",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/shop-skin/",
+  "domain": "shopskin.co.uk",
+  "industries": [
+   "医疗健康",
+   "游戏"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_CONNECTION_RESET at https://www.shopskin.co.uk/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://www.flexe.com/",
+  "title": "Flexe",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/flexe/",
+  "domain": "flexe.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(Just a moment...)"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://westcoasttas.com.au/",
+  "title": "West Coast Tasmania",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/west-coast-tasmania/",
+  "domain": "westcoasttas.com.au",
+  "industries": [
+   "旅行"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "4 个区块,4677px → 行业整站",
+   "3 个视频,素材要替换",
+   "功能区:导航栏(nav) Hero 首屏(1)"
+  ],
+  "status": 200,
+  "pageHeight": 4677,
+  "sections": [
+   {
+    "index": 0,
+    "role": "nav",
+    "confidence": "high",
+    "top": 0,
+    "height": 80,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f5f4ed",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "hero",
+    "confidence": "high",
+    "top": 80,
+    "height": 905,
+    "columns": 2,
+    "cards": 0,
+    "images": 3,
+    "buttons": 2,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 985,
+    "height": 938,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 4,
+    "inputs": 0,
+    "background": "#f0582b",
+    "color": "#1a1a1a",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 1923,
+    "height": 184,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f0582b",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 2107,
+    "height": 975,
+    "columns": 1,
+    "cards": 0,
+    "images": 5,
+    "buttons": 1,
+    "links": 5,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f0582b",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 3082,
+    "height": 165,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f0582b",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 3282,
+    "height": 374,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f8f9e7",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 3656,
+    "height": 1023,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f8f9e7",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 3,
+  "fonts": 6,
+  "backgrounds": 9,
+  "h1": "50px",
+  "textLength": 1129,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 90,
+   "displayFont": "Sidetrack1",
+   "systemFont": false,
+   "palette": 9,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b75/westcoasttas.com.au.jpg",
+  "nav": {
+   "height": 900,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 5,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://www.nationaltrust.org.uk/",
+  "title": "National Trust",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/national-trust-uk/",
+  "domain": "nationaltrust.org.uk",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.evaluate: TypeError: Cannot read properties of null (reading 'innerText')"
+  ],
+  "status": 200,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "http://joen-ji.or.jp/",
+  "title": "広大山 浄円寺 | Joen-Ji",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/ba-joen-ji/",
+  "domain": "joen-ji.or.jp",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://joen-ji.or.jp/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "https://vossy.com/",
+  "title": "Vossy",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/vossy/",
+  "domain": "vossy.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://vossy.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S41 行业专项:无 ≥85"
  }
 ]
