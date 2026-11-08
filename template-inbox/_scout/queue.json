@@ -10710,6 +10710,12 @@
     "A": 4,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "数据展示": [
+    0
+   ]
   }
  },
  {
@@ -16472,6 +16478,15 @@
     "A": 6,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    7
+   ]
   }
  },
  {
@@ -22257,6 +22272,18 @@
     "A": 6,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    3
+   ]
   }
  },
  {
@@ -30200,7 +30227,17 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/dandyweng.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/dandyweng.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    7,
+    8
+   ]
+  }
  },
  {
   "url": "https://lab46.de/en",
@@ -34311,7 +34348,13 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/marianualart.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/marianualart.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://raworkshop.org/",
@@ -45516,6 +45559,24 @@
     "A": 4,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "数据展示": [
+    2,
+    11
+   ],
+   "产品/作品网格": [
+    3,
+    6,
+    9
+   ],
+   "功能介绍": [
+    5
+   ]
   }
  },
  {
@@ -48646,7 +48707,13 @@
     "B": 9
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/livinghouse.nz.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/livinghouse.nz.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://noahstokes.com/",
@@ -51233,7 +51300,9 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/eng.dipsy.team.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/eng.dipsy.team.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://surimpression.studiokhi.com/",
@@ -52152,7 +52221,16 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studionari.co.uk.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studionari.co.uk.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    0
+   ]
+  }
  },
  {
   "url": "https://generalidea.agency/",
@@ -55029,7 +55107,19 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/openinghours.studio.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/openinghours.studio.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "功能介绍": [
+    2
+   ],
+   "FAQ": [
+    3
+   ],
+   "页脚": [
+    4
+   ]
+  }
  },
  {
   "url": "https://www.codex.io/",
@@ -56867,7 +56957,16 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ufotimeline.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ufotimeline.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "CTA 横幅": [
+    1
+   ]
+  }
  },
  {
   "url": "https://www.qntmbody.com/",
