@@ -3345,5 +3345,82 @@
       "文案自写(虚构数字艺术画廊 Umbra House)"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S31",
+    "source": "minimal.gallery",
+    "url": "https://furrend.xyz/",
+    "domain": "furrend.xyz",
+    "scope": "section",
+    "dir": "template-inbox/furrend.xyz-hero-20261108",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Pawlore · Orange Split-Card Story Hero",
+    "titleZh": "Pawlore · 橙色分屏故事卡首屏",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "橙色纹理底上一张圆角分屏卡:左半大照片、右半橙底白字精选故事 + 白色胶囊按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "Rubik 可变字体用 font-weight 400 + font-variation-settings wght 900,与原站单字重字体注册为 400 的做法一致;若直接 font-weight 900 约 96.4(README 已说明)",
+      "右面板实测 #d63f00",
+      "原站导航与右下角音效按钮不属于这块"
+    ],
+    "substitutions": [
+      "Catalpa Ultrablack → Rubik wght 900;中文 ZCOOL KuaiLe / Noto Sans SC",
+      "云纹图片 → CSS 径向光斑 + SVG feTurbulence 60s 漂移",
+      "照片 → Picsum 1062",
+      "文案自写(虚构宠物故事平台 Pawlore)"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S31",
+    "source": "minimal.gallery",
+    "url": "https://furrend.xyz/",
+    "domain": "furrend.xyz",
+    "scope": "section",
+    "dir": "template-inbox/furrend.xyz-grid-20261108",
+    "sectionIndex": 3,
+    "category": "产品/作品网格",
+    "title": "Pawlore · Orange-Outlined Video Card Row",
+    "titleZh": "Pawlore · 橙色描边竖版视频卡片排",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "白色圆角面板带橙色四角括号,超粗橙色标题 + 副标,三张竖版圆角视频卡带播放钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测:1px 描边、卡片圆角 30px、面板圆角 32px、标题 62px(brief 估值有偏差)",
+      "四个橙色角括号按 brief 加,截图里原站不明显",
+      "第一轮 95:播放圆盘 rounded-full → rounded-[50%] 后 100"
+    ],
+    "substitutions": [
+      "Catalpa Ultrablack → Rubik wght 900;中文 ZCOOL KuaiLe / Noto Sans SC",
+      "10 个创作者视频 → Picsum 竖图(6 张循环)+ 播放圆盘",
+      "加鼠标拖拽滚动"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

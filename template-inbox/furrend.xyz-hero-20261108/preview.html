@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawlore · Story of the week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rubik:wght@300..900&family=Noto+Sans+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #ff4b00; color: #fff8f0; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+
+  .display-black {
+    font-family: "Rubik", "ZCOOL KuaiLe", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    font-variation-settings: "wght" 900;
+    letter-spacing: -1px;
+  }
+  html[lang="zh-CN"] .display-black { line-height: 1.3; letter-spacing: 0; }
+
+  .marble-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #ff4b00;
+    background-image:
+      radial-gradient(38% 30% at 96% 30%, rgba(255, 255, 255, 0.30), transparent 70%),
+      radial-gradient(34% 26% at 4% 88%, rgba(255, 255, 255, 0.26), transparent 70%),
+      radial-gradient(30% 22% at 84% 100%, rgba(255, 255, 255, 0.22), transparent 70%);
+  }
+  .marble-sky::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    opacity: 0.32;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.8 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+    background-size: 600px 600px;
+    animation: sky-drift 60s linear infinite alternate;
+  }
+  @keyframes sky-drift { to { transform: translate3d(-4%, 2%, 0); } }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .6s cubic-bezier(0, 0, .2, 1) backwards; }
+  @keyframes photo-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+  .photo-in { animation: photo-in 1.2s cubic-bezier(0, 0, .2, 1) backwards; }
+
+  .lang-btn[aria-pressed="true"] { background: #ffffff; color: #d63f00; }
+  .lang-btn[aria-pressed="false"]:hover { background: rgba(255, 255, 255, 0.2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marble-sky::before, .rise, .photo-in { animation: none !important; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-8{right:2rem}.top-8{top:2rem}.z-10{z-index:10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.-mt-px{margin-top:-1px}.mt-4{margin-top:1rem}.mt-\[18px\]{margin-top:18px}.mt-\[22px\]{margin-top:22px}.mt-\[25px\]{margin-top:25px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.h-6{height:1.5rem}.h-\[43px\]{height:43px}.h-full{height:100%}.min-h-\[100svh\]{min-height:100svh}.min-h-screen{min-height:100vh}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-\[1184px\]{max-width:1184px}.max-w-\[340px\]{max-width:340px}.max-w-\[464px\]{max-width:464px}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}.rounded-\[0_0_20px_20px\]{border-radius:0 0 20px 20px}.rounded-\[20px_20px_0_0\]{border-radius:20px 20px 0 0}.rounded-\[25px\]{border-radius:25px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-white\/90{border-color:hsla(0,0%,100%,.9)}.bg-black\/15{background-color:rgba(0,0,0,.15)}.bg-brand{--tw-bg-opacity:1;background-color:rgb(255 75 0/var(--tw-bg-opacity,1))}.bg-cream{--tw-bg-opacity:1;background-color:rgb(255 248 240/var(--tw-bg-opacity,1))}.bg-ember{--tw-bg-opacity:1;background-color:rgb(214 63 0/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-4{padding:1rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.pb-10{padding-bottom:2.5rem}.pt-8{padding-top:2rem}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13\.6px\]{font-size:13.6px}.text-\[14\.4px\]{font-size:14.4px}.text-\[15\.2px\]{font-size:15.2px}.text-\[16px\]{font-size:16px}.text-\[28px\]{font-size:28px}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[24\.8px\]{line-height:24.8px}.leading-\[30\.24px\]{line-height:30.24px}.tracking-\[0\.12em\]{letter-spacing:.12em}.text-cream{--tw-text-opacity:1;color:rgb(255 248 240/var(--tw-text-opacity,1))}.text-cream\/\[0\.78\]{color:rgba(255,248,240,.78)}.text-ember{--tw-text-opacity:1;color:rgb(214 63 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-\[transform\2c box-shadow\]{transition-property:transform,box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:shadow-\[0_6px_20px_rgba\(0\2c 0\2c 0\2c 0\.2\)\]:hover{--tw-shadow:0 6px 20px rgba(0,0,0,.2);--tw-shadow-colored:0 6px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}@media (min-width:768px){.md\:mt-0{margin-top:0}.md\:aspect-auto{aspect-ratio:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:rounded-\[0_24px_24px_0\]{border-radius:0 24px 24px 0}.md\:rounded-\[24px_0_0_24px\]{border-radius:24px 0 0 24px}.md\:px-14{padding-left:3.5rem;padding-right:3.5rem}.md\:py-12{padding-top:3rem;padding-bottom:3rem}.md\:text-\[18\.4px\]{font-size:18.4px}.md\:text-\[52px\]{font-size:52px}.md\:leading-\[28\.52px\]{line-height:28.52px}.md\:leading-\[56\.16px\]{line-height:56.16px}}</style>
+</head>
+<body class="min-h-screen bg-brand font-sans text-cream">
+<main class="relative min-h-screen bg-brand font-sans text-cream">
+  <div aria-hidden="true" data-s2t-ignore class="marble-sky"></div>
+
+  <section class="relative z-10 mx-auto flex min-h-[100svh] max-w-[1184px] items-stretch p-4">
+    <div class="grid w-full grid-cols-1 md:grid-cols-2">
+      <a href="#story" class="relative block aspect-[3/4] overflow-hidden rounded-[20px_20px_0_0] md:aspect-auto md:rounded-[24px_0_0_24px]">
+        <img class="photo-in absolute inset-0 h-full w-full object-cover" src="https://picsum.photos/id/1062/1152/1536" alt="A pug wrapped in a soft blanket on a bed">
+      </a>
+      <div class="flex flex-col justify-center -mt-px rounded-[0_0_20px_20px] bg-ember px-7 pb-10 pt-8 md:mt-0 md:rounded-[0_24px_24px_0] md:px-14 md:py-12">
+        <p class="rise text-[13.6px] font-semibold uppercase tracking-[0.12em] text-cream/[0.78]" style="animation-delay:.15s">Story of the week</p>
+        <h1 class="rise display-black mt-4 max-w-[340px] text-[28px] leading-[30.24px] text-cream md:text-[52px] md:leading-[56.16px]" style="animation-delay:.23s">Biscuit and Juno</h1>
+        <p class="rise mt-[25px] max-w-[464px] text-[16px] leading-[24.8px] text-cream/[0.78] md:text-[18.4px] md:leading-[28.52px]" style="animation-delay:.31s">In a tiny Lisbon bakery, two shop dogs run the early shift their own way.</p>
+        <p class="rise mt-[18px] text-[14.4px] text-cream/[0.78]" style="animation-delay:.39s">October 28, 2026</p>
+        <a href="#story" class="rise mt-[22px] inline-flex h-[43px] w-fit items-center rounded-[25px] bg-cream px-6 text-[15.2px] font-bold text-ember transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)]" style="animation-delay:.47s">Read the tale</a>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Language" data-s2t-ignore class="absolute right-8 top-8 z-20 flex overflow-hidden rounded-full border border-white/90 bg-black/15 text-[12px] font-semibold text-white">
+      <button type="button" data-lang="en" class="lang-btn h-6 px-2.5 transition-colors duration-200" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-6 px-2.5 transition-colors duration-200" aria-pressed="false">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+const I18N = { zh: {
+  "Pawlore · Story of the week": "Pawlore · 本周故事",
+  "Story of the week": "本周故事",
+  "Biscuit and Juno": "Biscuit 和 Juno",
+  "In a tiny Lisbon bakery, two shop dogs run the early shift their own way.": "里斯本一间小面包店里，两只店狗用自己的方式守着清早的班。",
+  "October 28, 2026": "2026 年 10 月 28 日",
+  "Read the tale": "读这个故事",
+  "A pug wrapped in a soft blanket on a bed": "裹着软毯子趴在床上的巴哥犬",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
