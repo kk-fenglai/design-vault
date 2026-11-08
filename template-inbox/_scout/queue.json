@@ -108495,5 +108495,233 @@
   "sectionScreened": true,
   "skip": true,
   "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://crd-select.de/",
+  "title": "CRD Select",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/crd-select/",
+  "domain": "crd-select.de",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://crd-select.de/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://whalelifestyle.com/",
+  "title": "Whale Lifestyle",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/whale-lifestyle/",
+  "domain": "whalelifestyle.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://whalelifestyle.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://guidedbycereal.com/",
+  "title": "Guided | Cereal Magazine",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/guided-cereal-magazine/",
+  "domain": "guidedbycereal.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://guidedbycereal.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://15daysinjapan.com/day-01/from-london-to-shibuya/",
+  "title": "15 Days in Japan",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/15-days-in-japan/",
+  "domain": "15daysinjapan.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://15daysinjapan.com/day-01/from-lo"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.hotelswelove.com/",
+  "title": "Hotels We Love",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/hotels-we-love/",
+  "domain": "hotelswelove.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.hotelswelove.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.anywhere-anywhere.com/",
+  "title": "Anywhere Anywhere",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/anywhere-anywhere/",
+  "domain": "anywhere-anywhere.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.anywhere-anywhere.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.nationaltraveller.com/",
+  "title": "National Traveller",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/national-traveller/",
+  "domain": "nationaltraveller.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.nationaltraveller.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.hipshops.com/",
+  "title": "Hip Shops",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/hip-shops/",
+  "domain": "hipshops.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.hipshops.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://alltomorrow.com/teaser/",
+  "title": "All Tomorrow",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/all-tomorrow/",
+  "domain": "alltomorrow.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://alltomorrow.com/teaser/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.unlistedcollection.com/",
+  "title": "Unlisted Collection",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/unlisted-collection/",
+  "domain": "unlistedcollection.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.unlistedcollection.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.kexhostel.is/",
+  "title": "Kex Hostel Reykjavik",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/kex-hostel-reykjavik/",
+  "domain": "kexhostel.is",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.kexhostel.is/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://thethousands.com.au/melbourne/",
+  "title": "The Thousands",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/the-thousands/",
+  "domain": "thethousands.com.au",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://thethousands.com.au/melbourne/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
  }
 ]
