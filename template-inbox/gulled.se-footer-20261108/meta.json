@@ -1,0 +1,12 @@
+{
+  "title": "Brygga · Giant Wordmark Showroom Footer",
+  "titleZh": "Brygga · 巨型字标展厅页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": ["Footer", "Charcoal", "Giant wordmark", "12-column grid", "Monochrome", "Bilingual EN/ZH"],
+  "tagsZh": ["页脚", "炭灰底", "巨型字标", "12 列网格", "单色", "中英双语"],
+  "description": "Charcoal footer on a 12-column grid: a mailing-list blurb with an underlined Subscribe link, three link columns (showrooms, social, discover), a giant lowercase wordmark scaled in vw across the bottom-left, and region and copyright lines in the corner, plus an EN / 中文 switch.",
+  "descriptionZh": "炭灰底的 12 列网格页脚：左侧邮件订阅说明（「订阅」带下划线），右侧展厅、社交、探索三列链接；左下角是按视口宽度缩放的巨型小写字标，右下角两行地区与版权小字，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

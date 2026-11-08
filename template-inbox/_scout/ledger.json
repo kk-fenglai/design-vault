@@ -2346,5 +2346,40 @@
       "五条原则文案自写"
     ],
     "notes": "95,唯一 WARN 是手机端横滑设计差异,等用户定例外"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S16",
+    "source": "minimal.gallery",
+    "url": "https://www.gulled.se/",
+    "domain": "gulled.se",
+    "dir": "template-inbox/gulled.se-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Brygga · Giant Wordmark Showroom Footer",
+    "titleZh": "Brygga · 巨型字标展厅页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "深灰底 + 四列小字(订阅 / 联系 / 社交 / 探索)+ 底部出血巨型小写字标;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "字标实测完整显示在左下(初筛以为被裁切),按实测做"
+    ],
+    "substitutions": [
+      "FT Aktual → Hanken Grotesk;字标 Bricolage Grotesque 700 窄体;中文 Noto Sans SC",
+      "品牌 Brygga(虚构丹麦家具展厅),城市 / 地区重写;Newsletter 弹窗不做"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
   }
 ]
