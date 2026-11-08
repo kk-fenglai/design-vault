@@ -2417,5 +2417,41 @@
       "文案全部重写(Larkspur Holdings)"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S17",
+    "source": "httpster",
+    "url": "https://byborre.com/",
+    "domain": "byborre.com",
+    "dir": "template-inbox/byborre.com-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Purlhaus · Knit-Texture Slogan Footer",
+    "titleZh": "Purlhaus · 针织纹理标语页脚",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 巨型「Vision, knitted」(第二个词带针织像素纹理)+ 字标 + 四列链接;纹理可用 CSS mask"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "初筛 #10 → 采集 #9;标语原站是 SVG 图,标题字号未计分,手工量 160 vs 157px"
+    ],
+    "substitutions": [
+      "Helvetica Neue → Inter;中文 Noto Sans SC",
+      "SVG 标语 + 针织图 mask → 文字 + 纯 CSS mask(两层 repeating-linear-gradient 小孔,缓慢下移)",
+      "字标自绘双 V 针脚 SVG;标语「Ideas, looped」自写"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

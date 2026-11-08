@@ -1,0 +1,38 @@
+{
+  "source": { "scope": "section", "sectionIndex": 9, "briefIndex": 10, "capturedAt": "2026-11-08", "viewport": [1440, 900] },
+  "brand": { "name": "Purlhaus", "industry": "knitted textile studio (fictional)", "tagline": ["Ideas,", "looped"] },
+  "tokens": {
+    "colors": { "page": "#f5f5f0", "footer": "#1b1b1b", "text": "#ffffff", "yarn": "#f0eee4", "label": "#888888", "seam": "#3d3d3b", "signal": "#fae210" },
+    "fonts": {
+      "latin": { "original": "Helvetica Neue", "replacement": "Inter", "weights": [400, 500], "reason": "system/commercial font; neutral grotesk → Inter" },
+      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 400", "reason": "neutral sans, textile-tech brand → 气质表「中性无衬线」行" }
+    },
+    "type": { "slogan": "15vw desktop (≈216px at 1440, capped 288px from 1920) / 28vw phone, weight 500, line-height 0.93", "links": "16px/24px 400", "wordmark": "15px 500 uppercase tracking 0.18em", "labels": "10px 400 uppercase #888888", "legal": "10px 400 uppercase", "footerBase": "13px/1.5" },
+    "radii": { "footerTop": "24px 24px 0 0", "langButton": "8px" },
+    "shadows": [],
+    "gradients": "none (only the two mask layers of the knit texture)"
+  },
+  "patterns": [
+    "Only two surfaces: near-black footer #1b1b1b on a warm off-white page #f5f5f0",
+    "One giant slogan row; everything else is 16px or smaller",
+    "Labels are 10px uppercase grey #888888, links 16px white, no icons",
+    "A single 1px seam line splits the slogan row from the link row",
+    "The footer content is a 50/50 split: brand + legal on the left, a 4-column link grid on the right",
+    "The second slogan word is a textured fill (pixel knit holes that drift), the first stays flat white"
+  ],
+  "principles": [
+    { "trigger": "footer needs a brand moment", "decision": "a giant two-word slogan in vw instead of imagery", "reason": "type is the image; no photos needed", "evidence": "slogan ≈ 160px cap height at 1440, two halves of 696px" },
+    { "trigger": "textile brand", "decision": "the second word is filled with a moving knit-pixel pattern", "reason": "carries the material without a photo", "evidence": "masked pixelated pattern drifting ~15px/s inside the word" },
+    { "trigger": "dense link area", "decision": "no shadows, no borders, no icons, no hover colour on column links", "reason": "keep the slogan the only loud element", "evidence": "column links have no visible hover change; tokens.shadows is empty", "restraint": true },
+    { "trigger": "rounded corners", "decision": "round only the footer's top two corners (24px)", "reason": "the footer reads as a sheet sliding over the page", "evidence": "border-radius 24px 24px 0 0", "restraint": true }
+  ],
+  "sections": [
+    {
+      "role": "footer", "category": "页脚", "height": { "1440": 538, "390": "≈ 700 (two-line slogan)" },
+      "layout": "slogan row (flex, two halves; stacks on phones) / 1px seam / grid: wordmark + legal left, 4-col link grid right (2 cols on phones)",
+      "elements": { "slogan": 2, "wordmark": 1, "columns": 4, "linksPerColumn": 3, "legal": "copyright + 2 links + 1 button" },
+      "motion": { "entrance": "none", "scrollReveal": "none", "loop": "knit holes drift down 0.12em per 1.6s, linear infinite", "hover": "legal links fade in 1px white underline 0.3s; language buttons hover #fae210" }
+    }
+  ],
+  "assets": []
+}

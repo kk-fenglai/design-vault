@@ -1,0 +1,12 @@
+{
+  "title": "Purlhaus · Knit-Texture Slogan Footer",
+  "titleZh": "Purlhaus · 针织纹理标语页脚",
+  "scope": "section",
+  "category": "页脚",
+  "tags": ["Footer", "Near-black", "Giant slogan", "Knit pixel texture", "CSS mask", "Bilingual EN/ZH"],
+  "tagsZh": ["页脚", "近黑底", "巨型标语", "针织像素纹理", "CSS 遮罩", "中英双语"],
+  "description": "Near-black footer with rounded top corners: a giant two-word slogan scaled in vw, the second word filled with a drifting knit-pixel texture made only with CSS masks, then a small wordmark, four three-link columns and a copyright row, plus an EN / 中文 switch.",
+  "descriptionZh": "顶部两角圆角的近黑页脚：按视口宽度缩放的巨型两词标语，第二个词用纯 CSS 遮罩做出缓慢流动的针织像素纹理；下面是小字标、四列各三条链接和版权行，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
