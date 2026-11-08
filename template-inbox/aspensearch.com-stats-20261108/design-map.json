@@ -1,0 +1,48 @@
+{
+  "brand": "Talbrook Search (fictional executive search firm for quant and tech hires)",
+  "source": { "scope": "section", "sectionIndex": 5, "mobileSectionIndex": 6, "role": "stats", "note": "three-panel stats wall below the hero area; extract.js guessed pricing because of the $ figure" },
+  "tokens": {
+    "colors": { "paper": "#ffffff", "ink": "#232323", "mint": "#a1ffcb", "stone": "#d9d9d9" },
+    "colorNote": "Measured values; the brief's #a6fbd0 / #1e1e1e were estimates. Page background around the block is #ffffff.",
+    "fonts": {
+      "sans": { "family": "Inter Tight", "weights": "400..500 variable, used at 450", "original": "Suisse Intl (commercial) at weight 450, letter-spacing -4%", "why": "closest free neo-grotesk with tight default spacing; variable axis renders 450 exactly" },
+      "zh": { "heading": "Noto Sans SC 400/500", "body": "Noto Sans SC 400/500", "why": "中性无衬线、金融 / 招聘气质,按气质表第二行" }
+    },
+    "type": {
+      "mint": "clamp(80px, 61.6px + 4.9vw, 140px) — 132px @1440, 140px @1920+, 80px mobile",
+      "dark": "80px at every width",
+      "stone": "clamp(64px, 67.7px + 3.27vw, 120px) — 115px @1440, 120px @1920+, 80px mobile",
+      "caption": "16px / 1.3 / 450, letter-spacing -0.04em",
+      "letterSpacing": "-0.04em everywhere"
+    },
+    "grid": {
+      "desktop": "4 equal columns, section 1000px tall, 1px #232323 top line, 1px vertical line at the half",
+      "panels": "dark col 3 top 0 360x200 sticky top:0; mint cols 1-2 from 200px to bottom 720x800; stone col 4 from 200px 360x400 sticky top:0",
+      "mobile": "4-col grid, each panel col-span-4, 200px tall, order dark / mint / stone, figures 80px"
+    },
+    "radii": "0 everywhere (lang pill excepted)",
+    "shadows": "only 1px #232323 hairlines drawn with box-shadow (0 1px 0 0, inset 1px 0 0 0)"
+  },
+  "patterns": [
+    "Panels are flat colour fields with square corners; structure comes from 1px #232323 lines, never from shadows",
+    "One type weight (450) and one tracking (-4%) for every text element",
+    "Figures sit top-left, captions sit bottom (mint caption bottom-right), 20px padding",
+    "Grid is four 25% columns at every width; panels span 1 or 2 columns and leave white cells open",
+    "Only three fills besides white: near-black, mint, light grey"
+  ],
+  "principles": [
+    { "trigger": "stats need emphasis", "decision": "scale the figure to 80–140px instead of adding icons or labels", "reason": "the number is the graphic", "evidence": "no icons, no headings in the block" },
+    { "trigger": "three stats of different weight", "decision": "offset panels of different sizes in a staircase", "reason": "hierarchy by area, not by colour intensity", "evidence": "mint 720x800, stone 360x400, dark 360x200", "restraint": false },
+    { "trigger": "temptation to decorate", "decision": "no gradients, radius, drop shadows or imagery", "reason": "Swiss grid look relies on flat fields and hairlines", "evidence": "radii [], gradients [], only 1px hairline shadows", "restraint": true }
+  ],
+  "motion": {
+    "counters": "digits are 0–9 strips in a 1em window that slide to the final digit when the panel is 40% in view; 1.4s cubic-bezier(0.16,1,0.3,1), 0.08s stagger per digit (original also renders digit strips; its trigger timing was not captured, scroll-probe found no CSS reveal here)",
+    "sticky": "dark and stone panels position: sticky; top: 0 inside their columns (original top: 60px under its own nav)",
+    "hover": "none in the block",
+    "entrance": "none"
+  },
+  "sections": [
+    { "role": "stats", "category": "数据展示", "layout": "4-col grid, 1000px", "content": { "dark": ["600+", "Hires closed since 2009"], "mint": ["$2M-6M", "Span of signed packages"], "stone": ["17+", "Years on the hiring desk"] } }
+  ],
+  "assets": []
+}
