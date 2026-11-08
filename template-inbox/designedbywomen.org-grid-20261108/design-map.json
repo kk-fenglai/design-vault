@@ -1,0 +1,142 @@
+{
+  "source": {
+    "scope": "section",
+    "sectionIndex": 2,
+    "slug": "grid"
+  },
+  "brand": "Ardent Archive",
+  "tokens": {
+    "colors": {
+      "ink": "#231f20",
+      "paper": "#ffffff",
+      "flame": "#ff5000"
+    },
+    "fonts": {
+      "display": {
+        "original": "DBW (custom high-contrast serif)",
+        "replacement": "DM Serif Display 400",
+        "reason": "custom font; DM Serif Display is the closest Google Fonts Didone-style display serif"
+      },
+      "body": {
+        "original": "Lelo (custom geometric sans)",
+        "replacement": "Figtree 400",
+        "reason": "custom font; geometric sans with double-storey a"
+      },
+      "zh": {
+        "title": "Noto Serif SC 600",
+        "body": "Noto Sans SC 400",
+        "reason": "editorial/gallery serif headings -> serif CJK title; English body is sans -> Noto Sans SC"
+      }
+    },
+    "type": {
+      "eyebrow": "15px/20px 400 uppercase",
+      "display": "90px/0.99 400 (mobile 50px)",
+      "body": "16px/28px 400",
+      "button": "19px 400, pad 24px 42px, h69 (mobile 17px, 16px 30px, h51-53)"
+    },
+    "radii": [
+      "110px pill (mobile 70px)",
+      "50% fill circle"
+    ],
+    "shadows": [],
+    "containerPadding": "30px desktop / 20px mobile, no max-width"
+  },
+  "patterns": [
+    "Only two surface colours inside the dark blocks: near-black #231f20 and white; the single accent is #ff5000 (eyebrow, solid pill, marquee dot)",
+    "Every eyebrow is a 15px uppercase sans label sitting directly above a 90px serif display line",
+    "All buttons are 110px-radius pills with 19px regular text and 24px/42px padding; hover is a white fill sliding in from the top with text turning #231f20 in 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "Images are never rounded, never shadowed and never framed; they sit as bare rectangles on the dark ground",
+    "Display type is regular weight (400) everywhere; there is no bold sans headline",
+    "Scroll reveals are small: opacity 0 -> 1 with a 10px upward shift"
+  ],
+  "principles": [
+    {
+      "trigger": "Gallery needs rhythm",
+      "decision": "uneven image heights with staggered top offsets and 90px gaps",
+      "reason": "reads as an exhibition wall, not a product grid",
+      "evidence": "4 images 278px wide, heights 327/347/358/185, offsets 15/6/0/87",
+      "restraint": false
+    },
+    {
+      "trigger": "Depth on a dark ground",
+      "decision": "no shadows, no borders on images",
+      "reason": "the photographs carry the colour",
+      "evidence": "0 box-shadows in both blocks",
+      "restraint": true
+    },
+    {
+      "trigger": "Accent colour",
+      "decision": "only #ff5000, used in 3 small places",
+      "reason": "keeps the serif and photos dominant",
+      "evidence": "eyebrow text, Discover pill, marquee dot",
+      "restraint": true
+    },
+    {
+      "trigger": "No gradients",
+      "decision": "flat fills only",
+      "reason": "museum-label tone",
+      "evidence": "no gradients inside either block",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "reveal": "opacity 0 -> 1, y 10px -> 0 when in view (original JS driven; duration written as 1s cubic-bezier(0.19,1,0.22,1), estimated)",
+    "buttonHover": "white circular fill slides down from above, text colour -> #231f20, 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "marquee": "continuous left drift of the designer name, ~100px/s (estimated)",
+    "photoParallax": "portrait scaled 1.1 and shifted up to ±56px with scroll",
+    "imageLoad": "images fade/scale in 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s"
+  },
+  "sections": [
+    {
+      "role": "grid",
+      "category": "产品/作品网格",
+      "layout": "centered header (eyebrow, 90px serif headline, orange pill) over a two-slide horizontal track; each slide = 4 bare images 278px wide (at 1440) with heights 327/347/358/185 and top offsets 15/6/0/87, 90px gaps, a 460px two-line caption bottom-left; thin-line arrows bottom-right",
+      "background": "#231f20",
+      "padding": "85px 30px 66px (mobile 63px 20px 60px)",
+      "mobile": "headline 50px on two lines, images as 2-column staggered grid, captions hidden, arrows below at both edges",
+      "motion": "header + gallery reveal opacity 0/y10; drag and arrows scroll one slide; pill white fill hover"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "slide1-0",
+      "url": "https://picsum.photos/id/157/556/654",
+      "credit": "koichi nakajima / Unsplash"
+    },
+    {
+      "slot": "slide1-1",
+      "url": "https://picsum.photos/id/225/556/694",
+      "credit": "Vee O / Unsplash"
+    },
+    {
+      "slot": "slide1-2",
+      "url": "https://picsum.photos/id/942/556/716",
+      "credit": "Carl Nenzen Loven / Unsplash"
+    },
+    {
+      "slot": "slide1-3",
+      "url": "https://picsum.photos/id/39/556/370",
+      "credit": "Luke Chesser / Unsplash"
+    },
+    {
+      "slot": "slide2-4",
+      "url": "https://picsum.photos/id/954/556/600",
+      "credit": "Todd Quackenbush / Unsplash"
+    },
+    {
+      "slot": "slide2-5",
+      "url": "https://picsum.photos/id/488/556/716",
+      "credit": "Monstruo Estudio / Unsplash"
+    },
+    {
+      "slot": "slide2-6",
+      "url": "https://picsum.photos/id/949/556/480",
+      "credit": "Drew Patrick Miller / Unsplash"
+    },
+    {
+      "slot": "slide2-7",
+      "url": "https://picsum.photos/id/26/556/672",
+      "credit": "Vadim Sherbakov / Unsplash"
+    }
+  ]
+}

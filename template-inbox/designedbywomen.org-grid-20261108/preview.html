@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ardent Archive · Exhibition Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #231f20; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .t-display { line-height: 1.3; font-weight: 600; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pill { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; border-radius: 70px; padding: 16px 30px; font-size: 17px; line-height: 19px; color: #ffffff; transition: color 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+  @media (min-width: 768px) { .pill { border-radius: 110px; padding: 24px 42px; font-size: 19px; line-height: 21px; } }
+  .pill::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: #ff5000; }
+  .pill-fill { position: absolute; left: -25%; top: 0; z-index: -1; width: 150%; height: 200%; border-radius: 50%; background: #ffffff; transform: translateY(-105%); transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+  .pill:hover { color: #231f20; }
+  .pill:hover .pill-fill { transform: translateY(-25%); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), transform 1s cubic-bezier(0.19, 1, 0.22, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .lang-btn[aria-pressed="true"] { background: #ffffff; color: #231f20; }
+  .lang-btn[aria-pressed="false"] { background: #231f20; color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Figtree,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-5{right:1.25rem}.top-5{top:1.25rem}.isolate{isolation:isolate}.-z-10{z-index:-10}.z-20{z-index:20}.mt-10{margin-top:2.5rem}.mt-5{margin-top:1.25rem}.mt-\[100px\]{margin-top:100px}.mt-\[10px\]{margin-top:10px}.mt-\[42px\]{margin-top:42px}.mt-\[43px\]{margin-top:43px}.mt-\[44px\]{margin-top:44px}.mt-\[60px\]{margin-top:60px}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[278\/185\]{aspect-ratio:278/185}.aspect-\[278\/240\]{aspect-ratio:278/240}.aspect-\[278\/300\]{aspect-ratio:278/300}.aspect-\[278\/327\]{aspect-ratio:278/327}.aspect-\[278\/336\]{aspect-ratio:278/336}.aspect-\[278\/347\]{aspect-ratio:278/347}.aspect-\[278\/358\]{aspect-ratio:278/358}.h-8{height:2rem}.h-\[35px\]{height:35px}.h-\[38px\]{height:38px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-\[35px\]{width:35px}.w-\[46px\]{width:46px}.w-full{width:100%}.max-w-\[460px\]{max-width:460px}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.snap-none{scroll-snap-type:none}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-start{scroll-snap-align:start}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[110px\]{border-radius:110px}.border{border-width:1px}.border-paper{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(35 31 32/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-\[60px\]{padding-bottom:60px}.pt-\[63px\]{padding-top:63px}.text-center{text-align:center}.font-display{font-family:DM Serif Display,Noto Serif SC,Georgia,serif}.font-sans{font-family:Figtree,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[50px\]{font-size:50px}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-\[0\.99\]{line-height:.99}.leading-\[20px\]{line-height:20px}.leading-\[28px\]{line-height:28px}.leading-none{line-height:1}.text-flame{--tw-text-opacity:1;color:rgb(255 80 0/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(35 31 32/var(--tw-text-opacity,1))}.text-paper{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-\[400ms\]{transition-duration:.4s}.ease-\[cubic-bezier\(0\.19\2c 1\2c 0\.22\2c 1\)\]{transition-timing-function:cubic-bezier(.19,1,.22,1)}.active\:cursor-grabbing:active{cursor:grabbing}.disabled\:opacity-30:disabled{opacity:.3}@media (min-width:768px){.md\:absolute{position:absolute}.md\:bottom-0{bottom:0}.md\:right-0{right:0}.md\:right-\[30px\]{right:30px}.md\:top-6{top:1.5rem}.md\:mt-0{margin-top:0}.md\:mt-\[105px\]{margin-top:105px}.md\:mt-\[12px\]{margin-top:12px}.md\:mt-\[15px\]{margin-top:15px}.md\:mt-\[40px\]{margin-top:40px}.md\:mt-\[52px\]{margin-top:52px}.md\:mt-\[6px\]{margin-top:6px}.md\:mt-\[70px\]{margin-top:70px}.md\:mt-\[87px\]{margin-top:87px}.md\:block{display:block}.md\:flex{display:flex}.md\:h-\[358px\]{height:358px}.md\:h-\[50px\]{height:50px}.md\:h-\[53px\]{height:53px}.md\:w-\[50px\]{width:50px}.md\:w-\[60px\]{width:60px}.md\:w-\[calc\(\(100\%-270px\)\/4\)\]{width:calc(25% - 67.5px)}.md\:justify-end{justify-content:flex-end}.md\:justify-between{justify-content:space-between}.md\:gap-\[39px\]{gap:39px}.md\:px-\[30px\]{padding-left:30px;padding-right:30px}.md\:pb-\[66px\]{padding-bottom:66px}.md\:pt-\[85px\]{padding-top:85px}.md\:text-\[90px\]{font-size:90px}}</style>
+</head>
+<body class="bg-paper">
+<div data-s2t-ignore aria-hidden="true" class="fixed inset-0 -z-10 bg-paper"></div>
+<main class="relative min-h-screen bg-paper py-[10vh] font-sans text-ink">
+  <section class="relative overflow-hidden bg-ink px-5 pt-[63px] pb-[60px] text-paper md:px-[30px] md:pt-[85px] md:pb-[66px]">
+    <div data-s2t-ignore role="group" aria-label="Language" class="absolute right-5 top-5 z-20 flex gap-1 md:right-[30px] md:top-6">
+      <button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-8 w-11 rounded-[110px] border border-paper text-[13px] leading-none transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-8 w-11 rounded-[110px] border border-paper text-[13px] leading-none transition-colors duration-300">中文</button>
+    </div>
+    <div>
+      <div class="reveal text-center">
+        <h2 class="text-[15px] uppercase leading-[20px] text-flame">Exhibition</h2>
+        <h3 class="t-display mt-[10px] font-display text-[50px] font-normal leading-[0.99] md:mt-[15px] md:text-[90px]">A Season of Quiet Objects</h3>
+        <div class="mt-[44px] md:mt-[52px]"><a href="#" class="pill"><span class="pill-fill" aria-hidden="true"></span>Explore</a></div>
+      </div>
+      <div class="reveal relative mt-[43px] md:mt-[105px]" style="transition-delay:.1s">
+        <div data-track class="no-scrollbar flex cursor-grab snap-x snap-mandatory overflow-x-auto active:cursor-grabbing">
+          <article class="w-full shrink-0 snap-start select-none"><div class="grid grid-cols-2 items-start gap-x-5 md:flex md:h-[358px] md:justify-between"><figure class="md:mt-[15px] md:w-[calc((100%-270px)/4)]"><img src="https://picsum.photos/id/157/556/654" alt="Steel stool draped with a woven blanket" draggable="false" class="block aspect-[278/327] w-full object-cover"></figure><figure class="mt-10 md:mt-[6px] md:w-[calc((100%-270px)/4)]"><img src="https://picsum.photos/id/225/556/694" alt="Glass teapot beside a porcelain cup" draggable="false" class="block aspect-[278/347] w-full object-cover"></figure><figure class="mt-5 md:mt-0 md:w-[calc((100%-270px)/4)]"><img src="https://picsum.photos/id/942/556/716" alt="White concrete wall folding toward the sky" draggable="false" class="block aspect-[278/358] w-full object-cover"></figure><figure class="mt-[60px] md:mt-[87px] md:w-[calc((100%-270px)/4)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/39/556/370" alt="Record player tonearm resting on a disc" draggable="false" class="block aspect-[278/185] w-full object-cover"></figure></div><p class="mt-[100px] hidden max-w-[460px] text-[16px] leading-[28px] md:block">Walk through forty hand-built pieces from the Ardent Archive, each one chosen for the way it quietly changes a room.</p></article>
+          <article class="w-full shrink-0 snap-start select-none"><div class="grid grid-cols-2 items-start gap-x-5 md:flex md:h-[358px] md:justify-between"><figure class="md:mt-[40px] md:w-[calc((100%-270px)/4)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/954/556/600" alt="Stairwell seen through a narrow window" draggable="false" class="block aspect-[278/300] w-full object-cover"></figure><figure class="mt-10 md:mt-0 md:w-[calc((100%-270px)/4)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/488/556/716" alt="Clay bowl on a wooden board" draggable="false" class="block aspect-[278/358] w-full object-cover"></figure><figure class="mt-5 md:mt-[70px] md:w-[calc((100%-270px)/4)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/949/556/480" alt="Spiral gallery under a glass dome" draggable="false" class="block aspect-[278/240] w-full object-cover"></figure><figure class="mt-[60px] md:mt-[12px] md:w-[calc((100%-270px)/4)]"><img loading="lazy" decoding="async" src="https://picsum.photos/id/26/556/672" alt="Wallet, glasses and headphones laid out in a row" draggable="false" class="block aspect-[278/336] w-full object-cover"></figure></div><p class="mt-[100px] hidden max-w-[460px] text-[16px] leading-[28px] md:block">Room two gathers chairs, vessels and stairwells drawn by makers whose names rarely made it onto the label.</p></article>
+        </div>
+        <div class="mt-[42px] flex items-center justify-between md:absolute md:bottom-0 md:right-0 md:mt-0 md:justify-end md:gap-[39px]">
+          <button type="button" data-prev aria-label="Previous" disabled class="grid h-[38px] w-[46px] place-items-center text-[13px] text-paper transition-opacity duration-[400ms] ease-[cubic-bezier(0.19,1,0.22,1)] disabled:opacity-30 md:h-[53px] md:w-[60px]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="h-[35px] w-[35px] md:h-[50px] md:w-[50px]"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg></button>
+          <button type="button" data-next aria-label="Next" class="grid h-[38px] w-[46px] place-items-center text-[13px] text-paper transition-opacity duration-[400ms] ease-[cubic-bezier(0.19,1,0.22,1)] disabled:opacity-30 md:h-[53px] md:w-[60px]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="h-[35px] w-[35px] md:h-[50px] md:w-[50px]"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  var track = document.querySelector("[data-track]"), prev = document.querySelector("[data-prev]"), next = document.querySelector("[data-next]");
+  var count = track.children.length;
+  function index() { return Math.round(track.scrollLeft / track.clientWidth); }
+  function sync() { var i = index(); prev.disabled = i <= 0; next.disabled = i >= count - 1; }
+  track.addEventListener("scroll", sync, { passive: true });
+  function go(d) { track.scrollBy({ left: d * track.clientWidth, behavior: reduce ? "auto" : "smooth" }); }
+  prev.addEventListener("click", function () { go(-1); });
+  next.addEventListener("click", function () { go(1); });
+  var dragging = false, startX = 0, start = 0;
+  track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; dragging = true; startX = e.clientX; start = track.scrollLeft; track.classList.add("snap-none"); track.setPointerCapture(e.pointerId); });
+  track.addEventListener("pointermove", function (e) { if (!dragging) return; track.scrollLeft = start - (e.clientX - startX); });
+  function end() { if (!dragging) return; dragging = false; var target = Math.round(track.scrollLeft / track.clientWidth) * track.clientWidth; track.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" }); setTimeout(function () { track.classList.remove("snap-none"); }, 500); }
+  track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
+  sync();
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Exhibition": "展览",
+  "A Season of Quiet Objects": "器物静默的一季",
+  "Explore": "去看看",
+  "Walk through forty hand-built pieces from the Ardent Archive, each one chosen for the way it quietly changes a room.": "走进 Ardent Archive 的四十件手作器物，每一件都因为能悄悄改变一个房间而被选中。",
+  "Room two gathers chairs, vessels and stairwells drawn by makers whose names rarely made it onto the label.": "第二展厅汇集了椅子、器皿与楼梯间，它们的设计者，名字很少出现在展签上。",
+  "Previous": "上一组",
+  "Next": "下一组",
+  "Language": "语言",
+  "Steel stool draped with a woven blanket": "搭着织毯的钢制凳子",
+  "Glass teapot beside a porcelain cup": "玻璃茶壶与瓷杯",
+  "White concrete wall folding toward the sky": "折向天空的白色混凝土墙",
+  "Record player tonearm resting on a disc": "搁在唱片上的唱臂",
+  "Stairwell seen through a narrow window": "窄窗里的楼梯间",
+  "Clay bowl on a wooden board": "木板上的陶碗",
+  "Spiral gallery under a glass dome": "玻璃穹顶下的螺旋展廊",
+  "Wallet, glasses and headphones laid out in a row": "排成一行的钱包、眼镜与耳机",
+  "Ardent Archive · Exhibition Gallery": "Ardent Archive · 展览画廊"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

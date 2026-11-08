@@ -2648,5 +2648,81 @@
       "题材改为虚构社区花园 Furrow Commons,文案全部重写"
     ],
     "notes": "按序号 100,i18n 全过;仓库首个 FAQ"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "httpster",
+    "url": "https://designedbywomen.org/",
+    "domain": "designedbywomen.org",
+    "scope": "section",
+    "dir": "template-inbox/designedbywomen.org-grid-20261108",
+    "sectionIndex": 2,
+    "category": "产品/作品网格",
+    "title": "Ardent Archive · Draggable Exhibition Gallery",
+    "titleZh": "Ardent Archive · 可拖拽展览画廊",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底大衬线标题 + 橙色胶囊 + 高低错落的 4 图横向画廊"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "宽屏:原站标题按 6.25vw 缩放,预览固定 90px",
+      "手机端每屏改为 2 列错落 4 图(原站一屏一图)"
+    ],
+    "substitutions": [
+      "DBW → DM Serif Display;Lelo → Figtree;中文 Noto Serif SC / Noto Sans SC",
+      "Swiper → 原生横向 scroll-snap + 拖拽 + 箭头",
+      "展品图 Picsum 157/225/942/39/954/488/949/26",
+      "文案自写(虚构展览机构 Ardent Archive)"
+    ],
+    "notes": "按序号 100,i18n 全过;仓库首个产品/作品网格"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "httpster",
+    "url": "https://designedbywomen.org/",
+    "domain": "designedbywomen.org",
+    "scope": "section",
+    "dir": "template-inbox/designedbywomen.org-cta-20261108",
+    "sectionIndex": 4,
+    "category": "CTA 横幅",
+    "title": "Ardent Archive · Maker of the Month Split Banner",
+    "titleZh": "Ardent Archive · 本月创作者分屏横幅",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "左黑右照片分屏,跑马灯衬线姓名,描边胶囊按钮"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "达标",
+    "warns": [
+      "按序号 96:原站手机端被 extract.js 拆成 3 块(肖像 / 跑马灯 / 作品+按钮),预览是 1 块,--mobile-map 1:0 后 100;桌面端未用 map 全过",
+      "宽屏:原站姓名按 6.25vw 缩放,预览固定 90px / 877px"
+    ],
+    "substitutions": [
+      "DBW → DM Serif Display;Lelo → Figtree;中文 Noto Sans SC",
+      "JS 跑马灯 → CSS 无限位移",
+      "肖像 Picsum 1027 + grayscale,作品 Picsum 951",
+      "设计师改为虚构人物 Isolde Varenne,文案自写"
+    ],
+    "notes": "--map 100,i18n 全过"
   }
 ]
