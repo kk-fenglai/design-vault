@@ -2999,5 +2999,44 @@
       "文案全部自写(代码审查主题)"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S24",
+    "source": "httpster",
+    "url": "https://bielkeyang.com/",
+    "domain": "bielkeyang.com",
+    "dir": "template-inbox/bielkeyang.com-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "CTA 横幅",
+    "title": "Ostra & Lind · Team Portrait Contact CTA",
+    "titleZh": "Ostra & Lind · 团队肖像联系 CTA",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深海军蓝底带淡网格纹,两行衬线邀请语 + 淡黄胶囊按钮,三张团队肖像 + 等宽字联系方式,右栏地址 / 社交 / 标签胶囊"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "标题字体实为几何无衬线 Deckard,非 brief 猜的衬线;实测底色 #0e1527、按钮 #f5e3a3、肖像圆角 10px",
+      "原站 body 色在块周围看不到,pageBackground 取 #0e1527",
+      "IBM Plex Mono 略宽,1440 标签胶囊折行 2/3/3"
+    ],
+    "substitutions": [
+      "Deckard → Figtree 400;ABC Rom Mono → IBM Plex Mono;中文 Noto Sans SC",
+      "指针响应 canvas 条纹 → 静态 CSS 双层渐变 + 径向遮罩",
+      "肖像 Picsum 1005 / 1027 / 64",
+      "人名、职位、地址、标签全部虚构(设计工作室 Ostra & Lind)"
+    ],
+    "notes": "按序号 100(单块基准),i18n 全过"
   }
 ]

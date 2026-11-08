@@ -1,0 +1,12 @@
+{
+  "title": "Ostra & Lind · Team Portrait Contact CTA",
+  "titleZh": "Ostra & Lind · 团队肖像联系 CTA",
+  "scope": "section",
+  "category": "CTA 横幅",
+  "tags": ["CTA", "Navy", "Team portraits", "Monospace labels", "Pill tags", "Bilingual EN/ZH"],
+  "tagsZh": ["CTA", "深海军蓝", "团队肖像", "等宽小字", "胶囊标签", "中英双语"],
+  "description": "Navy studio contact band: a two-line invitation with one butter-yellow pill button, three equal team portraits with name, role, email and phone in uppercase mono, and a side column with the studio address, social links and dark-blue topic pills over a faint CSS bar-grid texture, with an EN / 中文 switch.",
+  "descriptionZh": "深海军蓝的工作室联系横幅：两行邀请语配一颗淡黄胶囊按钮，三张等宽团队肖像，下面用等宽大写字写姓名、职位、邮箱和电话；右侧一栏是地址、社交链接和深蓝话题胶囊，背景叠一层很淡的竖条网格纹理，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
