@@ -72957,5 +72957,1291 @@
   "sectionTypes": {},
   "sectionScreened": true,
   "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://www.julesesick.com/",
+  "title": "julesesick.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "julesesick.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 1,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": "15px",
+  "textLength": 39,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 15,
+   "displayFont": "__abcDiatype_a630ea",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://www.mahferraz.com/",
+  "title": "mahferraz.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "mahferraz.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "40 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 40,
+  "fonts": 1,
+  "backgrounds": 1,
+  "h1": null,
+  "textLength": 124,
+  "loginWall": false,
+  "lang": "",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/mahferraz.com.jpg",
+  "nav": {
+   "height": 21,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 5,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://www.fantasticman.com/",
+  "title": "fantasticman.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "fantasticman.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "6 个区块,10172px → 行业整站",
+   "功能区:导航栏(nav) 功能介绍(3) CTA 横幅(7,12) 价格表(10)"
+  ],
+  "status": 200,
+  "pageHeight": 10172,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 54,
+    "height": 846,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 900,
+    "height": 216,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "content",
+    "confidence": "low",
+    "top": 1116,
+    "height": 120,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "features",
+    "confidence": "low",
+    "top": 1236,
+    "height": 2897,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 28,
+    "links": 100,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": true
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 4133,
+    "height": 216,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "content",
+    "confidence": "low",
+    "top": 4349,
+    "height": 241,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 4638,
+    "height": 531,
+    "columns": 28,
+    "cards": 0,
+    "images": 29,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "cta",
+    "confidence": "low",
+    "top": 5529,
+    "height": 151,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 0,
+    "inputs": 1,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "other",
+    "confidence": "low",
+    "top": 5702,
+    "height": 216,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "content",
+    "confidence": "low",
+    "top": 5918,
+    "height": 120,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "pricing",
+    "confidence": "medium",
+    "top": 6086,
+    "height": 1722,
+    "columns": 9,
+    "cards": 0,
+    "images": 13,
+    "buttons": 13,
+    "links": 19,
+    "inputs": 4,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 11,
+    "role": "other",
+    "confidence": "low",
+    "top": 7809,
+    "height": 216,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 12,
+    "role": "cta",
+    "confidence": "low",
+    "top": 8025,
+    "height": 453,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 1,
+    "inputs": 6,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 13,
+    "role": "other",
+    "confidence": "low",
+    "top": 8478,
+    "height": 216,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 1,
+  "h1": "17.568px",
+  "textLength": 8051,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 55,
+   "displayFont": "Diplomat_Beta",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 8,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/fantasticman.com.jpg",
+  "nav": {
+   "height": 54,
+   "position": "sticky",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    3
+   ],
+   "CTA 横幅": [
+    7,
+    12
+   ],
+   "价格表": [
+    10
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://rootling.place/",
+  "title": "rootling.place",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "rootling.place",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 1,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 1,
+  "h1": "43.2px",
+  "textLength": 6188,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 43,
+   "displayFont": "Helvetica Neue",
+   "systemFont": true,
+   "palette": 1,
+   "reveals": 1,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 2,
+    "B": 6
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/rootling.place.jpg",
+  "nav": {
+   "height": 30,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 1,
+   "hasCta": true,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://americanhaiku.xyz/",
+  "title": "americanhaiku.xyz",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "americanhaiku.xyz",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "1 个视频,素材要替换",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 1,
+  "backgrounds": 1,
+  "h1": null,
+  "textLength": 239,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 20,
+   "displayFont": "Neureal Mono",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/americanhaiku.xyz.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://soniabailey.es/",
+  "title": "soniabailey.es",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "soniabailey.es",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 0,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 0,
+  "h1": "10px",
+  "textLength": 62,
+  "loginWall": false,
+  "lang": "es",
+  "signals": {
+   "h1px": 14,
+   "displayFont": "Host Grotesk",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://wip.llc/",
+  "title": "wip.llc",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "wip.llc",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 1,
+  "h1": "9px",
+  "textLength": 1098,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 10,
+   "displayFont": "SF Pro Text",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/wip.llc.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://themostbeautifulswissbooks.com/",
+  "title": "themostbeautifulswissbooks.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "themostbeautifulswissbooks.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "3 个区块,19747px → 行业整站",
+   "功能区:Hero 首屏(1,2)"
+  ],
+  "status": 200,
+  "pageHeight": 19747,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 67,
+    "height": 1512,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "hero",
+    "confidence": "high",
+    "top": 1579,
+    "height": 422,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "hero",
+    "confidence": "high",
+    "top": 2001,
+    "height": 578,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 5,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2579,
+    "height": 241,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 11530,
+    "height": 84,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 11700,
+    "height": 84,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 11870,
+    "height": 84,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 12355,
+    "height": 1482,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": "20px",
+  "textLength": 8706,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 20,
+   "displayFont": "Helvetica Neue",
+   "systemFont": true,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/themostbeautifulswissbooks.com.jpg",
+  "nav": null,
+  "sectionTypes": {
+   "Hero 首屏": [
+    1,
+    2
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://www.syeranyrvana.com/",
+  "title": "syeranyrvana.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "syeranyrvana.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "6 个区块,4785px → 行业整站",
+   "3 个视频,素材要替换",
+   "功能区:导航栏(nav) Hero 首屏(1) 价格表(3) 页脚(5)"
+  ],
+  "status": 200,
+  "pageHeight": 4785,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "hero",
+    "confidence": "high",
+    "top": 900,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 1800,
+    "height": 900,
+    "columns": 10,
+    "cards": 0,
+    "images": 10,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "pricing",
+    "confidence": "medium",
+    "top": 2718,
+    "height": 623,
+    "columns": 10,
+    "cards": 0,
+    "images": 10,
+    "buttons": 0,
+    "links": 10,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 3359,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "footer",
+    "confidence": "high",
+    "top": 4259,
+    "height": 526,
+    "columns": 12,
+    "cards": 0,
+    "images": 1,
+    "buttons": 1,
+    "links": 9,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#5a5a5a",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 3,
+  "fonts": 3,
+  "backgrounds": 1,
+  "h1": "13.5px",
+  "textLength": 1260,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 14,
+   "displayFont": "CMU Sans Serif",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 13,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 11
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/syeranyrvana.com.jpg",
+  "nav": {
+   "height": 248,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 20,
+   "hasCta": true,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "价格表": [
+    3
+   ],
+   "页脚": [
+    5
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://theweldingclub.com/",
+  "title": "theweldingclub.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "theweldingclub.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,920px)→ 只做 Hero 首屏功能区",
+   "功能区:导航栏(nav) Hero 首屏(0)"
+  ],
+  "status": 200,
+  "pageHeight": 920,
+  "sections": [
+   {
+    "index": 0,
+    "role": "hero",
+    "confidence": "high",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 4,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 10,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 2,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 3,
+  "backgrounds": 0,
+  "h1": "12.6px",
+  "textLength": 209,
+  "loginWall": false,
+  "lang": "de",
+  "signals": {
+   "h1px": 16,
+   "displayFont": "Times New Roman",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/theweldingclub.com.jpg",
+  "nav": {
+   "height": 30,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 4,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://julienvonschultzendorff.com/",
+  "title": "julienvonschultzendorff.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "julienvonschultzendorff.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "8 个视频,素材要替换",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 8,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 7712,
+  "loginWall": false,
+  "lang": "",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/julienvonschultzendorff.com.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
+ },
+ {
+  "url": "https://www.specialproduction.agency/",
+  "title": "specialproduction.agency",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "specialproduction.agency",
+  "industries": [
+   "作品集"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(5 块,900px)→ 只做 Hero 首屏功能区",
+   "2 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 2,
+  "fonts": 2,
+  "backgrounds": 4,
+  "h1": null,
+  "textLength": 1078,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 18,
+   "displayFont": "displayBlack",
+   "systemFont": false,
+   "palette": 4,
+   "reveals": 1,
+   "hoverTransitions": 1,
+   "cursor": true,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 10
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b33/specialproduction.agency.jpg",
+  "nav": {
+   "height": 64,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 4,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:无 ≥85 功能区(fantasticman 订阅表单 84)"
  }
 ]
