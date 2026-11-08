@@ -5540,6 +5540,29 @@
     "E": 18
    },
    "note": "深色画布 + 渐变卡片墙(CSS 可画)+ 节点图 + 价格表;SaaS"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    1
+   ],
+   "CTA 横幅": [
+    3,
+    6,
+    11
+   ],
+   "产品/作品网格": [
+    5
+   ],
+   "价格表": [
+    8
+   ]
   }
  },
  {
@@ -26350,6 +26373,12 @@
     "E": 16
    },
    "note": "彩色胶囊跑马灯 + 色块条 + 压缩衬线混排 + 便签评价卡"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -29699,6 +29728,15 @@
     "E": 14
    },
    "note": "彩色字样块轮换(蓝/黄/绿/红)+ 巨型字号展示;字体厂牌,但风格和 Halbfett 不同"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    10
+   ]
   }
  },
  {
@@ -31036,6 +31074,15 @@
     "E": 13
    },
    "note": "米白 + 淡紫条码竖线 + 衬线标题;AI 法务,CSS 可画"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    13
+   ]
   }
  },
  {
@@ -31082,7 +31129,16 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/abgd.it.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/abgd.it.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
+  }
  },
  {
   "url": "https://studiopingpong.com/",
@@ -32801,6 +32857,25 @@
     "E": 13
    },
    "note": "白底 + 青绿莫尔条纹同心圆 + 粗 grotesk + 浅蓝色块卡;数字医疗,CSS 可画"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    5,
+    7
+   ],
+   "功能介绍": [
+    6
+   ],
+   "CTA 横幅": [
+    9
+   ],
+   "页脚": [
+    10
+   ]
   }
  },
  {
@@ -44550,6 +44625,21 @@
     "E": 14
    },
    "note": "深绿底 + 鲑鱼橙大字 + 等轴测插画 + 数据卡;年度回顾式金融站,插画要自绘"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "用户评价": [
+    3
+   ],
+   "数据展示": [
+    4
+   ]
   }
  },
  {
@@ -48355,7 +48445,20 @@
     "B": 7
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/shortsentence.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/shortsentence.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    2,
+    6
+   ],
+   "CTA 横幅": [
+    9
+   ]
+  }
  },
  {
   "url": "https://axeldurand.eu/",
@@ -48647,6 +48750,28 @@
     "E": 14
    },
    "note": "蓝 / 米 / 橙圆角色块 + 大圆角卡 + 数据圆环;照片可换"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "产品/作品网格": [
+    2,
+    4
+   ],
+   "数据展示": [
+    5
+   ],
+   "CTA 横幅": [
+    9
+   ],
+   "页脚": [
+    10
+   ]
   }
  },
  {
@@ -48853,17 +48978,37 @@
    }
   },
   "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/kyivcc.de.jpg",
-  "taste": {
-   "total": 86,
-   "scores": {
-    "A": 19,
-    "B": 15,
-    "C": 19,
-    "D": 17,
-    "E": 16
-   },
-   "note": "绿色海报式大字 + 剪纸贴纸 + 倾斜白条 + FAQ 列表 + 表单;纯 CSS 可画(主题换成社区俱乐部)"
-  }
+  "taste": 86,
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ],
+   "FAQ": [
+    6
+   ],
+   "页脚": [
+    7
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 6,
+    "category": "FAQ",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 16,
+      "D": 17,
+      "E": 18
+     },
+     "note": "绿底黑字超粗压缩大写问题列表 + 右侧粗 + 号,无边框海报式手风琴"
+    },
+    "batch": "S20"
+   }
+  ]
  },
  {
   "url": "https://studioboum.com/en",
@@ -51026,7 +51171,29 @@
     "B": 7
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/fiveyears.portorocha.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/fiveyears.portorocha.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    3,
+    5,
+    7,
+    10,
+    11
+   ],
+   "数据展示": [
+    9
+   ],
+   "产品/作品网格": [
+    12
+   ]
+  }
  },
  {
   "url": "https://mainfra.me/",
@@ -52304,17 +52471,64 @@
    }
   },
   "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/labs.chaingpt.org.jpg",
-  "taste": {
-   "total": 80,
-   "scores": {
-    "A": 18,
-    "B": 15,
-    "C": 18,
-    "D": 16,
-    "E": 13
+  "taste": 86,
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "价格表": [
+    5,
+    6
+   ],
+   "功能介绍": [
+    7,
+    8
+   ],
+   "FAQ": [
+    9
+   ],
+   "产品/作品网格": [
+    10
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 18
+     },
+     "note": "格纸底,像素显示字 PORT FOLIO 标题卡 + 横向滚动的项目卡(字标 + 2×2 数据格)"
+    },
+    "batch": "S20"
    },
-   "note": "像素 / 终端风大字 + 白底网格 + 橙色点缀;机器人渲染要换几何 SVG"
-  }
+   {
+    "sectionIndex": 9,
+    "category": "FAQ",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 18
+     },
+     "note": "格纸网格头部(FAQ 字标卡 / 3D 小物 / 标题)+ 等宽字问题行,橙色切角 + 号"
+    },
+    "batch": "S20"
+   }
+  ]
  },
  {
   "url": "https://patrickjohnson.work",
