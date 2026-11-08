@@ -3721,5 +3721,41 @@
       "封面改 1680×1050 截取后缩放"
     ],
     "notes": "严格分 95,差分为原站隐藏列轨造成的测量假象;待用户定例外"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S38",
+    "source": "httpster",
+    "url": "https://menudurable.ca/",
+    "domain": "menudurable.ca",
+    "dir": "template-inbox/menudurable.ca-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Ripplefare · Peach Hero with Multiply Shapes",
+    "titleZh": "Ripplefare · 桃色叠印几何 Hero",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "桃色底,居中白色超大圆润无衬线标题 + 黑色副标,下半一组半透明叠印几何色块(橙圆 / 绿斜条 / 黄矩形 / 红方 / 紫椭圆 / 绿平行四边形)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机标题按实测 48px",
+      "橙色加载屏与固定导航未做"
+    ],
+    "substitutions": [
+      "Basier Circle → Figtree 500/700;中文 Noto Sans SC",
+      "canvas 物理掉落色块 → 7 个 CSS 色块(2 个 clip-path)multiply 叠印,错开掉落回弹 + 8px 漂浮"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过,1920/2560 目检"
   }
 ]

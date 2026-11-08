@@ -108267,5 +108267,233 @@
   "sectionScreened": true,
   "skip": true,
   "screenNote": "S41 行业专项:无 ≥85"
+ },
+ {
+  "url": "http://www.goodfinds.co/",
+  "title": "Good Finds",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/good-finds/",
+  "domain": "goodfinds.co",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.goodfinds.co/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://joandso.com/",
+  "title": "JO&SO",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/jo-and-so/",
+  "domain": "joandso.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://joandso.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.meatpacking-district.com/",
+  "title": "Meatpacking District",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/meatpacking-district/",
+  "domain": "meatpacking-district.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.meatpacking-district.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.augartenhotel.at/",
+  "title": "Augarten Art Hotel",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/augarten-art-hotel/",
+  "domain": "augartenhotel.at",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.augartenhotel.at/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.volkshotel.nl/",
+  "title": "Volkshotel Amsterdam",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/volkshotel-amsterdam/",
+  "domain": "volkshotel.nl",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.volkshotel.nl/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://grandferdinand.com/",
+  "title": "Grand Ferdinand",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/grand-ferdinand/",
+  "domain": "grandferdinand.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://grandferdinand.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://wethepeoplestyle.com/",
+  "title": "We The People",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/we-the-people/",
+  "domain": "wethepeoplestyle.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://wethepeoplestyle.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://verana.com/",
+  "title": "Verana",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/verana/",
+  "domain": "verana.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://verana.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://bonjourfrance.us/",
+  "title": "Bonjour France",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/bonjour-france/",
+  "domain": "bonjourfrance.us",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://bonjourfrance.us/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://palais-coburg.com/",
+  "title": "Palais Coburg",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/palais-coburg/",
+  "domain": "palais-coburg.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://palais-coburg.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "https://beta.virginamerica.com/",
+  "title": "Virgin America",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/virgin-america/",
+  "domain": "beta.virginamerica.com",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://beta.virginamerica.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
+ },
+ {
+  "url": "http://www.letswander.net/",
+  "title": "Let's Wander",
+  "source": "httpster",
+  "tags": [],
+  "via": "https://httpster.net/website/lets-wander/",
+  "domain": "letswander.net",
+  "industries": [
+   "旅行"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.letswander.net/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "域名失效(httpster 行业标签旧站)"
  }
 ]
