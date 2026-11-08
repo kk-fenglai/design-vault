@@ -1,0 +1,48 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 0 },
+  "meta": { "title": "Solvane · Year-in-Review Gradient Wordmark Hero", "scope": "section", "category": "Hero 首屏", "tags": ["Annual report", "Giant wordmark", "Gradient", "Film grain", "Year badge", "Bilingual EN/ZH"], "language": "en" },
+  "tokens": {
+    "colors": {
+      "sectionBase": "#010101",
+      "wordmark": "#dbdcd7",
+      "ui": "#ffffff",
+      "brandMark": "#000000",
+      "pageLayer": "#ece7e0",
+      "gradientStops": "measured column average at 1440x900: y0 #020202, y90 #141925, y150 #333a54, y210 #5b5c7a, y270 #797189, y330 #978596, y390 #b397a3, y450 #c4a5ad, y510 #c8a7ae, y570 #cc9aa3, y630 #d1818e, y690 #d4677a, y750 #d78591, y810 #d7b3b5, y870 #dad7d2"
+    },
+    "fonts": {
+      "display": { "original": "Koulen (self-hosted, rendered through a WebGL canvas)", "replacement": "Koulen 400 (Google Fonts)", "reason": "same family is on Google Fonts; visible cap height measured from screenshot (265px at 1440x900) instead of the DOM font-size" },
+      "ui": { "original": "Helvetica Neue 600", "replacement": "Inter 600 / 800", "reason": "Helvetica Neue is not on Google Fonts" },
+      "zh": { "title": "ZCOOL QingKe HuangYou (wordmark only)", "body": "Noto Sans SC 500/700", "reason": "粗体展示 / 海报气质,窄长字 → 表中「粗体展示、运动、潮流、海报」一行" }
+    },
+    "type": {
+      "h1": { "role": "wordmark wrapper", "size": "36px (24px < sm); visible lines use --wm = min(26.46vw, 42.3vh, 530px), mobile min(45.4vw, 21vh)", "weight": "400", "lineHeight": "0.8" },
+      "button": { "size": "16px", "weight": "600" },
+      "note": { "size": "14px", "weight": "600", "lineHeight": "1.25", "letterSpacing": "-0.025em" },
+      "label": { "size": "16px", "weight": "600", "letterSpacing": "-0.025em" }
+    },
+    "layout": { "containerMaxWidth": "1440px wrapper (full width at 1440)", "insets": "32px desktop, 24px mobile" },
+    "radii": ["50% ellipse pills and badge", "9999px dots and switch"],
+    "shadows": [],
+    "buttons": { "primary": { "height": 44, "width": 92, "radius": "50%", "border": "2px #ffffff", "background": "transparent", "hover": "bg #ffffff, text #010101, 150ms" } }
+  },
+  "patterns": [
+    "Everything sits on one full-screen vertical gradient; no panels or cards",
+    "The wordmark is one flat light-grey colour, centred, two lines at ~265px cap height",
+    "Controls are ellipse (50% radius) outlined pills, 2px white stroke, touching edge to edge",
+    "Small labels are Helvetica-style 600 at 14–16px with slight negative tracking",
+    "Only one dark element: the small black brand mark at the bottom centre",
+    "Grain covers the whole gradient evenly"
+  ],
+  "principles": [
+    { "trigger": "giant display wordmark", "decision": "flat fill, no outline or gradient on the letters", "reason": "the gradient behind does all the colour work", "evidence": "letters measure a uniform #dbdcd7", "restraint": true },
+    { "trigger": "decorative depth", "decision": "no shadows, glows or blur", "reason": "depth comes only from gradient + grain", "evidence": "no box-shadow in this block", "restraint": true },
+    { "trigger": "rounded shapes", "decision": "only full ellipses / full pills", "reason": "echoes the ellipse year badge", "evidence": "radii 50% and 9999px only", "restraint": true },
+    { "trigger": "motion", "decision": "no entrance or scroll animations on the hero; only the background moves", "reason": "keeps the type static and legible", "evidence": "scroll probe found 0 reveals", "restraint": true }
+  ],
+  "motion": { "entrance": "none", "scrollReveal": "none", "loop": "gradient background-position drift 18s ease-in-out infinite alternate", "hover": "pill buttons bg white / text ink 150ms", "smoothScroll": "original uses Lenis; not needed for a one-screen block" },
+  "sections": [
+    { "index": 0, "role": "hero", "layout": "full-screen, wordmark centred absolutely, controls absolute at corners", "elements": ["2 ellipse pill buttons (menu, sound)", "2-line note", "chapter label + 5 dots", "2-line wordmark (4 lines on phones)", "SVG year badge", "brand mark"], "height": "100svh" }
+  ],
+  "assets": []
+}

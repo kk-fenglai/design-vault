@@ -3270,5 +3270,43 @@
       "文案与数字全部重写(数据治理主题)"
     ],
     "notes": "按序号 100(16/16),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S29",
+    "source": "minimal.gallery",
+    "url": "https://2025.driftime.com",
+    "domain": "2025.driftime.com",
+    "dir": "template-inbox/2025.driftime.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Solvane · Year-in-Review Gradient Wordmark Hero",
+    "titleZh": "Solvane · 年度回顾渐变字标首屏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "黑→深蓝→粉→米白竖向颗粒渐变,两行超大压缩无衬线「IMPACT / REPORT」,中间双椭圆年份徽记,左上两个胶囊按钮,右上分节圆点"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站字标由画布绘制、文字透明,字号按截图可见大写高 265px 定",
+      "静音按钮只切换图标;未加 Lenis"
+    ],
+    "substitutions": [
+      "WebGL 着色器渐变 → 17 段 CSS 线性渐变 + 18s 漂移 + SVG feTurbulence 颗粒",
+      "字标 Koulen 保留;Helvetica Neue → Inter",
+      "Logo SVG → 文字字标 SOLVANE®;双椭圆徽记自绘",
+      "中文字标 ZCOOL QingKe HuangYou,小字 Noto Sans SC"
+    ],
+    "notes": "按序号 100(25/25),i18n 全过"
   }
 ]
