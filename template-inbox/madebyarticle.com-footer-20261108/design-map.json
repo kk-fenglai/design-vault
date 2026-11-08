@@ -1,0 +1,51 @@
+{
+  "source": { "scope": "section", "sectionIndex": 9, "role": "footer", "capturedAt": "2026-11-08", "viewports": [1440, 390] },
+  "brand": "Mettle",
+  "tokens": {
+    "colors": { "background": "#000000", "foreground": "#c4dbe0", "pillFill": "#c4dbe0", "pillText": "#000000", "rule": "#c4dbe0" },
+    "fonts": {
+      "sans": { "original": "Suisse Intl (commercial)", "replacement": "Inter Tight 400" },
+      "serif": { "original": "Rhymes Display (commercial)", "replacement": "Instrument Serif 400" },
+      "wordmark": { "original": "SVG wordmark drawn in the sans", "replacement": "live text, Inter Tight 400, font-size = container width x 0.3897" },
+      "zh": { "heading": "Noto Serif SC 400 (serif call-out line)", "body": "Noto Sans SC 400", "reason": "editorial studio look: serif display line + neutral grotesk body" }
+    },
+    "type": {
+      "label": "16px / 400 / opacity .75 (mobile 14px)",
+      "tagline": "serif 34px / 400 / lh 1.1 / tracking -0.02em (mobile 24px)",
+      "email": "sans 34px / 400 (mobile 24px)",
+      "links": "16px / 400 (mobile 14px)"
+    },
+    "container": "full width minus 32px gutters (1376px at 1440, no max width); mobile 16px gutters",
+    "radii": ["25.6px (mobile 22px) pill buttons"],
+    "shadows": [],
+    "texture": "10% fixed film grain (SVG feTurbulence)"
+  },
+  "patterns": [
+    "Exactly two colors: black ground, pale blue-grey #c4dbe0 for every text, rule and fill",
+    "Single weight 400 everywhere, hierarchy comes from size and serif/sans contrast only",
+    "1px #c4dbe0 rules are the only dividers (top of footer; above the wordmark on mobile)",
+    "Small 26px pill icon buttons filled with the foreground color, black icon",
+    "Wordmark is the dominant element: ~56% of the block height, edge to edge, last letter cut by the edge",
+    "Grain overlay over a flat black ground"
+  ],
+  "principles": [
+    { "trigger": "footer needs a brand moment", "decision": "one edge-to-edge wordmark instead of link columns", "reason": "the name is the sign-off", "evidence": "SVG wordmark 1376x384 in a 681px footer", "restraint": false },
+    { "trigger": "contact is the only action", "decision": "email as large text + two icon pills (send / copy)", "reason": "no form friction", "evidence": "callout row with 34px email and 26px pills", "restraint": false },
+    { "trigger": "dark page", "decision": "no shadows, no gradients, no glow except a 1.5px hover text-shadow", "reason": "flat ground keeps the wordmark crisp", "evidence": "shadows [] / gradients []", "restraint": true },
+    { "trigger": "typography", "decision": "one weight (400) only", "reason": "scale contrast does the work", "evidence": "all type tokens weight 400", "restraint": true }
+  ],
+  "motion": {
+    "callout": "opacity 0 -> 1, translateY 16px -> 0, 0.6s ease, on scroll into view",
+    "wordmark": "letters fade in one after another, opacity 0.3s ease-in-out, 0.08s stagger",
+    "bottomLinks": "opacity + translateY 16px, 0.6s ease, staggered",
+    "hover": "links: text-shadow 0 0 1.5px currentColor, 0.3s"
+  },
+  "sections": [
+    {
+      "role": "footer",
+      "layout": "callout row (flex-wrap 1/4 + 3/4; stacked on mobile) / wordmark / bottom row (copyright left, 4 links right)",
+      "copy": { "label": "Say Hello", "tagline": "Let’s build something worth keeping.", "email": "hello@mettlestudio.co", "copyright": "© 2026 Mettle", "links": ["Jobs", "Journal", "Vimeo", "Terms"] }
+    }
+  ],
+  "assets": []
+}

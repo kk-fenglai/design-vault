@@ -2139,5 +2139,40 @@
       "h1 改为视觉隐藏的页面标题"
     ],
     "notes": "按序号 100(62/62),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S13",
+    "source": "dark.design",
+    "url": "https://madebyarticle.com/",
+    "domain": "madebyarticle.com",
+    "dir": "template-inbox/madebyarticle.com-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Mettle · Giant Wordmark Contact Footer",
+    "titleZh": "Mettle · 巨型字标联系页脚",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 浅灰蓝巨型字标占满 + 顶部一行联系语 + 底部小链接;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站页脚无 max-width,宽屏字标跟着放大"
+    ],
+    "substitutions": [
+      "Suisse Intl → Inter Tight 400;Rhymes Display → Instrument Serif;中文 Noto Serif SC / Noto Sans SC",
+      "SVG 字标 → 文字 Mettle,字号 = 容器宽 × 0.39;颗粒 feTurbulence"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过"
   }
 ]
