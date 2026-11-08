@@ -38248,23 +38248,6 @@
       }
     },
     "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/stellar.work.jpg",
-    "pick": [
-      {
-        "index": 10,
-        "category": "CTA 横幅",
-        "taste": {
-          "total": 86,
-          "scores": {
-            "A": 19,
-            "B": 14,
-            "C": 18,
-            "D": 17,
-            "E": 18
-          },
-          "note": "黑底 + 巨型浅灰衬线三行标语(一个词下划线)+ 描边胶囊按钮;纯排版 CTA"
-        }
-      }
-    ],
     "sectionScreened": true
   },
   {

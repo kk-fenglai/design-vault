@@ -2284,5 +2284,31 @@
       "加了百分比计数动效(原站无,README 已写)"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S15",
+    "source": "dark.design",
+    "url": "https://www.stellar.work/",
+    "domain": "stellar.work",
+    "dir": "",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "CTA 横幅",
+    "title": "",
+    "titleZh": "",
+    "taste": {
+      "total": 0,
+      "scores": {},
+      "note": "拼图标签看错站,德语衬线 CTA 不是这个站的"
+    },
+    "score": 0,
+    "mode": "",
+    "status": "失败",
+    "warns": [
+      "子代理采集后 #10 是三栏页脚,整页没有描述的块;未生成目录"
+    ],
+    "substitutions": [],
+    "notes": "主流程选块时没有单独核对截图(违反了 11-06 加的规则)"
   }
 ]
