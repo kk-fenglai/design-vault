@@ -3038,5 +3038,44 @@
       "人名、职位、地址、标签全部虚构(设计工作室 Ostra & Lind)"
     ],
     "notes": "按序号 100(单块基准),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S25",
+    "source": "minimal.gallery",
+    "url": "https://neuemontreal.com/",
+    "domain": "neuemontreal.com",
+    "dir": "template-inbox/neuemontreal.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Port Velmora · Red Poster Type Hero",
+    "titleZh": "Port Velmora · 红色海报字标首屏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "正红海报底,左上两行白色粗无衬线,细黑分隔线,右上锯齿圆环印章,下半超大黑色字标 + 右下复古街景照"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机端按 brief(照片在字标下方),原站照片在上方",
+      "裁剪数据:页面底色 #1a1a1a → #d82f2f,去掉只来自导航的颜色 / 按钮 / 圆角,补实测标题色 #ebebeb"
+    ],
+    "substitutions": [
+      "PP Neue Montreal → Inter Tight;中文 Noto Sans SC",
+      "SVG 字标图片 → 文字「Port / Velmora」14.9vw",
+      "Lottie 字母环印章 → 自绘 14 段锯齿 SVG 环 24s 旋转",
+      "纸纹图片 → SVG feTurbulence",
+      "复古街景视频 → Picsum 164 + 暖色滤镜"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

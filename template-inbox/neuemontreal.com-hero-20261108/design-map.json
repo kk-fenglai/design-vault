@@ -1,0 +1,49 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 0 },
+  "meta": { "title": "Port Velmora · Red Poster Type Hero", "scope": "section", "category": "Hero 首屏", "tags": ["Poster", "Red", "Giant wordmark", "Paper grain", "Rotating stamp", "Bilingual EN/ZH"], "language": "en" },
+  "tokens": {
+    "colors": { "background": "#d82f2f", "ink": "#1a1a1a", "paper": "#ebebeb", "grainTint": "rgb(255, 95, 85) noise at ~60% alpha, rendered surface ≈ #ef4c45" },
+    "fonts": {
+      "sans": { "original": "PP Neue Montreal (Text Regular / Bold)", "replacement": "Inter Tight 400 / 700", "reason": "商业字体;Inter Tight 是同类窄间距 grotesque", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" },
+      "zh": { "title": "Noto Sans SC 700", "body": "Noto Sans SC 400", "reason": "粗体海报气质 → 表中「粗体展示、海报」一行" }
+    },
+    "type": {
+      "h1": { "role": "description paragraph", "size": "24px (min(1.667vw,24px)); mobile 15px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.03em" },
+      "h2": { "role": "white two-line title", "size": "74.08px (min(5.144vw,74.08px)); mobile 7.6vw", "weight": "700", "lineHeight": "0.9" },
+      "wordmark": { "size": "14.9vw (≈215px at 1440); mobile 25.5vw", "weight": "700", "lineHeight": "0.85", "letterSpacing": "-0.045em" }
+    },
+    "layout": { "containerMaxWidth": "none (full bleed, 24px side padding; 16px on phones)", "paddingTop": "80px", "paddingBottom": "24px" },
+    "radius": { "photo": "0", "switch": "9999px (language switch only)" },
+    "shadow": null,
+    "buttons": null
+  },
+  "effects": [
+    { "name": "paper-grain", "css": "absolute overlay, SVG feTurbulence fractalNoise baseFrequency 1.1, 3 octaves, tinted (1, .373, .333), alpha = noise + 0.1, color-interpolation-filters sRGB", "usedIn": ["hero"] },
+    { "name": "photo-warm", "css": "filter: sepia(0.18) saturate(1.1) contrast(1.04)", "usedIn": ["hero"] }
+  ],
+  "patterns": [
+    { "rule": "所有分隔都是 1px #1a1a1a 通栏横线,四条线把首屏切成「标题 / 说明 / 留白 / 字标」", "evidence": ["hero"] },
+    { "rule": "只有三种颜色:红底、近黑、浅灰白;白色只给小标题,黑色给说明、字标、印章", "evidence": ["hero"] },
+    { "rule": "所有元素直角,没有圆角、没有阴影", "evidence": ["hero"] },
+    { "rule": "字重只有 400 和 700", "evidence": ["hero"] },
+    { "rule": "超大字标贴左,照片压右下,两者底边对齐", "evidence": ["hero"] }
+  ],
+  "principles": [
+    { "trigger": "首屏要有冲击力", "decision": "靠超大黑色字标 + 满屏正红,不加按钮和渐变", "reason": "海报式排版,字本身就是主视觉", "evidence": "首屏 0 个按钮(导航除外)、0 处渐变", "restraint": true },
+    { "trigger": "区分层级", "decision": "用 1px 黑线和大段留白,不用卡片和阴影", "reason": "像印刷品的版式网格", "evidence": "全站 shadows 为空", "restraint": true },
+    { "trigger": "红底太平", "decision": "叠一层细颗粒纸纹", "reason": "复古旅行手册的纸感", "evidence": "首屏整屏一张纹理图层", "restraint": false }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none (scroll-probe: 0 reveals in the hero)",
+    "hover": "none in the block",
+    "loop": "stamp rotates continuously (interaction probe saw ≈82° rotation during the sampling window); rebuilt as 24s linear infinite"
+  },
+  "responsive": "<768px: title 7.6vw beside a 19.5vw stamp, paragraph 15px, wordmark 25.5vw spans the content width, photo full width below the wordmark (brief decision), switch top-right corner; ≥1440 title and paragraph stop growing, stamp/wordmark/photo keep scaling with vw",
+  "sections": [
+    { "role": "hero", "category": "Hero 首屏", "sourceIndex": 0, "height": "100svh (900 at 1440×900)", "layout": "column: 2-col top row (title | stamp), rule, paragraph, flex spacer, rule, wordmark + photo row, rule", "copy": { "title": "Visitor's / Field Manual", "paragraph": "A pocket handbook for setting Port Velmora / at every size, weight and language.", "wordmark": "Port / Velmora" } }
+  ],
+  "assets": [
+    { "slot": "hero-photo", "kind": "image", "ratio": "418:316", "url": "https://picsum.photos/id/164/836/632", "credit": "Linh Nguyen on Unsplash, via Lorem Picsum", "notes": "canal with townhouses and boats, already warm-toned; checked at 600px: no readable text or logos" }
+  ]
+}
