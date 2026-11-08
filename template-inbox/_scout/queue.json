@@ -4545,6 +4545,12 @@
     "E": 13
    },
    "note": "米白 + 橄榄绿线描植物架 + 巨型字标 + 插画卡;教育(植物指南);插画要自绘"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "页脚": [
+    11
+   ]
   }
  },
  {
@@ -10991,6 +10997,15 @@
     "A": 12,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    13
+   ]
   }
  },
  {
@@ -11618,6 +11633,15 @@
     "A": 12,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
   }
  },
  {
@@ -12131,6 +12155,18 @@
     "A": 14,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    2
+   ],
+   "页脚": [
+    3
+   ]
   }
  },
  {
@@ -18022,6 +18058,12 @@
     "A": 10,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -22400,6 +22442,22 @@
     "A": 10,
     "B": 7
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "FAQ": [
+    1
+   ],
+   "价格表": [
+    2,
+    4
+   ],
+   "CTA 横幅": [
+    8
+   ]
   }
  },
  {
@@ -25857,6 +25915,18 @@
     "A": 10,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    11
+   ]
   }
  },
  {
@@ -26424,6 +26494,20 @@
     "A": 10,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    3,
+    7,
+    10
+   ]
   }
  },
  {
@@ -30222,7 +30306,19 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/early.works.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/early.works.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    1
+   ]
+  }
  },
  {
   "url": "https://www.gardenintel.com/",
@@ -31534,17 +31630,34 @@
    }
   },
   "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cassettemusic.com.jpg",
-  "taste": {
-   "total": 85,
-   "scores": {
-    "A": 18,
-    "B": 16,
-    "C": 18,
-    "D": 17,
-    "E": 16
-   },
-   "note": "黑底 + 荧光黄巨型字标 + 拼贴照片 + 五条彩色色带服务列表;音乐品牌机构,色带 CSS 可画"
-  }
+  "taste": 87,
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    8
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "taste": {
+     "total": 87,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 18
+     },
+     "note": "黑色颗粒底,通栏超大黄色字标,胶囊标签导航 + 右侧标语,底部黄色均衡器条"
+    },
+    "batch": "S21"
+   }
+  ]
  },
  {
   "url": "https://www.lifetime.life/",
@@ -48398,6 +48511,22 @@
     "E": 15
    },
    "note": "淡紫 + 深绿扇形几何首屏 + 衬线标题 + 浅灰卡 + 产品列表;财富管理,几何 CSS 可画"
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "价格表": [
+    2
+   ],
+   "功能介绍": [
+    4,
+    11
+   ]
   }
  },
  {
@@ -50625,7 +50754,25 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/boringdice.app.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/boringdice.app.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    8
+   ],
+   "FAQ": [
+    10
+   ],
+   "页脚": [
+    12
+   ]
+  }
  },
  {
   "url": "https://videotoflip.com",
