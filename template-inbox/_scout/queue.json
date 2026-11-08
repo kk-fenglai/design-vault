@@ -68746,5 +68746,856 @@
   ],
   "status": 522,
   "sectionScreened": true
+ },
+ {
+  "url": "https://mariannavonfedak.com/",
+  "title": "Marianna von Fedak",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "mariannavonfedak.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.title: Execution context was destroyed, most likely because of a navigation"
+  ],
+  "status": 403,
+  "sectionScreened": true
+ },
+ {
+  "url": "https://www.icebug.com/",
+  "title": "Icebug",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "icebug.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "HTTP 429"
+  ],
+  "status": 429,
+  "sectionScreened": true
+ },
+ {
+  "url": "https://wschupfer.com/",
+  "title": "Walter Schupfer Management",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "wschupfer.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "4 个区块,4146px → 行业整站",
+   "21 个视频,素材要替换",
+   "功能区:导航栏(nav) 页脚(6)"
+  ],
+  "status": 200,
+  "pageHeight": 4146,
+  "sections": [
+   {
+    "index": 0,
+    "role": "nav",
+    "confidence": "high",
+    "top": 0,
+    "height": 83,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 5,
+    "links": 17,
+    "inputs": 1,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 340,
+    "height": 720,
+    "columns": 1,
+    "cards": 0,
+    "images": 45,
+    "buttons": 0,
+    "links": 24,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 1240,
+    "height": 720,
+    "columns": 36,
+    "cards": 0,
+    "images": 66,
+    "buttons": 0,
+    "links": 30,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2140,
+    "height": 720,
+    "columns": 1,
+    "cards": 0,
+    "images": 54,
+    "buttons": 0,
+    "links": 30,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 3040,
+    "height": 720,
+    "columns": 36,
+    "cards": 0,
+    "images": 66,
+    "buttons": 0,
+    "links": 36,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 3880,
+    "height": 91,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "footer",
+    "confidence": "high",
+    "top": 4041,
+    "height": 105,
+    "columns": 3,
+    "cards": 0,
+    "images": 2,
+    "buttons": 1,
+    "links": 4,
+    "inputs": 1,
+    "background": "#f7f7f7",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 21,
+  "fonts": 2,
+  "backgrounds": 4,
+  "h1": null,
+  "textLength": 4153,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 4,
+   "reveals": 9,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 4,
+    "B": 11
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b16/wschupfer.com.jpg",
+  "nav": {
+   "height": 83,
+   "position": "static",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 17,
+   "hasCta": false,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    6
+   ]
+  },
+  "sectionScreened": true
+ },
+ {
+  "url": "https://neuemontreal.com/",
+  "title": "PP Neue Montreal",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "neuemontreal.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "16 个区块,22708px → 行业整站",
+   "钉屏站(6 幕),site-to-template 走 pinned-probe + compare --pinned",
+   "1 个视频,素材要替换",
+   "功能区:导航栏(nav) Hero 首屏(0)"
+  ],
+  "status": 200,
+  "pageHeight": 22708,
+  "sections": [
+   {
+    "index": 0,
+    "role": "hero",
+    "confidence": "high",
+    "top": 0,
+    "height": 900,
+    "columns": 2,
+    "cards": 0,
+    "images": 3,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#d82f2f",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "content",
+    "confidence": "low",
+    "top": 900,
+    "height": 900,
+    "columns": 2,
+    "cards": 0,
+    "images": 4,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#1a1a1a",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 1858,
+    "height": 368,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2250,
+    "height": 90,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#1a1a1a",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 2340,
+    "height": 282,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 2622,
+    "height": 1400,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#1a1a1a",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 4022,
+    "height": 90,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#1a1a1a",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "content",
+    "confidence": "low",
+    "top": 4112,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "other",
+    "confidence": "low",
+    "top": 5012,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#dfdfdf",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "other",
+    "confidence": "low",
+    "top": 5120,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#dc3c84",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "other",
+    "confidence": "low",
+    "top": 5228,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#ff6e3e",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 11,
+    "role": "other",
+    "confidence": "low",
+    "top": 5336,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#ebe23e",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 12,
+    "role": "other",
+    "confidence": "low",
+    "top": 5444,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#18bc42",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 13,
+    "role": "other",
+    "confidence": "low",
+    "top": 5552,
+    "height": 108,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#4365ff",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 6,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 21,
+  "backgrounds": 19,
+  "h1": "24px",
+  "textLength": 11458,
+  "loginWall": false,
+  "lang": "en-CA",
+  "signals": {
+   "h1px": 174,
+   "displayFont": "PP Neue Montreal Bold",
+   "systemFont": false,
+   "palette": 19,
+   "reveals": 16,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": true,
+   "sticky": 6,
+   "signalScore": {
+    "A": 12,
+    "B": 19
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b16/neuemontreal.com.jpg",
+  "nav": {
+   "height": 900,
+   "position": "sticky",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
+  },
+  "sectionScreened": true,
+  "pick": [
+   {
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "正红海报底,左上两行白色粗无衬线,细黑分隔线,右上锯齿圆环印章,下半超大黑色字标 + 右下复古街景照"
+    },
+    "batch": "S25"
+   }
+  ],
+  "taste": 86
+ },
+ {
+  "url": "https://rig.ai/",
+  "title": "Rig AI",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "rig.ai",
+  "industries": [
+   "AI"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "7 个区块,8587px → 行业整站",
+   "功能区:导航栏(nav) Hero 首屏(0) 功能介绍(1,3,4,5,6) 价格表(2) FAQ(7) 页脚(9)"
+  ],
+  "status": 200,
+  "pageHeight": 8587,
+  "sections": [
+   {
+    "index": 0,
+    "role": "hero",
+    "confidence": "high",
+    "top": 0,
+    "height": 648,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 3,
+    "links": 20,
+    "inputs": 0,
+    "background": "#2981e0",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "features",
+    "confidence": "low",
+    "top": 713,
+    "height": 642,
+    "columns": 3,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "pricing",
+    "confidence": "medium",
+    "top": 1485,
+    "height": 1070,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 7,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "features",
+    "confidence": "low",
+    "top": 2684,
+    "height": 1029,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": true,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "features",
+    "confidence": "low",
+    "top": 3842,
+    "height": 913,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 3,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "features",
+    "confidence": "low",
+    "top": 4755,
+    "height": 747,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "features",
+    "confidence": "low",
+    "top": 5503,
+    "height": 940,
+    "columns": 3,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "faq",
+    "confidence": "medium",
+    "top": 6572,
+    "height": 621,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "content",
+    "confidence": "low",
+    "top": 7259,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#e0dcd1",
+    "gradient": true,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "footer",
+    "confidence": "high",
+    "top": 8158,
+    "height": 429,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 5,
+    "inputs": 0,
+    "background": "#0a0a0a",
+    "color": "#e0dcd1",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 5,
+  "backgrounds": 6,
+  "h1": "112px",
+  "textLength": 5733,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 112,
+   "displayFont": "Chalet",
+   "systemFont": false,
+   "palette": 6,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 16,
+    "B": 7
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b16/rig.ai.jpg",
+  "nav": {
+   "height": 94,
+   "position": "static",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 4,
+   "hasCta": true,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "价格表": [
+    2
+   ],
+   "FAQ": [
+    7
+   ],
+   "页脚": [
+    9
+   ]
+  },
+  "sectionScreened": true,
+  "pick": [
+   {
+    "sectionIndex": 1,
+    "category": "功能介绍",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "近黑扫描线底,等宽字标签 + 大标题,左 1/3 蓝色线框流程图,右 2×2 细线分格功能条目"
+    },
+    "batch": "S25"
+   }
+  ],
+  "taste": 85
  }
 ]
