@@ -12643,7 +12643,8 @@
         "A": 8,
         "B": 8
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://fmillerskincare.com/",
@@ -19076,7 +19077,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.minwookshin.com/",
@@ -22666,7 +22668,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.fromanother.love/",
@@ -29820,7 +29823,8 @@
         "B": 13
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/parallel.ai.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/parallel.ai.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://tiffanydevos.be",
@@ -31145,7 +31149,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/moremud.co.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/moremud.co.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.cassettemusic.com/",
@@ -31250,7 +31255,8 @@
         "B": 7
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lifetime.life.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lifetime.life.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://posthog.com/",
@@ -33640,7 +33646,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/withremark.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/withremark.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://chckn.app",
@@ -33841,7 +33848,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/intl.nothing.tech.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/intl.nothing.tech.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://heyorbi.com/",
@@ -37939,7 +37947,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/definedvc.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/definedvc.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://thisiswahba.com/",
@@ -38294,7 +38303,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/umbrel.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/umbrel.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://lazy.so/",
@@ -39160,7 +39170,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/vanderlanth.io.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/vanderlanth.io.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://arrival.com/",
@@ -40036,7 +40047,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/midday.ai.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/midday.ai.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://electronicmaterialsoffice.com/",
@@ -40410,7 +40422,8 @@
         "B": 7
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/spellar.ai.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/spellar.ai.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://nav.supply/",
@@ -41948,7 +41961,8 @@
         "B": 10
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/thesmallsquare.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/thesmallsquare.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://satellitor.com/",
@@ -42101,7 +42115,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/animated-abstract.wannathis.one.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/animated-abstract.wannathis.one.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.sun-rise.com/",
@@ -42697,7 +42712,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/elapse.ai.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/elapse.ai.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.davidanthonychenault.com/",
@@ -43957,7 +43973,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/flareum.io.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/flareum.io.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://aimpie.design/",
@@ -44504,7 +44521,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/vanschneider.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/vanschneider.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://rekki.com/",
@@ -44748,7 +44766,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/linear.app.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/linear.app.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.pixelwrld.co/droppable",
@@ -45238,7 +45257,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/retool.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/retool.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://blok.so/",
@@ -45510,7 +45530,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/deeo.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/deeo.studio.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.squarespace.com/refresh",
@@ -47363,7 +47384,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/superpower.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/superpower.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://portrait.so",
@@ -47409,7 +47431,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/portrait.so.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/portrait.so.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.alimamedov.com/",
@@ -47737,7 +47760,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/caladan.bio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/caladan.bio.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.oscarpecher.com/",
@@ -48404,7 +48428,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/maas.engineering.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/maas.engineering.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://kyivcc.de/",
@@ -49089,7 +49114,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/imprint.co.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/imprint.co.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://sonsanddaughters.xyz/",
@@ -49255,7 +49281,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/figr.design.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/figr.design.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.turugshan.com",
@@ -49350,7 +49377,8 @@
         "B": 7
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/lazyeight.design.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/lazyeight.design.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://eng.dipsy.team/",
@@ -49690,7 +49718,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elenaborisova.life.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elenaborisova.life.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://overbrowsing.com",
@@ -50099,7 +50128,8 @@
         "B": 3
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/videotoflip.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/videotoflip.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://andreirybin.com/",
@@ -52399,7 +52429,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ivanduzhak.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ivanduzhak.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://furrend.xyz/",
@@ -52971,7 +53002,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/codex.io.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/codex.io.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.rileykarl.xyz/",
@@ -53341,7 +53373,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/bir.ch.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/bir.ch.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://iamnoman.com/",
@@ -53670,7 +53703,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/character.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/character.studio.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.studiolenzing.com/",
@@ -53809,7 +53843,8 @@
         "B": 7
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/casaportufornia.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/casaportufornia.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.semiconbio.com",
@@ -54407,7 +54442,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ohira.design.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/ohira.design.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.itsmarga.me/",
