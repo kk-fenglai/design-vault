@@ -3116,5 +3116,43 @@
       "文案改为虚构猎头公司 Talbrook Search"
     ],
     "notes": "按序号 100(20/20,三轮不变),i18n 过(溢出提示来自屏幕阅读器隐藏文本)"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S26",
+    "source": "minimal.gallery",
+    "url": "https://com.manychat.com/",
+    "domain": "com.manychat.com",
+    "dir": "template-inbox/com.manychat.com-testimonials-20261108",
+    "scope": "section",
+    "sectionIndex": 2,
+    "category": "用户评价",
+    "title": "Ostinato · Monospace Quote Carousel",
+    "titleZh": "Ostinato · 等宽大字引语轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 16,
+        "E": 18
+      },
+      "note": "纯黑底,通栏超大白色等宽大写引语四行,引号悬挂,底部一个小等宽字胶囊署名链接"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测居中对齐、8vw(1440 时 115px),非初筛写的左对齐 96px",
+      "2560 宽屏原站胶囊固定 295×29,预览随屏宽放大"
+    ],
+    "substitutions": [
+      "CoFo Sans Mono → JetBrains Mono;中文 Noto Sans SC",
+      "逐词浮现 → 逐行浮现(便于中英整行替换)",
+      "单条引语 → 三条轮播(点胶囊或 9 秒切换)",
+      "胶囊黑底 + 1px 深灰描边"
+    ],
+    "notes": "按序号 100(12/12),i18n 全过"
   }
 ]
