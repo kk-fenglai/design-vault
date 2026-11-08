@@ -9654,6 +9654,12 @@
     "A": 10,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -13622,6 +13628,18 @@
     "A": 10,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    8
+   ]
   }
  },
  {
@@ -14026,6 +14044,15 @@
     "A": 10,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    3
+   ]
   }
  },
  {
@@ -18094,7 +18121,38 @@
     "A": 8,
     "B": 5
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    6
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "黑→深蓝→粉→米白竖向颗粒渐变,两行超大压缩无衬线「IMPACT / REPORT」,中间双椭圆年份徽记,左上两个胶囊按钮,右上分节圆点"
+    },
+    "batch": "S29"
+   }
+  ],
+  "taste": 86
  },
  {
   "url": "https://kiaradigregorio.com/",
@@ -28640,7 +28698,8 @@
     "A": 10,
     "B": 3
    }
-  }
+  },
+  "sectionScreened": true
  },
  {
   "url": "https://shapes.framer.website/",
@@ -29768,7 +29827,13 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/melodydigital.co.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/melodydigital.co.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "页脚": [
+    4
+   ]
+  }
  },
  {
   "url": "https://letude.group",
@@ -30725,7 +30790,16 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/coveomusic.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/coveomusic.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ]
+  }
  },
  {
   "url": "https://www.roxoseco.com/",
@@ -31943,7 +32017,16 @@
     "B": 8
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/posthog.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/posthog.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    0
+   ]
+  }
  },
  {
   "url": "https://newland.tv",
@@ -32178,7 +32261,23 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/operate.so.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/operate.so.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    1
+   ],
+   "价格表": [
+    2,
+    4
+   ],
+   "功能介绍": [
+    3
+   ],
+   "页脚": [
+    6
+   ]
+  }
  },
  {
   "url": "https://tempo.xyz/",
@@ -34260,7 +34359,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/normalcomputing.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/normalcomputing.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    13
+   ]
+  }
  },
  {
   "url": "https://www.cinedept.com",
@@ -43794,7 +43902,16 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/robertborghesi.is.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/robertborghesi.is.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    3
+   ]
+  }
  },
  {
   "url": "https://brilliant.xyz/",
