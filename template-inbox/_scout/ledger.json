@@ -2247,5 +2247,42 @@
       "行头 div → h3 + button aria-expanded;一次只开一行"
     ],
     "notes": "94,唯一 WARN 是角色猜测假象,等用户定例外"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S14",
+    "source": "dark.design",
+    "url": "https://capetowndamlevels.co.za/",
+    "domain": "capetowndamlevels.co.za",
+    "dir": "template-inbox/capetowndamlevels.co.za-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "数据展示",
+    "title": "Brimwater · Serif Reservoir Ledger Stats",
+    "titleZh": "Brimwater · 衬线水库数据台账",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 衬线标题 + 六个水库数据条目(名称 + 等宽小字百分比 + 说明)+ 右下订阅卡;编辑式数据块"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "订阅卡原站是全站 fixed 层,模板做成块右下角的绝对定位层;手机端隐藏(照原站)",
+      "手机端单独重跑 extract.js,块切成 3 段,预览同样 3 段"
+    ],
+    "substitutions": [
+      "Playfair Display / Barlow / IBM Plex Mono 同名;中文 Noto Serif SC / Noto Sans SC",
+      "城市和六座水库全部虚构(Fennmoor / Tarnby Basin),数字全部虚构",
+      "加了百分比计数动效(原站无,README 已写)"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

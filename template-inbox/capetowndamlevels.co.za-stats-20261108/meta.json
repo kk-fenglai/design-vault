@@ -1,0 +1,12 @@
+{
+  "title": "Brimwater · Serif Reservoir Ledger Stats",
+  "titleZh": "Brimwater · 衬线水库数据台账",
+  "scope": "section",
+  "category": "数据展示",
+  "tags": ["Stats", "Dark", "Serif headings", "Monospace labels", "Data ledger", "Count-up", "Bilingual EN/ZH"],
+  "tagsZh": ["数据展示", "暗色", "衬线标题", "等宽小字", "数据台账", "滚动计数", "中英双语"],
+  "description": "Dark data block for a fictional city's water supply: monospace caps label, 56px black serif headline and intro, a 2×3 reservoir ledger where each row has a serif name, a monospace percentage line that counts up on view, a short note and a Full page link, a monospace link row, and a square newsletter card with an amber top rule floating at the bottom right, with an EN / 中文 switch.",
+  "descriptionZh": "虚构城市供水数据的暗色区块：等宽大写小标题、56px 粗衬线大标题和说明，下面是 2×3 水库台账，每条有衬线水库名、进入视口时滚动计数的等宽百分比、一句说明和「详情页」链接；底部一行等宽链接，右下角浮着一张琥珀色顶边的方角订阅卡，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
