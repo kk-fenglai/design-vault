@@ -3193,5 +3193,45 @@
       "文案全部自写(虚构浏览器 Hushwell)"
     ],
     "notes": "按序号 100(32/32),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S28",
+    "source": "dark.design",
+    "url": "https://modal.com/",
+    "domain": "modal.com",
+    "dir": "template-inbox/modal.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "功能介绍",
+    "title": "Ferrite · Isometric Wireframe Platform Features",
+    "titleZh": "Ferrite · 等轴线框图平台功能区",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "近黑底,绿色眉题 + 三行标题 + 浅色胶囊,三列细线分格各一张线框等轴几何图(彩色节点),下方标题 + 说明"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "标题按 brief 用 400,原站 500",
+      "手机端按 brief 竖线改横线,原站手机端仍是左侧竖线",
+      "页面背景 #131412(截图实测,body 为 #181818)",
+      "封面用 1600×1000 视口截整块再缩放"
+    ],
+    "substitutions": [
+      "ABC Diatype → Inter;序号 DM Mono;中文 Noto Sans SC",
+      "三张线框插图全部自绘 SVG + 虚线流动 / 节点呼吸动画",
+      "眉题图标自绘六边形",
+      "文案改为虚构云计算平台 Ferrite"
+    ],
+    "notes": "按序号 100(31/31),i18n 全过"
   }
 ]

@@ -1,0 +1,68 @@
+{
+  "source": { "url": "见 README 来源行", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 6 },
+  "meta": { "title": "Ferrite · Isometric Wireframe Platform Features", "scope": "section", "category": "功能介绍", "tags": ["Features", "Near-black", "Isometric wireframes", "Hairline column rules", "Green eyebrow", "Bilingual EN/ZH"], "description": "Near-black three-column platform features block with animated isometric SVG wireframes.", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#131412", "text": "#e3e5e1", "muted": "#a8aba6", "accent": "#7fee64", "buttonText": "#10120f", "rule": "rgba(255,255,255,0.1)", "nodeBlue": "#56d8ff", "nodeEmber": "#fb7455", "nodeViolet": "#ad75f7" },
+    "fonts": {
+      "sans": { "original": "ABC Diatype", "replacement": "Inter", "reason": "商业字体;按 brief 用 Inter 400 / 500", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&display=swap" },
+      "mono": { "original": "DM Mono", "replacement": "DM Mono", "reason": "本身就在 Google Fonts" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线、科技 / 开发者平台气质" }
+    },
+    "type": {
+      "h2": { "size": "38px", "weight": "400 (原站 500)", "lineHeight": "44px", "letterSpacing": "-0.01em", "mobile": "31px / 36px" },
+      "h3": { "size": "18px", "weight": "400", "lineHeight": "24px", "mobile": "17px" },
+      "body": { "size": "16px", "weight": "400", "lineHeight": "24px", "color": "#a8aba6" },
+      "eyebrow": { "size": "13px", "weight": "500", "lineHeight": "20px", "letterSpacing": "0.03em", "color": "#7fee64", "mobile": "12px" },
+      "index": { "family": "DM Mono", "size": "14px", "lineHeight": "24px", "color": "#a8aba6", "mobile": "13px / 20px" },
+      "button": { "size": "16px", "weight": "500", "lineHeight": "24px" }
+    },
+    "layout": { "containerMaxWidth": "1546px (content 1418px)", "paddingX": "64px / 24px mobile", "sectionPaddingY": "144px / 64px mobile", "grid": "24 columns, 20px gap; headline spans 9, each column spans 8", "headerToColumnsGap": "80px / 64px mobile" },
+    "radius": { "button": "48px", "eyebrowTile": "4px" },
+    "shadow": null,
+    "buttons": { "primary": { "tw": "inline-flex h-9 items-center rounded-[48px] bg-foreground px-4 text-[16px] font-medium text-ink hover:bg-white" } }
+  },
+  "patterns": [
+    { "rule": "整块只有黑底 + 浅灰字两层,唯一的分隔是 1px 白色 10% 的竖线,从栏顶到栏底", "evidence": ["three columns"] },
+    { "rule": "强调色只有眉题的绿色 #7fee64;蓝 / 橙 / 紫三色只出现在线框图的节点上,每张图一种", "evidence": ["eyebrow", "art nodes"] },
+    { "rule": "线框图都是 1px 浅灰线,实线画轮廓,点线画辅助线,节点为带深色描边的小几何形", "evidence": ["art 1-3"] },
+    { "rule": "标题与正文都是常规字重,没有粗体;序号用等宽字", "evidence": ["h2", "h3", "index"] },
+    { "rule": "唯一的实心按钮是浅灰底胶囊,48px 圆角,36px 高", "evidence": ["Learn more"] }
+  ],
+  "principles": [
+    { "trigger": "三栏需要分隔", "decision": "只用一条 1px 竖线,不做卡片", "reason": "保持栏目像同一张图纸上的三个格子", "evidence": "栏没有底色、圆角、内边距盒子", "restraint": true },
+    { "trigger": "暗底需要层次", "decision": "不用阴影、渐变和发光", "reason": "线框图本身就是视觉焦点", "evidence": "块内 0 处 box-shadow / gradient", "restraint": true },
+    { "trigger": "插图要有颜色", "decision": "颜色只给节点,线条保持灰白", "reason": "三栏能区分又不抢标题", "evidence": "每张图只有一种节点色", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none (原站这一块没有滚动揭示)",
+    "loop": { "dashFlow": "stroke-dasharray 2 4, dashoffset 0 → -12, 2s linear infinite", "nodeBreathe": "opacity 1 → 0.35 → 1, 2.8s ease-in-out infinite, staggered delays" },
+    "hover": { "primaryButton": "background #e3e5e1 → #ffffff, 200ms" },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": []
+  },
+  "sections": [
+    {
+      "role": "features", "name": "Platform features", "layout": "header (eyebrow + 3-line h2 in 9 of 24 columns + pill button), then 3 columns of 8/24 with left 1px rules",
+      "padding": "py-36 px-16 (mobile py-16 px-6)", "background": "#131412", "align": "left",
+      "elements": [
+        { "kind": "eyebrow", "copy": "Runtime" },
+        { "kind": "h2", "copy": "Compute shaped around the way your models actually run" },
+        { "kind": "button", "copy": "Learn more" },
+        { "kind": "column", "index": "1", "art": "orbit (blue diamonds)", "title": "Building blocks for every kind of workload" },
+        { "kind": "column", "index": "2", "art": "stack (ember circles)", "title": "A shared volume layer for checkpoints and datasets" },
+        { "kind": "column", "index": "3", "art": "hex cube (violet squares)", "title": "Cold starts measured in seconds" }
+      ],
+      "motion": { "enter": false, "scrollReveal": false, "hover": "button", "loop": "art" }
+    }
+  ],
+  "responsive": { "columns": "3 → 1 below lg, 56px gap; left rule becomes top rule", "h2": "38px → 31px", "art": "375px → 325px box" },
+  "assets": [],
+  "substitutions": [
+    { "what": "font", "original": "ABC Diatype", "replacement": "Inter" },
+    { "what": "illustrations", "original": "原站线框 SVG", "replacement": "自绘的三张等轴线框图(SVG)" },
+    { "what": "logo/icon", "original": "原站眉题图标", "replacement": "自绘六边形小图标" }
+  ]
+}
