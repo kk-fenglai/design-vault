@@ -2922,5 +2922,43 @@
       "文案改为虚构开发者基础设施品牌"
     ],
     "notes": "按序号 100;下滑隐藏左胶囊、上滑恢复、白底区变浅色主题;i18n 四种组合全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S23",
+    "source": "httpster",
+    "url": "https://www.brinkerhoffpoetry.org/",
+    "domain": "brinkerhoffpoetry.org",
+    "dir": "template-inbox/brinkerhoffpoetry.org-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Wrenmoor · Serif Headline Over Inset Photo Hero",
+    "titleZh": "Wrenmoor · 衬线标题压图首屏",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "深茄紫底,右侧大幅风景照偏置,衬线大标题压在照片左缘,左下小号大写下划线链接"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "第一轮 94:照片层铺满整块被 extract.js 当成区块;修正后 100",
+      "标题整块上浮(逐字拆分会破坏中英切换)",
+      "原站数据裁剪用隐藏其他块重跑 extract.js,pageBackground 取 #231b1d"
+    ],
+    "substitutions": [
+      "AdrianFine / AdrianText → Newsreader 400;中文 Noto Serif SC",
+      "照片 → Picsum id 14(灰海与礁石)",
+      "文案自写(虚构文学基金会 Wrenmoor)"
+    ],
+    "notes": "按序号 100,1920/2560 按原站实测复刻,i18n 全过"
   }
 ]

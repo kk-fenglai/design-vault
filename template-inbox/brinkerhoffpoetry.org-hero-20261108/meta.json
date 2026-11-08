@@ -1,0 +1,12 @@
+{
+  "title": "Wrenmoor · Serif Headline Over Inset Photo Hero",
+  "titleZh": "Wrenmoor · 衬线标题压图首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Dark aubergine", "Serif headline", "Inset photo", "Text over image", "Poetry film", "Bilingual EN/ZH"],
+  "tagsZh": ["深茄紫", "衬线大标题", "内嵌照片", "文字压图", "诗歌影像", "中英双语"],
+  "description": "One-screen hero on deep aubergine for a poetry-film foundation: an inset coastal photo on the right with a 70px serif headline crossing its left edge, an underlined uppercase text link at the bottom left, and a slow photo settle on load; EN / 中文 switch.",
+  "descriptionZh": "深茄紫底的一屏首屏，适合诗歌影像基金会：右侧内嵌一张海岸风景照，70px 衬线大标题压过照片左缘，左下角一行全大写下划线链接，照片进场时缓缓回缩；右上角有中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

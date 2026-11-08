@@ -1,0 +1,45 @@
+{
+  "source": { "scope": "section", "sectionIndex": 0, "captured": "2026-11-08", "viewport": [1440, 900], "mobileViewport": [390, 844] },
+  "brand": "Wrenmoor",
+  "tokens": {
+    "colors": { "background": "#231b1d", "foreground": "#f3efeb", "photoPlaceholder": "#685a47" },
+    "fonts": {
+      "display": { "original": "AdrianFine (custom display serif)", "replacement": "Newsreader 400 (opsz 72 at 70px)" },
+      "text": { "original": "AdrianText (custom text serif)", "replacement": "Newsreader 400" },
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Serif SC 400", "reason": "editorial serif foundation site; English body is serif too" }
+    },
+    "type": {
+      "h1": { "desktop": "70px / 75px / 400", "mobile": "30px / 35px / 400", "w1920": "90px / 100px" },
+      "link": { "desktop": "12px / 20px / 400 uppercase, 1px underline", "mobile": "10px", "w1920": "15px" }
+    },
+    "radii": "none (square photo)",
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "One dark aubergine field; the only light area is the photo",
+    "Single serif family at weight 400 everywhere, no bold or italic",
+    "The headline crosses the photo's left edge and sits above it",
+    "The only call to action is a small uppercase underlined text link",
+    "Photo inset with 160px top, 75px right and bottom margins; square corners",
+    "From 1920px: margins grow to 100px, photo top to 220px, headline to 90px; content capped at 2100px"
+  ],
+  "principles": [
+    { "trigger": "Hero needs an action", "decision": "Underlined 12px uppercase link instead of a button", "reason": "keeps the photo and headline as the only weights", "evidence": "no button elements in the block", "restraint": true },
+    { "trigger": "Text over a light photo", "decision": "No overlay, no shadow, accept low contrast on the overlapping letters", "reason": "the overlap is the visual idea", "evidence": "cream h1 letters directly on the pale sky", "restraint": true },
+    { "trigger": "Entrance", "decision": "Photo fades in 0.75s and settles from scale 1.1 over 3.5s (cubic-bezier .075,.82,.165,1); headline rises 36px", "reason": "slow film-like settle", "evidence": "scroll-probe: from scale(1.1) opacity 0, transition 0.75s / 3.5s; text reveals from translateY(36px)", "restraint": false }
+  ],
+  "sections": [
+    {
+      "index": 0, "role": "hero", "category": "Hero 首屏", "height": "100vh (900 at 1440×900, 844 on phones)",
+      "elements": { "h1": "Verse in motion (15 chars)", "link": "Watch our films ↓", "image": "1 landscape photo, 1.43:1 on desktop, 334×550 on phones" },
+      "layout": "desktop: absolute layers; photo left 28.75% right 75px top 160px bottom 75px; h1 left 75px centred at 50%+7px; link bottom-left 75px. phone: column h1 → link → photo full content width",
+      "motion": { "enter": "h1 rise 36px 1.1s delay .35s; link fade .75s delay .9s; photo fade .75s + scale 1.1→1 3.5s", "scrollReveal": "none", "hover": "link underline → transparent 0.3s ease-out" }
+    }
+  ],
+  "assets": [
+    { "slot": "hero-photo", "kind": "image", "url": "https://picsum.photos/id/14/1900/1330", "credit": "Paul Jarvis on Unsplash (via Lorem Picsum)", "mood": "grey sea, dark coastal rocks, pale sky; no people, no text" }
+  ],
+  "nav": { "present": false },
+  "i18n": { "default": "en", "switch": "top-right cream outline pill", "dictionary": { "Language": "语言", "Verse in motion": "写在胶片上的诗", "Watch our films": "观看我们的影片", "Grey sea and dark rocks under a pale sky": "灰白天空下，深色礁石与平静的海" } }
+}
