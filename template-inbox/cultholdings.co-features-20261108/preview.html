@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Holdings · Principles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #000000; color: #ebffff; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  .lang-switch { position: absolute; top: 12px; right: 12px; z-index: 20; display: flex; gap: 2px; padding: 2px; border: 1px solid rgba(235, 255, 255, 0.45); border-radius: 9999px; }
+  .lang-switch button { height: 22px; padding: 0 9px; border: 0; border-radius: 9999px; background: transparent; color: #d6e8ff; font: 400 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .lang-switch button:hover { color: #ebffff; }
+  .lang-switch button[aria-pressed="true"] { background: #ebffff; color: #000000; }
+  @media (min-width: 1024px) { .lang-switch { top: 24px; right: 24px; } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+  .twinkle { animation: blink 2.5s ease infinite; }
+  /* motion pathLength / opacity reveal, rewritten as CSS */
+  .principle .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s); }
+  .principle .fade { opacity: 0; transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.9s); }
+  .principle.in .draw { stroke-dashoffset: 0; }
+  .principle.in .fade { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .twinkle { animation: none; }
+    .principle .draw { stroke-dashoffset: 0; transition: none; }
+    .principle .fade { opacity: 1; transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.flex{display:flex}.grid{display:grid}.aspect-square{aspect-ratio:1/1}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[1124px\]{max-width:1124px}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.items-center{align-items:center}.justify-center{justify-content:center}.gap-x-\[10px\]{-moz-column-gap:10px;column-gap:10px}.gap-y-10{row-gap:2.5rem}.border{border-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(235 255 255/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-night{--tw-bg-opacity:1;background-color:rgb(10 14 20/var(--tw-bg-opacity,1))}.bg-\[linear-gradient\(to_top\2c \#000000_50\%\2c transparent_100\%\)\]{background-image:linear-gradient(0deg,#000 50%,transparent)}.p-6{padding:1.5rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[72px\]{padding-top:72px;padding-bottom:72px}.pb-8{padding-bottom:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-condensed{font-family:Roboto Condensed,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.tracking-\[0\.6px\]{letter-spacing:.6px}.text-ink{--tw-text-opacity:1;color:rgb(235 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}@media (min-width:1024px){.lg\:col-span-8{grid-column:span 8/span 8}.lg\:col-start-3{grid-column-start:3}.lg\:grid{display:grid}.lg\:min-h-\[900px\]{min-height:900px}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:place-items-center{place-items:center}.lg\:gap-x-\[10px\]{-moz-column-gap:10px;column-gap:10px}.lg\:gap-y-0{row-gap:0}.lg\:p-8{padding:2rem}.lg\:px-\[10px\]{padding-left:10px;padding-right:10px}.lg\:py-0{padding-top:0;padding-bottom:0}.lg\:pb-10{padding-bottom:2.5rem}}</style>
+</head>
+<body>
+<main class="relative min-h-screen bg-black py-[10vh] font-condensed text-ink">
+  <div data-s2t-ignore aria-hidden="true" class="pointer-events-none fixed inset-0 bg-night">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_top,#000000_50%,transparent_100%)]"></div>
+  </div>
+  <section aria-label="Larkspur Holdings principles" class="relative z-10 px-[10px] py-[72px] lg:grid lg:min-h-[900px] lg:grid-cols-12 lg:place-items-center lg:gap-x-[10px] lg:px-[10px] lg:py-0">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="mx-auto w-full max-w-[1124px] lg:col-span-8 lg:col-start-3">
+      <h2 class="text-center text-[12px] font-normal leading-6 tracking-[0.6px] uppercase text-ink">What We Hold True</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-x-[10px] gap-y-10 lg:grid-cols-4 lg:gap-y-0">
+        <li class="principle" style="--d:0.00s">
+          <div class="flex aspect-square w-full items-center justify-center border border-ink p-6 pb-8 lg:p-8 lg:pb-10"><svg viewBox="0 0 160 160" fill="none" stroke="#ebffff" stroke-width="1" aria-hidden="true" class="h-full w-full"><g fill="#d6e8ff" stroke="none"><circle class="twinkle" cx="96.2" cy="63.8" r="0.9" style="animation-delay:0.00s"/><circle class="twinkle" cx="86.2" cy="71" r="0.9" style="animation-delay:0.17s"/><circle class="twinkle" cx="73.8" cy="71" r="0.9" style="animation-delay:0.34s"/><circle class="twinkle" cx="63.8" cy="63.8" r="0.9" style="animation-delay:0.51s"/><circle class="twinkle" cx="63.8" cy="40.2" r="0.9" style="animation-delay:0.68s"/><circle class="twinkle" cx="73.8" cy="33" r="0.9" style="animation-delay:0.85s"/><circle class="twinkle" cx="86.2" cy="33" r="0.9" style="animation-delay:1.02s"/><circle class="twinkle" cx="96.2" cy="40.2" r="0.9" style="animation-delay:1.19s"/><circle class="twinkle" cx="109.1" cy="62.6" r="0.9" style="animation-delay:1.36s"/><circle class="twinkle" cx="89.8" cy="81.4" r="0.9" style="animation-delay:1.53s"/><circle class="twinkle" cx="76.1" cy="82.8" r="0.9" style="animation-delay:1.70s"/><circle class="twinkle" cx="63.2" cy="78" r="0.9" style="animation-delay:1.87s"/><circle class="twinkle" cx="53.5" cy="68.1" r="0.9" style="animation-delay:2.04s"/><circle class="twinkle" cx="50.9" cy="41.4" r="0.9" style="animation-delay:2.21s"/><circle class="twinkle" cx="58.4" cy="29.8" r="0.9" style="animation-delay:2.38s"/><circle class="twinkle" cx="70.2" cy="22.6" r="0.9" style="animation-delay:0.05s"/><circle class="twinkle" cx="83.9" cy="21.2" r="0.9" style="animation-delay:0.22s"/><circle class="twinkle" cx="106.5" cy="35.9" r="0.9" style="animation-delay:0.39s"/><circle class="twinkle" cx="110.8" cy="48.9" r="0.9" style="animation-delay:0.56s"/><circle class="twinkle" cx="112.1" cy="79.1" r="0.9" style="animation-delay:0.73s"/><circle class="twinkle" cx="100.9" cy="88.4" r="0.9" style="animation-delay:0.90s"/><circle class="twinkle" cx="72.6" cy="93.3" r="0.9" style="animation-delay:1.07s"/><circle class="twinkle" cx="58.9" cy="88.3" r="0.9" style="animation-delay:1.24s"/><circle class="twinkle" cx="47.8" cy="78.9" r="0.9" style="animation-delay:1.41s"/><circle class="twinkle" cx="40.5" cy="66.3" r="0.9" style="animation-delay:1.58s"/><circle class="twinkle" cx="40.6" cy="37.6" r="0.9" style="animation-delay:1.75s"/><circle class="twinkle" cx="47.9" cy="24.9" r="0.9" style="animation-delay:1.92s"/><circle class="twinkle" cx="59.1" cy="15.6" r="0.9" style="animation-delay:2.09s"/><circle class="twinkle" cx="72.8" cy="10.6" r="0.9" style="animation-delay:2.26s"/><circle class="twinkle" cx="101.1" cy="15.7" r="0.9" style="animation-delay:2.43s"/><circle class="twinkle" cx="112.2" cy="25.1" r="0.9" style="animation-delay:0.10s"/><circle class="twinkle" cx="119.5" cy="37.7" r="0.9" style="animation-delay:0.27s"/><circle class="twinkle" cx="122" cy="52.1" r="0.9" style="animation-delay:0.44s"/></g><circle class="fade" cx="80" cy="52" r="8" stroke-dasharray="1.2 2.2"/><path class="draw" pathLength="1" d="M80 64 L80 128"/><circle class="fade" cx="80" cy="136" r="7" fill="#ebffff" stroke="none"/></svg></div>
+          <h3 class="mt-3 text-left text-[12px] font-normal leading-6 tracking-[0.6px] uppercase text-ink">Signal Over Noise</h3>
+        </li>
+        <li class="principle" style="--d:0.15s">
+          <div class="flex aspect-square w-full items-center justify-center border border-ink p-6 pb-8 lg:p-8 lg:pb-10"><svg viewBox="0 0 160 160" fill="none" stroke="#ebffff" stroke-width="1" aria-hidden="true" class="h-full w-full"><path class="draw" pathLength="1" d="M149.7 11.8 L151.5 14.5 L149.8 17.1 L144.6 19.6 L136.4 21.8 L125.6 23.7 L112.7 25.3 L98.5 26.4 L83.6 27.2 L68.8 27.5 L54.9 27.3 L42.5 26.8 L32.1 26.0 L24.4 24.9 L19.5 23.7 L17.8 22.3 L19.2 20.9 L23.7 19.7 L30.9 18.6 L40.5 17.7 L52.0 17.1 L64.7 16.9 L78.0 17.1 L91.3 17.6 L103.9 18.6 L115.2 19.8 L124.7 21.4 L131.9 23.2 L136.6 25.1 L138.5 27.2 L137.7 29.2 L134.2 31.2 L128.2 33.0 L120.1 34.6 L110.4 35.9 L99.5 36.9 L88.0 37.6 L76.6 37.9 L65.7 37.8 L55.9 37.5 L47.6 36.9 L41.3 36.0 L37.2 35.0 L35.4 33.9 L36.1 32.8 L39.0 31.8 L44.1 30.9 L51.0 30.2 L59.3 29.7 L68.6 29.5 L78.4 29.6 L88.3 30.0 L97.7 30.7 L106.2 31.7 L113.3 33.0 L118.9 34.4 L122.6 36.0 L124.2 37.6 L123.9 39.3 L121.6 40.9 L117.6 42.4 L112.0 43.8 L105.1 44.9 L97.5 45.8 L89.4 46.4 L81.2 46.8 L73.5 46.9 L66.5 46.7 L60.5 46.3 L55.9 45.7 L52.9 45.0 L51.4 44.3 L51.6 43.5 L53.3 42.7 L56.5 42.1 L60.9 41.6 L66.3 41.2 L72.3 41.1 L78.7 41.2 L85.1 41.5 L91.2 42.1 L96.6 42.9 L101.2 43.8 L104.8 45.0 L107.1 46.2 L108.2 47.5 L108.0 48.8 L106.6 50.1 L104.1 51.3 L100.7 52.4 L96.6 53.3 L92.0 54.1 L87.2 54.6 L82.4 55.0 L77.9 55.2 L73.9 55.2 L70.5 55.0 L67.9 54.7 L66.1 54.3 L65.3 53.8 L65.4 53.4 L66.3 52.9 L68.0 52.5 L70.2 52.3 L72.9 52.1 L75.8 52.1 L78.8 52.2 L81.8 52.5 L84.5 53.0 L86.8 53.6 L88.6 54.3 L89.9 55.2 L90.7 56.1 L90.8 57.0 L90.4 58.0 L89.6 58.9 L88.4 59.8 L86.9 60.6 L85.3 61.3 L83.7 61.9 L82.1 62.4 C76.1 66.4 80 64.4 80 72.4 L80 128"/><circle class="fade" cx="80" cy="136" r="7" fill="#ebffff" stroke="none"/></svg></div>
+          <h3 class="mt-3 text-left text-[12px] font-normal leading-6 tracking-[0.6px] uppercase text-ink">Slow, Then Sudden</h3>
+        </li>
+        <li class="principle" style="--d:0.30s">
+          <div class="flex aspect-square w-full items-center justify-center border border-ink p-6 pb-8 lg:p-8 lg:pb-10"><svg viewBox="0 0 160 160" fill="none" stroke="#ebffff" stroke-width="1" aria-hidden="true" class="h-full w-full"><circle class="fade" cx="80" cy="30" r="13" stroke-dasharray="1 2.5"/><circle class="fade" cx="80" cy="30" r="7" fill="#ebffff" stroke="none"/><path class="draw" pathLength="1" d="M80 37 L80 86 M80 86 L44 123 M80 86 L62 123 M80 86 L80 123 M80 86 L98 123 M80 86 L116 123"/><circle class="fade" cx="44" cy="128" r="5"/><circle class="fade" cx="62" cy="128" r="5"/><circle class="fade" cx="80" cy="128" r="5"/><circle class="fade" cx="98" cy="128" r="5"/><circle class="fade" cx="116" cy="128" r="5"/></svg></div>
+          <h3 class="mt-3 text-left text-[12px] font-normal leading-6 tracking-[0.6px] uppercase text-ink">One Idea, Many Hands</h3>
+        </li>
+        <li class="principle" style="--d:0.45s">
+          <div class="flex aspect-square w-full items-center justify-center border border-ink p-6 pb-8 lg:p-8 lg:pb-10"><svg viewBox="0 0 160 160" fill="none" stroke="#ebffff" stroke-width="1" aria-hidden="true" class="h-full w-full"><circle class="draw" pathLength="1" cx="80" cy="44" r="22"/><circle class="fade" cx="80" cy="44" r="15" fill="#ebffff" stroke="none"/><circle class="fade" cx="80" cy="44" r="2.5" fill="#000000" stroke="none"/><path class="fade" d="M80 66 L80 122" stroke-dasharray="1 2.5"/><circle class="fade" cx="44" cy="128" r="5"/><circle class="fade" cx="62" cy="128" r="5"/><circle class="twinkle" cx="80" cy="128" r="5" fill="#ebffff" stroke="none"/><circle class="fade" cx="98" cy="128" r="5"/><circle class="fade" cx="116" cy="128" r="5"/></svg></div>
+          <h3 class="mt-3 text-left text-[12px] font-normal leading-6 tracking-[0.6px] uppercase text-ink">Focus by Exclusion</h3>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll(".principle").forEach((el) => io.observe(el));
+</script>
+<script>const I18N = { zh: {"Larkspur Holdings · Principles": "Larkspur Holdings · 四条原则", "Larkspur Holdings principles": "Larkspur Holdings 的四条原则", "Language": "语言", "What We Hold True": "我们坚信", "Signal Over Noise": "信号胜过噪音", "Slow, Then Sudden": "慢慢积累，骤然成形", "One Idea, Many Hands": "一个想法，众人接力", "Focus by Exclusion": "懂得取舍，才有专注"} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

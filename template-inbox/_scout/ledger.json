@@ -2381,5 +2381,41 @@
       "品牌 Brygga(虚构丹麦家具展厅),城市 / 地区重写;Newsletter 弹窗不做"
     ],
     "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S16",
+    "source": "minimal.gallery",
+    "url": "https://cultholdings.co/",
+    "domain": "cultholdings.co",
+    "dir": "template-inbox/cultholdings.co-features-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "功能介绍",
+    "title": "Larkspur Holdings · Four Outlined Glyph Principles",
+    "titleZh": "Larkspur Holdings · 四格细线图形原则",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 四个描边方格各一个白色线条几何图 + 等宽大写小标;纯 SVG"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "桌面端 #4 含上方的子品牌 logo 行,模板只做四格;原站内容区无宽度上限,模板封顶 1124px"
+    ],
+    "substitutions": [
+      "PragmaticaCondensed → Roboto Condensed;中文 Noto Sans SC",
+      "四个 SVG 图 → 自绘内联 SVG,加描画 + 闪点动效(原站静态)",
+      "文案全部重写(Larkspur Holdings)"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
