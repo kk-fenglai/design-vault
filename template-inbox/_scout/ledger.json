@@ -2881,5 +2881,46 @@
       "外层 fixed、内层 relative:舞台居中 translateY,滚动后吸顶"
     ],
     "notes": "按序号 100(20/20),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S22",
+    "source": "navbar.gallery",
+    "url": "https://consensys.io/",
+    "domain": "consensys.io",
+    "dir": "template-inbox/consensys.io-nav-20261108",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Gridmoor · Split Pill Nav",
+    "titleZh": "Gridmoor · 双胶囊导航",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 16,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "近黑底,荧光绿圆形 Logo 嵌进深灰胶囊链接组,右侧 Contact us 胶囊 + 圆形箭头"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "按实测:荧光绿 #cefd54、Logo 48px、胶囊 #1d1d1d、链接 14px、4 项是下拉按钮",
+      "裁剪数据的 pageHeight 取预览舞台 + 填充高度、container 设 null(README 写明)",
+      "宽屏用 zoom = min(width,1920)/1440 模拟原站流式缩放"
+    ],
+    "substitutions": [
+      "Atyp → Manrope;中文 Noto Sans SC",
+      "WebGL 首屏 → #121212 舞台 + 两处 9% 荧光绿光斑",
+      "Logo → 自绘 L 形 + 点 SVG 于荧光绿圆盘",
+      "通栏 Lottie 下拉 → 圆角面板 clip-path 展开",
+      "手机菜单 Lottie 图形条 → 5 个 CSS 几何色块",
+      "文案改为虚构开发者基础设施品牌"
+    ],
+    "notes": "按序号 100;下滑隐藏左胶囊、上滑恢复、白底区变浅色主题;i18n 四种组合全过"
   }
 ]

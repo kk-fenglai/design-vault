@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridmoor · Split Pill Nav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+html { background: #121212; color: #ffffff; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+.stage-glow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(206,253,84,.09), rgba(206,253,84,0)); }
+
+/* primary pill + secondary pill */
+.pill { background-color: #1d1d1d; transition: transform .75s cubic-bezier(.23,1,.32,1), background-color .3s cubic-bezier(.455,.03,.515,.955); }
+.nav-expanded .pill { transform: translateY(8px); }
+@media (min-width: 768px) { .nav-hidden .pill-primary { transform: translateY(calc(-100% - 32px)); } }
+
+/* menu buttons: dark pill wipes in from the right, chevron slides in */
+.menu-btn { position: relative; display: flex; align-items: center; height: 48px; font-size: 13.33px; padding: 0 20px; border-radius: 24px; color: #fff; transition: color .65s cubic-bezier(.16,1,.3,1); }
+.menu-btn::before { content: ""; position: absolute; top: 0; right: -2px; width: 0; height: 100%; border-radius: 24px; background: #121212; transition: width .65s cubic-bezier(.16,1,.3,1), left .65s cubic-bezier(.16,1,.3,1), background-color .65s cubic-bezier(.16,1,.3,1); }
+.menu-btn:hover::before, .menu-btn[aria-expanded="true"]::before { left: -2px; width: calc(100% + 4px); }
+.menu-btn-text { position: relative; opacity: .7; transition: opacity .65s cubic-bezier(.16,1,.3,1); }
+.menu-btn:hover .menu-btn-text, .menu-btn[aria-expanded="true"] .menu-btn-text { opacity: 1; }
+.menu-btn-icon { position: relative; display: flex; width: 0; overflow: hidden; transition: width .65s cubic-bezier(.16,1,.3,1); }
+.menu-btn-icon svg { flex: none; margin-left: 8px; opacity: 0; transition: opacity .65s cubic-bezier(.16,1,.3,1), transform .65s cubic-bezier(.16,1,.3,1); }
+.menu-btn:hover .menu-btn-icon, .menu-btn[aria-expanded="true"] .menu-btn-icon { width: 20px; }
+.menu-btn:hover .menu-btn-icon svg, .menu-btn[aria-expanded="true"] .menu-btn-icon svg { opacity: 1; }
+.menu-btn[aria-expanded="true"] { color: #1d1d1d; }
+.menu-btn[aria-expanded="true"]::before { background: #cefd54; }
+.menu-btn[aria-expanded="true"] .menu-btn-icon svg { transform: rotate(-180deg); }
+
+/* CTA: lime wipes in from the left, text pill first, arrow disc 200ms later */
+.cta-part { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 24px; background: #121212; color: #fff; transition: background-color .4s cubic-bezier(.455,.03,.515,.955), color .4s cubic-bezier(.455,.03,.515,.955); }
+.cta-part::before { content: ""; position: absolute; top: -2px; left: -2px; width: 0; height: calc(100% + 4px); border-radius: 24px; background: #cefd54; transition: width .65s cubic-bezier(.16,1,.3,1); }
+.cta-text::before { transition-delay: .45s; }
+.cta-icon::before { transition-delay: .2s; }
+.cta-part > * { position: relative; z-index: 1; }
+@media (hover: hover) and (min-width: 768px) {
+  .cta:hover .cta-part { color: #121212; }
+  .cta:hover .cta-part::before { width: calc(100% + 4px); }
+  .cta:hover .cta-text::before { transition-delay: 0s; }
+}
+
+/* light theme (nav over a light section) */
+[data-theme="light"] .pill { background-color: #f6f6f6; }
+[data-theme="light"] .menu-btn { color: #121212; }
+[data-theme="light"] .menu-btn::before { background: #ffffff; }
+[data-theme="light"] .menu-btn[aria-expanded="true"]::before { background: #cefd54; }
+[data-theme="light"] .cta-part { background: #ffffff; color: #121212; }
+@media (max-width: 767px) {
+  [data-theme="light"] .mobile-bar { background-color: #f6f6f6; }
+  [data-theme="light"] .burger { background-color: #ffffff; color: #121212; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill, .menu-btn, .menu-btn::before, .menu-btn-icon, .menu-btn-icon svg, .cta-part, .cta-part::before { transition: none; }
+}
+
+.menu-btn:focus { outline: none; }
+.menu-btn:focus-visible, .cta:focus-visible, .burger:focus-visible { outline: 2px solid #cefd54; outline-offset: 2px; }
+/* preview-only: dropdown + mobile panel transitions (motion equivalents) */
+.dd-panel { opacity: 0; visibility: hidden; clip-path: inset(0% 0% 100% 0% round 32px); transition: opacity .65s cubic-bezier(.16,1,.3,1), clip-path .65s cubic-bezier(.16,1,.3,1), visibility 0s linear .65s; }
+.dd-panel.is-open { opacity: 1; visibility: visible; clip-path: inset(0% 0% 0% 0% round 32px); transition: opacity .65s cubic-bezier(.16,1,.3,1), clip-path .65s cubic-bezier(.16,1,.3,1), visibility 0s; }
+.m-panel { opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1), visibility 0s linear .45s; }
+.m-panel.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1), visibility 0s; }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Manrope,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-\[-180px\]{bottom:-180px}.left-1\/2{left:50%}.left-\[-120px\]{left:-120px}.right-4{right:1rem}.right-\[-160px\]{right:-160px}.top-1\/2{top:50%}.top-3{top:.75rem}.top-4{top:1rem}.top-\[-200px\]{top:-200px}.top-\[calc\(100\%\+20px\)\]{top:calc(100% + 20px)}.top-full{top:100%}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[3\]{z-index:3}.mt-10{margin-top:2.5rem}.mt-3{margin-top:.75rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.size-\[52px\]{width:52px;height:52px}.size-\[560px\]{width:560px;height:560px}.size-\[720px\]{width:720px;height:720px}.size-full{width:100%;height:100%}.h-10{height:2.5rem}.h-16{height:4rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-\[52px\]{height:52px}.h-\[60px\]{height:60px}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-16{width:4rem}.w-3{width:.75rem}.w-4{width:1rem}.max-w-\[320px\]{max-width:320px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[1fr_1\.4fr\]{grid-template-columns:1fr 1.4fr}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-3{gap:.75rem}.gap-8{gap:2rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-\[26px\]{border-radius:26px}.rounded-\[32px\]{border-radius:32px}.rounded-\[34px\]{border-radius:34px}.rounded-full{border-radius:9999px}.rounded-none{border-radius:0}.rounded-t-full{border-top-left-radius:9999px;border-top-right-radius:9999px}.rounded-tl-\[64px\]{border-top-left-radius:64px}.border{border-width:1px}.border-t{border-top-width:1px}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.border-white\/\[\.12\]{border-color:hsla(0,0%,100%,.12)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(18 18 18/var(--tw-bg-opacity,1))}.bg-lime{--tw-bg-opacity:1;background-color:rgb(206 253 84/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-pill{--tw-bg-opacity:1;background-color:rgb(29 29 29/var(--tw-bg-opacity,1))}.bg-stage{--tw-bg-opacity:1;background-color:rgb(18 18 18/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-8{padding:2rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[22px\]{padding-left:22px;padding-right:22px}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pt-3\.5{padding-top:.875rem}.pt-6{padding-top:1.5rem}.font-sans{font-family:Manrope,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[32px\]{font-size:32px}.text-\[34px\]{font-size:34px}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.4\]{line-height:1.4}.tracking-\[-0\.32px\]{letter-spacing:-.32px}.tracking-\[0\.24px\]{letter-spacing:.24px}.tracking-\[0\.28px\]{letter-spacing:.28px}.text-soft{--tw-text-opacity:1;color:rgb(184 184 184/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/70{color:hsla(0,0%,100%,.7)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-\[\.925\]{opacity:.925}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-white\/\[\.12\]{--tw-ring-color:hsla(0,0%,100%,.12)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-\[550ms\]{transition-duration:.55s}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media not all and (min-width:768px){.max-md\:\!bg-transparent{background-color:transparent!important}}@media (min-width:768px){.md\:top-6{top:1.5rem}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:size-12{width:3rem}.md\:h-12,.md\:size-12{height:3rem}.md\:h-14{height:3.5rem}.md\:rounded-\[24px\]{border-radius:24px}.md\:rounded-none{border-radius:0}.md\:bg-transparent{background-color:transparent}.md\:p-0{padding:0}.md\:p-1{padding:.25rem}.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:px-5{padding-left:1.25rem;padding-right:1.25rem}.md\:text-\[14px\]{font-size:14px}}</style>
+</head>
+<body class="min-h-screen bg-stage font-sans text-white">
+
+<div id="navWrap" data-theme="dark" class="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 md:top-6 md:px-12" style="max-width:1440px;margin-inline:auto">
+  <header id="hdr" class="mobile-bar pointer-events-auto relative flex h-[60px] items-center justify-between rounded-[34px] bg-pill p-1 transition-colors duration-300 md:h-14 md:rounded-none md:bg-transparent md:p-0">
+    <div class="pill pill-primary relative z-[3] flex items-center gap-1 rounded-[32px] md:p-1 max-md:!bg-transparent">
+      <div class="relative block size-[52px] shrink-0 rounded-[26px] bg-lime md:size-12 md:rounded-[24px]">
+        <a href="#" aria-label="Gridmoor home" class="block size-full"><svg class="size-full" viewBox="0 0 48 48" fill="#121212"><rect x="14" y="14" width="7" height="20" rx="1"/><rect x="14" y="27" width="20" height="7" rx="1"/><circle cx="30" cy="18" r="4"/></svg></a>
+      </div>
+      <nav aria-label="Main" class="hidden items-center gap-1 md:flex"><button type="button" class="menu-btn" aria-expanded="false" data-i="0"><span class="menu-btn-text text-[14px] leading-[1.4] tracking-[0.28px]">Platform</span><span class="menu-btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="menu-btn" aria-expanded="false" data-i="1"><span class="menu-btn-text text-[14px] leading-[1.4] tracking-[0.28px]">Developers</span><span class="menu-btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="menu-btn" aria-expanded="false" data-i="2"><span class="menu-btn-text text-[14px] leading-[1.4] tracking-[0.28px]">Company</span><span class="menu-btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="menu-btn" aria-expanded="false" data-i="3"><span class="menu-btn-text text-[14px] leading-[1.4] tracking-[0.28px]">Journal</span><span class="menu-btn-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></nav>
+    </div>
+    <div class="flex items-center gap-1">
+      <a href="#" class="cta pill flex items-center gap-1 rounded-[32px] md:p-1 max-md:!bg-transparent">
+        <span class="cta-part cta-text h-[52px] whitespace-nowrap px-[22px] text-[15px] tracking-[0.28px] md:h-12 md:px-5 md:text-[14px]"><span>Talk to us</span></span>
+        <span class="cta-part cta-icon hidden w-12 md:flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <button type="button" id="burger" aria-label="Toggle menu" aria-expanded="false" class="burger grid size-[52px] place-items-center rounded-[26px] bg-ink text-white transition-colors duration-300 md:hidden"><svg class="i-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="i-close hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="dd-panel absolute inset-x-0 top-[calc(100%+20px)] hidden rounded-[32px] bg-ink p-8 ring-1 ring-white/[.12] md:block" data-panel="0">
+      <div class="grid grid-cols-[1fr_1.4fr] gap-10"><div><p class="text-[32px] leading-[1.2] tracking-[-0.32px] text-white">Platform</p><p class="mt-3 max-w-[320px] text-[14px] leading-[1.4] text-soft">Run, sync and observe your services from one control plane.</p></div><ul class="grid grid-cols-2 gap-x-6"><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Edge runtime<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Data sync<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Observability<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Pricing<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li></ul></div>
+      <div class="mt-10 flex gap-8 text-[14px] text-soft"><a href="#" class="transition-colors duration-300 hover:text-white">GitHub</a><a href="#" class="transition-colors duration-300 hover:text-white">LinkedIn</a><a href="#" class="transition-colors duration-300 hover:text-white">YouTube</a></div>
+    </div>
+    <div class="dd-panel absolute inset-x-0 top-[calc(100%+20px)] hidden rounded-[32px] bg-ink p-8 ring-1 ring-white/[.12] md:block" data-panel="1">
+      <div class="grid grid-cols-[1fr_1.4fr] gap-10"><div><p class="text-[32px] leading-[1.2] tracking-[-0.32px] text-white">Developers</p><p class="mt-3 max-w-[320px] text-[14px] leading-[1.4] text-soft">Everything you need to ship your first deploy in minutes.</p></div><ul class="grid grid-cols-2 gap-x-6"><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Docs<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">API reference<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Status<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Changelog<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li></ul></div>
+      <div class="mt-10 flex gap-8 text-[14px] text-soft"><a href="#" class="transition-colors duration-300 hover:text-white">GitHub</a><a href="#" class="transition-colors duration-300 hover:text-white">LinkedIn</a><a href="#" class="transition-colors duration-300 hover:text-white">YouTube</a></div>
+    </div>
+    <div class="dd-panel absolute inset-x-0 top-[calc(100%+20px)] hidden rounded-[32px] bg-ink p-8 ring-1 ring-white/[.12] md:block" data-panel="2">
+      <div class="grid grid-cols-[1fr_1.4fr] gap-10"><div><p class="text-[32px] leading-[1.2] tracking-[-0.32px] text-white">Company</p><p class="mt-3 max-w-[320px] text-[14px] leading-[1.4] text-soft">A small team building the plumbing for fast-moving software.</p></div><ul class="grid grid-cols-2 gap-x-6"><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">About<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Careers<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Press<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Contact<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li></ul></div>
+      <div class="mt-10 flex gap-8 text-[14px] text-soft"><a href="#" class="transition-colors duration-300 hover:text-white">GitHub</a><a href="#" class="transition-colors duration-300 hover:text-white">LinkedIn</a><a href="#" class="transition-colors duration-300 hover:text-white">YouTube</a></div>
+    </div>
+    <div class="dd-panel absolute inset-x-0 top-[calc(100%+20px)] hidden rounded-[32px] bg-ink p-8 ring-1 ring-white/[.12] md:block" data-panel="3">
+      <div class="grid grid-cols-[1fr_1.4fr] gap-10"><div><p class="text-[32px] leading-[1.2] tracking-[-0.32px] text-white">Journal</p><p class="mt-3 max-w-[320px] text-[14px] leading-[1.4] text-soft">Notes from our engineers, launches and field reports.</p></div><ul class="grid grid-cols-2 gap-x-6"><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Engineering<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Product news<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Case studies<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] py-3 text-[16px] text-white/70 transition-colors duration-300 hover:text-white">Events<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li></ul></div>
+      <div class="mt-10 flex gap-8 text-[14px] text-soft"><a href="#" class="transition-colors duration-300 hover:text-white">GitHub</a><a href="#" class="transition-colors duration-300 hover:text-white">LinkedIn</a><a href="#" class="transition-colors duration-300 hover:text-white">YouTube</a></div>
+    </div>
+    <div id="mPanel" class="m-panel absolute inset-x-0 top-full overflow-y-auto bg-ink px-6 pb-6 pt-6 md:hidden">
+      <a href="#" class="flex items-center justify-between py-1 text-[34px] leading-[1.2] text-soft">Platform<svg class="text-white" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#" class="flex items-center justify-between py-1 text-[34px] leading-[1.2] text-soft">Developers<svg class="text-white" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#" class="flex items-center justify-between py-1 text-[34px] leading-[1.2] text-soft">Company<svg class="text-white" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="#" class="flex items-center justify-between py-1 text-[34px] leading-[1.2] text-soft">Journal<svg class="text-white" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <ul class="mt-10"><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] pb-2 pt-3.5 text-[15px] text-soft">GitHub<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] pb-2 pt-3.5 text-[15px] text-soft">LinkedIn<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li><li><a href="#" class="flex items-center justify-between border-t border-white/[.12] pb-2 pt-3.5 text-[15px] text-soft">YouTube<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li></ul>
+      <div aria-hidden="true" class="mt-8 flex h-16 items-end gap-3 overflow-hidden">
+        <div class="h-full w-3 bg-lime"></div><div class="h-full w-3 bg-lime"></div><div class="h-full w-16 rounded-tl-[64px] bg-lime"></div><div class="h-10 w-12 rounded-t-full bg-lime"></div>
+        <div class="relative h-full w-16"><div class="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 bg-lime"></div><div class="absolute inset-y-0 left-1/2 w-4 -translate-x-1/2 bg-lime"></div></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div id="backdrop" aria-hidden="true" class="pointer-events-none fixed inset-0 z-40 bg-black opacity-0 transition-opacity duration-[550ms]"></div>
+
+<div data-s2t-ignore class="relative min-h-screen overflow-hidden bg-stage">
+  <div class="stage-glow right-[-160px] top-[-200px] size-[720px]"></div>
+  <div class="stage-glow bottom-[-180px] left-[-120px] size-[560px]"></div>
+  <div class="absolute right-4 top-4 z-10">
+    <div role="group" aria-label="Language" class="flex items-center gap-0.5 rounded-full border border-white/25 bg-white/5 p-0.5">
+      <button type="button" data-lang="en" aria-pressed="true" class="h-7 rounded-full px-3 text-[12px] tracking-[0.24px] transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" class="h-7 rounded-full px-3 text-[12px] tracking-[0.24px] transition-colors duration-300">中文</button>
+    </div>
+  </div>
+</div>
+<div id="filler" data-s2t-ignore class="h-screen bg-paper"></div>
+
+<style>
+[data-lang][aria-pressed="true"] { background: rgba(255,255,255,.15); color: #fff; }
+[data-lang][aria-pressed="false"] { color: rgba(255,255,255,.6); }
+[data-lang][aria-pressed="false"]:hover { color: #fff; }
+</style>
+<script>
+(function () {
+  const wrap = document.getElementById("navWrap"), hdr = document.getElementById("hdr"), filler = document.getElementById("filler");
+  const backdrop = document.getElementById("backdrop"), burger = document.getElementById("burger"), mPanel = document.getElementById("mPanel");
+  const btns = [...document.querySelectorAll(".menu-btn")], panels = [...document.querySelectorAll(".dd-panel")];
+  let openIndex = null, mobileOpen = false, lastY = scrollY, openedAt = 0, hidden = false;
+  const md = () => innerWidth >= 768;
+  function sync() {
+    btns.forEach((b, i) => b.setAttribute("aria-expanded", String(openIndex === i)));
+    panels.forEach((p, i) => p.classList.toggle("is-open", openIndex === i));
+    wrap.classList.toggle("nav-expanded", openIndex !== null);
+    mPanel.classList.toggle("is-open", mobileOpen);
+    burger.setAttribute("aria-expanded", String(mobileOpen));
+    burger.querySelector(".i-open").classList.toggle("hidden", mobileOpen);
+    burger.querySelector(".i-close").classList.toggle("hidden", !mobileOpen);
+    hdr.classList.toggle("rounded-none", mobileOpen);
+    fitPanel();
+    hdr.classList.toggle("rounded-[34px]", !mobileOpen);
+    const any = openIndex !== null || mobileOpen;
+    backdrop.classList.toggle("opacity-0", !any); backdrop.classList.toggle("opacity-[.925]", any);
+    backdrop.classList.toggle("pointer-events-none", !any); backdrop.classList.toggle("pointer-events-auto", any);
+  }
+  function fitPanel() { mPanel.style.maxHeight = Math.max(200, innerHeight - hdr.getBoundingClientRect().bottom - 12) + "px"; }
+  const closeAll = () => { openIndex = null; mobileOpen = false; sync(); };
+  btns.forEach((b, i) => b.addEventListener("click", () => { openIndex = openIndex === i ? null : i; openedAt = scrollY; sync(); }));
+  burger.addEventListener("click", () => { mobileOpen = !mobileOpen; openedAt = scrollY; sync(); });
+  backdrop.addEventListener("click", closeAll);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+  document.querySelectorAll("a[href='#']").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const top = md() ? 24 : 12, h = md() ? 56 : 60;
+    const z = md() && innerWidth > 1440 ? Math.min(innerWidth, 1920) / 1440 : 1;
+    wrap.style.zoom = String(z);
+    const stick = innerHeight / 2 - (h / 2 + top) * z;
+    const y = scrollY, drop = Math.max(0, (stick - y) / z);
+    hdr.style.transform = "translateY(" + drop + "px)";
+    if (drop === 0) {
+      if (y > lastY && y > stick + 200) hidden = true;
+      else if (y < lastY) hidden = false;
+    } else hidden = false;
+    wrap.classList.toggle("nav-hidden", hidden);
+    wrap.setAttribute("data-theme", filler.getBoundingClientRect().top < (top + drop + h / 2) * z ? "light" : "dark");
+    if (mobileOpen) fitPanel();
+    if ((openIndex !== null || mobileOpen) && Math.abs(y - openedAt) > 40) closeAll();
+    lastY = y;
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
+  update(); sync();
+})();
+</script>
+<script>const I18N = { zh: {
+  "Platform": "平台",
+  "Developers": "开发者",
+  "Company": "公司",
+  "Journal": "动态",
+  "Talk to us": "联系我们",
+  "Gridmoor home": "Gridmoor 首页",
+  "Toggle menu": "展开或收起菜单",
+  "Main": "主导航",
+  "Language": "语言",
+  "Run, sync and observe your services from one control plane.": "在同一个控制台里运行、同步和观测你的服务。",
+  "Everything you need to ship your first deploy in minutes.": "几分钟内完成第一次部署所需的一切。",
+  "A small team building the plumbing for fast-moving software.": "一支小团队，为快速迭代的软件铺设底层管线。",
+  "Notes from our engineers, launches and field reports.": "工程师笔记、新品发布和一线实践。",
+  "Edge runtime": "边缘运行时",
+  "Data sync": "数据同步",
+  "Observability": "可观测性",
+  "Pricing": "价格",
+  "Docs": "文档",
+  "API reference": "API 参考",
+  "Status": "服务状态",
+  "Changelog": "更新日志",
+  "About": "关于我们",
+  "Careers": "加入我们",
+  "Press": "媒体报道",
+  "Contact": "联系方式",
+  "Engineering": "工程",
+  "Product news": "产品动态",
+  "Case studies": "客户案例",
+  "Events": "活动",
+  "Gridmoor · Split Pill Nav": "Gridmoor · 双胶囊导航"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

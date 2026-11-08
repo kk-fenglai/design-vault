@@ -1,0 +1,12 @@
+{
+  "title": "Gridmoor · Split Pill Nav",
+  "titleZh": "Gridmoor · 双胶囊导航",
+  "scope": "section",
+  "category": "导航栏",
+  "tags": ["Navbar", "Dark", "Pill buttons", "Lime accent", "Dropdown", "Bilingual EN/ZH"],
+  "tagsZh": ["导航栏", "暗色", "胶囊按钮", "荧光绿点缀", "下拉面板", "中英双语"],
+  "description": "Dark split navbar: a lime logo disc and four dropdown items in one pill, a contact pill with arrow disc at the far end. Hover fills wipe across each pill, the left pill hides on scroll down, the nav turns light over light sections; burger menu on mobile, EN / 中文 switch.",
+  "descriptionZh": "左右分开的暗色导航：荧光绿圆形 Logo 和四个下拉菜单装在一个胶囊里，最右边是带箭头圆钮的联系按钮。悬停时底色从一侧滑入，向下滚动左侧胶囊自动收起，经过浅色区块时整条导航变浅；手机端汉堡菜单，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

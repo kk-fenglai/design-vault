@@ -1,0 +1,40 @@
+{
+  "source": { "scope": "section", "sectionIndex": "nav", "capturedAt": "2026-11-08", "viewport": [1440, 900], "note": "header = fixed wrapper (top 24px, 48px gutters) + relative <header> 56px; nav measured relative like the original" },
+  "brand": { "name": "Gridmoor", "voice": "developer infrastructure company, short plain labels" },
+  "tokens": {
+    "colors": { "stage": "#121212", "pill": "#1d1d1d", "ink": "#121212", "lime": "#cefd54", "soft": "#b8b8b8", "paper": "#ffffff", "paper2": "#f6f6f6", "backdrop": "#000000 @92.5%", "lines": "#ffffff @12%" },
+    "fonts": {
+      "en": { "family": "Manrope", "weights": [400], "replaces": "Atyp Text / Atyp Display (commercial)" },
+      "zh": { "title": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "neutral geometric sans, tech / infrastructure tone" }
+    },
+    "type": { "menu": "14px / 1.4 / 0.28px, opacity .7", "cta": "14px (15px mobile)", "dropdownTitle": "32px / 1.2", "mobileMenu": "34px / 1.2 #b8b8b8", "buttonBox": "13.33px" },
+    "radii": ["24px", "32px", "34px (mobile bar)", "50% (glows)"],
+    "shadows": [],
+    "zoom": "above 1440px the whole nav scales with viewport width up to 1920px (75px tall, 64px gutters at 1920), then stays 1920 wide and centered"
+  },
+  "patterns": [
+    "Everything in the nav is a pill or a disc: 48px inner parts at 24px radius inside 56px outer pills at 32px radius",
+    "Two separate pills at the row ends, empty space between them, no full-width bar on desktop",
+    "One accent only: lime #cefd54 for the logo disc and for hover / active fills, never for text",
+    "Hover = a fill wiping across the pill (dark from the right on menu items, lime from the left on the CTA), never a color fade alone",
+    "Single weight 400 everywhere; muted links are white at 70% opacity",
+    "Dark (#121212 / #1d1d1d) over dark sections, light (#f6f6f6 / #fff) over light sections"
+  ],
+  "principles": [
+    { "trigger": "nav floats over a WebGL hero", "decision": "solid #1d1d1d pills, no blur", "reason": "reads on any frame of a moving 3D scene without frosted glass", "evidence": "backdrop-filter none, background on ::before" },
+    { "trigger": "long pages", "decision": "left pill slides up on scroll down, CTA stays", "reason": "frees the viewport while keeping the conversion path", "evidence": "--hidden class translateY(calc(-100% - 3.2rem)) on .nav-primary only" },
+    { "trigger": "restraint", "decision": "no shadow, no border, no gradient, no uppercase", "reason": "the lime disc carries the brand alone", "evidence": "shadows [] in nav, all text 400 sentence case" }
+  ],
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "fixed wrapper, relative header flex justify-between, 56px tall",
+      "desktop": { "left": "logo disc 48px + 4 dropdown buttons (48px, px 20) in #1d1d1d pill (p 4, r 32)", "right": "CTA pill (p 4, r 32): text pill #121212 + 48px arrow disc #121212" },
+      "mobile": { "bar": "full width #1d1d1d, 60px, r 34, 12px from edges", "items": "52px logo disc, 'Talk to us' pill, 52px burger disc", "menu": "panel #121212 under bar: 4 rows 34px + arrows, 3 social rows with lines, lime shape band" },
+      "motion": { "hoverMenu": "#121212 pill wipes from right, 0.65s cubic-bezier(.16,1,.3,1); chevron slot 0 -> 20px", "hoverCta": "lime wipes from left, text pill 0s, arrow disc +200ms", "open": "button lime, chevron -180deg, pills +8px, backdrop #000 .925, panel clip-path wipe 0.65s", "scroll": "stick 24px from top; hide left pill on scroll down past stick+200; light theme over light section", "reveal": "none", "enter": "none" },
+      "copy": { "links": ["Platform", "Developers", "Company", "Journal"], "cta": "Talk to us" }
+    }
+  ],
+  "stage": { "background": "#121212 + two lime glows at 9%", "filler": "100vh #ffffff", "languageSwitch": "stage top-right, translucent white-outline pill" },
+  "assets": []
+}
