@@ -6002,7 +6002,45 @@
     "A": 12,
     "B": 6
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    4
+   ],
+   "用户评价": [
+    6,
+    11
+   ],
+   "价格表": [
+    8
+   ],
+   "数据展示": [
+    12
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 12,
+    "category": "数据展示",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "深棕黑底,左侧衬线大标题 + 正文 + 等宽下划线链接,右侧三行衬线大数字 + 等宽大写说明,细线分格带角点标记"
+    },
+    "batch": "S28"
+   }
+  ],
+  "taste": 86
  },
  {
   "url": "https://trstudio.co.uk",
@@ -7879,6 +7917,12 @@
     "A": 10,
     "B": 8
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    1
+   ]
   }
  },
  {
@@ -8692,6 +8736,18 @@
     "A": 12,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "FAQ": [
+    2
+   ],
+   "页脚": [
+    6
+   ]
   }
  },
  {
@@ -33638,7 +33694,32 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/composio.dev.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/composio.dev.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    1,
+    2,
+    5,
+    8,
+    9
+   ],
+   "价格表": [
+    4
+   ],
+   "FAQ": [
+    10
+   ],
+   "页脚": [
+    12
+   ]
+  }
  },
  {
   "url": "https://www.tusaro.studio",
@@ -39044,7 +39125,16 @@
     "B": 9
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lazy.so.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lazy.so.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    2
+   ],
+   "产品/作品网格": [
+    11
+   ]
+  }
  },
  {
   "url": "https://resend.com/",
@@ -40545,7 +40635,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/multiversx.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/multiversx.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    11
+   ]
+  }
  },
  {
   "url": "https://www.halodhimas.com/",
@@ -44120,7 +44222,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/integrated-reasoning.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/integrated-reasoning.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    8
+   ]
+  }
  },
  {
   "url": "https://www.metalab.com/",
@@ -44230,7 +44341,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/ithacaprotocol.io.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/ithacaprotocol.io.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    9
+   ]
+  }
  },
  {
   "url": "https://knowmore.so/",
@@ -46578,7 +46701,49 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/modal.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/modal.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    6,
+    7
+   ],
+   "产品/作品网格": [
+    8,
+    10
+   ],
+   "用户评价": [
+    9
+   ],
+   "页脚": [
+    12
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 6,
+    "category": "功能介绍",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "近黑底,绿色眉题 + 三行标题 + 浅色胶囊,三列细线分格各一张线框等轴几何图(彩色节点),下方标题 + 说明"
+    },
+    "batch": "S28"
+   }
+  ],
+  "taste": 85
  },
  {
   "url": "https://www.13g.fr/",
@@ -47090,7 +47255,22 @@
     "B": 8
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/theplaya.solutions.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/theplaya.solutions.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "数据展示": [
+    1
+   ],
+   "产品/作品网格": [
+    6
+   ]
+  }
  },
  {
   "url": "https://www.vitorcardoso.com",
@@ -48438,7 +48618,8 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/pleasecallmechamp.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/pleasecallmechamp.com.jpg",
+  "sectionScreened": true
  },
  {
   "url": "https://cntrl.site",

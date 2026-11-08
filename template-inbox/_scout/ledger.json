@@ -3154,5 +3154,44 @@
       "胶囊黑底 + 1px 深灰描边"
     ],
     "notes": "按序号 100(12/12),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S27",
+    "source": "minimal.gallery",
+    "url": "https://www.diabrowser.com/",
+    "domain": "diabrowser.com",
+    "dir": "template-inbox/diabrowser.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 8,
+    "category": "功能介绍",
+    "title": "Hushwell · Dotted Privacy Panel with Toggle Marquee",
+    "titleZh": "Hushwell · 虚线隐私面板与开关走马灯",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米白底虚线边框,衬线大标题被一条横向走马灯的设置开关胶囊从中穿过,正文居中 + 浅灰胶囊按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "手机端序号 #11",
+      "i18n「h2 超出」是读屏器隐藏 h2,非真溢出",
+      "App.tsx 未跑 tsc(无 node_modules),esbuild 转译通过"
+    ],
+    "substitutions": [
+      "Exposure VAR → Newsreader 400;中文 Noto Serif SC",
+      "ABC Oracle → Inter;开关名 → Geist Mono",
+      "把手图标 → lucide Shield + 自绘穹顶 SVG",
+      "文案全部自写(虚构浏览器 Hushwell)"
+    ],
+    "notes": "按序号 100(32/32),i18n 全过"
   }
 ]
