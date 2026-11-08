@@ -21878,6 +21878,12 @@
     "A": 2,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -23296,7 +23302,9 @@
     "A": 0,
     "B": 3
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://timespent.so",
@@ -46573,7 +46581,9 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lapz.io.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/lapz.io.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://trigger.dev/",
@@ -49884,7 +49894,9 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/superserega.ru.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/superserega.ru.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://www.theonly.agency",
@@ -52277,7 +52289,13 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/generalidea.agency.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/generalidea.agency.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://aritro.xyz",
@@ -53772,7 +53790,20 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/presence.supply.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/presence.supply.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    2
+   ],
+   "页脚": [
+    8,
+    9
+   ]
+  }
  },
  {
   "url": "https://www.jdarvi.com/",
