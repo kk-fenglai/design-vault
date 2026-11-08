@@ -71321,5 +71321,522 @@
   "skip": true,
   "sectionScreened": true,
   "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "https://mathiasadolfsson.dev/",
+  "title": "Mathias Adolfsson",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "mathiasadolfsson.dev",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f7f7f7",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 1,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 4,
+  "h1": "13.5px",
+  "textLength": 1313,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 14,
+   "displayFont": "inter",
+   "systemFont": true,
+   "palette": 4,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": true,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 4,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b31/mathiasadolfsson.dev.jpg",
+  "nav": {
+   "height": 134,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://meliketurgut.com/",
+  "title": "Melike Turgut",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "meliketurgut.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 8,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#40400c",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0.072515869140625,
+  "video": 0,
+  "fonts": 4,
+  "backgrounds": 0,
+  "h1": "124px",
+  "textLength": 278,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 124,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": true,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b31/meliketurgut.com.jpg",
+  "nav": {
+   "height": 40,
+   "position": "absolute",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://carterogunsola.com/",
+  "title": "Carter Ogunsola",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "carterogunsola.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "首屏 3D(WebGL 占 99%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 2,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#f7f7f7",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0.9895833333333334,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 3,
+  "h1": "32px",
+  "textLength": 485,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 38,
+   "displayFont": "Oracle",
+   "systemFont": false,
+   "palette": 3,
+   "reveals": 5,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 8
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b31/carterogunsola.com.jpg",
+  "nav": {
+   "height": 96,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 6,
+   "hasCta": true,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://philipphafner.com/",
+  "title": "Philipp Hafner",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "philipphafner.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 1,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 3,
+  "backgrounds": 1,
+  "h1": null,
+  "textLength": 69,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 5
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://www.pu-ente.com/en/",
+  "title": "pu—ente",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "pu-ente.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_CONNECTION_RESET at https://www.pu-ente.com/en/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://grafik.nz/",
+  "title": "Grafik",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "grafik.nz",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at https://grafik.nz/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://www.davidfiz.com/",
+  "title": "David Fiz",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "davidfiz.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 27412,
+  "sections": 1,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 44,
+  "fonts": 2,
+  "backgrounds": 2,
+  "h1": null,
+  "textLength": 52,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 2,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://xanvierallison.com/",
+  "title": "Xanvier Allison",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "xanvierallison.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.title: Execution context was destroyed, most likely because of a navigation"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "http://provider.studio/",
+  "title": "Provider Studio",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "provider.studio",
+  "industries": [
+   "作品集"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://provider.studio/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://nomadlabs.es/",
+  "title": "Nomad Labs",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "nomadlabs.es",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(Nomad Labs)"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://www.erinfeeproductions.com/",
+  "title": "erinfeeproductions.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "erinfeeproductions.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 1,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 13,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://simondenny.net/",
+  "title": "simondenny.net",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "simondenny.net",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.evaluate: TypeError: what.offset is not a function"
+  ],
+  "status": 200,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
  }
 ]
