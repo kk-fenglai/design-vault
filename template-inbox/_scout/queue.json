@@ -3799,7 +3799,8 @@
         "E": 10
       },
       "note": "品牌电商,照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://convicts.nyc/",
@@ -3911,7 +3912,8 @@
         "E": 11
       },
       "note": "216px 字,照片首屏"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://ponder.ai/",
@@ -3956,7 +3958,8 @@
         "A": 8,
         "B": 7
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://cssstudio.ai/",
@@ -5395,7 +5398,8 @@
         "A": 10,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://railway.com/",
@@ -6193,7 +6197,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://k-way.fr/",
@@ -7287,7 +7292,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.renebieder.com/",
@@ -8326,7 +8332,8 @@
         "A": 10,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.print.work/",
@@ -10508,7 +10515,8 @@
         "A": 6,
         "B": 9
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://andreribeiro.co/",
@@ -13888,7 +13896,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://screenscene.ie/",
@@ -14730,7 +14739,8 @@
         "A": 12,
         "B": 3
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.givelegacy.com/",
@@ -15739,7 +15749,8 @@
         "A": 10,
         "B": 5
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.franshalsmuseum.nl/",
@@ -15784,7 +15795,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://cssgradient.io/",
@@ -18307,7 +18319,8 @@
         "A": 4,
         "B": 11
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://denmu.com/",
@@ -25542,7 +25555,8 @@
         "A": 10,
         "B": 6
       }
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hilaryeden.com/",
@@ -26787,7 +26801,25 @@
         "A": 8,
         "B": 8
       }
-    }
+    },
+    "pick": [
+      {
+        "index": 9,
+        "category": "页脚",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 13,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "深灰底 + 四列小字(订阅 / 联系 / 社交 / 探索)+ 底部出血巨型小写字标;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.sunday.ai/",
@@ -31724,7 +31756,25 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cultholdings.co.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cultholdings.co.jpg",
+    "pick": [
+      {
+        "index": 4,
+        "category": "功能介绍",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 18,
+            "D": 17,
+            "E": 18
+          },
+          "note": "黑底 + 四个描边方格各一个白色线条几何图 + 等宽大写小标;纯 SVG"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.lovably.com",
@@ -32558,7 +32608,8 @@
         "E": 13
       },
       "note": "白底衬线 + 拼贴剧院;照片"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://digitalsolitude.guillaumeslizewicz.com/",
@@ -32762,7 +32813,8 @@
         "B": 5
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/shelbykay.dev.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/shelbykay.dev.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.anecdotarural.com/",
@@ -33693,7 +33745,8 @@
         "B": 10
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/chckn.app.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/chckn.app.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.mindrop.app/en",
@@ -34811,7 +34864,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/verde.io.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/verde.io.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://risdmuseum.org/",
@@ -39234,7 +39288,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/framer.university.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/framer.university.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://specifyapp.com/launchweek",
@@ -40297,7 +40352,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/komandin.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/komandin.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.halfpastnine.io/",
@@ -42560,7 +42616,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/moresleep.net.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/moresleep.net.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.hypercard.com/",
@@ -45028,7 +45085,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/trigger.dev.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/trigger.dev.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.zbs.capital/",
@@ -45686,7 +45744,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/framer.studio.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/framer.studio.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.shareio.app/",
@@ -45869,7 +45928,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cursor.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/cursor.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://betterstack.com/",
@@ -46931,7 +46991,8 @@
         "B": 15
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/mushstudios.co.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/mushstudios.co.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://livinghouse.nz/",
@@ -47288,7 +47349,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/hellodani.co.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/hellodani.co.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.medusmo.com/",
@@ -47808,7 +47870,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/oscarpecher.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/oscarpecher.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://cushion.so",
@@ -48720,7 +48783,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/cphfw25.samsoe.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/cphfw25.samsoe.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://useportal.net/",
@@ -50719,7 +50783,8 @@
         "B": 8
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/browserbase.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/browserbase.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.permanent.is/",
@@ -51399,7 +51464,8 @@
         "B": 7
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/monolithstudio.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/monolithstudio.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://pihlmann.dk/",
@@ -52102,7 +52168,8 @@
         "B": 10
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/blank.su.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/blank.su.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://konkat.studio/",
@@ -52243,7 +52310,8 @@
         "B": 11
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/openhome.xyz.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/openhome.xyz.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.gavinmaddock.com",
@@ -52757,7 +52825,8 @@
         "B": 6
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/muradov.design.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/muradov.design.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://prateekkeshari.com",
@@ -53750,7 +53819,8 @@
         "B": 9
       }
     },
-    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studiolenzing.com.jpg"
+    "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/studiolenzing.com.jpg",
+    "sectionScreened": true
   },
   {
     "url": "https://www.lelism.com",
