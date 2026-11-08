@@ -13,7 +13,7 @@
 | bestwebsite.gallery | ✓ 但列表是 Astro 静态页,`/sites/` 链接格式不稳定 | 未接入 | — |
 | minimal.gallery | ✓ | `/websites/`、`/websites/page/N/` 列表页直接带外链(`class="site-button" title="Visit website"`),每页 23 个,共 132 页;`--source minimal --pages 1-6` | 极简 / 排版类为主,行业靠标题猜 |
 | onepagelove.com | ✓ | 外链在详情页,还没接入 | — |
-| typewolf.com、sitesee.co、csswinner.com、commerce.design、ecomm.design | ✓ | 已接入(见 scout.mjs);typewolf 只有当天一页 9 个,commerce / ecomm 是电商专站 | — |
+| typewolf.com、sitesee.co、csswinner.com、commerce.design、ecomm.design | ✓ | 已接入(见 scout.mjs);typewolf 只有当天一页 9 个,commerce / ecomm 是电商专站;**功能区模式下命中率极低**(2026-11-08 commerce.design 21 站 0 块 ≥85,多是大众电商模板化区块),只有 typewolf 偶有好站(dirtyvine) | — |
 | navbar.gallery | ✓ | 首页直接列外链(Framer 站,翻页靠 JS,只有首页 14 个);`--source navbar` 或 `--section 导航栏` | 导航栏专门收录,候选带 `sections: ["导航栏"]` |
 | footer.design | ✓ | 首页 + `/sites/<slug>` 详情页都直接列外链(详情页还列同类站,一轮约 70 个);`--source footer` 或 `--section 页脚` | 页脚专门收录,`sections: ["页脚"]` |
 | saaslandingpage.com 分类页 | ✓ | `/pricing/`、`/faq/`、`/testimonials/`(+ `/page/N/`),列表里的外链是**带那个区块的具体页面**(xxx.com/pricing);`--source saas:pricing` 或 `--section 价格表` | `sections` 按分类页定;一律 SaaS |
