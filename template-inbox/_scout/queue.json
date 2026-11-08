@@ -34898,7 +34898,41 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/layer.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/layer.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "CTA 横幅": [
+    6
+   ],
+   "页脚": [
+    8
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 6,
+    "category": "CTA 横幅",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "暗调沙龙影像满铺的矮横幅,左侧衬线白字六行邀请语贴左边,左下一颗白底小方块按钮 REQUEST"
+    },
+    "batch": "S30"
+   }
+  ],
+  "taste": 85
  },
  {
   "url": "https://pattrn.io",
@@ -38892,7 +38926,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/khroma.co.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/khroma.co.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    1
+   ]
+  }
  },
  {
   "url": "https://capetowndamlevels.co.za/",
@@ -40651,7 +40694,19 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/gitness.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/gitness.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    12
+   ]
+  }
  },
  {
   "url": "https://procreate.com/dreams",
@@ -40891,7 +40946,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/charge.cars.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/charge.cars.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    0
+   ]
+  }
  },
  {
   "url": "https://moth3r.com/",
@@ -44734,7 +44798,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/wearegradient.net.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/wearegradient.net.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "CTA 横幅": [
+    12
+   ],
+   "页脚": [
+    13
+   ]
+  }
  },
  {
   "url": "https://www.september.works/",
@@ -46187,7 +46263,13 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/heyvalentin.club.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/heyvalentin.club.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "页脚": [
+    8
+   ]
+  }
  },
  {
   "url": "https://www.shotwithkino.com/",
@@ -46371,7 +46453,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/blok.so.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/blok.so.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    3
+   ]
+  }
  },
  {
   "url": "https://playlist.studio/",
@@ -46553,7 +46647,33 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/warp.dev.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/warp.dev.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "CTA 横幅": [
+    3
+   ],
+   "FAQ": [
+    4,
+    13
+   ],
+   "数据展示": [
+    7
+   ],
+   "价格表": [
+    8,
+    11
+   ],
+   "功能介绍": [
+    10
+   ]
+  }
  },
  {
   "url": "https://deeo.studio/",
@@ -49031,7 +49151,30 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/cushion.so.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/cushion.so.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    2,
+    4,
+    9
+   ],
+   "功能介绍": [
+    5
+   ],
+   "用户评价": [
+    6
+   ],
+   "FAQ": [
+    8
+   ]
+  }
  },
  {
   "url": "https://www.hidaisy.ai/",
@@ -51223,7 +51366,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elinandjude.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elinandjude.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "页脚": [
+    6
+   ]
+  }
  },
  {
   "url": "https://70materia.com",
@@ -52089,7 +52244,19 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/permanent.is.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/permanent.is.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "用户评价": [
+    2
+   ],
+   "页脚": [
+    5
+   ]
+  }
  },
  {
   "url": "https://plkv.works/",
