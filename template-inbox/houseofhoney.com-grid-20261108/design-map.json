@@ -1,0 +1,197 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-08",
+    "scope": "section",
+    "sectionIndex": 5
+  },
+  "meta": {
+    "scope": "section",
+    "category": "产品/作品网格",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "cocoa": "#331917",
+      "blush": "#edccbe",
+      "peony": "#fc72c4",
+      "linen": "#f3ebe6 (preview page only)"
+    },
+    "fonts": {
+      "serif": {
+        "original": "Noe Text",
+        "replacement": "Newsreader 400",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap"
+      },
+      "sans": {
+        "original": "Neue Haas Grotesk",
+        "replacement": "Inter 400"
+      },
+      "script": {
+        "original": "Canora",
+        "replacement": "Pinyon Script 400"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 400",
+        "body": "Noto Sans SC 400",
+        "reason": "编辑感衬线 + 无衬线正文的室内设计工作室,按表取 Noto Serif SC 标题、Noto Sans SC 正文"
+      }
+    },
+    "type": {
+      "h2": {
+        "size": "44.87px",
+        "mobile": "24.3px",
+        "weight": "400",
+        "lineHeight": "1",
+        "letterSpacing": "-0.01em (原站 -0.02em,略加)"
+      },
+      "h3": {
+        "size": "17.75px",
+        "mobile": "16px",
+        "weight": "400"
+      },
+      "body": {
+        "size": "15.75px",
+        "mobile": "14px",
+        "weight": "400"
+      },
+      "link": {
+        "size": "19.75px",
+        "mobile": "18px"
+      }
+    },
+    "radius": {
+      "all": "0px"
+    },
+    "shadow": null
+  },
+  "effects": [],
+  "patterns": [
+    {
+      "rule": "全站直角:按钮、图片、卡片圆角都是 0",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "只有两种主色:巧克力棕 #331917 与裸粉 #edccbe 互为底色/字色;粉红 #fc72c4 只用于手写品牌字",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "全部字重 400,层级只靠字号和大写衬线",
+      "evidence": [
+        "features",
+        "cta"
+      ]
+    },
+    {
+      "rule": "大写衬线只用在宣言/邀请语;说明文字都是无衬线小字",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "揭示动画:opacity 0→1(+ y16),0.8s cubic-bezier(.65,.05,.36,1)",
+      "evidence": [
+        "features",
+        "cta"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要层次",
+      "decision": "不用阴影、渐变、圆角,只用色块对比",
+      "reason": "让照片和大字自己承担视觉重量",
+      "evidence": "三块 0 处 box-shadow / gradient / radius",
+      "restraint": true
+    },
+    {
+      "trigger": "品牌记忆点",
+      "decision": "一行溢出两侧的超大手写品牌名,缓慢漂移",
+      "reason": "装饰只出现一次、足够大",
+      "evidence": "#2 背景 537px 手写字,112s 一轮",
+      "restraint": false
+    },
+    {
+      "trigger": "作品展示",
+      "decision": "照片满格、文字放在照片下方的粉色条里,不叠在图上",
+      "reason": "照片不被遮挡",
+      "evidence": "#5 每格图下 pt-16 名称 + 坐标",
+      "restraint": true
+    }
+  ],
+  "sections": [
+    {
+      "role": "features (project grid)",
+      "layout": "grid 1 col → lg 3 cols, gap-x 8px, gap-y 96px (mobile 60px)",
+      "padding": "px-2",
+      "background": "#edccbe",
+      "elements": [
+        {
+          "kind": "card",
+          "count": 6,
+          "image": "4:5",
+          "caption": "h3 uppercase 17.75px + coordinates 15.75px @60%"
+        }
+      ],
+      "motion": {
+        "scrollReveal": "none",
+        "hover": "photo scale 1.04, 600ms"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "slot": "card-1",
+      "url": "https://picsum.photos/id/508/704/880",
+      "credit": "Jeff Sheldon"
+    },
+    {
+      "slot": "card-2",
+      "url": "https://picsum.photos/id/311/704/880",
+      "credit": "Logan Adermatt"
+    },
+    {
+      "slot": "card-3",
+      "url": "https://picsum.photos/id/546/704/880",
+      "credit": "Hartmut Tobies"
+    },
+    {
+      "slot": "card-4",
+      "url": "https://picsum.photos/id/947/704/880",
+      "credit": "Anthony DELANOIX"
+    },
+    {
+      "slot": "card-5",
+      "url": "https://picsum.photos/id/691/704/880",
+      "credit": "David Mao"
+    },
+    {
+      "slot": "card-6",
+      "url": "https://picsum.photos/id/949/704/880",
+      "credit": "Drew Patrick Miller"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Neue Haas Grotesk",
+      "replacement": "Inter 400"
+    },
+    {
+      "what": "photos",
+      "original": "原站项目照片",
+      "replacement": "Lorem Picsum(Unsplash)室内/建筑照片"
+    }
+  ],
+  "brand": "Peony & Plume (fictional)"
+}

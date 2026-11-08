@@ -1,0 +1,26 @@
+{
+  "title": "Peony & Plume · Blush Three-Column Project Grid",
+  "titleZh": "Peony & Plume · 裸粉三列作品网格",
+  "scope": "section",
+  "category": "产品/作品网格",
+  "tags": [
+    "Blush pink",
+    "Three columns",
+    "4:5 photos",
+    "Coordinates caption",
+    "Hover zoom",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "裸粉",
+    "三列",
+    "4:5 照片",
+    "坐标说明",
+    "悬停放大",
+    "中英双语"
+  ],
+  "description": "Full-width project grid on blush pink: three columns by two rows of tall 4:5 interior photos with 8px gaps, each followed by an uppercase project name and a line of coordinates; photos zoom slightly on hover and the grid stacks to one column on mobile, with an EN / 中文 switch.",
+  "descriptionZh": "裸粉底的满宽作品网格：三列两行 4:5 竖幅室内照片，格间 8px，每张图下方是大写项目名和一行经纬度坐标；悬停时照片轻微放大，手机端单列堆叠，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

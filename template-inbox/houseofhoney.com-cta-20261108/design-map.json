@@ -1,0 +1,191 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-08",
+    "scope": "section",
+    "sectionIndex": 8
+  },
+  "meta": {
+    "scope": "section",
+    "category": "CTA 横幅",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "cocoa": "#331917",
+      "blush": "#edccbe",
+      "peony": "#fc72c4",
+      "linen": "#f3ebe6 (preview page only)"
+    },
+    "fonts": {
+      "serif": {
+        "original": "Noe Text",
+        "replacement": "Newsreader 400",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap"
+      },
+      "sans": {
+        "original": "Neue Haas Grotesk",
+        "replacement": "Inter 400"
+      },
+      "script": {
+        "original": "Canora",
+        "replacement": "Pinyon Script 400"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 400",
+        "body": "Noto Sans SC 400",
+        "reason": "编辑感衬线 + 无衬线正文的室内设计工作室,按表取 Noto Serif SC 标题、Noto Sans SC 正文"
+      }
+    },
+    "type": {
+      "h2": {
+        "size": "44.87px",
+        "mobile": "24.3px",
+        "weight": "400",
+        "lineHeight": "1",
+        "letterSpacing": "-0.01em (原站 -0.02em,略加)"
+      },
+      "h3": {
+        "size": "17.75px",
+        "mobile": "16px",
+        "weight": "400"
+      },
+      "body": {
+        "size": "15.75px",
+        "mobile": "14px",
+        "weight": "400"
+      },
+      "link": {
+        "size": "19.75px",
+        "mobile": "18px"
+      }
+    },
+    "radius": {
+      "all": "0px"
+    },
+    "shadow": null
+  },
+  "effects": [],
+  "patterns": [
+    {
+      "rule": "全站直角:按钮、图片、卡片圆角都是 0",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "只有两种主色:巧克力棕 #331917 与裸粉 #edccbe 互为底色/字色;粉红 #fc72c4 只用于手写品牌字",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "全部字重 400,层级只靠字号和大写衬线",
+      "evidence": [
+        "features",
+        "cta"
+      ]
+    },
+    {
+      "rule": "大写衬线只用在宣言/邀请语;说明文字都是无衬线小字",
+      "evidence": [
+        "features",
+        "grid",
+        "cta"
+      ]
+    },
+    {
+      "rule": "揭示动画:opacity 0→1(+ y16),0.8s cubic-bezier(.65,.05,.36,1)",
+      "evidence": [
+        "features",
+        "cta"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要层次",
+      "decision": "不用阴影、渐变、圆角,只用色块对比",
+      "reason": "让照片和大字自己承担视觉重量",
+      "evidence": "三块 0 处 box-shadow / gradient / radius",
+      "restraint": true
+    },
+    {
+      "trigger": "品牌记忆点",
+      "decision": "一行溢出两侧的超大手写品牌名,缓慢漂移",
+      "reason": "装饰只出现一次、足够大",
+      "evidence": "#2 背景 537px 手写字,112s 一轮",
+      "restraint": false
+    },
+    {
+      "trigger": "作品展示",
+      "decision": "照片满格、文字放在照片下方的粉色条里,不叠在图上",
+      "reason": "照片不被遮挡",
+      "evidence": "#5 每格图下 pt-16 名称 + 坐标",
+      "restraint": true
+    }
+  ],
+  "sections": [
+    {
+      "role": "content (contact banner)",
+      "layout": "photo background; grid 12 cols gap 16, card col 2–11",
+      "padding": "py-[102px] px-2 (mobile py-24)",
+      "background": "photo",
+      "elements": [
+        {
+          "kind": "thumbnail",
+          "size": "112x140",
+          "align": "top-right"
+        },
+        {
+          "kind": "h2",
+          "copy": "Tell us about the room / you keep picturing"
+        },
+        {
+          "kind": "link",
+          "copy": "Say Hello",
+          "style": "1px top rule, 24px arrow box #331917@20%"
+        }
+      ],
+      "motion": {
+        "scrollReveal": "two lines opacity fade, stagger .1",
+        "hover": "link fill slides up 0.4s, text → #edccbe",
+        "parallax": "photo y 80 → -80px"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "slot": "background",
+      "url": "https://picsum.photos/id/954/1920/990",
+      "credit": "Todd Quackenbush"
+    },
+    {
+      "slot": "thumbnail",
+      "url": "https://picsum.photos/id/1081/224/280",
+      "credit": "Julien Moreau"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Noe Text",
+      "replacement": "Newsreader 400"
+    },
+    {
+      "what": "font",
+      "original": "Neue Haas Grotesk",
+      "replacement": "Inter 400"
+    },
+    {
+      "what": "photos",
+      "original": "原站走廊照片 + 缩略图",
+      "replacement": "Lorem Picsum 浅色墙面 + 白色退台建筑"
+    }
+  ],
+  "brand": "Peony & Plume (fictional)"
+}

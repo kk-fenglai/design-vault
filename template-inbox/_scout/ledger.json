@@ -3422,5 +3422,116 @@
       "加鼠标拖拽滚动"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-features-20261108",
+    "sectionIndex": 2,
+    "category": "功能介绍",
+    "title": "Peony & Plume · Studio Manifesto with Giant Script Wordmark",
+    "titleZh": "Peony & Plume · 超大手写品牌字工作室宣言",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 17,
+        "D": 18,
+        "E": 17
+      },
+      "note": "巧克力底,米色大写衬线三行工作室宣言,背后一行超大粉色手写体品牌名横穿溢出,底部一句大写标语"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "Lenis / 自定义光标未做"
+    ],
+    "substitutions": [
+      "Noe Text → Newsreader;Neue Haas → Inter;Canora 手写 → Pinyon Script 537px #fc72c4",
+      "JS 跑马灯 → CSS 双副本循环 112s",
+      "中文 Noto Serif SC / Noto Sans SC"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-grid-20261108",
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "title": "Peony & Plume · Blush Three-Column Project Grid",
+    "titleZh": "Peony & Plume · 裸粉三列作品网格",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "3 列满宽项目照片,裸粉色间距与底条,大写项目名 + 经纬度小字"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "原站无可读悬停,自加 1.04 缩放"
+    ],
+    "substitutions": [
+      "Neue Haas → Inter;中文 Noto Sans SC",
+      "项目照 Picsum 508/311/546/947/691/949",
+      "项目名、坐标虚构(中文写成北纬 / 西经)"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-cta-20261108",
+    "sectionIndex": 8,
+    "category": "CTA 横幅",
+    "title": "Peony & Plume · Floating Card Contact Banner",
+    "titleZh": "Peony & Plume · 浮卡式联系横幅",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "室内照片底上浮一张裸粉色大卡:左下两行大写衬线邀请语 + 细线 + Get in Touch 箭头,右上一张小缩略图"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "背景照色调比原站偏冷,未压暗",
+      "链接文案改为 Say Hello 以保持手机端两列"
+    ],
+    "substitutions": [
+      "Noe Text → Newsreader;Neue Haas → Inter",
+      "背景 Picsum 954 + ±80px 视差;缩略图 Picsum 1081"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

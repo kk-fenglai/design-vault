@@ -1,0 +1,26 @@
+{
+  "title": "Peony & Plume · Floating Card Contact Banner",
+  "titleZh": "Peony & Plume · 浮卡式联系横幅",
+  "scope": "section",
+  "category": "CTA 横幅",
+  "tags": [
+    "Photo background",
+    "Floating card",
+    "Uppercase serif",
+    "Ruled link",
+    "Parallax",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "照片背景",
+    "浮动卡片",
+    "大写衬线",
+    "横线链接",
+    "视差",
+    "中英双语"
+  ],
+  "description": "Contact banner with a full-bleed interior photo and a square blush card floating over it: a small thumbnail at the top right, a two-line uppercase serif invitation, and a link under a 1px rule with a dark arrow box whose fill slides up on hover; the photo drifts with scroll parallax, with an EN / 中文 switch.",
+  "descriptionZh": "满幅室内照片上浮一张直角裸粉大卡：右上角小缩略图、两行大写衬线邀请语，下方 1px 细线链接配深色小方块箭头，悬停时深色填充自下而上滑入，背景照片带滚动视差，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
