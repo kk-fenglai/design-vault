@@ -46,7 +46,7 @@
 
 ## 功能区模式实测(2026-11-05,按 90 分线)
 
-- saaslandingpage 的 /pricing/、/faq/、/testimonials/ 分类页:外链都能开,但区块本身是标准 SaaS 卡片 + 默认折叠面板,18 个站 0 块过 90,最高 72。**只当补数用,不当主来源**
+- saaslandingpage 的 /pricing/、/faq/、/testimonials/ 分类页:外链都能开,但区块本身是标准 SaaS 卡片 + 默认折叠面板,18 个站 0 块过 90,最高 72。**只当补数用,不当主来源**;2026-11-08 又筛 23 站(价格表 + FAQ),仍无一到 85,最高 82(clay、basecamp)。navbar.gallery 则 12 站出 2 块(supaste、consensys),导航栏还是它最稳
 - navbar.gallery:14 条导航里 1 条过 90(contentarchitecture.dev);footer.design 列表大、风格杂
 - **最好的来源是 queue.json 里审美分 ≥ 70 的整站**(已经知道好看):daylight-health.com 页脚 88、用户评价 85,kal-store.com 页脚 85。功能区模式先对这些站跑 `screen.mjs --sections`,再去专门画廊
 - 第一批(S2)用户同意放宽到 85 做 3 块,90 分线不变
