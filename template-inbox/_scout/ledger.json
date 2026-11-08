@@ -2724,5 +2724,84 @@
       "设计师改为虚构人物 Isolde Varenne,文案自写"
     ],
     "notes": "--map 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "scope": "section",
+    "dir": "template-inbox/labs.chaingpt.org-grid-20261108",
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "title": "Cogwright Labs · Pixel-Type Portfolio Card Slider",
+    "titleZh": "Cogwright Labs · 像素标题项目卡片滑动网格",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "格纸底,像素显示字 PORT FOLIO 标题卡 + 横向滚动的项目卡(字标 + 2×2 数据格)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "宽屏:原站随视口放大,预览固定 1320px",
+      "封面从页面下移 84px 处截,整块入首屏"
+    ],
+    "substitutions": [
+      "LabsAmiga → Pixelify Sans 500;中文 ZCOOL QingKe HuangYou",
+      "RobotoMono → Roboto Mono;中文 Noto Sans SC",
+      "3D 管道机器人渲染 → 手绘 SVG 管线 / 节点 / 橙色枢纽",
+      "真实项目 logo → 14 个虚构项目名 + 4 个自绘几何标",
+      "Swiper → 自写 translateX 滑块",
+      "题材改为硬件 / 机器人孵化器,数字全部虚构"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "scope": "section",
+    "dir": "template-inbox/labs.chaingpt.org-faq-20261108",
+    "sectionIndex": 9,
+    "category": "FAQ",
+    "title": "Cogwright Labs · Hairline Grid FAQ with Notched Toggles",
+    "titleZh": "Cogwright Labs · 细线网格 FAQ 与切角按钮",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "格纸网格头部(FAQ 字标卡 / 3D 小物 / 标题)+ 等宽字问题行,橙色切角 + 号"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "按实测而非 brief:橙色 #ff7120,切角在左上 + 右下,加号深色,分割线 #9e9e9e",
+      "宽屏:预览固定 1320px"
+    ],
+    "substitutions": [
+      "LabsAmiga → Pixelify Sans 500;中文 ZCOOL QingKe HuangYou",
+      "RobotoMono → Roboto Mono;中文 Noto Sans SC",
+      "3D 接头渲染 → CSS 三根交叉空心管",
+      "加减号图片 → lucide Plus/Minus",
+      "7 组问答自写(硬件孵化器)"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

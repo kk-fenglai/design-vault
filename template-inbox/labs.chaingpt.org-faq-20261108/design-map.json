@@ -1,0 +1,108 @@
+{
+  "brand": "Cogwright Labs (fictional hardware & robotics incubator)",
+  "tokens": {
+    "colors": {
+      "paper": "#e4e4e4",
+      "surface": "#f6f6f6",
+      "line": "#9e9e9e",
+      "rule": "#bebebe",
+      "ink": "#0e0e0e",
+      "coal": "#1b1b1b",
+      "muted": "#636363",
+      "signal": "#ff7120",
+      "eyebrowSquare": "#000000"
+    },
+    "fonts": {
+      "display": {
+        "original": "LabsAmiga (self-hosted pixel/squared display)",
+        "replacement": "Pixelify Sans 500 (Google Fonts)",
+        "sizes": "120px portfolio title, 72px FAQ mark, 52px counter; tracking -0.06em; line-height 0.91"
+      },
+      "body": {
+        "original": "RobotoMono (self-hosted)",
+        "replacement": "Roboto Mono 400/600 (Google Fonts, same open-source family)"
+      },
+      "zh": {
+        "heading": "ZCOOL QingKe HuangYou 400",
+        "body": "Noto Sans SC 400",
+        "reason": "bold pixel/poster display type → 字体表「粗体展示、海报」行;窄方块字 QingKe 接近方格像素感,正文 Noto Sans SC"
+      }
+    },
+    "type": {
+      "eyebrow": "22px/1.4 Roboto Mono 400",
+      "body": "18px/1.4",
+      "small": "12px",
+      "button": "12-16px"
+    },
+    "container": "1320px inside 60px side padding at 1440px",
+    "radius": "0 everywhere (only illustration nodes are rounded)",
+    "shadows": "none",
+    "gradients": "none"
+  },
+  "patterns": [
+    "Every box is a square-cornered #f6f6f6 or transparent cell with a 1px #9e9e9e border; no radius, no shadow",
+    "The page is a #e4e4e4 paper with faint vertical column rules at 25% steps of the 1320px container",
+    "Headings are a pixel/squared display face; everything else is a monospace at weight 400",
+    "Eyebrows are always an 8px black square followed by 22px mono text",
+    "Orange #ff7120 is the only chroma and is used sparingly (illustration dots, FAQ toggles, nav CTA)",
+    "Stats sit in 1px-gap grids where the #9e9e9e background shows through as rules",
+    "Dark #1b1b1b is reserved for small square arrow buttons"
+  ],
+  "principles": [
+    {
+      "trigger": "need for depth",
+      "decision": "1px grey rules and cell fills only",
+      "reason": "keeps the blueprint / graph-paper feel",
+      "evidence": "tokens.shadows = [] for both blocks",
+      "restraint": true
+    },
+    {
+      "trigger": "accent use",
+      "decision": "orange only on small notched toggles and illustration dots",
+      "reason": "single signal color reads as hardware indicator lights",
+      "evidence": "#ff7120 is 1 of 4 bg colors in FAQ block, absent from text",
+      "restraint": true
+    },
+    {
+      "trigger": "typography",
+      "decision": "one weight (400) across mono text; display face only for 1–2 words per block",
+      "reason": "pixel headline carries the personality, mono stays quiet",
+      "evidence": "h2/h3/body all weight 400",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "reveal": "opacity 0→1 (no transform), 0.6s, stagger 0.08s, trigger at top 92% (scroll-probe: 7 elements at 3030px, 3 at 6135px; ScrollTrigger start 'top 92%')",
+    "hover": "arrow cell swaps arrow (item-arrow hover-out / hover-in), 0.3s",
+    "smoothScroll": "Lenis on the original site — not reproduced in section templates"
+  },
+  "source": {
+    "scope": "section",
+    "sectionIndex": 9,
+    "mobileSectionIndex": 7,
+    "captured": "2026-11-08"
+  },
+  "sections": [
+    {
+      "role": "faq",
+      "category": "FAQ",
+      "height": 819,
+      "layout": "1320px wide, 1px side rules; header 182px grid 1fr/1fr/2fr: #f6f6f6 FAQ mark cell, 182px object box at right of middle column with 4 corner marks, eyebrow + subtitle cell; 7 rows of 90px + 1px rule",
+      "elements": {
+        "question": "18px mono, 44px side padding",
+        "toggle": "50×50 #ff7120 square, top-left and bottom-right corners cut 10px (clip-path), dark 24px plus",
+        "answer": "18px/1.4 #636363, max-width 1230px",
+        "object": "original: 3D rendered white jack image; replaced by CSS tubes"
+      },
+      "mobile": "header 2fr/1fr (mark + square object), description hidden, 12px questions, 28px toggles",
+      "copy": {
+        "mark": "FAQ",
+        "eyebrow": "Questions We Hear Most",
+        "subtitle": "Short answers before you book a bench with us",
+        "questions": 7
+      },
+      "motion": "3 header cells fade in; answer grid-rows 0fr↔1fr 0.5s; icon rotates 180° and swaps plus/minus 0.3s"
+    }
+  ],
+  "assets": []
+}

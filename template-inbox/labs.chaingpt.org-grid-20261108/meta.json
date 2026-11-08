@@ -1,0 +1,26 @@
+{
+  "title": "Cogwright Labs · Pixel-Type Portfolio Card Slider",
+  "titleZh": "Cogwright Labs · 像素标题项目卡片滑动网格",
+  "scope": "section",
+  "category": "产品/作品网格",
+  "tags": [
+    "Light grey hairline grid",
+    "Pixel display type",
+    "Monospace stats",
+    "Card slider",
+    "Pipe-and-node illustration",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "浅灰细线网格",
+    "像素展示字",
+    "等宽数据",
+    "卡片滑动",
+    "管线节点插画",
+    "中英双语"
+  ],
+  "description": "Portfolio grid on #e4e4e4 graph paper: a pixel-type title card, a venture counter with a dark arrow button, an SVG pipe-and-node drawing, and a sliding row of square-cornered venture cards with 2×2 monospace stats and swapping arrows.",
+  "descriptionZh": "浅灰格纸底的项目网格：像素字标题卡、带黑色箭头按钮的项目计数卡、SVG 管线节点插画，以及一排可左右滑动的直角项目卡，每张卡带 2×2 等宽字数据和悬停换向箭头。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
