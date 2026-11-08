@@ -14677,7 +14677,24 @@
     "A": 6,
     "B": 5
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "FAQ": [
+    1
+   ],
+   "页脚": [
+    4
+   ]
+  },
+  "skip": true,
+  "screenNote": "域名已被劫持为博彩页"
  },
  {
   "url": "https://eatxenia.com/",
@@ -15494,6 +15511,12 @@
     "A": 6,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -16356,6 +16379,25 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    1,
+    3
+   ],
+   "用户评价": [
+    4
+   ],
+   "CTA 横幅": [
+    6
+   ],
+   "页脚": [
+    7
+   ]
   }
  },
  {
@@ -20736,6 +20778,12 @@
     "A": 6,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -21613,6 +21661,15 @@
     "A": 6,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    8
+   ]
   }
  },
  {
@@ -22875,6 +22932,22 @@
     "A": 2,
     "B": 9
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    2,
+    4
+   ],
+   "页脚": [
+    13
+   ]
   }
  },
  {
@@ -24365,6 +24438,12 @@
     "A": 6,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
   }
  },
  {
@@ -25836,6 +25915,18 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "价格表": [
+    1
+   ]
   }
  },
  {
@@ -26020,6 +26111,19 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    1,
+    2
+   ],
+   "页脚": [
+    4
+   ]
   }
  },
  {
@@ -29416,6 +29520,12 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "功能介绍": [
+    3
+   ]
   }
  },
  {
@@ -30441,7 +30551,19 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/thenewindustrials.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/thenewindustrials.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "用户评价": [
+    8
+   ]
+  }
  },
  {
   "url": "https://www.jonhowell.com/",
