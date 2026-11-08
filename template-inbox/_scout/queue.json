@@ -7925,6 +7925,17 @@
     "A": 16,
     "B": 8
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    1,
+    7,
+    8
+   ]
   }
  },
  {
@@ -16637,6 +16648,15 @@
     "A": 10,
     "B": 13
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "数据展示": [
+    7
+   ]
   }
  },
  {
@@ -20057,6 +20077,18 @@
     "A": 12,
     "B": 13
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    2
+   ]
   }
  },
  {
@@ -20150,7 +20182,42 @@
     "A": 12,
     "B": 11
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "价格表": [
+    5
+   ],
+   "功能介绍": [
+    6,
+    8
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 5,
+    "category": "数据展示",
+    "taste": {
+     "total": 87,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 18
+     },
+     "note": "薄荷绿 / 近黑 / 浅灰三块色板错落拼接,1px 黑线分格,180px 超大数字贴左上、说明贴底,大量留白"
+    },
+    "batch": "S26"
+   }
+  ],
+  "taste": 87
  },
  {
   "url": "https://mattiasaggiomo.com",
@@ -31440,7 +31507,31 @@
     "B": 12
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/sidestage.vc.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/sidestage.vc.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    6
+   ],
+   "用户评价": [
+    8
+   ],
+   "产品/作品网格": [
+    10
+   ],
+   "价格表": [
+    12
+   ],
+   "页脚": [
+    13
+   ]
+  }
  },
  {
   "url": "https://modeinspect.com",
@@ -38121,7 +38212,19 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/inkgames.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/inkgames.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    7
+   ]
+  }
  },
  {
   "url": "https://mohitsingh.cloud/",
@@ -41995,7 +42098,22 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/marckuiper.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/marckuiper.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "产品/作品网格": [
+    7
+   ],
+   "页脚": [
+    8
+   ]
+  }
  },
  {
   "url": "https://coreframework.com/",
@@ -44681,7 +44799,19 @@
     "B": 13
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/chaingpt.org.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/chaingpt.org.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "价格表": [
+    2
+   ]
+  }
  },
  {
   "url": "https://www.angellist.com/2023",
@@ -47208,7 +47338,37 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/com.manychat.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/com.manychat.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "用户评价": [
+    2,
+    3,
+    4
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 2,
+    "category": "用户评价",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 16,
+      "E": 18
+     },
+     "note": "纯黑底,通栏超大白色等宽大写引语四行,引号悬挂,底部一个小等宽字胶囊署名链接"
+    },
+    "batch": "S26"
+   }
+  ],
+  "taste": 85
  },
  {
   "url": "https://generalpurpose.directory",
@@ -49607,7 +49767,20 @@
     "B": 13
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/exalt-studio.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/exalt-studio.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    7,
+    8
+   ]
+  }
  },
  {
   "url": "https://interise.co/",
@@ -55893,7 +56066,16 @@
     "B": 12
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elwyn.co.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/elwyn.co.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "FAQ": [
+    10
+   ]
+  }
  },
  {
   "url": "https://emmpo.com/",
