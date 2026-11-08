@@ -1,0 +1,12 @@
+{
+  "title": "Kilnhouse · Numbered Services Accordion",
+  "titleZh": "Kilnhouse · 编号服务手风琴",
+  "scope": "section",
+  "category": "功能介绍",
+  "tags": ["Features", "Accordion", "Black & white", "Giant display type", "12-column grid", "Bilingual EN/ZH"],
+  "tagsZh": ["功能介绍", "手风琴", "黑白", "巨型展示字", "12 栏网格", "中英双语"],
+  "description": "White services block: a giant 172.8px Inter Tight display word above three numbered accordion rows split by 1px hairlines. The open row shows two paragraphs on the left and a five-item list with black dots on the right; the plus turns into × and the panel slides open, one row at a time. Stacks to one column on mobile. EN / 中文 switch included.",
+  "descriptionZh": "白底服务介绍区：172.8px 的 Inter Tight 巨型展示字下面，是三行带编号的手风琴，行与行之间只有 1px 细线。展开的一行左边是两段说明，右边是五条带黑色圆点的服务列表；加号转成叉，内容区随高度滑开，一次只展开一行。手机端改为单栏。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

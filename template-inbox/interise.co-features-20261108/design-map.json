@@ -1,0 +1,48 @@
+{
+  "source": { "scope": "section", "sectionIndex": 3, "mobileSectionIndex": 4, "capturedAt": "2026-11-08", "viewport": [1440, 900] },
+  "brand": "Kilnhouse",
+  "tokens": {
+    "colors": { "page": "#ffffff", "ink": "#000000", "line": "rgba(0,0,0,0.10)" },
+    "fonts": {
+      "en": { "family": "Inter Tight", "weights": [400, 500], "note": "原站同为 Inter Tight(Google Fonts 开源字体)" },
+      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 400", "reason": "中性无衬线、设计开发工作室气质 → 字体表「中性无衬线」一行" }
+    },
+    "type": {
+      "display": "172.8px / 500 / 0.9 (mobile 70.2px)",
+      "rowTitle": "48px / 500 / 1.1 (mobile 24px / 1.2)",
+      "rowNumber": "48px / 500 / 1.1, hidden on mobile",
+      "body": "16px / 400 / 1.3 (mobile 14.4px)"
+    },
+    "container": "max-width 1408px, side padding 16px (mobile 12px)",
+    "grid": "12 columns, gap 16px (mobile 4 columns)",
+    "radii": ["20px (6px dots, language pill)"],
+    "shadows": []
+  },
+  "patterns": [
+    "只有黑白两色,分隔全部是 1px rgba(0,0,0,0.1) 细线",
+    "两种字重:500 用于展示字和行标题,400 用于正文和列表",
+    "12 栏网格:编号在第 1 栏,标题从第 4 栏开始,展开区左栏 4–7、右栏 10–12",
+    "巨型展示词贴左,紧接列表,行与行之间只有细线没有卡片",
+    "列表项右端是 6px 黑色圆点,不是箭头",
+    "大量留白:展开区上 64px、下 128px"
+  ],
+  "principles": [
+    { "trigger": "服务分类多、说明长", "decision": "手风琴,只展开一行", "reason": "巨型标题和三行编号即可一眼扫完", "evidence": "展开行 560px、收起行 102px" },
+    { "trigger": "需要层级", "decision": "只用字号拉开(172.8 / 48 / 16),不用颜色", "reason": "黑白克制", "evidence": "文字色只有 #000000", "restraint": true },
+    { "trigger": "需要分区", "decision": "1px 10% 黑线,不加卡片、阴影、底色", "reason": "保持纸面感", "evidence": "区块无阴影无圆角卡片", "restraint": true },
+    { "trigger": "交互反馈", "decision": "加号旋转 45° 变叉,内容高度 + 透明度过渡", "reason": "唯一的动效", "evidence": "点击后 0.4–0.5s 展开,图标 rotate(45deg)" }
+  ],
+  "sections": [
+    {
+      "role": "features",
+      "layout": "display word → 3-row numbered accordion; open row = 2 columns (paragraphs | 5-item list)",
+      "copy": "own placeholder copy (Services / Brand / Engineering / Growth & Content)",
+      "motion": {
+        "scrollReveal": "each row: opacity 0 → 1, y 32 → 0, 0.7s cubic-bezier(0.65,0,0.35,1)",
+        "accordion": "height + opacity 0.5s cubic-bezier(0.22,1,0.36,1); icon rotate 45deg",
+        "hover": "none (original has no hover on rows or list items)"
+      }
+    }
+  ],
+  "assets": []
+}

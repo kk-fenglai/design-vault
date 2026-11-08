@@ -2210,5 +2210,42 @@
       "原站交互是点击(箭头滑开、logo 升起、标签切换),照做;手机端两行两列"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S14",
+    "source": "minimal.gallery",
+    "url": "https://interise.co/",
+    "domain": "interise.co",
+    "dir": "template-inbox/interise.co-features-20261108",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "功能介绍",
+    "title": "Kilnhouse · Numbered Services Accordion",
+    "titleZh": "Kilnhouse · 编号服务手风琴",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 17
+      },
+      "note": "白底 + 被裁切的巨型字 Solutions + 01/02/03 编号手风琴(展开一行是两栏说明 + 链接列);纯排版"
+    },
+    "score": 94,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "#0 角色 stats→faq:原站因 01/02/03 数字被猜成 stats,预览因 3 个 aria-expanded 被猜成 faq;同一块,不删无障碍属性凑分",
+      "宽屏原站巨字随视口放大,预览固定"
+    ],
+    "substitutions": [
+      "Inter Tight 同名;中文 Noto Sans SC",
+      "巨字实测完整显示(初筛截图从块顶开始所以像被裁),按实测做",
+      "行头 div → h3 + button aria-expanded;一次只开一行"
+    ],
+    "notes": "94,唯一 WARN 是角色猜测假象,等用户定例外"
   }
 ]
