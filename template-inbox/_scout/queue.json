@@ -32993,7 +32993,16 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/diecarz.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/diecarz.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
+  }
  },
  {
   "url": "https://composite.nyc/",
@@ -33819,7 +33828,13 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/anecdotarural.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/anecdotarural.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "页脚": [
+    6
+   ]
+  }
  },
  {
   "url": "https://sarthakmishra.com/",
@@ -33975,7 +33990,13 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/studio12.paris.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/studio12.paris.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://composio.dev/",
@@ -44893,7 +44914,20 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/studio.ai.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/studio.ai.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    5,
+    9
+   ]
+  }
  },
  {
   "url": "https://pp-fragment.com/",
@@ -45151,7 +45185,24 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/keywordsai.co.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/keywordsai.co.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "价格表": [
+    2,
+    6,
+    9
+   ],
+   "功能介绍": [
+    11
+   ]
+  }
  },
  {
   "url": "https://frame.io/v4",
@@ -45822,7 +45873,28 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/fura.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/fura.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "数据展示": [
+    2,
+    7
+   ],
+   "功能介绍": [
+    6,
+    8,
+    9
+   ],
+   "页脚": [
+    12
+   ]
+  }
  },
  {
   "url": "https://arocksworld.com/",
@@ -48649,7 +48721,17 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/clueperfumery.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/clueperfumery.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    3,
+    9
+   ]
+  }
  },
  {
   "url": "https://socialproofexamples.com/",
@@ -50502,7 +50584,13 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/tonesegurado.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/tonesegurado.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://tonyyanchen.com/",
@@ -52239,7 +52327,33 @@
     "B": 3
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/artone.studio.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/artone.studio.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    1
+   ],
+   "功能介绍": [
+    2
+   ],
+   "FAQ": [
+    6,
+    10
+   ],
+   "价格表": [
+    7,
+    9
+   ],
+   "页脚": [
+    12
+   ]
+  }
  },
  {
   "url": "https://scholz-studio.com/",
@@ -52952,7 +53066,23 @@
     "B": 7
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/nucelo.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/nucelo.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    0,
+    5
+   ],
+   "价格表": [
+    6
+   ],
+   "页脚": [
+    8
+   ]
+  }
  },
  {
   "url": "https://www.danhighbrown.com/",
@@ -53796,7 +53926,13 @@
     "B": 7
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/mgabrilo.work.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/mgabrilo.work.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  }
  },
  {
   "url": "https://tribehouse.space/",
