@@ -2569,5 +2569,45 @@
       "中文 Noto Serif SC;文案自写(虚构护肤品牌 Lilt),邮箱框带校验与订阅成功态"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "dark.design",
+    "url": "https://trionn.com/",
+    "domain": "trionn.com",
+    "dir": "template-inbox/trionn.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "数据展示",
+    "title": "Morrowfield · Flip-up Key Figure Cards",
+    "titleZh": "Morrowfield · 翻起式数据卡片",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "三张卡(照片/数字圆/深色)+ 合作伙伴行,灰渐变底"
+    },
+    "score": 92,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "列数 原站 5 / 预览 3、卡片数 原站 0 / 预览 3:原站在 scrollY 0 采集时三张卡还没翻起(opacity 0),extract.js 跳过,只数到合作方一行;滚进视口后复核原站也是 3 卡,属测量假象",
+      "83→92→92 连续不涨停止;未用 --map,未改原站数据"
+    ],
+    "substitutions": [
+      "familjen → Familjen Grotesk;neueHaas → Inter;中文 Noto Sans SC",
+      "卡片循环视频 → Picsum 静态人像(id 1005、1027)",
+      "奖项 logo 轮换 → 5 个自绘几何 SVG",
+      "合作方 logo → 虚构文字字标",
+      "手机端钉住横移 → 原生横向 scroll-snap + 合作方走马灯",
+      "底色按实测 #d2d2d2→#ffffff"
+    ],
+    "notes": "严格分 92,两项差分是原站采集状态造成的假象;待用户定例外"
   }
 ]

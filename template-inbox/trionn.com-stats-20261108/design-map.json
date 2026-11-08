@@ -1,0 +1,81 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 3 },
+  "meta": {
+    "title": "Morrowfield · Flip-up Key Figure Cards",
+    "scope": "section",
+    "category": "数据展示",
+    "tags": ["Stats", "Light gray gradient", "Three cards", "Odometer numbers", "Scroll flip-in", "Bilingual EN/ZH"],
+    "description": "Gray-to-white stats block: tight grotesk title, three 356×439 cards (photo card, beige card with a white number disc, charcoal card with a portrait) that flip up on scroll with rolling-digit counters, and a divided partner wordmark row.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "pageTop": "#d2d2d2", "pageBottom": "#ffffff",
+      "ink": "#434343", "ink2": "#272727", "mist": "#d8d8d8",
+      "photoCard": "#272727", "sand": "#e6e4e2", "disc": "#ffffff", "graphite": "#2f3135", "divider": "#d8d8d8"
+    },
+    "fonts": {
+      "display": { "original": "familjen (Familjen Grotesk, self-hosted)", "replacement": "Familjen Grotesk", "googleUrl": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Inter:ital,wght@0,400;1,800&family=Noto+Sans+SC:wght@400&display=swap" },
+      "sans": { "original": "neueHaas (Neue Haas Grotesk, commercial)", "replacement": "Inter" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线、工作室/科技气质 → 表里「中性无衬线」一行" }
+    },
+    "type": {
+      "h2": { "size": "85.5px", "weight": "400", "lineHeight": "81px", "letterSpacing": "-0.06em", "mobile": "30.5px / 0.88" },
+      "label": { "size": "15.3px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.02em", "transform": "uppercase", "mobile": "13px" },
+      "number": { "size": "50.4px", "weight": "400", "lineHeight": "45px", "letterSpacing": "-0.06em", "plus": "27px", "mobile": "44px" },
+      "body": { "size": "16.2px", "weight": "400", "lineHeight": "1.2", "mobile": "15px" }
+    },
+    "layout": { "containerMaxWidth": "none (cards 3 × 356 + 2 × 22 gap = 1112px centered)", "sectionPadding": "pt 90 / pb 144 (mobile 80)", "gaps": "title→sub 22, sub→cards 72, cards→partners 108, label→logos 36" },
+    "radius": { "card": "7.2px (mobile 6px)", "photo": "3.6px", "disc": "9999px" },
+    "shadow": "none"
+  },
+  "patterns": [
+    { "rule": "所有字号最大的文字(标题、数字)都用 Familjen Grotesk 400 + -0.06em 收紧字距,没有粗体", "evidence": ["h2", "三张卡片数字"] },
+    { "rule": "小标签一律 15.3px 大写 -0.02em,卡片内贴 36px 内边距", "evidence": ["三张卡片标签", "合作方标签"] },
+    { "rule": "三张卡片同尺寸 356×439、7.2px 圆角、无描边无阴影,只靠底色区分(深灰照片 / 米灰 / 炭灰)", "evidence": ["cards"] },
+    { "rule": "数字右下(或居中圆盘)+ 左下一句说明,数字后跟 27px 上标加号", "evidence": ["card1", "card2", "card3"] },
+    { "rule": "全块只有灰阶,没有任何彩色强调色", "evidence": ["整块"] }
+  ],
+  "principles": [
+    { "trigger": "卡片需要层次", "decision": "只换底色,不加阴影和描边", "reason": "灰白渐变底上平面色块已经够分明", "evidence": "块内 0 处 box-shadow / border", "restraint": true },
+    { "trigger": "要强调数字", "decision": "数字 400 字重 + 收紧字距,不加粗不上色", "reason": "保持工作室式的克制排版", "evidence": "数字与标题都是 400", "restraint": true },
+    { "trigger": "合作方 logo 墙", "decision": "灰色字标 + 1px 竖线分隔,单行居中", "reason": "不让客户 logo 抢走数字的注意力", "evidence": "5 个字标、4 条竖线", "restraint": true },
+    { "trigger": "进入视口", "decision": "卡片从顶边绕 X 轴翻起(-92° → 0°),随滚动推进、逐张错开;数字滚轮式计数", "reason": "让三张卡依次站起来", "evidence": "实测 transform matrix3d 与 opacity 随 scrollY 变化", "restraint": false }
+  ],
+  "motion": {
+    "enter": null,
+    "titleLetters": { "from": { "opacity": 0 }, "to": { "opacity": 1 }, "duration": 0.5, "stagger": 0.04, "ease": "cubic-bezier(.22,1,.36,1)", "trigger": "in view once" },
+    "cardsFlip": { "kind": "scroll-scrubbed", "transformOrigin": "top center", "perspective": "1400px", "from": "rotateX(-92deg) opacity 0", "to": "rotateX(0) opacity 1", "startTopFrac": [0.87, 0.78, 0.65], "endTopFrac": [0.40, 0.22, 0.02], "smoothing": "transition transform/opacity 0.6s cubic-bezier(.22,1,.36,1)" },
+    "odometer": { "trigger": "card progress ≥ 0.6", "duration": 1.6, "digitStagger": 0.08, "ease": "cubic-bezier(.22,1,.36,1)" },
+    "badgeCycle": { "interval": 2.4, "fade": 0.6 },
+    "mobileMarquee": { "duration": "24s linear infinite", "appliesTo": "partner row below lg" },
+    "hover": { "langButton": "background → #272727/80, 0.3s cubic-bezier(.4,0,.2,1)" },
+    "pointer": [], "clipReveals": [], "smoothScroll": "原站全站用 Lenis,不属于本块,不做"
+  },
+  "sections": [
+    {
+      "role": "stats", "name": "Key figures",
+      "layout": "centered title + subtitle; flex row of 3 cards (mobile: horizontal snap scroller, cards 78vw); partner label + 5 wordmarks with dividers (mobile: marquee)",
+      "elements": [
+        { "kind": "h2", "copy": "At a glance" },
+        { "kind": "p", "copy": "A short look at our record and reach." },
+        { "kind": "card", "variant": "photo", "label": "Press & honours", "note": "Recognised by design juries on four continents.", "value": "60", "suffix": "+" },
+        { "kind": "card", "variant": "disc", "label": "Launches shipped", "note": "8 in 10 partners return for their next launch.", "value": "1.2K", "suffix": "+" },
+        { "kind": "card", "variant": "portrait", "label": "People in the studio", "note": "Many crafts. One bar.", "value": "24", "suffix": "+" },
+        { "kind": "logos", "label": "Teams we partner with", "items": ["quorra", "HALDEN", "TESSEL ATELIER", "nimbusrow", "OAKVALE"] }
+      ]
+    }
+  ],
+  "assets": [
+    { "slot": "card-photo", "ratio": "356:439", "source": "picsum", "url": "https://picsum.photos/id/1005/720/880", "credit": "Photo by Matthew Wiebe on Unsplash — https://unsplash.com/photos/tBtuxtLvAZs (via Lorem Picsum id 1005)" },
+    { "slot": "card-portrait", "ratio": "296:219", "source": "picsum", "url": "https://picsum.photos/id/1027/600/450", "credit": "Photo by Roksolana Zasiadko on Unsplash — https://unsplash.com/photos/LyeduBb2Auk (via Lorem Picsum id 1027)" }
+  ],
+  "responsive": { "cards": "row of 3 → horizontal snap scroller below lg (w-78vw, h-340px)", "h2": "85.5px → 30.5px", "partners": "static row → marquee below lg" },
+  "substitutions": [
+    { "what": "font", "original": "familjen", "replacement": "Familjen Grotesk (Google Fonts)" },
+    { "what": "font", "original": "neueHaas", "replacement": "Inter" },
+    { "what": "card videos", "original": "looping videos in cards 1 and 3", "replacement": "still Picsum photos" },
+    { "what": "award logos", "replacement": "5 self-drawn geometric SVG marks cycling" },
+    { "what": "partner logos", "replacement": "5 invented text wordmarks" }
+  ]
+}
