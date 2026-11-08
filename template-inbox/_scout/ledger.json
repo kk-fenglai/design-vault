@@ -3533,5 +3533,78 @@
       "背景 Picsum 954 + ±80px 视差;缩略图 Picsum 1081"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S34",
+    "source": "typewolf",
+    "url": "https://dirtyvine.com",
+    "domain": "dirtyvine.com",
+    "scope": "section",
+    "dir": "template-inbox/dirtyvine.com-faq-20261108",
+    "sectionIndex": 6,
+    "category": "FAQ",
+    "title": "Bramblecup · Hairline Accordion FAQ with Photo",
+    "titleZh": "Bramblecup · 细线手风琴 FAQ 配满高照片",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米白底左栏:等宽小眉题 + 两行绿色衬线标题 + 四条细线分隔的衬线问题带圆形加号 + 椭圆描边按钮;右半满高美食照片"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测底色 #f9f5ee;原站手机端隐藏照片,预览照做",
+      "采集时用 display:none 隐藏年龄确认弹层以便测量(非人机验证)"
+    ],
+    "substitutions": [
+      "Swear → Fraunces 400;DM Mono 保留;中文 Noto Serif SC",
+      "照片 Picsum 674(手捧葡萄)",
+      "文案自写(虚构饮品订阅 Bramblecup)"
+    ],
+    "notes": "按序号 100,i18n 全过,1920/2560 已对照"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S34",
+    "source": "typewolf",
+    "url": "https://dirtyvine.com",
+    "domain": "dirtyvine.com",
+    "scope": "section",
+    "dir": "template-inbox/dirtyvine.com-cta-20261108",
+    "sectionIndex": 4,
+    "category": "CTA 横幅",
+    "title": "Bramblecup · Sand Panel CTA with Cut-paper Silhouettes",
+    "titleZh": "Bramblecup · 米色面板剪纸插画 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米色大圆角面板,居中等宽眉题 + 绿色衬线两行标题 + 三枚绿色剪影插画(植物 / 酒瓶 / 鸟)+ 衬线正文 + 绿色椭圆按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "实测面板圆角 20px(手机 8px),非 brief 估的 32px",
+      "语言开关圆角 9999 → 20 以消除「最常见圆角」WARN(96 → 100),开关本应 data-s2t-ignore"
+    ],
+    "substitutions": [
+      "Swear → Fraunces 400;DM Mono 保留",
+      "三枚剪影 PNG → 自绘 SVG(植物 / 瓶 / 鸟)#2e9a4e"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

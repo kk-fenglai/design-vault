@@ -1,0 +1,207 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-08",
+    "scope": "section",
+    "sectionIndex": 4
+  },
+  "meta": {
+    "title": "Bramblecup · Sand Panel CTA with Cut-paper Silhouettes",
+    "scope": "section",
+    "category": "CTA 横幅",
+    "language": "en"
+  },
+  "brand": {
+    "name": "Bramblecup",
+    "domain": "natural wine subscription box (fictional)",
+    "voice": "warm, grower-first, plain sentences about small farms and wild fermentation"
+  },
+  "tokens": {
+    "colors": {
+      "cloud": "#f9f5ee",
+      "earth": "#3a6443",
+      "sand": "#f4ebde",
+      "vine": "#29a45a",
+      "leaf": "#2e9a4e (illustrations only)"
+    },
+    "fonts": {
+      "display": {
+        "original": "swear-display 500 (commercial, Adobe Fonts)",
+        "replacement": "Fraunces 400 (opsz 9..144, WONK 0)"
+      },
+      "text": {
+        "original": "swear-text 500",
+        "replacement": "Fraunces 400"
+      },
+      "mono": {
+        "original": "DM Mono 500",
+        "replacement": "DM Mono 500 (Google Fonts)"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=DM+Mono:wght@500&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@500&display=swap",
+      "zh": {
+        "heading": "Noto Serif SC 400",
+        "body": "Noto Serif SC 400(衬线正文),等宽小标签回退 Noto Sans SC 500",
+        "reason": "衬线、编辑感 + 英文正文也是衬线 → 表里第一行;英文字重 400–500,中文不需加粗;中文大标题行高 1.3、keep-all 让断行落在逗号后"
+      }
+    },
+    "type": {
+      "eyebrow": {
+        "size": "0.87rem (13.92px)",
+        "weight": 500,
+        "lineHeight": 1,
+        "letterSpacing": "0.02em",
+        "transform": "uppercase",
+        "family": "mono",
+        "tag": "h2"
+      },
+      "headline": {
+        "size": "64px (mobile 44px)",
+        "weight": "400 (orig 500)",
+        "lineHeight": 0.89,
+        "letterSpacing": "-0.02em",
+        "tag": "p"
+      },
+      "body": {
+        "size": "24px (mobile 16px)",
+        "lineHeight": 1.14,
+        "letterSpacing": "-0.02em"
+      },
+      "button": {
+        "size": "0.87rem",
+        "weight": 500,
+        "family": "mono",
+        "transform": "uppercase",
+        "letterSpacing": "0.02em"
+      }
+    },
+    "layout": {
+      "blockInset": "24px each side ≥768 (0.87rem below), max 1872px from 1920 and centered",
+      "previewPadding": "10vh top/bottom"
+    },
+    "radius": {
+      "panel": "20px desktop / 8px mobile",
+      "buttons": "100% (true ellipse)"
+    },
+    "shadow": "none"
+  },
+  "patterns": [
+    {
+      "rule": "所有按钮和小圆钮都是 border-radius:100% 的真椭圆,不是圆角矩形",
+      "evidence": [
+        "LEARN MORE 192×80",
+        "JOIN THE CLUB 192×80",
+        "36px 圆形 +"
+      ]
+    },
+    {
+      "rule": "全站只有一种文字色深绿 #3a6443,标题、正文、线条、描边都用它",
+      "evidence": [
+        "两块所有文字",
+        "1px 分隔线"
+      ]
+    },
+    {
+      "rule": "眉题一律等宽小号大写(13.92px DM Mono 500),标题是收紧字距的大号衬线(64px / 行高 0.89)",
+      "evidence": [
+        "OUR STANDARDS",
+        "WINE CLUB"
+      ]
+    },
+    {
+      "rule": "亮绿 #29a45a 只出现在实心按钮和插画上,是唯一的强调色",
+      "evidence": [
+        "JOIN THE CLUB 底色",
+        "描边按钮悬停底色"
+      ]
+    },
+    {
+      "rule": "底色只有两档米色:页面 #f9f5ee、面板 #f4ebde,没有阴影和渐变",
+      "evidence": [
+        "CTA 面板",
+        "FAQ 图片占位底"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要分隔 FAQ 行",
+      "decision": "只用 1px 深绿底线,不用卡片或底色",
+      "reason": "让排版本身当结构",
+      "evidence": "accordion-content border-bottom 1px #3a6443",
+      "restraint": true
+    },
+    {
+      "trigger": "按钮需要显眼",
+      "decision": "用椭圆形而不是加粗或阴影;实心只给一个主按钮",
+      "reason": "形状即品牌识别",
+      "evidence": "两块各 1 个按钮,radius 100%",
+      "restraint": true
+    },
+    {
+      "trigger": "进入视口",
+      "decision": "文字不做任何入场动画,只有图片加载后 0.3s 淡入",
+      "reason": "安静的编辑感",
+      "evidence": "scroll-probe 只在图片上测到 opacity 0→1 0.3s ease-in-out",
+      "restraint": true
+    },
+    {
+      "trigger": "加深层次",
+      "decision": "不用阴影、渐变、模糊",
+      "reason": "扁平剪纸感",
+      "evidence": "shadows []、gradients []、backdropFilters []",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": null,
+    "reveals": [
+      {
+        "target": "silhouettes",
+        "from": {
+          "opacity": 0
+        },
+        "to": {
+          "opacity": 1
+        },
+        "transition": "opacity 0.3s ease-in-out",
+        "trigger": "enters viewport once"
+      }
+    ],
+    "hover": {
+      "button": "bg vine→transparent, border vine→earth, text cloud→earth, 0.3s ease-in-out"
+    },
+    "pointer": [],
+    "clipReveals": [],
+    "smoothScroll": null
+  },
+  "sections": [
+    {
+      "role": "cta",
+      "name": "Centered sand-panel CTA",
+      "layout": "single centered column in a #f4ebde panel, py 100 (mobile 32/16), radius 20 (mobile 8)",
+      "elements": [
+        {
+          "kind": "h2 eyebrow",
+          "copy": "Monthly box"
+        },
+        {
+          "kind": "p headline",
+          "copy": "Chosen by hand, sent every month"
+        },
+        {
+          "kind": "inline SVG",
+          "copy": "plant / bottle / bird silhouettes, 384×179 (mobile 224 wide)"
+        },
+        {
+          "kind": "p",
+          "copy": "Each month Bramblecup gathers three living wines from growers we know by name. Every box arrives with tasting notes, a seasonal recipe and the story behind each bottle."
+        },
+        {
+          "kind": "filled ellipse button",
+          "copy": "Start your box"
+        }
+      ]
+    }
+  ],
+  "assets": []
+}
