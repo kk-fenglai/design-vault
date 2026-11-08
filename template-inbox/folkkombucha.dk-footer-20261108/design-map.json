@@ -1,0 +1,44 @@
+{
+  "source": { "scope": "section", "sectionIndex": 13, "capturedAt": "2026-11-08", "viewports": [1440, 390] },
+  "brand": { "name": "Tove", "voice": "small-batch live-culture tea brewery with a harbour taproom" },
+  "tokens": {
+    "colors": { "pageAbove": "#ffffff", "footerBg": "#003db7", "text": "#ffffff", "outline": "#ffffff", "hoverFill": "#ffffff", "hoverText": "#003db7" },
+    "fonts": {
+      "body": { "family": "Inter", "weight": 400, "size": "16px", "lineHeight": "20px", "letterSpacing": "0.2px", "replaces": "ABC Diatype (commercial)" },
+      "mono": { "family": "DM Mono", "weight": 400, "size": "14px / 12px", "lineHeight": "20px / 16px", "letterSpacing": "0.2px", "transform": "uppercase", "replaces": "ABC Diatype Semi Mono (commercial)" },
+      "display": { "family": "Libre Caslon Display", "weight": 400, "use": "wordmark only, 0.59 × (23.6vw desktop / 77vw mobile)", "replaces": "serif wordmark image" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "the block is mono/sans text on cobalt; the only serif is the English wordmark, which is not translated" }
+    },
+    "radii": ["20px"],
+    "shadows": [],
+    "gradients": []
+  },
+  "patterns": [
+    "Two colors only inside the block: cobalt #003db7 ground, white for every glyph, outline and hover fill",
+    "Everything except the intro paragraph and the wordmark is uppercase semi-mono at 14px / 20px (legal 12px / 16px)",
+    "Spacing is built from the 20px line: label, one blank line, content; two blank lines before MAIL",
+    "The only shape is a 1px white outline pill with 20px radius (Instagram, language switch)",
+    "All weights are 400, including the giant serif wordmark",
+    "Navigation links carry a bracketed single-letter prefix [S] [A] [P]"
+  ],
+  "principles": [
+    { "trigger": "footer on a saturated cobalt ground", "decision": "white only, no secondary tint", "reason": "the blue carries the brand; a second color would fight it", "evidence": "text, borders and hovers are all #ffffff" },
+    { "trigger": "many small links", "decision": "mono uppercase, fixed 20px rhythm, no dividers", "reason": "the type texture alone builds the grid", "evidence": "no borders or rules in the block" },
+    { "trigger": "brand presence", "decision": "one giant serif wordmark bottom-left, nothing else decorative", "reason": "contrast between serif mark and mono lists", "evidence": "wordmark ≈340×215 at 1440" },
+    { "trigger": "restraint", "decision": "no shadows, gradients, icons or entrance animation", "reason": "flat print-like footer", "evidence": "scroll probe found no reveals; no shadow on footer elements" }
+  ],
+  "sections": [
+    {
+      "role": "footer",
+      "category": "页脚",
+      "height": { "desktop": 445, "mobile": 1134 },
+      "layout": {
+        "desktop": "2-col grid: left = intro (450px max) over wordmark; right = Information 262px | Navigation flex-1 | legal 124px right-aligned",
+        "mobile": "stacked: intro, Information, Navigation, legal, wordmark"
+      },
+      "elements": { "introParagraph": 1, "infoLines": 5, "pill": 1, "navLinks": 8, "legalLinks": 4, "wordmark": 1 },
+      "animation": { "entrance": "none", "reveal": "none", "hover": "links underline instantly; pill fills white with cobalt text instantly" }
+    }
+  ],
+  "assets": []
+}

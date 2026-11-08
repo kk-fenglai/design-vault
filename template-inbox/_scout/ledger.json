@@ -2453,5 +2453,46 @@
       "字标自绘双 V 针脚 SVG;标语「Ideas, looped」自写"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S17",
+    "source": "minimal.gallery",
+    "url": "https://www.folkkombucha.dk/",
+    "domain": "folkkombucha.dk",
+    "dir": "template-inbox/folkkombucha.dk-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "页脚",
+    "title": "Tove · Cobalt Wordmark Footer",
+    "titleZh": "Tove · 钴蓝巨型字标页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "钴蓝满版 + 白色衬线巨型字标左下 + 等宽大写三栏链接 + 描边胶囊;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站字标是固定尺寸图片,本模板用 vw 缩放,宽屏页脚更高",
+      "手机端整页采集里没有页脚,单独重跑 extract.js 后原站页脚被拆成 2 块,预览也是 2 块",
+      "页脚比首屏矮,封面下半约一半是白色背景",
+      "原站页脚下方的版权/支付图标条和悬浮会员按钮不属于这一块,未做"
+    ],
+    "substitutions": [
+      "ABC Diatype → Inter 400",
+      "ABC Diatype Semi Mono → DM Mono 400",
+      "衬线字标图片 → Libre Caslon Display 文字「Tove」+ Inter 大写副标",
+      "中文 → Noto Sans SC 400",
+      "文案、地址、导航名称全部自写(虚构活菌茶酿造坊 Tove)"
+    ],
+    "notes": "按序号 100(21/21),i18n 1440/390 全过"
   }
 ]
