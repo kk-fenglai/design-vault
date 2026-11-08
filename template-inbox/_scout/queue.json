@@ -5760,7 +5760,8 @@
         "E": 12
       },
       "note": "橄榄绿 / 米白 / 淡紫色块 + 衬线 + 花艺照片;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://muse.paris/en/",
@@ -13797,7 +13798,8 @@
         "E": 13
       },
       "note": "白底 + 黑色 funky 字标 + 黄色色块 + 玻璃器皿照片;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.thefoundrytypes.com/",
@@ -23422,7 +23424,8 @@
         "E": 13
       },
       "note": "报纸式米色 + 衬线 + 机器人插画;插画依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.otherkind.design/",
@@ -24168,7 +24171,8 @@
         "E": 14
       },
       "note": "白底衬线 + 作品网格;常规"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://poch.studio/",
@@ -29286,7 +29290,8 @@
         "E": 14
       },
       "note": "红 + 淡紫编辑排版,钉屏 7 幕;照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.dandyweng.com",
@@ -38522,7 +38527,25 @@
         "E": 12
       },
       "note": "黑底大字标 + 视频;视频依赖"
-    }
+    },
+    "pick": [
+      {
+        "index": 9,
+        "category": "页脚",
+        "taste": {
+          "total": 86,
+          "scores": {
+            "A": 18,
+            "B": 14,
+            "C": 18,
+            "D": 17,
+            "E": 19
+          },
+          "note": "黑底 + 浅灰蓝巨型字标占满 + 顶部一行联系语 + 底部小链接;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.coronel.design/",
@@ -39815,7 +39838,8 @@
         "E": 13
       },
       "note": "黑 + 奶油大字 + 渐变球;文档站"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://charge.cars/",
@@ -45681,7 +45705,25 @@
         "E": 13
       },
       "note": "黑底 + 绿药丸按钮 + 彩色胶囊;常规"
-    }
+    },
+    "pick": [
+      {
+        "index": 4,
+        "category": "功能介绍",
+        "taste": {
+          "total": 85,
+          "scores": {
+            "A": 18,
+            "B": 15,
+            "C": 17,
+            "D": 16,
+            "E": 19
+          },
+          "note": "深绿黑底 + 四个彩色胶囊竖条(绿/黄/紫/粉)各带黑色圆箭头按钮 + 左侧标题段落 + 标签胶囊;纯 CSS"
+        }
+      }
+    ],
+    "sectionScreened": true
   },
   {
     "url": "https://www.cursor.com/",
@@ -46066,7 +46108,8 @@
         "E": 16
       },
       "note": "橙黑网格营销站"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.theplaya.solutions/",
@@ -47092,7 +47135,8 @@
         "E": 13
       },
       "note": "红绿黑字体厂牌,钉屏 6 幕;库里已有两个字体站,跳过"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://hellodani.co/",
@@ -50306,7 +50350,8 @@
         "E": 13
       },
       "note": "橙黑大字 + 3D 猫;渲染依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://artone.studio/",
@@ -50936,7 +50981,8 @@
         "E": 11
       },
       "note": "液态字标 + 照片依赖"
-    }
+    },
+    "sectionScreened": true
   },
   {
     "url": "https://www.subsystematics.com/",
