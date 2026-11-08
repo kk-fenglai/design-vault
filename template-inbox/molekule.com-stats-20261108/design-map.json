@@ -1,0 +1,88 @@
+{
+  "brand": "Stillair (fictional home air purifier maker)",
+  "source": {
+    "scope": "section",
+    "sectionIndex": 6,
+    "mobileSectionIndex": 13,
+    "role": "stats",
+    "note": "Black rounded panel mid-page: serif headline + intro on the left over a macro photo, seven-row particle-size accordion with proportional comparison bars on the right. extract.js guessed faq (aria-expanded rows); visually it is a data / size comparison block."
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ffffff",
+      "panel": "#000000",
+      "shade": "rgba(0,0,0,0.2) over the list column",
+      "activeRow": "rgba(0,0,0,0.45)",
+      "headline": "#ffffff",
+      "body": "#f9fbf9",
+      "inactiveText": "#d4d5d4 at opacity 0.55",
+      "label": "#dce7db",
+      "mint": "#a4f4c9 (eyebrow and the short comparison bar)",
+      "longBar": "#dfe0df",
+      "rule": "rgba(152,155,151,0.5)",
+      "track": "rgba(220,231,219,0.37)"
+    },
+    "colorNote": "Measured with extract.js on the isolated block. The brief estimated the eyebrow as #8fd6a8 and body text as #d8d8d4; measured #a4f4c9 and #d4d5d4 / #f9fbf9 are used.",
+    "fonts": {
+      "serif": { "family": "Newsreader", "weights": "400 roman + 400 italic", "original": "Plantin (commercial)", "why": "old-style text serif with a true italic, same calm book feel" },
+      "sans": { "family": "Inter", "weights": "300 / 400 / 700", "original": "Akkurat Pro / Akkurat Pro Light (commercial)", "why": "neutral grotesk; 300 replaces Akkurat Pro Light for the size ranges" },
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 300/400/700", "why": "衬线编辑感标题 + 无衬线正文,按气质表第一行;中文下斜体关闭(宋体没有真斜体)" }
+    },
+    "type": {
+      "eyebrow": "14px / 20px / 700, uppercase, letter-spacing 0.5px, #a4f4c9",
+      "headline": "45px / 52px serif 400 (mobile 36px / 44px), second half italic",
+      "intro": "22px / 28px sans 400 (mobile 16px / 24px, letter-spacing 0.5px)",
+      "rowName": "28px / 36px sans (mobile 24px / 32px); active 700 white, inactive 400",
+      "rowRange": "same size, weight 300",
+      "rowBody": "16px / 24px, letter-spacing 0.5px, #f9fbf9",
+      "compareTitle": "14px / 20px / 700 uppercase, letter-spacing 0.5px, #dce7db",
+      "compareLabel": "14px / 20px, letter-spacing 0.25px, value in 700"
+    },
+    "layout": {
+      "page": "white page, block centred with 10vh above and below; page gutter 70px desktop / 24px mobile",
+      "panel": "max-width 1300px, radius 20px, overflow hidden, black",
+      "columns": "two equal halves (flex) from md; left text column padding 76px top / 60px sides; right list",
+      "rows": "closed row 104px (1px top rule + 33px padding), open row 312px",
+      "controls": "progress track 120x4 radius 4px at bottom-left (left 60px, bottom 37px) and a 32px round pause button 40px left of the column split",
+      "mobile": "single column: text, 300px photo, list, controls row; page gutter 24px"
+    },
+    "radii": "20px panel, 4px progress, 50% pause button; nothing else rounded (lang pill excepted)",
+    "shadows": "none"
+  },
+  "patterns": [
+    "One black panel carries the whole block; depth comes from transparent black shades layered on the photo, never from shadows",
+    "Serif only for the one headline; every other line is the grotesk",
+    "Row titles pair a name and a range at the same size, separated by weight (700 / 300) instead of colour",
+    "Inactive rows are dimmed with opacity, not with a different colour",
+    "A single mint accent (#a4f4c9) appears only on the eyebrow and the short comparison bar",
+    "Hairline 1px rules between rows; no cards, no icons in the list"
+  ],
+  "principles": [
+    { "trigger": "sizes need comparing", "decision": "draw two 2px lines whose lengths are proportional to microns", "reason": "the ratio is the data; a chart frame would add noise", "evidence": "short bar 55px vs long bar 384px for 10 vs 70" },
+    { "trigger": "seven items to show", "decision": "accordion with one open row", "reason": "keeps the panel at one fixed height while every name stays visible", "evidence": "open row 312px + six 104px rows = 936px panel" },
+    { "trigger": "photo behind text", "decision": "fade the photo to solid black upward", "reason": "headline stays on pure black without a text box", "evidence": "gradient from #000 96% to transparent over the media; template: 96% -> 30% at 45%, 30% to the bottom, plus a mobile bottom fade" },
+    { "trigger": "restraint", "decision": "no shadows, no icons in rows, no second accent colour, no buttons other than the row triggers and the pause control", "reason": "the photo and the type carry the block", "evidence": "extract: shadows [], accent buttons none", "restraint": true }
+  ],
+  "motion": {
+    "entrance": "none",
+    "scrollReveal": "none (scroll-probe found no reveals)",
+    "accordion": "open row content expands with grid-template-rows 0fr -> 1fr and opacity, 0.5s ease; row trigger opacity/colour 0.4s ease; bars grow from 0 to their width 0.5s ease",
+    "hover": "none captured on this block"
+  },
+  "assets": [
+    { "slot": "panel photo", "kind": "image", "ratio": "fills the lower left column (cover)", "mood": "dark macro, airborne seed / pollen texture", "url": "https://picsum.photos/id/239/1100/1400", "credit": "Coley Christine on Unsplash (via Lorem Picsum id 239)" }
+  ],
+  "sections": [
+    {
+      "role": "stats",
+      "category": "数据展示",
+      "copy": {
+        "eyebrow": "LAYERED CAPTURE",
+        "headline": "Filter what / slips past you.",
+        "intro": "Sunlight catches the dust on a windowsill—but most of what drifts indoors is far too fine to spot. Stillair units sense it, trap it, and break it down.",
+        "compareTitle": "SIDE BY SIDE:",
+        "rows": 7
+      }
+    }
+  ]
+}

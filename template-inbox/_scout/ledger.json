@@ -3606,5 +3606,44 @@
       "三枚剪影 PNG → 自绘 SVG(植物 / 瓶 / 鸟)#2e9a4e"
     ],
     "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S35",
+    "source": "commerce.design",
+    "url": "https://molekule.com/",
+    "domain": "molekule.com",
+    "dir": "template-inbox/molekule.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "数据展示",
+    "title": "Stillair · Particle Size Accordion Panel",
+    "titleZh": "Stillair · 颗粒尺寸手风琴面板",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "黑底圆角大面板:左半微距照片 + 绿色眉题 + 衬线斜体标题,右半 7 行颗粒尺寸手风琴,展开项带「相对宽度」比例线"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "达标",
+    "warns": [
+      "按序号 96:手机端预览面板约 1600px 被 extract.js 拆成 3 块,原站 868px 为 1 块;--mobile-map 0:1 后 100;桌面无 map",
+      "手机端按 brief 单列堆叠,原站手机端是白底标题 + 轮播卡",
+      "封面 1440×900 首屏截掉最后一行"
+    ],
+    "substitutions": [
+      "Plantin → Newsreader;Akkurat → Inter;中文 Noto Serif SC / Noto Sans SC",
+      "背景视频 → Picsum 239 蒲公英静帧(仅左下半、向上渐隐)",
+      "实测色 #a4f4c9 / #d4d5d4",
+      "7 行数据与文案全部重写"
+    ],
+    "notes": "--map 100,i18n 四组合全过"
   }
 ]
