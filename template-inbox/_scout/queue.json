@@ -76082,5 +76082,1009 @@
   },
   "sectionScreened": true,
   "screenNote": "S32 新鲜候选:无 ≥85 功能区(theaterimdepot 海报首屏 84、robyn-lynch 荧光页脚 83)"
+ },
+ {
+  "url": "https://mnkytype.com/",
+  "title": "mnkytype.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "mnkytype.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,903px)→ 只做 Hero 首屏功能区",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 903,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 13,
+  "backgrounds": 1,
+  "h1": "14px",
+  "textLength": 305,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 14,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/mnkytype.com.jpg",
+  "nav": {
+   "height": 117,
+   "position": "absolute",
+   "backdropFilter": "saturate(5) invert(1) blur(15px)",
+   "background": "#0a0a0a @25%",
+   "linkCount": 2,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://backofthehouse.com/",
+  "title": "backofthehouse.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "backofthehouse.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "1 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 1,
+  "backgrounds": 2,
+  "h1": null,
+  "textLength": 143,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 3,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 2,
+    "B": 6
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/backofthehouse.com.jpg",
+  "nav": {
+   "height": 900,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://006.saga-pro.co/",
+  "title": "006.saga-pro.co",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "006.saga-pro.co",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 1,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 384,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/006.saga-pro.co.jpg",
+  "nav": {
+   "height": 113,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 6,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://c0da.org/",
+  "title": "c0da.org",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "c0da.org",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 1,
+  "h1": null,
+  "textLength": 61242,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/c0da.org.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://f451.studio/",
+  "title": "f451.studio",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "f451.studio",
+  "industries": [
+   "作品集"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "8 个区块,4404px → 行业整站",
+   "13 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 4404,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 124,
+    "height": 534,
+    "columns": 1,
+    "cards": 0,
+    "images": 19,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 798,
+    "height": 500,
+    "columns": 1,
+    "cards": 0,
+    "images": 5,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 1444,
+    "height": 500,
+    "columns": 1,
+    "cards": 0,
+    "images": 3,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2174,
+    "height": 562,
+    "columns": 2,
+    "cards": 0,
+    "images": 28,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 2876,
+    "height": 702,
+    "columns": 2,
+    "cards": 0,
+    "images": 19,
+    "buttons": 0,
+    "links": 3,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 3746,
+    "height": 562,
+    "columns": 2,
+    "cards": 0,
+    "images": 14,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 13,
+  "fonts": 1,
+  "backgrounds": 9,
+  "h1": "10px",
+  "textLength": 4140,
+  "loginWall": false,
+  "lang": "en-US",
+  "signals": {
+   "h1px": 24,
+   "displayFont": "ABCMonumentGrotesk-Medium",
+   "systemFont": false,
+   "palette": 9,
+   "reveals": 8,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 9
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/f451.studio.jpg",
+  "nav": {
+   "height": 40,
+   "position": "sticky",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 4,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://www.cavempt.com/",
+  "title": "cavempt.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "cavempt.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "1 个区块,2585px → 行业整站",
+   "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 2585,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 90,
+    "height": 2455,
+    "columns": 4,
+    "cards": 0,
+    "images": 25,
+    "buttons": 0,
+    "links": 25,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": true
+   }
+  ],
+  "sticky": 0,
+  "webgl": 1,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 562,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/cavempt.com.jpg",
+  "nav": {
+   "height": 50,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 3,
+   "hasCta": true,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://fan.group/",
+  "title": "fan.group",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "fan.group",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 0,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 22,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 5
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://2022.ccncn.eu/",
+  "title": "2022.ccncn.eu",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "2022.ccncn.eu",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(Website unavailable - OVHcloud)"
+  ],
+  "status": 503,
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://estudioalem.com/",
+  "title": "estudioalem.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "estudioalem.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_CONNECTION_RESET at https://estudioalem.com/"
+  ],
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://studiolowrie.com/",
+  "title": "studiolowrie.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "studiolowrie.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "16 个区块,14077px → 行业整站",
+   "5 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 14077,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 53,
+    "height": 472,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 540,
+    "height": 878,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 1486,
+    "height": 819,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2374,
+    "height": 936,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 3379,
+    "height": 686,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 4133,
+    "height": 879,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 5080,
+    "height": 641,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 5789,
+    "height": 769,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "other",
+    "confidence": "low",
+    "top": 6626,
+    "height": 1229,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "other",
+    "confidence": "low",
+    "top": 7923,
+    "height": 707,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "other",
+    "confidence": "low",
+    "top": 8699,
+    "height": 1492,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 11,
+    "role": "other",
+    "confidence": "low",
+    "top": 10259,
+    "height": 691,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 12,
+    "role": "other",
+    "confidence": "low",
+    "top": 11018,
+    "height": 591,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 13,
+    "role": "other",
+    "confidence": "low",
+    "top": 11678,
+    "height": 878,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 5,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 628,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 6,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 6
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/studiolowrie.com.jpg",
+  "nav": {
+   "height": 54,
+   "position": "sticky",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 2,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "https://westspace.org.au/",
+  "title": "westspace.org.au",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "westspace.org.au",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,1110px)→ 只做 Hero 首屏功能区",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 1110,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 1110,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#ff975a",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 2,
+  "h1": null,
+  "textLength": 596,
+  "loginWall": false,
+  "lang": "",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 2,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b35/westspace.org.au.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
  }
 ]
