@@ -1,0 +1,143 @@
+{
+  "brand": "Thistledown (fictional distilled non-alcoholic botanicals)",
+  "source": {
+    "scope": "section",
+    "sectionIndex": 3,
+    "mobileSectionIndex": 4,
+    "role": "pricing",
+    "note": "Four equal product price cards on a peach page: arch-topped gradient panel with a bottle, serif name + italic volume, hairline-ruled serif description, serif price, solid deep-green BUY NOW button. Desktop 1440: top 2319, 768px tall. Mobile: horizontal carousel, one 272px card plus a peek of the next."
+  },
+  "tokens": {
+    "colors": {
+      "page": "#fff1e4",
+      "ink": "#154734 (all text, button fill, bottle cap)",
+      "line": "#d0d5cc (1px rules above and below the description)",
+      "white": "#ffffff (button text)",
+      "archPeach": "linear-gradient(143deg, #f0bf9b 21.85%, #985746 100%)",
+      "archMeadow": "linear-gradient(141deg, #e3e48d 21.33%, #6a8b31 101.9%)",
+      "archOrchard": "linear-gradient(166deg, #fdd086 18.03%, #e35c2b 98.44%)",
+      "archTide": "linear-gradient(143deg, #b9d3dc 21.85%, #3d868e 100%)",
+      "bottle": "rgba(255,255,255,0.4) glass, rgba(255,255,255,0.55) edge, #fff1e4 label"
+    },
+    "colorNote": "Measured on the isolated block: text and button #154734 (brief estimated #1d4a3a), page #fff1e4 (brief #fbeee0).",
+    "fonts": {
+      "serif": {
+        "family": "Libre Caslon Text",
+        "weights": "400 roman + 400 italic",
+        "original": "fsNeruda (commercial)",
+        "why": "sturdy book serif with a true italic for the volume; the description declares 300 like the original Light cut, Libre Caslon has no 300 so it renders at 400"
+      },
+      "sans": {
+        "family": "Montserrat",
+        "weights": "600",
+        "original": "brCandor (commercial)",
+        "why": "wide geometric caps for the tracked BUY NOW label"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 400",
+        "body": "Noto Serif SC 400; button Noto Sans SC 600",
+        "why": "serif editorial / lifestyle bottle shop -> first row of the table; body is serif in English so Chinese body is Noto Serif SC too"
+      }
+    },
+    "type": {
+      "name": "26px / 31.2px serif 400 (mobile 20px / 24px), centered",
+      "volume": "22px italic (mobile 18px), inline after the name",
+      "description": "18px / 27px serif 300 (mobile 16px / 24px), centered, max-width 284px, 1px #d0d5cc rule above and below, 12px (mobile 8px) padding and margin",
+      "price": "26px / 39px serif 400 (mobile 20px / 30px)",
+      "button": "16px Montserrat 600 uppercase, letter-spacing 0.1em (mobile 14px)"
+    },
+    "layout": {
+      "page": "peach page, block centred vertically with 10vh above and below",
+      "row": "flex, 4 equal flex-1 cards; 80px side padding and 48px gaps from 1280px (40px / 40px at 1024-1279); 284px each at 1440, 404px each at 1920+ (section capped at 1920px)",
+      "card": "flex column, gap 20px (mobile 16px), equal heights; button pushed to bottom with mt-auto",
+      "arch": "aspect 3/4 (284x379), border-radius 999px 999px 0 0, overflow hidden",
+      "button": "200x51 (mobile 170x45), radius 3px",
+      "mobile": "below 1024px: horizontal scroll-snap row, padding-left 15.5vw, gap 10vw, cards 272px"
+    },
+    "radii": "999px top corners on the arches, 3px on buttons; nothing else",
+    "shadows": "none"
+  },
+  "patterns": [
+    "Every card is identical in structure; only the arch gradient and copy change",
+    "A single ink colour (#154734) for all text and the buttons; colour lives only in the four arch gradients",
+    "Serif for every line of copy; sans only on the button label",
+    "Hairline #d0d5cc rules frame the description; no card borders, no card backgrounds",
+    "Arch top = full half-circle, straight sides, flat bottom",
+    "Buttons align on one baseline across the row regardless of description length"
+  ],
+  "principles": [
+    {
+      "trigger": "Product row on a warm page",
+      "decision": "Cards have no surface, border or shadow",
+      "reason": "the arch alone defines each product, page colour runs through",
+      "evidence": "li background transparent, shadows [] in the cropped extract",
+      "restraint": true
+    },
+    {
+      "trigger": "Four flavours need to be told apart",
+      "decision": "Colour comes only from the arch gradients",
+      "reason": "text and buttons stay in one ink so the gradients read as the flavour code",
+      "evidence": "textColors [#154734, #ffffff], backgroundColors [#154734]",
+      "restraint": true
+    },
+    {
+      "trigger": "Uneven description lengths",
+      "decision": "Equal-height cards with the button at mt-auto",
+      "reason": "all buttons line up",
+      "evidence": "fourth card has 6 lines, buttons still share y=775",
+      "restraint": false
+    },
+    {
+      "trigger": "Section enters view",
+      "decision": "Arches fade in over 1s and bottles slide up from below the arch edge",
+      "reason": "product appears to rise into its frame",
+      "evidence": "scroll-probe reveal at 2319: 5 elements opacity 0 -> 1, 1s cubic-bezier(0.4,0,0.2,1); bottle img translate-y 100% -> 0, transform 1s",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "reveal": "arch opacity 0 -> 1, 1s cubic-bezier(0.4,0,0.2,1); bottle translateY(100%) -> 0, 1s same easing; once",
+    "hover": "arch photo: opacity 0.3 -> 0.6 and translateY(-5%), 1s cubic-bezier(0.4,0,0.2,1) (original fades in a second photo with -5% shift). Button: no hover change (original none), transition 0.1s linear",
+    "pointer": "none",
+    "smoothScroll": "none"
+  },
+  "sections": [
+    {
+      "role": "pricing",
+      "category": "价格表",
+      "layout": "4 equal cards",
+      "elements": "arch (gradient + photo + CSS bottle), h3 name + italic volume, ruled description, price, button",
+      "copyLengths": "name ~10 chars, description ~140 chars (4th ~160), button 7 chars"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "arch-1",
+      "kind": "image",
+      "url": "https://picsum.photos/id/106/600/800",
+      "credit": "Arvee Marie / Unsplash (https://unsplash.com/photos/YnfGtpt2gf4)",
+      "use": "texture under bottle, luminosity blend 30%"
+    },
+    {
+      "slot": "arch-2",
+      "kind": "image",
+      "url": "https://picsum.photos/id/292/600/800",
+      "credit": "Webvilla / Unsplash (https://unsplash.com/photos/hv1MrBzGGNY)",
+      "use": "same"
+    },
+    {
+      "slot": "arch-3",
+      "kind": "image",
+      "url": "https://picsum.photos/id/360/600/800",
+      "credit": "Cas Cornelissen / Unsplash (https://unsplash.com/photos/G2UTNecskWg)",
+      "use": "same"
+    },
+    {
+      "slot": "arch-4",
+      "kind": "image",
+      "url": "https://picsum.photos/id/152/600/800",
+      "credit": "Steven Spassov / Unsplash (https://unsplash.com/photos/tVIqMgGlAG0)",
+      "use": "same"
+    }
+  ]
+}

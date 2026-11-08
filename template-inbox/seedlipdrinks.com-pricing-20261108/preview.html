@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thistledown · Arched Price Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Montserrat:wght@600&family=Noto+Sans+SC:wght@600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+
+
+<style>
+html {
+  min-height: 100%;
+  background-color: #fff1e4;
+  color: #154734;
+  -webkit-font-smoothing: antialiased;
+}
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+html[lang="zh-CN"] .vol { font-style: normal; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.arch {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arch[data-in] { opacity: 1; }
+.arch-photo {
+  mix-blend-mode: luminosity;
+  opacity: 0.3;
+  transform: translateY(0);
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arch:hover .arch-photo { opacity: 0.6; transform: translateY(-5%); }
+.bottle {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36%;
+  height: 80%;
+  transform: translate(-50%, 100%);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arch[data-in] .bottle { transform: translate(-50%, 0); }
+.bottle-cap { width: 34%; height: 8%; background-color: #154734; border-radius: 3px 3px 0 0; }
+.bottle-neck {
+  width: 30%;
+  height: 12%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  border-right: 1px solid rgba(255, 255, 255, 0.55);
+}
+.bottle-body {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 0;
+  border-radius: 44% 44% 0 0 / 18% 18% 0 0;
+}
+.bottle-body::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 8%;
+  bottom: 8%;
+  width: 7%;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+.bottle-label {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 30%;
+  height: 42%;
+  background-color: #fff1e4;
+  border-radius: 2px;
+  outline: 1px solid rgba(21, 71, 52, 0.3);
+  outline-offset: -6px;
+}
+.lang-btn { color: #154734; border-radius: 9999px; transition: background-color 0.2s ease, color 0.2s ease; }
+.lang-btn[aria-pressed="true"] { background-color: #154734; color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  .arch, .arch-photo, .bottle, .lang-btn { transition: none; }
+  .arch { opacity: 1; }
+  .bottle { transform: translate(-50%, 0); }
+}
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Montserrat,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-top-\[52px\]{top:-52px}.right-\[16px\]{right:16px}.top-0{top:0}.-z-10{z-index:-10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mt-auto{margin-top:auto}.flex{display:flex}.aspect-\[3\/4\]{aspect-ratio:3/4}.h-\[110\%\]{height:110%}.h-\[45px\]{height:45px}.min-h-screen{min-height:100vh}.w-\[170px\]{width:170px}.w-\[272px\]{width:272px}.w-full{width:100%}.max-w-\[1920px\]{max-width:1920px}.max-w-\[284px\]{max-width:284px}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-center{scroll-snap-align:center}.list-none{list-style-type:none}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-\[10vw\]{gap:10vw}.gap-\[2px\]{gap:2px}.gap-y-4{row-gap:1rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[3px\]{border-radius:3px}.rounded-full{border-radius:9999px}.rounded-t-full{border-top-left-radius:9999px;border-top-right-radius:9999px}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(21 71 52/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(208 213 204/var(--tw-border-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(21 71 52/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(255 241 228/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-\[2px\]{padding:2px}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[15\.5vw\]{padding-left:15.5vw;padding-right:15.5vw}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[5px\]{padding-top:5px;padding-bottom:5px}.pb-\[8px\]{padding-bottom:8px}.pt-\[6px\]{padding-top:6px}.text-center{text-align:center}.font-sans{font-family:Montserrat,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Libre Caslon Text,Noto Serif SC,ui-serif,Georgia,serif}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.font-light{font-weight:300}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.2\]{line-height:1.2}.leading-\[24px\]{line-height:24px}.leading-\[27px\]{line-height:27px}.leading-\[30px\]{line-height:30px}.leading-none{line-height:1}.tracking-\[0\.1em\]{letter-spacing:.1em}.text-ink{--tw-text-opacity:1;color:rgb(21 71 52/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-100{transition-duration:.1s}.ease-linear{transition-timing-function:linear}@media (min-width:1024px){.lg\:right-\[40px\]{right:40px}.lg\:my-3{margin-top:.75rem;margin-bottom:.75rem}.lg\:h-\[51px\]{height:51px}.lg\:w-\[200px\]{width:200px}.lg\:w-auto{width:auto}.lg\:flex-1{flex:1 1 0%}.lg\:justify-center{justify-content:center}.lg\:gap-10{gap:2.5rem}.lg\:gap-y-5{row-gap:1.25rem}.lg\:overflow-visible{overflow:visible}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:px-\[40px\]{padding-left:40px;padding-right:40px}.lg\:py-3{padding-top:.75rem;padding-bottom:.75rem}.lg\:text-\[16px\]{font-size:16px}.lg\:text-\[18px\]{font-size:18px}.lg\:text-\[22px\]{font-size:22px}.lg\:text-\[26px\]{font-size:26px}.lg\:leading-\[27px\]{line-height:27px}.lg\:leading-\[31\.2px\]{line-height:31.2px}.lg\:leading-\[33px\]{line-height:33px}.lg\:leading-\[39px\]{line-height:39px}}@media (min-width:1280px){.xl\:right-\[80px\]{right:80px}.xl\:gap-12{gap:3rem}.xl\:px-\[80px\]{padding-left:80px;padding-right:80px}}</style>
+</head>
+<body>
+<div aria-hidden="true" data-s2t-ignore class="fixed inset-0 -z-10 bg-page"></div>
+<main class="relative flex min-h-screen flex-col justify-center py-[10vh] font-serif text-ink">
+  <section aria-label="Botanical spirits" class="relative mx-auto w-full max-w-[1920px]">
+    <ul class="no-scrollbar flex list-none snap-x snap-mandatory gap-[10vw] overflow-x-auto px-[15.5vw] pb-[8px] pt-[6px] lg:justify-center lg:gap-10 lg:overflow-visible lg:px-[40px] xl:gap-12 xl:px-[80px]">
+      <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
+        <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(143deg, #f0bf9b 21.85%, #985746 100%)">
+          <img src="https://picsum.photos/id/106/600/800" alt="Pink blossoms against a pale sky" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
+          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+        </div>
+        <div>
+          <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Hearth 27<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
+          <p class="mx-auto my-2 max-w-[284px] border-y border-line py-2 text-center text-[16px] font-light leading-[24px] lg:my-3 lg:py-3 lg:text-[18px] lg:leading-[27px]">Drawn from the warmth of a wood-fired kitchen. Toasted oak, pink peppercorn and dried peach meet a bright orange peel lift and a dry clove close.</p>
+          <p class="w-full text-center"><span class="text-[20px] leading-[30px] lg:text-[26px] lg:leading-[39px]">$29.50</span></p>
+        </div>
+        <div class="mt-auto flex flex-col items-center">
+          <button type="button" class="flex h-[45px] w-[170px] items-center justify-center rounded-[3px] bg-ink px-6 font-sans text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-white transition-colors duration-100 ease-linear lg:h-[51px] lg:w-[200px] lg:px-8 lg:text-[16px]">Buy now</button>
+        </div>
+      </li>
+      <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
+        <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(141deg, #e3e48d 21.33%, #6a8b31 101.9%)">
+          <img src="https://picsum.photos/id/292/600/800" alt="Herbs, red onion and peppercorns on a board" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
+          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+        </div>
+        <div>
+          <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Meadow 63<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
+          <p class="mx-auto my-2 max-w-[284px] border-y border-line py-2 text-center text-[16px] font-light leading-[24px] lg:my-3 lg:py-3 lg:text-[18px] lg:leading-[27px]">Picked at the edge of a June field. Snap peas, lemon thyme and green basil, softened with a cool cucumber note and a crisp hay finish.</p>
+          <p class="w-full text-center"><span class="text-[20px] leading-[30px] lg:text-[26px] lg:leading-[39px]">$29.50</span></p>
+        </div>
+        <div class="mt-auto flex flex-col items-center">
+          <button type="button" class="flex h-[45px] w-[170px] items-center justify-center rounded-[3px] bg-ink px-6 font-sans text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-white transition-colors duration-100 ease-linear lg:h-[51px] lg:w-[200px] lg:px-8 lg:text-[16px]">Buy now</button>
+        </div>
+      </li>
+      <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
+        <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(166deg, #fdd086 18.03%, #e35c2b 98.44%)">
+          <img src="https://picsum.photos/id/360/600/800" alt="Coral lily petals up close" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
+          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+        </div>
+        <div>
+          <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Orchard 11<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
+          <p class="mx-auto my-2 max-w-[284px] border-y border-line py-2 text-center text-[16px] font-light leading-[24px] lg:my-3 lg:py-3 lg:text-[18px] lg:leading-[27px]">A sunny citrus pour built on blood orange, yuzu and fresh ginger root. A pinch of grains of paradise keeps every sip lively and dry.</p>
+          <p class="w-full text-center"><span class="text-[20px] leading-[30px] lg:text-[26px] lg:leading-[39px]">$29.50</span></p>
+        </div>
+        <div class="mt-auto flex flex-col items-center">
+          <button type="button" class="flex h-[45px] w-[170px] items-center justify-center rounded-[3px] bg-ink px-6 font-sans text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-white transition-colors duration-100 ease-linear lg:h-[51px] lg:w-[200px] lg:px-8 lg:text-[16px]">Buy now</button>
+        </div>
+      </li>
+      <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
+        <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(143deg, #b9d3dc 21.85%, #3d868e 100%)">
+          <img src="https://picsum.photos/id/152/600/800" alt="Purple petunias with dark leaves" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
+          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+        </div>
+        <div>
+          <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Tidepool 5<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
+          <p class="mx-auto my-2 max-w-[284px] border-y border-line py-2 text-center text-[16px] font-light leading-[24px] lg:my-3 lg:py-3 lg:text-[18px] lg:leading-[27px]">Sea fennel, white grapefruit and a whisper of juniper, cut with bergamot and salted lime leaf. Small batch, back in stock this spring—check back soon!</p>
+          <p class="w-full text-center"><span class="text-[20px] leading-[30px] lg:text-[26px] lg:leading-[39px]">$29.50</span></p>
+        </div>
+        <div class="mt-auto flex flex-col items-center">
+          <button type="button" class="flex h-[45px] w-[170px] items-center justify-center rounded-[3px] bg-ink px-6 font-sans text-[14px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-white transition-colors duration-100 ease-linear lg:h-[51px] lg:w-[200px] lg:px-8 lg:text-[16px]">Buy now</button>
+        </div>
+      </li>
+    </ul>
+    <div role="group" aria-label="Language" data-s2t-ignore class="absolute -top-[52px] right-[16px] z-20 flex items-center gap-[2px] rounded-full border border-ink p-[2px] font-sans text-[12px] font-semibold leading-none lg:right-[40px] xl:right-[80px]">
+      <button type="button" data-lang="en" aria-pressed="true" class="lang-btn px-[10px] py-[5px]">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn px-[10px] py-[5px]">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+  // scroll reveal: arches get data-in once they enter the viewport (motion useInView once, margin "-80px 0px")
+  (function () {
+    var arches = document.querySelectorAll(".arch");
+    if (!("IntersectionObserver" in window)) { arches.forEach(function (a) { a.setAttribute("data-in", ""); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.setAttribute("data-in", ""); io.unobserve(e.target); } });
+    }, { rootMargin: "-80px 0px" });
+    arches.forEach(function (a) { io.observe(a); });
+  })();
+</script>
+<script>const I18N = { zh: {
+  "Botanical spirits": "草本蒸馏饮",
+  "Language": "语言",
+  "Hearth 27": "炉边 27",
+  "Meadow 63": "草甸 63",
+  "Orchard 11": "果园 11",
+  "Tidepool 5": "潮池 5",
+  ", 700ml": "，700ml",
+  "Pink blossoms against a pale sky": "淡蓝天空下的粉色花簇",
+  "Herbs, red onion and peppercorns on a board": "砧板上的香草、红洋葱和胡椒粒",
+  "Coral lily petals up close": "珊瑚色百合花瓣特写",
+  "Purple petunias with dark leaves": "深色叶片间的紫色矮牵牛",
+  "Drawn from the warmth of a wood-fired kitchen. Toasted oak, pink peppercorn and dried peach meet a bright orange peel lift and a dry clove close.": "灵感来自柴火厨房的暖意。烘烤橡木、粉红胡椒与蜜桃干相遇，橙皮提亮香气，尾韵是干爽的丁香。",
+  "Picked at the edge of a June field. Snap peas, lemon thyme and green basil, softened with a cool cucumber note and a crisp hay finish.": "采自六月的田埂边。甜豆、柠檬百里香和罗勒，叠上清凉的黄瓜香，收尾是爽脆的干草气息。",
+  "A sunny citrus pour built on blood orange, yuzu and fresh ginger root. A pinch of grains of paradise keeps every sip lively and dry.": "以血橙、柚子和鲜姜调出一杯阳光般的柑橘风味，再添一撮天堂椒，让每一口都鲜活干爽。",
+  "Sea fennel, white grapefruit and a whisper of juniper, cut with bergamot and salted lime leaf. Small batch, back in stock this spring—check back soon!": "海茴香、白葡萄柚和一丝杜松子，再以佛手柑与盐渍青柠叶提味。小批量酿制，春季补货，敬请留意！",
+  "Buy now": "立即购买",
+  "Thistledown · Arched Price Cards": "Thistledown · 拱门价卡"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
