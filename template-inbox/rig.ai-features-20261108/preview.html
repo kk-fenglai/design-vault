@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vettrail · Problem Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Instrument+Sans:wght@400&family=Chivo+Mono:wght@400&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root { --font-sans: "Instrument Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+html { background: #151e1d; color: #e0dcd1; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); }
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+html[lang="zh-CN"] .t-headline { line-height: 1.3; word-break: keep-all; }
+html[lang="zh-CN"] .diagram .dg-vert { transform: translate(376px, 178px); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.2em; }
+.scanlines { position: fixed; inset: 0; z-index: 30; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.08) 2px 4px); }
+
+.diagram text { font-family: "Chivo Mono", "Noto Sans SC", monospace; letter-spacing: 0.1em; fill: #e0dcd1; }
+.diagram .dg-label { font-size: 12px; }
+.diagram .dg-small { font-size: 10px; }
+.diagram .dg-blue { fill: #2981e0; }
+.diagram .dg-red { fill: #ed462d; }
+.diagram .dg-guide { fill: none; stroke: rgba(224, 220, 209, 0.3); stroke-width: 1; }
+.diagram .dg-box rect { fill: none; stroke: rgba(224, 220, 209, 0.45); stroke-width: 1; }
+.diagram .dg-box text { font-size: 11px; letter-spacing: 0; text-anchor: middle; }
+.diagram .dg-band rect { fill: rgba(41, 129, 224, 0.15); stroke: #2981e0; stroke-width: 1; }
+.diagram .dg-band path { fill: none; stroke: #2981e0; stroke-width: 1; opacity: 0.7; }
+.diagram .dg-rework { fill: none; stroke: #ed462d; stroke-width: 1; }
+.diagram .dg-ship { fill: none; stroke: #2981e0; stroke-width: 1.2; }
+.queued { animation: queue 12s ease-in-out infinite; }
+.flow { animation: flow 1.6s linear infinite; }
+@keyframes queue { 0%, 100% { opacity: 0.25; } 20%, 70% { opacity: 1; } }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+
+.lang-switch { position: absolute; top: 12px; right: 12px; z-index: 20; display: flex; gap: 2px; padding: 2px; border: 1px solid rgba(224, 220, 209, 0.6); border-radius: 9999px; }
+.lang-switch button { height: 24px; padding: 0 10px; border: 0; border-radius: 9999px; background: transparent; color: rgba(224, 220, 209, 0.75); font: 400 11px/1 "Chivo Mono", "Noto Sans SC", monospace; letter-spacing: 0.06em; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.lang-switch button:hover { color: #e0dcd1; }
+.lang-switch button[aria-pressed="true"] { background: #e0dcd1; color: #151e1d; }
+@media (min-width: 1024px) { .lang-switch { top: 16px; right: 16px; } }
+
+@media (prefers-reduced-motion: reduce) { .queued, .flow { animation: none; } .queued { opacity: 1; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Chivo Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.mx-auto{margin-left:auto;margin-right:auto}.mt-3{margin-top:.75rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.h-auto{height:auto}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[1200px\]{max-width:1200px}.max-w-\[336px\]{max-width:336px}.max-w-\[350px\]{max-width:350px}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:.75rem}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-t{border-top-width:1px}.border-line{border-color:hsla(44,19%,85%,.18)}.bg-\[rgba\(10\2c 10\2c 10\2c 0\.88\)\]{background-color:hsla(0,0%,4%,.88)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(21 30 29/var(--tw-bg-opacity,1))}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-6{padding-bottom:1.5rem}.pt-6{padding-top:1.5rem}.font-display{font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-mono{font-family:Chivo Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Instrument Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10\.4px\]{font-size:10.4px}.text-\[12\.8px\]{font-size:12.8px}.text-\[12px\]{font-size:12px}.text-\[21\.6px\]{font-size:21.6px}.text-\[48px\]{font-size:48px}.text-\[9\.6px\]{font-size:9.6px}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-\[0\.92\]{line-height:.92}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.6\]{line-height:1.6}.leading-none{line-height:1}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-\[rgba\(240\2c 237\2c 230\2c 0\.2\)\]{color:hsla(42,25%,92%,.2)}.text-paper{--tw-text-opacity:1;color:rgb(224 220 209/var(--tw-text-opacity,1))}.text-paper\/75{color:hsla(44,19%,85%,.75)}.text-signal{--tw-text-opacity:1;color:rgb(41 129 224/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:1024px){.lg\:row-span-2{grid-row:span 2/span 2}.lg\:max-w-\[400px\]{max-width:400px}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-rows-\[210px_210px\]{grid-template-rows:210px 210px}.lg\:border-b{border-bottom-width:1px}.lg\:border-r{border-right-width:1px}.lg\:border-t-0{border-top-width:0}.lg\:border-line{border-color:hsla(44,19%,85%,.18)}.lg\:p-0{padding:0}.lg\:p-8{padding:2rem}.lg\:px-12{padding-left:3rem;padding-right:3rem}.lg\:pb-10{padding-bottom:2.5rem}.lg\:pt-12{padding-top:3rem}.lg\:text-\[72px\]{font-size:72px}}</style>
+</head>
+<body class="bg-ink text-paper font-sans">
+<main class="relative min-h-screen bg-ink py-[10vh] text-paper font-sans">
+  <div class="scanlines" aria-hidden="true" data-s2t-ignore></div>
+  <section class="relative mx-auto w-full max-w-[1200px] border-x border-line">
+    <div class="lang-switch" role="group" aria-label="Language" data-s2t-ignore>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+    <div class="px-5 pt-6 pb-6 lg:px-12 lg:pt-12 lg:pb-10">
+      <div class="flex justify-center">
+        <span class="inline-flex items-center gap-3 border border-line bg-[rgba(10,10,10,0.88)] px-4 py-2 font-mono text-[12px] uppercase leading-none tracking-[0.12em] text-signal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          What breaks
+        </span>
+      </div>
+      <h2 class="t-headline mt-8 font-display text-[48px] font-bold leading-[0.92] tracking-[-0.03em] text-paper lg:text-[72px]">Speed Outran the Review</h2>
+    </div>
+    <div class="border-t border-line"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-[210px_210px]">
+      <div class="flex items-center justify-center px-5 py-8 lg:row-span-2 lg:border-r lg:border-line lg:p-0">
+        <div class="w-full max-w-[350px] lg:max-w-[400px]">
+          <svg viewBox="0 0 400 420" class="diagram block h-auto w-full" role="img" aria-label="Review flow diagram">
+            <path class="dg-guide" d="M24 48V24h24M352 24h24v24M24 372v24h24M352 396h24v-24"/>
+            <text class="dg-label" x="200" y="60" text-anchor="middle">PRs</text>
+            <path class="dg-guide" d="M96 84v112l54 40v114"/>
+            <path class="dg-guide" d="M304 84v112l-54 40v114"/>
+            <path class="dg-guide flow" d="M200 76v284" stroke-dasharray="2 5"/>
+            <g class="dg-box queued" style="animation-delay:0s"><rect x="112" y="96" width="44" height="26"/><text x="134" y="113">&lt;/&gt;</text></g>
+            <g class="dg-box queued" style="animation-delay:1.5s"><rect x="112" y="134" width="44" height="26"/><text x="134" y="151">&lt;/&gt;</text></g>
+            <g class="dg-box queued" style="animation-delay:3s"><rect x="112" y="172" width="44" height="26"/><text x="134" y="189">&lt;/&gt;</text></g>
+            <g class="dg-box queued" style="animation-delay:0.75s"><rect x="244" y="96" width="44" height="26"/><text x="266" y="113">&lt;/&gt;</text></g>
+            <g class="dg-box queued" style="animation-delay:2.25s"><rect x="244" y="134" width="44" height="26"/><text x="266" y="151">&lt;/&gt;</text></g>
+            <g class="dg-box queued" style="animation-delay:3.75s"><rect x="244" y="172" width="44" height="26"/><text x="266" y="189">&lt;/&gt;</text></g>
+            <g class="dg-band"><rect x="70" y="236" width="80" height="24"/><path d="M84 254l10-12M104 254l10-12M124 254l10-12"/></g>
+            <g class="dg-band"><rect x="250" y="236" width="80" height="24"/><path d="M264 242l10 12M284 242l10 12M304 242l10 12"/></g>
+            <text class="dg-small dg-blue" x="70" y="280">REVIEW</text>
+            <g class="dg-box"><rect x="178" y="290" width="44" height="26"/><text x="200" y="307">&lt;/&gt;</text></g>
+            <path class="dg-rework flow" d="M330 248h30V109h-64" stroke-dasharray="3 4"/>
+            <path class="dg-rework" d="M302 103l-6 6 6 6"/>
+            <text class="dg-small dg-red dg-vert" transform="translate(376 178) rotate(-90)" text-anchor="middle">REWORK</text>
+            <path class="dg-ship" d="M194 364l6 6 6-6"/>
+            <text class="dg-label" x="200" y="394" text-anchor="middle">SHIP</text>
+          </svg>
+        </div>
+      </div>
+      <div class="border-t border-line p-6 lg:border-t-0 lg:p-8 lg:border-r lg:border-b">
+        <div class="flex items-baseline justify-between">
+          <span class="font-mono text-[10.4px] uppercase tracking-[0.1em] text-signal">Queue</span>
+          <span class="font-mono text-[9.6px] tracking-[0.2em] text-[rgba(240,237,230,0.2)]">001</span>
+        </div>
+        <h3 class="mt-3 font-display text-[21.6px] font-bold leading-[1.05] tracking-[-0.02em] text-paper">Pull Requests Pile Up</h3>
+        <p class="mt-3 max-w-[336px] text-[12.8px] leading-[1.6] text-paper/75">Agents open branches by the dozen, yet reviewers still read every diff one at a time, line by line.</p>
+      </div>
+      <div class="border-t border-line p-6 lg:border-t-0 lg:p-8 lg:border-b">
+        <div class="flex items-baseline justify-between">
+          <span class="font-mono text-[10.4px] uppercase tracking-[0.1em] text-signal">Blast radius</span>
+          <span class="font-mono text-[9.6px] tracking-[0.2em] text-[rgba(240,237,230,0.2)]">002</span>
+        </div>
+        <h3 class="mt-3 font-display text-[21.6px] font-bold leading-[1.05] tracking-[-0.02em] text-paper">One Bad Merge Travels Far</h3>
+        <p class="mt-3 max-w-[336px] text-[12.8px] leading-[1.6] text-paper/75">A single unchecked dependency can reach every service before anyone has looked at the change.</p>
+      </div>
+      <div class="border-t border-line p-6 lg:border-t-0 lg:p-8 lg:border-r">
+        <div class="flex items-baseline justify-between">
+          <span class="font-mono text-[10.4px] uppercase tracking-[0.1em] text-signal">Drift</span>
+          <span class="font-mono text-[9.6px] tracking-[0.2em] text-[rgba(240,237,230,0.2)]">003</span>
+        </div>
+        <h3 class="mt-3 font-display text-[21.6px] font-bold leading-[1.05] tracking-[-0.02em] text-paper">Standards Slip Quietly</h3>
+        <p class="mt-3 max-w-[336px] text-[12.8px] leading-[1.6] text-paper/75">Each team patches its own lint rules, so the same mistake passes in one repo and fails in the next.</p>
+      </div>
+      <div class="border-t border-line p-6 lg:border-t-0 lg:p-8 ">
+        <div class="flex items-baseline justify-between">
+          <span class="font-mono text-[10.4px] uppercase tracking-[0.1em] text-signal">Static</span>
+          <span class="font-mono text-[9.6px] tracking-[0.2em] text-[rgba(240,237,230,0.2)]">004</span>
+        </div>
+        <h3 class="mt-3 font-display text-[21.6px] font-bold leading-[1.05] tracking-[-0.02em] text-paper">Alerts Nobody Reads Anymore</h3>
+        <p class="mt-3 max-w-[336px] text-[12.8px] leading-[1.6] text-paper/75">Legacy scanners flag hundreds of harmless lines. The real issues hide in that noise until they reach production.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>const I18N = { zh: {
+  "Vettrail · Problem Grid": "Vettrail · 问题网格",
+  "Language": "语言",
+  "What breaks": "症结所在",
+  "Speed Outran the Review": "写得太快，审得太慢",
+  "Review flow diagram": "代码审阅流程图",
+  "REVIEW": "审阅",
+  "REWORK": "返工",
+  "SHIP": "上线",
+  "Queue": "积压",
+  "Pull Requests Pile Up": "待审的合并请求越堆越高",
+  "Agents open branches by the dozen, yet reviewers still read every diff one at a time, line by line.": "代理一口气开出几十个分支，审阅的人却还得一份一份、一行一行地看。",
+  "Blast radius": "波及面",
+  "One Bad Merge Travels Far": "一次错误合并，殃及全线",
+  "A single unchecked dependency can reach every service before anyone has looked at the change.": "一个没人检查过的依赖，可能在有人看到改动之前，就已经扩散到所有服务。",
+  "Drift": "漂移",
+  "Standards Slip Quietly": "规范在悄悄走样",
+  "Each team patches its own lint rules, so the same mistake passes in one repo and fails in the next.": "各团队各改各的检查规则，同一个错误在这个仓库能过，换个仓库就报错。",
+  "Static": "噪音",
+  "Alerts Nobody Reads Anymore": "告警多到没人再看",
+  "Legacy scanners flag hundreds of harmless lines. The real issues hide in that noise until they reach production.": "老旧扫描器标出成百上千行无害代码，真正的问题就藏在这些噪音里，一路混进生产环境。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 1 },
+  "meta": { "title": "Vettrail · Scanline Problem Grid with Wireframe Flow", "scope": "section", "category": "功能介绍", "tags": ["Features", "Dark", "Scanlines", "Wireframe diagram", "Monospace labels", "Bilingual EN/ZH"], "description": "Near-black problem block: centered mono badge, oversized tight headline, 1px rule, a blue wireframe review-flow diagram on the left and a 2×2 hairline grid of numbered issues on the right.", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#151e1d", "text": "#e0dcd1", "muted": "rgba(224,220,209,0.75)", "faint": "rgba(240,237,230,0.2)", "accent": "#2981e0", "accentDim": "rgba(41,129,224,0.15)", "alert": "#ed462d", "border": "rgba(224,220,209,0.18)", "badge": "rgba(10,10,10,0.88)" },
+    "fonts": {
+      "display": { "original": "Chalet (commercial)", "replacement": "Inter Tight 700", "reason": "商业字体,紧凑无衬线展示字" },
+      "sans": { "original": "Instrument Sans", "replacement": "Instrument Sans 400", "reason": "Google Fonts 原有" },
+      "mono": { "original": "Chivo Mono", "replacement": "Chivo Mono 400", "reason": "Google Fonts 原有" },
+      "zh": { "heading": "Noto Sans SC 700", "body": "Noto Sans SC 400", "reason": "开发工具 / 安全 SaaS,中性无衬线一行" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Instrument+Sans:wght@400&family=Chivo+Mono:wght@400&family=Noto+Sans+SC:wght@400;700&display=swap"
+    },
+    "type": {
+      "h2": { "size": "72px", "weight": "700", "lineHeight": "0.92", "letterSpacing": "-0.03em", "mobile": "48px" },
+      "h3": { "size": "21.6px", "weight": "700", "lineHeight": "1.05", "letterSpacing": "-0.02em" },
+      "body": { "size": "12.8px", "weight": "400", "lineHeight": "1.6" },
+      "label": { "size": "10.4px", "weight": "400", "letterSpacing": "0.1em", "transform": "uppercase" },
+      "number": { "size": "9.6px", "letterSpacing": "0.2em" },
+      "badge": { "size": "12px", "letterSpacing": "0.12em" },
+      "diagram": { "size": "10-12px", "letterSpacing": "0.1em" }
+    },
+    "layout": { "containerMaxWidth": "1200px", "topPadding": "48px 48px 40px", "grid": "3 × 400px, rows 2 × 210px", "cardPadding": "32px", "mobile": "top 24px 20px, card 24px" },
+    "radius": { "all": "0" },
+    "shadow": null
+  },
+  "effects": [
+    { "name": "scanlines", "css": "position:fixed;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.08) 2px 4px)", "usedIn": ["page"] }
+  ],
+  "patterns": [
+    { "rule": "所有分隔都是 1px rgba(224,220,209,.18) 直线,没有圆角、没有卡片底色", "evidence": ["divider", "grid cells", "badge"] },
+    { "rule": "只有一种强调色 #2981e0,用在等宽标签、徽章文字和流程图的审阅带", "evidence": ["badge", "labels", "diagram"] },
+    { "rule": "所有小字都是等宽大写 + 宽字距(0.1–0.2em)", "evidence": ["badge", "labels", "numbers", "diagram"] },
+    { "rule": "标题一律紧凑:行高 ≤ 1.05,负字距", "evidence": ["h2", "h3"] },
+    { "rule": "全页叠一层 2px/4px 横向扫描线", "evidence": ["page"] }
+  ],
+  "principles": [
+    { "trigger": "区块需要分格", "decision": "只用 1px 线,不用卡片底色和阴影", "reason": "像工程图纸,线比面轻", "evidence": "块内 0 处 box-shadow、0 处 border-radius", "restraint": true },
+    { "trigger": "插图", "decision": "线框 SVG 流程图,不用照片和渐变", "reason": "和代码审查题材一致", "evidence": "块内 0 张图片", "restraint": true },
+    { "trigger": "警示色", "decision": "红色 #ed462d 只出现在返工回路一处", "reason": "唯一的红点就是问题所在", "evidence": "REWORK 标注和箭头", "restraint": true }
+  ],
+  "motion": {
+    "enter": "none", "scrollReveal": "none",
+    "loop": "diagram: queued code boxes fade 0.25→1 over 12s staggered; dashed lines flow (stroke-dashoffset) 1.6s linear infinite",
+    "hover": "none (block has no interactive elements except the language switch)"
+  },
+  "sections": [
+    { "role": "features", "layout": "top: centered badge + left headline; 1px rule; grid 3 cols (diagram row-span-2 | 2×2 cells)", "items": 4, "height": 642, "mobile": "single column, diagram above cells" }
+  ],
+  "copy": {
+    "badge": "What breaks",
+    "headline": "Speed Outran the Review",
+    "items": [
+      ["Queue", "001", "Pull Requests Pile Up"],
+      ["Blast radius", "002", "One Bad Merge Travels Far"],
+      ["Drift", "003", "Standards Slip Quietly"],
+      ["Static", "004", "Alerts Nobody Reads Anymore"]
+    ]
+  },
+  "assets": []
+}
