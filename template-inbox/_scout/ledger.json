@@ -2174,5 +2174,41 @@
       "SVG 字标 → 文字 Mettle,字号 = 容器宽 × 0.39;颗粒 feTurbulence"
     ],
     "notes": "按序号 100(22/22),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S13",
+    "source": "dark.design",
+    "url": "https://13g.fr/",
+    "domain": "13g.fr",
+    "dir": "template-inbox/13g.fr-features-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "功能介绍",
+    "title": "Plover · Tilted Capsule Sector Features",
+    "titleZh": "Plover · 倾斜彩色胶囊行业介绍",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 19
+      },
+      "note": "深绿黑底 + 四个彩色胶囊竖条(绿/黄/紫/粉)各带黑色圆箭头按钮 + 左侧标题段落 + 标签胶囊;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站宽屏随视口放大,模板固定 px"
+    ],
+    "substitutions": [
+      "Spline Sans 同名(Google Fonts);中文 Noto Sans SC",
+      "客户 logo 圆片 → 自绘几何 SVG;胶囊加顶部高光 + 内发光",
+      "原站交互是点击(箭头滑开、logo 升起、标签切换),照做;手机端两行两列"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]

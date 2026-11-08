@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plover · Tilted Capsule Features</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased; }
+html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+html[lang="zh-CN"] .t-head { line-height: 1.3; }
+
+.glow-field {
+  background-color: #131313;
+  background-image:
+    radial-gradient(60% 75% at 0% 45%, rgba(81, 122, 81, 0.42) 0%, rgba(81, 122, 81, 0.12) 45%, rgba(19, 19, 19, 0) 75%),
+    radial-gradient(40% 50% at 100% 0%, rgba(81, 122, 81, 0.10) 0%, rgba(19, 19, 19, 0) 70%);
+}
+
+.capsule {
+  --disc: 89.6px;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 1.6px;
+  width: 96px; height: 373px; padding: 3.2px 6.4px; border-radius: 55.52px; overflow: hidden; cursor: pointer;
+  transform: rotate(18deg);
+  outline: 3px solid var(--c); outline-offset: 0;
+  background-color: var(--c);
+  background-image:
+    radial-gradient(90% 40% at 35% 8%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--hi) 0%, var(--c) 42%, var(--c) 100%);
+  box-shadow: inset 2px 4px 8px rgba(0, 0, 0, 0.5), inset -2px -3px 8px rgba(255, 255, 255, 0.3);
+}
+.capsule:focus-visible { outline-color: #ffffff; }
+.capsule.mint { --c: #8ddd8d; --hi: #b4ecb4; }
+.capsule.citron { --c: #e0e055; --hi: #eeee8a; }
+.capsule.iris { --c: #6066ee; --hi: #8a8ff3; }
+.capsule.orchid { --c: #faaafa; --hi: #fcc8fc; }
+.disc {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: var(--disc); height: var(--disc); border-radius: 50%; background: #131313; color: #ffffff;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.5), inset -1px 2px 6px rgba(255, 255, 255, 0.5);
+  transform: translateY(calc(4 * (var(--disc) + 1.6px)));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease-out;
+}
+.capsule[aria-pressed="true"] .disc { transform: translateY(0); }
+.capsule[aria-pressed="true"] .disc.arrow { transform: translateY(-160px); opacity: 0; }
+.capsule .disc:nth-child(3) { transition-delay: 0.04s; }
+.capsule .disc:nth-child(4) { transition-delay: 0.08s; }
+.capsule .disc:nth-child(5) { transition-delay: 0.12s; }
+@media (max-width: 1023px) { .capsule { --disc: 72px; width: 80px; height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .disc { transition: none; } }
+
+/* scroll reveal (motion whileInView equivalent) */
+.reveal-tilt { opacity: 0; transform: translate(33px, 33px) rotate(0.93deg) scale(1.023); transition: opacity 0.8s cubic-bezier(0, 0, 0.2, 1), transform 0.8s cubic-bezier(0, 0, 0.2, 1); }
+.reveal-tilt.in { opacity: 1; transform: none; }
+.reveal-fade { opacity: 0; transition: opacity 0.6s cubic-bezier(0, 0, 0.2, 1); }
+.in .reveal-fade, .reveal-fade.in { opacity: 1; }
+@keyframes tagIn { from { opacity: 0; } to { opacity: 1; } }
+.tag-list.swap > .tag { animation: tagIn 0.4s cubic-bezier(0, 0, 0.2, 1) both; }
+.tag-list.swap > .tag:nth-child(2) { animation-delay: 0.05s; }
+.tag-list.swap > .tag:nth-child(3) { animation-delay: 0.1s; }
+.tag-list.swap > .tag:nth-child(4) { animation-delay: 0.15s; }
+.tag-list.swap > .tag:nth-child(5) { animation-delay: 0.2s; }
+.tag-list[hidden] { display: none; }
+/* language switch */
+.lang-btn { background: transparent; color: #bababa; }
+.lang-btn:hover { color: #ffffff; }
+.lang-btn[aria-pressed="true"] { background: #2b2b2b; color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-tilt, .reveal-fade { opacity: 1; transform: none; transition: none; }
+  .tag-list.swap > .tag { animation: none; }
+}
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Spline Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.right-3{right:.75rem}.top-3{top:.75rem}.z-10{z-index:10}.mt-\[26px\]{margin-top:26px}.mt-\[27px\]{margin-top:27px}.mt-\[33px\]{margin-top:33px}.mt-\[60px\]{margin-top:60px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-24{width:6rem}.w-full{width:100%}.max-w-\[400px\]{max-width:400px}.-translate-x-\[40px\]{--tw-translate-x:-40px}.-translate-x-\[40px\],.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-items-center{justify-items:center}.gap-1{gap:.25rem}.gap-14{gap:3.5rem}.gap-\[10\.67px\]{gap:10.67px}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-12{row-gap:3rem}.overflow-hidden{overflow:hidden}.rounded-\[12px\]{border-radius:12px}.rounded-\[8\.96px\]{border-radius:8.96px}.rounded-\[8px\]{border-radius:8px}.border{border-width:1px}.border-t{border-top-width:1px}.border-graphite{--tw-border-opacity:1;border-color:rgb(43 43 43/var(--tw-border-opacity,1))}.border-rule{--tw-border-opacity:1;border-color:rgb(66 66 66/var(--tw-border-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(19 19 19/var(--tw-bg-opacity,1))}.bg-ink\/70{background-color:hsla(0,0%,7%,.7)}.p-1{padding:.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-\[26\.7px\]{padding-left:26.7px;padding-right:26.7px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[85px\]{padding-top:85px;padding-bottom:85px}.py-\[8px\]{padding-top:8px;padding-bottom:8px}.pt-\[10px\]{padding-top:10px}.font-sans{font-family:Spline Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13\.28px\]{font-size:13.28px}.text-\[13px\]{font-size:13px}.text-\[14\.8px\]{font-size:14.8px}.text-\[20px\]{font-size:20px}.text-\[30\.5px\]{font-size:30.5px}.font-light{font-weight:300}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\]{line-height:1}.tracking-\[0\.04em\]{letter-spacing:.04em}.text-ash{--tw-text-opacity:1;color:rgb(137 137 137/var(--tw-text-opacity,1))}.text-fog{--tw-text-opacity:1;color:rgb(186 186 186/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}@media (min-width:1024px){.lg\:right-6{right:1.5rem}.lg\:top-6{top:1.5rem}.lg\:mt-\[89px\]{margin-top:89px}.lg\:flex{display:flex}.lg\:w-1\/2{width:50%}.lg\:w-24{width:6rem}.lg\:w-\[511px\]{width:511px}.lg\:-translate-x-\[52px\]{--tw-translate-x:-52px;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-center{justify-content:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-0{gap:0}.lg\:gap-16{gap:4rem}.lg\:px-\[89px\]{padding-left:89px;padding-right:89px}.lg\:py-\[89px\]{padding-top:89px;padding-bottom:89px}.lg\:text-\[16px\]{font-size:16px}.lg\:text-\[44\.48px\]{font-size:44.48px}}</style>
+</head>
+<body class="font-sans">
+<main class="relative min-h-screen bg-ink py-[10vh] font-sans text-white">
+  <section class="glow-field relative overflow-hidden px-3 py-[85px] lg:px-[89px] lg:py-[89px]">
+    <div role="group" aria-label="Language" class="absolute right-3 top-3 z-10 flex gap-1 rounded-[12px] border border-graphite bg-ink/70 p-1 lg:right-6 lg:top-6">
+      <button type="button" data-lang="en" class="lang-btn h-9 rounded-[8.96px] px-3 text-[13px] font-light uppercase tracking-[0.04em] transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-9 rounded-[8.96px] px-3 text-[13px] font-light uppercase tracking-[0.04em] transition-colors duration-300">中文</button>
+    </div>
+    <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+      <div class="w-full lg:w-[511px]">
+        <h2 class="reveal-tilt t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]">Brand identity <span class="font-light">in service of new ideas</span></h2>
+        <p class="reveal-tilt mt-[26px] text-[14.8px] leading-[1.3] font-light text-fog lg:text-[16px]" style="transition-delay:0.1s">For more than ten years we have helped innovators and B2B teams build the brand they actually need. Knowing how each of these markets works shapes the way we structure our offers, so every project ships as a complete, working identity rather than a loose set of files.</p>
+        <div class="reveal-tilt mt-[60px] lg:mt-[89px]" style="transition-delay:0.2s">
+          <div class="text-[13.28px] leading-[1.2] font-light uppercase text-fog">Sectors our clients work in:</div>
+              <div class="tag-list mt-[27px] flex max-w-[400px] flex-wrap gap-[10.67px]" data-set="none"><div class="tag reveal-fade rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]" style="transition-delay:0.00s">Growth</div><div class="tag reveal-fade rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]" style="transition-delay:0.08s">Marketing</div><div class="tag reveal-fade rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]" style="transition-delay:0.16s">Real estate</div><div class="tag reveal-fade rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]" style="transition-delay:0.24s">Consulting</div></div>
+              <div class="tag-list mt-[27px] flex max-w-[400px] flex-wrap gap-[10.67px]" data-set="0" hidden><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">AI</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Marketing</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Automation</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Growth</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Business tools</div></div>
+              <div class="tag-list mt-[27px] flex max-w-[400px] flex-wrap gap-[10.67px]" data-set="1" hidden><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Fintech</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Health</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Mobility</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Climate</div></div>
+              <div class="tag-list mt-[27px] flex max-w-[400px] flex-wrap gap-[10.67px]" data-set="2" hidden><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Design</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Media</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Events</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Recruiting</div></div>
+              <div class="tag-list mt-[27px] flex max-w-[400px] flex-wrap gap-[10.67px]" data-set="3" hidden><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Education</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Energy</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Food</div><div class="tag  rounded-[8px] border border-rule px-[26.7px] py-[8px] text-[13.28px] leading-[1.2] font-light text-ash backdrop-blur-[2px]">Social impact</div></div>
+        </div>
+      </div>
+      <div class="w-full lg:w-1/2">
+        <div class="grid grid-cols-2 justify-items-center gap-x-6 gap-y-12 lg:flex lg:justify-center lg:gap-16">
+          <div class="flex w-24 flex-col items-center lg:w-24">
+            <button type="button" class="capsule mint" data-i="0" aria-pressed="false" aria-label="Show SaaS clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">SaaS</div>
+          </div>
+          <div class="flex w-24 flex-col items-center lg:w-24">
+            <button type="button" class="capsule citron" data-i="1" aria-pressed="false" aria-label="Show Start-ups clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Start-ups</div>
+          </div>
+          <div class="flex w-24 flex-col items-center lg:w-24">
+            <button type="button" class="capsule iris" data-i="2" aria-pressed="false" aria-label="Show Agencies clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Agencies</div>
+          </div>
+          <div class="flex w-24 flex-col items-center lg:w-24">
+            <button type="button" class="capsule orchid" data-i="3" aria-pressed="false" aria-label="Show Impact firms clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Impact firms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal-tilt").forEach((el) => io.observe(el));
+  let open = null;
+  const caps = document.querySelectorAll(".capsule");
+  const lists = document.querySelectorAll(".tag-list");
+  caps.forEach((c) => c.addEventListener("click", () => {
+    const i = c.dataset.i;
+    open = open === i ? null : i;
+    caps.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.i === open)));
+    lists.forEach((l) => {
+      const show = l.dataset.set === (open ?? "none");
+      l.hidden = !show;
+      l.classList.toggle("swap", show);
+      if (show) l.querySelectorAll(".tag").forEach((t) => t.classList.add("in"));
+    });
+  }));
+</script>
+<script>const I18N = { zh: {
+  "Language": "语言",
+  "Brand identity": "品牌形象",
+  "in service of new ideas": "为创新而生",
+  "For more than ten years we have helped innovators and B2B teams build the brand they actually need. Knowing how each of these markets works shapes the way we structure our offers, so every project ships as a complete, working identity rather than a loose set of files.": "十多年来，我们陪伴创新团队和 B2B 企业，打造他们真正需要的品牌。我们熟悉这些行业的运作方式，并以此规划服务内容，让每个项目交付的都是一套完整、能直接用起来的品牌形象，而不是一堆零散的文件。",
+  "Sectors our clients work in:": "我们客户所在的行业：",
+  "Growth": "增长",
+  "Marketing": "营销",
+  "Real estate": "房地产",
+  "Consulting": "咨询",
+  "AI": "人工智能",
+  "Automation": "自动化",
+  "Business tools": "企业工具",
+  "Fintech": "金融科技",
+  "Health": "医疗健康",
+  "Mobility": "出行",
+  "Climate": "气候",
+  "Design": "设计",
+  "Media": "媒体",
+  "Events": "活动",
+  "Recruiting": "招聘",
+  "Education": "教育",
+  "Energy": "能源",
+  "Food": "食品",
+  "Social impact": "社会影响",
+  "SaaS": "SaaS",
+  "Start-ups": "初创公司",
+  "Agencies": "代理机构",
+  "Impact firms": "使命企业",
+  "Show SaaS clients": "查看 SaaS 客户",
+  "Show Start-ups clients": "查看初创公司客户",
+  "Show Agencies clients": "查看代理机构客户",
+  "Show Impact firms clients": "查看使命企业客户"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

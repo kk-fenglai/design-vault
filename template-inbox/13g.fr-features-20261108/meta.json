@@ -1,0 +1,12 @@
+{
+  "title": "Plover · Tilted Capsule Sector Features",
+  "titleZh": "Plover · 倾斜彩色胶囊行业介绍",
+  "scope": "section",
+  "category": "功能介绍",
+  "tags": ["Features", "Near-black green", "Tilted capsules", "Outline tags", "Click reveal", "Bilingual EN/ZH"],
+  "tagsZh": ["功能介绍", "近黑带绿", "倾斜胶囊", "描边标签", "点击展开", "中英双语"],
+  "description": "Near-black features block with a green glow: a two-weight headline, short paragraph and outlined sector tags on the left; four 18° tilted capsules in mint, citron, iris and orchid on the right. Clicking a capsule slides its arrow disc away, raises four client marks and swaps the tag list. EN / 中文 switch included.",
+  "descriptionZh": "近黑带绿光的功能介绍区：左侧是粗细两种字重的标题、一段简介和描边行业标签；右侧是薄荷绿、柠檬黄、鸢尾紫、兰花粉四根倾斜 18° 的胶囊。点击胶囊，箭头圆钮滑走，四枚客户标志升起，左侧标签随之切换。带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
