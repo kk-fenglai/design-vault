@@ -2609,5 +2609,44 @@
       "底色按实测 #d2d2d2→#ffffff"
     ],
     "notes": "严格分 92,两项差分是原站采集状态造成的假象;待用户定例外"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://kyivcc.de/",
+    "domain": "kyivcc.de",
+    "dir": "template-inbox/kyivcc.de-faq-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "FAQ",
+    "title": "Furrow Commons · Green Poster Plus-Sign FAQ",
+    "titleZh": "Furrow Commons · 绿底海报风加号 FAQ",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "绿底黑字超粗压缩大写问题列表 + 右侧粗 + 号,无边框海报式手风琴"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "原站实测底色 #347e3d、桌面侧边距 40px(初筛描述有偏差,按实测做);问题/答案字号 extract.js 读不到,1440/1920/2560 手工量过一致",
+      "仓库没有 node_modules,App.tsx 只做了部分类型检查"
+    ],
+    "substitutions": [
+      "KTF Concrete 700 → Archivo 900 + font-stretch 80% 大写",
+      "答案 Arial Black → Archivo 900 font-stretch 112%",
+      "中文 Noto Sans SC 900/700",
+      "jQuery slideDown → CSS grid-rows 0fr→1fr",
+      "题材改为虚构社区花园 Furrow Commons,文案全部重写"
+    ],
+    "notes": "按序号 100,i18n 全过;仓库首个 FAQ"
   }
 ]

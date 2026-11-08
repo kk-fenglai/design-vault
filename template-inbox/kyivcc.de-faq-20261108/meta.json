@@ -1,0 +1,12 @@
+{
+  "title": "Furrow Commons · Green Poster Plus-Sign FAQ",
+  "titleZh": "Furrow Commons · 绿底海报风加号 FAQ",
+  "scope": "section",
+  "category": "FAQ",
+  "tags": ["Full-bleed green", "Uppercase poster type", "Plus-sign accordion", "No dividers", "vw-scaled type", "Bilingual EN/ZH"],
+  "tagsZh": ["满版绿色", "大写海报字", "加号手风琴", "无分割线", "随视口缩放字号", "中英双语"],
+  "description": "Headless FAQ for a members' community garden on one flat green field: six huge uppercase black questions that nearly fill the width, each with a solid black plus that rotates into an × as a heavy answer slides open; rows are separated by space alone and only one stays open.",
+  "descriptionZh": "社区花园会员社的 FAQ，整块铺一层纯绿：没有标题，六个几乎顶满宽度的黑色大写问题，右侧是实心黑加号，点开后加号转成 ×，粗体答案向下滑出；行与行之间只靠留白分开，一次只展开一条。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
