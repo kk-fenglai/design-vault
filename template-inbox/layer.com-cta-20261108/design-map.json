@@ -1,0 +1,40 @@
+{
+  "source": { "scope": "section", "sectionIndex": 6, "role": "cta", "category": "CTA 横幅", "note": "初筛 #6 与本次桌面采集 #6 一致(top 5244、高 314、div、h2 + 1 按钮 + 1 链接);手机端整页采集是 #11(top 7907、高 286)。原站的影像是父级区块的满铺背景视频,DOM 上不在这块里;本模板按 brief 把影像收进横幅本身" },
+  "brand": "Umbra House",
+  "tokens": {
+    "colors": { "page": "#000000", "text": "#ffffff", "invitationOpacity": 0.7, "button": "#ffffff", "buttonText": "#000000", "buttonHover": "#d4d4d4", "shade": "black-alpha gradients 0–50%" },
+    "fonts": {
+      "en": [
+        { "original": "Signifier(商业衬线,标题与正文同字号)", "replacement": "Newsreader 400(原站量到 500;按 brief 用 400,视觉更接近 Signifier 的细笔画,compare 字重 ±100 内)" },
+        { "original": "AtHaussMono(商业等宽,按钮)", "replacement": "DM Mono 400" }
+      ],
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Serif SC 400", "reason": "画廊 / 编辑感衬线站 → 表中「衬线、编辑感、画廊」一行;英文正文也是衬线,所以正文同用 Noto Serif SC" }
+    },
+    "type": {
+      "copy": { "desktop": "34px / 41px, -0.3px, 400", "mobile": "24px / 31.2px", "zhLineHeight": 1.35 },
+      "button": "14px DM Mono uppercase, 48px tall, padding 0 18px"
+    },
+    "spacing": { "bandWidth": "min(868px, 100% - 40px)", "innerPadding": "0", "copyRightPadding": { "desktop": "50%", "mobile": "25%" }, "buttonGap": "20px", "stage": "min-height 100vh, 居中, py 10vh" },
+    "radii": ["0(按钮)", "999px(只在语言开关)"],
+    "shadows": []
+  },
+  "patterns": [
+    "全站只有黑白两色,文字全白,次要文字用 70% 不透明度而不是灰色",
+    "标题和正文同一款衬线、同一字号,只靠换行和透明度分层",
+    "按钮是白底黑字的直角矩形,等宽大写字,悬停变 #d4d4d4",
+    "文字贴着容器左上角排,没有内边距,右半边留给影像",
+    "影像压暗后满铺,没有边框、圆角和阴影"
+  ],
+  "principles": [
+    { "trigger": "影像本身已经很有氛围", "decision": "整块只放一段衬线文字和一颗按钮", "reason": "让画面说话", "evidence": "块内 1 个 h2、1 个按钮、0 个段落" },
+    { "trigger": "需要区分标题和正文", "decision": "不换字号、不加粗,只把正文降到 70% 不透明度", "reason": "保持一整段朗读感", "evidence": "h2 34px/500,内含 span opacity 0.7" },
+    { "trigger": "克制项", "decision": "不用圆角、阴影、卡片底板和第二个按钮", "reason": "黑底影像上任何装饰都会抢戏", "evidence": "radii [] / shadows [] / buttons.secondary null" }
+  ],
+  "motion": { "entrance": "none", "reveal": "none(该块无滚动揭示)", "hover": { "button": "#ffffff → #d4d4d4" }, "ambient": "原站是循环视频;本模板用照片 24s 缓慢推拉替代", "smoothScroll": "原站全站 Lenis;预览单屏不滚动,不加" },
+  "sections": [
+    { "role": "cta", "tag": "div", "layout": "单列:h2(标题 + <br> + 70% 透明正文)贴左上,下接白色直角按钮;右半边只有影像", "height": { "desktop": 314, "mobile": 286 }, "mobile": "字号 24px,右侧留 25%,仍贴左", "elements": { "h2": 1, "buttons": 1, "images": 1 } }
+  ],
+  "assets": [
+    { "slot": "band-photo", "kind": "image", "url": "https://picsum.photos/id/546/1440/320", "author": "Hartmut Tobies", "unsplash": "https://unsplash.com/photos/O9TEKuI1Icw", "note": "Mixkit 搜索页返回 429 无法检索,按 brief 退回 Picsum 暗调室内照;600px 宽检查过,无可读文字、无人脸" }
+  ]
+}

@@ -3308,5 +3308,42 @@
       "中文字标 ZCOOL QingKe HuangYou,小字 Noto Sans SC"
     ],
     "notes": "按序号 100(25/25),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S30",
+    "source": "minimal.gallery",
+    "url": "https://layer.com",
+    "domain": "layer.com",
+    "dir": "template-inbox/layer.com-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "CTA 横幅",
+    "title": "Umbra House · Dark Salon Patron CTA",
+    "titleZh": "Umbra House · 暗调沙龙赞助人 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "暗调沙龙影像满铺的矮横幅,左侧衬线白字六行邀请语贴左边,左下一颗白底小方块按钮 REQUEST"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "Mixkit 搜索 429,背景改用 Picsum 546 暗调拱廊照 + 24s 慢漂移代替视频",
+      "宽屏原站随视口放大(40px),模板固定 868px / 34px",
+      "预览舞台 100vh 居中,pageHeight 900 vs 原站裁剪 1125"
+    ],
+    "substitutions": [
+      "Signifier → Newsreader 400;AtHaussMono → DM Mono;中文 Noto Serif SC",
+      "文案自写(虚构数字艺术画廊 Umbra House)"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
