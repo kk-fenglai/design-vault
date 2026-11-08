@@ -71838,5 +71838,1124 @@
   "sectionScreened": true,
   "skip": true,
   "screenNote": "S32 新鲜候选:单屏作品集 / 打不开,无功能区"
+ },
+ {
+  "url": "https://pawelachtelik.com/",
+  "title": "pawelachtelik.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "pawelachtelik.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": 0,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 46,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://www.elisabreyerarchive.com/",
+  "title": "elisabreyerarchive.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "elisabreyerarchive.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "几乎没有内容(骨架屏或纯图)"
+  ],
+  "status": 200,
+  "pageHeight": 10391,
+  "sections": 1,
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 0,
+  "h1": "13.6px",
+  "textLength": 76,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 14,
+   "displayFont": "Paragon-Italic",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "sectionScreened": true,
+  "skip": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://mfabiennial2023.risd.gd/",
+  "title": "mfabiennial2023.risd.gd",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "mfabiennial2023.risd.gd",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "1 个视频,素材要替换",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 1,
+  "backgrounds": 5,
+  "h1": "24px",
+  "textLength": 2353,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 24,
+   "displayFont": "Catalogue",
+   "systemFont": false,
+   "palette": 5,
+   "reveals": 1,
+   "hoverTransitions": 1,
+   "cursor": true,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 8
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/mfabiennial2023.risd.gd.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://eilidhduffy.com/",
+  "title": "eilidhduffy.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "eilidhduffy.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,922px)→ 只做 Hero 首屏功能区",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 922,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 400,
+    "height": 522,
+    "columns": 3,
+    "cards": 0,
+    "images": 69,
+    "buttons": 0,
+    "links": 69,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 1,
+  "h1": "13px",
+  "textLength": 4457,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 16,
+   "displayFont": "Times New Roman",
+   "systemFont": false,
+   "palette": 1,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/eilidhduffy.com.jpg",
+  "nav": {
+   "height": 291,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#ffffff",
+   "linkCount": 3,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://burnstudio.co/",
+  "title": "burnstudio.co",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "burnstudio.co",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "15 个视频,素材要替换",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 15,
+  "fonts": 2,
+  "backgrounds": 4,
+  "h1": null,
+  "textLength": 1816,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 24,
+   "displayFont": "Camera Plain",
+   "systemFont": false,
+   "palette": 4,
+   "reveals": 1,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 6
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/burnstudio.co.jpg",
+  "nav": {
+   "height": 131,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 3,
+   "hasCta": false,
+   "hasMenuButton": true
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://www.herefornow.risd.gd/",
+  "title": "herefornow.risd.gd",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "herefornow.risd.gd",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "2 个区块,25659px → 行业整站",
+   "1 个视频,素材要替换",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 25659,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 46,
+    "height": 810,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 35,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 7200,
+    "height": 271,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 24939,
+    "height": 672,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 1,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 1,
+  "backgrounds": 2,
+  "h1": null,
+  "textLength": 9138,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 16,
+   "displayFont": "Authentic",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 70,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 1,
+   "signalScore": {
+    "A": 8,
+    "B": 9
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/herefornow.risd.gd.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://www.werktitel.org/",
+  "title": "werktitel.org",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "werktitel.org",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "11 个区块,4116px → 行业整站",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 4116,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 10,
+    "height": 311,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 331,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "other",
+    "confidence": "low",
+    "top": 666,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 1001,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 1336,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 1671,
+    "height": 369,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 2041,
+    "height": 350,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 2391,
+    "height": 350,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "other",
+    "confidence": "low",
+    "top": 2741,
+    "height": 369,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "other",
+    "confidence": "low",
+    "top": 3110,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "other",
+    "confidence": "low",
+    "top": 3445,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 11,
+    "role": "other",
+    "confidence": "low",
+    "top": 3781,
+    "height": 335,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 2,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#200000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 11,
+  "h1": null,
+  "textLength": 11210,
+  "loginWall": false,
+  "lang": "",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 11,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/werktitel.org.jpg",
+  "nav": {
+   "height": 331,
+   "position": "relative",
+   "backdropFilter": "none",
+   "background": "#ffffff",
+   "linkCount": 5,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://siteplan.lidofestival.co.uk/",
+  "title": "siteplan.lidofestival.co.uk",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "siteplan.lidofestival.co.uk",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,913px)→ 只做 Hero 首屏功能区",
+   "首屏 3D(WebGL 占 100%),走 three-hero 分支",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 913,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#bfbabd",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 1,
+  "video": 0,
+  "fonts": 3,
+  "backgrounds": 3,
+  "h1": "100px",
+  "textLength": 288,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 30,
+   "displayFont": "NeueHaasDisplay-Black",
+   "systemFont": false,
+   "palette": 3,
+   "reveals": 0,
+   "hoverTransitions": 0,
+   "cursor": true,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 10,
+    "B": 2
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/siteplan.lidofestival.co.uk.jpg",
+  "nav": {
+   "height": 24,
+   "position": "fixed",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://krisztianeder.com/",
+  "title": "krisztianeder.com",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "krisztianeder.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:导航栏(nav)"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 2,
+  "backgrounds": 0,
+  "h1": "15px",
+  "textLength": 264,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 15,
+   "displayFont": "Life",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 6,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/krisztianeder.com.jpg",
+  "nav": {
+   "height": 91,
+   "position": "static",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 3,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://lament.tv/",
+  "title": "lament.tv",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "lament.tv",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "1 个区块,6264px → 行业整站",
+   "钉屏站(7 幕),site-to-template 走 pinned-probe + compare --pinned",
+   "功能区:导航栏(nav) 数据展示(1,2)"
+  ],
+  "status": 200,
+  "pageHeight": 6264,
+  "sections": [
+   {
+    "index": 0,
+    "role": "nav",
+    "confidence": "high",
+    "top": 0,
+    "height": 81,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "stats",
+    "confidence": "low",
+    "top": 0,
+    "height": 864,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 1,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "stats",
+    "confidence": "low",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 5,
+    "links": 0,
+    "inputs": 2,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": true,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 225,
+    "height": 1178,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#111827",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 1499,
+    "height": 883,
+    "columns": 1,
+    "cards": 0,
+    "images": 6,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#111827",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 7,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 4,
+  "backgrounds": 2,
+  "h1": "10px",
+  "textLength": 1767,
+  "loginWall": false,
+  "lang": "",
+  "signals": {
+   "h1px": 130,
+   "displayFont": "Archivo Narrow",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 1,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 7,
+   "signalScore": {
+    "A": 14,
+    "B": 12
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/lament.tv.jpg",
+  "nav": {
+   "height": 864,
+   "position": "relative",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 0,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "数据展示": [
+    1,
+    2
+   ]
+  },
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://annaley.de/",
+  "title": "annaley.de",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "annaley.de",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(0 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": null,
+  "textLength": 152,
+  "loginWall": false,
+  "lang": "de",
+  "signals": {
+   "h1px": 0,
+   "displayFont": "",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 0,
+    "B": 3
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/annaley.de.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
+ },
+ {
+  "url": "https://waltertiemannpreis.openbooksociety.de/",
+  "title": "waltertiemannpreis.openbooksociety.de",
+  "source": "hoverstates",
+  "tags": [
+   "editorial",
+   "experimental"
+  ],
+  "domain": "waltertiemannpreis.openbooksociety.de",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "hero",
+  "reasons": [
+   "单屏 / 区块少(1 块,900px)→ 只做 Hero 首屏功能区",
+   "功能区:没识别出可用区块"
+  ],
+  "status": 200,
+  "pageHeight": 900,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 43,
+    "height": 331,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 1,
+  "backgrounds": 0,
+  "h1": "201.6px",
+  "textLength": 13039,
+  "loginWall": false,
+  "lang": "de",
+  "signals": {
+   "h1px": 202,
+   "displayFont": "Zurich Condensed BT",
+   "systemFont": false,
+   "palette": 0,
+   "reveals": 0,
+   "hoverTransitions": 1,
+   "cursor": true,
+   "marquee": false,
+   "smoothScroll": false,
+   "sticky": 0,
+   "signalScore": {
+    "A": 12,
+    "B": 5
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b32/waltertiemannpreis.openbooksociety.de.jpg",
+  "nav": null,
+  "sectionTypes": {},
+  "sectionScreened": true,
+  "screenNote": "S32 新鲜候选:单屏作品集为主,无 ≥85 功能区"
  }
 ]
