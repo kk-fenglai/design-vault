@@ -2310,5 +2310,41 @@
     ],
     "substitutions": [],
     "notes": "主流程选块时没有单独核对截图(违反了 11-06 加的规则)"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S15",
+    "source": "minimal.gallery",
+    "url": "https://www.futuresnoops.com/en",
+    "domain": "futuresnoops.com",
+    "dir": "template-inbox/futuresnoops.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "功能介绍",
+    "title": "Tidewise · Photo Backdrop Principle Cards",
+    "titleZh": "Tidewise · 照片底五张原则卡",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 16,
+        "E": 19
+      },
+      "note": "全幅照片底 + 居中标题 + 五张橙红色竖卡(原则列表);照片可换 Picsum"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "手机端 #0 列数 1→5:brief 要求手机端横向滑动一排,extract.js 算成 5 列,属有意替代"
+    ],
+    "substitutions": [
+      "Graphik → Be Vietnam Pro;中文 Noto Sans SC",
+      "背景照片 → Picsum 1011 + 深色渐变遮罩;卡片色实测 #ff4e00",
+      "五条原则文案自写"
+    ],
+    "notes": "95,唯一 WARN 是手机端横滑设计差异,等用户定例外"
   }
 ]
