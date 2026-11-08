@@ -1,0 +1,53 @@
+{
+  "source": { "scope": "section", "sectionIndex": 12, "mobileSectionIndex": 14, "captured": "2026-11-08", "viewport": [1440, 900] },
+  "brand": "Thistlepaw",
+  "tokens": {
+    "colors": { "navy": "#161345", "cream": "#ebebeb", "pageAround": "#161345" },
+    "fonts": {
+      "en": { "original": "Athletics (commercial geometric sans, Medium cut) + Monosten (commercial mono)", "replacement": "Outfit 300 (headline, quote) + DM Mono 400 (name line)", "weights": [300, 400] },
+      "zh": { "heading": "Noto Sans SC 300", "body": "Noto Sans SC 300 / 400", "reason": "pet-health / wellness brand with a neutral geometric sans -> 'neutral sans, health' row of the font table; English weight 300 > 200 so Chinese stays 300" }
+    },
+    "type": {
+      "heading": { "size": "133px @1440 / 64px @390 (zh 42px)", "weight": "400 original / 300 Outfit", "lineHeight": 1.0, "lines": "2 @1440, 4 @390" },
+      "quote": { "size": "36px / 46px @1440, 28px / 36px @390", "weight": "400 original / 300 Outfit" },
+      "name": { "size": "13px", "family": "mono", "transform": "uppercase", "letterSpacing": "0.5px original (wide mono) / 0.08em DM Mono" }
+    },
+    "container": { "maxWidth": "1200px (slider + controls)", "paddingX": "30px @1440 / 25px @390" },
+    "radii": ["50% (portrait, avatars)", "9999px (language pills)"],
+    "shadows": []
+  },
+  "patterns": [
+    "Two colors only: navy #161345 and cream #ebebeb",
+    "One geometric sans at a single light weight for headline and quote; a mono uppercase line for the attribution",
+    "Everything round is a perfect circle: 375px portrait, 64px avatars (active scaled 1.15)",
+    "Inactive avatars grayscale, active one full color with a thin cream ring",
+    "No cards, no borders around text, no shadows, no gradients",
+    "Generous vertical rhythm: 70px above the headline, 60px above the slider, 150px below the controls"
+  ],
+  "principles": [
+    { "trigger": "vet endorsement needs authority", "decision": "a 133px two-line headline dominates the block", "reason": "scale, not color, carries the hierarchy", "evidence": "h2 133px vs quote 36px", "restraint": false },
+    { "trigger": "quote presentation", "decision": "quote sits directly on navy, no card, no stars", "reason": "keeps the block typographic", "evidence": "no background, border or shadow on the text column", "restraint": true },
+    { "trigger": "switching between vets", "decision": "three grayscale avatar buttons + one arrow, no dots or counter", "reason": "faces are the navigation", "evidence": "64px avatars, grayscale(1) / grayscale(0), filter 0.3s", "restraint": true },
+    { "trigger": "mobile", "decision": "everything centered in one column", "reason": "the headline still reads as a poster", "evidence": "h2 64px centered, quote 28px centered", "restraint": false }
+  ],
+  "motion": {
+    "scrollReveal": "none (scroll-probe found no reveals)",
+    "slider": "slides translateX(100%) + opacity, 0.6s cubic-bezier(0.4,0,0.2,1); no autoplay",
+    "avatars": "active scale 1.15 (mobile 1.3), filter grayscale 0.3s",
+    "hover": "none in this block (language buttons only, template addition)",
+    "pointer": "none in this block"
+  },
+  "sections": [
+    {
+      "role": "testimonials",
+      "layout": "centered headline; below it a 1200px row: 460px portrait column + 50px gap + quote column (>= md); one centered column below md (portrait on top per brief)",
+      "elements": ["h2 2 lines ~27 chars", "3 slides: 375px circle portrait + quote ~140 chars + mono name", "3 avatar buttons + arrow"],
+      "heights": { "desktop": 985, "mobile": "882 original / ~1000 template" }
+    }
+  ],
+  "assets": [
+    { "slot": "portrait-1", "url": "https://picsum.photos/id/1027/750/750", "thumb": "https://picsum.photos/id/1027/160/160", "credit": "Roksolana Zasiadko / Unsplash (via Lorem Picsum)" },
+    { "slot": "portrait-2", "url": "https://picsum.photos/id/1012/750/750", "thumb": "https://picsum.photos/id/1012/160/160", "credit": "Scott Webb / Unsplash (via Lorem Picsum)" },
+    { "slot": "portrait-3", "url": "https://picsum.photos/id/64/750/750", "thumb": "https://picsum.photos/id/64/160/160", "credit": "Alexander Shustov / Unsplash (via Lorem Picsum)" }
+  ]
+}

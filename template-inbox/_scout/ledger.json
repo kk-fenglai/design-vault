@@ -3682,5 +3682,44 @@
       "产品名、说明、价格全部重写(虚构 Thistledown)"
     ],
     "notes": "按序号 100,i18n 全过;仓库第二个价格表"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S37",
+    "source": "httpster",
+    "url": "https://www.petfinn.com/",
+    "domain": "petfinn.com",
+    "dir": "template-inbox/petfinn.com-testimonials-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "用户评价",
+    "title": "Thistlepaw · Navy Vet Endorsement Slider",
+    "titleZh": "Thistlepaw · 海军蓝兽医推荐评价轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "海军蓝底,两行超大圆润无衬线标题,左大圆形肖像、右引语 + 等宽字署名 + 三个小圆头像切换"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "未达标",
+    "warns": [
+      "手机 #0 列数 原站 2 / 预览 1:原站手机端隐藏大肖像但 grid 仍留两条列轨(一列塌成 0 高),模板是真正单列;为分数改结构不合理,95→95→95 停止",
+      "手机端块为 #14,超出 extract.js 默认 14 块,用上限 30 的临时副本采集",
+      "实测标题 133px、引语 36px;原站肖像无描边,按 brief 加 1px"
+    ],
+    "substitutions": [
+      "Athletics → Outfit 300;Monosten → DM Mono;中文 Noto Sans SC 300",
+      "照片 Picsum 1027 / 1012 / 64",
+      "Swiper → CSS transform 滑动 + 淡出",
+      "封面改 1680×1050 截取后缩放"
+    ],
+    "notes": "严格分 95,差分为原站隐藏列轨造成的测量假象;待用户定例外"
   }
 ]

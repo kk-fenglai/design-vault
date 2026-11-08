@@ -1,0 +1,12 @@
+{
+  "title": "Thistlepaw · Navy Vet Endorsement Slider",
+  "titleZh": "Thistlepaw · 海军蓝兽医推荐评价轮播",
+  "scope": "section",
+  "category": "用户评价",
+  "tags": ["Testimonials", "Navy", "Giant light headline", "Round portrait", "Grayscale avatar switcher", "Bilingual EN/ZH"],
+  "tagsZh": ["用户评价", "海军蓝", "超大细体标题", "圆形肖像", "灰度头像切换", "中英双语"],
+  "description": "Navy pet-health testimonials block: a centered two-line 133px light headline, then a 375px round portrait beside a 36px quote and a mono uppercase name, with three grayscale avatars and an arrow that slide between vets, plus an EN / 中文 switch.",
+  "descriptionZh": "海军蓝底的宠物健康品牌用户评价区：居中两行 133px 细体大标题，下方左侧 375px 圆形肖像、右侧 36px 引语和等宽大写署名；三个灰度小头像加一个箭头切换不同兽医的推荐，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
