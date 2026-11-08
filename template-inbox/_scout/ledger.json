@@ -2530,5 +2530,44 @@
       "文案、邮箱、社交平台全部自写(虚构品牌 Slackwater)"
     ],
     "notes": "按序号 100(单块基准),i18n 全过;仓库首个 CTA 横幅"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S18",
+    "source": "minimal.gallery",
+    "url": "https://kitskinkind.com.au/",
+    "domain": "kitskinkind.com.au",
+    "dir": "template-inbox/kitskinkind.com.au-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "页脚",
+    "title": "Lilt · Giant Slab Wordmark Footer",
+    "titleZh": "Lilt · 巨型粗衬线字标页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 14,
+        "C": 18,
+        "D": 18,
+        "E": 19
+      },
+      "note": "米白底 + 深红等宽小字(订阅框、链接)+ 巨型深红粗衬线字标出血;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "达标",
+    "warns": [
+      "只裁 sections+nav、保留整页 tokens 时 68 分,WARN 全来自其他块;按单块重跑 extract.js 基准为 100",
+      "封面 1440×900 首屏截掉字标下半",
+      "h1–h3、small、按钮原页脚没有,未计分,手工量过尺寸与位置"
+    ],
+    "substitutions": [
+      "自定义打字机衬线 → Courier Prime 400 + 0.077em 字距",
+      "手绘 SVG 字标 → Alfa Slab One 文字「lilt:」,按容器宽度缩放",
+      "SVG 点线 → repeating-linear-gradient",
+      "中文 Noto Serif SC;文案自写(虚构护肤品牌 Lilt),邮箱框带校验与订阅成功态"
+    ],
+    "notes": "按序号 100,i18n 全过"
   }
 ]
