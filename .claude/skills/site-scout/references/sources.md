@@ -9,7 +9,7 @@
 | curated.design | ✓ | `/`、`/sites/page/2/` → `/sites/s/<id>/` 详情页 → 站外链接 | 标题猜 |
 | hoverstat.es | ✓ | 首页直接列外链(`rel="noopener noreferrer"`),偏编辑感 / 实验性 | 多为作品集、文化、杂志 |
 | saaslandingpage.com | ✓ | `/`、`/page/2/` → `/<slug>/` 详情页 → 站外链接 | 一律 SaaS |
-| brutalistwebsites.com | ✓ | 首页直接列外链(很多,取前 limit 个) | 粗野主义,行业靠域名猜 |
+| brutalistwebsites.com | ✓ | 首页直接列外链(很多,取前 limit 个) | 粗野主义,行业靠域名猜;**第 4 页以后的外链几乎全部失效**(2026-11-08 一批 12 个 0 个能开),只用首页 |
 | bestwebsite.gallery | ✓ 但列表是 Astro 静态页,`/sites/` 链接格式不稳定 | 未接入 | — |
 | minimal.gallery | ✓ | `/websites/`、`/websites/page/N/` 列表页直接带外链(`class="site-button" title="Visit website"`),每页 23 个,共 132 页;`--source minimal --pages 1-6` | 极简 / 排版类为主,行业靠标题猜 |
 | onepagelove.com | ✓ | 外链在详情页,还没接入 | — |

@@ -69597,5 +69597,245 @@
    }
   ],
   "taste": 85
+ },
+ {
+  "url": "http://www.diss-list.com",
+  "title": "diss-list.com",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "diss-list.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://www.diss-list.com/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://nelsonheinemann.com",
+  "title": "nelsonheinemann.com",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "nelsonheinemann.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://nelsonheinemann.com/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://middleplane.com",
+  "title": "middleplane.com",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "middleplane.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://middleplane.com/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://americanmillenni.al",
+  "title": "americanmillenni.al",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "americanmillenni.al",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://americanmillenni.al/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://takeawalkonthewildside.rietveldacademie.nl",
+  "title": "takeawalkonthewildside.rietveldacademie.nl",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "takeawalkonthewildside.rietveldacademie.nl",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://takeawalkonthewildside.rietvelda"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://utrecht.jp",
+  "title": "utrecht.jp",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "utrecht.jp",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://utrecht.jp/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://chiangus.vision",
+  "title": "chiangus.vision",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "chiangus.vision",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://chiangus.vision/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://howilearnedtolovetheindiestry.info",
+  "title": "howilearnedtolovetheindiestry.info",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "howilearnedtolovetheindiestry.info",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://howilearnedtolovetheindiestry.in"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://zavidova.com",
+  "title": "zavidova.com",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "zavidova.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://zavidova.com/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://beherenowchild.com",
+  "title": "beherenowchild.com",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "beherenowchild.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://beherenowchild.com/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://arrc.site",
+  "title": "arrc.site",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "arrc.site",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://arrc.site/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
+ },
+ {
+  "url": "http://vinovell.cat",
+  "title": "vinovell.cat",
+  "source": "brutalistwebsites",
+  "tags": [
+   "brutalist"
+  ],
+  "domain": "vinovell.cat",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://vinovell.cat/"
+  ],
+  "skip": true,
+  "sectionScreened": true,
+  "screenNote": "S25 brutalistwebsites 第 4–6 页:域名已失效"
  }
 ]
