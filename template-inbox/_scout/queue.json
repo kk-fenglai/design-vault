@@ -77086,5 +77086,653 @@
   "sectionTypes": {},
   "sectionScreened": true,
   "screenNote": "S32 新鲜候选:单屏作品集,无功能区"
+ },
+ {
+  "url": "http://linkletter.press/",
+  "title": "LinkLetter",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "linkletter.press",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://linkletter.press/"
+  ],
+  "sectionScreened": true,
+  "skip": true
+ },
+ {
+  "url": "https://artem.vyraz.studio/",
+  "title": "Artem Morozov",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "artem.vyraz.studio",
+  "industries": [
+   "作品集"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(Artem Morozov)"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true
+ },
+ {
+  "url": "https://locomotive.ca/",
+  "title": "Locomotive",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "locomotive.ca",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "5 个区块,6598px → 行业整站",
+   "1 个视频,素材要替换",
+   "功能区:导航栏(nav) Hero 首屏(0) 功能介绍(2) 页脚(8)"
+  ],
+  "status": 200,
+  "pageHeight": 6598,
+  "sections": [
+   {
+    "index": 0,
+    "role": "hero",
+    "confidence": "high",
+    "top": 0,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#ffffff",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 900,
+    "height": 957,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 1,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "features",
+    "confidence": "low",
+    "top": 1895,
+    "height": 914,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 6,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "other",
+    "confidence": "low",
+    "top": 2839,
+    "height": 385,
+    "columns": 1,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "other",
+    "confidence": "low",
+    "top": 3234,
+    "height": 659,
+    "columns": 12,
+    "cards": 0,
+    "images": 0,
+    "buttons": 2,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "other",
+    "confidence": "low",
+    "top": 4159,
+    "height": 368,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 6,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "other",
+    "confidence": "low",
+    "top": 4536,
+    "height": 274,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 6,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 4937,
+    "height": 837,
+    "columns": 12,
+    "cards": 0,
+    "images": 2,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "footer",
+    "confidence": "high",
+    "top": 5935,
+    "height": 663,
+    "columns": 12,
+    "cards": 0,
+    "images": 0,
+    "buttons": 2,
+    "links": 18,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#000000",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 1,
+  "fonts": 2,
+  "backgrounds": 2,
+  "h1": "70px",
+  "textLength": 2012,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 110,
+   "displayFont": "LocomotiveNew",
+   "systemFont": false,
+   "palette": 2,
+   "reveals": 3,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": false,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 14,
+    "B": 8
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b36/locomotive.ca.jpg",
+  "nav": {
+   "height": 31,
+   "position": "static",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 4,
+   "hasCta": false,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    2
+   ],
+   "页脚": [
+    8
+   ]
+  },
+  "sectionScreened": true
+ },
+ {
+  "url": "https://www.icebergdoc.org/",
+  "title": "Iceberg",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "icebergdoc.org",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "HTTP 402"
+  ],
+  "status": 402,
+  "sectionScreened": true,
+  "skip": true
+ },
+ {
+  "url": "https://www.houseofhoney.com/",
+  "title": "House of Honey",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "houseofhoney.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": true,
+  "verdict": "site",
+  "reasons": [
+   "8 个区块,8435px → 行业整站",
+   "功能区:导航栏(nav) 功能介绍(5)"
+  ],
+  "status": 200,
+  "pageHeight": 8435,
+  "sections": [
+   {
+    "index": 0,
+    "role": "other",
+    "confidence": "low",
+    "top": 0,
+    "height": 377,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#edccbe",
+    "color": "#331917",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 1,
+    "role": "other",
+    "confidence": "low",
+    "top": 377,
+    "height": 900,
+    "columns": 1,
+    "cards": 0,
+    "images": 2,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 2,
+    "role": "content",
+    "confidence": "low",
+    "top": 1277,
+    "height": 900,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#331917",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 3,
+    "role": "content",
+    "confidence": "low",
+    "top": 2177,
+    "height": 582,
+    "columns": 12,
+    "cards": 0,
+    "images": 2,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 4,
+    "role": "content",
+    "confidence": "low",
+    "top": 2759,
+    "height": 636,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#edccbe",
+    "color": "#331917",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 5,
+    "role": "features",
+    "confidence": "low",
+    "top": 3394,
+    "height": 1404,
+    "columns": 3,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 6,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": false,
+    "tooTall": false
+   },
+   {
+    "index": 6,
+    "role": "content",
+    "confidence": "low",
+    "top": 5045,
+    "height": 636,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 0,
+    "inputs": 0,
+    "background": "#331917",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 7,
+    "role": "other",
+    "confidence": "low",
+    "top": 5681,
+    "height": 1146,
+    "columns": 2,
+    "cards": 0,
+    "images": 1,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#331917",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 8,
+    "role": "content",
+    "confidence": "low",
+    "top": 6827,
+    "height": 582,
+    "columns": 12,
+    "cards": 0,
+    "images": 2,
+    "buttons": 0,
+    "links": 1,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 9,
+    "role": "other",
+    "confidence": "low",
+    "top": 7416,
+    "height": 815,
+    "columns": 2,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 8,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   },
+   {
+    "index": 10,
+    "role": "other",
+    "confidence": "low",
+    "top": 8256,
+    "height": 104,
+    "columns": 4,
+    "cards": 0,
+    "images": 0,
+    "buttons": 0,
+    "links": 2,
+    "inputs": 0,
+    "background": "#000000 @0%",
+    "color": "#edccbe",
+    "gradient": false,
+    "animated": true,
+    "tooTall": false
+   }
+  ],
+  "sticky": 0,
+  "webgl": 0,
+  "video": 0,
+  "fonts": 3,
+  "backgrounds": 6,
+  "h1": null,
+  "textLength": 1405,
+  "loginWall": false,
+  "lang": "en",
+  "signals": {
+   "h1px": 537,
+   "displayFont": "canora",
+   "systemFont": false,
+   "palette": 6,
+   "reveals": 25,
+   "hoverTransitions": 1,
+   "cursor": false,
+   "marquee": true,
+   "smoothScroll": true,
+   "sticky": 0,
+   "signalScore": {
+    "A": 16,
+    "B": 13
+   }
+  },
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/shots-b36/houseofhoney.com.jpg",
+  "nav": {
+   "height": 32,
+   "position": "static",
+   "backdropFilter": "none",
+   "background": "#000000 @0%",
+   "linkCount": 5,
+   "hasCta": true,
+   "hasMenuButton": false
+  },
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    5
+   ]
+  },
+  "sectionScreened": true,
+  "pick": [
+   {
+    "sectionIndex": 2,
+    "category": "功能介绍",
+    "taste": {
+     "total": 88,
+     "scores": {
+      "A": 18,
+      "B": 18,
+      "C": 17,
+      "D": 18,
+      "E": 17
+     },
+     "note": "巧克力底,米色大写衬线三行工作室宣言,背后一行超大粉色手写体品牌名横穿溢出,底部一句大写标语"
+    },
+    "batch": "S33"
+   },
+   {
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "3 列满宽项目照片,裸粉色间距与底条,大写项目名 + 经纬度小字"
+    },
+    "batch": "S33"
+   },
+   {
+    "sectionIndex": 8,
+    "category": "CTA 横幅",
+    "taste": {
+     "total": 86,
+     "scores": {
+      "A": 18,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "室内照片底上浮一张裸粉色大卡:左下两行大写衬线邀请语 + 细线 + Get in Touch 箭头,右上一张小缩略图"
+    },
+    "batch": "S33"
+   }
+  ],
+  "taste": 88
+ },
+ {
+  "url": "https://serotoninn.com/",
+  "title": "Serotoninn",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "serotoninn.com",
+  "industries": [
+   "其他"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "被拦截(403 Forbidden - Nginx)"
+  ],
+  "status": 403,
+  "sectionScreened": true,
+  "skip": true
+ },
+ {
+  "url": "http://nudot.com.tw/",
+  "title": "Nudot Studio",
+  "source": "minimal.gallery",
+  "tags": [
+   "minimal"
+  ],
+  "domain": "nudot.com.tw",
+  "industries": [
+   "作品集"
+  ],
+  "ok": false,
+  "verdict": "skip",
+  "reasons": [
+   "打不开:page.goto: net::ERR_NAME_NOT_RESOLVED at http://nudot.com.tw/"
+  ],
+  "sectionScreened": true,
+  "skip": true
  }
 ]
