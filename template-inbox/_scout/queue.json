@@ -4444,6 +4444,22 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    2
+   ],
+   "CTA 横幅": [
+    4,
+    8
+   ],
+   "页脚": [
+    9
+   ]
   }
  },
  {
@@ -6135,6 +6151,15 @@
     "A": 6,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "页脚": [
+    11
+   ]
   }
  },
  {
@@ -6564,6 +6589,19 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    1,
+    3
+   ],
+   "页脚": [
+    6
+   ]
   }
  },
  {
@@ -8158,7 +8196,9 @@
     "A": 8,
     "B": 3
    }
-  }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {}
  },
  {
   "url": "https://www.counter-print.co.uk/",
@@ -8202,6 +8242,25 @@
     "A": 2,
     "B": 9
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    2,
+    5,
+    6,
+    7,
+    9
+   ],
+   "CTA 横幅": [
+    10
+   ],
+   "页脚": [
+    11
+   ]
   }
  },
  {
@@ -14420,6 +14479,24 @@
     "A": 8,
     "B": 3
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    3
+   ],
+   "价格表": [
+    4
+   ],
+   "页脚": [
+    8
+   ]
   }
  },
  {
@@ -23313,6 +23390,24 @@
     "A": 6,
     "B": 6
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ],
+   "功能介绍": [
+    5
+   ],
+   "CTA 横幅": [
+    8
+   ],
+   "页脚": [
+    9
+   ]
   }
  },
  {
@@ -28789,6 +28884,18 @@
     "A": 4,
     "B": 8
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "产品/作品网格": [
+    2
+   ],
+   "页脚": [
+    4
+   ]
   }
  },
  {
@@ -40752,7 +40859,16 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/procreate.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/procreate.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    11
+   ]
+  }
  },
  {
   "url": "https://multiversx.com/",
@@ -42689,7 +42805,19 @@
     "B": 6
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/nexis.network.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/nexis.network.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "价格表": [
+    12
+   ]
+  }
  },
  {
   "url": "https://atio.studio/",
@@ -54018,7 +54146,61 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/furrend.xyz.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/furrend.xyz.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "页脚": [
+    8
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "橙色纹理底上一张圆角分屏卡:左半大照片、右半橙底白字精选故事 + 白色胶囊按钮"
+    },
+    "batch": "S31"
+   },
+   {
+    "sectionIndex": 3,
+    "category": "产品/作品网格",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "白色圆角面板带橙色四角括号,超粗橙色标题 + 副标,三张竖版圆角视频卡带播放钮"
+    },
+    "batch": "S31"
+   }
+  ],
+  "taste": 85
  },
  {
   "url": "https://www.erdelen.com/",
