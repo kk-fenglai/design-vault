@@ -8641,6 +8641,12 @@
     "A": 12,
     "B": 8
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ]
   }
  },
  {
@@ -20814,6 +20820,21 @@
     "A": 12,
     "B": 11
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    3
+   ],
+   "页脚": [
+    5
+   ]
   }
  },
  {
@@ -28504,6 +28525,18 @@
     "A": 14,
     "B": 6
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "价格表": [
+    5
+   ],
+   "页脚": [
+    7
+   ]
   }
  },
  {
@@ -28873,6 +28906,18 @@
     "A": 16,
     "B": 5
    }
+  },
+  "sectionScreened": true,
+  "sectionTypes": {
+   "Hero 首屏": [
+    0
+   ],
+   "产品/作品网格": [
+    1
+   ],
+   "页脚": [
+    2
+   ]
   }
  },
  {
@@ -35008,7 +35053,25 @@
     "B": 13
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/antimetal.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/antimetal.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    2
+   ],
+   "页脚": [
+    3
+   ],
+   "用户评价": [
+    12
+   ],
+   "FAQ": [
+    13
+   ]
+  }
  },
  {
   "url": "https://barkas.com/",
@@ -35103,7 +35166,38 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/diabrowser.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/diabrowser.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "页脚": [
+    9
+   ]
+  },
+  "pick": [
+   {
+    "sectionIndex": 8,
+    "category": "功能介绍",
+    "taste": {
+     "total": 85,
+     "scores": {
+      "A": 17,
+      "B": 17,
+      "C": 17,
+      "D": 17,
+      "E": 17
+     },
+     "note": "米白底虚线边框,衬线大标题被一条横向走马灯的设置开关胶囊从中穿过,正文居中 + 浅灰胶囊按钮"
+    },
+    "batch": "S27"
+   }
+  ],
+  "taste": 85
  },
  {
   "url": "https://geminiservic.es/",
@@ -41747,7 +41841,16 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/morningstar.ventures.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/morningstar.ventures.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    1
+   ]
+  }
  },
  {
   "url": "https://shift-a.design/",
@@ -42206,7 +42309,22 @@
     "B": 11
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/motion.page.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/motion.page.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ],
+   "功能介绍": [
+    4
+   ],
+   "产品/作品网格": [
+    7
+   ]
+  }
  },
  {
   "url": "https://sharonlee.design/",
@@ -42389,7 +42507,16 @@
     "B": 5
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/findyourvana.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots/findyourvana.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "Hero 首屏": [
+    0
+   ]
+  }
  },
  {
   "url": "https://langbase.com/",
@@ -48405,7 +48532,19 @@
     "B": 9
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/tars.pro.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/tars.pro.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "功能介绍": [
+    2
+   ],
+   "页脚": [
+    11
+   ]
+  }
  },
  {
   "url": "https://revitin.com/",
@@ -55477,7 +55616,18 @@
     "B": 7
    }
   },
-  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/maelruffini.com.jpg"
+  "shot": "/tmp/claude-0/-home-user/1011eb25-4fa3-5bea-b624-ed73aa33709f/scratchpad/scout/shots2/maelruffini.com.jpg",
+  "sectionScreened": true,
+  "sectionTypes": {
+   "导航栏": [
+    "nav"
+   ],
+   "用户评价": [
+    2,
+    3,
+    4
+   ]
+  }
  },
  {
   "url": "https://www.osklen.com.br/",
