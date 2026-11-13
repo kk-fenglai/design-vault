@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 上传发布 Halyard(cantor8.io 整站)
+
+- 英文字体换成 Geist 后用户验收通过。同 Plumbline 的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `e99fb857f715`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致,线上预览加载 Geist;线上共 88 个条目。分支上 meta / README / 台账已更新(提交 `82eee9e`)
+
 ## 2026-11-13 · Halyard(cantor8.io 整站)英文字体换成 Geist
 
 - 用户觉得英文字体不够高级。原站是商业字体 PP Neue Montreal,之前用 Work Sans 代替;现在 preview.html、App.tsx、prompt.md 的无衬线字体全部改成 Geist 400 / 500(Google Fonts),等宽 Fragment Mono 是原站字体,不改;README、design-map.json 的替代说明同步更新,封面重新生成
