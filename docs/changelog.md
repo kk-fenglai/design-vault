@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Purlhaus 针织纹理标语页脚（byborre.com 页脚区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/byborre.com-footer-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
 ## 2026-11-13 · 删除 Ostinato 等宽字引语轮播（com.manychat.com 用户评价区）
 
 - 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/com.manychat.com-testimonials-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期
