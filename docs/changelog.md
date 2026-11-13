@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Furrow Commons FAQ（kyivcc.de 功能区）
+
+- 用户看过预览后说可以删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/kyivcc.de-faq-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `kyivcc.de-20261107` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目。它是仓库里第一个 FAQ 模板，删掉后 FAQ 这类的本地候选又少了一个
+
 ## 2026-11-13 · Ardent Archive CTA 横幅（designedbywomen.org 功能区）补上图片
 
 - 用户反馈预览里没有图片。原因同 Ovelle：picsum.photos 打不开，三处图片全是空白。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/designedbywomen.org-cta-20261108/`：换成 2 张 Unsplash 免费照片的直链——右侧人像用「工作室里的卷发创作者」（背后是装框画，贴合「本月创作者」；手机端横向裁切加 `crop=faces` 保住脸），方形作品用「编织壁挂特写」
