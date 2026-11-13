@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-13 · Ardent Archive CTA 横幅（designedbywomen.org 功能区）补上图片
+
+- 用户反馈预览里没有图片。原因同 Ovelle：picsum.photos 打不开，三处图片全是空白。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/designedbywomen.org-cta-20261108/`：换成 2 张 Unsplash 免费照片的直链——右侧人像用「工作室里的卷发创作者」（背后是装框画，贴合「本月创作者」；手机端横向裁切加 `crop=faces` 保住脸），方形作品用「编织壁挂特写」
+- 作品图 alt 改成 "Woven wall hanging by Isolde Varenne" / 「Isolde Varenne 的编织壁挂」，App.tsx、preview.html、prompt.md 三处字典同步；README 素材表和 design-map 换成新地址和出处，封面重新生成
+- 验证：1440 / 390 下 3 张图全部加载，截图看过；i18n-check 全部通过。App.tsx 只改了字符串常量，没有重跑 tsc
+
 ## 2026-11-13 · 删除 Sill & Sprout（howmanyplants.com 整站）
 
 - 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/howmanyplants.com-20261107/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期，保留记录是为了以后找站时不再选它
