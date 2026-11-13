@@ -1821,7 +1821,8 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "a71c6e6b437c",
     "warns": [],
     "substitutions": [
       "Playfair Display / Inter 同名;JetBrains Mono;中文 Noto Serif SC / Noto Sans SC",

@@ -66,3 +66,8 @@
 - App.tsx:用 react / motion / lucide 的类型 shim 跑 `tsc --strict --noEmit`,0 错误
 - 封面:make-cover.mjs 截首屏 1440×900 → 1200×750 webp(顶栏 + 大标题 + 按钮);首屏只有文字和网格,没有照片(忠于原站)
 - 临时文件:按任务要求只删除 scratchpad 下本站的 `site-capture/` 子目录(原站截图、探针 JSON、预览截图、临时脚本),未使用 cleanup-temp.py
+
+## 上传记录
+
+- 2026-11-13:首屏加元素后用户验收通过,要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `a71c6e6b437c`
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致;线上共 90 个条目
