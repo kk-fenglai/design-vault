@@ -1,0 +1,12 @@
+{
+  "title": "Ardent Archive · Draggable Exhibition Gallery",
+  "titleZh": "Ardent Archive · 可拖拽展览画廊",
+  "scope": "section",
+  "category": "产品/作品网格",
+  "tags": ["Exhibition gallery", "Near-black", "Didone serif headline", "Staggered images", "Drag carousel", "Bilingual EN/ZH"],
+  "tagsZh": ["展览画廊", "近黑底", "高对比衬线标题", "错落图片", "拖拽轮播", "中英双语"],
+  "description": "Near-black exhibition section: an orange uppercase eyebrow, a 90px high-contrast serif headline and an orange pill with a white fill hover, above a draggable two-slide wall of four uncropped object photos at staggered heights, a two-line caption bottom-left and thin-line arrows bottom-right, with an EN / 中文 switch.",
+  "descriptionZh": "近黑底的展览区块：橙色大写眉题、90px 高对比衬线大标题和悬停时白色填充滑入的橙色胶囊按钮；下方是可拖拽的两屏作品墙，每屏四张高低错落、不裁成统一比例的器物照片，左下两行说明、右下细线箭头，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenroot · Where research becomes software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #000000; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; font-family: "Inter Tight", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .display { line-height: 1.12 !important; }
+  @media (min-width: 768px) { html[lang="zh-CN"] .display { font-size: 88px; line-height: 92px !important; } }
+  html[lang="zh-CN"] h2, html[lang="zh-CN"] .lead { line-height: 1.3 !important; text-wrap: balance; }
+  html[lang="zh-CN"] p { text-wrap: pretty; }
+  .cta-fill { background: linear-gradient(#222222 50%, transparent 0) 0 0 / 100% 200%; color: #ffffff; transition: background-position .3s cubic-bezier(.87,0,.13,1), color .3s cubic-bezier(.87,0,.13,1); }
+  .cta-fill:hover { background-position: 0 100%; color: #000000; }
+  .chip-sky { background: linear-gradient(#accff9 50%, #222222 0) 0 0 / 100% 200%; transition: background-position .3s cubic-bezier(.87,0,.13,1), color .3s cubic-bezier(.87,0,.13,1); }
+  .chip-mist { background: linear-gradient(#f4f4f4 50%, #000000 0) 0 0 / 100% 200%; transition: background-position .3s cubic-bezier(.87,0,.13,1), color .3s cubic-bezier(.87,0,.13,1); }
+  .chip-sky:hover, .chip-mist:hover { background-position: 0 100%; color: #ffffff; }
+  .lang-opt { height: 28px; min-width: 36px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 400; line-height: 1; color: #000000; transition: background-color .3s, color .3s; }
+  .lang-opt[aria-pressed="true"] { background: #000000; color: #ffffff; }
+  .dotted { text-decoration: underline dotted; text-decoration-thickness: 4px; text-underline-offset: 10px; cursor: help; }
+  @media (min-width: 768px) { .hero-rule { width: 233px !important; } }
+  .ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .card-photo { display: block; flex-shrink: 0; width: calc(100% + 48px); max-width: none; height: 200px; margin: -24px -24px 24px; object-fit: cover; border-radius: 16px 16px 0 0; }
+  @media (min-width: 768px) { .card-photo { height: 280px; } }
+  .photo-drift { animation: photo-drift 30s ease-in-out infinite alternate; }
+  .photo-paused .photo-drift { animation-play-state: paused; }
+  @keyframes photo-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+  .slide-l { transform: translateX(-60%); transition: transform 1.2s cubic-bezier(.87,0,.13,1); }
+  .slide-r { transform: translateX(60%); transition: transform 1.2s cubic-bezier(.87,0,.13,1); }
+  .slide-panel { transform: translateX(-100%); transition: transform 1s cubic-bezier(.87,0,.13,1); }
+  .fade-in { opacity: 0; transition: opacity .4s ease, background-color .3s ease; }
+  .slide-x { opacity: 0; transform: translateX(100px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+  .in.slide-l, .in.slide-r, .in.slide-panel, .in.reveal, .in.slide-x { transform: none; opacity: 1; }
+  .in.fade-in { opacity: 1; }
+  .track { scrollbar-width: none; } .track::-webkit-scrollbar { display: none; }
+  .faq-a { grid-template-rows: 0fr; }
+  .faq.open .faq-a { grid-template-rows: 1fr; }
+  .faq.open .faq-chev { transform: rotate(180deg); }
+  #site-header { transition: transform .4s cubic-bezier(.87,0,.13,1), background-color .3s ease; }
+  #site-header.is-solid { background-color: #ffffff; }
+  #site-header.is-hidden { transform: translateY(-100%); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .slide-l, .slide-r, .slide-panel, .fade-in, .slide-x, .reveal { opacity: 1; transform: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter Tight,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-4{bottom:1rem}.bottom-8{bottom:2rem}.left-0{left:0}.left-1\/2{left:50%}.left-6{left:1.5rem}.right-0{right:0}.right-4{right:1rem}.top-0{top:0}.top-6{top:1.5rem}.top-\[8px\]{top:8px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.-mx-6{margin-left:-1.5rem;margin-right:-1.5rem}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-4{margin-left:1rem;margin-right:1rem}.my-12{margin-top:3rem;margin-bottom:3rem}.-mt-6{margin-top:-1.5rem}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.ml-1\.5{margin-left:.375rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-1\.5{width:.375rem;height:.375rem}.size-10{width:2.5rem;height:2.5rem}.size-12{width:3rem;height:3rem}.size-2\.5{width:.625rem;height:.625rem}.size-8{width:2rem;height:2rem}.size-\[10px\]{width:10px;height:10px}.size-\[45px\]{width:45px;height:45px}.size-\[72px\]{width:72px;height:72px}.size-full{width:100%;height:100%}.h-10{height:2.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-\[200px\]{height:200px}.h-\[220px\]{height:220px}.h-\[22px\]{height:22px}.h-\[420px\]{height:420px}.h-\[43px\]{height:43px}.h-\[46\%\]{height:46%}.h-\[490px\]{height:490px}.h-\[520px\]{height:520px}.h-\[530px\]{height:530px}.h-\[560px\]{height:560px}.h-\[62px\]{height:62px}.h-\[70px\]{height:70px}.h-\[72px\]{height:72px}.h-\[86\%\]{height:86%}.h-full{height:100%}.h-px{height:1px}.min-h-\[64px\]{min-height:64px}.min-h-\[745px\]{min-height:745px}.w-\[272px\]{width:272px}.w-\[300px\]{width:300px}.w-\[303px\]{width:303px}.w-\[330px\]{width:330px}.w-\[590px\]{width:590px}.w-\[65\%\]{width:65%}.w-\[70\%\]{width:70%}.w-\[86px\]{width:86px}.w-auto{width:auto}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.max-w-\[420px\]{max-width:420px}.max-w-\[640px\]{max-width:640px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.origin-center{transform-origin:center}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.scale-\[0\.66\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-\[0\.66\]{--tw-scale-x:0.66;--tw-scale-y:0.66}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-start{scroll-snap-align:start}.scroll-px-4{scroll-padding-left:1rem;scroll-padding-right:1rem}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-y-1{row-gap:.25rem}.gap-y-2{row-gap:.5rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-black\/10>:not([hidden])~:not([hidden]){border-color:rgba(0,0,0,.1)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-\[20px\]{border-radius:20px}.rounded-\[34px\]{border-radius:34px}.rounded-\[40px\]{border-radius:40px}.rounded-\[44px\]{border-radius:44px}.rounded-\[4px\]{border-radius:4px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-2xl{border-top-left-radius:1rem;border-top-right-radius:1rem}.border{border-width:1px}.border-\[7px\]{border-width:7px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-\[\#1a1a1a\]{--tw-border-opacity:1;border-color:rgb(26 26 26/var(--tw-border-opacity,1))}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-black\/30{border-color:rgba(0,0,0,.3)}.border-charcoal{--tw-border-opacity:1;border-color:rgb(34 34 34/var(--tw-border-opacity,1))}.bg-\[\#1a1a1a\]{--tw-bg-opacity:1;background-color:rgb(26 26 26/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/30{background-color:rgba(0,0,0,.3)}.bg-charcoal{--tw-bg-opacity:1;background-color:rgb(34 34 34/var(--tw-bg-opacity,1))}.bg-mint{--tw-bg-opacity:1;background-color:rgb(95 248 193/var(--tw-bg-opacity,1))}.bg-mist{--tw-bg-opacity:1;background-color:rgb(244 244 244/var(--tw-bg-opacity,1))}.bg-sky{--tw-bg-opacity:1;background-color:rgb(172 207 249/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-\[6px\]{padding:6px}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[11px\]{padding-left:11px;padding-right:11px}.px-\[5px\]{padding-left:5px;padding-right:5px}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-\[3px\]{padding-top:3px;padding-bottom:3px}.pb-10{padding-bottom:2.5rem}.pb-12{padding-bottom:3rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-\[90px\]{padding-left:90px}.pr-5{padding-right:1.25rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.pt-\[110px\]{padding-top:110px}.text-left{text-align:left}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[52px\]{font-size:52px}.text-\[9px\]{font-size:9px}.font-medium{font-weight:500}.leading-\[0\.92\]{line-height:.92}.leading-\[0\.95\]{line-height:.95}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.35\]{line-height:1.35}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.5\]{line-height:1.5}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.text-\[\#3b6fe0\]{--tw-text-opacity:1;color:rgb(59 111 224/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-black\/35{color:rgba(0,0,0,.35)}.text-black\/45{color:rgba(0,0,0,.45)}.text-black\/50{color:rgba(0,0,0,.5)}.text-black\/60{color:rgba(0,0,0,.6)}.text-black\/70{color:rgba(0,0,0,.7)}.text-charcoal{--tw-text-opacity:1;color:rgb(34 34 34/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_4px_10px_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 4px 10px rgba(0,0,0,.08);--tw-shadow-colored:0 4px 10px var(--tw-shadow-color)}.shadow-\[0_4px_10px_rgba\(0\2c 0\2c 0\2c 0\.08\)\],.shadow-none{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-none{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[grid-template-rows\]{transition-property:grid-template-rows;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.placeholder\:text-black::-moz-placeholder{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.placeholder\:text-black::placeholder{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:translate-x-1:hover{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-mist:hover{--tw-bg-opacity:1;background-color:rgb(244 244 244/var(--tw-bg-opacity,1))}.hover\:bg-mist-2:hover{--tw-bg-opacity:1;background-color:rgb(233 233 233/var(--tw-bg-opacity,1))}.hover\:opacity-60:hover{opacity:.6}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}@media (min-width:768px){.md\:absolute{position:absolute}.md\:inset-y-0{top:0;bottom:0}.md\:inset-y-12{top:3rem;bottom:3rem}.md\:bottom-10{bottom:2.5rem}.md\:bottom-6{bottom:1.5rem}.md\:left-\[300px\]{left:300px}.md\:right-0{right:0}.md\:right-5{right:1.25rem}.md\:top-\[455px\]{top:455px}.md\:top-auto{top:auto}.md\:mx-5{margin-left:1.25rem;margin-right:1.25rem}.md\:mt-1{margin-top:.25rem}.md\:mt-10{margin-top:2.5rem}.md\:mt-12{margin-top:3rem}.md\:mt-3{margin-top:.75rem}.md\:mt-4{margin-top:1rem}.md\:mt-auto{margin-top:auto}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:size-\[90px\]{width:90px;height:90px}.md\:h-\[280px\]{height:280px}.md\:h-\[328px\]{height:328px}.md\:h-\[556px\]{height:556px}.md\:h-\[624px\]{height:624px}.md\:h-\[688px\]{height:688px}.md\:h-\[700px\]{height:700px}.md\:h-\[790px\]{height:790px}.md\:h-\[90px\]{height:90px}.md\:h-\[960px\]{height:960px}.md\:h-auto{height:auto}.md\:min-h-0{min-height:0}.md\:w-1\/2{width:50%}.md\:w-1\/4{width:25%}.md\:w-\[133px\]{width:133px}.md\:w-\[274px\]{width:274px}.md\:w-\[453px\]{width:453px}.md\:w-\[690px\]{width:690px}.md\:w-\[calc\(\(100\%-40px\)\/3\)\]{width:calc(33.33333% - 13.33333px)}.md\:w-\[calc\(\(100\%-48px\)\/3\)\]{width:calc(33.33333% - 16px)}.md\:max-w-\[927px\]{max-width:927px}.md\:flex-1{flex:1 1 0%}.md\:shrink-0{flex-shrink:0}.md\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.md\:scroll-px-5{scroll-padding-left:1.25rem;scroll-padding-right:1.25rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-wrap{flex-wrap:wrap}.md\:items-end{align-items:flex-end}.md\:justify-start{justify-content:flex-start}.md\:justify-between{justify-content:space-between}.md\:gap-5{gap:1.25rem}.md\:gap-x-\[176px\]{-moz-column-gap:176px;column-gap:176px}.md\:p-0{padding:0}.md\:p-10{padding:2.5rem}.md\:p-5{padding:1.25rem}.md\:p-6{padding:1.5rem}.md\:px-5{padding-left:1.25rem;padding-right:1.25rem}.md\:px-\[118px\]{padding-left:118px;padding-right:118px}.md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.md\:py-\[50px\]{padding-top:50px;padding-bottom:50px}.md\:pb-10{padding-bottom:2.5rem}.md\:pb-8{padding-bottom:2rem}.md\:pl-\[180px\]{padding-left:180px}.md\:pt-\[86px\]{padding-top:86px}.md\:text-right{text-align:right}.md\:text-\[100px\]{font-size:100px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[24px\]{font-size:24px}.md\:text-\[32px\]{font-size:32px}.md\:text-\[36px\]{font-size:36px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[62px\]{font-size:62px}.md\:leading-\[1\.02\]{line-height:1.02}.md\:leading-\[1\.04\]{line-height:1.04}.md\:leading-\[88px\]{line-height:88px}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:inline-flex{display:inline-flex}.lg\:hidden{display:none}}</style>
+</head>
+<body class="bg-white text-ink">
+<div id="page">
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 h-[72px] border-b border-black">
+  <div class="flex h-full items-center justify-between gap-4 px-5">
+    <div class="flex items-center gap-8">
+      <a href="#" aria-label="Lumenroot home" class="text-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-[45px]"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></a>
+      <nav class="hidden items-center gap-8 lg:flex"><a href="#" class="nav-link group flex items-center gap-1 text-[14px] leading-[1.15]"><span class="size-[10px] rounded-full border border-black transition-colors duration-300 group-hover:bg-black"></span>Platform</a><a href="#" class="nav-link group flex items-center gap-1 text-[14px] leading-[1.15]"><span class="size-[10px] rounded-full border border-black transition-colors duration-300 group-hover:bg-black"></span>Programs</a><a href="#" class="nav-link group flex items-center gap-1 text-[14px] leading-[1.15]"><span class="size-[10px] rounded-full border border-black transition-colors duration-300 group-hover:bg-black"></span>Companion</a><a href="#" class="nav-link group flex items-center gap-1 text-[14px] leading-[1.15]"><span class="size-[10px] rounded-full border border-black transition-colors duration-300 group-hover:bg-black"></span>Insights</a><a href="#" class="nav-link group flex items-center gap-1 text-[14px] leading-[1.15]"><span class="size-[10px] rounded-full border border-black transition-colors duration-300 group-hover:bg-black"></span>About</a></nav>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <div role="group" aria-label="Language" class="lang flex items-center gap-0.5 rounded-lg bg-mist p-0.5"><button type="button" data-lang="en" aria-pressed="true" class="lang-opt">EN</button><button type="button" data-lang="zh" aria-pressed="false" class="lang-opt">中文</button></div>
+      <a href="#" class="chip-sky hidden h-10 items-center rounded-lg p-3 text-[14px] leading-[1.15] lg:inline-flex">Partner with us</a>
+      <a href="#" class="chip-mist inline-flex h-10 items-center rounded-lg p-3 text-[14px] leading-[1.15]">What's new?</a>
+      <button type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" class="grid size-10 place-items-center rounded-full bg-mist lg:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden border-b border-black bg-white px-5 pb-6 pt-2 lg:hidden">
+    <a href="#" class="block border-b border-black/30 py-4 text-[24px] leading-[1.2]">Platform</a><a href="#" class="block border-b border-black/30 py-4 text-[24px] leading-[1.2]">Programs</a><a href="#" class="block border-b border-black/30 py-4 text-[24px] leading-[1.2]">Companion</a><a href="#" class="block border-b border-black/30 py-4 text-[24px] leading-[1.2]">Insights</a><a href="#" class="block border-b border-black/30 py-4 text-[24px] leading-[1.2]">About</a>
+    <a href="#" class="chip-sky mt-6 inline-flex h-10 items-center rounded-lg p-3 text-[14px] leading-[1.15]">Partner with us</a>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="relative overflow-hidden md:h-[960px]">
+  <div class="relative z-10 px-4 pb-8 pt-[110px] md:px-5 md:pt-[86px]">
+    <div class="display text-[52px] font-medium leading-[0.92] md:text-[100px] md:leading-[88px]">
+      <span class="rise block" style="animation-delay:.05s">Where</span>
+      <span class="rise block" style="animation-delay:.15s">research</span>
+      <span class="rise block" style="animation-delay:.25s">becomes</span>
+      <span class="rise block pl-[90px] md:pl-[180px]" style="animation-delay:.35s">software.</span>
+    </div>
+  </div>
+  <div id="hero-photo" class="relative h-[530px] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2">
+    <img class="ph" src="https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop" alt="" aria-hidden="true">
+  </div>
+  <div class="relative z-10 flex items-center justify-center px-4 py-3 md:absolute md:left-[300px] md:top-[455px] md:justify-start md:p-0">
+    <h1 class="rise text-center text-[14px] font-medium leading-[1.15] md:text-right" style="animation-delay:.5s"><span class="block">Programs built from research.</span><span class="block">Delivered on your phone.</span><span class="block">Guided by your care team.</span></h1>
+    <span class="ml-1.5 hero-rule hidden h-px w-[590px] bg-black md:block"></span><span class="hidden size-1.5 rounded-full bg-black md:block"></span>
+  </div>
+</section>
+
+<div id="intro" class="border-b border-black/30 px-4 py-12 md:px-5">
+  <div class="reveal"><p class="text-[32px] font-medium leading-[1.1] md:text-[62px] md:leading-[1.02]">Lumenroot builds prescription-grade software that helps people follow their care plans <span class="dotted" title="Care that continues outside the clinic">between visits</span>. Working where behavioural science meets product design, we pair clinical rigour with the craft of great apps to open a new channel for everyday care.</p></div>
+  <a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none mt-8"><span>Read more about us</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+</div>
+
+<section id="programs" class="flex flex-col gap-6 px-4 py-12 md:flex-row md:px-5">
+  <div class="reveal flex h-[420px] items-center justify-center overflow-hidden rounded-[40px] bg-mist md:h-[688px] md:flex-1">
+    <div class="origin-center scale-[0.66] md:scale-100"><div class="phone relative h-[560px] w-[272px] shrink-0 rounded-[44px] border-[7px] border-[#1a1a1a] bg-white p-[6px] shadow-none" role="img" aria-label="Program screen on a phone">
+  <div class="absolute left-1/2 top-[8px] h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-[#1a1a1a]"></div>
+  <div class="flex h-full flex-col overflow-hidden rounded-[34px] bg-white px-4 pt-3">
+    <p class="text-[10px] font-medium leading-none">9:41</p>
+    <p class="mt-6 text-[17px] font-medium leading-none">What's next</p>
+    <p class="mt-1.5 text-[10px] leading-none text-black/50">This week</p>
+    <div class="mt-3 grid grid-cols-2 gap-2">
+      <div class="rounded-xl border border-black/10 p-2"><img class="h-[62px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1496326401264-e18327e7d724?w=300&h=200&q=80&auto=format&fit=crop" alt=""><p class="mt-2 text-[11px] font-medium leading-tight">Guided Lesson</p><p class="mt-2 flex items-center gap-1 text-[9px] text-black/60"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg><span>~6 min</span></p></div>
+      <div class="rounded-xl border border-black/10 p-2"><img class="h-[62px] w-full rounded-lg object-cover" src="https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?w=300&h=200&q=80&auto=format&fit=crop" alt=""><p class="mt-2 text-[11px] font-medium leading-tight">Focus Drill</p><p class="mt-2 flex items-center gap-1 text-[9px] text-black/60"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg><span>~15 min</span></p></div>
+    </div>
+    <div class="mt-3 divide-y divide-black/10 text-[11px]">
+      <div class="flex justify-between py-2.5"><span class="font-medium">Suggested</span><span class="text-black/70">1 activity a day</span></div>
+      <div class="flex justify-between py-2.5"><span class="font-medium">Rhythm</span><span class="text-black/70">5 sessions a week</span></div>
+      <div class="flex justify-between py-2.5"><span class="font-medium">Length</span><span class="text-black/70">8 weeks</span></div>
+      <div class="py-2.5"><p class="font-medium">Notes</p><p class="mt-1.5 text-[10px] leading-snug text-black/70">Each week mixes short lessons with hands-on drills.</p></div>
+    </div>
+    <div class="mt-auto grid grid-cols-4 border-t border-black/10 pb-4 pt-2 text-center text-[9px] text-black/60">
+      <span class="flex flex-col items-center gap-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></span>
+      <span class="flex flex-col items-center gap-0.5 text-[#3b6fe0]"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>My Plan</span></span>
+      <span class="flex flex-col items-center gap-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>Learn</span></span>
+      <span class="flex flex-col items-center gap-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M12 11v4"/><path d="M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M18 6v14"/><path d="M6 6v14"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Toolkit</span></span>
+    </div>
+  </div>
+</div></div>
+  </div>
+  <div class="flex flex-col justify-between gap-8 md:flex-1 md:pb-10">
+    <h2 class="reveal text-[32px] font-medium leading-[1.05] md:text-[48px]">Digital programs, built for real routines.</h2>
+    <div class="reveal">
+      <p class="lead max-w-[640px] text-[20px] leading-[1.2] md:text-[24px]">We design, study and bring to market software programs that clinicians can prescribe for people whose needs are still underserved.</p>
+      <a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none mt-6"><span>See the programs on our platform</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="companion" class="relative flex min-h-[745px] items-end overflow-hidden rounded-[20px] bg-mint md:block md:h-[790px] md:min-h-0">
+  <div class="slide-l absolute inset-0">
+    <img class="ph photo-drift" src="https://images.unsplash.com/photo-1542123216-43b94383ca6a?w=2000&h=1100&q=80&auto=format&fit=crop" alt="" aria-hidden="true" style="object-position:22% center">
+    <button type="button" id="drift-toggle" aria-label="Pause animation" class="absolute left-6 top-6 z-10 grid size-10 place-items-center rounded-full border border-black bg-white transition-colors duration-300 hover:bg-mist md:top-auto md:bottom-6"><span class="ico-pause"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="ico-play hidden"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></span></button>
+  </div>
+  <div class="relative z-10 w-full p-4 md:absolute md:inset-y-12 md:right-5 md:w-[690px] md:p-0">
+    <div class="reveal flex h-full flex-col rounded-[20px] bg-white p-6 md:p-10">
+      <span class="self-start"><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Companion</span></span>
+      <h2 class="mt-8 text-[32px] font-medium leading-[1.05] md:mt-10 md:text-[62px] md:leading-[1.02]">Care plans just gained a software layer: Companion Programs.</h2>
+      <div class="mt-8 md:mt-auto">
+        <p class="lead text-[20px] leading-[1.2] md:text-[24px]">Companion programs pair an app with an existing prescription, adding structure, reminders and coaching around the medicine a person already takes.</p>
+        <a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none mt-6"><span>Discover Companion</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="platform" class="flex flex-col gap-8 border-b border-black/30 px-4 pb-12 pt-12 md:flex-row md:gap-5 md:px-5">
+  <div class="flex flex-col justify-between gap-8 md:w-[453px] md:shrink-0 md:py-10">
+    <h2 class="reveal text-[32px] font-medium leading-[1.05] md:text-[48px]">One shared platform. Many ways to support care.</h2>
+    <div class="reveal">
+      <p class="lead text-[20px] leading-[1.2] md:text-[24px]">Our modular platform approaches a condition from several directions at once, combining established behavioural methods with our own engagement engine to deliver programs designed around daily life.</p>
+      <a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none mt-6"><span>Learn more about our platform</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+  </div>
+  <div class="relative h-[490px] w-full overflow-hidden rounded-[20px] bg-sky md:h-[700px] md:max-w-[927px]">
+    <div class="slide-r absolute inset-0"><img class="ph" src="https://images.unsplash.com/photo-1666886573421-d19e546cfc4e?w=1600&h=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true"></div>
+  </div>
+</div>
+
+<section id="latest" class="overflow-hidden border-b border-black/30 py-12">
+  <div class="mb-6 flex items-center gap-6 px-4 md:px-5">
+    <h2 class="flex-1 text-[18px] font-medium leading-[1.2] md:text-[24px]">Latest at Lumenroot</h2>
+    <div class="flex items-center gap-5"><a href="#" class="text-[18px] leading-[1.2] md:text-[24px]">View all</a><span class="hidden h-6 w-px bg-black/30 md:block"></span><div class="hidden gap-2.5 md:flex"><button type="button" aria-label="Previous" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-prev"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-next"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+  </div>
+  <div class="track flex snap-x gap-5 overflow-x-auto scroll-smooth scroll-px-4 px-4 md:scroll-px-5 md:px-5"><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.00s"><img class="card-photo" src="https://images.unsplash.com/photo-1607874963930-2edecc67a25a?w=1000&h=700&q=80&auto=format&fit=crop" alt=""><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">06.12.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Research</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Companion</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Why the prescriptions of tomorrow may ship with an app</h3></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.08s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">05.28.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Design</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Sleep</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Digital Programs</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">The same design patterns that keep us scrolling can be turned toward healthier daily habits</h3></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><img class="card-photo" src="https://images.unsplash.com/photo-1631980839320-77eed020776c?w=1000&h=700&q=80&auto=format&fit=crop" alt=""><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">05.02.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Companion</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Platform</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Software layers for medicine: what a companion program adds</h3><div class="mt-auto flex items-center gap-2 pt-6"><img src="https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Mara Ellison" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Mara Ellison</p><p class="text-[14px] leading-[1.15]">Founder &amp; CEO</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">04.18.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Policy</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Smarter medicines are coming. Here is how software fits in.</h3><div class="mt-auto flex items-center gap-2 pt-6"><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Theo Brandt" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Theo Brandt</p><p class="text-[14px] leading-[1.15]">Chief Science Officer</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">03.30.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Policy</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Companion</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Could new guidance unlock software-paired therapies?</h3><div class="mt-auto flex items-center gap-2 pt-6"><img src="https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Lena Voss" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Lena Voss</p><p class="text-[14px] leading-[1.15]">Head of Clinical Design</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><img class="card-photo" src="https://images.unsplash.com/photo-1758691737543-09a1b2b715fa?w=1000&h=700&q=80&auto=format&fit=crop" alt=""><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">03.11.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Regulation</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Reading the new draft guidance on software labelling</h3><div class="mt-auto flex items-center gap-2 pt-6"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Theo Brandt" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Theo Brandt</p><p class="text-[14px] leading-[1.15]">Chief Science Officer</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">02.20.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Industry</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">The real economics of prescribed digital programs</h3><div class="mt-auto flex items-center gap-2 pt-6"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Mara Ellison" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Mara Ellison</p><p class="text-[14px] leading-[1.15]">Founder &amp; CEO</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">01.29.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">News</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Lumenroot opens its second research studio in Lisbon</h3></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><img class="card-photo" src="https://images.unsplash.com/photo-1581093577421-f561a654a353?w=1000&h=700&q=80&auto=format&fit=crop" alt=""><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">01.08.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">AI</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Platform</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">How we use machine learning to personalise program pacing</h3><div class="mt-auto flex items-center gap-2 pt-6"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Lena Voss" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Lena Voss</p><p class="text-[14px] leading-[1.15]">Head of Clinical Design</p></div></div></a><a href="#" class="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">12.15.2025</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Culture</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Ten years of building software that sits beside medicine</h3><div class="mt-auto flex items-center gap-2 pt-6"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop" alt="Portrait of Mara Ellison" class="size-12 rounded-full object-cover" width="48" height="48"><div><p class="text-[14px] leading-[1.15]">By Mara Ellison</p><p class="text-[14px] leading-[1.15]">Founder &amp; CEO</p></div></div></a></div>
+</section>
+
+<section id="publications" class="overflow-hidden border-b border-black/30 py-12">
+  <div class="mb-6 flex items-center gap-6 px-4 md:px-5">
+    <h2 class="flex-1 text-[18px] font-medium leading-[1.2] md:text-[24px]">Recent publications</h2>
+    <div class="flex items-center gap-5"><a href="#" class="text-[18px] leading-[1.2] md:text-[24px]">View all</a><span class="hidden h-6 w-px bg-black/30 md:block"></span><div class="hidden gap-2.5 md:flex"><button type="button" aria-label="Previous" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-prev"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-next"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+  </div>
+  <div class="track flex snap-x gap-5 overflow-x-auto scroll-smooth scroll-px-4 px-4 md:scroll-px-5 md:px-5"><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.00s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">09.22.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Insomnia</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Digital Programs</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-210</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">A smartphone-delivered program for sleep routines in adults: a randomized feasibility study</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Okafor et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.08s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">09.03.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-204</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Steady</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Peer-reviewed</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Design and engagement analysis of a companion app used alongside standard care for low mood</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Lindqvist et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">07.16.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-188</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Headache</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Pooled usability findings from two trials of a digital diary for headache tracking</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Haddad et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">06.02.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Patient voice</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">What people want from prescribed apps: interviews with forty program users</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Moreau et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">04.21.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-204</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Engagement, retention and safety reporting in a twelve-week digital program</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Tanaka et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">03.09.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Oncology</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Feasibility of a digital support program during cancer care: a pilot protocol</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Brennan et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">01.27.2026</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-156</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">A randomized pilot of game-based attention exercises delivered on tablets</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Silva et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">12.10.2025</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-204</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">A digital companion as an add-on to usual care: trial design and rationale</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Novak et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">10.18.2025</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-188</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">First-in-class software for headache diaries: methods for a real-world study</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Adeyemi et al.</p></div></a><a href="#" class="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]" style="transition-delay:0.16s"><div class="flex flex-wrap items-center gap-x-2 gap-y-2"><span class="text-[14px] leading-[1.15]">08.05.2025</span><span class="mx-2 h-4 w-px bg-black"></span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">Method</span></div><h3 class="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">Building and maintaining a digital working alliance between users and an app</h3><div class="mt-auto flex items-center gap-2 pt-6"><span class="grid size-12 place-items-center rounded-full border border-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-8"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg></span><p class="text-[14px] leading-[1.15]">By Kowalski et al.</p></div></a></div>
+</section>
+
+<section id="collaborators" class="overflow-hidden py-12">
+  <div class="px-4 md:px-5">
+    <p class="mb-6 text-[18px] leading-[1.2] md:hidden">Collaborators</p>
+    <h2 class="reveal text-[32px] font-medium leading-[1.05] md:text-[62px] md:leading-[1.02]">By teaming up with partners who bring complementary strengths, we are opening a new chapter for everyday care.</h2>
+    <div class="mt-6 hidden justify-end md:flex"><div class="flex gap-2.5 pr-5"><button type="button" aria-label="Previous" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-prev"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" aria-label="Next" class="grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black track-next"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+  </div>
+  <div class="track mt-6 flex snap-x gap-4 overflow-x-auto scroll-smooth scroll-px-4 px-4 md:mt-4 md:scroll-px-5 md:px-5"><div class="slide-x relative flex h-[220px] w-[300px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl bg-mist md:h-[328px] md:w-[calc((100%-48px)/3)]" style="transition-delay:0.0s"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 90%22%3E%3Cpath d=%22M22 14c14-6 32 0 34 15 2 13-9 21-19 24-5 1-7 5-6 10 1 6-7 9-11 4C10 55 4 46 4 35 4 25 11 18 22 14z%22 fill=%22%23000%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%226%22 fill=%22%23000%22/%3E%3Ctext x=%2272%22 y=%2264%22 font-family=%22Helvetica, Arial, sans-serif%22 font-size=%2240%22 font-weight=%22300%22 fill=%22%23000%22%3EAveroth%3C/text%3E%3C/svg%3E" alt="Averoth logo" class="h-[70px] w-auto md:h-[90px]" width="260" height="90"><p class="absolute bottom-8 flex items-center gap-2 text-[14px] leading-[1.15] md:bottom-10"><span>Partnering on:</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-204</span></p></div><div class="slide-x relative flex h-[220px] w-[300px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl bg-mist md:h-[328px] md:w-[calc((100%-48px)/3)]" style="transition-delay:0.1s"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 90%22%3E%3Ccircle cx=%2240%22 cy=%2245%22 r=%2231%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Cg stroke=%22%23000%22 stroke-width=%223%22%3E%3Cpath d=%22M26 68V44M33 72V36M40 74V24M47 72V36M54 68V44%22/%3E%3C/g%3E%3Ctext x=%2286%22 y=%2240%22 font-family=%22Georgia, serif%22 font-size=%2227%22 fill=%22%23000%22%3EBrightmoor%3C/text%3E%3Ctext x=%2286%22 y=%2272%22 font-family=%22Georgia, serif%22 font-size=%2227%22 fill=%22%23000%22%3EPharma%3C/text%3E%3C/svg%3E" alt="Brightmoor Pharma logo" class="h-[70px] w-auto md:h-[90px]" width="260" height="90"><p class="absolute bottom-8 flex items-center gap-2 text-[14px] leading-[1.15] md:bottom-10"><span>Partnering on:</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-188</span></p></div><div class="slide-x relative flex h-[220px] w-[300px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl bg-mist md:h-[328px] md:w-[calc((100%-48px)/3)]" style="transition-delay:0.2s"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 90%22%3E%3Ctext x=%22130%22 y=%2252%22 text-anchor=%22middle%22 font-family=%22Georgia, serif%22 font-style=%22italic%22 font-size=%2238%22 fill=%22%23000%22%3ECalder %26amp; Wynn%3C/text%3E%3Cpath d=%22M60 68h140%22 stroke=%22%23000%22 stroke-width=%222%22/%3E%3Ctext x=%22130%22 y=%2284%22 text-anchor=%22middle%22 font-family=%22Helvetica, Arial, sans-serif%22 font-size=%2211%22 letter-spacing=%224%22 fill=%22%23000%22%3ELIFE SCIENCES%3C/text%3E%3C/svg%3E" alt="Calder &amp; Wynn logo" class="h-[70px] w-auto md:h-[90px]" width="260" height="90"><p class="absolute bottom-8 flex items-center gap-2 text-[14px] leading-[1.15] md:bottom-10"><span>Partnering on:</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-210</span></p></div><div class="slide-x relative flex h-[220px] w-[300px] shrink-0 snap-start flex-col items-center justify-center rounded-2xl bg-mist md:h-[328px] md:w-[calc((100%-48px)/3)]" style="transition-delay:0.3s"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 90%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M6 34c8-8 16-8 24 0s16 8 24 0%22/%3E%3Cpath d=%22M6 48c8-8 16-8 24 0s16 8 24 0%22/%3E%3Cpath d=%22M6 62c8-8 16-8 24 0s16 8 24 0%22/%3E%3C/g%3E%3Ctext x=%2268%22 y=%2258%22 font-family=%22Helvetica, Arial, sans-serif%22 font-size=%2230%22 font-weight=%22700%22 fill=%22%23000%22%3ENorvale%3C/text%3E%3Ctext x=%22190%22 y=%2258%22 font-family=%22Helvetica, Arial, sans-serif%22 font-size=%2230%22 font-weight=%22300%22 fill=%22%23000%22%3EHealth%3C/text%3E%3C/svg%3E" alt="Norvale Health logo" class="h-[70px] w-auto md:h-[90px]" width="260" height="90"><p class="absolute bottom-8 flex items-center gap-2 text-[14px] leading-[1.15] md:bottom-10"><span>Partnering on:</span><span class="rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]">LR-156</span></p></div></div>
+</section>
+
+<div id="contact" class="grid border-y border-black/30 md:grid-cols-2">
+  <div class="overflow-hidden"><div class="slide-panel h-full bg-sky p-4 pb-10 md:p-6">
+    <p class="text-[18px] leading-[1.2] md:text-[24px]">Contact</p>
+    <p class="lead mt-10 text-[32px] font-medium leading-[1.05] md:mt-12 md:text-[48px] md:leading-[1.04]">Join us as we raise the standard of everyday care with software people can rely on.</p>
+    <a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none mt-10"><span>Join us</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+  </div></div>
+  <div class="p-4 pb-10 md:p-5 md:pb-8">
+    <p class="mt-2 text-[18px] leading-[1.2] md:mt-3 md:text-[24px]">Q&amp;A</p>
+    <div class="mt-8 border-t border-black/30 md:mt-10"><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>What is a prescription digital program?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">Software that a clinician can recommend or prescribe as part of a care plan, used by the person on their own phone.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>What does the Companion offering include?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">An app paired with an existing medicine that adds structure, reminders and coaching around it.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>How is a companion program different from a wellness app?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">It is built and studied with clinical teams and sits inside a care plan rather than replacing one.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>What is software labelling guidance?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">Draft rules describing how software that accompanies a medicine can be described on its label.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>How can pharma partners work with Lumenroot?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">We co-design programs around a partner&#x27;s medicine, from early research through launch.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>What do clinicians see in the platform?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">A summary of program activity that the person has chosen to share.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>How is personal data handled?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">Data is encrypted, kept to the minimum needed and never sold. People can export or delete it at any time.</p></div></div></div><div class="faq border-b border-black/30"><button type="button" aria-expanded="false" class="faq-q flex w-full text-charcoal items-center justify-between gap-6 px-4 py-6 text-left text-[16px] leading-[1.25] md:text-[18px]"><span>Who owns the software IP in a partnership?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chev shrink-0 transition-transform duration-300" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a grid transition-[grid-template-rows] duration-300"><div class="overflow-hidden"><p class="px-4 pb-6 text-[16px] leading-[1.35] text-black/60">Each agreement sets this out; typically we keep the platform and co-own program-specific work.</p></div></div></div></div>
+    <div class="mt-14 flex justify-end"><a href="#" class="cta-fill inline-flex h-[43px] items-center gap-2 rounded-md border border-charcoal px-[11px] text-[16px] font-medium leading-none "><span>Browse the glossary</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+  </div>
+</div>
+
+<section id="newsletter" class="mx-4 my-12 grid items-center gap-8 rounded-2xl bg-mint px-4 py-8 md:mx-5 md:grid-cols-2 md:gap-x-[176px] md:px-[118px] md:py-[50px]">
+  <h2 class="text-[32px] font-medium leading-[1.05] md:text-[48px]"><span class="block">Stay in the loop</span><span class="block">with news and updates</span></h2>
+  <form class="w-full" onsubmit="event.preventDefault()">
+    <label class="flex items-center gap-4 border-b-2 border-black pb-4">
+      <input type="email" required placeholder="Enter your email address" class="min-w-0 flex-1 bg-transparent text-[18px] font-medium leading-[1.2] text-black placeholder:text-black focus:outline-none md:text-[24px]">
+      <button type="submit" aria-label="Subscribe" class="shrink-0 transition-transform duration-300 hover:translate-x-1"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+    </label>
+    <p class="mt-4 text-[12px] leading-[1.3] text-black/45"><span class="block">By subscribing you agree to receive email updates from Lumenroot.</span><span>For more information, see our privacy policy</span> <a href="#" class="underline">here.</a></p>
+  </form>
+</section>
+</main>
+
+<footer class="border-t border-black/30 px-4 pb-8 pt-10 text-charcoal md:px-5">
+  <div class="flex flex-col gap-8 md:flex-row md:gap-5">
+    <ul class="grid grid-cols-2 gap-y-1 text-[16px] leading-[1.5] md:flex md:flex-1 md:flex-wrap"><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">About us</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Companion</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Insights</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Press</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Publications</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Platform</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Our programs</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Contact</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Terms of use</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Team</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Research</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Glossary</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Privacy policy</a></li><li class="md:w-1/4"><a href="#" class="transition-opacity duration-300 hover:opacity-60">Careers</a></li></ul>
+    <div class="text-[16px] leading-[1.5] md:w-[274px]"><p class="mb-6">Contact us:</p><a href="#" class="block underline">hello@lumenroot.example</a><a href="#" class="block underline">partners@lumenroot.example</a><a href="#" class="block underline">press@lumenroot.example</a><a href="#" class="block underline">investors@lumenroot.example</a></div>
+    <div class="flex items-center justify-between gap-3 md:block md:w-[133px]"><p class="text-[16px] leading-[1.5]">Follow our news</p><div class="flex gap-2.5 md:mt-1"><a href="#" aria-label="LinkedIn" class="text-black transition-opacity duration-300 hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="#" aria-label="Instagram" class="text-black transition-opacity duration-300 hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="#" aria-label="Facebook" class="text-black transition-opacity duration-300 hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a><a href="#" aria-label="X" class="text-black transition-opacity duration-300 hover:opacity-60"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a></div></div>
+  </div>
+  <div class="mt-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <a href="#" aria-label="Lumenroot home" class="flex items-center gap-3 text-black"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true" class="size-[72px] md:size-[90px]"><circle cx="24" cy="24" r="22.75" stroke-width="2.5"/><path d="M16 12v17.5a5.5 5.5 0 0 0 5.5 5.5H33" stroke-width="2.5" stroke-linecap="round"/><path d="M24.5 12v11.5c0 4 2.6 6.5 6.5 6.5" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14.5" r="2.4" fill="currentColor" stroke="none"/></svg><span class="text-[30px] font-medium leading-[0.95] md:text-[36px]"><span class="block">Lumenroot</span><span class="block">Therapeutics</span></span></a>
+    <p class="max-w-[420px] text-[12px] leading-[1.3] text-black/45 md:text-right">© 2026 Lumenroot Therapeutics, Inc. Fictional company; programs shown are illustrative and not medical advice.</p>
+  </div>
+</footer>
+
+<aside id="news-widget" class="fixed bottom-4 right-4 z-40 hidden w-[303px] md:block">
+  <button type="button" id="news-close" aria-label="Close news" class="ml-auto mb-2 grid size-10 place-items-center rounded-full bg-white shadow-[0_4px_10px_rgba(0,0,0,0.08)] transition-colors duration-300 hover:bg-mist"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="rounded-lg bg-white p-4 shadow-[0_4px_10px_rgba(0,0,0,0.08)]">
+    <a href="#" class="news-slide block min-h-[64px] rounded-lg bg-white text-[12px] leading-[1.3]"><p>News | 10.02.2026</p><p class="mt-1"><span>Lumenroot opens enrolment for its LR-210 sleep routine study</span> <span class="text-black/35">Read more</span></p></a><a href="#" class="news-slide block min-h-[64px] rounded-lg bg-white text-[12px] leading-[1.3] hidden"><p>News | 08.19.2026</p><p class="mt-1"><span>Lumenroot and Brightmoor Pharma announce a multi-year research partnership</span> <span class="text-black/35">Read more</span></p></a><a href="#" class="news-slide block min-h-[64px] rounded-lg bg-white text-[12px] leading-[1.3] hidden"><p>News | 06.30.2026</p><p class="mt-1"><span>Lumenroot joins a public working group on software labelling</span> <span class="text-black/35">Read more</span></p></a>
+    <div class="mt-4 flex justify-center gap-3"><button type="button" aria-label="Show news 1" class="news-dot size-2.5 rounded-full border border-black bg-black"></button><button type="button" aria-label="Show news 2" class="news-dot size-2.5 rounded-full border border-black"></button><button type="button" aria-label="Show news 3" class="news-dot size-2.5 rounded-full border border-black"></button></div>
+  </div>
+  <a href="#" class="mt-2 flex h-10 items-center justify-center rounded-lg bg-white text-[14px] leading-[1.15] shadow-[0_4px_10px_rgba(0,0,0,0.08)]">View what's new at Lumenroot</a>
+</aside>
+</div>
+
+<script>
+// Companion photo: slow zoom, the round button pauses it
+(function () {
+  const host = document.getElementById("companion"), btn = document.getElementById("drift-toggle");
+  btn.addEventListener("click", () => {
+    const paused = document.body.classList.toggle("photo-paused");
+    btn.querySelector(".ico-pause").classList.toggle("hidden", paused);
+    btn.querySelector(".ico-play").classList.toggle("hidden", !paused);
+    const zh = document.documentElement.lang === "zh-CN";
+    btn.setAttribute("aria-label", paused ? (zh ? "播放动画" : "Play animation") : (zh ? "暂停动画" : "Pause animation"));
+  });
+})();
+// Scroll reveals
+(function () {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".reveal, .slide-l, .slide-r, .slide-panel, .fade-in, .slide-x").forEach((el) => io.observe(el));
+})();
+// Header: transparent at top, white once scrolled, hides on scroll down
+(function () {
+  const h = document.getElementById("site-header"); let last = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    h.classList.toggle("is-solid", y > 10);
+    h.classList.toggle("is-hidden", y > 400 && y > last && !h.classList.contains("menu-open"));
+    last = y;
+  }, { passive: true });
+  const mb = document.getElementById("menu-btn"), mm = document.getElementById("mobile-menu");
+  mb.addEventListener("click", () => {
+    const open = mm.classList.toggle("hidden") === false;
+    h.classList.toggle("menu-open", open); h.classList.toggle("is-solid", open || scrollY > 10);
+    mb.setAttribute("aria-expanded", String(open));
+    const zh = document.documentElement.lang === "zh-CN";
+    mb.setAttribute("aria-label", open ? (zh ? "关闭菜单" : "Close menu") : (zh ? "打开菜单" : "Open menu"));
+  });
+})();
+// Carousels: prev / next scroll one card
+document.querySelectorAll("section").forEach((sec) => {
+  const track = sec.querySelector(".track"); if (!track) return;
+  const step = () => (track.firstElementChild.getBoundingClientRect().width + 20);
+  sec.querySelectorAll(".track-prev").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: -step() })));
+  sec.querySelectorAll(".track-next").forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: step() })));
+});
+// FAQ accordion: one open at a time
+document.querySelectorAll(".faq-q").forEach((q) => q.addEventListener("click", () => {
+  const item = q.parentElement, open = !item.classList.contains("open");
+  document.querySelectorAll(".faq.open").forEach((o) => { o.classList.remove("open"); o.querySelector(".faq-q").setAttribute("aria-expanded", "false"); });
+  if (open) { item.classList.add("open"); q.setAttribute("aria-expanded", "true"); }
+}));
+// News widget: rotates every 5s, dots jump, close hides it
+(function () {
+  const w = document.getElementById("news-widget"), slides = w.querySelectorAll(".news-slide"), dots = w.querySelectorAll(".news-dot"); let i = 0;
+  const show = (n) => { i = n; slides.forEach((s, k) => s.classList.toggle("hidden", k !== n)); dots.forEach((d, k) => d.classList.toggle("bg-black", k === n)); };
+  dots.forEach((d, k) => d.addEventListener("click", () => show(k)));
+  setInterval(() => show((i + 1) % slides.length), 5000);
+  document.getElementById("news-close").addEventListener("click", () => w.remove());
+})();
+</script>
+<script>const I18N = { zh: {
+"Lumenroot · Where research becomes software": "Lumenroot · 让研究变成软件",
+"Lumenroot home": "Lumenroot 首页",
+"Platform": "平台",
+"Programs": "项目",
+"Companion": "伴随项目",
+"Insights": "洞察",
+"About": "关于我们",
+"Partner with us": "与我们合作",
+"What's new?": "最新动态",
+"Language": "语言",
+"Open menu": "打开菜单",
+"Close menu": "关闭菜单",
+"Where": "让",
+"research": "研究",
+"becomes": "变成",
+"software.": "软件。",
+"Programs built from research.": "源自研究的数字项目，",
+"Delivered on your phone.": "装进你的手机，",
+"Guided by your care team.": "由你的医护团队指导。",
+"Lumenroot builds prescription-grade software that helps people follow their care plans": "Lumenroot 打造处方级软件，帮助人们在",
+"between visits": "两次就诊之间",
+". Working where behavioural science meets product design, we pair clinical rigour with the craft of great apps to open a new channel for everyday care.": "也能跟上自己的护理计划。我们站在行为科学与产品设计的交汇处，把临床的严谨和好应用的手艺结合起来，为日常护理开辟一条新通道。",
+"Care that continues outside the clinic": "走出诊室也不中断的照护",
+"Read more about us": "进一步了解我们",
+"Digital programs, built for real routines.": "数字项目，贴合真实的日常。",
+"We design, study and bring to market software programs that clinicians can prescribe for people whose needs are still underserved.": "我们设计、研究并推出可由临床医生开具的软件项目，服务那些需求仍未被满足的人。",
+"See the programs on our platform": "查看平台上的项目",
+"9:41": "9:41",
+"What's next": "接下来",
+"This week": "本周",
+"Guided Lesson": "引导课程",
+"~6 min": "约 6 分钟",
+"Focus Drill": "专注练习",
+"~15 min": "约 15 分钟",
+"Suggested": "建议",
+"1 activity a day": "每天 1 项",
+"Rhythm": "节奏",
+"5 sessions a week": "每周 5 次",
+"Length": "周期",
+"8 weeks": "8 周",
+"Notes": "说明",
+"Each week mixes short lessons with hands-on drills.": "每周穿插简短课程和动手练习。",
+"Home": "首页",
+"My Plan": "我的计划",
+"Learn": "学习",
+"Toolkit": "工具箱",
+"Program screen on a phone": "手机上的项目界面",
+"Care plans just gained a software layer: Companion Programs.": "护理计划多了一层软件：伴随项目。",
+"Companion programs pair an app with an existing prescription, adding structure, reminders and coaching around the medicine a person already takes.": "伴随项目把一款应用和现有处方配在一起，围绕患者正在使用的药物，补上节奏安排、提醒和辅导。",
+"Discover Companion": "了解伴随项目",
+"Pause animation": "暂停动画",
+"Play animation": "播放动画",
+"One shared platform. Many ways to support care.": "一个共享平台，多种方式支持照护。",
+"Our modular platform approaches a condition from several directions at once, combining established behavioural methods with our own engagement engine to deliver programs designed around daily life.": "我们的模块化平台从多个方向同时切入同一种病症，把成熟的行为方法和自研的参与度引擎结合起来，交付围绕日常生活设计的项目。",
+"Learn more about our platform": "进一步了解平台",
+"Latest at Lumenroot": "Lumenroot 最新",
+"View all": "查看全部",
+"Previous": "上一组",
+"Next": "下一组",
+"Research": "研究",
+"Design": "设计",
+"Sleep": "睡眠",
+"Digital Programs": "数字项目",
+"Policy": "政策",
+"Regulation": "监管",
+"Industry": "行业",
+"News": "新闻",
+"AI": "AI",
+"Culture": "文化",
+"Why the prescriptions of tomorrow may ship with an app": "为什么未来的处方可能附带一款应用",
+"The same design patterns that keep us scrolling can be turned toward healthier daily habits": "让我们停不下来的设计手法，也能用来养成更健康的日常习惯",
+"Software layers for medicine: what a companion program adds": "给药物加一层软件：伴随项目带来了什么",
+"Smarter medicines are coming. Here is how software fits in.": "更聪明的药物正在到来，软件会站在哪里",
+"Could new guidance unlock software-paired therapies?": "新指南能否为软件配套疗法打开大门？",
+"Reading the new draft guidance on software labelling": "解读软件标签的新版征求意见稿",
+"The real economics of prescribed digital programs": "处方数字项目背后真实的经济账",
+"Lumenroot opens its second research studio in Lisbon": "Lumenroot 在里斯本开设第二间研究工作室",
+"How we use machine learning to personalise program pacing": "我们如何用机器学习调整每个人的项目节奏",
+"Ten years of building software that sits beside medicine": "十年来，我们一直在做陪在药物身边的软件",
+"By Mara Ellison": "作者 Mara Ellison",
+"By Theo Brandt": "作者 Theo Brandt",
+"By Lena Voss": "作者 Lena Voss",
+"Founder & CEO": "创始人兼 CEO",
+"Chief Science Officer": "首席科学官",
+"Head of Clinical Design": "临床设计负责人",
+"Portrait of Mara Ellison": "Mara Ellison 的头像",
+"Portrait of Theo Brandt": "Theo Brandt 的头像",
+"Portrait of Lena Voss": "Lena Voss 的头像",
+"Recent publications": "近期论文",
+"Insomnia": "失眠",
+"Steady": "Steady",
+"Peer-reviewed": "同行评审",
+"Headache": "头痛",
+"Patient voice": "患者心声",
+"Oncology": "肿瘤",
+"Method": "方法",
+"A smartphone-delivered program for sleep routines in adults: a randomized feasibility study": "通过智能手机提供的成人睡眠作息项目：一项随机可行性研究",
+"Design and engagement analysis of a companion app used alongside standard care for low mood": "与常规护理配合使用的情绪低落伴随应用：设计与参与度分析",
+"Pooled usability findings from two trials of a digital diary for headache tracking": "头痛记录数字日记两项试验的可用性汇总结果",
+"What people want from prescribed apps: interviews with forty program users": "人们希望处方应用是什么样：对四十位项目用户的访谈",
+"Engagement, retention and safety reporting in a twelve-week digital program": "十二周数字项目中的参与度、留存与安全报告",
+"Feasibility of a digital support program during cancer care: a pilot protocol": "癌症治疗期间数字支持项目的可行性：一项先导研究方案",
+"A randomized pilot of game-based attention exercises delivered on tablets": "平板电脑上的游戏化注意力练习：一项随机先导试验",
+"A digital companion as an add-on to usual care: trial design and rationale": "作为常规护理补充的数字伴随工具：试验设计与依据",
+"First-in-class software for headache diaries: methods for a real-world study": "首创的头痛日记软件：一项真实世界研究的方法",
+"Building and maintaining a digital working alliance between users and an app": "在用户与应用之间建立并维持数字工作联盟",
+"By Okafor et al.": "Okafor 等",
+"By Lindqvist et al.": "Lindqvist 等",
+"By Haddad et al.": "Haddad 等",
+"By Moreau et al.": "Moreau 等",
+"By Tanaka et al.": "Tanaka 等",
+"By Brennan et al.": "Brennan 等",
+"By Silva et al.": "Silva 等",
+"By Novak et al.": "Novak 等",
+"By Adeyemi et al.": "Adeyemi 等",
+"By Kowalski et al.": "Kowalski 等",
+"Collaborators": "合作伙伴",
+"By teaming up with partners who bring complementary strengths, we are opening a new chapter for everyday care.": "我们与各有所长的伙伴携手，为日常照护翻开新的一章。",
+"Partnering on:": "合作项目：",
+"Averoth logo": "Averoth 标志",
+"Brightmoor Pharma logo": "Brightmoor Pharma 标志",
+"Calder & Wynn logo": "Calder & Wynn 标志",
+"Norvale Health logo": "Norvale Health 标志",
+"Contact": "联系我们",
+"Join us as we raise the standard of everyday care with software people can rely on.": "加入我们，用值得信赖的软件抬高日常照护的标准。",
+"Join us": "加入我们",
+"Q&A": "问答",
+"Browse the glossary": "查看术语表",
+"Stay in the loop": "随时掌握",
+"with news and updates": "新闻与动态",
+"Enter your email address": "输入你的邮箱地址",
+"Subscribe": "订阅",
+"By subscribing you agree to receive email updates from Lumenroot.": "订阅即表示你同意接收 Lumenroot 的邮件动态。",
+"For more information, see our privacy policy": "详情请见我们的隐私政策",
+"here.": "点此查看。",
+"About us": "关于我们",
+"Publications": "论文",
+"Terms of use": "使用条款",
+"Privacy policy": "隐私政策",
+"Team": "团队",
+"Our programs": "我们的项目",
+"Press": "媒体",
+"Glossary": "术语表",
+"Careers": "加入团队",
+"Contact us:": "联系方式：",
+"Follow our news": "关注我们",
+"LinkedIn": "LinkedIn",
+"Instagram": "Instagram",
+"Facebook": "Facebook",
+"X": "X",
+"Therapeutics": "Therapeutics",
+"© 2026 Lumenroot Therapeutics, Inc. Fictional company; programs shown are illustrative and not medical advice.": "© 2026 Lumenroot Therapeutics, Inc. 虚构公司；页面中的项目仅作示意，不构成医疗建议。",
+"Close news": "关闭新闻",
+"Read more": "阅读全文",
+"View what's new at Lumenroot": "查看 Lumenroot 最新动态",
+"Lumenroot opens enrolment for its LR-210 sleep routine study": "Lumenroot 开放 LR-210 睡眠作息研究的报名",
+"Lumenroot and Brightmoor Pharma announce a multi-year research partnership": "Lumenroot 与 Brightmoor Pharma 宣布多年研究合作",
+"Lumenroot joins a public working group on software labelling": "Lumenroot 加入软件标签公共工作组",
+"News | 10.02.2026": "新闻 | 10.02.2026",
+"News | 08.19.2026": "新闻 | 08.19.2026",
+"News | 06.30.2026": "新闻 | 06.30.2026",
+"Show news 1": "显示第 1 条新闻",
+"Show news 2": "显示第 2 条新闻",
+"Show news 3": "显示第 3 条新闻",
+"What is a prescription digital program?": "什么是处方数字项目？",
+"Software that a clinician can recommend or prescribe as part of a care plan, used by the person on their own phone.": "由临床医生推荐或开具、纳入护理计划的软件，患者在自己的手机上使用。",
+"What does the Companion offering include?": "伴随项目包含哪些内容？",
+"An app paired with an existing medicine that adds structure, reminders and coaching around it.": "一款与现有药物配套的应用，围绕用药补上节奏安排、提醒和辅导。",
+"How is a companion program different from a wellness app?": "伴随项目和健康类应用有什么不同？",
+"It is built and studied with clinical teams and sits inside a care plan rather than replacing one.": "它与临床团队一起打造和研究，是护理计划的一部分，而不是替代它。",
+"What is software labelling guidance?": "什么是软件标签指南？",
+"Draft rules describing how software that accompanies a medicine can be described on its label.": "一份征求意见稿，规定随药物提供的软件可以怎样写进药品标签。",
+"How can pharma partners work with Lumenroot?": "药企伙伴可以怎样与 Lumenroot 合作？",
+"We co-design programs around a partner's medicine, from early research through launch.": "我们围绕伙伴的药物共同设计项目，从早期研究一直到上市。",
+"What do clinicians see in the platform?": "临床医生在平台上能看到什么？",
+"A summary of program activity that the person has chosen to share.": "患者自愿分享的项目使用概况。",
+"How is personal data handled?": "个人数据如何处理？",
+"Data is encrypted, kept to the minimum needed and never sold. People can export or delete it at any time.": "数据全程加密，只保留必要部分，绝不出售；用户随时可以导出或删除。",
+"Who owns the software IP in a partnership?": "合作中软件知识产权归谁？",
+"Each agreement sets this out; typically we keep the platform and co-own program-specific work.": "每份协议都会写明；通常平台归我们，针对具体项目的成果双方共有。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

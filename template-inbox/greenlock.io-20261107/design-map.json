@@ -1,0 +1,64 @@
+{
+  "source": { "url": "see README 来源", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Plumbline · Lilac Fan Wealth Oversight Site",
+    "scope": "site",
+    "category": "金融科技",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ffffff", "ink": "#0f3026", "mist": "#e9e8e9", "paper": "#f4f5f3",
+      "faint": "#bebebe", "dim": "#909294", "ghost": "#eceef0",
+      "lilac": "#c9bdfd", "lilacDeep": "#b4a6fb", "lilacPale": "#d9d2ff", "pine": "#1e4a45"
+    },
+    "fonts": {
+      "serif": { "original": "Reckless Neue (licensed transitional serif)", "replacement": "Newsreader 500 (Google Fonts)" },
+      "sans": { "original": "Manrope", "replacement": "Manrope 400/500/600 (Google Fonts, same family)" },
+      "zh": { "heading": "Noto Serif SC 500", "body": "Noto Sans SC 400/600", "reason": "衬线编辑感标题 + 无衬线正文 → 表格第一行;中文 display 行高 1.3、keep-all" }
+    },
+    "type": {
+      "display": { "size": "max(36px,3.785vw) = 54.5px @1440; 10.2vw = 39.8px @390", "weight": "500", "lineHeight": "1.095" },
+      "h3": { "size": "max(20px,1.841vw) = 26.5px", "weight": "600", "lineHeight": "1.278" },
+      "body": { "size": "max(15px,1.432vw) = 20.6px; 4.04vw @390", "weight": "400", "lineHeight": "1.357" },
+      "row": { "size": "26.5px", "weight": "400" },
+      "cta": { "size": "30px", "weight": "500" }
+    },
+    "layout": { "containerMaxWidth": "1940px", "gutter": "24–27px", "nav": "fixed, 53px (46px mobile), transparent, no blur" },
+    "radii": ["9999px (dots, language switch)"],
+    "shadows": "none"
+  },
+  "patterns": [
+    "全站只有两种字:衬线 500 的大标题(一种字号 54.5px)和 Manrope 正文,h3 才用 600",
+    "没有卡片、描边、阴影;所有内容是纯文字直接放在白 / 浅灰 #f4f5f3 底上",
+    "颜色只靠淡紫 + 深松绿出现在插画里,文字始终深绿 #0f3026",
+    "区块背景白 / 浅灰交替,首屏单独用 #e9e8e9",
+    "未激活状态用浅灰文字(#bebebe 服务列表、#909294 下一页卡片、#eceef0 第二句标题)表达,滚动或悬停才变深绿",
+    "CTA 是大号文字链接 + 折角箭头,不是按钮",
+    "插画全是平涂 + 轻微模糊的几何体(扇叶、二十面体、小立方体)"
+  ],
+  "principles": [
+    { "trigger": "首屏需要视觉主角", "decision": "用大幅扇形几何代替照片", "reason": "金融监督主题,照片容易廉价", "evidence": "首屏 100% 宽插画 + 左侧纯文字", "restraint": false },
+    { "trigger": "服务列表六项", "decision": "默认全部浅灰,只高亮当前一行", "reason": "让视线按滚动逐行走", "evidence": "原站列表文字 #bebebe", "restraint": false },
+    { "trigger": "需要强调信任", "decision": "不做阴影、不做卡片、不做填色按钮", "reason": "克制显得独立可靠", "evidence": "shadows 为空,按钮读不到", "restraint": true },
+    { "trigger": "颜色", "decision": "淡紫和深绿只用于插画,不用于文字或背景块", "reason": "保持页面白净、插画成为唯一彩色", "evidence": "背景色只有白/灰", "restraint": true }
+  ],
+  "sections": [
+    { "index": 0, "role": "hero", "height": 900, "bg": "#e9e8e9", "layout": "左文字 + 全幅扇形 SVG(枢轴在右上)", "animation": "扇叶依次展开 1.6s,之后 14s 摆动;文字 rise stagger 0.12" },
+    { "index": 1, "role": "logos", "height": 97, "layout": "左标签 + 右走马灯(两条相同轨道,两端白色渐变遮罩)", "animation": "marquee 40s linear" },
+    { "index": 2, "role": "stats", "height": 623, "bg": "#f4f5f3", "layout": "居中 3 行衬线标题 + 说明 + 3 个月桂叶徽章", "animation": "两组 reveal y35" },
+    { "index": 3, "role": "content", "height": 386, "layout": "左两句标题(第二句 #eceef0)+ 中间二十面体 + 右侧错位标签", "animation": "滚过 45% 视口时两句标题换色、标签组交叉淡入;几何体 9s 浮动" },
+    { "index": 4, "role": "features", "height": 520, "bg": "#f4f5f3", "layout": "两页滑块,每页 2 段文字,下一页 #909294,底部两个圆点", "animation": "卡片 reveal;点圆点平移 0.7s" },
+    { "index": "5-10", "role": "services rows", "height": 147, "layout": "标题 271px / 图标 147px / 描述 701px,文字 #bebebe", "animation": "reveal;滚到视口中心或悬停变 #0f3026、图标转 -8deg" },
+    { "index": 11, "role": "security", "height": 632, "layout": "左锁图标 + 标题(底对齐),右三条 h3 + 正文", "animation": "reveal" },
+    { "index": 12, "role": "footer", "height": 122, "layout": "左版权 + 隐私,右地址 + 联系", "animation": "none" }
+  ],
+  "assets": [
+    { "slot": "hero fan", "kind": "inline-svg", "source": "自绘扇形面片" },
+    { "slot": "strategy solid", "kind": "inline-svg", "source": "自绘二十面体" },
+    { "slot": "service icons", "kind": "inline-svg", "source": "自绘线框几何体 6 个" },
+    { "slot": "security lock", "kind": "inline-svg", "source": "自绘锁" },
+    { "slot": "award laurels", "kind": "inline-svg", "source": "自绘月桂叶" },
+    { "slot": "bank logos", "kind": "text", "source": "虚构文字字标" }
+  ]
+}

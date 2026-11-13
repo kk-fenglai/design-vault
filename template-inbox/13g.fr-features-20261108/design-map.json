@@ -1,0 +1,44 @@
+{
+  "source": { "scope": "section", "sectionIndex": 4, "mobileSectionIndex": 9, "captured": "2026-11-08", "viewport": [1440, 900] },
+  "brand": "Plover",
+  "tokens": {
+    "colors": { "ink": "#131313", "graphite": "#2b2b2b", "rule": "#424242", "fog": "#bababa", "ash": "#898989", "white": "#ffffff", "mint": "#8ddd8d", "citron": "#e0e055", "iris": "#6066ee", "orchid": "#faaafa", "glow": "rgba(81,122,81)", "pageAround": "#131313" },
+    "fonts": {
+      "en": { "original": "Spline Sans Variable (self-hosted)", "replacement": "Spline Sans (Google Fonts) for body, tags and small labels; Instrument Serif (regular + italic) for the headline and capsule labels — a deliberate departure from the source, at the user's request (2026-11-13)", "weights": [300, 400] },
+      "zh": { "heading": "Noto Sans SC 400/300", "body": "Noto Sans SC 300", "reason": "neutral grotesk, agency / B2B tone -> neutral sans row of the font table" }
+    },
+    "type": {
+      "heading": { "size": "44.48px @1440 / 30.5px @390", "weight": "400 + 300 span", "lineHeight": 1, "lines": 2 },
+      "body": { "size": "16px / 14.8px", "weight": 300, "lineHeight": 1.3, "color": "#bababa" },
+      "label": { "size": "13.28px", "weight": 300, "transform": "uppercase", "color": "#bababa" },
+      "tag": { "size": "13.28px", "weight": 300, "color": "#898989", "border": "1px #424242", "radius": "8px", "padding": "8px 26.7px" },
+      "capsuleLabel": { "size": "20px", "weight": 300, "borderTop": "1px #2b2b2b" }
+    },
+    "layout": { "sectionPadding": "89px", "columns": "511px text / 50% capsules, items-center, justify-between", "capsuleRow": "4 x 96px, gap 64px, centered" },
+    "capsule": { "width": "96px", "height": "373px", "radius": "55.52px", "rotate": "18deg", "outline": "3px same color", "shadow": "inset 2px 4px 8px rgba(0,0,0,.5)", "disc": "89.6px #131313, shadow 2px 4px 8px rgba(0,0,0,.5) + inset -1px 2px 6px rgba(255,255,255,.5)" },
+    "radii": ["50%", "55.52px", "8px"]
+  },
+  "patterns": [
+    "Near-black #131313 field with a single dark-green light pool on the left",
+    "One grotesk family in 300 / 400 only; emphasis is weight contrast inside one headline",
+    "Text tags are outline-only (1px #424242, 8px radius) with grey text",
+    "Color appears only in the four capsules; everything else is grey scale",
+    "Depth only from inset shadows on capsules and discs",
+    "Capsules tilted 18deg, labels hang under each capsule's bottom end on a 1px rule"
+  ],
+  "principles": [
+    { "trigger": "sector overview", "decision": "four tilted color capsules instead of cards with copy", "reason": "a graphic object carries the section", "evidence": "4 rotated pills 96x373, 64px gap", "restraint": false },
+    { "trigger": "showing clients", "decision": "click the arrow disc: disc slides away, four client discs rise and the tag list swaps", "reason": "content revealed in place, no modal", "evidence": "arrow translateY(-160) opacity 0; logos translateY(366.4) -> 0", "restraint": false },
+    { "trigger": "tags", "decision": "outline only, no fill, no hover", "reason": "keeps color for the capsules", "evidence": "border 1px #424242, text #898989", "restraint": true },
+    { "trigger": "type", "decision": "no bold; 400 vs 300 inside the headline", "reason": "quiet hierarchy", "evidence": "h2 400 + span 300", "restraint": true }
+  ],
+  "motion": {
+    "scrollReveal": "heading/paragraph/label: opacity 0, translate(33px,33px) rotate(.93deg) scale(1.023) -> none (duration not readable, JS-driven; template uses 0.8s easeOut); tags fade in",
+    "hover": "none on capsules (CSS hover rules empty, 4s hover test unchanged)",
+    "click": "arrow disc up 160px + fade, four client discs rise into the capsule, tag list swaps; reached final state within 400ms"
+  },
+  "sections": [
+    { "role": "features", "layout": "2 columns >= lg, stacked below; capsules 4 in a row >= lg, 2x2 below (brief; original hides the capsules on mobile)", "elements": ["h2 ~41 chars two weights", "paragraph ~270 chars", "uppercase label", "4-5 outline tags", "4 capsules with 5 discs each", "4 labels"], "heights": { "desktop": 634, "mobile": 525 } }
+  ],
+  "assets": []
+}

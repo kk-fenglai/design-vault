@@ -1,0 +1,116 @@
+{
+  "source": {
+    "scope": "section",
+    "sectionIndex": 4,
+    "slug": "cta"
+  },
+  "brand": "Ardent Archive",
+  "tokens": {
+    "colors": {
+      "ink": "#231f20",
+      "paper": "#ffffff",
+      "flame": "#ff5000"
+    },
+    "fonts": {
+      "display": {
+        "original": "DBW (custom high-contrast serif)",
+        "replacement": "DM Serif Display 400",
+        "reason": "custom font; DM Serif Display is the closest Google Fonts Didone-style display serif"
+      },
+      "body": {
+        "original": "Lelo (custom geometric sans)",
+        "replacement": "Figtree 400",
+        "reason": "custom font; geometric sans with double-storey a"
+      },
+      "zh": {
+        "title": "Noto Serif SC 600",
+        "body": "Noto Sans SC 400",
+        "reason": "editorial/gallery serif headings -> serif CJK title; English body is sans -> Noto Sans SC"
+      }
+    },
+    "type": {
+      "eyebrow": "15px/20px 400 uppercase",
+      "display": "90px/0.99 400 (mobile 50px)",
+      "body": "16px/28px 400",
+      "button": "19px 400, pad 24px 42px, h69 (mobile 17px, 16px 30px, h51-53)"
+    },
+    "radii": [
+      "110px pill (mobile 70px)",
+      "50% fill circle"
+    ],
+    "shadows": [],
+    "containerPadding": "30px desktop / 20px mobile, no max-width"
+  },
+  "patterns": [
+    "Only two surface colours inside the dark blocks: near-black #231f20 and white; the single accent is #ff5000 (eyebrow, solid pill, marquee dot)",
+    "Every eyebrow is a 15px uppercase sans label sitting directly above a 90px serif display line",
+    "All buttons are 110px-radius pills with 19px regular text and 24px/42px padding; hover is a white fill sliding in from the top with text turning #231f20 in 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "Images are never rounded, never shadowed and never framed; they sit as bare rectangles on the dark ground",
+    "Display type is regular weight (400) everywhere; there is no bold sans headline",
+    "Scroll reveals are small: opacity 0 -> 1 with a 10px upward shift"
+  ],
+  "principles": [
+    {
+      "trigger": "Gallery needs rhythm",
+      "decision": "uneven image heights with staggered top offsets and 90px gaps",
+      "reason": "reads as an exhibition wall, not a product grid",
+      "evidence": "4 images 278px wide, heights 327/347/358/185, offsets 15/6/0/87",
+      "restraint": false
+    },
+    {
+      "trigger": "Depth on a dark ground",
+      "decision": "no shadows, no borders on images",
+      "reason": "the photographs carry the colour",
+      "evidence": "0 box-shadows in both blocks",
+      "restraint": true
+    },
+    {
+      "trigger": "Accent colour",
+      "decision": "only #ff5000, used in 3 small places",
+      "reason": "keeps the serif and photos dominant",
+      "evidence": "eyebrow text, Discover pill, marquee dot",
+      "restraint": true
+    },
+    {
+      "trigger": "No gradients",
+      "decision": "flat fills only",
+      "reason": "museum-label tone",
+      "evidence": "no gradients inside either block",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "reveal": "opacity 0 -> 1, y 10px -> 0 when in view (original JS driven; duration written as 1s cubic-bezier(0.19,1,0.22,1), estimated)",
+    "buttonHover": "white circular fill slides down from above, text colour -> #231f20, 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "marquee": "continuous left drift of the designer name, ~100px/s (estimated)",
+    "photoParallax": "portrait scaled 1.1 and shifted up to ±56px with scroll",
+    "imageLoad": "images fade/scale in 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s"
+  },
+  "sections": [
+    {
+      "role": "cta",
+      "category": "CTA 横幅",
+      "layout": "two equal columns, 877px tall: left #231f20 info column (eyebrow, 8x drifting 90px serif name marquee with #ff5000 dots, 316px square artwork, outlined 71px pill); right full-height grayscale portrait with scroll parallax",
+      "background": "#231f20",
+      "mobile": "single column: eyebrow, 390x280 portrait, 50px marquee, 296px square, 53px pill",
+      "motion": "marquee linear drift; eyebrow/pill reveal opacity 0/y10; photos fade-scale 1.6s; portrait parallax ±56px at scale 1.1; pill white fill hover"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "portrait",
+      "url": "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&w=1440&h=1754&q=80",
+      "credit": "Marina Nazina / Unsplash (unsplash.com/photos/-O8GiLgK66w)"
+    },
+    {
+      "slot": "portrait-mobile",
+      "url": "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&crop=faces&w=780&h=560&q=80",
+      "credit": "Marina Nazina / Unsplash (unsplash.com/photos/-O8GiLgK66w)"
+    },
+    {
+      "slot": "artwork",
+      "url": "https://images.unsplash.com/photo-1580661485007-c7d629416f73?auto=format&fit=crop&w=632&h=632&q=80",
+      "credit": "Drew Risner / Unsplash (unsplash.com/photos/lO5RV2Y2GxI)"
+    }
+  ]
+}

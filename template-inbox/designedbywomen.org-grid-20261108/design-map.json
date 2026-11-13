@@ -1,0 +1,142 @@
+{
+  "source": {
+    "scope": "section",
+    "sectionIndex": 2,
+    "slug": "grid"
+  },
+  "brand": "Ardent Archive",
+  "tokens": {
+    "colors": {
+      "ink": "#231f20",
+      "paper": "#ffffff",
+      "flame": "#ff5000"
+    },
+    "fonts": {
+      "display": {
+        "original": "DBW (custom high-contrast serif)",
+        "replacement": "DM Serif Display 400",
+        "reason": "custom font; DM Serif Display is the closest Google Fonts Didone-style display serif"
+      },
+      "body": {
+        "original": "Lelo (custom geometric sans)",
+        "replacement": "Figtree 400",
+        "reason": "custom font; geometric sans with double-storey a"
+      },
+      "zh": {
+        "title": "Noto Serif SC 600",
+        "body": "Noto Sans SC 400",
+        "reason": "editorial/gallery serif headings -> serif CJK title; English body is sans -> Noto Sans SC"
+      }
+    },
+    "type": {
+      "eyebrow": "15px/20px 400 uppercase",
+      "display": "90px/0.99 400 (mobile 50px)",
+      "body": "16px/28px 400",
+      "button": "19px 400, pad 24px 42px, h69 (mobile 17px, 16px 30px, h51-53)"
+    },
+    "radii": [
+      "110px pill (mobile 70px)",
+      "50% fill circle"
+    ],
+    "shadows": [],
+    "containerPadding": "30px desktop / 20px mobile, no max-width"
+  },
+  "patterns": [
+    "Only two surface colours inside the dark blocks: near-black #231f20 and white; the single accent is #ff5000 (eyebrow, solid pill, marquee dot)",
+    "Every eyebrow is a 15px uppercase sans label sitting directly above a 90px serif display line",
+    "All buttons are 110px-radius pills with 19px regular text and 24px/42px padding; hover is a white fill sliding in from the top with text turning #231f20 in 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "Images are never rounded, never shadowed and never framed; they sit as bare rectangles on the dark ground",
+    "Display type is regular weight (400) everywhere; there is no bold sans headline",
+    "Scroll reveals are small: opacity 0 -> 1 with a 10px upward shift"
+  ],
+  "principles": [
+    {
+      "trigger": "Gallery needs rhythm",
+      "decision": "uneven image heights with staggered top offsets and 90px gaps",
+      "reason": "reads as an exhibition wall, not a product grid",
+      "evidence": "4 images 278px wide, heights 327/347/358/185, offsets 15/6/0/87",
+      "restraint": false
+    },
+    {
+      "trigger": "Depth on a dark ground",
+      "decision": "no shadows, no borders on images",
+      "reason": "the photographs carry the colour",
+      "evidence": "0 box-shadows in both blocks",
+      "restraint": true
+    },
+    {
+      "trigger": "Accent colour",
+      "decision": "only #ff5000, used in 3 small places",
+      "reason": "keeps the serif and photos dominant",
+      "evidence": "eyebrow text, Discover pill, marquee dot",
+      "restraint": true
+    },
+    {
+      "trigger": "No gradients",
+      "decision": "flat fills only",
+      "reason": "museum-label tone",
+      "evidence": "no gradients inside either block",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "reveal": "opacity 0 -> 1, y 10px -> 0 when in view (original JS driven; duration written as 1s cubic-bezier(0.19,1,0.22,1), estimated)",
+    "buttonHover": "white circular fill slides down from above, text colour -> #231f20, 0.4s cubic-bezier(0.19,1,0.22,1)",
+    "marquee": "continuous left drift of the designer name, ~100px/s (estimated)",
+    "photoParallax": "portrait scaled 1.1 and shifted up to ±56px with scroll",
+    "imageLoad": "images fade/scale in 1.6s cubic-bezier(0.25,0.46,0.45,0.94) 0.2s"
+  },
+  "sections": [
+    {
+      "role": "grid",
+      "category": "产品/作品网格",
+      "layout": "centered header (eyebrow, 90px serif headline, orange pill) over a two-slide horizontal track; each slide = 4 bare images 278px wide (at 1440) with heights 327/347/358/185 and top offsets 15/6/0/87, 90px gaps, a 460px two-line caption bottom-left; thin-line arrows bottom-right",
+      "background": "#231f20",
+      "padding": "85px 30px 66px (mobile 63px 20px 60px)",
+      "mobile": "headline 50px on two lines, images as 2-column staggered grid, captions hidden, arrows below at both edges",
+      "motion": "header + gallery reveal opacity 0/y10; drag and arrows scroll one slide; pill white fill hover"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "slide1-0",
+      "url": "https://images.unsplash.com/photo-1626093037493-8af7163ac01b?w=900&h=1059&q=80&auto=format&fit=crop",
+      "credit": "Photo by Lucrezia Carnelos on Unsplash — https://unsplash.com/photos/brown-wooden-chair-on-gray-floor-qfvlvIBrhOw"
+    },
+    {
+      "slot": "slide1-1",
+      "url": "https://images.unsplash.com/photo-1631125915973-e0d155a14e4e?w=900&h=1123&q=80&auto=format&fit=crop",
+      "credit": "Photo by Yana Hurska on Unsplash — https://unsplash.com/photos/3-white-ceramic-jars-on-white-table-rAVSjxz6mNo"
+    },
+    {
+      "slot": "slide1-2",
+      "url": "https://images.unsplash.com/photo-1565626424178-c699f6601afd?w=900&h=1159&q=80&auto=format&fit=crop",
+      "credit": "Photo by uve sanchez on Unsplash — https://unsplash.com/photos/grayscale-photography-of-concrete-blocks-9DRX_cW48RQ"
+    },
+    {
+      "slot": "slide1-3",
+      "url": "https://images.unsplash.com/photo-1769255119650-f658d3dbc397?w=900&h=599&q=80&auto=format&fit=crop",
+      "credit": "Photo by Bhautik Patel on Unsplash — https://unsplash.com/photos/a-modern-lamp-with-a-wooden-base-glows-softly-VdrwI_63-Po"
+    },
+    {
+      "slot": "slide2-4",
+      "url": "https://images.unsplash.com/photo-1608590766866-ae8d39690bbf?w=900&h=971&q=80&auto=format&fit=crop",
+      "credit": "Photo by Luke White on Unsplash — https://unsplash.com/photos/white-and-black-spiral-staircase-NOBZdtTTGrg"
+    },
+    {
+      "slot": "slide2-5",
+      "url": "https://images.unsplash.com/photo-1643569556871-91ec60671ed7?w=900&h=1159&q=80&auto=format&fit=crop",
+      "credit": "Photo by Jocelyn Morales on Unsplash — https://unsplash.com/photos/a-white-vase-sitting-on-top-of-a-table-giRMqme_f-Q"
+    },
+    {
+      "slot": "slide2-6",
+      "url": "https://images.unsplash.com/photo-1610821165783-f58cafc76571?w=900&h=777&q=80&auto=format&fit=crop",
+      "credit": "Photo by Julia Zolotova on Unsplash — https://unsplash.com/photos/clear-drinking-glass-on-brown-wooden-table-gKm4lAyB_T4"
+    },
+    {
+      "slot": "slide2-7",
+      "url": "https://images.unsplash.com/photo-1621177555630-b861919c864f?w=900&h=1088&q=80&auto=format&fit=crop",
+      "credit": "Photo by Emilio Garcia on Unsplash — https://unsplash.com/photos/orange-and-black-floor-lamp-_bzFLkJyY6o"
+    }
+  ]
+}

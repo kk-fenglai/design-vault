@@ -1,0 +1,41 @@
+{
+  "source": { "scope": "section", "sectionIndex": "nav", "capturedAt": "2026-11-08", "viewports": [1440, 390], "note": "Outer wrapper is position: fixed (710px wide, centered, top 0); the inner <nav> is position: relative. Nav stays docked at the top while scrolling with no style change." },
+  "brand": { "name": "Clipnest", "product": "clipboard history app for Mac", "voice": "short product-site labels" },
+  "tokens": {
+    "colors": {
+      "navBg": "#000000", "linkText": "#ffffff (link wrapper opacity 0.6; hover color rgba(255,255,255,0.8))", "wordmark": "#ffffff",
+      "ctaBg": "#ffffff", "ctaHoverBg": "#e3e3e3", "ctaText": "#000000", "burgerBars": "#757575",
+      "stageGradient": ["#1a33b8 0%", "#0670ef 22%", "#3aa8ff 50%", "#8cd9ff 82%", "#a2dffc 100%"],
+      "filler": "#ffffff", "pageBackground": "#ffffff"
+    },
+    "fonts": {
+      "en": { "family": "Inter", "weights": [400, 500, 600], "replaces": "Inter Display (Framer-hosted display cut)" },
+      "zh": { "title": "Noto Sans SC 600", "body": "Noto Sans SC 500", "why": "neutral grotesque SaaS / utility site → Noto Sans SC" }
+    },
+    "type": { "wordmark": "16px / 600 / -0.32px", "link": "14px / 500 / -0.28px", "cta": "12px / 600", "mobileMenuLink": "24px / 400" },
+    "radii": ["8px (icon, CTA)", "18px (nav bottom corners)", "20px inverse top corners", "10px (burger bars)"],
+    "shadows": [],
+    "gradients": ["stage vertical blue gradient", "app icon blue gradient"]
+  },
+  "nav": {
+    "desktop": { "position": "fixed wrapper + relative nav", "width": 710, "height": 53, "padding": "10px", "radius": "0 0 18px 18px", "tongue": "20x20 inverse-radius pieces outside both top corners", "row": "logo group (30px icon r8 + 10px gap + wordmark) · 40px · 6 links gap 20px · 40px · CTA 33px (px16 py8 r8 gap6, download icon + label)" },
+    "mobile": { "breakpoint": 810, "width": "calc(100% - 40px)", "height": 50, "padding": "5px 10px", "burger": "40x40 button, three 20x2 bars #757575 r10 at y 12/19/26 → X", "menu": "nav grows in place to ~505px: links 24px/400 opacity .6 pl 30px, 30px apart; full-width white CTA 33px at bottom" }
+  },
+  "motion": { "entrance": "none on nav", "scrollReveal": "none on nav", "hover": "links color #fff → rgba(255,255,255,.8) 250ms ease (inside .6 opacity); CTA bg #fff → #e3e3e3 250ms", "scroll": "fixed, no change on scroll", "pointer": "none", "smoothScroll": "none" },
+  "patterns": [
+    "Black capsule hanging from the top edge: square top, 18px rounded bottom, inverse 20px curves at the top corners",
+    "Only two surface colors in the bar: #000 bar and one #fff CTA",
+    "Links are white at 60% opacity, never colored; hover dims further instead of brightening",
+    "App icon is the only colorful element (blue gradient square, 8px radius)",
+    "Tight type: wordmark 16/600, links 14/500, CTA 12/600, all with slight negative tracking",
+    "Mobile keeps the same hanging capsule and expands it downward into a full menu"
+  ],
+  "principles": [
+    { "trigger": "nav over a saturated blue hero", "decision": "solid #000 bar, no blur, no transparency", "reason": "maximum contrast and a tab-like object", "evidence": "nav bg #000, backdropFilter none" },
+    { "trigger": "hanging tab shape", "decision": "inverse top corners instead of a full pill", "reason": "reads as part of the browser edge", "evidence": "two 20x20 SVG corner pieces at x=345 and x=1074" },
+    { "trigger": "restraint", "decision": "no shadows, no borders, no underline or color hover; no change on scroll", "reason": "the bar is a flat object", "evidence": "box-shadow none, scroll state identical" },
+    { "trigger": "one call to action", "decision": "a single small white CTA with an icon, 8px radius (not a pill)", "reason": "matches the app-icon squircle language", "evidence": "CTA 105x33 r8 #fff" }
+  ],
+  "sections": [ { "role": "nav", "originalIndex": "nav", "layout": "hanging black capsule centered on a blue gradient stage" } ],
+  "assets": []
+}

@@ -1,0 +1,89 @@
+{
+  "source": { "url": "see README 来源", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Epochline · Dark Dot-Field Web3 R&D Site",
+    "scope": "site",
+    "category": "Web3",
+    "tags": ["Dark", "Mint accent", "Dot-matrix canvas", "Italic highlight word", "Hairline grid", "Code block", "Bilingual EN/ZH"],
+    "description": "Site for a fictional on-chain infrastructure lab: 130px headline with an italic mint word beside a rotating canvas dot sphere, a hairline-split product card with a code window, a notes section with a dot-wave featured article and three cards, and a footer with a giant mint wordmark.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#0a0a0a", "surface": "#121212", "code": "#050505", "foreground": "#ffffff",
+      "muted": "#b8b8b8", "dim": "#8c8c8c", "faint": "#5a5a5a", "accent": "#6ef0dc", "accentDim": "#4fb8a8",
+      "rule": "#232323", "grid": "rgba(110,240,220,0.18)", "tagLine": "rgba(110,240,220,0.5)", "navLine": "rgba(110,240,220,0.14)"
+    },
+    "fonts": {
+      "sans": { "original": "Rand (self-hosted commercial neo-grotesk)", "replacement": "Inter", "weights": "400 roman + 400 italic", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;1,14..32,400&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap" },
+      "mono": { "original": "JetBrains Mono", "replacement": "JetBrains Mono" },
+      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "neutral grotesk tech site → 中性无衬线行;英文字重 400,中文不需加粗;中文大标题行高 1.3" }
+    },
+    "type": {
+      "h1": { "size": "clamp(64px,9vw,144px) = 129.6px @1440", "weight": "400", "lineHeight": "0.95", "letterSpacing": "-0.035em" },
+      "h2": { "size": "clamp(40px,5vw,72px) = 72px", "weight": "400", "lineHeight": "1", "letterSpacing": "-0.03em" },
+      "h3": { "size": "clamp(28px,3.2vw,48px) = 46.08px", "weight": "400", "lineHeight": "1.1", "letterSpacing": "-0.02em" },
+      "h3card": { "size": "clamp(20px,2vw,28px) = 28px", "weight": "400", "lineHeight": "1.1" },
+      "body": { "size": "20px", "weight": "400", "lineHeight": "1.6", "letterSpacing": "-0.004em" },
+      "small": { "size": "11px", "weight": "400", "letterSpacing": "0.14em", "transform": "uppercase" },
+      "button": { "size": "17px", "weight": "400" },
+      "meta": { "size": "15px" }
+    },
+    "layout": { "containerMaxWidth": "1440px (content 1344) / footer 1280px", "paddingX": "48px", "sectionPaddingY": "192px" },
+    "radius": { "button": "0", "card": "0", "tag": "0", "dots": "9999px" },
+    "shadow": { "productCard": "0 0 60px rgba(110,240,220,0.06), 0 0 120px rgba(110,240,220,0.04)", "pulseDot": "0 0 0 0→8px rgba(110,240,220,.45→0)" },
+    "buttons": {
+      "primary": { "tw": "h-[51px] px-7 bg-accent text-background text-[17px] hover:bg-accent-dim", "transition": "background-color 120ms cubic-bezier(0.22,1,0.36,1)" },
+      "secondary": { "tw": "h-[51px] px-7 border border-white text-white text-[17px] hover:bg-white hover:text-background" },
+      "small": { "tw": "h-[42px] px-5 text-[15px], same colors" }
+    }
+  },
+  "effects": [
+    { "name": "dot-sphere", "kind": "canvas 2D", "desc": "≈2600 points on a Fibonacci sphere, rotating 0.08 rad/s around Y with 0.35 rad tilt, mint dots 1.3px, alpha 0.18–0.85 by depth", "usedIn": ["hero"] },
+    { "name": "dot-wave", "kind": "canvas 2D", "desc": "perspective grid 90×46 points, height = sin waves drifting, dots fade with distance", "usedIn": ["featured note"] },
+    { "name": "breathe-glow", "css": "radial mint glow, opacity .55↔1, 7s (product) / 14s (footer)", "usedIn": ["product", "footer"] },
+    { "name": "pulse-dot", "css": "box-shadow ring 0→8px, 2.2s infinite", "usedIn": ["product eyebrow"] }
+  ],
+  "patterns": [
+    { "rule": "所有面板与卡片 0 圆角;分隔靠容器底色 rgba(110,240,220,.18) + gap-px 形成 1px 薄荷绿发丝线", "evidence": ["product card", "featured note", "note cards"] },
+    { "rule": "唯一强调色 #6ef0dc:主按钮、斜体高亮词、标签、日期作者、页脚巨型字标", "evidence": ["hero", "product", "notes", "footer"] },
+    { "name": "", "rule": "每个大标题有且只有一个斜体薄荷绿词,其余纯白 400 字重", "evidence": ["hero h1", "product h2", "notes h2"] },
+    { "rule": "全站只有 400 字重;大小写对比靠 11px 全大写 0.14em 字距小标签", "evidence": ["nav", "eyebrow", "tags"] },
+    { "rule": "滚动揭示统一 opacity 0 + y 32–40 → 0,0.72s cubic-bezier(0.22,1,0.36,1),子项错开 0.06–0.12s", "evidence": ["product", "notes header", "featured", "cards"] },
+    { "rule": "悬停只换颜色,120ms:主按钮底色变 #4fb8a8,次按钮反白,链接变薄荷绿;没有位移和缩放", "evidence": ["buttons", "nav links", "footer links"] },
+    { "rule": "视觉主体都是程序生成的点阵(球体 / 波浪),没有照片", "evidence": ["hero", "featured note"] }
+  ],
+  "principles": [
+    { "trigger": "需要分隔面板", "decision": "用 1px 发丝线(gap-px 透出底色),不用卡片阴影", "reason": "黑底上阴影看不见,线条更像工程图纸", "evidence": "唯一的 box-shadow 是产品卡外圈极淡的薄荷光晕", "restraint": true },
+    { "trigger": "需要强调", "decision": "只用一种薄荷绿 + 斜体", "reason": "让斜体词成为每屏的视觉落点", "evidence": "全站其余是黑白灰", "restraint": true },
+    { "trigger": "按钮形态", "decision": "直角矩形,无圆角、无图标底座", "reason": "和终端 / 代码窗口的方正气质一致", "evidence": "按钮 radius 0", "restraint": true },
+    { "trigger": "首屏视觉", "decision": "程序生成点阵球,缓慢旋转", "reason": "表达数据 / 网络,不用照片或 3D 模型", "evidence": "2D canvas,无 WebGL", "restraint": false }
+  ],
+  "motion": {
+    "enter": { "nav": "opacity 0→1, 0.54s cubic-bezier(0.22,1,0.36,1)", "hero": "opacity 0, y 24 → 0, 0.72s cubic-bezier(0.22,1,0.36,1), stagger 0.08" },
+    "loop": { "heroItalic": "breathe scale 1↔1.0175, 5.2s cubic-bezier(0.65,0,0.35,1) infinite alternate", "productGlow": "7s", "footerGlow": "14s", "pulseDot": "2.2s" },
+    "scrollReveal": { "initial": { "opacity": 0, "y": 40 }, "transition": "0.72s cubic-bezier(0.22,1,0.36,1)", "once": true, "appliesTo": ["product left column (stagger 0.12)", "code window (y 32, delay 0.18)", "notes header (y 32)", "featured (y 32)", "3 note cards (y 32, stagger 0.08)"] },
+    "hover": { "primaryButton": "bg → #4fb8a8, 120ms", "secondaryButton": "bg → #fff, text → #0a0a0a, 120ms", "navLink": "color → #6ef0dc, 120ms", "card": "none" },
+    "sticky": ["nav (fixed, transparent → rgba(10,10,10,.86) + bottom hairline after 8px scroll, 220ms)"],
+    "pointer": [{ "appliesTo": "hero italic word", "kind": "parallax-same", "factor": 0.0024, "maxShift": "4px", "rotateMax": "0.4deg", "ease": "lerp 0.1" }],
+    "smoothScroll": null, "clipReveals": [], "marquee": false
+  },
+  "sections": [
+    { "role": "nav", "layout": "fixed 68px, logo left / 7 caps links center / Careers + EN·中文 right; <lg Menu button" },
+    { "role": "hero", "name": "Hero", "layout": "grid 2 cols gap 32, pt 192 pb 96 px 48; canvas sphere right 56% full height", "elements": ["h1 4 lines with italic mint 'speed'", "p 225 chars", "2 buttons"] },
+    { "role": "content", "name": "Slipstream product", "layout": "py 192, eyebrow pulse dot, hairline 2-col card: text panel + code window", "elements": ["h2 72px italic 'settle'", "p", "2 small buttons", "code window with filename bar and 9 lines"] },
+    { "role": "notes header", "layout": "flex justify-between items-end, pb 48", "elements": ["caps eyebrow NOTES", "h2 46px italic 'teardowns'", "link Browse all notes →"] },
+    { "role": "featured note", "layout": "hairline grid 1.1fr / 1fr", "elements": ["tags FEATURED + economics", "h3 46px", "p 390 chars", "date / author", "dot-wave canvas"] },
+    { "role": "note cards", "layout": "hairline grid 3 cols, 260px tall", "elements": ["tag + date", "h3 28px", "author"] },
+    { "role": "footer", "layout": "811px, pt 200, max-w 1280 px 48", "elements": ["Start a conversation.", "92px email link + arrow", "giant mint glyph + wordmark", "bottom bar 4 links + ©"] }
+  ],
+  "responsive": { "nav": "links collapse to Menu button below lg (dropdown panel)", "grids": "2/3 cols → 1 col below lg", "h1": "129.6px → 64px", "h2": "72px → 40px", "sphere": "behind text at the bottom of the hero on mobile, 60% opacity" },
+  "assets": [],
+  "substitutions": [
+    { "what": "font", "original": "Rand", "replacement": "Inter 400 + italic" },
+    { "what": "hero dot sphere / note dot wave", "replacement": "own canvas 2D generators (random Fibonacci points + sine wave grid)" },
+    { "what": "logo", "replacement": "own SVG glyph: two offset slanted bars" },
+    { "what": "code sample", "replacement": "own pseudo CLI" },
+    { "what": "article images", "replacement": "none needed (cards are colour + text)" }
+  ]
+}

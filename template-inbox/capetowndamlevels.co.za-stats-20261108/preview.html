@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brimwater · Reservoir Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=IBM+Plex+Mono:wght@400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #040c16; color: #eef3ff; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .ledger-title { line-height: 1.3; }
+  .float-card { opacity: 0; transform: translateY(16px); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s; }
+  .float-card.is-shown { opacity: 1; transform: translateY(0); }
+  .lang-btn { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; line-height: 15px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; color: rgba(200, 225, 255, 0.55); background: transparent; border: 0; cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+  .lang-btn:hover { color: #eef3ff; }
+  .lang-btn[aria-pressed="true"] { color: #040c16; background: #00c8e8; }
+  @media (prefers-reduced-motion: reduce) { .float-card { transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Barlow,Noto Sans SC,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.bottom-0{bottom:0}.right-0{right:0}.right-6{right:1.5rem}.right-\[10px\]{right:10px}.top-\[-4px\]{top:-4px}.top-\[10px\]{top:10px}.z-10{z-index:10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-8{margin-bottom:2rem}.mb-\[10px\]{margin-bottom:10px}.mb-\[14px\]{margin-bottom:14px}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-8{margin-top:2rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-\[26px\]{height:26px}.min-h-screen{min-height:100vh}.w-\[26px\]{width:26px}.w-\[320px\]{width:320px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-3xl{max-width:48rem}.max-w-\[1280px\]{max-width:1280px}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-x-10{-moz-column-gap:2.5rem;column-gap:2.5rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.gap-y-5{row-gap:1.25rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-line-mid{border-color:rgba(200,225,255,.12)}.border-line-soft{border-color:rgba(200,225,255,.06)}.border-t-amber{--tw-border-opacity:1;border-top-color:rgb(250 168 15/var(--tw-border-opacity,1))}.bg-field{--tw-bg-opacity:1;background-color:rgb(8 16 28/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(4 12 22/var(--tw-bg-opacity,1))}.bg-panel{--tw-bg-opacity:1;background-color:rgb(7 16 29/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[14px\]{padding-left:14px;padding-right:14px}.px-\[22px\]{padding-left:22px;padding-right:22px}.py-\[10px\]{padding-top:10px;padding-bottom:10px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-2{padding-bottom:.5rem}.pb-\[18px\]{padding-bottom:18px}.pl-4{padding-left:1rem}.pt-4{padding-top:1rem}.pt-\[22px\]{padding-top:22px}.font-display{font-family:Playfair Display,Noto Serif SC,Georgia,serif}.font-mono{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Barlow,Noto Sans SC,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12\.5px\]{font-size:12.5px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[28px\]{font-size:28px}.text-\[9\.5px\]{font-size:9.5px}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.94\]{line-height:.94}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.55\]{line-height:1.55}.leading-\[1\.5\]{line-height:1.5}.leading-\[15px\]{line-height:15px}.leading-\[16\.5px\]{line-height:16.5px}.leading-tight{line-height:1.25}.tracking-\[-0\.012em\]{letter-spacing:-.012em}.tracking-\[-0\.025em\]{letter-spacing:-.025em}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.1em\]{letter-spacing:.1em}.text-amber{--tw-text-opacity:1;color:rgb(250 168 15/var(--tw-text-opacity,1))}.text-cream{--tw-text-opacity:1;color:rgb(238 243 255/var(--tw-text-opacity,1))}.text-cyan{--tw-text-opacity:1;color:rgb(0 200 232/var(--tw-text-opacity,1))}.text-faint{color:rgba(200,225,255,.55)}.text-soft{color:rgba(200,225,255,.78)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-\[0\.78\]{opacity:.78}.shadow-\[0_12px_32px_rgba\(0\2c 0\2c 0\2c 0\.35\)\]{--tw-shadow:0 12px 32px rgba(0,0,0,.35);--tw-shadow-colored:0 12px 32px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-\[180ms\]{transition-duration:.18s}.placeholder\:text-faint::-moz-placeholder{color:rgba(200,225,255,.55)}.placeholder\:text-faint::placeholder{color:rgba(200,225,255,.55)}.focus-within\:border-amber:focus-within{--tw-border-opacity:1;border-color:rgb(250 168 15/var(--tw-border-opacity,1))}.hover\:bg-amber:hover{--tw-bg-opacity:1;background-color:rgb(250 168 15/var(--tw-bg-opacity,1))}.hover\:text-cream:hover{--tw-text-opacity:1;color:rgb(238 243 255/var(--tw-text-opacity,1))}.hover\:text-page:hover{--tw-text-opacity:1;color:rgb(4 12 22/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:768px){.md\:right-10{right:2.5rem}.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:text-\[17px\]{font-size:17px}.md\:text-\[26px\]{font-size:26px}.md\:text-\[56px\]{font-size:56px}}</style>
+</head>
+<body>
+<main class="flex min-h-screen flex-col justify-center bg-page py-[10vh] font-sans text-cream">
+  <section id="ledger" class="relative mx-auto w-full max-w-[1280px] px-6 md:px-10">
+    <div class="mb-3 border-b border-line-soft pb-2 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint">Every reservoir in the network</div>
+    <h2 class="ledger-title mb-3 font-display text-[28px] font-black leading-[0.94] tracking-[-0.025em] text-cream md:text-[56px]">The six reservoirs that supply Fennmoor</h2>
+    <p class="mb-8 max-w-3xl text-[14px] leading-[1.55] text-soft md:text-[17px]">Fennmoor draws nearly all of its water from six reservoirs in the Tarnby Basin supply network. Greyfell alone holds more than half of the total capacity; the two Skelly reservoirs sit closest to the city. Today the combined system stands at <strong class="font-bold text-cream"><span class="count" data-to="71.4" data-dec="1">71.4</span>%</strong>.</p>
+    <p class="mb-8 font-mono text-[10px] uppercase leading-[15px] tracking-[0.1em] text-faint opacity-[0.78]">Per-reservoir figures below — 8 November 2026 · Source: Fennmoor Water Board daily reading · <a href="#" class="text-cyan hover:underline">How we collect this data</a></p>
+    <ul id="ledger-list" class="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Greyfell Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="68" data-delay="0.00">68</span>% · 412 Mm³ at full · -9% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Ashwell River. Currently at 68% of full storage, vs 77% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Mossvale Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="57" data-delay="0.08">57</span>% · 148 Mm³ at full · -38% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Moss Water. Currently at 57% of full storage, vs 95% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Brackenfold Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="91" data-delay="0.16">91</span>% · 118 Mm³ at full · -4% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Bracken River. Currently at 91% of full storage, vs 95% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Wenlow Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="81" data-delay="0.24">81</span>% · 64 Mm³ at full · -3% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Wenlow Beck. Currently at 81% of full storage, vs 84% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Skelly Lower Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="44" data-delay="0.32">44</span>% · 29 Mm³ at full · -41% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Skelly River. Currently at 44% of full storage, vs 85% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+      <li class="border-l-2 border-line-soft pl-4">
+        <h3 class="font-display text-[20px] font-bold leading-tight text-cream md:text-[26px]"><a href="#" class="hover:underline">Skelly Upper Reservoir</a></h3>
+        <div class="mt-1 font-mono text-[11px] uppercase leading-[16.5px] tracking-[0.1em] text-faint"><span class="count" data-to="97" data-delay="0.40">97</span>% · 27 Mm³ at full · -2% year-on-year</div>
+        <p class="mt-1 text-[14px] leading-[1.5] text-soft">Fed by the Skelly River. Currently at 97% of full storage, vs 99% in the same week last year. <a href="#" class="text-cyan hover:underline">Full page →</a></p>
+      </li>
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-line-soft pt-4 font-mono text-[10px] uppercase leading-[15px] tracking-[0.1em]">
+      <a href="#" class="text-cyan hover:underline">Fennmoor reservoir levels →</a>
+      <a href="#" class="text-cyan hover:underline">Dry-day forecast →</a>
+      <a href="#" class="text-cyan hover:underline">The water outlook to 2035 →</a>
+      <a href="#" class="text-cyan hover:underline">How to save water →</a>
+      <a href="#" class="text-cyan hover:underline">Why demand matters →</a>
+      <a href="#" class="text-cyan hover:underline">What is La Niña? →</a>
+      <a href="#" class="text-cyan hover:underline">La Niña 2026 and the reservoirs →</a>
+      <a href="#" class="text-cyan hover:underline">Fennmoor rainfall by month →</a>
+      <a href="#" class="text-cyan hover:underline">The 2019 drought, a data case study →</a>
+      <a href="#" class="text-cyan hover:underline">Pumping and grid energy use →</a>
+      <a href="#" class="text-cyan hover:underline">Supply interruptions →</a>
+      <a href="#" class="text-cyan hover:underline">Data sources →</a>
+    </div>
+    <aside id="float-card" class="float-card absolute bottom-0 right-0 z-10 hidden w-[320px] border border-t-2 border-line-mid border-t-amber bg-panel px-[22px] pb-[18px] pt-[22px] text-cream shadow-[0_12px_32px_rgba(0,0,0,0.35)] md:block">
+      <button id="float-close" type="button" aria-label="Hide newsletter" class="absolute right-[10px] top-[10px] flex h-[26px] w-[26px] items-center justify-center text-faint transition-colors duration-[180ms] hover:text-cream"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <div class="mb-[10px] font-mono text-[9.5px] uppercase tracking-[0.18em] text-amber">Newsletter · Weekly</div>
+      <h3 class="mb-2 font-display text-[22px] font-bold italic leading-[1.1] tracking-[-0.012em] text-cream">The Brimwater brief,<br>in your inbox.</h3>
+      <p class="mb-[14px] text-[13px] leading-[1.5] text-soft">One short email a week — what flowed in, what flowed out, and what the sky is bringing next.</p>
+      <form id="float-form">
+        <div class="flex border border-line-mid bg-field focus-within:border-amber">
+          <input type="email" required placeholder="you@example.com" aria-label="Email address" class="min-w-0 flex-1 bg-transparent px-3 py-[10px] font-mono text-[12.5px] text-cream outline-none placeholder:text-faint">
+          <button type="submit" class="border-l border-line-mid px-[14px] font-mono text-[10px] uppercase tracking-[0.16em] text-amber transition-colors duration-[180ms] hover:bg-amber hover:text-page">Subscribe</button>
+        </div>
+        <p id="float-status" hidden class="mt-2 font-display text-[13px] italic text-faint">Thanks — you're on the list.</p>
+      </form>
+    </aside>
+    <div role="group" aria-label="Language" class="absolute right-6 top-[-4px] z-20 flex border border-line-soft bg-page md:right-10">
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var section = document.getElementById("ledger");
+  var list = document.getElementById("ledger-list");
+  var card = document.getElementById("float-card");
+  var nums = Array.prototype.slice.call(document.querySelectorAll(".count"));
+  function fmt(v, dec) { return dec ? v.toFixed(dec) : String(Math.round(v)); }
+  function run() {
+    if (reduce) return;
+    nums.forEach(function (el) {
+      var to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || "0", 10), delay = parseFloat(el.dataset.delay || "0") * 1000;
+      el.textContent = fmt(0, dec);
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts + delay;
+        var p = Math.min(Math.max((ts - start) / 1400, 0), 1);
+        el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)), dec);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); run(); } });
+  }, { threshold: 0.3 });
+  io.observe(list);
+  var io2 = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { io2.disconnect(); setTimeout(function () { card.classList.add("is-shown"); }, 600); } });
+  });
+  io2.observe(section);
+  document.getElementById("float-close").addEventListener("click", function () { card.remove(); });
+  document.getElementById("float-form").addEventListener("submit", function (ev) { ev.preventDefault(); document.getElementById("float-status").hidden = false; });
+})();
+</script>
+<script>const I18N = { zh: {
+  "Brimwater · Reservoir Ledger": "Brimwater · 水库台账",
+  "Every reservoir in the network": "供水网络里的每一座水库",
+  "The six reservoirs that supply Fennmoor": "为 Fennmoor 供水的六座水库",
+  "Fennmoor draws nearly all of its water from six reservoirs in the Tarnby Basin supply network. Greyfell alone holds more than half of the total capacity; the two Skelly reservoirs sit closest to the city. Today the combined system stands at": "Fennmoor 几乎全部用水都来自 Tarnby Basin 供水网络里的六座水库。其中 Greyfell 一座就占了总库容的一半以上；两座 Skelly 水库离市区最近。目前全系统合计蓄水率为",
+  ".": "。",
+  "Per-reservoir figures below — 8 November 2026 · Source: Fennmoor Water Board daily reading ·": "以下为各水库数据 — 2026 年 11 月 8 日 · 来源：Fennmoor Water Board 每日读数 ·",
+  "How we collect this data": "数据是怎么来的",
+  "% · 412 Mm³ at full · -9% year-on-year": "% · 满库 4.12 亿立方米 · 同比 -9%",
+  "% · 148 Mm³ at full · -38% year-on-year": "% · 满库 1.48 亿立方米 · 同比 -38%",
+  "% · 118 Mm³ at full · -4% year-on-year": "% · 满库 1.18 亿立方米 · 同比 -4%",
+  "% · 64 Mm³ at full · -3% year-on-year": "% · 满库 6400 万立方米 · 同比 -3%",
+  "% · 29 Mm³ at full · -41% year-on-year": "% · 满库 2900 万立方米 · 同比 -41%",
+  "% · 27 Mm³ at full · -2% year-on-year": "% · 满库 2700 万立方米 · 同比 -2%",
+  "Fed by the Ashwell River. Currently at 68% of full storage, vs 77% in the same week last year.": "由 Ashwell River 补水。目前蓄水率 68%，去年同一周是 77%。",
+  "Fed by the Moss Water. Currently at 57% of full storage, vs 95% in the same week last year.": "由 Moss Water 补水。目前蓄水率 57%，去年同一周是 95%。",
+  "Fed by the Bracken River. Currently at 91% of full storage, vs 95% in the same week last year.": "由 Bracken River 补水。目前蓄水率 91%，去年同一周是 95%。",
+  "Fed by the Wenlow Beck. Currently at 81% of full storage, vs 84% in the same week last year.": "由 Wenlow Beck 补水。目前蓄水率 81%，去年同一周是 84%。",
+  "Fed by the Skelly River. Currently at 44% of full storage, vs 85% in the same week last year.": "由 Skelly River 补水。目前蓄水率 44%，去年同一周是 85%。",
+  "Fed by the Skelly River. Currently at 97% of full storage, vs 99% in the same week last year.": "由 Skelly River 补水。目前蓄水率 97%，去年同一周是 99%。",
+  "Full page →": "详情页 →",
+  "Fennmoor reservoir levels →": "Fennmoor 水库水位 →",
+  "Dry-day forecast →": "断水日预测 →",
+  "The water outlook to 2035 →": "2035 年供水展望 →",
+  "How to save water →": "怎样省水 →",
+  "Why demand matters →": "为什么用水量很关键 →",
+  "What is La Niña? →": "什么是拉尼娜？ →",
+  "La Niña 2026 and the reservoirs →": "2026 拉尼娜与水库 →",
+  "Fennmoor rainfall by month →": "Fennmoor 逐月降雨 →",
+  "The 2019 drought, a data case study →": "2019 年大旱：一份数据案例 →",
+  "Pumping and grid energy use →": "抽水与电网能耗 →",
+  "Supply interruptions →": "停水通知 →",
+  "Data sources →": "数据来源 →",
+  "Newsletter · Weekly": "简报 · 每周一封",
+  "The Brimwater brief,": "Brimwater 水情简报，",
+  "in your inbox.": "每周送到你邮箱。",
+  "One short email a week — what flowed in, what flowed out, and what the sky is bringing next.": "每周一封短邮件：进了多少水、用了多少水，接下来天上会下什么。",
+  "Email address": "邮箱地址",
+  "Subscribe": "订阅",
+  "Hide newsletter": "收起订阅卡",
+  "Thanks — you're on the list.": "谢谢，已加入订阅名单。",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

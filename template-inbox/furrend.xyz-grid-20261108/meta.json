@@ -1,0 +1,26 @@
+{
+  "title": "Pawlore · Orange-Outlined Video Card Row",
+  "titleZh": "Pawlore · 橙色描边竖版视频卡片排",
+  "scope": "section",
+  "category": "产品/作品网格",
+  "tags": [
+    "Orange",
+    "Vertical video cards",
+    "Horizontal scroll",
+    "Corner brackets",
+    "Chunky display type",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "橙色",
+    "竖版视频卡",
+    "横向滚动",
+    "角括号装饰",
+    "粗圆展示字",
+    "中英双语"
+  ],
+  "description": "A white 32px-radius panel floating on orange with four orange corner brackets, an ultra-black orange headline and a one-line dek with a '>' link, above a drag-scrollable row of ten 9:16 cards with 1px orange outlines and translucent play discs, each a muted pet clip that plays on hover or tap; EN / 中文 switch.",
+  "descriptionZh": "橙色底上浮着一块 32px 圆角的白色面板，四角各有一个橙色角括号；左上是超粗橙色标题和一行带「>」链接的副标，下面是一排可拖拽横滑的 9:16 竖版卡片，1px 橙色描边，中间是半透明黑色播放圆钮，每张都是一段静音宠物短片，悬停或点按即可播放；带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

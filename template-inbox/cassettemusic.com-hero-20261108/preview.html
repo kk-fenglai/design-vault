@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midrange · Grain Wordmark VU-Meter Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+:root { --font-display: "Archivo", "Noto Sans SC", sans-serif; }
+html, body { overflow-x: clip; }
+html { background: #19181a; color: #f5f4f0; -webkit-font-smoothing: antialiased; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+
+.grain-bg { position: fixed; inset: 0; pointer-events: none; opacity: 0.1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain-speck { position: relative; isolation: isolate; }
+.grain-speck::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 3.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain-speck::after { opacity: 0.6; }
+
+.wordmark-box { width: 100%; overflow: hidden; line-height: 0; }
+.wordmark { display: inline-block; font-family: var(--font-display); font-weight: 900; font-variation-settings: "wdth" 125; font-stretch: 125%; font-size: calc((100vw - 38.4px) * 0.122); line-height: 0.78; color: #f0e226; background-color: #f0e226; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 3.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; transform-origin: 0 50%; letter-spacing: -0.01em; }
+
+@keyframes spin-left { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+.spin-left { animation: spin-left 8s linear infinite; }
+.meter-bar { background: #f0e226; transition: opacity 80ms linear; }
+@media (prefers-reduced-motion: reduce) { .spin-left { animation: none; } .meter-bar { transition: none; } }
+
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:DM Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.right-\[19\.2px\]{right:19.2px}.top-\[calc\(19\.2px\+9\.5vw\+36px\)\]{top:calc(55.2px + 9.5vw)}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.ml-auto{margin-left:auto}.mt-2{margin-top:.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-12{width:3rem;height:3rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[45px\]{height:45px}.h-\[6px\]{height:6px}.min-h-screen{min-height:100vh}.w-\[236px\]{width:236px}.w-\[72\%\]{width:72%}.min-w-9{min-width:2.25rem}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-8{gap:2rem}.gap-\[3px\]{gap:3px}.gap-x-\[7px\]{-moz-column-gap:7px;column-gap:7px}.rounded-\[100vh\]{border-radius:100vh}.border{border-width:1px}.border-accent{--tw-border-opacity:1;border-color:rgb(240 226 38/var(--tw-border-opacity,1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(240 226 38/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(25 24 26/var(--tw-bg-opacity,1))}.p-\[19\.2px\]{padding:19.2px}.px-2{padding-left:.5rem;padding-right:.5rem}.px-\[13px\]{padding-left:13px;padding-right:13px}.px-\[19px\]{padding-left:19px;padding-right:19px}.font-mono{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:DM Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12\.5px\]{font-size:12.5px}.text-\[46\.8px\]{font-size:46.8px}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-\[0\.95\]{line-height:.95}.leading-\[16\.25px\]{line-height:16.25px}.leading-none{line-height:1}.text-accent{--tw-text-opacity:1;color:rgb(240 226 38/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(245 244 240/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:bg-accent:hover{--tw-bg-opacity:1;background-color:rgb(240 226 38/var(--tw-bg-opacity,1))}.hover\:bg-lines:hover{--tw-bg-opacity:1;background-color:rgb(39 39 39/var(--tw-bg-opacity,1))}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(240 226 38/var(--tw-text-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}@media not all and (min-width:768px){.max-md\:hidden{display:none}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:size-\[66px\]{width:66px;height:66px}.md\:h-\[1\.806vw\]{height:1.806vw}.md\:w-full{width:100%}.md\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-start{justify-content:flex-start}.md\:justify-between{justify-content:space-between}.md\:gap-\[0\.764vw\]{gap:.764vw}.md\:gap-x-\[22px\]{-moz-column-gap:22px;column-gap:22px}.md\:text-right{text-align:right}.md\:text-\[4\.2vw\]{font-size:4.2vw}.md\:leading-\[1\.2\]{line-height:1.2}}</style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+<main class="relative min-h-screen bg-background text-foreground font-sans">
+  <div data-s2t-ignore aria-hidden="true" class="grain-bg"></div>
+  <section class="relative z-10 flex min-h-screen flex-col justify-between p-[19.2px]">
+    <div data-s2t-ignore role="group" aria-label="Language" class="absolute right-[19.2px] top-[calc(19.2px+9.5vw+36px)] z-20 flex gap-1">
+      <button type="button" data-lang="en" class="lang-btn h-6 min-w-9 rounded-[100vh] border border-accent px-2 font-mono text-[12.5px] leading-none transition-colors duration-200 hover:bg-accent hover:text-ink">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-6 min-w-9 rounded-[100vh] border border-accent px-2 font-mono text-[12.5px] leading-none transition-colors duration-200 hover:bg-accent hover:text-ink">中文</button>
+    </div>
+    <div>
+      <div class="wordmark-box" role="img" aria-label="Midrange"><span id="word" class="wordmark">MIDRANGE</span></div>
+      <div class="mt-2 flex justify-between font-mono text-[12.5px] uppercase leading-[16.25px] text-foreground">
+        <span>Montreal</span><span>Berlin</span><span>Seoul</span><span>Lisbon</span>
+      </div>
+    </div>
+    <div class="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-start justify-between gap-8 md:items-center md:justify-start">
+        <svg class="spin-left size-12 shrink-0 text-accent md:size-[66px]" viewBox="0 0 66 66" aria-hidden="true"><g fill="currentColor"><rect x="25" y="1" width="16" height="64" rx="3"/><rect x="25" y="1" width="16" height="64" rx="3" transform="rotate(60 33 33)"/><rect x="25" y="1" width="16" height="64" rx="3" transform="rotate(120 33 33)"/><circle cx="33" cy="33" r="19"/></g><circle cx="33" cy="33" r="4.5" fill="#19181a"/></svg>
+        <div class="hidden w-[236px] flex-wrap gap-2 md:flex">
+          <a href="#studio" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Studio</a>
+          <a href="#credits" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Credits</a>
+          <a href="#crew" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Crew</a>
+          <a href="#methods" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Methods</a>
+          <a href="#booking" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Booking</a>
+          <a href="#faq" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">FAQ</a>
+        </div>
+        <button type="button" id="menu-btn" aria-expanded="false" aria-controls="hero-menu" class="h-[45px] rounded-[100vh] bg-accent px-[19px] font-mono text-[12.5px] uppercase text-ink transition-colors duration-200 hover:bg-lines hover:text-accent md:hidden"><span class="when-closed">Menu</span><span class="when-open hidden">Close</span></button>
+      </div>
+      <div id="hero-menu" class="hidden flex-wrap gap-2 md:hidden">
+          <a href="#studio" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Studio</a>
+          <a href="#credits" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Credits</a>
+          <a href="#crew" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Crew</a>
+          <a href="#methods" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Methods</a>
+          <a href="#booking" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">Booking</a>
+          <a href="#faq" class="inline-flex h-8 items-center rounded-[100vh] bg-accent px-[13px] font-mono text-[12.5px] uppercase leading-[16.25px] text-ink transition-colors duration-200 hover:bg-lines hover:text-accent">FAQ</a>
+      </div>
+      <h1 class="text-[46.8px] leading-[0.95] font-normal text-foreground md:text-right md:text-[4.2vw] md:leading-[1.2]">Sonic identity, tuned true.</h1>
+    </div>
+    <div aria-hidden="true" id="meter" class="ml-auto grid w-[72%] grid-cols-6 gap-x-[7px] md:w-full md:grid-cols-8 md:gap-x-[22px]">
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw] max-md:hidden" data-col="0"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="1"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="2"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="3"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="4"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="5"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw]" data-col="6"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+      <div class="flex flex-col-reverse gap-[3px] md:gap-[0.764vw] max-md:hidden" data-col="7"><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div><div class="meter-bar grain-speck h-[6px] md:h-[1.806vw]"></div></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  const box = document.querySelector(".wordmark-box"), word = document.getElementById("word");
+  function fit() { word.style.transform = "none"; word.style.transform = "scaleX(" + box.clientWidth / word.offsetWidth + ")"; }
+  fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
+  const btn = document.getElementById("menu-btn"), menu = document.getElementById("hero-menu");
+  btn.addEventListener("click", function () {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("hidden", !open); menu.classList.toggle("flex", open);
+    btn.querySelector(".when-closed").classList.toggle("hidden", open);
+    btn.querySelector(".when-open").classList.toggle("hidden", !open);
+  });
+  const cols = Array.from(document.querySelectorAll("#meter > div"));
+  let levels = [0, 1, 6, 8, 8, 8, 6, 1], t = 0;
+  function draw() { cols.forEach(function (c, i) { Array.from(c.children).forEach(function (b, r) { b.style.opacity = r < levels[i] ? "1" : "0"; }); }); }
+  draw();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(function () {
+    t++;
+    levels = levels.map(function (_, i) { return Math.max(0, Math.min(8, Math.round(4.5 + 3.5 * Math.sin(t * 0.42 - i * 0.75) + 1.5 * Math.sin(t * 0.17 + i * 1.3)))); });
+    draw();
+  }, 160);
+  function paintLang() { const zh = document.documentElement.lang === "zh-CN"; document.querySelectorAll(".lang-btn").forEach(function (b) { const on = (b.dataset.lang === "zh") === zh; b.classList.toggle("bg-accent", on); b.classList.toggle("text-ink", on); b.classList.toggle("text-accent", !on); }); setTimeout(fit, 0); }
+  document.querySelectorAll(".lang-btn").forEach(function (b) { b.addEventListener("click", function () { setTimeout(paintLang, 0); }); });
+  window.__paintLang = paintLang;
+})();
+</script>
+<script>const I18N = { zh: {
+  "Language": "语言",
+  "Montreal": "蒙特利尔",
+  "Berlin": "柏林",
+  "Seoul": "首尔",
+  "Lisbon": "里斯本",
+  "Studio": "工作室",
+  "Credits": "作品",
+  "Crew": "团队",
+  "Methods": "方法",
+  "Booking": "预约",
+  "FAQ": "问答",
+  "Menu": "菜单",
+  "Close": "关闭",
+  "Sonic identity, tuned true.": "把品牌的声音，调到最准。"
+}
+ };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+window.__paintLang && window.__paintLang();
+</script>
+</body>
+</html>

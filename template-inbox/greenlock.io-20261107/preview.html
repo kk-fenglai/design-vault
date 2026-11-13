@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumbline · Independent Wealth Oversight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+
+<style>
+html { background: #ffffff; color: #0f3026; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: #ffffff; font-family: "Manrope", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+.display { font-family: "Newsreader", "Noto Serif SC", Georgia, serif; font-weight: 500; font-size: 10.2vw; line-height: 1; margin: 0; }
+.body-l { font-size: 4.04vw; line-height: 1.58; }
+.title-s { font-size: 6.37vw; line-height: 1.28; font-weight: 600; margin: 0; }
+.row-t { font-size: 4.6vw; line-height: 1.3; }
+.cta-l { font-size: 7.2vw; line-height: 1.2; font-weight: 500; }
+@media (min-width: 768px) {
+  .display { font-size: clamp(36px, 3.785vw, 74px); line-height: 1.095; }
+  .body-l { font-size: clamp(15px, 1.432vw, 28px); line-height: 1.357; }
+  .title-s { font-size: clamp(20px, 1.841vw, 36px); line-height: 1.278; }
+  .row-t { font-size: clamp(18px, 1.841vw, 36px); line-height: 1.28; }
+  .cta-l { font-size: clamp(22px, 2.1vw, 41px); }
+}
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="zh-CN"] .display { line-height: 1.3; word-break: keep-all; }
+
+.blade { transform-box: view-box; transform-origin: 1290px 118px; animation: unfold 1.6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes unfold { from { transform: rotate(var(--fold)); opacity: 0; } to { transform: rotate(0deg); opacity: 1; } }
+.fan-sway { transform-box: view-box; transform-origin: 1290px 118px; animation: sway 14s ease-in-out 1.8s infinite alternate; }
+@keyframes sway { from { transform: rotate(0deg); } to { transform: rotate(-2.5deg); } }
+.float { animation: float 9s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-8px) rotate(-4deg); } to { transform: translateY(8px) rotate(4deg); } }
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+.prow { color: #bebebe; transition: color .4s ease; }
+.prow .ico { opacity: .5; transition: opacity .4s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.prow:hover, .prow.on { color: #0f3026; }
+.prow:hover .ico, .prow.on .ico { opacity: 1; transform: rotate(-8deg) scale(1.04); }
+.swap-a, .swap-b { transition: color .6s ease; }
+.swap-a { color: #0f3026; } .swap-b { color: #eceef0; }
+.flip .swap-a { color: #eceef0; } .flip .swap-b { color: #0f3026; }
+.set-a, .set-b { transition: opacity .6s ease, transform .6s ease; }
+.set-b { opacity: 0; transform: translateY(12px); }
+.flip .set-a { opacity: 0; transform: translateY(-12px); } .flip .set-b { opacity: 1; transform: none; }
+.rise { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.drop { animation: drop .6s ease-out both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+[data-lang][aria-pressed="true"] { background: #0f3026; color: #ffffff; }
+[data-lang][aria-pressed="false"]:hover { background: rgba(15,48,38,.1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Manrope,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.left-0{left:0}.left-\[40\%\]{left:40%}.left-\[49\.6\%\]{left:49.6%}.left-\[55\%\]{left:55%}.left-\[8\%\]{left:8%}.right-0{right:0}.top-0{top:0}.top-\[150px\]{top:150px}.top-\[222px\]{top:222px}.top-\[72px\]{top:72px}.z-10{z-index:10}.z-50{z-index:50}.order-last{order:9999}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-right:auto}.ml-auto,.mx-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-14{margin-top:3.5rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-\[72px\]{margin-top:72px}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.size-3{width:.75rem;height:.75rem}.size-\[0\.9em\]{width:.9em;height:.9em}.size-\[60px\]{width:60px;height:60px}.h-7{height:1.75rem}.h-\[100svh\]{height:100svh}.h-\[150px\]{height:150px}.h-\[260px\]{height:260px}.h-\[40px\]{height:40px}.h-\[46px\]{height:46px}.h-\[62\%\]{height:62%}.h-\[70px\]{height:70px}.h-full{height:100%}.min-h-\[300px\]{min-height:300px}.min-h-\[640px\]{min-height:640px}.w-1\/2{width:50%}.w-24{width:6rem}.w-4{width:1rem}.w-\[125px\]{width:125px}.w-\[17px\]{width:17px}.w-\[260px\]{width:260px}.w-\[62\%\]{width:62%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[1940px\]{max-width:1940px}.max-w-\[520px\]{max-width:520px}.max-w-\[560px\]{max-width:560px}.max-w-\[660px\]{max-width:660px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-scale-x-100{--tw-scale-x:-1}.-scale-x-100,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-items-center{justify-items:center}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-y-8{row-gap:2rem}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(15 48 38/var(--tw-border-opacity,1))}.border-ink\/25{border-color:rgba(15,48,38,.25)}.bg-ink{--tw-bg-opacity:1;background-color:rgb(15 48 38/var(--tw-bg-opacity,1))}.bg-mist{--tw-bg-opacity:1;background-color:rgb(233 232 233/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(244 245 243/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-l{background-image:linear-gradient(to left,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-\[18px\]{padding-bottom:18px}.pr-16{padding-right:4rem}.pt-14{padding-top:3.5rem}.pt-\[37px\]{padding-top:37px}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:Manrope,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Newsreader,Noto Serif SC,Georgia,serif}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[19px\]{font-size:19px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[25px\]{font-size:25px}.text-\[26px\]{font-size:26px}.text-\[27px\]{font-size:27px}.text-\[9px\]{font-size:9px}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.6\]{line-height:1.6}.leading-none{line-height:1}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-tight{letter-spacing:-.025em}.text-dim{--tw-text-opacity:1;color:rgb(144 146 148/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(15 48 38/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-80{opacity:.8}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-\[cubic-bezier\(\.22\2c 1\2c \.36\2c 1\)\]{transition-timing-function:cubic-bezier(.22,1,.36,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:opacity-60:hover{opacity:.6}@media not all and (min-width:768px){.max-md\:\!text-ink{--tw-text-opacity:1!important;color:rgb(15 48 38/var(--tw-text-opacity,1))!important}}@media (min-width:768px){.md\:inset-0{inset:0}.md\:left-0{left:0}.md\:left-\[45px\]{left:45px}.md\:left-\[49px\]{left:49px}.md\:left-\[95px\]{left:95px}.md\:top-\[131px\]{top:131px}.md\:top-\[227px\]{top:227px}.md\:top-\[27px\]{top:27px}.md\:top-\[330px\]{top:330px}.md\:order-none{order:0}.md\:col-span-1{grid-column:span 1/span 1}.md\:ml-\[133px\]{margin-left:133px}.md\:ml-\[134px\]{margin-left:134px}.md\:mr-6{margin-right:1.5rem}.md\:mt-14{margin-top:3.5rem}.md\:mt-9{margin-top:2.25rem}.md\:mt-\[100px\]{margin-top:100px}.md\:mt-\[30px\]{margin-top:30px}.md\:mt-\[47px\]{margin-top:47px}.md\:mt-\[48px\]{margin-top:48px}.md\:mt-\[71px\]{margin-top:71px}.md\:mt-\[95px\]{margin-top:95px}.md\:block{display:block}.md\:inline{display:inline}.md\:flex{display:flex}.md\:hidden{display:none}.md\:size-\[147px\]{width:147px;height:147px}.md\:h-\[200px\]{height:200px}.md\:h-\[320px\]{height:320px}.md\:h-\[52px\]{height:52px}.md\:h-\[53px\]{height:53px}.md\:h-full{height:100%}.md\:min-h-\[386px\]{min-height:386px}.md\:w-\[166px\]{width:166px}.md\:w-\[22px\]{width:22px}.md\:w-\[271px\]{width:271px}.md\:w-\[300px\]{width:300px}.md\:w-\[320px\]{width:320px}.md\:w-\[42\%\]{width:42%}.md\:w-\[46\%\]{width:46%}.md\:w-\[560px\]{width:560px}.md\:w-\[701px\]{width:701px}.md\:w-\[92\%\]{width:92%}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}.md\:items-center{align-items:center}.md\:items-stretch{align-items:stretch}.md\:justify-end{justify-content:flex-end}.md\:justify-center{justify-content:center}.md\:justify-between{justify-content:space-between}.md\:gap-0{gap:0}.md\:gap-12{gap:3rem}.md\:gap-3{gap:.75rem}.md\:gap-\[8\%\]{gap:8%}.md\:gap-\[83px\]{gap:83px}.md\:px-0{padding-left:0;padding-right:0}.md\:px-\[27px\]{padding-left:27px;padding-right:27px}.md\:px-\[max\(24px\2c calc\(\(100vw-1940px\)\/2\)\)\]{padding-left:max(24px,calc(50vw - 970px));padding-right:max(24px,calc(50vw - 970px))}.md\:py-0{padding-top:0;padding-bottom:0}.md\:py-\[31px\]{padding-top:31px;padding-bottom:31px}.md\:py-\[88px\]{padding-top:88px;padding-bottom:88px}.md\:py-\[94px\]{padding-top:94px;padding-bottom:94px}.md\:pb-0{padding-bottom:0}.md\:pl-\[27px\]{padding-left:27px}.md\:pt-\[70px\]{padding-top:70px}.md\:text-left{text-align:left}.md\:text-\[19px\]{font-size:19px}.md\:text-\[20px\]{font-size:20px}.md\:text-\[26px\]{font-size:26px}.md\:text-\[28px\]{font-size:28px}.md\:text-\[length\:max\(13px\2c 1\.1vw\)\]{font-size:max(13px,1.1vw)}}</style>
+</head>
+<body class="bg-white text-ink font-sans">
+
+<header class="drop fixed inset-x-0 top-0 z-50 flex h-[46px] items-center justify-between px-6 text-ink md:h-[53px] md:px-[max(24px,calc((100vw-1940px)/2))]">
+  <a href="#" aria-label="Plumbline home" class="flex items-center gap-2">
+    <svg class="h-7 w-4" viewBox="0 0 16 28" fill="none"><path d="M8 1v7" stroke="#0f3026" stroke-width="1.6" stroke-linecap="round"/><path d="M8 8l5.5 8L8 27l-5.5-11z" fill="#0f3026"/><path d="M8 8v19" stroke="#c9bdfd" stroke-width="1"/></svg>
+    <span class="font-serif text-[22px] font-medium leading-none md:text-[26px]">Plumbline</span>
+  </a>
+  <nav aria-label="Main" class="absolute left-[49.6%] hidden items-center gap-6 md:flex">
+    <a href="#services" class="body-l transition-opacity duration-300 hover:opacity-60">Services</a>
+    <a href="#" class="body-l transition-opacity duration-300 hover:opacity-60">Fees</a>
+    <a href="#" class="body-l transition-opacity duration-300 hover:opacity-60">Journal</a>
+    <a href="#" class="body-l transition-opacity duration-300 hover:opacity-60">About us</a>
+  </nav>
+  <div class="flex items-center gap-4">
+    <a href="#" class="body-l hidden transition-opacity duration-300 hover:opacity-60 md:inline">Client login</a>
+    <div role="group" aria-label="Language" class="flex rounded-full border border-ink/25 p-0.5">
+      <button type="button" data-lang="en" class="h-7 rounded-full px-2.5 text-[13px] font-semibold leading-none text-ink transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" class="h-7 rounded-full px-2.5 text-[13px] font-semibold leading-none text-ink transition-colors duration-300">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="relative bg-white text-ink font-sans">
+
+  <section class="relative h-[100svh] min-h-[640px] overflow-hidden bg-mist px-6">
+    <svg class="absolute inset-x-0 top-0 h-[62%] w-full md:inset-0 md:h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+      <defs><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <g class="fan-sway" filter="url(#soft)">
+        <path d="M1290 118L-192 -117A1500 1500 0 0 1 -91 -468Z" fill="#f3f3f1"/>
+        <path d="M1290 118L153 -512A1300 1300 0 0 1 280 -700Z" fill="#eeeeec"/>
+        <path d="M1290 118L1097 -555A700 700 0 0 1 1290 -582Z" fill="#f1f1ef"/>
+        <path d="M1290 118L1981 228A700 700 0 0 1 1890 479Z" fill="#ededeb"/>
+        <path class="blade" style="--fold:-40deg;animation-delay:.05s" d="M1290 118L1571 -194A420 420 0 0 1 1630 -129Z" fill="#b4a6fb"/>
+        <path class="blade" style="--fold:0deg;animation-delay:0.10s" d="M1290 118L576 378A760 760 0 0 1 532 171Z" fill="#c9bdfd"/>
+        <path class="blade" style="--fold:12deg;animation-delay:0.16s" d="M1290 118L690 479A700 700 0 0 1 621 323Z" fill="#1e4a45"/>
+        <path class="blade" style="--fold:23deg;animation-delay:0.22s" d="M1290 118L690 677A820 820 0 0 1 559 490Z" fill="#c9bdfd"/>
+        <path class="blade" style="--fold:35deg;animation-delay:0.28s" d="M1290 118L838 729A760 760 0 0 1 712 612Z" fill="#1e4a45"/>
+        <path class="blade" style="--fold:46deg;animation-delay:0.34s" d="M1290 118L933 901A860 860 0 0 1 743 782Z" fill="#c9bdfd"/>
+        <path class="blade" style="--fold:57deg;animation-delay:0.40s" d="M1290 118L1083 891A800 800 0 0 1 927 831Z" fill="#1e4a45"/>
+        <path class="blade" style="--fold:67deg;animation-delay:0.46s" d="M1290 118L1235 1016A900 900 0 0 1 1004 971Z" fill="#c9bdfd"/>
+        <path class="blade" style="--fold:77deg;animation-delay:0.52s" d="M1290 118L1356 955A840 840 0 0 1 1195 953Z" fill="#1e4a45"/>
+        <path class="blade" style="--fold:87deg;animation-delay:0.58s" d="M1290 118L1547 1043A960 960 0 0 1 1332 1077Z" fill="#c9bdfd"/>
+      </g>
+    </svg>
+    <div class="relative z-10 mx-auto flex h-full w-full max-w-[1940px] flex-col items-center justify-end pb-16 text-center md:items-start md:justify-center md:pb-0 md:text-left">
+      <h1 class="display rise" style="animation-delay:.3s">Every Asset.<br>Plainly Seen.</h1>
+      <p class="body-l rise mt-6 md:mt-9" style="animation-delay:.42s">Independent review that<br class="hidden md:block"> keeps your advisers honest</p>
+      <a href="#services" class="cta-l rise mt-8 inline-flex items-center gap-2 transition-opacity duration-300 hover:opacity-60 md:mt-14" style="animation-delay:.54s">Explore services
+        <svg class="size-[0.9em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <div class="flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-12 md:py-[31px] md:pl-[27px]">
+    <p class="body-l shrink-0 px-6 md:w-[300px] md:px-0">We review the work of leading<br>private banks and advisers</p>
+    <div class="relative min-w-0 flex-1 overflow-hidden">
+      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent"></div>
+      <div class="marquee">
+        <div class="flex shrink-0 items-center gap-16 pr-16 text-ink opacity-80">
+          <span class="font-serif text-[26px]">Ashcombe</span><span class="font-serif text-[24px] italic">Vireaux Frères</span><span class="text-[15px] font-semibold tracking-[0.18em]">LINDQVIST PRIVAT</span><span class="text-[24px] font-medium">Marlowe Trust</span><span class="font-serif text-[25px]">Ostend Capital</span><span class="text-[22px] font-semibold tracking-tight">Calder &amp; Rowe</span><span class="font-serif text-[27px] italic">Brightmoor</span><span class="text-[18px] font-semibold tracking-[0.3em]">KESSLING</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-16 pr-16 text-ink opacity-80" aria-hidden="true">
+          <span class="font-serif text-[26px]">Ashcombe</span><span class="font-serif text-[24px] italic">Vireaux Frères</span><span class="text-[15px] font-semibold tracking-[0.18em]">LINDQVIST PRIVAT</span><span class="text-[24px] font-medium">Marlowe Trust</span><span class="font-serif text-[25px]">Ostend Capital</span><span class="text-[22px] font-semibold tracking-tight">Calder &amp; Rowe</span><span class="font-serif text-[27px] italic">Brightmoor</span><span class="text-[18px] font-semibold tracking-[0.3em]">KESSLING</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="flex flex-col items-center bg-paper px-6 py-16 text-center md:py-[94px]">
+    <div class="reveal flex max-w-[660px] flex-col items-center">
+      <h2 class="display">Independent review across more than $3 billion in client assets</h2>
+      <p class="body-l mt-6 max-w-[520px] md:mt-[30px]">Clients cut more than $12 million in avoidable fees each year—capital that stays put and keeps working</p>
+    </div>
+    <div class="reveal mt-14 grid w-full grid-cols-2 items-center justify-items-center gap-y-8 md:mt-[100px] md:flex md:justify-center md:gap-[83px]">
+      <div class="flex h-[70px] items-center gap-1.5 text-ink md:gap-3">
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px]" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+        <span class="whitespace-nowrap font-serif text-[19px] font-medium md:text-[28px]">Ledger Review</span>
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px] -scale-x-100" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+      </div>
+      <div class="flex h-[70px] items-center gap-1.5 text-ink md:gap-3">
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px]" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+        <span class="flex flex-col items-center"><span class="whitespace-nowrap font-serif text-[14px] leading-none md:text-[20px]">Atlas Wealth Awards</span><span class="mt-1 bg-ink px-1.5 text-[9px] font-semibold tracking-[0.2em] text-white">ZURICH 2026</span></span>
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px] -scale-x-100" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+      </div>
+      <div class="col-span-2 flex h-[70px] items-center gap-1.5 text-ink md:gap-3 md:col-span-1">
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px]" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+        <span class="flex flex-col items-start"><span class="text-[9px] font-medium uppercase tracking-[0.12em]">Selected firm</span><span class="whitespace-nowrap text-[17px] font-semibold tracking-tight md:text-[19px]">Foundry Fintech 50</span></span>
+        <svg class="h-[40px] w-[17px] md:h-[52px] md:w-[22px] -scale-x-100" viewBox="0 0 28 64" fill="#0f3026" aria-hidden="true"><path d="M20 61C8 49 5 27 14 4" stroke="#0f3026" stroke-width="1.6" fill="none"/><ellipse cx="12" cy="52" rx="3" ry="7" transform="rotate(-38 12 52)"/><ellipse cx="8" cy="40" rx="3" ry="7" transform="rotate(-18 8 40)"/><ellipse cx="7.5" cy="28" rx="3" ry="6.5" transform="rotate(-2 7.5 28)"/><ellipse cx="9.5" cy="17" rx="2.8" ry="6" transform="rotate(14 9.5 17)"/><ellipse cx="14" cy="7" rx="2.5" ry="5" transform="rotate(30 14 7)"/><ellipse cx="20" cy="45" rx="2.6" ry="6" transform="rotate(38 20 45)"/><ellipse cx="17" cy="32" rx="2.4" ry="5.5" transform="rotate(26 17 32)"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <div id="strategy" class="relative flex flex-col gap-10 px-6 py-12 md:mt-[47px] md:min-h-[386px] md:flex-row md:items-stretch md:justify-between md:gap-0 md:px-[27px] md:py-0">
+    <div class="flex flex-col justify-between gap-6 md:w-[560px]">
+      <h2 class="display swap-a">Families set the<br>investment strategy</h2>
+      <h2 class="display swap-b">Plumbline verifies<br>every outcome</h2>
+    </div>
+    <div class="flex flex-1 items-center justify-center">
+      <svg class="float h-[260px] w-[260px] md:h-[320px] md:w-[320px]" viewBox="0 0 320 320" aria-hidden="true">
+        <defs><filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+        <clipPath id="hex"><path d="M160 20L281.2 90V230L160 300L38.8 230V90Z"/></clipPath></defs>
+        <g stroke="#ffffff" stroke-opacity=".7" stroke-width="1" stroke-linejoin="round">
+          <path d="M160 98L213.7 191L106.3 191Z" fill="#f6f5fb"/>
+          <path d="M160 98L213.7 191L281.2 90Z" fill="#e4def9"/>
+          <path d="M213.7 191L106.3 191L160 300Z" fill="#c9bdfd"/>
+          <path d="M106.3 191L160 98L38.8 90Z" fill="#ece9f7"/>
+          <path d="M160 20L281.2 90L160 98Z" fill="#d9d2ff"/>
+          <path d="M281.2 90L281.2 230L213.7 191Z" fill="#1e4a45" fill-opacity=".85"/>
+          <path d="M281.2 230L160 300L213.7 191Z" fill="#3d6460"/>
+          <path d="M160 300L38.8 230L106.3 191Z" fill="#c9bdfd"/>
+          <path d="M38.8 230L38.8 90L106.3 191Z" fill="#b4a6fb"/>
+          <path d="M38.8 90L160 20L160 98Z" fill="#f1effa"/>
+        </g>
+        <g clip-path="url(#hex)"><ellipse cx="232" cy="150" rx="52" ry="78" fill="#1e4a45" opacity=".35" filter="url(#haze)"/></g>
+      </svg>
+    </div>
+    <div class="relative min-h-[300px] md:w-[300px]">
+      <div class="set-a absolute inset-0">
+        <p class="body-l absolute left-0 top-0 md:left-[45px] md:top-[27px]">Strategic asset<br>allocation</p>
+        <p class="body-l absolute left-[40%] top-[72px] md:left-[95px] md:top-[131px]">Adviser<br>selection</p>
+        <p class="body-l absolute left-[8%] top-[150px] md:left-[49px] md:top-[227px]">Policy<br>portfolio</p>
+        <p class="body-l absolute left-[55%] top-[222px] md:left-0 md:top-[330px]">Investment<br>goals</p>
+      </div>
+      <div class="set-b absolute inset-0">
+        <p class="body-l absolute left-0 top-0 md:left-[45px] md:top-[27px]">Cost<br>review</p>
+        <p class="body-l absolute left-[40%] top-[72px] md:left-[95px] md:top-[131px]">Performance<br>audit</p>
+        <p class="body-l absolute left-[8%] top-[150px] md:left-[49px] md:top-[227px]">Risk<br>mapping</p>
+        <p class="body-l absolute left-[55%] top-[222px] md:left-0 md:top-[330px]">Ongoing<br>oversight</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="overflow-hidden bg-paper px-6 py-14 md:mt-[48px] md:px-[27px] md:py-[88px]">
+    <div class="mx-auto w-full max-w-[1940px]">
+      <div id="strip" class="relative flex flex-col gap-10 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] md:flex-row md:gap-[8%]">
+        <div class="page flex w-full shrink-0 flex-col gap-10 text-ink transition-colors duration-500 max-md:!text-ink md:w-[92%] md:flex-row md:justify-between md:gap-0">
+          <div class="reveal md:w-[46%]"><h3 class="title-s">Full Visibility. No Guesswork.</h3><p class="body-l mt-3">Intermediaries profit when clients cannot see the whole picture. Where nobody checks, value quietly slips away. We bring it back into view with independent benchmarks, regular performance audits and returns measured after every fee.</p></div>
+          <div class="reveal md:w-[46%]"><h3 class="title-s">The Quiet Cost of Complexity</h3><p class="body-l mt-3">Every adviser says your portfolio is working hard for you. Few mention the layers underneath: stacked fees, overlapping mandates and incentives that pull in other directions. None of this is an accident; it is how the industry is built.</p></div>
+        </div>
+        <div class="page flex w-full shrink-0 flex-col gap-10 text-dim transition-colors duration-500 max-md:!text-ink md:w-[92%] md:flex-row md:justify-between md:gap-0">
+          <div class="reveal md:w-[46%]"><h3 class="title-s">Interests That Line Up</h3><p class="body-l mt-3">We sell no funds and manage no money. Our only role is to work for the family that hires us, so full control stays with you. If we do our job well, you keep us for years because the work is useful, not because leaving is hard.</p></div>
+          <div class="reveal md:w-[46%]"><h3 class="title-s">Ready for the Next Generation</h3><p class="body-l mt-3">Will the people inheriting your wealth understand how it is run? We document structures, decisions and reporting in plain language so a handover does not start from zero.</p></div>
+        </div>
+      </div>
+      <div class="mt-[72px] hidden justify-center gap-1.5 md:flex">
+        <button type="button" class="dot size-3 rounded-full border border-ink bg-ink transition-colors duration-300" aria-label="Show slide 1"></button>
+        <button type="button" class="dot size-3 rounded-full border border-ink bg-paper transition-colors duration-300" aria-label="Show slide 2"></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="services" class="px-6 pt-14 md:px-[27px] md:pt-[70px]">
+    <h2 class="display reveal mx-auto max-w-[1940px]">See our services</h2>
+    <div class="mx-auto mt-10 flex max-w-[1940px] flex-col gap-4 md:mt-[95px] md:gap-12">
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Fee Review<br>&amp; Savings</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M60 14L100 37L60 60L20 37Z" fill="#f1effa"/><path d="M20 37L60 60V106L20 83Z" fill="#e4def9"/><path d="M60 60L100 37V83L60 106Z" fill="#d9d2ff"/></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">Map every charge across your banks, compare it with market rates and find the costs that add nothing to your results.</div>
+      </a>
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Performance<br>Audit</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M30 92L60 40L90 92Z" fill="#e4def9"/><path d="M60 40L80 26L110 78L90 92Z" fill="#d9d2ff"/><path d="M30 92L50 78H110" /></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">Measure each manager against fair benchmarks, separating skill from luck, with every figure shown after costs.</div>
+      </a>
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Private Markets<br>Review</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M60 12L72 48L108 60L72 72L60 108L48 72L12 60L48 48Z" fill="#f1effa"/><path d="M60 12V108M12 60H108M48 48L72 72M72 48L48 72" stroke-opacity=".6"/></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">Apply institutional discipline to private equity and venture holdings so commitments stay deliberate and well paced.</div>
+      </a>
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Property Holdings<br>Monitoring</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M25 60L50 35L75 60V100H25Z" fill="#e4def9"/><path d="M50 35L70 21L95 46L75 60Z" fill="#f1effa"/><path d="M75 60L95 46V86L75 100Z" fill="#d9d2ff"/></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">Track real estate across cash flow, valuation and currency, and weigh what each building costs you to hold.</div>
+      </a>
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Family Wealth<br>Reporting</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M60 10L18 60L60 74Z" fill="#f1effa"/><path d="M60 10L60 74L102 60Z" fill="#d9d2ff"/><path d="M18 60L60 74L60 110Z" fill="#e4def9"/><path d="M60 74L102 60L60 110Z" fill="#c9bdfd"/></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">One clear view of everything you own, written for owners rather than managers and ready for the next decision.</div>
+      </a>
+      <a href="#" class="prow reveal flex items-center gap-6 md:items-start md:gap-0">
+        <div class="row-t w-[62%] md:w-[271px]">Concentration Risk<br>Watch</div>
+        <div class="ico order-last ml-auto size-[60px] md:order-none md:ml-[133px] md:size-[147px]"><svg viewBox="0 0 120 120" class="h-full w-full" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M60 14L18 92L66 106Z" fill="#e4def9"/><path d="M60 14L66 106L104 82Z" fill="#d9d2ff"/><path d="M18 92L60 72L104 82" stroke-opacity=".5"/></svg></div>
+        <div class="row-t hidden md:ml-[134px] md:block md:w-[701px]">Spot the exposures that could hurt most in a bad year, long before they turn into losses that take decades to repair.</div>
+      </a>
+    </div>
+  </div>
+
+  <section class="flex flex-col gap-12 px-6 py-16 md:mt-[71px] md:flex-row md:justify-between md:px-[27px] md:py-[94px]">
+    <div class="reveal flex flex-col items-center gap-8 text-center md:w-[42%] md:items-start md:justify-end md:text-left">
+      <svg class="h-[150px] w-[125px] md:h-[200px] md:w-[166px]" viewBox="0 0 200 240" aria-hidden="true"><defs><linearGradient id="lockBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2ff"/><stop offset=".55" stop-color="#c9bdfd"/><stop offset="1" stop-color="#1e4a45"/></linearGradient><linearGradient id="lockLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9bdfd"/><stop offset="1" stop-color="#1e4a45"/></linearGradient></defs><path d="M55 112V72a45 45 0 0 1 90 0v40" fill="none" stroke="url(#lockLine)" stroke-width="16" stroke-linecap="round"/><rect x="28" y="104" width="144" height="118" rx="18" fill="url(#lockBody)"/><path d="M28 140L100 104L172 150V122L100 104Z" fill="#ffffff" fill-opacity=".35"/><circle cx="100" cy="152" r="11" fill="#ffffff" fill-opacity=".85"/><rect x="95" y="158" width="10" height="26" rx="5" fill="#ffffff" fill-opacity=".85"/></svg>
+      <h2 class="display">Data Privacy<br>&amp; Safekeeping</h2>
+    </div>
+    <div class="flex flex-col gap-10 md:w-[701px]">
+      <div class="reveal"><h3 class="title-s">Hosted in Europe</h3><p class="body-l mt-3 max-w-[560px]">Client records live on dedicated servers in a European data centre and follow local data protection law.</p></div>
+      <div class="reveal"><h3 class="title-s">Less Data by Design</h3><p class="body-l mt-3 max-w-[560px]">Identifying details are removed before anything is stored or analysed, so sensitive information stays private.</p></div>
+      <div class="reveal"><h3 class="title-s">Complete Audit Trail</h3><p class="body-l mt-3 max-w-[560px]">Every access and data transfer is logged, and clients can review the full record at any time.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="flex flex-col-reverse gap-8 bg-white px-6 pb-[18px] pt-[37px] text-[15px] leading-[1.6] text-ink md:flex-row md:justify-between md:px-[27px] md:text-[length:max(13px,1.1vw)]">
+  <div class="md:w-[42%]">
+    <p>© Plumbline, 2026</p>
+    <a href="#" class="block transition-opacity duration-300 hover:opacity-60">Privacy Policy</a>
+  </div>
+  <div class="flex md:block md:w-[701px]">
+    <p class="w-1/2 md:w-auto">Rosengasse 7, 8001 Zurich, Switzerland</p>
+    <p class="w-1/2 text-right md:w-auto md:text-left"><a href="mailto:hello@plumbline.example" class="transition-opacity duration-300 hover:opacity-60 md:mr-6">hello@plumbline.example</a><br class="md:hidden"><a href="#" class="transition-opacity duration-300 hover:opacity-60">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const strategy = document.getElementById("strategy");
+  const rows = Array.from(document.querySelectorAll(".prow"));
+  function onScroll() {
+    const vh = innerHeight;
+    strategy.classList.toggle("flip", strategy.getBoundingClientRect().top < vh * 0.45);
+    let best = null, bd = Infinity;
+    rows.forEach((r) => { const b = r.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < bd) { bd = d; best = r; } });
+    rows.forEach((r) => r.classList.toggle("on", r === best && bd < vh * 0.22));
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+  const strip = document.getElementById("strip");
+  const pages = Array.from(strip.querySelectorAll(".page"));
+  const dots = Array.from(document.querySelectorAll(".dot"));
+  let active = 0;
+  function go(i) {
+    active = i;
+    const desk = matchMedia("(min-width: 768px)").matches;
+    strip.style.transform = desk ? "translateX(" + -pages[i].offsetLeft + "px)" : "none";
+    pages.forEach((p, k) => { p.classList.toggle("text-ink", k === i); p.classList.toggle("text-dim", k !== i); });
+    dots.forEach((d, k) => { d.classList.toggle("bg-ink", k === i); d.classList.toggle("bg-paper", k !== i); });
+  }
+  dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+  pages.forEach((p, k) => p.addEventListener("click", () => { if (k !== active) go(k); }));
+  addEventListener("resize", () => go(active));
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Plumbline · Independent Wealth Oversight": "Plumbline · 独立财富监督",
+  "Plumbline home": "Plumbline 首页",
+  "Main": "主导航",
+  "Services": "服务",
+  "Fees": "收费",
+  "Journal": "观点",
+  "About us": "关于我们",
+  "Client login": "客户登录",
+  "Language": "语言",
+  "Every Asset.": "每一笔资产，",
+  "Plainly Seen.": "都看得清楚。",
+  "Independent review that": "独立审视，",
+  "keeps your advisers honest": "让你的顾问不敢松懈",
+  "Explore services": "查看服务",
+  "We review the work of leading": "我们持续审视",
+  "private banks and advisers": "各大私人银行与顾问的工作",
+  "Independent review across more than $3 billion in client assets": "独立审视的资产，已超过 30 亿美元",
+  "Clients cut more than $12 million in avoidable fees each year—capital that stays put and keeps working": "客户每年省下逾 1,200 万美元的冤枉费用——这些资本留在原处，继续发挥作用",
+  "ZURICH 2026": "苏黎世 2026",
+  "Selected firm": "入选机构",
+  "Families set the": "家族决定",
+  "investment strategy": "投资策略",
+  "Plumbline verifies": "Plumbline 核实",
+  "every outcome": "每一个结果",
+  "Strategic asset": "战略资产",
+  "allocation": "配置",
+  "Adviser": "顾问",
+  "selection": "遴选",
+  "Policy": "基准",
+  "portfolio": "组合",
+  "Investment": "投资",
+  "goals": "目标",
+  "Cost": "成本",
+  "review": "审视",
+  "Performance": "业绩",
+  "audit": "审计",
+  "Risk": "风险",
+  "mapping": "梳理",
+  "Ongoing": "持续",
+  "oversight": "监督",
+  "Full Visibility. No Guesswork.": "看得见全貌，不靠猜测。",
+  "Intermediaries profit when clients cannot see the whole picture. Where nobody checks, value quietly slips away. We bring it back into view with independent benchmarks, regular performance audits and returns measured after every fee.": "客户看不清全貌时，中间机构最容易获利；没人核对的地方，价值就会悄悄流失。我们用独立基准、定期业绩审计和扣除全部费用后的回报，把它重新摆到你眼前。",
+  "The Quiet Cost of Complexity": "复杂结构的隐性成本",
+  "Every adviser says your portfolio is working hard for you. Few mention the layers underneath: stacked fees, overlapping mandates and incentives that pull in other directions. None of this is an accident; it is how the industry is built.": "每位顾问都说你的组合在努力工作，却很少提到底下那几层：叠加的费用、重叠的委托，以及方向不一致的激励。这些都不是意外，而是行业本身的结构。",
+  "Interests That Line Up": "利益站在同一边",
+  "We sell no funds and manage no money. Our only role is to work for the family that hires us, so full control stays with you. If we do our job well, you keep us for years because the work is useful, not because leaving is hard.": "我们不卖基金，也不替人管钱，唯一的角色是为聘请我们的家族做事，控制权始终在你手里。如果我们做得好，你会留我们很多年，是因为工作有用，而不是因为难以离开。",
+  "Ready for the Next Generation": "为下一代做好准备",
+  "Will the people inheriting your wealth understand how it is run? We document structures, decisions and reporting in plain language so a handover does not start from zero.": "将来接手财富的人，能看懂它是怎么运作的吗？我们用平实的语言记录架构、决策和报告，让交接不必从零开始。",
+  "Show slide 1": "显示第 1 页",
+  "Show slide 2": "显示第 2 页",
+  "See our services": "了解我们的服务",
+  "Fee Review": "费用审视",
+  "& Savings": "与节省",
+  "Map every charge across your banks, compare it with market rates and find the costs that add nothing to your results.": "梳理你在各家银行的每一笔收费，对照市场水平，找出那些对结果毫无帮助的成本。",
+  "Audit": "审计",
+  "Measure each manager against fair benchmarks, separating skill from luck, with every figure shown after costs.": "用公允的基准衡量每一位管理人，分清实力与运气，所有数字都按扣除成本后列示。",
+  "Private Markets": "私募市场",
+  "Review": "审视",
+  "Apply institutional discipline to private equity and venture holdings so commitments stay deliberate and well paced.": "用机构级的纪律看待私募股权与创投持仓，让每一笔出资都经过深思、节奏得当。",
+  "Property Holdings": "房产持有",
+  "Monitoring": "监测",
+  "Track real estate across cash flow, valuation and currency, and weigh what each building costs you to hold.": "从现金流、估值和币种三方面跟踪名下房产，算清每一处物业的持有成本。",
+  "Family Wealth": "家族财富",
+  "Reporting": "报告",
+  "One clear view of everything you own, written for owners rather than managers and ready for the next decision.": "把你拥有的一切汇成一张清楚的全景图，写给资产的主人而不是管理人，随时支持下一个决定。",
+  "Concentration Risk": "集中度风险",
+  "Watch": "预警",
+  "Spot the exposures that could hurt most in a bad year, long before they turn into losses that take decades to repair.": "提前找出坏年景里伤害最大的敞口，别等它们变成要花几十年才能弥补的损失。",
+  "Data Privacy": "数据隐私",
+  "& Safekeeping": "与安全保管",
+  "Hosted in Europe": "托管在欧洲",
+  "Client records live on dedicated servers in a European data centre and follow local data protection law.": "客户资料存放在欧洲数据中心的专用服务器上，并遵守当地的数据保护法规。",
+  "Less Data by Design": "从设计上少存数据",
+  "Identifying details are removed before anything is stored or analysed, so sensitive information stays private.": "任何资料在存储或分析之前，都会先去掉可识别身份的细节，敏感信息始终保密。",
+  "Complete Audit Trail": "完整的审计轨迹",
+  "Every access and data transfer is logged, and clients can review the full record at any time.": "每一次访问和数据传输都有记录，客户随时可以查看完整日志。",
+  "© Plumbline, 2026": "© Plumbline，2026",
+  "Privacy Policy": "隐私政策",
+  "Rosengasse 7, 8001 Zurich, Switzerland": "瑞士苏黎世 Rosengasse 7 号，邮编 8001"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

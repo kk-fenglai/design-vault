@@ -1,0 +1,104 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-07", "scope": "site", "sectionIndex": null },
+  "meta": {
+    "title": "Tondo · Magenta Geometric-Wordmark Studio & Collective Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": ["Full-bleed magenta hero", "Geometric wordmark", "Curtain scroll", "Floating pill nav", "Colour-block cards", "Bilingual EN/ZH"],
+    "description": "Design studio and creative collective site: a sticky magenta hero with a block-built wordmark, a cream content curtain, a 15-member colour-icon grid, colour-block work cards, a dark quote carousel, a typing CTA with cycling colours and a fixed reveal footer.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#0e0e0c", "canvas": "#f8f7f3", "ink": "#121212", "ink2": "#1b1700", "muted": "#5a5a58",
+      "magenta": "#ff48a4", "lavender": "#ccd7ff", "lilac": "#f0daff", "orange": "#ff5a25", "olive": "#9e8a0f",
+      "lime": "#cdff4e", "yellow": "#dccb30", "peach": "#e8d4c4", "stone": "#efede6",
+      "chip": "rgba(17,17,17,0.05)", "line": "rgba(18,18,18,0.12)", "role": "rgba(27,23,0,0.55)"
+    },
+    "fonts": {
+      "sans": { "original": "Geist", "replacement": "Geist", "reason": "原站字体本身就在 Google Fonts" },
+      "mono": { "original": "Geist Mono", "replacement": "Geist Mono", "reason": "同上" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;600&display=swap",
+      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 400", "reason": "中性无衬线 grotesk 版面 → 气质表第 2 行;首屏字标是自绘图形,不需要展示字" }
+    },
+    "type": {
+      "h1": { "size": "16px", "weight": "400", "note": "视觉隐藏的 h1(sr-only),字标是图形" },
+      "h2": { "size": "108px (7.5vw, min 48px, max 112px)", "weight": "500", "lineHeight": "0.95", "letterSpacing": "-0.035em", "maxWidth": "6.73em" },
+      "h3": { "size": "34.56px (2.4vw, min 24px)", "weight": "500", "lineHeight": "1.1", "letterSpacing": "-0.025em" },
+      "workTitle": { "size": "48px (3.333vw, min 28px)", "weight": "500", "lineHeight": "1.05", "letterSpacing": "-0.02em" },
+      "body": { "size": "18px (mobile 17px)", "weight": "400", "lineHeight": "1.5", "letterSpacing": "-0.005em" },
+      "small": { "size": "12px", "weight": "500", "family": "Geist Mono", "letterSpacing": "0.1em", "transform": "uppercase" },
+      "textLink": { "size": "25.92px (1.8vw, min 20px)", "weight": "600", "letterSpacing": "-0.02em", "border": "2px bottom" },
+      "quote": { "size": "27.36px (1.9vw, min 20px)", "weight": "500", "lineHeight": "1.22", "letterSpacing": "-0.015em" },
+      "navLink": { "size": "14px", "weight": "500" }
+    },
+    "layout": { "maxWidth": "1440px", "paddingX": "clamp(20px, 4vw, 56px)", "gutter": "clamp(16px, 1.4vw, 24px)", "sectionPaddingY": "clamp(85px, 10.85vw, 180px)", "grid": "12 columns" },
+    "radius": { "memberCard": "20px", "workImage": "20px", "labCard": "24px", "quoteCard": "24px", "photo": "24px", "curtainTop": "24px", "pill": "100px / 9999px" },
+    "shadow": { "navPill": "0 2px 8px rgba(0,0,0,.10), 0 8px 40px rgba(0,0,0,.26)", "curtain": "0 -40px 80px -30px rgba(0,0,0,.18)", "toTop": "0 8px 32px rgba(0,0,0,.18)" },
+    "buttons": {
+      "skip": "h-[45px] px-[18px] rounded-full bg-[#121212] text-[#f8f7f3] text-sm font-medium, absolute -top-[100px] → top-4 on focus, transition top 0.2s cubic-bezier(.22,1,.36,1)",
+      "cta": "h-[49px] px-[22px] rounded-full bg-[#1b1700] text-[#f8f7f3] text-sm font-medium, hover bg #121212 + translateY(-2px), 0.3s cubic-bezier(.22,1,.36,1)"
+    }
+  },
+  "patterns": [
+    { "rule": "所有区块标题同一个 108px / 500 / 行高 0.95 / 字距 -0.035em 的两三行大字,第二行换成灰 #5a5a58(暗底上白 45%),收藏区最后一个词是品红", "evidence": ["philosophy", "founder", "collective", "labs", "work", "testimonials"] },
+    { "rule": "文字链接统一:25.92px / 600 + 2px 黑色下边框 + 品红右上箭头", "evidence": ["philosophy", "founder", "collective", "work"] },
+    { "rule": "小标签统一 Geist Mono 12px / 500 / 0.1em 大写;胶囊标签前面加 6px 品红圆点、底色 rgba(17,17,17,.05)", "evidence": ["founder chip", "lab chips", "member roles", "work labels", "footer headings"] },
+    { "rule": "颜色只在大色块里出现(满版首屏、收藏区底、作品图框、成员图标、CTA 底);卡片本身是米白或白色,没有描边就没有阴影", "evidence": ["hero", "collective", "work", "cta"] },
+    { "rule": "卡片圆角 20 / 24px,胶囊 100px;只有浮动导航、幕布上缘、回顶按钮三处用阴影", "evidence": ["members", "labs", "quotes", "nav"] },
+    { "rule": "12 栏网格、左右 clamp(20px,4vw,56px)、栏距 clamp(16px,1.4vw,24px)、区块上下 clamp(85px,10.85vw,180px)", "evidence": ["philosophy", "founder", "collective", "labs", "work", "testimonials", "cta"] },
+    { "rule": "悬停统一是「换色 + 右下角小圆钮弹出」:成员卡底色换成成员色、头像从双色调变彩色;作品图放大并叠一层卡片色(正片叠底);圆钮从下方 72px 弹上来", "evidence": ["members", "work"] }
+  ],
+  "principles": [
+    { "trigger": "首屏要有冲击力", "decision": "整屏一个纯色 + 一个巨大的几何字标,不放照片、按钮和副标题以外的东西", "reason": "让字标本身成为海报", "evidence": "首屏只有字标 + 一行标语", "restraint": true },
+    { "trigger": "页面很长、色彩很多", "decision": "颜色只放在大色块里,文字永远是黑 / 灰 / 白;不加渐变", "reason": "色块之间靠留白隔开,不打架", "evidence": "全站 0 处渐变", "restraint": true },
+    { "trigger": "导航不能挡住首屏字标", "decision": "导航做成屏幕底部居中的白色浮动胶囊", "reason": "顶部完全留给字标", "evidence": "fixed bottom 24px, 白底胶囊, 当前项深色滑块", "restraint": false },
+    { "trigger": "首屏之后怎么过渡", "decision": "首屏 sticky 钉住,米白内容层带 24px 圆角上缘像幕布一样盖上来;页脚固定在底层,内容滚完后露出", "reason": "首尾都用同一个字标形成闭环", "evidence": "hero sticky top 0;footer fixed z 5", "restraint": false }
+  ],
+  "motion": {
+    "enter": { "appliesTo": ["hero wordmark", "hero tagline"], "keyframes": "opacity 0 → 1, translateY(40px) → 0", "transition": "0.9s cubic-bezier(.22,1,.36,1), tagline delay 0.12s", "note": "原站 hero-mark-in 0.9s cubic-bezier(.22,1,.36,1);关键帧内容读不到,位移量为估计" },
+    "scrollReveal": { "appliesTo": ["cta button"], "initial": { "opacity": 0, "scale": 0.92, "y": 12 }, "transition": "0.4s cubic-bezier(.22,1,.36,1)", "once": true },
+    "loops": ["CTA 打字机:逐字 70ms、停 1.6s、删除 35ms/字,换句时底色 1.2s 过渡到下一色;光标 1s steps(1) 闪烁"],
+    "hover": {
+      "navLink": "color 0.22s cubic-bezier(.65,0,.35,1);当前项深色滑块 0.4s cubic-bezier(.22,1,.36,1)",
+      "memberCard": "background → 成员色 0.3s;图标 crossfade 0.3s;45px 圆钮 translateY(72px)→0 0.46s cubic-bezier(.34,1.56,.64,1)、opacity 0.26s",
+      "workCard": "图框反色 crossfade 0.3s;56px 圆钮同上",
+      "textLink": "箭头 translate(2px,-2px) 0.3s",
+      "cta": "bg #1b1700 → #121212 + translateY(-2px) 0.3s",
+      "footerLink": "color → rgba(255,255,255,.55) 0.15s",
+      "carouselButton": "background/color 0.3s"
+    },
+    "sticky": ["hero (sticky top 0)", "nav pill (fixed bottom)", "footer (fixed bottom, under content)"],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": false,
+    "parallax": false
+  },
+  "sections": [
+    { "role": "hero", "height": "min(100vw - 50px, 100vh) + 24px", "background": "#ff48a4", "elements": ["自绘 TONDO 几何字标 SVG(圆、方、三角、半圆拼字母),宽满屏 - 20px", "标语 STUDIO + FIELDWORK 62px/600 大写", "视觉隐藏 h1"] },
+    { "role": "content", "name": "Philosophy", "layout": "12 栏:h2 1–6 栏,右侧 8–12 栏段落 + 文字链接", "copy": { "h2": ["A stubborn", "Practice."], "p": "~166 字符" } },
+    { "role": "content", "name": "Founder", "layout": "12 栏:人像 1–5 栏 0.8 比例 24px 圆角;7–11 栏胶囊标签 + 两行名字 h2 + 段落 + 链接", "asset": "portrait" },
+    { "role": "grid", "name": "Collective", "background": "#ccd7ff", "layout": "标题行(三行 h2 + 右下链接)+ 4 行 flex(4,4,4,3)成员卡 320×274", "cards": 15 },
+    { "role": "content", "name": "Labs", "layout": "h2 + 2 栏白卡(1px 描边、24px 圆角、43px 内边距)" },
+    { "role": "content", "name": "Work", "layout": "标题行 + 两栏错落网格 5 项:宽 68% 橙 1.79 / 左列青柠 0.8 / 右列品红 1.2 + 薰衣草 1.2 / 居中 68% 橄榄 1.79" },
+    { "role": "testimonials", "background": "#0e0e0c", "layout": "h2 + 右侧 48px 圆形前后按钮 + 横向滚动 5 张 730px 米白引言卡" },
+    { "role": "cta", "background": "循环 #e8d4c4 → #dccb30 → #f0daff → #ff5a25 → #cdff4e → #ff48a4", "layout": "打字机 h2(行高 1.05)+ 49px 深色胶囊按钮" },
+    { "role": "footer", "background": "#0e0e0c", "layout": "fixed 底层:白色字标 + 标语 + 12 栏(简介 1–5,三列链接 7–8 / 9–10 / 11–12)+ 等宽版权行" }
+  ],
+  "assets": [
+    { "slot": "hero photo", "ratio": "fill", "kind": "image", "url": "https://images.unsplash.com/photo-1753164597532-43e1e15950bb", "credit": "Unsplash VLNBBV6lG3g" },
+    { "slot": "founder portrait", "ratio": "0.8", "kind": "image", "url": "https://images.unsplash.com/photo-1748015879337-ef95556c3749", "credit": "Polina Kuzovkova (Unsplash bu_boI0bycw)" },
+    { "slot": "wordmark", "kind": "svg", "source": "自绘" },
+    { "slot": "15 member portraits", "kind": "image", "source": "Unsplash 头像,黑白正片叠底到成员色,悬停显示彩色,地址见 README" },
+    { "slot": "5 work images", "kind": "image", "source": "Unsplash 实拍(画廊、渡轮、电台话筒、书堆、美术课),地址见 README" }
+  ],
+  "responsive": { "nav": "胶囊里只剩 Menu 按钮 + EN/中文;Menu 打开全屏深色菜单", "grids": "12 栏 → 单栏;成员行 flex-wrap 两列;作品单列;实验室单列", "h2": "108px → 48px", "hero": "390 宽时首屏 364px 高" },
+  "substitutions": [
+    { "what": "首屏 / 页脚几何字标", "replacement": "自绘 TONDO 字标(圆环 + 方孔、斜带 N、半圆 D、方块圆孔 O)" },
+    { "what": "成员照片和彩色字母图标", "replacement": "Unsplash 圆形头像,双色调 + 悬停彩色" },
+    { "what": "作品缩略图", "replacement": "色块 + 自绘几何图形,悬停反色" },
+    { "what": "创始人照片", "replacement": "Picsum 1027 人像" },
+    { "what": "右侧奖项徽章", "replacement": "删除(第三方品牌)" }
+  ]
+}

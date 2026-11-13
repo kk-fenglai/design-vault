@@ -1,0 +1,183 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-08",
+    "scope": "section",
+    "sectionIndex": 3
+  },
+  "meta": {
+    "brand": "Pawlore",
+    "voice": "warm community pet-story platform; short, gentle, specific place + animal names"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ff4b00",
+      "ember": "#d63f00",
+      "cream": "#fff8f0",
+      "panel": "#ffffff",
+      "cardFill": "#000000",
+      "playDisc": "rgba(0,0,0,0.6)"
+    },
+    "fonts": {
+      "display": {
+        "original": "Catalpa Ultrablack (commercial, single ultra-black weight registered at 400)",
+        "replacement": "Rubik variable, font-weight 400 + font-variation-settings 'wght' 900"
+      },
+      "body": {
+        "original": "Inter",
+        "replacement": "Inter 400/600/700"
+      },
+      "zh": {
+        "heading": "ZCOOL KuaiLe 400",
+        "body": "Noto Sans SC 400/700",
+        "reason": "rounded, playful pet brand -> 儿童/玩趣/圆润 row"
+      }
+    },
+    "type": {
+      "heroH1": "52px/56.16px -1px (mobile 28px/30.24px)",
+      "sectionTitle": "62px/62px (mobile 28px/28px)",
+      "body": "18.4px/28.52px hero, 24px panel subline",
+      "eyebrow": "13.6px 600 uppercase 0.12em",
+      "button": "15.2px 700"
+    },
+    "radii": {
+      "heroCard": "24px (split: 24px 0 0 24px / 0 24px 24px 0; mobile 20px)",
+      "panel": "32px",
+      "videoCard": "30px",
+      "button": "25px",
+      "playDisc": "50%"
+    },
+    "container": "1184px with 16px side padding (content 1152px)"
+  },
+  "patterns": [
+    "One saturated orange (#ff4b00) is the page; content sits on rounded slabs (white panels or a deeper #d63f00 panel) inset 16px from the edges",
+    "All headlines use one chunky ultra-black display face; everything else is Inter",
+    "Text on orange is cream #fff8f0, often at 78% opacity; text on white is the brand orange",
+    "Cards are outlined with 1px #ff4b00 instead of shadows; no static shadows anywhere",
+    "Pills (25px radius) for buttons; large radii (24-32px) for slabs",
+    "Soft white cloud / marble texture only behind the first screen"
+  ],
+  "principles": [
+    {
+      "trigger": "Very loud base colour",
+      "decision": "only one accent family (orange + deeper orange + cream)",
+      "reason": "keeps the orange from turning into a rainbow",
+      "evidence": "palette is #ff4b00/#d63f00/#fff8f0/#ffffff/#000",
+      "restraint": true
+    },
+    {
+      "trigger": "Depth needed for cards",
+      "decision": "1px orange outline and hover-only glow",
+      "reason": "flat print-like feel",
+      "evidence": "tokens.shadows = []",
+      "restraint": true
+    },
+    {
+      "trigger": "Display font is very heavy",
+      "decision": "used only for headlines, never for body or buttons",
+      "reason": "contrast between shouty title and quiet body",
+      "evidence": "button/body are Inter",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "scrollReveals": 0,
+    "pointerParallax": "tiny (<4px) on other blocks only; not reproduced",
+    "smoothScroll": null,
+    "clipReveals": 0
+  },
+  "responsive": {
+    "below_md": "title 28px wraps, subline 16px, cards 300x533 gap 40, one card visible"
+  },
+  "sections": [
+    {
+      "role": "grid",
+      "category": "产品/作品网格",
+      "layout": "white 32px-radius panel; title block; horizontal scroller with 10 cards 324x576 gap 24 (3 visible)",
+      "elements": [
+        "4 orange L corner brackets",
+        "h2 62px",
+        "subline 24px + '>' link",
+        "10 video cards (1px orange border, 30px radius, black fill, 64px play disc rgba(0,0,0,.6))"
+      ],
+      "motion": {
+        "entrance": "none",
+        "reveal": "none",
+        "hover": "card scale 1.02 + orange glow, 0.5s ease-in-out",
+        "drag": "mouse drag-to-scroll"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "slot": "card-1",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/45864/45864-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "坐在草地上吐舌头的柯基"
+    },
+    {
+      "slot": "card-2",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/49058/49058-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "戴圆框墨镜的灰猫"
+    },
+    {
+      "slot": "card-3",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1548/1548-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "户外喘气的棕白边牧(原片就是竖版 720×1280)"
+    },
+    {
+      "slot": "card-4",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/45843/45843-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "草地上小跑的巴哥犬"
+    },
+    {
+      "slot": "card-5",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/4103/4103-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "蜷在草帽里的暹罗猫"
+    },
+    {
+      "slot": "card-6",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/50669/50669-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "咧嘴喘气的比特犬"
+    },
+    {
+      "slot": "card-7",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1778/1778-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "被挠下巴的花白猫"
+    },
+    {
+      "slot": "card-8",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/50686/50686-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "白色背景前的黑白边牧"
+    },
+    {
+      "slot": "card-9",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/33017/33017-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "挤在一个碗边吃饭的小狗"
+    },
+    {
+      "slot": "card-10",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1552/1552-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "盯着镜头的边牧"
+    }
+  ]
+}

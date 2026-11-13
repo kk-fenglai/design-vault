@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farlight · Financial Independence Date Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #0d1b2e; color: #ffffff; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] h1, html[lang="zh-CN"] h2 { line-height: 1.3 !important; }
+  html[lang="zh-CN"] h3 { line-height: 1.35 !important; }
+    html[lang="zh-CN"] em { font-style: normal; }
+  html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { text-wrap: balance; }
+  html[lang="zh-CN"] .wordmark { letter-spacing: 0.22em !important; }
+  .hero-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 80px 80px; }
+  .hero-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 560px at 88% 14%, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 65%); }
+  .cta-rings::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-radial-gradient(ellipse 60% 50% at 50% 55%, rgba(0,0,0,0) 0 64px, rgba(0,0,0,0.12) 64px 66px); -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 55%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 55% 60% at 50% 55%, #000 30%, transparent 75%); }
+  .hv-wrap { position: relative; display: grid; gap: 56px; }
+  @media (min-width: 1100px) { .hv-wrap { grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 48px; } .hv-wrap h1 { font-size: clamp(56px, 5.9vw, 88px); } }
+  .hv-stats { display: flex; flex-wrap: wrap; gap: 28px 0; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); max-width: 560px; }
+  .hv-stat { padding-right: 28px; margin-right: 28px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .hv-stat:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .hv-stat b { display: block; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1; color: #ffffff; }
+  .hv-stat span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.5); }
+  .hv-visual { position: relative; width: 100%; max-width: 430px; aspect-ratio: 430 / 540; justify-self: center; }
+  .hv-orbit { position: absolute; left: -16%; top: -12%; width: 132%; height: 124%; pointer-events: none; color: rgba(169,176,230,0.22); }
+  .hv-orbit .hv-spin { transform-origin: 50% 50%; animation: hvSpin 60s linear infinite; }
+  .hv-card { position: absolute; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(160deg, rgba(40,51,95,0.92) 0%, rgba(20,32,58,0.94) 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .hv-main { left: 6%; right: 4%; top: 13%; padding: 22px 22px 64px; }
+  .hv-paths { right: -2%; top: 0; width: 56%; padding: 14px 16px; animation: hvFloat 7s ease-in-out infinite; }
+  .hv-rate { left: -4%; bottom: 0; width: 50%; padding: 14px 16px; animation: hvFloat 8s ease-in-out 1.2s infinite; }
+  .hv-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .hv-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 9999px; background: rgba(127,212,168,0.12); color: #9fe3bf; font-size: 10px; font-weight: 600; white-space: nowrap; }
+  .hv-chip::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: #7fd4a8; box-shadow: 0 0 0 3px rgba(127,212,168,0.18); }
+  .hv-date { margin-top: 10px; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 46px; line-height: 1; letter-spacing: -0.01em; }
+  .hv-sub { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.55); }
+  .hv-chart { display: block; width: 100%; height: 108px; margin-top: 14px; overflow: visible; }
+  .hv-chart .hv-line { stroke-dasharray: 520; stroke-dashoffset: 520; animation: hvDraw 1.8s cubic-bezier(0.22,1,0.36,1) 0.5s forwards; }
+  .hv-pulse { transform-box: fill-box; transform-origin: center; animation: hvPulse 2.4s ease-out infinite; }
+  .hv-bar { height: 6px; margin-top: 8px; border-radius: 9999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .hv-bar i { display: block; height: 100%; width: 16%; border-radius: inherit; background: linear-gradient(90deg, #a9b0e6, #b9c2ff); }
+  .hv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hv-path { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: rgba(255,255,255,0.6); }
+  .hv-path strong { font-size: 13px; font-weight: 600; color: #ffffff; white-space: nowrap; }
+  .hv-path.alt strong { color: #b9c2ff; }
+  .hv-gain { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.14); font-size: 11px; font-weight: 600; color: #9fe3bf; }
+  .hv-gauge { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px; }
+  .hv-gauge i { flex: 1; border-radius: 2px; background: rgba(255,255,255,0.14); }
+  .hv-gauge i.on { background: #a9b0e6; }
+  @keyframes hvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes hvSpin { to { transform: rotate(360deg); } }
+  @keyframes hvDraw { to { stroke-dashoffset: 0; } }
+  @keyframes hvPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
+  @media (max-width: 640px) { .hv-visual { aspect-ratio: 390 / 600; } .hv-visual { margin-bottom: 64px; } .hv-main { top: 27%; left: 4%; right: 2%; } .hv-rate { bottom: -64px; } .hv-paths { width: 64%; } .hv-rate { width: 58%; } .hv-date { font-size: 38px; } .hv-stat b { font-size: 26px; } }
+  .fi-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
+  .fi-range::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
+  .fi-range::-moz-range-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
+  .fi-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 9999px; background: #1e264c; border: 3px solid #f4f6f8; box-shadow: 0 0 0 1.5px #1e264c; }
+  .fi-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 9999px; background: #1e264c; border: 3px solid #f4f6f8; box-shadow: 0 0 0 1.5px #1e264c; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .fu1 { animation: fadeUp 0.8s ease both; }
+  .fu2 { animation: fadeUp 0.9s ease 0.1s both; }
+  .fu3 { animation: fadeUp 0.9s ease 0.2s both; }
+  .fu4 { animation: fadeUp 0.8s ease 0.3s both; }
+  .fu5 { animation: fadeUp 0.8s ease 0.4s both; }
+  .lang-btn { height: 28px; padding: 0 10px; font-size: 12px; font-weight: 600; line-height: 1; color: rgba(255,255,255,0.55); background: transparent; border: 0; cursor: pointer; transition: color .2s, background-color .2s; font-family: inherit; }
+  .lang-btn:hover { color: #ffffff; }
+  .lang-btn[aria-pressed="true"] { background: #ffffff; color: #0d1b2e; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .tri { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0;right:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.size-1\.5{width:.375rem;height:.375rem}.size-\[22px\]{width:22px;height:22px}.size-\[26px\]{width:26px;height:26px}.size-\[9px\]{width:9px;height:9px}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-2{height:.5rem}.h-9{height:2.25rem}.h-\[160px\]{height:160px}.h-\[52px\]{height:52px}.h-\[65px\]{height:65px}.h-\[70px\]{height:70px}.h-\[76px\]{height:76px}.h-full{height:100%}.h-px{height:1px}.min-h-\[100svh\]{min-height:100svh}.min-h-screen{min-height:100vh}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-\[25\%\]{width:25%}.w-\[58\%\]{width:58%}.w-\[88\%\]{width:88%}.w-full{width:100%}.max-w-\[1180px\]{max-width:1180px}.max-w-\[320px\]{max-width:320px}.max-w-\[380px\]{max-width:380px}.max-w-\[460px\]{max-width:460px}.max-w-\[480px\]{max-width:480px}.max-w-\[520px\]{max-width:520px}.max-w-\[640px\]{max-width:640px}.max-w-\[900px\]{max-width:900px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-none{list-style-type:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[auto_1fr\]{grid-template-columns:auto 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-14{gap:3.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-\[15px\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(15px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(15px*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-\[10px\]{border-radius:10px}.rounded-\[4px\]{border-radius:4px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#ced2e0\]{--tw-border-opacity:1;border-color:rgb(206 210 224/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(228 230 239/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/\[0\.12\]{border-color:hsla(0,0%,100%,.12)}.bg-\[\#0d1b2e\]\/\[0\.92\]{background-color:rgba(13,27,46,.92)}.bg-\[\#4b5fc0\]{--tw-bg-opacity:1;background-color:rgb(75 95 192/var(--tw-bg-opacity,1))}.bg-\[\#55a986\]{--tw-bg-opacity:1;background-color:rgb(85 169 134/var(--tw-bg-opacity,1))}.bg-\[\#7f9bd6\]{--tw-bg-opacity:1;background-color:rgb(127 155 214/var(--tw-bg-opacity,1))}.bg-\[\#e4e6ef\]{--tw-bg-opacity:1;background-color:rgb(228 230 239/var(--tw-bg-opacity,1))}.bg-\[\#edeef4\]{--tw-bg-opacity:1;background-color:rgb(237 238 244/var(--tw-bg-opacity,1))}.bg-\[\#eef0fb\]{--tw-bg-opacity:1;background-color:rgb(238 240 251/var(--tw-bg-opacity,1))}.bg-band{--tw-bg-opacity:1;background-color:rgb(43 52 103/var(--tw-bg-opacity,1))}.bg-indigo{--tw-bg-opacity:1;background-color:rgb(30 38 76/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(18 23 47/var(--tw-bg-opacity,1))}.bg-line{--tw-bg-opacity:1;background-color:rgb(228 230 239/var(--tw-bg-opacity,1))}.bg-navy{--tw-bg-opacity:1;background-color:rgb(13 27 46/var(--tw-bg-opacity,1))}.bg-panel{--tw-bg-opacity:1;background-color:rgb(246 247 250/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(244 246 248/var(--tw-bg-opacity,1))}.bg-positive{--tw-bg-opacity:1;background-color:rgb(14 159 94/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.bg-white\/40{background-color:hsla(0,0%,100%,.4)}.bg-white\/\[0\.08\]{background-color:hsla(0,0%,100%,.08)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#5563c7\]{--tw-gradient-from:#5563c7 var(--tw-gradient-from-position);--tw-gradient-to:rgba(85,99,199,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#7f9bd6\]{--tw-gradient-to:#7f9bd6 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-9{padding-left:2.25rem;padding-right:2.25rem}.px-\[22px\]{padding-left:22px;padding-right:22px}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-\[18px\]{padding-top:18px;padding-bottom:18px}.pb-12{padding-bottom:3rem}.pb-3{padding-bottom:.75rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pl-\[21px\]{padding-left:21px}.pt-10{padding-top:2.5rem}.pt-2{padding-top:.5rem}.pt-\[100px\]{padding-top:100px}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Playfair Display,Noto Serif SC,Georgia,serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[26px\]{font-size:26px}.text-\[30px\]{font-size:30px}.text-\[36px\]{font-size:36px}.text-\[40px\]{font-size:40px}.text-\[48px\]{font-size:48px}.text-\[52px\]{font-size:52px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.85\]{line-height:.85}.leading-\[1\.02\]{line-height:1.02}.leading-\[1\.03\]{line-height:1.03}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.65\]{line-height:1.65}.leading-\[1\.6\]{line-height:1.6}.leading-\[1\.7\]{line-height:1.7}.tracking-\[-0\.005em\]{letter-spacing:-.005em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.035em\]{letter-spacing:-.035em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[0\.04em\]{letter-spacing:.04em}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.22em\]{letter-spacing:.22em}.text-haze{--tw-text-opacity:1;color:rgb(154 160 186/var(--tw-text-opacity,1))}.text-indigo{--tw-text-opacity:1;color:rgb(30 38 76/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(18 23 47/var(--tw-text-opacity,1))}.text-lavender{--tw-text-opacity:1;color:rgb(169 176 230/var(--tw-text-opacity,1))}.text-mist{--tw-text-opacity:1;color:rgb(107 115 148/var(--tw-text-opacity,1))}.text-navy{--tw-text-opacity:1;color:rgb(13 27 46/var(--tw-text-opacity,1))}.text-positive{--tw-text-opacity:1;color:rgb(14 159 94/var(--tw-text-opacity,1))}.text-slate{--tw-text-opacity:1;color:rgb(63 71 106/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/45{color:hsla(0,0%,100%,.45)}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/60{color:hsla(0,0%,100%,.6)}.text-white\/65{color:hsla(0,0%,100%,.65)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_22px_50px_rgba\(3\2c 8\2c 29\2c 0\.24\)\]{--tw-shadow:0 22px 50px rgba(3,8,29,.24);--tw-shadow-colored:0 22px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.backdrop-blur-\[12px\]{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-85:hover{opacity:.85}@media (min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:768px){.md\:inline{display:inline}.md\:flex{display:flex}.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:size-\[30px\]{width:30px;height:30px}.md\:h-\[85px\]{height:85px}.md\:min-h-screen{min-height:100vh}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-5{gap:1.25rem}.md\:px-14{padding-left:3.5rem;padding-right:3.5rem}.md\:px-9{padding-left:2.25rem;padding-right:2.25rem}.md\:py-\[120px\]{padding-top:120px;padding-bottom:120px}.md\:py-\[140px\]{padding-top:140px;padding-bottom:140px}.md\:py-\[34px\]{padding-top:34px;padding-bottom:34px}.md\:pb-20{padding-bottom:5rem}.md\:pt-\[140px\]{padding-top:140px}.md\:text-\[21px\]{font-size:21px}.md\:text-\[34px\]{font-size:34px}.md\:text-\[39px\]{font-size:39px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[64px\]{font-size:64px}.md\:text-\[80px\]{font-size:80px}.md\:text-\[96px\]{font-size:96px}}@media (min-width:1024px){.lg\:grid-cols-\[368px_1fr\]{grid-template-columns:368px 1fr}.lg\:grid-cols-\[424px_1fr\]{grid-template-columns:424px 1fr}.lg\:gap-\[72px\]{gap:72px}}</style>
+</head>
+<body class="bg-navy font-sans text-white">
+<main class="relative min-h-screen bg-navy font-sans text-white">
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0d1b2e]/[0.92] backdrop-blur-[12px]">
+  <div class="flex h-[65px] items-center justify-between px-5 md:h-[85px] md:px-14">
+    <a href="#" class="flex items-center gap-2.5 text-white">
+      <svg viewBox="0 0 32 32" fill="none" class="size-[26px] md:size-[30px]"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M16 6 L18.2 13.8 L26 16 L18.2 18.2 L16 26 L13.8 18.2 L6 16 L13.8 13.8 Z" fill="currentColor"/></svg>
+      <span class="text-[18px] wordmark font-semibold tracking-[0.22em] md:text-[21px]">FARLIGHT</span>
+    </a>
+    <nav class="hidden items-center gap-10 text-[13px] text-white/55 md:flex">
+      <a href="#method" class="transition-colors duration-200 hover:text-white">How it works</a>
+      <a href="#calculator" class="transition-colors duration-200 hover:text-white">Calculator</a>
+      <a href="#features" class="transition-colors duration-200 hover:text-white">Features</a>
+    </nav>
+    <div class="flex items-center gap-4 md:gap-5">
+      <a href="#" class="hidden text-[13px] text-white/55 transition-colors duration-200 hover:text-white md:inline">Sign in</a>
+      <div role="group" aria-label="Language" class="flex overflow-hidden rounded-[4px] border border-white/20">
+        <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+      </div>
+      <a href="#calculator" class="hidden h-9 items-center rounded-[4px] bg-white px-[22px] text-[13px] font-semibold tracking-[0.04em] text-navy transition-opacity duration-200 hover:opacity-85 md:inline-flex">See my date</a>
+      <button type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" class="text-white md:hidden">
+        <svg id="icoMenu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="icoX" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobilePanel" class="hidden border-t border-white/10 bg-navy px-5 pb-6 pt-2 md:hidden">
+    <a href="#method" class="block py-3 text-[15px] text-white/70">How it works</a>
+    <a href="#calculator" class="block py-3 text-[15px] text-white/70">Calculator</a>
+    <a href="#features" class="block py-3 text-[15px] text-white/70">Features</a>
+    <a href="#" class="block py-3 text-[15px] text-white/70">Sign in</a>
+    <a href="#calculator" class="mt-3 flex h-12 w-full items-center justify-center rounded-[4px] bg-white text-[15px] font-semibold text-navy">See my date</a>
+  </div>
+</header>
+
+<section class="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-navy px-5 pb-12 pt-[100px] md:min-h-screen md:px-14 md:pb-20 md:pt-[140px]">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hv-wrap">
+  <div class="relative max-w-[900px]">
+    <p class="fu1 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white/55"><span class="h-px w-7 bg-white/30"></span>Independence planner</p>
+    <h1 class="fu2 mt-6 font-serif text-[52px] leading-[1.02] tracking-[-0.005em] md:text-[96px]">Pin down the year <em class="italic text-white/60">work turns optional.</em></h1>
+    <p class="fu3 mt-8 max-w-[480px] text-base font-light leading-[1.7] text-white/60">An honest freedom date built from numbers you control. Tweak a figure, weigh two paths, and watch how every decision moves the finish line.</p>
+    <a href="#calculator" class="fu4 mt-12 inline-flex h-[52px] w-full items-center justify-center rounded-[4px] bg-white px-9 text-base font-semibold text-navy transition-opacity duration-200 hover:opacity-85 md:w-auto">See my date</a>
+    <div class="fu5 mt-5 space-y-0.5 text-[12px] leading-[1.6] text-white/45">
+      <p>Set up a private workspace in about two minutes. No planner sign-off needed.</p>
+      <p>Your figures stay yours—never passed to an advisor, bank or broker.</p>
+    </div>
+    <div class="fu5 hv-stats">
+      <div class="hv-stat"><b>2 min</b><span>to your first date</span></div>
+      <div class="hv-stat"><b>2 paths</b><span>compared side by side</span></div>
+      <div class="hv-stat"><b>0 figures</b><span>shared with anyone</span></div>
+    </div>
+  </div>
+  <div class="fu3 hv-visual" aria-hidden="true">
+    <svg class="hv-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true"><g class="hv-spin"><circle cx="200" cy="200" r="190" stroke="currentColor" stroke-dasharray="2 6"/><circle cx="390" cy="200" r="3" fill="#a9b0e6"/></g><circle cx="200" cy="200" r="140" stroke="currentColor"/><circle cx="200" cy="200" r="92" stroke="currentColor" opacity="0.6"/><path d="M200 168 L206 194 L232 200 L206 206 L200 232 L194 206 L168 200 L194 194 Z" fill="rgba(169,176,230,0.18)"/></svg>
+    <div class="hv-card hv-main">
+      <div class="hv-row"><p class="hv-label">Freedom date</p><span class="hv-chip">On track</span></div>
+      <p class="hv-date"><span>SEP</span> 2042</p>
+      <p class="hv-sub">15 years, 10 months to go</p>
+      <svg class="hv-chart" viewBox="0 0 300 108" preserveAspectRatio="none" fill="none">
+        <defs><linearGradient id="hvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2ff" stop-opacity="0.32"/><stop offset="1" stop-color="#b9c2ff" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="14" x2="300" y2="14" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 5"/>
+        <text x="0" y="9" fill="rgba(255,255,255,0.5)" font-size="9" font-family="JetBrains Mono, monospace">Target $1.92M</text>
+        <path d="M4 98 C40 96 70 92 100 86 C130 80 150 70 175 60 C205 48 230 34 255 24 C270 18 282 16 292 14 L292 108 L4 108 Z" fill="url(#hvFill)"/>
+        <path class="hv-line" d="M4 98 C40 96 70 92 100 86 C130 80 150 70 175 60 C205 48 230 34 255 24 C270 18 282 16 292 14" stroke="#b9c2ff" stroke-width="2" stroke-linecap="round"/>
+        <circle class="hv-pulse" cx="292" cy="14" r="4" fill="#b9c2ff"/><circle cx="292" cy="14" r="4" fill="#ffffff"/>
+      </svg>
+      <div class="hv-row" style="margin-top:14px"><p class="hv-label">Progress to target</p><p style="font-size:12px;font-weight:600">16%</p></div>
+      <div class="hv-bar"><i></i></div>
+      <p class="hv-sub">$310k of $1.92M</p>
+    </div>
+    <div class="hv-card hv-paths">
+      <p class="hv-label">Two paths</p>
+      <div class="hv-path"><span>Current plan</span><strong><span>SEP</span> 2042</strong></div>
+      <div class="hv-path alt"><span>Save $8k more a year</span><strong><span>MAR</span> 2039</strong></div>
+      <p class="hv-gain">3 yrs 6 mo sooner</p>
+    </div>
+    <div class="hv-card hv-rate">
+      <div class="hv-row"><p class="hv-label">Drawdown rate</p><p style="font-size:13px;font-weight:600">3.75%</p></div>
+      <div class="hv-gauge"><i class="on" style="height:30%"></i><i class="on" style="height:42%"></i><i class="on" style="height:55%"></i><i class="on" style="height:68%"></i><i class="on" style="height:80%"></i><i class="on" style="height:92%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:56%"></i></div>
+      <p class="hv-sub">Within the safe range</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="method" class="bg-paper px-5 py-20 text-ink md:px-14 md:py-[120px]">
+  <div class="max-w-[640px]">
+    <p class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo"><span class="h-px w-7 bg-indigo"></span>The method</p>
+    <h2 class="mt-5 font-serif text-[36px] leading-[1.1] md:text-[48px]">Three numbers.<br><em class="italic text-mist">One honest plan.</em></h2>
+  </div>
+  <div class="mt-14 grid gap-4 md:grid-cols-3">
+    <div class="flex flex-col rounded-2xl border border-white/[0.12] p-8 text-white" style="background: linear-gradient(145deg, #28335f 0%, #1a2347 100%)">
+      <p class="flex items-center gap-3 text-[11px] tracking-[0.12em] text-white/70"><span class="h-px w-6 bg-white/40"></span>01</p>
+      <div class="mt-8 rounded-[10px] border border-white/[0.12] p-4">
+        <p class="text-[10px] font-medium text-white/70">Where you stand</p>
+        <div class="mt-3 grid grid-cols-2 gap-2.5">
+          <div class="rounded-md bg-white/[0.08] px-2.5 py-2"><p class="ui-caption text-[8px] text-white/55">Invested today</p><p class="mt-1 text-[13px] font-semibold">$310k</p></div>
+          <div class="rounded-md bg-white/[0.08] px-2.5 py-2"><p class="ui-caption text-[8px] text-white/55">Saved per year</p><p class="mt-1 text-[13px] font-semibold">$44k</p></div>
+        </div>
+      </div>
+      <h3 class="mt-7 font-serif text-[30px] leading-[1.05] tracking-[-0.035em]">Start from today.</h3>
+      <p class="mt-8 text-[15px] font-light leading-[1.6] text-white/75">Add what you've invested, what you spend each year and what you put aside. Nothing is tucked out of view.</p>
+    </div>
+    <div class="flex flex-col rounded-2xl border border-white/[0.12] p-8 text-white" style="background: linear-gradient(145deg, #1f4556 0%, #182844 100%)">
+      <p class="flex items-center gap-3 text-[11px] tracking-[0.12em] text-white/70"><span class="h-px w-6 bg-white/40"></span>02</p>
+      <div class="mt-8 rounded-[10px] border border-white/[0.12] p-4">
+        <div class="flex items-baseline justify-between"><p class="text-[10px] font-medium text-white/70">Growth curve</p><p class="text-[12px] font-semibold">6.0% growth</p></div>
+        <svg class="mt-2 h-[70px] w-full" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M20 62 C60 60 80 58 105 57 C130 56 140 46 160 44 C180 42 190 47 205 40 C225 30 235 24 250 22 C262 21 270 20 280 20 L280 70 L20 70 Z" fill="rgba(185,194,255,0.18)"/><path d="M20 62 C60 60 80 58 105 57 C130 56 140 46 160 44 C180 42 190 47 205 40 C225 30 235 24 250 22 C262 21 270 20 280 20" fill="none" stroke="#b9c2ff" stroke-width="2"/></svg>
+      </div>
+      <h3 class="mt-7 font-serif text-[30px] leading-[1.05] tracking-[-0.035em]">Pick your assumptions.</h3>
+      <p class="mt-8 text-[15px] font-light leading-[1.6] text-white/75">Set growth and drawdown rates, then line up the routes they open—every formula stays on the table.</p>
+    </div>
+    <div class="flex flex-col rounded-2xl border border-white/[0.12] p-8 text-white" style="background: linear-gradient(145deg, #34325f 0%, #211f46 100%)">
+      <p class="flex items-center gap-3 text-[11px] tracking-[0.12em] text-white/70"><span class="h-px w-6 bg-white/40"></span>03</p>
+      <div class="mt-8 rounded-[10px] border border-white/[0.12] p-4">
+        <p class="text-[10px] font-medium text-white/70">Freedom year</p>
+        <div class="mt-2 grid grid-cols-[auto_1fr] items-end gap-4"><p class="text-[24px] font-bold leading-[0.85] tracking-[-0.02em]"><span class="block">SEP</span><span class="block">2042</span></p><p class="ui-caption text-[8px] text-white/55">15 years, 10 months to go</p></div>
+      </div>
+      <h3 class="mt-7 font-serif text-[30px] leading-[1.05] tracking-[-0.035em]">Plan the next step.</h3>
+      <p class="mt-8 text-[15px] font-light leading-[1.6] text-white/75">See your date, the figure that unlocks it, and a plan to return to whenever life or markets shift.</p>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="bg-paper px-5 py-20 text-ink md:px-14 md:py-[120px]">
+  <div class="grid gap-14 lg:grid-cols-[424px_1fr]">
+    <div>
+      <p class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo"><span class="h-px w-7 bg-indigo"></span>Try it live</p>
+      <h2 class="mt-5 font-serif text-[36px] leading-[1.1] md:text-[48px]">Set your numbers.<br><em class="italic text-mist">See the year land.</em></h2>
+      <p class="mt-5 max-w-[320px] text-[14px] leading-[1.65] text-slate">Move any slider and compare outcomes. Results refresh on the spot, with every input and output in plain sight.</p>
+      <div class="mt-10 space-y-5">
+        <div><div class="flex items-baseline justify-between"><label for="r0" class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate">Current investments</label><span class="text-[16px] font-semibold text-indigo" data-out="0"></span></div><input id="r0" type="range" class="fi-range mt-2" min="0" max="2000000" step="10000" value="310000"></div>
+        <div><div class="flex items-baseline justify-between"><label for="r1" class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate">Yearly spending (goal)</label><span class="text-[16px] font-semibold text-indigo" data-out="1"></span></div><input id="r1" type="range" class="fi-range mt-2" min="20000" max="250000" step="1000" value="72000"></div>
+        <div><div class="flex items-baseline justify-between"><label for="r2" class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate">Yearly savings</label><span class="text-[16px] font-semibold text-indigo" data-out="2"></span></div><input id="r2" type="range" class="fi-range mt-2" min="0" max="200000" step="1000" value="44000"></div>
+        <div><div class="flex items-baseline justify-between"><label for="r3" class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate">Assumed annual growth</label><span class="text-[16px] font-semibold text-indigo" data-out="3"></span></div><input id="r3" type="range" class="fi-range mt-2" min="1" max="12" step="0.1" value="6"></div>
+        <div><div class="flex items-baseline justify-between"><label for="r4" class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate">Drawdown rate</label><span class="text-[16px] font-semibold text-indigo" data-out="4"></span></div><input id="r4" type="range" class="fi-range mt-2" min="2.5" max="6" step="0.05" value="3.75"></div>
+      </div>
+      <p class="mt-10 text-[12px] leading-[1.6] text-haze">For illustration only—not financial advice. Assumes steady nominal growth and reflects only the figures you enter.</p>
+    </div>
+    <div class="space-y-5">
+      <div class="grid overflow-hidden rounded-[10px] border border-line bg-white sm:grid-cols-3">
+        <div class="px-5 py-6"><p class="text-[10px] font-medium uppercase tracking-[0.16em] text-mist">Your target</p><p class="mt-2 text-[22px] font-semibold text-indigo" data-out="target"></p></div>
+        <div class="bg-indigo px-5 py-6"><p class="text-[10px] font-medium uppercase tracking-[0.16em] text-white/60">Your year</p><p class="mt-2 text-[22px] font-semibold text-white" data-out="date"></p></div>
+        <div class="px-5 py-6"><p class="text-[10px] font-medium uppercase tracking-[0.16em] text-mist">Time to go</p><p class="mt-2 text-[22px] font-semibold text-indigo" data-out="togo"></p></div>
+      </div>
+      <div class="rounded-[10px] border border-line bg-white p-6">
+        <div class="flex items-baseline justify-between"><p class="text-[10px] font-medium uppercase tracking-[0.16em] text-mist">Progress to target</p><p class="text-[14px] font-semibold text-indigo" data-out="pct"></p></div>
+        <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-[#edeef4]"><div class="h-full rounded-full bg-indigo" data-out="bar"></div></div>
+        <div class="mt-2 flex justify-between font-mono text-[10px] text-mist"><span data-out="today"></span><span data-out="goal"></span></div>
+      </div>
+      <div class="rounded-[10px] border border-line bg-white p-5">
+        <div class="flex items-baseline justify-between"><p class="text-[10px] font-medium uppercase tracking-[0.16em] text-mist">Projection</p><p class="text-[12px] text-mist">From your assumptions</p></div>
+        <svg id="chart" class="mt-4 w-full" viewBox="0 0 760 270"></svg>
+      </div>
+      <a href="#" class="flex h-[52px] w-full items-center justify-center rounded-[4px] bg-navy text-base font-semibold text-white transition-opacity duration-200 hover:opacity-85">See my date</a>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="bg-ink px-5 py-20 text-white md:px-14 md:py-[120px]">
+  <div class="max-w-[640px]">
+    <p class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white/60"><span class="h-px w-6 bg-white/30"></span>Made for the long game</p>
+    <h2 class="mt-5 font-serif text-[40px] leading-[1.05] tracking-[-0.02em] md:text-[64px]">Look past<br><em class="italic text-lavender">your freedom date.</em></h2>
+    <p class="mt-5 max-w-[520px] text-[17px] font-light leading-[1.6] text-white/70">Follow the trend, test the decisions ahead of you, and see how retirement income might hold up for decades.</p>
+  </div>
+  <div class="mt-14 grid gap-4 md:grid-cols-2">
+    <div class="flex flex-col rounded-2xl border border-white/10 p-8" style="background: linear-gradient(125deg, #2e3a75 0%, #1d254d 58%, #182044 100%)">
+      <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/65"><span class="h-px w-6 bg-white/40"></span>What-if planner</p>
+      <h3 class="mt-5 max-w-[380px] font-serif text-[30px] leading-[1.02] tracking-[-0.035em] md:text-[39px]">Try the paths you're weighing.</h3>
+      <p class="mt-5 max-w-[380px] text-[14px] font-light leading-[1.6] text-white/70">Set your current course beside the moves you're considering—saving harder, stopping earlier—without losing the original plan.</p>
+      <div class="mt-auto pt-10">
+        <div class="rounded-[10px] bg-panel p-5 text-indigo shadow-[0_22px_50px_rgba(3,8,29,0.24)]">
+          <div class="flex gap-5 border-b border-line pb-3 text-[11px]"><span class="font-semibold">Current plan</span><span class="text-mist">What-if</span></div>
+          <div class="mt-3 space-y-2.5">
+            <div class="flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-3"><span class="size-1.5 rounded-full bg-[#4b5fc0]"></span><div><p class="text-[9px] text-mist">Baseline</p><p class="text-[11px] font-semibold">Today's course</p></div><span class="ml-auto text-[12px] font-semibold">2040</span></div>
+            <div class="flex items-center gap-3 rounded-lg border border-[#ced2e0] bg-[#eef0fb] px-4 py-3"><span class="size-1.5 rounded-full bg-positive"></span><div><p class="text-[9px] text-mist">Stop by 2036</p><p class="text-[11px] font-semibold">Monthly saving needed</p></div><span class="ml-auto text-[12px] font-semibold">$1,140</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col rounded-2xl border border-white/10 p-8" style="background: linear-gradient(145deg, #1f4556 0%, #182844 100%)">
+      <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/65"><span class="h-px w-6 bg-white/40"></span>Wealth timeline</p>
+      <h3 class="mt-5 max-w-[380px] font-serif text-[30px] leading-[1.02] tracking-[-0.035em] md:text-[39px]">Watch your net worth climb.</h3>
+      <p class="mt-5 max-w-[380px] text-[14px] font-light leading-[1.6] text-white/70">Record balances over time and follow the holdings, debts and long-run trend behind your figure.</p>
+      <div class="mt-10 rounded-[10px] bg-panel p-5 text-indigo shadow-[0_22px_50px_rgba(3,8,29,0.24)]">
+        <p class="text-[10px] text-mist">Net worth</p>
+        <p class="mt-1 text-[22px] font-bold tracking-[-0.02em]">$318,900</p>
+        <p class="mt-1 text-[10px] text-positive">+7.2% over 12 months</p>
+        <svg class="mt-4 h-[160px] w-full" viewBox="0 0 560 160" preserveAspectRatio="none"><g stroke="#e4e6ef"><line x1="0" y1="30" x2="560" y2="30"/><line x1="0" y1="80" x2="560" y2="80"/><line x1="0" y1="130" x2="560" y2="130"/></g><path d="M0 136 C40 130 70 122 110 120 C140 118 150 122 180 112 C220 98 240 96 270 99 C300 102 320 80 350 74 C380 68 390 80 410 66 C440 44 460 42 480 44 C500 46 520 30 560 12 L560 160 L0 160 Z" fill="#e3e5f6"/><path d="M0 136 C40 130 70 122 110 120 C140 118 150 122 180 112 C220 98 240 96 270 99 C300 102 320 80 350 74 C380 68 390 80 410 66 C440 44 460 42 480 44 C500 46 520 30 560 12" fill="none" stroke="#5563c7" stroke-width="3.5"/></svg>
+      </div>
+    </div>
+    <div class="flex flex-col rounded-2xl border border-white/10 p-8" style="background: linear-gradient(145deg, #34325f 0%, #211f46 100%)">
+      <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/65"><span class="h-px w-6 bg-white/40"></span>Drawdown runway</p>
+      <h3 class="mt-5 max-w-[380px] font-serif text-[30px] leading-[1.02] tracking-[-0.035em] md:text-[39px]">Plan past the first year off.</h3>
+      <p class="mt-5 max-w-[380px] text-[14px] font-light leading-[1.6] text-white/70">Map withdrawals, portfolio balance and income across retirement—not only the moment you cross the line.</p>
+      <div class="mt-auto pt-10">
+        <div class="rounded-[10px] bg-panel p-5 text-indigo shadow-[0_22px_50px_rgba(3,8,29,0.24)]">
+          <div class="flex items-baseline justify-between"><p class="text-[10px] text-mist">Expected drawdown runway</p><p class="text-[17px] font-bold">38+ years</p></div>
+          <div class="mt-3 h-2 rounded-full bg-[#e4e6ef]"><div class="h-full w-[88%] rounded-full bg-gradient-to-r from-[#5563c7] to-[#7f9bd6]"></div></div>
+          <div class="mt-2 flex justify-between text-[9px] text-mist"><span>First year off</span><span>Long horizon</span></div>
+          <div class="my-4 h-px bg-line"></div>
+          <div class="flex justify-between text-[10px]"><span class="text-mist">Income mix</span><span class="font-semibold">Withdrawals + pension</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col rounded-2xl border border-white/10 p-8" style="background: linear-gradient(145deg, #1e4a45 0%, #17303a 100%)">
+      <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/65"><span class="h-px w-6 bg-white/40"></span>Public pension</p>
+      <h3 class="mt-5 max-w-[380px] font-serif text-[30px] leading-[1.02] tracking-[-0.035em] md:text-[39px]">See the whole retirement picture.</h3>
+      <p class="mt-5 max-w-[380px] text-[14px] font-light leading-[1.6] text-white/70">Fold an estimate of state pension income into your freedom math and your retirement cash-flow view.</p>
+      <div class="mt-10 rounded-[10px] bg-panel p-5 text-indigo shadow-[0_22px_50px_rgba(3,8,29,0.24)]">
+        <p class="text-[10px] text-mist">Retirement income mix</p>
+        <div class="mt-4 flex h-[76px] overflow-hidden rounded-lg"><div class="w-[58%] bg-[#4b5fc0]"></div><div class="w-[25%] bg-[#7f9bd6]"></div><div class="flex-1 bg-[#55a986]"></div></div>
+        <div class="mt-3 flex gap-4 text-[9px] text-mist"><span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-[#4b5fc0]"></span>Portfolio withdrawals</span><span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-[#55a986]"></span>State pension estimate</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 flex flex-col gap-6 rounded-2xl border border-white/[0.12] bg-band px-6 py-7 md:flex-row md:items-center md:justify-between md:px-9 md:py-[34px]">
+    <div>
+      <p class="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/65"><span class="h-px w-6 bg-white/40"></span>Plan backwards…</p>
+      <h3 class="mt-2 font-serif text-[26px] leading-[1.1] tracking-[-0.03em] md:text-[34px]">Turn a target year into a saving plan.</h3>
+      <p class="mt-2 text-[14px] font-light text-white/70">Pick the age or year you care about, then see what you'd need to set aside each month to reach it.</p>
+    </div>
+    <a href="#calculator" class="inline-flex h-[52px] shrink-0 items-center justify-center rounded-[4px] bg-white px-9 text-base font-semibold text-navy transition-opacity duration-200 hover:opacity-85">See my date</a>
+  </div>
+  <p class="mt-6 max-w-[520px] text-[11px] leading-[1.6] text-white/80">Planning illustrations only. Pension estimates are not financial advice or a promise of future income.</p>
+</section>
+
+<section id="faq" class="bg-paper px-5 py-20 text-ink md:px-14 md:py-[120px]">
+  <div class="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[368px_1fr] lg:gap-[72px]">
+    <div>
+      <p class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-indigo"><span class="h-px w-7 bg-indigo"></span>FAQ</p>
+      <h2 class="mt-5 font-serif text-[36px] leading-[1.1] md:text-[48px]">Straight answers before you run the numbers.</h2>
+    </div>
+    <div class="space-y-[15px]">
+      <details class="group rounded-[10px] border border-line bg-white px-5"><summary class="flex cursor-pointer list-none items-center gap-3 py-[18px] text-base font-semibold text-indigo"><svg viewBox="0 0 10 10" class="tri size-[9px] shrink-0 transition-transform duration-200"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg>Does Farlight link to my bank?</summary><p class="pb-5 pl-[21px] text-[14px] leading-[1.7] text-slate">No. You type in the balances yourself, so no login details are stored and nothing syncs in the background.</p></details>
+      <details class="group rounded-[10px] border border-line bg-white px-5"><summary class="flex cursor-pointer list-none items-center gap-3 py-[18px] text-base font-semibold text-indigo"><svg viewBox="0 0 10 10" class="tri size-[9px] shrink-0 transition-transform duration-200"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg>Is Farlight giving financial advice?</summary><p class="pb-5 pl-[21px] text-[14px] leading-[1.7] text-slate">No. It is a planning tool that shows the arithmetic behind your inputs. Talk to a licensed adviser before acting on any result.</p></details>
+      <details class="group rounded-[10px] border border-line bg-white px-5"><summary class="flex cursor-pointer list-none items-center gap-3 py-[18px] text-base font-semibold text-indigo"><svg viewBox="0 0 10 10" class="tri size-[9px] shrink-0 transition-transform duration-200"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg>Who is Farlight built for?</summary><p class="pb-5 pl-[21px] text-[14px] leading-[1.7] text-slate">Anyone saving toward the point where investments cover living costs, from first-year savers to people a few years out.</p></details>
+      <details class="group rounded-[10px] border border-line bg-white px-5"><summary class="flex cursor-pointer list-none items-center gap-3 py-[18px] text-base font-semibold text-indigo"><svg viewBox="0 0 10 10" class="tri size-[9px] shrink-0 transition-transform duration-200"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg>How is a freedom date worked out?</summary><p class="pb-5 pl-[21px] text-[14px] leading-[1.7] text-slate">Your target is yearly spending divided by your drawdown rate. We grow today's balance and savings at your assumed rate until it reaches that figure.</p></details>
+      <details class="group rounded-[10px] border border-line bg-white px-5"><summary class="flex cursor-pointer list-none items-center gap-3 py-[18px] text-base font-semibold text-indigo"><svg viewBox="0 0 10 10" class="tri size-[9px] shrink-0 transition-transform duration-200"><path d="M1 0 L9 5 L1 10 Z" fill="currentColor"/></svg>What counts as invested assets?</summary><p class="pb-5 pl-[21px] text-[14px] leading-[1.7] text-slate">Money you hold for the long term and could draw on later: brokerage and retirement accounts, index funds and similar holdings.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-rings relative overflow-hidden bg-navy px-5 py-24 text-center md:px-14 md:py-[140px]">
+  <div class="relative mx-auto max-w-[460px]">
+    <h2 class="font-serif text-[48px] leading-[1.03] md:text-[80px]">Swap the guesswork for a date.</h2>
+    <a href="#calculator" class="mt-8 inline-flex h-[52px] items-center justify-center rounded-[4px] bg-white px-9 text-base font-semibold text-navy transition-opacity duration-200 hover:opacity-85">See my date</a>
+    <div class="mt-5 space-y-0.5 text-[12px] leading-[1.6] text-white/45">
+      <p>Set up a private workspace in about two minutes. No planner sign-off needed.</p>
+      <p>Your figures stay yours—never passed to an advisor, bank or broker.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 bg-navy px-5 py-10 md:px-14">
+  <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <a href="#" class="flex items-center gap-2 text-white/45">
+      <svg viewBox="0 0 32 32" fill="none" class="size-[22px]"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M16 6 L18.2 13.8 L26 16 L18.2 18.2 L16 26 L13.8 18.2 L6 16 L13.8 13.8 Z" fill="currentColor"/></svg>
+      <span class="text-[16px] wordmark font-semibold tracking-[0.22em]">FARLIGHT</span>
+    </a>
+    <p class="text-[12px] text-white/45">© 2026 Farlight. Freedom, plotted in plain sight.</p>
+    <div class="flex flex-wrap items-center gap-5 text-[12px] text-white/85">
+      <a href="#" class="transition-colors duration-200 hover:text-white">About</a>
+      <a href="#" class="transition-colors duration-200 hover:text-white">Journal</a>
+      <a href="#" class="transition-colors duration-200 hover:text-white">Privacy</a>
+      <a href="#" class="transition-colors duration-200 hover:text-white">Terms</a>
+      <a href="#" class="transition-colors duration-200 hover:text-white">Contact</a>
+      <a href="#" aria-label="LinkedIn" class="transition-colors duration-200 hover:text-white"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</main>
+<script>
+  // mobile menu
+  (function () {
+    const btn = document.getElementById("menuBtn"), panel = document.getElementById("mobilePanel");
+    const set = (open) => { panel.classList.toggle("hidden", !open); btn.setAttribute("aria-expanded", String(open)); document.getElementById("icoMenu").classList.toggle("hidden", open); document.getElementById("icoX").classList.toggle("hidden", !open); };
+    btn.addEventListener("click", () => set(panel.classList.contains("hidden")));
+    panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => set(false)));
+  })();
+</script>
+<script>const I18N = { zh: {
+ "Farlight · Financial Independence Date Planner": "Farlight · 财务自由日期规划",
+ "How it works": "运作方式",
+ "Calculator": "计算器",
+ "Features": "功能",
+ "Sign in": "登录",
+ "See my date": "算出我的日期",
+ "Open menu": "打开菜单",
+ "Language": "语言",
+ "Independence planner": "财务自由规划",
+ "2 min": "2 分钟",
+ "to your first date": "算出第一个日期",
+ "2 paths": "2 条路线",
+ "compared side by side": "并排对比",
+ "0 figures": "0 条数据",
+ "shared with anyone": "外传给任何人",
+ "Freedom date": "自由日期",
+ "On track": "进度正常",
+ "Target $1.92M": "目标 192 万美元",
+ "$310k of $1.92M": "31 万 / 192 万美元",
+ "Two paths": "两条路线",
+ "Save $8k more a year": "每年多存 8 千美元",
+ "MAR": "3 月",
+ "3 yrs 6 mo sooner": "提前 3 年 6 个月",
+ "Within the safe range": "处在稳健区间",
+ "Pin down the year": "算准那一年：",
+ "work turns optional.": "工作从此变成可选项。",
+ "An honest freedom date built from numbers you control. Tweak a figure, weigh two paths, and watch how every decision moves the finish line.": "一个诚实的自由日期，完全由你掌握的数字算出。改一个数、比两条路，看清每个决定怎样推动终点线。",
+ "Set up a private workspace in about two minutes. No planner sign-off needed.": "大约两分钟建好私人工作台，无需理财顾问审批。",
+ "Your figures stay yours—never passed to an advisor, bank or broker.": "你的数字只属于你——不会交给顾问、银行或券商。",
+ "The method": "方法",
+ "Three numbers.": "三个数字，",
+ "One honest plan.": "一份诚实的计划。",
+ "Where you stand": "你的起点",
+ "Invested today": "已投资金额",
+ "Saved per year": "每年储蓄",
+ "Start from today.": "从今天出发。",
+ "Add what you've invested, what you spend each year and what you put aside. Nothing is tucked out of view.": "填入已投资的金额、每年的开销和储蓄额。每一项都摆在明处。",
+ "Growth curve": "增长曲线",
+ "6.0% growth": "年增长 6.0%",
+ "Pick your assumptions.": "选定你的假设。",
+ "Set growth and drawdown rates, then line up the routes they open—every formula stays on the table.": "设定增长率和提取率，把它们带来的路径并排比较——每条公式都摊开给你看。",
+ "Freedom year": "自由之年",
+ "SEP": "9 月",
+ "15 years, 10 months to go": "还有 15 年 10 个月",
+ "Plan the next step.": "规划下一步。",
+ "See your date, the figure that unlocks it, and a plan to return to whenever life or markets shift.": "看到你的日期、解锁它的那个数字，以及一份生活或市场变化时随时可以回看的计划。",
+ "Try it live": "现场试算",
+ "Set your numbers.": "填好你的数字，",
+ "See the year land.": "看年份落定。",
+ "Move any slider and compare outcomes. Results refresh on the spot, with every input and output in plain sight.": "拖动任意滑块，比较不同结果。数字即时刷新，每项输入和结果都一目了然。",
+ "Current investments": "当前投资",
+ "Yearly spending (goal)": "每年开销（目标）",
+ "Yearly savings": "每年储蓄",
+ "Assumed annual growth": "假设年增长率",
+ "Drawdown rate": "提取率",
+ "For illustration only—not financial advice. Assumes steady nominal growth and reflects only the figures you enter.": "仅作示意，不构成理财建议。模型假设名义增长率恒定，只反映你输入的数字。",
+ "Your target": "你的目标",
+ "Your year": "你的年份",
+ "Time to go": "剩余时间",
+ "Progress to target": "目标进度",
+ "Projection": "走势预测",
+ "From your assumptions": "基于你的假设",
+ "Made for the long game": "为长远打算",
+ "Look past": "看得比",
+ "your freedom date.": "自由日期更远。",
+ "Follow the trend, test the decisions ahead of you, and see how retirement income might hold up for decades.": "跟踪趋势，检验眼前的决定，看看退休收入能否撑过几十年。",
+ "What-if planner": "假设规划",
+ "Try the paths you're weighing.": "试走你正在权衡的路。",
+ "Set your current course beside the moves you're considering—saving harder, stopping earlier—without losing the original plan.": "把当前路线和你考虑中的选择放在一起——多存一点、早点停下——原计划始终保留。",
+ "Current plan": "当前计划",
+ "What-if": "假设方案",
+ "Baseline": "基准",
+ "Today's course": "现在的路线",
+ "Stop by 2036": "2036 年前停工",
+ "Monthly saving needed": "每月需储蓄",
+ "Wealth timeline": "资产时间线",
+ "Watch your net worth climb.": "看着净资产一路向上。",
+ "Record balances over time and follow the holdings, debts and long-run trend behind your figure.": "定期记录余额，追踪数字背后的持仓、负债和长期走势。",
+ "Net worth": "净资产",
+ "+7.2% over 12 months": "近 12 个月 +7.2%",
+ "Drawdown runway": "提取跑道",
+ "Plan past the first year off.": "规划退休第一年之后。",
+ "Map withdrawals, portfolio balance and income across retirement—not only the moment you cross the line.": "铺开整个退休期的提取额、组合余额和收入——不只是越过终点线的那一刻。",
+ "Expected drawdown runway": "预计可提取年限",
+ "38+ years": "38 年以上",
+ "First year off": "退休第一年",
+ "Long horizon": "长期视角",
+ "Income mix": "收入构成",
+ "Withdrawals + pension": "提取 + 养老金",
+ "Public pension": "公共养老金",
+ "See the whole retirement picture.": "看清完整的退休图景。",
+ "Fold an estimate of state pension income into your freedom math and your retirement cash-flow view.": "把国家养老金的估算并入你的自由测算和退休现金流视图。",
+ "Retirement income mix": "退休收入构成",
+ "Portfolio withdrawals": "组合提取",
+ "State pension estimate": "国家养老金估算",
+ "Plan backwards…": "倒推规划…",
+ "Turn a target year into a saving plan.": "把目标年份变成储蓄计划。",
+ "Pick the age or year you care about, then see what you'd need to set aside each month to reach it.": "选一个你在意的年龄或年份，看看每月要存多少才能按时到达。",
+ "Planning illustrations only. Pension estimates are not financial advice or a promise of future income.": "以上仅为规划示意。养老金估算不构成理财建议，也不保证未来收入。",
+ "FAQ": "常见问题",
+ "Straight answers before you run the numbers.": "开算之前，先把问题讲清楚。",
+ "Does Farlight link to my bank?": "Farlight 会连接我的银行账户吗？",
+ "No. You type in the balances yourself, so no login details are stored and nothing syncs in the background.": "不会。余额由你自己填写，不保存任何登录信息，也不会在后台同步。",
+ "Is Farlight giving financial advice?": "Farlight 提供理财建议吗？",
+ "No. It is a planning tool that shows the arithmetic behind your inputs. Talk to a licensed adviser before acting on any result.": "不提供。它是规划工具，只展示你输入背后的算式。依据结果行动前，请先咨询持牌顾问。",
+ "Who is Farlight built for?": "Farlight 适合谁？",
+ "Anyone saving toward the point where investments cover living costs, from first-year savers to people a few years out.": "适合所有为「投资收益覆盖生活开销」而储蓄的人，无论刚起步还是只差几年。",
+ "How is a freedom date worked out?": "自由日期是怎么算出来的？",
+ "Your target is yearly spending divided by your drawdown rate. We grow today's balance and savings at your assumed rate until it reaches that figure.": "目标金额等于每年开销除以提取率。我们按你假设的增长率滚动今天的余额和储蓄，直到达到这个数字。",
+ "What counts as invested assets?": "哪些算作投资资产？",
+ "Money you hold for the long term and could draw on later: brokerage and retirement accounts, index funds and similar holdings.": "你长期持有、日后可以动用的钱：证券账户、退休账户、指数基金及类似资产。",
+ "Swap the guesswork for a date.": "告别猜测，拿到日期。",
+ "© 2026 Farlight. Freedom, plotted in plain sight.": "© 2026 Farlight。把自由清楚地画出来。",
+ "About": "关于",
+ "Journal": "专栏",
+ "Privacy": "隐私",
+ "Terms": "条款",
+ "Contact": "联系我们"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+<script>
+  // live calculator (runs after the language runtime so its text is rendered per language)
+  (function () {
+    const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const ins = [0,1,2,3,4].map((i) => document.getElementById("r" + i));
+    const out = (k) => document.querySelector('[data-out="' + k + '"]');
+    const zh = () => document.documentElement.lang === "zh-CN";
+    const k = (v) => "$" + Math.round(v / 1000) + "K";
+    const sk = (v) => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1000) + "k";
+    const fmt = [k, k, k, (v) => Number(v).toFixed(1) + "%", (v) => Number(v).toFixed(2) + "%"];
+    const NS = "http://www.w3.org/2000/svg";
+    function render() {
+      const [a, s, v, g, w] = ins.map((el) => Number(el.value));
+      ins.forEach((el, i) => { el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min)) * 100 + "%"); out(i).textContent = fmt[i](el.value); });
+      const target = s / (w / 100), r = Math.pow(1 + g / 100, 1 / 12) - 1;
+      const pts = [a]; let b = a, m = 0;
+      while (b < target && m < 600) { b = b * (1 + r) + v / 12; m++; pts.push(b); }
+      const idx = 10 + m, mon = idx % 12, yr = 2026 + Math.floor(idx / 12);
+      const dateTxt = zh() ? yr + " 年 " + (mon + 1) + " 月" : MONTHS[mon] + " " + yr;
+      const y = Math.floor(m / 12), mo = m % 12;
+      out("target").textContent = "$" + Math.round(target).toLocaleString("en-US");
+      out("date").textContent = dateTxt;
+      out("togo").textContent = zh() ? y + " 年 " + mo + " 个月" : y + "y " + mo + "m";
+      const pct = Math.min(100, (a / target) * 100);
+      out("pct").textContent = pct.toFixed(1) + "%";
+      out("bar").style.width = pct + "%";
+      out("today").textContent = zh() ? "今天 " + sk(a) : sk(a) + " today";
+      out("goal").textContent = zh() ? "目标 " + sk(target) : sk(target) + " target";
+      // chart
+      const svg = document.getElementById("chart"); svg.innerHTML = "";
+      const X0 = 64, X1 = 736, Y0 = 20, Y1 = 236, yMax = target * 1.1, n = Math.max(1, pts.length - 1);
+      const px = (i) => X0 + (i / n) * (X1 - X0), py = (val) => Y1 - (Math.min(val, yMax) / yMax) * (Y1 - Y0);
+      const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const kk in attrs) e.setAttribute(kk, attrs[kk]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+      const defs = el("defs", {}); defs.innerHTML = '<linearGradient id="fiArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e264c" stop-opacity="0.14"/><stop offset="1" stop-color="#1e264c" stop-opacity="0"/></linearGradient>';
+      for (let i = 0; i <= 4; i++) { const yy = Y1 - (i / 4) * (Y1 - Y0); el("line", { x1: X0, x2: X1, y1: yy, y2: yy, stroke: "#e4e6ef" }); el("text", { x: 52, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: "#9aa0ba" }, "$" + ((yMax * i / 4) / 1e6).toFixed(1) + "M"); }
+      const startYear = 2026, endYear = yr;
+      [0, 1, 2, 3].forEach((i) => { const yrL = Math.round(startYear + (endYear - startYear) * i / 3); el("text", { x: X0 + (i / 3) * (X1 - X0), y: 258, "text-anchor": i === 0 ? "start" : i === 3 ? "end" : "middle", "font-size": 11, fill: "#9aa0ba" }, String(yrL)); });
+      let d = ""; pts.forEach((p, i) => { d += (i ? " L" : "M") + px(i).toFixed(1) + " " + py(p).toFixed(1); });
+      el("path", { d: d + " L" + X1 + " " + Y1 + " L" + X0 + " " + Y1 + " Z", fill: "url(#fiArea)" });
+      el("path", { d, fill: "none", stroke: "#1e264c", "stroke-width": 2.5 });
+      const ty = py(target);
+      el("line", { x1: X0, x2: X1, y1: ty, y2: ty, stroke: "#9aa0ba", "stroke-dasharray": "3 4" });
+      el("text", { x: X1, y: ty - 10, "text-anchor": "end", "font-size": 11, "font-weight": 600, "letter-spacing": 1, fill: "#1e264c" }, (zh() ? "目标 · " : "TARGET · ") + sk(target));
+      const ex = px(n), ey = py(pts[n]);
+      el("line", { x1: ex, x2: ex, y1: ey, y2: Y1, stroke: "#0e9f5e", "stroke-dasharray": "2 3" });
+      el("rect", { x: ex - 132, y: ty + 14, width: 132, height: 22, rx: 3, fill: "#0e9f5e" });
+      el("text", { x: ex - 66, y: ty + 29, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#ffffff" }, (zh() ? "自由 · " : "FREEDOM · ") + dateTxt);
+      el("circle", { cx: ex, cy: ey, r: 6, fill: "#ffffff", stroke: "#0e9f5e", "stroke-width": 2.5 });
+    }
+    ins.forEach((el) => el.addEventListener("input", render));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", render));
+    render();
+  })();
+</script>
+</body>
+</html>

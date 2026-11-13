@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now &amp; Often — Independent Wine Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Leckerli+One&family=Schibsted+Grotesk:wght@400;500&family=Young+Serif&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #ffecbd; color: #000000; -webkit-font-smoothing: antialiased; }
+  .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: 0.16; mix-blend-mode: multiply; }
+  .poster-type { -webkit-text-stroke: 3px #1a1a1a; paint-order: stroke fill; text-shadow: 1px 1px 0 #1a1a1a, 2px 2px 0 #1a1a1a, 3px 3px 0 #1a1a1a, 4px 4px 0 #1a1a1a, 5px 5px 0 #1a1a1a, 6px 6px 0 #1a1a1a, 7px 7px 0 #1a1a1a, 8px 8px 0 #1a1a1a; }
+  .poster-type-sm { -webkit-text-stroke: 2px #1a1a1a; paint-order: stroke fill; text-shadow: 1px 1px 0 #1a1a1a, 2px 2px 0 #1a1a1a, 3px 3px 0 #1a1a1a, 4px 4px 0 #1a1a1a; }
+  .script-type { -webkit-text-stroke: 3px #1a1a1a; paint-order: stroke fill; text-shadow: 2px 2px 0 #1a1a1a, 4px 4px 0 #1a1a1a, 6px 6px 0 #1a1a1a, 8px 8px 0 #1a1a1a; }
+  .corduroy { background-color: #f37121; background-image: radial-gradient(circle at 22% 24%, rgba(0,0,0,0.28) 0 7px, transparent 8px), radial-gradient(circle at 78% 24%, rgba(0,0,0,0.28) 0 7px, transparent 8px), linear-gradient(180deg, transparent 0 71%, rgba(0,0,0,0.22) 71% 72%, rgba(0,0,0,0.08) 72% 100%), repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0 3px, rgba(255,255,255,0.07) 3px 9px); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-a { animation: ticker 30s linear infinite; }
+  .marquee-b { animation: ticker 32s linear infinite; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .promo-in { animation: fadeIn 0.6s ease-in-out both; }
+  .hero-in { animation: fadeIn 0.4s ease-out both; }
+  .fade { opacity: 0; transition: opacity 0.2s ease; }
+  .zoom { opacity: 0; transform: scale(0.9); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .fade.in { opacity: 1; }
+  .zoom.in { opacity: 1; transform: none; }
+  .cart-btn:hover { background-color: #eba900; border-color: #1a1a1a; text-decoration: none; }
+  .stage:hover { background-color: #fcecc2; }
+  .stage > :not(.bottle-shot) { z-index: 1; }
+  .bottle-shot { aspect-ratio: 3 / 4; max-width: 100%; overflow: hidden; border: 1px solid #1a1a1a; border-radius: 16px; background: #fcecc2; }
+  .bottle-frame { aspect-ratio: 3 / 5; overflow: hidden; border: 2px solid #1a1a1a; border-radius: 999px 999px 20px 20px; background: #fcecc2; box-shadow: 8px 8px 0 #1a1a1a; }
+  .cart-thumb { width: 40px; height: 48px; flex-shrink: 0; object-fit: cover; border: 1px solid #1a1a1a; border-radius: 8px; }
+  .heart[aria-pressed="true"] svg { fill: #e63946; stroke: #e63946; }
+  .faq-q[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .lang button { height: 30px; padding: 0 9px; border: 1px solid #000000; border-radius: 9999px; font-size: 14px; line-height: 28px; background: transparent; color: #000000; }
+  .lang button[aria-pressed="true"] { background: #1a1a1a; color: #ffecbd; }
+  @media (max-width: 1023px) { .lang button { height: 28px; padding: 0 7px; font-size: 13px; line-height: 26px; } }
+  body.drawer-open [data-backdrop] { opacity: 1; pointer-events: auto; }
+  body.drawer-open [data-drawer] { transform: none; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] .poster-type, html[lang="zh-CN"] .poster-type-sm, html[lang="zh-CN"] .script-type { line-height: 1.15; font-weight: 900; }
+  html[lang="zh-CN"] .script-type { font-family: "Noto Sans SC", sans-serif; font-size: 64px; margin-top: 8px; }
+  @media (min-width: 1024px) { html[lang="zh-CN"] .script-type { font-size: 108px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .fade { opacity: 1; } .zoom { opacity: 1; transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Schibsted Grotesk,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-bottom-8{bottom:-2rem}.-right-12{right:-3rem}.bottom-0{bottom:0}.bottom-5{bottom:1.25rem}.bottom-\[10\%\]{bottom:10%}.bottom-\[6\%\]{bottom:6%}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-2{right:.5rem}.right-3{right:.75rem}.right-5{right:1.25rem}.right-\[5\%\]{right:5%}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.top-2{top:.5rem}.top-\[4\%\]{top:4%}.top-\[52\%\]{top:52%}.top-\[52px\]{top:52px}.top-\[58px\]{top:58px}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.m-auto{margin:auto}.mx-5{margin-left:1.25rem;margin-right:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-mt-1{margin-top:-.25rem}.mb-3{margin-bottom:.75rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.table{display:table}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-\[10px\]{height:10px}.h-\[110px\]{height:110px}.h-\[150px\]{height:150px}.h-\[230px\]{height:230px}.h-\[28\%\]{height:28%}.h-\[31px\]{height:31px}.h-\[34px\]{height:34px}.h-\[400px\]{height:400px}.h-\[40px\]{height:40px}.h-\[42px\]{height:42px}.h-\[47px\]{height:47px}.h-\[480px\]{height:480px}.h-\[48px\]{height:48px}.h-\[52px\]{height:52px}.h-\[56px\]{height:56px}.h-\[58px\]{height:58px}.h-\[62px\]{height:62px}.h-\[66\%\]{height:66%}.h-\[72\%\]{height:72%}.h-\[78px\]{height:78px}.h-full{height:100%}.w-0{width:0}.w-1\/2{width:50%}.w-\[110px\]{width:110px}.w-\[120px\]{width:120px}.w-\[300px\]{width:300px}.w-\[40px\]{width:40px}.w-\[44px\]{width:44px}.w-\[52px\]{width:52px}.w-\[56px\]{width:56px}.w-\[58px\]{width:58px}.w-\[60px\]{width:60px}.w-\[78px\]{width:78px}.w-\[92vw\]{width:92vw}.w-auto{width:auto}.w-full{width:100%}.min-w-\[260px\]{min-width:260px}.max-w-\[1420px\]{max-width:1420px}.max-w-\[400px\]{max-width:400px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-x-full{--tw-translate-x:100%}.-rotate-6,.translate-x-full{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-6{--tw-rotate:-6deg}.rotate-6{--tw-rotate:6deg}.rotate-6,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-\[26px\]{gap:26px}.gap-x-10{-moz-column-gap:2.5rem;column-gap:2.5rem}.gap-y-3{row-gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-\[20px\]{border-radius:20px}.rounded-\[30px\]{border-radius:30px}.rounded-\[40px\]{border-radius:40px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#eba900\]{--tw-border-opacity:1;border-color:rgb(235 169 0/var(--tw-border-opacity,1))}.border-black{--tw-border-opacity:1;border-color:rgb(0 0 0/var(--tw-border-opacity,1))}.border-black\/30{border-color:rgba(0,0,0,.3)}.border-transparent{border-color:transparent}.bg-\[\#b4581f\]{--tw-bg-opacity:1;background-color:rgb(180 88 31/var(--tw-bg-opacity,1))}.bg-\[\#e63946\]{--tw-bg-opacity:1;background-color:rgb(230 57 70/var(--tw-bg-opacity,1))}.bg-\[\#eb6e15\]{--tw-bg-opacity:1;background-color:rgb(235 110 21/var(--tw-bg-opacity,1))}.bg-\[\#eba900\]{--tw-bg-opacity:1;background-color:rgb(235 169 0/var(--tw-bg-opacity,1))}.bg-\[\#f2d21b\]{--tw-bg-opacity:1;background-color:rgb(242 210 27/var(--tw-bg-opacity,1))}.bg-\[\#f8a500\]{--tw-bg-opacity:1;background-color:rgb(248 165 0/var(--tw-bg-opacity,1))}.bg-\[\#ff3409\]{--tw-bg-opacity:1;background-color:rgb(255 52 9/var(--tw-bg-opacity,1))}.bg-\[\#ffecbd\]{--tw-bg-opacity:1;background-color:rgb(255 236 189/var(--tw-bg-opacity,1))}.bg-\[rgba\(89\2c 97\2c 29\2c 0\.5\)\]{background-color:rgba(89,97,29,.5)}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.p-3{padding:.75rem}.p-5{padding:1.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[15px\]{padding-left:15px;padding-right:15px}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-5{padding-bottom:1.25rem}.pr-7{padding-right:1.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Bowlby One,Noto Sans SC,sans-serif}.font-sans{font-family:Schibsted Grotesk,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-script{font-family:Leckerli One,Noto Sans SC,cursive}.font-serif{font-family:Young Serif,Noto Sans SC,serif}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[25px\]{font-size:25px}.text-\[30px\]{font-size:30px}.text-\[32px\]{font-size:32px}.text-\[45px\]{font-size:45px}.text-\[52px\]{font-size:52px}.text-\[56px\]{font-size:56px}.text-\[96px\]{font-size:96px}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[0\.92\]{line-height:.92}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.4\]{line-height:1.4}.leading-\[18px\]{line-height:18px}.leading-\[60px\]{line-height:60px}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.08em\]{letter-spacing:.08em}.text-\[\#1a1a1a\]{--tw-text-opacity:1;color:rgb(26 26 26/var(--tw-text-opacity,1))}.text-\[\#e63946\]{--tw-text-opacity:1;color:rgb(230 57 70/var(--tw-text-opacity,1))}.text-\[\#f8a500\]{--tw-text-opacity:1;color:rgb(248 165 0/var(--tw-text-opacity,1))}.text-\[\#ffecbd\]{--tw-text-opacity:1;color:rgb(255 236 189/var(--tw-text-opacity,1))}.text-\[\#fff3dc\]{--tw-text-opacity:1;color:rgb(255 243 220/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-60{opacity:.6}.mix-blend-multiply{mix-blend-mode:multiply}.shadow-\[0_8px_24px_rgba\(0\2c 0\2c 0\2c 0\.16\)\]{--tw-shadow:0 8px 24px rgba(0,0,0,.16);--tw-shadow-colored:0 8px 24px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[width\]{transition-property:width;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-black\/50::-moz-placeholder{color:rgba(0,0,0,.5)}.placeholder\:text-black\/50::placeholder{color:rgba(0,0,0,.5)}.hover\:bg-\[\#d29700\]:hover{--tw-bg-opacity:1;background-color:rgb(210 151 0/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:1024px){.lg\:-right-20{right:-5rem}.lg\:bottom-0{bottom:0}.lg\:right-3{right:.75rem}.lg\:right-5{right:1.25rem}.lg\:top-3{top:.75rem}.lg\:top-\[66px\]{top:66px}.lg\:-mt-3{margin-top:-.75rem}.lg\:mt-5{margin-top:1.25rem}.lg\:mt-6{margin-top:1.5rem}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-\[100px\]{height:100px}.lg\:h-\[160px\]{height:160px}.lg\:h-\[190px\]{height:190px}.lg\:h-\[260px\]{height:260px}.lg\:h-\[400px\]{height:400px}.lg\:h-\[40px\]{height:40px}.lg\:h-\[52px\]{height:52px}.lg\:h-\[60px\]{height:60px}.lg\:h-\[62px\]{height:62px}.lg\:h-\[651px\]{height:651px}.lg\:h-\[88px\]{height:88px}.lg\:h-\[clamp\(580px\2c 40\.3vw\2c 724px\)\]{height:clamp(580px,40.3vw,724px)}.lg\:w-1\/2{width:50%}.lg\:w-1\/4{width:25%}.lg\:w-\[100px\]{width:100px}.lg\:w-\[160px\]{width:160px}.lg\:w-\[190px\]{width:190px}.lg\:w-\[364px\]{width:364px}.lg\:w-\[52px\]{width:52px}.lg\:w-\[60px\]{width:60px}.lg\:w-\[88px\]{width:88px}.lg\:min-w-\[560px\]{min-width:560px}.lg\:flex-row{flex-direction:row}.lg\:rounded-\[40px\]{border-radius:40px}.lg\:border-b-0{border-bottom-width:0}.lg\:border-r{border-right-width:1px}.lg\:p-5{padding:1.25rem}.lg\:px-10{padding-left:2.5rem;padding-right:2.5rem}.lg\:px-3{padding-left:.75rem;padding-right:.75rem}.lg\:px-4{padding-left:1rem;padding-right:1rem}.lg\:px-5{padding-left:1.25rem;padding-right:1.25rem}.lg\:pt-5{padding-top:1.25rem}.lg\:text-\[110px\]{font-size:110px}.lg\:text-\[112px\]{font-size:112px}.lg\:text-\[12px\]{font-size:12px}.lg\:text-\[13px\]{font-size:13px}.lg\:text-\[15px\]{font-size:15px}.lg\:text-\[16px\]{font-size:16px}.lg\:text-\[170px\]{font-size:170px}.lg\:text-\[17px\]{font-size:17px}.lg\:text-\[18px\]{font-size:18px}.lg\:text-\[20px\]{font-size:20px}.lg\:text-\[22px\]{font-size:22px}.lg\:text-\[25px\]{font-size:25px}.lg\:text-\[26px\]{font-size:26px}.lg\:text-\[52px\]{font-size:52px}.lg\:text-\[54px\]{font-size:54px}.lg\:text-\[60px\]{font-size:60px}}</style>
+</head>
+<body class="bg-[#ffecbd] font-sans text-[20px] text-black">
+<div class="relative">
+<div class="grain pointer-events-none absolute inset-0 z-[60]" aria-hidden="true"></div>
+
+<header class="flex h-[52px] items-center border-b border-black bg-[#ffecbd] lg:h-[60px]">
+  <h1 class="sr-only">Now &amp; Often, an independent online wine shop</h1>
+  <a href="#" class="flex h-full shrink-0 items-center px-3 lg:px-5"><svg viewBox="0 0 104 40" class="h-[34px] w-auto lg:h-[40px]" aria-hidden="true"><text x="2" y="17" class="font-script" font-size="18" fill="#1a1a1a">Now &amp;</text><text x="24" y="37" class="font-script" font-size="20" fill="#1a1a1a">Often</text></svg></a>
+  <nav class="hidden flex-1 items-center justify-center gap-[26px] text-[16px] font-medium lg:flex"><a href="#" class="text-[#e63946]">Spring Release</a><a href="#" class="">Red</a><a href="#" class="">White</a><a href="#" class="">Orange</a><a href="#" class="">Rosé</a><a href="#" class="">Sparkling</a><a href="#" class="">Zero-Proof</a><a href="#" class="text-[#e63946]">Mixed Sixes</a><a href="#" class="">Journal</a><a href="#" class="">Account</a></nav>
+  <div class="ml-auto flex h-full items-stretch">
+    <button type="button" aria-label="Search" class="hidden w-[60px] items-center justify-center border-l border-black text-[20px] lg:flex"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+    <a href="#" aria-label="Wishlist" class="flex w-[44px] items-center justify-center border-l border-black lg:w-[60px]"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></a>
+    <button type="button" aria-label="Cart" class="relative flex w-[44px] items-center justify-center border-l border-black text-[20px] lg:w-[60px]" data-cart-open><svg viewBox="0 0 48 48" class="absolute inset-0 m-auto h-[40px] w-[40px] lg:h-[52px] lg:w-[52px]" aria-hidden="true"><path d="M24 2 L29 19 L46 24 L29 29 L24 46 L19 29 L2 24 L19 19 Z" fill="#f37121" stroke="#1a1a1a" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="relative text-[16px] lg:text-[20px]" data-count>0</span></button>
+    <div role="group" aria-label="Language" class="lang flex items-center gap-1 border-l border-black px-2 lg:px-3">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
+    <button type="button" class="flex items-center border-l border-black px-3 text-[16px] font-medium lg:hidden" data-panel-btn aria-expanded="false">Menu</button>
+  </div>
+  <div class="absolute inset-x-0 top-[52px] z-40 hidden flex-col border-b border-black bg-[#ffecbd] text-[18px] font-medium lg:hidden" data-panel><a href="#" class="border-b border-black px-5 py-3 text-[#e63946]">Spring Release</a><a href="#" class="border-b border-black px-5 py-3">Red</a><a href="#" class="border-b border-black px-5 py-3">White</a><a href="#" class="border-b border-black px-5 py-3">Orange</a><a href="#" class="border-b border-black px-5 py-3">Rosé</a><a href="#" class="border-b border-black px-5 py-3">Sparkling</a><a href="#" class="border-b border-black px-5 py-3">Zero-Proof</a><a href="#" class="border-b border-black px-5 py-3 text-[#e63946]">Mixed Sixes</a><a href="#" class="border-b border-black px-5 py-3">Journal</a><a href="#" class="border-b border-black px-5 py-3">Account</a></div>
+</header>
+
+<div class="flex h-[42px] items-center justify-center border-b border-black bg-[#f8a500] px-2 text-center font-serif text-[12px] whitespace-nowrap lg:px-4 lg:text-[18px]"><span class="promo-in">Free shipping on every order over $99, Australia-wide*</span></div>
+
+<main>
+  <section class="px-3 pt-3 lg:px-5 lg:pt-5">
+    <div class="relative flex h-[480px] flex-col items-center justify-center overflow-hidden rounded-[20px] bg-[#ff3409] lg:h-[clamp(580px,40.3vw,724px)]">
+      <div class="hero-in relative flex min-w-[260px] flex-col items-center text-center lg:min-w-[560px]">
+        <div class="poster-type font-display text-[56px] leading-[0.9] text-[#f8a500] lg:text-[110px]">SPRING</div>
+        <div class="poster-type font-display text-[56px] leading-[0.9] text-[#f8a500] lg:text-[110px]">RELEASE</div>
+        <div class="script-type font-script -mt-1 -rotate-6 text-[96px] leading-none text-[#fff3dc] lg:-mt-3 lg:text-[170px]">Party</div>
+        <svg viewBox="0 0 100 100" class="absolute -bottom-8 -right-12 h-[78px] w-[78px] lg:-right-20 lg:bottom-0 lg:h-[160px] lg:w-[160px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+      </div>
+      <a href="#" class="hero-in mt-4 flex h-[42px] w-[300px] items-center justify-center rounded-full border-2 border-black bg-[#f8a500] text-[18px] font-medium tracking-[-0.02em] transition-colors duration-300 hover:bg-[#d29700] lg:mt-6 lg:w-[364px] lg:text-[22px]">Shop the New Release</a>
+    </div>
+  </section>
+
+  <div class="flex h-[42px] items-center overflow-hidden border-y border-black bg-[#ff3409] mt-5"><div class="marquee-a text-[22px] lg:text-[26px] flex shrink-0 whitespace-nowrap font-medium uppercase"><span class="px-4">OVER 900 BOTTLES</span><span aria-hidden="true">★</span><span class="px-4">NEW DROPS EVERY FRIDAY</span><span aria-hidden="true">★</span><span class="px-4">MIX ANY SIX, SAVE 25%</span><span aria-hidden="true">★</span><span class="px-4">FREE TASTING NOTES</span><span aria-hidden="true">★</span><span class="px-4">SMALL GROWERS FIRST</span><span aria-hidden="true">★</span><span class="px-4">OVER 900 BOTTLES</span><span aria-hidden="true">★</span><span class="px-4">NEW DROPS EVERY FRIDAY</span><span aria-hidden="true">★</span><span class="px-4">MIX ANY SIX, SAVE 25%</span><span aria-hidden="true">★</span><span class="px-4">FREE TASTING NOTES</span><span aria-hidden="true">★</span><span class="px-4">SMALL GROWERS FIRST</span><span aria-hidden="true">★</span></div></div>
+
+  <section class="flex flex-wrap border-b border-black">
+<a href="#" class="w-1/2 border-r border-b lg:border-b-0 border-black p-3 lg:w-1/4 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <img src="https://images.unsplash.com/photo-1569231993169-fe176108ac96?w=640&h=640&fit=crop&q=75&auto=format" alt="" class="fade absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+    <span class="poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]">RED</span>
+    <svg viewBox="0 0 100 100" class="absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h3 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">RED WINE</h3>
+  <span class="mt-4 block text-[15px] leading-none" aria-hidden="true">→ → →</span>
+</a>
+<a href="#" class="w-1/2 lg:border-r border-b lg:border-b-0 border-black p-3 lg:w-1/4 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <img src="https://images.unsplash.com/photo-1561916542-c981c30f0cdb?w=640&h=640&fit=crop&q=75&auto=format" alt="" class="fade absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+    <span class="poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]">WHITE</span>
+    <svg viewBox="0 0 100 100" class="absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h3 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">WHITE WINE</h3>
+  <span class="mt-4 block text-[15px] leading-none" aria-hidden="true">→ → →</span>
+</a>
+<a href="#" class="w-1/2 border-r  border-black p-3 lg:w-1/4 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <img src="https://images.unsplash.com/photo-1588982739125-3348243526b8?w=640&h=640&fit=crop&q=75&auto=format" alt="" class="fade absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+    <span class="poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]">ROSÉ</span>
+    <svg viewBox="0 0 100 100" class="absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h3 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">ROSÉ WINE</h3>
+  <span class="mt-4 block text-[15px] leading-none" aria-hidden="true">→ → →</span>
+</a>
+<a href="#" class="w-1/2   border-black p-3 lg:w-1/4 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <img src="https://images.unsplash.com/photo-1758580815143-56b57211d579?w=640&h=640&fit=crop&q=75&auto=format" alt="" class="fade absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+    <span class="poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]">BUBBLY</span>
+    <svg viewBox="0 0 100 100" class="absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h3 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">SPARKLING WINE</h3>
+  <span class="mt-4 block text-[15px] leading-none" aria-hidden="true">→ → →</span>
+</a>
+  </section>
+
+  <section class="flex flex-col border-b border-black lg:flex-row">
+<a href="#" class="border-b lg:border-b-0 lg:border-r border-black p-3 lg:w-1/2 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <div class="corduroy absolute inset-0"></div>
+    <div class="fade bottle-frame absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2"><img src="https://images.unsplash.com/photo-1517620034968-c04439d3618f?w=480&h=800&fit=crop&q=75&auto=format" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+    <div class="poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]" style="color:#1f9d45"><span class="block">CULT</span><span class="block">PICKS</span></div>
+    <svg viewBox="0 0 100 100" class="absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h2 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">CULT PICKS</h2>
+  <span class="mt-2 block text-[13px] font-medium uppercase lg:text-[15px]">SHOP NOW</span>
+</a><a href="#" class=" border-black p-3 lg:w-1/2 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <div class="corduroy absolute inset-0"></div>
+    <div class="fade bottle-frame absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2"><img src="https://images.unsplash.com/photo-1716433586960-879dc7b4d607?w=480&h=800&fit=crop&q=75&auto=format" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+    <div class="poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]" style="color:#9b5de5"><span class="block">UNDER</span><span class="block">$50</span></div>
+    <svg viewBox="0 0 100 100" class="absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h2 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">WINES → UNDER FIFTY</h2>
+  <span class="mt-2 block text-[13px] font-medium uppercase lg:text-[15px]">SHOP NOW</span>
+</a>
+  </section>
+
+  <section class="flex flex-col lg:flex-row">
+<a href="#" class="border-b lg:border-b-0 lg:border-r border-black p-3 lg:w-1/2 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <div class="corduroy absolute inset-0"></div>
+    <div class="fade bottle-frame absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2"><img src="https://images.unsplash.com/photo-1678942903813-26c3055fc3b6?w=480&h=800&fit=crop&q=75&auto=format" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+    <div class="poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]" style="color:#f8a500"><span class="block">UNDER</span><span class="block">$30</span></div>
+    <svg viewBox="0 0 100 100" class="absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h2 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">WINES → UNDER THIRTY</h2>
+  <span class="mt-2 block text-[13px] font-medium uppercase lg:text-[15px]">SHOP NOW</span>
+</a><a href="#" class=" border-black p-3 lg:w-1/2 lg:p-5">
+  <div class="relative aspect-square overflow-hidden rounded-[20px]">
+    <div class="corduroy absolute inset-0"></div>
+    <div class="fade bottle-frame absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2"><img src="https://images.unsplash.com/photo-1696189158608-969fd040ee47?w=480&h=800&fit=crop&q=75&auto=format" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+    <div class="poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]" style="color:#1f9d45"><span class="block">ORGANIC</span></div>
+    <svg viewBox="0 0 100 100" class="absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+  </div>
+  <h2 class="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">ORGANIC WINES</h2>
+  <span class="mt-2 block text-[13px] font-medium uppercase lg:text-[15px]">SHOP NOW</span>
+</a>
+  </section>
+
+  <div class="flex h-[42px] items-center overflow-hidden border-y border-black bg-[#ff3409] "><div class="marquee-b text-[18px] tracking-[0.08em] lg:text-[22px] flex shrink-0 whitespace-nowrap font-medium uppercase"><span class="px-4">PICKED BY HUMANS</span><span aria-hidden="true">✦</span><span class="px-4">SHIPPED IN 2–4 DAYS</span><span aria-hidden="true">✦</span><span class="px-4">LOCAL &amp; IMPORTED</span><span aria-hidden="true">✦</span><span class="px-4">TASTING BAR OPEN THURSDAYS</span><span aria-hidden="true">✦</span><span class="px-4">NO CODE NEEDED</span><span aria-hidden="true">✦</span><span class="px-4">PICKED BY HUMANS</span><span aria-hidden="true">✦</span><span class="px-4">SHIPPED IN 2–4 DAYS</span><span aria-hidden="true">✦</span><span class="px-4">LOCAL &amp; IMPORTED</span><span aria-hidden="true">✦</span><span class="px-4">TASTING BAR OPEN THURSDAYS</span><span aria-hidden="true">✦</span><span class="px-4">NO CODE NEEDED</span><span aria-hidden="true">✦</span></div></div>
+
+  <h2 class="p-5 text-[32px] font-medium leading-[60px] tracking-[-0.02em] lg:text-[52px]">Best Sellers This Week</h2>
+
+  <section class="flex flex-wrap border-t border-black">
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Paddock Lane Skin-Contact Riesling 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$34.00</s><span class="font-medium">$25.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1783341239134-f3de6bf94243?w=600&h=800&fit=crop&q=75&auto=format" alt="Paddock Lane Skin-Contact Riesling 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Copperhill Adelaide Hills Chardonnay 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$42.00</s><span class="font-medium">$31.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1548701427-ce7529d732b7?w=600&h=800&fit=crop&q=75&auto=format" alt="Copperhill Adelaide Hills Chardonnay 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Little Comet Sparkling Brut NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$48.00</s><span class="font-medium">$36.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1743184579851-5ec9972100b3?w=600&h=800&fit=crop&q=75&auto=format" alt="Little Comet Sparkling Brut NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Tidewater Pinot Noir 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$31.00</s><span class="font-medium">$23.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1676024462895-619539731e07?w=600&h=800&fit=crop&q=75&auto=format" alt="Tidewater Pinot Noir 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Juniper Row Grenache Rosé 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$28.00</s><span class="font-medium">$21.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    <span class="absolute right-0 top-2 rotate-6 rounded-full border border-black bg-[#e63946] px-2.5 py-1 font-display text-[11px] uppercase leading-none text-[#ffecbd] lg:text-[13px]">Last few!</span>
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1614208406223-5b78888e8b4b?w=600&h=800&fit=crop&q=75&auto=format" alt="Juniper Row Grenache Rosé 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Mossgate Field Blend 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$36.00</s><span class="font-medium">$27.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1717092068522-14f940bfa10e?w=600&h=800&fit=crop&q=75&auto=format" alt="Mossgate Field Blend 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Sundial Fiano 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$30.00</s><span class="font-medium">$22.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1562160147-8318b0faa259?w=600&h=800&fit=crop&q=75&auto=format" alt="Sundial Fiano 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Hollow Oak Shiraz 2023</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$45.00</s><span class="font-medium">$33.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1592119748016-a61c40a44320?w=600&h=800&fit=crop&q=75&auto=format" alt="Hollow Oak Shiraz 2023" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Bluebell Pét-Nat Rosé 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$33.00</s><span class="font-medium">$24.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1783341239463-2d7105fb3d18?w=600&h=800&fit=crop&q=75&auto=format" alt="Bluebell Pét-Nat Rosé 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Stonefruit Club Sauvignon Blanc 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$24.00</s><span class="font-medium">$18.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1587057113573-743b565ac078?w=600&h=800&fit=crop&q=75&auto=format" alt="Stonefruit Club Sauvignon Blanc 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Marigold Orange Pinot Gris 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$38.00</s><span class="font-medium">$28.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1623870605316-bf5942ddb1d3?w=600&h=800&fit=crop&q=75&auto=format" alt="Marigold Orange Pinot Gris 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Night Heron Nebbiolo 2022</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$64.00</s><span class="font-medium">$48.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1577996947118-d820138a697e?w=600&h=800&fit=crop&q=75&auto=format" alt="Night Heron Nebbiolo 2022" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Ferris Wheel Lambrusco NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$26.00</s><span class="font-medium">$19.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1652283818104-697ce60648fc?w=600&h=800&fit=crop&q=75&auto=format" alt="Ferris Wheel Lambrusco NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Saltbush Vermentino 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$29.00</s><span class="font-medium">$21.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1710001582783-b4180273049a?w=600&h=800&fit=crop&q=75&auto=format" alt="Saltbush Vermentino 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Red Kite Cabernet Sauvignon 2022</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$52.00</s><span class="font-medium">$39.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1615212995111-bf114785c412?w=600&h=800&fit=crop&q=75&auto=format" alt="Red Kite Cabernet Sauvignon 2022" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Lemon Grove Spritz Can 4-Pack</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$18.00</s><span class="font-medium">$13.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1649175933768-ea791dc3b635?w=600&h=800&fit=crop&q=75&auto=format" alt="Lemon Grove Spritz Can 4-Pack" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Quarry Road Chenin Blanc 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$35.00</s><span class="font-medium">$26.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1719905260072-708b8b9fdd7b?w=600&h=800&fit=crop&q=75&auto=format" alt="Quarry Road Chenin Blanc 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Velvet Hour Gamay 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$32.00</s><span class="font-medium">$24.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1713774788189-2cfff9b6b937?w=600&h=800&fit=crop&q=75&auto=format" alt="Velvet Hour Gamay 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Wild Fennel Blanc de Blancs NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$72.00</s><span class="font-medium">$54.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    <span class="absolute right-0 top-2 rotate-6 rounded-full border border-black bg-[#e63946] px-2.5 py-1 font-display text-[11px] uppercase leading-none text-[#ffecbd] lg:text-[13px]">Last few!</span>
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1540033307641-353389a68e2a?w=600&h=800&fit=crop&q=75&auto=format" alt="Wild Fennel Blanc de Blancs NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Dusty Boots Tempranillo 2023</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$27.00</s><span class="font-medium">$20.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1783341240296-cec6bebc49a0?w=600&h=800&fit=crop&q=75&auto=format" alt="Dusty Boots Tempranillo 2023" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Seaglass Albariño 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$31.00</s><span class="font-medium">$23.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1668204038830-91067287b3a9?w=600&h=800&fit=crop&q=75&auto=format" alt="Seaglass Albariño 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Moth &amp; Lantern Syrah 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$39.00</s><span class="font-medium">$29.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1733775882480-82601e835996?w=600&h=800&fit=crop&q=75&auto=format" alt="Moth &amp; Lantern Syrah 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Coral Bay Rosé 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$22.00</s><span class="font-medium">$16.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1658754491318-1f6d8b724f6b?w=600&h=800&fit=crop&q=75&auto=format" alt="Coral Bay Rosé 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">High Meadow Grüner Veltliner 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$34.00</s><span class="font-medium">$25.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1616438591016-b82421f9ccfb?w=600&h=800&fit=crop&q=75&auto=format" alt="High Meadow Grüner Veltliner 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Tin Roof Montepulciano 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$25.00</s><span class="font-medium">$18.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1599153616848-4bb3fa7a1b3a?w=600&h=800&fit=crop&q=75&auto=format" alt="Tin Roof Montepulciano 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Honeycomb Late Harvest Semillon 2023</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$30.00</s><span class="font-medium">$22.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1707827914939-5a8e2e439870?w=600&h=800&fit=crop&q=75&auto=format" alt="Honeycomb Late Harvest Semillon 2023" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Pepperberry Sangiovese 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$33.00</s><span class="font-medium">$24.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1768328155496-c66f09b96732?w=600&h=800&fit=crop&q=75&auto=format" alt="Pepperberry Sangiovese 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Blood Orange Soda 4-Pack</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$16.00</s><span class="font-medium">$12.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Zero-Proof</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1781560149214-19cb36dd756d?w=600&h=800&fit=crop&q=75&auto=format" alt="Blood Orange Soda 4-Pack" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Bright Side Prosecco NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$24.00</s><span class="font-medium">$18.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1782329566851-c0748a5577b6?w=600&h=800&fit=crop&q=75&auto=format" alt="Bright Side Prosecco NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Cinder Cone Mencía 2023</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$41.00</s><span class="font-medium">$30.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1530367184358-c28b2007c3a1?w=600&h=800&fit=crop&q=75&auto=format" alt="Cinder Cone Mencía 2023" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Pale Moon Pinot Blanc 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$29.00</s><span class="font-medium">$21.75</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Fresh Pick</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1671706737032-ffccd46f34ff?w=600&h=800&fit=crop&q=75&auto=format" alt="Pale Moon Pinot Blanc 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Old Fence Mataro 2022</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$46.00</s><span class="font-medium">$34.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1628187832510-94b4d90445af?w=600&h=800&fit=crop&q=75&auto=format" alt="Old Fence Mataro 2022" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Cloudline Riesling 2024</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$27.00</s><span class="font-medium">$20.25</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1790029410263-ff37870a4341?w=600&h=800&fit=crop&q=75&auto=format" alt="Cloudline Riesling 2024" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Kingfisher Chilled Red 2025</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$28.00</s><span class="font-medium">$21.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#cce499">Lo-fi / Natural</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1600320183522-aa3523b18a46?w=600&h=800&fit=crop&q=75&auto=format" alt="Kingfisher Chilled Red 2025" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Lighthouse Crémant Rosé NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$54.00</s><span class="font-medium">$40.50</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#fcecc2">Classic</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1600321894112-7b49f879968a?w=600&h=800&fit=crop&q=75&auto=format" alt="Lighthouse Crémant Rosé NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+<article class="relative flex h-[400px] w-1/2 flex-col border-b border-r border-black p-3 lg:h-[651px] lg:w-1/4 lg:p-5">
+  <h4 class="pr-7 text-[13px] font-medium leading-[1.25] lg:text-[16px]">Field Day Zero-Alc Sparkling NV</h4>
+  <div class="mt-1 flex gap-2 text-[13px] lg:text-[16px]"><s class="opacity-60">$20.00</s><span class="font-medium">$15.00</span></div>
+  <span class="mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]" style="background:#ffffff">Zero-Proof</span>
+  <button type="button" aria-label="Save to wishlist" aria-pressed="false" class="heart absolute right-3 top-[58px] lg:right-5 lg:top-[66px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+  <div class="stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300">
+    <svg viewBox="0 0 100 100" class="absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]" aria-hidden="true"><g transform="rotate(-12 50 50)"><polygon points="50,0 56.4,9.5 65.5,2.4 68.6,13.5 79.4,9.5 79,21 90.5,20.6 86.5,31.4 97.6,34.5 90.5,43.6 100,50 90.5,56.4 97.6,65.5 86.5,68.6 90.5,79.4 79,79 79.4,90.5 68.6,86.5 65.5,97.6 56.4,90.5 50,100 43.6,90.5 34.5,97.6 31.4,86.5 20.6,90.5 21,79 9.5,79.4 13.5,68.6 2.4,65.5 9.5,56.4 0,50 9.5,43.6 2.4,34.5 13.5,31.4 9.5,20.6 21,21 20.6,9.5 31.4,13.5 34.5,2.4 43.6,9.5" fill="#1a1a1a"/><text x="50" y="44" text-anchor="middle" class="font-display" font-size="21" fill="#f8a500">25%</text><text x="50" y="63" text-anchor="middle" class="font-display" font-size="17" fill="#f8a500">OFF</text><text x="50" y="77" text-anchor="middle" class="font-display" font-size="9" fill="#f8a500">ANY SIX</text></g></svg>
+    
+    <div class="zoom bottle-shot h-[230px] lg:h-[400px]"><img src="https://images.unsplash.com/photo-1622736429567-3956da4b5b6b?w=600&h=800&fit=crop&q=75&auto=format" alt="Field Day Zero-Alc Sparkling NV" class="h-full w-full object-cover" loading="lazy" decoding="async"></div>
+  </div>
+  <button type="button" class="cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]" data-add>Add to Cart</button>
+</article>
+  </section>
+
+  <section class="flex flex-col border-b border-black lg:flex-row">
+    <div class="border-b border-black p-3 lg:w-1/2 lg:border-b-0 lg:border-r lg:p-5">
+      <img src="https://images.unsplash.com/photo-1707827915071-228d086de69f?w=1360&h=1360&fit=crop&q=75&auto=format" alt="Wine bottle, grapes and a lemon in afternoon sun" class="fade aspect-square w-full rounded-[20px] object-cover" loading="lazy">
+    </div>
+    <div class="p-3 lg:w-1/2 lg:p-5">
+      <h2 class="text-[45px] font-medium leading-none tracking-[-0.02em] lg:text-[60px]">Stay in the loop!</h2>
+      <h3 class="mt-6 text-[15px] font-medium uppercase leading-[1.05] lg:text-[25px]">JOIN OUR LIST FOR FIRST DIBS ON NEW RELEASES, SMALL-BATCH ALLOCATIONS, TASTING NIGHTS AND THE ODD BOTTLE WE CAN'T STOP TALKING ABOUT.</h3>
+      <form class="mt-6 flex flex-col gap-4" onsubmit="return false">
+        <input type="email" placeholder="Your email" class="h-[47px] rounded-[40px] border border-black bg-transparent px-5 text-[15px] outline-none placeholder:text-black/50 lg:h-[62px] lg:text-[20px]">
+        <button type="submit" class="h-[47px] rounded-[40px] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700] lg:h-[62px] lg:text-[20px]">Sign Me Up!</button>
+      </form>
+      <p class="mt-4 text-[15px] lg:text-[20px]">One email a week, tops. Unsubscribe anytime and we'll still be friends.</p>
+    </div>
+  </section>
+
+  <section class="px-3 pb-5 pt-3 text-center text-[#1a1a1a] lg:px-5">
+    <h2 class="text-[32px] font-medium leading-[1.2]">FAQs</h2>
+    <div class="mt-5 flex flex-col gap-3 text-left">
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>How does the mix-six deal work?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">Add any six bottles to your cart and 25% comes off automatically at checkout. Mix reds, whites and bubbles however you like.</p>
+</div>
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>Do I need a discount code?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">Nope. The discount applies on its own once six bottles are in your cart.</p>
+</div>
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>Can I combine it with other offers?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">The mix-six deal can&#x27;t be stacked with other codes, but it does work with free shipping over $99.</p>
+</div>
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>Will sold-out bottles come back?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">Some do. Hit the heart on a bottle to save it and we&#x27;ll email you when the next allocation lands.</p>
+</div>
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>How long does delivery take?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">Most orders ship within one business day and arrive in 2–4 business days, depending on where you are.</p>
+</div>
+<div class="rounded-[20px] border border-black bg-[#eba900]">
+  <button type="button" aria-expanded="false" class="faq-q flex h-[62px] w-full items-center justify-between gap-4 px-5 text-left text-[15px] font-medium lg:text-[16px]"><span>What if I need my order sooner?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="chev transition-transform duration-300"><path d="m6 9 6 6 6-6"/></svg></button>
+  <p class="hidden px-5 pb-5 text-[15px] leading-[1.4] lg:text-[17px]">Email us before 11am and we&#x27;ll do our best to get it on the same-day courier in metro areas.</p>
+</div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-black px-5 py-10 text-center text-[#1a1a1a] lg:px-10">
+  <div class="mx-auto w-full max-w-[1420px]">
+    <ul class="flex flex-wrap justify-center gap-x-10 gap-y-3 text-[14px] lg:text-[15px]"><li><a href="#" class="hover:underline">About</a></li><li><a href="#" class="hover:underline">Shipping &amp; Delivery</a></li><li><a href="#" class="hover:underline">Contact</a></li><li><a href="#" class="hover:underline">The Club</a></li><li><a href="#" class="hover:underline">Wine Index</a></li><li><a href="#" class="hover:underline">Account</a></li><li><a href="#" class="hover:underline">Privacy</a></li><li><a href="#" class="hover:underline">Gift Cards</a></li><li><a href="#" class="hover:underline">Instagram</a></li><li><a href="#" class="hover:underline">Terms</a></li><li><a href="#" class="hover:underline">Careers</a></li></ul>
+    <p class="mt-8 font-serif text-[16px]">© 2026 Now &amp; Often</p>
+    <div class="mt-8 space-y-1 text-[14px] leading-[1.45]">
+      <p>Now &amp; Often supports the responsible service of alcohol.</p>
+      <p>It is against the law to sell or supply alcohol to, or to obtain alcohol on behalf of, a person under the age of 18 years.</p>
+      <p>Liquor licence no. 00000000 (placeholder).</p>
+      <p>We accept all major cards and digital wallets.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="pointer-events-none fixed inset-0 z-40 bg-[rgba(89,97,29,0.5)] opacity-0 transition-opacity duration-300" data-backdrop></div>
+<aside class="fixed right-0 top-0 z-50 flex h-full w-[92vw] max-w-[400px] translate-x-full flex-col border-l border-black bg-[#ffecbd] transition-transform duration-300" data-drawer aria-label="Cart">
+  <div class="flex items-center justify-between border-b border-black px-5 py-4">
+    <div class="text-[25px] font-medium leading-none"><span>Your Cart</span> <span>(</span><span data-count>0</span><span>)</span></div>
+    <button type="button" aria-label="Close cart" data-cart-close><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  </div>
+  <div class="px-5 py-4 text-[16px]">Six bottles unlocks 25% off. Keep adding!</div>
+  <div class="mx-5 h-[10px] overflow-hidden rounded-full border border-black"><div class="h-full w-0 bg-[#ff3409] transition-[width] duration-300" data-progress></div></div>
+  <div class="mt-6 px-5 pb-2 text-[16px] font-medium uppercase">Pair it with</div>
+  <ul class="flex-1 overflow-y-auto">
+<li class="flex items-center gap-3 border-t border-black px-5 py-3">
+  <img src="https://images.unsplash.com/photo-1781560149584-813bd5d398af?w=120&h=144&fit=crop&q=75&auto=format" alt="" class="cart-thumb" loading="lazy" decoding="async">
+  <div class="flex-1 text-[15px] leading-tight"><div class="font-medium">Picnic Rosé Can</div><div>$9.00</div></div>
+  <button type="button" class="h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700]" data-add>Add</button>
+</li>
+<li class="flex items-center gap-3 border-t border-black px-5 py-3">
+  <img src="https://images.unsplash.com/photo-1626868207738-e5bc2c3e828a?w=120&h=144&fit=crop&q=75&auto=format" alt="" class="cart-thumb" loading="lazy" decoding="async">
+  <div class="flex-1 text-[15px] leading-tight"><div class="font-medium">Ginger Fizz Soda</div><div>$6.00</div></div>
+  <button type="button" class="h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700]" data-add>Add</button>
+</li>
+<li class="flex items-center gap-3 border-t border-black px-5 py-3">
+  <img src="https://images.unsplash.com/photo-1569231993169-fe176108ac96?w=120&h=144&fit=crop&q=75&auto=format" alt="" class="cart-thumb" loading="lazy" decoding="async">
+  <div class="flex-1 text-[15px] leading-tight"><div class="font-medium">House Red 1L</div><div>$22.00</div></div>
+  <button type="button" class="h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700]" data-add>Add</button>
+</li>
+<li class="flex items-center gap-3 border-t border-black px-5 py-3">
+  <img src="https://images.unsplash.com/photo-1599490659101-963323d1da50?w=120&h=144&fit=crop&q=75&auto=format" alt="" class="cart-thumb" loading="lazy" decoding="async">
+  <div class="flex-1 text-[15px] leading-tight"><div class="font-medium">Olive Oil Crisps</div><div>$7.50</div></div>
+  <button type="button" class="h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700]" data-add>Add</button>
+</li>
+<li class="flex items-center gap-3 border-t border-black px-5 py-3">
+  <img src="https://images.unsplash.com/photo-1658206888745-ffcde44b1937?w=120&h=144&fit=crop&q=75&auto=format" alt="" class="cart-thumb" loading="lazy" decoding="async">
+  <div class="flex-1 text-[15px] leading-tight"><div class="font-medium">Tinned Sardines</div><div>$12.00</div></div>
+  <button type="button" class="h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700]" data-add>Add</button>
+</li>
+  </ul>
+  <div class="border-t border-black p-5">
+    <div class="mb-3 flex justify-between text-[16px]"><span>Subtotal</span><span>$0.00</span></div>
+    <button type="button" class="h-[48px] w-full rounded-full bg-[#eb6e15] text-[18px] text-[#ffecbd]">Checkout →</button>
+  </div>
+</aside>
+<button type="button" aria-label="Chat with us" class="fixed bottom-5 right-5 z-30 flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#eb6e15] text-[#ffecbd] shadow-[0_8px_24px_rgba(0,0,0,0.16)]"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
+
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".fade, .zoom").forEach(function (el) { io.observe(el); });
+  var count = 0;
+  function setCount(n) { count = n; document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = String(n); }); var bar = document.querySelector("[data-progress]"); if (bar) bar.style.width = Math.min(100, n / 6 * 100) + "%"; }
+  function open() { document.body.classList.add("drawer-open"); }
+  function close() { document.body.classList.remove("drawer-open"); }
+  document.querySelectorAll("[data-cart-open]").forEach(function (b) { b.addEventListener("click", open); });
+  document.querySelectorAll("[data-cart-close], [data-backdrop]").forEach(function (b) { b.addEventListener("click", close); });
+  document.querySelectorAll("[data-add]").forEach(function (b) { b.addEventListener("click", function () { setCount(count + 1); open(); }); });
+  document.querySelectorAll(".heart").forEach(function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); }); });
+  document.querySelectorAll(".faq-q").forEach(function (b) { b.addEventListener("click", function () { var on = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(on)); b.nextElementSibling.classList.toggle("hidden", !on); }); });
+  var pb = document.querySelector("[data-panel-btn]"), panel = document.querySelector("[data-panel]");
+  pb.addEventListener("click", function () { var on = pb.getAttribute("aria-expanded") !== "true"; pb.setAttribute("aria-expanded", String(on)); panel.classList.toggle("hidden", !on); panel.classList.toggle("flex", on); });
+})();
+</script>
+<script>const I18N = {
+ "zh": {
+  "Now & Often, an independent online wine shop": "Now & Often 独立葡萄酒网店",
+  "Now & Often — Independent Wine Shop": "Now & Often — 独立葡萄酒网店",
+  "Spring Release": "春季新酒",
+  "Red": "红葡萄",
+  "White": "白葡萄",
+  "Orange": "橙酒",
+  "Rosé": "桃红",
+  "Sparkling": "起泡",
+  "Zero-Proof": "无醇",
+  "Mixed Sixes": "任选六瓶",
+  "Journal": "酒志",
+  "Account": "账户",
+  "Search": "搜索",
+  "Wishlist": "心愿单",
+  "Cart": "购物车",
+  "Language": "语言",
+  "Menu": "菜单",
+  "Free shipping on every order over $99, Australia-wide*": "全澳订单满 $99 免运费*",
+  "SPRING": "春季",
+  "RELEASE": "新酒",
+  "Party": "派对",
+  "Shop the New Release": "选购春季新酒",
+  "OFF": "立减",
+  "ANY SIX": "任选六瓶",
+  "OVER 900 BOTTLES": "900 多款酒",
+  "NEW DROPS EVERY FRIDAY": "每周五上新",
+  "MIX ANY SIX, SAVE 25%": "任选六瓶享七五折",
+  "FREE TASTING NOTES": "附赠品鉴笔记",
+  "SMALL GROWERS FIRST": "小农酒庄优先",
+  "PICKED BY HUMANS": "真人挑选",
+  "SHIPPED IN 2–4 DAYS": "2–4 天送达",
+  "LOCAL & IMPORTED": "本地与进口",
+  "TASTING BAR OPEN THURSDAYS": "周四品鉴吧开放",
+  "NO CODE NEEDED": "无需优惠码",
+  "RED": "红",
+  "WHITE": "白",
+  "ROSÉ": "桃红",
+  "BUBBLY": "起泡",
+  "RED WINE": "红葡萄酒",
+  "WHITE WINE": "白葡萄酒",
+  "ROSÉ WINE": "桃红葡萄酒",
+  "SPARKLING WINE": "起泡酒",
+  "CULT": "收藏级",
+  "PICKS": "精选",
+  "UNDER": "低于",
+  "ORGANIC": "有机",
+  "CULT PICKS": "收藏级精选",
+  "WINES → UNDER FIFTY": "五十元以内的酒",
+  "WINES → UNDER THIRTY": "三十元以内的酒",
+  "ORGANIC WINES": "有机葡萄酒",
+  "SHOP NOW": "去逛逛",
+  "Best Sellers This Week": "本周热卖",
+  "Lo-fi / Natural": "低干预 / 自然",
+  "Classic": "经典",
+  "Fresh Pick": "新鲜精选",
+  "Last few!": "最后几瓶！",
+  "Add to Cart": "加入购物车",
+  "Save to wishlist": "收藏",
+  "Stay in the loop!": "别错过！",
+  "JOIN OUR LIST FOR FIRST DIBS ON NEW RELEASES, SMALL-BATCH ALLOCATIONS, TASTING NIGHTS AND THE ODD BOTTLE WE CAN'T STOP TALKING ABOUT.": "加入我们的邮件名单，抢先拿到新酒发布、小批量配额和品鉴夜邀请，还有那些让我们念念不忘的怪酒。",
+  "Your email": "你的邮箱",
+  "Sign Me Up!": "帮我订阅！",
+  "One email a week, tops. Unsubscribe anytime and we'll still be friends.": "每周最多一封，随时退订，我们依然是朋友。",
+  "Wine bottle, grapes and a lemon in afternoon sun": "午后阳光下的酒瓶、葡萄和柠檬",
+  "FAQs": "常见问题",
+  "How does the mix-six deal work?": "任选六瓶优惠怎么算？",
+  "Add any six bottles to your cart and 25% comes off automatically at checkout. Mix reds, whites and bubbles however you like.": "购物车里放满任意六瓶，结账时自动减 25%。红、白、起泡随你搭配。",
+  "Do I need a discount code?": "需要优惠码吗？",
+  "Nope. The discount applies on its own once six bottles are in your cart.": "不需要。购物车凑满六瓶，折扣会自动生效。",
+  "Can I combine it with other offers?": "能和其他优惠叠加吗？",
+  "The mix-six deal can't be stacked with other codes, but it does work with free shipping over $99.": "任选六瓶不能和其他优惠码叠加，但满 $99 免运费照样有效。",
+  "Will sold-out bottles come back?": "售罄的酒还会补货吗？",
+  "Some do. Hit the heart on a bottle to save it and we'll email you when the next allocation lands.": "有些会。点酒款上的爱心收藏，下一批到货时我们发邮件告诉你。",
+  "How long does delivery take?": "多久能送到？",
+  "Most orders ship within one business day and arrive in 2–4 business days, depending on where you are.": "大多数订单一个工作日内发货，2–4 个工作日送达，具体看你所在的地区。",
+  "What if I need my order sooner?": "急着要怎么办？",
+  "Email us before 11am and we'll do our best to get it on the same-day courier in metro areas.": "上午 11 点前发邮件给我们，市区订单我们会尽量安排当日快递。",
+  "About": "关于我们",
+  "Shipping & Delivery": "配送说明",
+  "Contact": "联系我们",
+  "The Club": "会员俱乐部",
+  "Wine Index": "酒款索引",
+  "Privacy": "隐私政策",
+  "Gift Cards": "礼品卡",
+  "Terms": "条款",
+  "Careers": "加入我们",
+  "Now & Often supports the responsible service of alcohol.": "Now & Often 支持负责任地提供酒类。",
+  "It is against the law to sell or supply alcohol to, or to obtain alcohol on behalf of, a person under the age of 18 years.": "向未满 18 岁的人出售或提供酒类，或替其购买酒类，均属违法。",
+  "Liquor licence no. 00000000 (placeholder).": "酒类经营许可证号 00000000（占位）。",
+  "We accept all major cards and digital wallets.": "支持主流银行卡和电子钱包付款。",
+  "Your Cart": "购物车",
+  "Close cart": "关闭购物车",
+  "Six bottles unlocks 25% off. Keep adding!": "凑满六瓶立减 25%，继续加吧！",
+  "Pair it with": "搭配推荐",
+  "Add": "添加",
+  "Subtotal": "小计",
+  "Checkout →": "去结账 →",
+  "Chat with us": "联系我们",
+  "Paddock Lane Skin-Contact Riesling 2025": "帕多克巷 浸皮雷司令 2025",
+  "Copperhill Adelaide Hills Chardonnay 2024": "铜丘 阿德莱德山 霞多丽 2024",
+  "Little Comet Sparkling Brut NV": "小彗星 干型起泡酒 无年份",
+  "Tidewater Pinot Noir 2025": "潮水 黑皮诺 2025",
+  "Juniper Row Grenache Rosé 2025": "杜松小径 歌海娜桃红 2025",
+  "Mossgate Field Blend 2024": "苔门 田间混酿 2024",
+  "Sundial Fiano 2025": "日晷 菲亚诺 2025",
+  "Hollow Oak Shiraz 2023": "空心橡木 西拉 2023",
+  "Bluebell Pét-Nat Rosé 2025": "蓝铃花 自然起泡桃红 2025",
+  "Stonefruit Club Sauvignon Blanc 2025": "核果俱乐部 长相思 2025",
+  "Marigold Orange Pinot Gris 2025": "金盏花 橙酒灰皮诺 2025",
+  "Night Heron Nebbiolo 2022": "夜鹭 内比奥罗 2022",
+  "Ferris Wheel Lambrusco NV": "摩天轮 蓝布鲁斯科 无年份",
+  "Saltbush Vermentino 2025": "滨藜 维蒙蒂诺 2025",
+  "Red Kite Cabernet Sauvignon 2022": "红鸢 赤霞珠 2022",
+  "Lemon Grove Spritz Can 4-Pack": "柠檬园 气泡酒罐装 四连包",
+  "Quarry Road Chenin Blanc 2024": "采石路 白诗南 2024",
+  "Velvet Hour Gamay 2025": "丝绒时刻 佳美 2025",
+  "Wild Fennel Blanc de Blancs NV": "野茴香 白中白 无年份",
+  "Dusty Boots Tempranillo 2023": "旧靴子 丹魄 2023",
+  "Seaglass Albariño 2025": "海玻璃 阿尔巴利诺 2025",
+  "Moth & Lantern Syrah 2024": "飞蛾与灯笼 西拉 2024",
+  "Coral Bay Rosé 2025": "珊瑚湾 桃红 2025",
+  "High Meadow Grüner Veltliner 2025": "高地草甸 绿维特利纳 2025",
+  "Tin Roof Montepulciano 2024": "铁皮屋顶 蒙特布查诺 2024",
+  "Honeycomb Late Harvest Semillon 2023": "蜂巢 晚收赛美蓉 2023",
+  "Pepperberry Sangiovese 2024": "胡椒莓 桑娇维塞 2024",
+  "Blood Orange Soda 4-Pack": "血橙苏打 四连包",
+  "Bright Side Prosecco NV": "向阳面 普罗塞克 无年份",
+  "Cinder Cone Mencía 2023": "火山锥 门西亚 2023",
+  "Pale Moon Pinot Blanc 2025": "淡月 白皮诺 2025",
+  "Old Fence Mataro 2022": "老篱笆 马塔罗 2022",
+  "Cloudline Riesling 2024": "云线 雷司令 2024",
+  "Kingfisher Chilled Red 2025": "翠鸟 冰镇红 2025",
+  "Lighthouse Crémant Rosé NV": "灯塔 克雷芒桃红 无年份",
+  "Field Day Zero-Alc Sparkling NV": "田野日 无醇起泡 无年份",
+  "Picnic Rosé Can": "野餐桃红罐装",
+  "Ginger Fizz Soda": "姜汁气泡苏打",
+  "House Red 1L": "招牌红酒 1 升装",
+  "Olive Oil Crisps": "橄榄油薯片",
+  "Tinned Sardines": "罐装沙丁鱼"
+ }
+};
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

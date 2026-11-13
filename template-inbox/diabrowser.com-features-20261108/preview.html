@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hushwell · Privacy Toggles Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Inter:wght@400&family=Geist+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+html, body { overflow-x: clip; }
+html { background: #fbfaf6; color: rgba(0, 0, 0, 0.85); -webkit-font-smoothing: antialiased; }
+body { background: #fbfaf6; margin: 0; }
+html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+html[lang="zh-CN"] .t-title { line-height: 1.3; }
+@keyframes toggle-marquee { from { transform: translateX(0); } to { transform: translateX(-10%); } }
+.toggle-track { display: flex; width: max-content; animation: toggle-marquee 90s linear infinite; }
+.toggle-group { display: flex; flex-shrink: 0; gap: 20px; padding-right: 20px; }
+.toggle-chip .state-off { display: none; }
+.toggle-chip[aria-pressed="false"] .state-on { display: none; }
+.toggle-chip[aria-pressed="false"] .state-off { display: inline-block; }
+.toggle-chip .dot { background-color: #ffdc5c; }
+.toggle-chip[aria-pressed="true"] .dot { background-color: #f2fcb3; }
+.reveal { opacity: 0; transition: opacity .4s cubic-bezier(0, 0, .2, 1); }
+.reveal.in { opacity: 1; }
+.lang-btn { background: transparent; color: rgba(0, 0, 0, 0.6); }
+.lang-btn:hover { color: rgba(0, 0, 0, 0.85); }
+.lang-btn[aria-pressed="true"] { background: rgba(0, 0, 0, 0.85); color: #fbfaf6; }
+@media (prefers-reduced-motion: reduce) { .toggle-track { animation: none; } .reveal { opacity: 1; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.left-1\/2{left:50%}.right-3{right:.75rem}.top-0{top:0}.top-3{top:.75rem}.-z-10{z-index:-10}.z-10{z-index:10}.z-\[2\]{z-index:2}.mx-auto{margin-left:auto;margin-right:auto}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mt-10{margin-top:2.5rem}.flex{display:flex}.size-3{width:.75rem;height:.75rem}.h-11{height:2.75rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[35px\]{height:35px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-\[76px\]{width:76px}.w-\[78px\]{width:78px}.w-full{width:100%}.max-w-\[1180px\]{max-width:1180px}.max-w-\[675px\]{max-width:675px}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-y-1\/2{--tw-translate-y:50%}.transform,.translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.gap-0\.5{gap:.125rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-\[14px\]{gap:14px}.overflow-hidden{overflow:hidden}.rounded-\[20px\]{border-radius:20px}.rounded-\[50\%\]{border-radius:50%}.rounded-\[5px\]{border-radius:5px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-muted{border-color:rgba(0,0,0,.6)}.bg-chip{background-color:hsla(0,0%,92%,.7)}.bg-cta{--tw-bg-opacity:1;background-color:rgb(239 239 239/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(251 250 246/var(--tw-bg-opacity,1))}.bg-tile{--tw-bg-opacity:1;background-color:rgb(248 248 248/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0\.5{padding:.125rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[70px\]{padding-top:70px;padding-bottom:70px}.text-center{text-align:center}.font-display{font-family:Newsreader,Noto Serif SC,Georgia,serif}.font-mono{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[34px\]{font-size:34px}.text-\[48px\]{font-size:48px}.font-normal{font-weight:400}.leading-5{line-height:1.25rem}.leading-6{line-height:1.5rem}.leading-\[35px\]{line-height:35px}.leading-\[40px\]{line-height:40px}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.text-ink{color:rgba(0,0,0,.85)}.text-muted{color:rgba(0,0,0,.6)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.hover\:bg-chip-hover:hover{--tw-bg-opacity:1;background-color:rgb(235 235 235/var(--tw-bg-opacity,1))}.hover\:bg-cta-hover:hover{--tw-bg-opacity:1;background-color:rgb(230 228 221/var(--tw-bg-opacity,1))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:1024px){.lg\:right-4{right:1rem}.lg\:top-4{top:1rem}.lg\:px-0{padding-left:0;padding-right:0}.lg\:px-\[130px\]{padding-left:130px;padding-right:130px}.lg\:text-\[22px\]{font-size:22px}.lg\:text-\[52px\]{font-size:52px}.lg\:leading-\[30px\]{line-height:30px}.lg\:leading-\[58px\]{line-height:58px}}</style>
+</head>
+<body class="font-sans text-ink">
+<div aria-hidden="true" data-s2t-ignore class="fixed inset-0 -z-10 bg-paper"></div>
+<main class="relative min-h-screen px-[10px] py-[10vh] font-sans text-ink lg:px-[130px]">
+  <section class="relative mx-auto flex w-full max-w-[1180px] flex-col items-center py-[70px] text-center">
+    <svg class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true"><rect x="0.5" y="0.5" width="calc(100% - 1px)" height="calc(100% - 1px)" rx="12" ry="12" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+    <div aria-hidden="true" class="absolute left-1/2 top-0 z-[2] flex h-11 w-[78px] -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-tile">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="text-ink"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+    </div>
+    <div aria-hidden="true" class="absolute bottom-0 left-1/2 z-[2] flex h-7 w-[76px] -translate-x-1/2 translate-y-1/2 items-start justify-center bg-tile">
+      <svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" class="text-ink"><path d="M1.5 17.5 A15.5 15.5 0 0 1 32.5 17.5" /></svg>
+    </div>
+    <div role="group" aria-label="Language" data-s2t-ignore class="absolute right-3 top-3 z-10 flex items-center gap-0.5 rounded-full border border-muted p-0.5 lg:right-4 lg:top-4">
+      <button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-6 rounded-full px-2.5 text-[12px] leading-6 transition-colors duration-200">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-6 rounded-full px-2.5 text-[12px] leading-6 transition-colors duration-200">中文</button>
+    </div>
+    <h2 class="sr-only font-display text-[48px] font-normal">Yours by default, with you at the wheel</h2>
+    <div class="flex w-full flex-col items-center">
+      <p aria-hidden="true" class="reveal t-title font-display text-[34px] leading-[40px] font-normal tracking-[-0.04em] text-ink lg:text-[52px] lg:leading-[58px]">Yours by default</p>
+      <div class="reveal my-5 w-full overflow-hidden" style="transition-delay:.08s">
+        <div class="toggle-track">
+          <div class="toggle-group" data-group>
+        <button type="button" aria-pressed="true" data-key="0" class="toggle-chip flex h-[35px] shrink-0 items-center gap-[14px] rounded-[20px] bg-chip px-4 font-mono text-[15px] leading-[35px] text-ink transition-colors duration-200 hover:bg-chip-hover"><span class="dot size-3 rounded-[50%] transition-colors duration-200"></span><span>Remember tabs</span><span class="rounded-[5px] bg-white px-2 text-[15px] leading-5"><span class="state-on">On</span><span class="state-off">Off</span></span></button>
+        <button type="button" aria-pressed="true" data-key="1" class="toggle-chip flex h-[35px] shrink-0 items-center gap-[14px] rounded-[20px] bg-chip px-4 font-mono text-[15px] leading-[35px] text-ink transition-colors duration-200 hover:bg-chip-hover"><span class="dot size-3 rounded-[50%] transition-colors duration-200"></span><span>Strip trackers</span><span class="rounded-[5px] bg-white px-2 text-[15px] leading-5"><span class="state-on">On</span><span class="state-off">Off</span></span></button>
+        <button type="button" aria-pressed="false" data-key="2" class="toggle-chip flex h-[35px] shrink-0 items-center gap-[14px] rounded-[20px] bg-chip px-4 font-mono text-[15px] leading-[35px] text-ink transition-colors duration-200 hover:bg-chip-hover"><span class="dot size-3 rounded-[50%] transition-colors duration-200"></span><span>Send crash reports</span><span class="rounded-[5px] bg-white px-2 text-[15px] leading-5"><span class="state-on">On</span><span class="state-off">Off</span></span></button>
+        <button type="button" aria-pressed="true" data-key="3" class="toggle-chip flex h-[35px] shrink-0 items-center gap-[14px] rounded-[20px] bg-chip px-4 font-mono text-[15px] leading-[35px] text-ink transition-colors duration-200 hover:bg-chip-hover"><span class="dot size-3 rounded-[50%] transition-colors duration-200"></span><span>Hide my IP</span><span class="rounded-[5px] bg-white px-2 text-[15px] leading-5"><span class="state-on">On</span><span class="state-off">Off</span></span></button>
+        <button type="button" aria-pressed="false" data-key="4" class="toggle-chip flex h-[35px] shrink-0 items-center gap-[14px] rounded-[20px] bg-chip px-4 font-mono text-[15px] leading-[35px] text-ink transition-colors duration-200 hover:bg-chip-hover"><span class="dot size-3 rounded-[50%] transition-colors duration-200"></span><span>Learn from my notes</span><span class="rounded-[5px] bg-white px-2 text-[15px] leading-5"><span class="state-on">On</span><span class="state-off">Off</span></span></button>
+          </div>
+        </div>
+      </div>
+      <p aria-hidden="true" class="reveal t-title font-display text-[34px] leading-[40px] font-normal tracking-[-0.04em] text-ink lg:text-[52px] lg:leading-[58px]" style="transition-delay:.16s">with you at the wheel</p>
+      <div class="reveal mt-10 flex max-w-[675px] flex-col gap-2 px-4 text-[16px] leading-6 text-muted lg:px-0 lg:text-[22px] lg:leading-[30px]" style="transition-delay:.24s">
+        <p>You decide what Hushwell remembers between sessions and which apps it can talk to. Your browsing is never sold or turned into ad profiles, and synced tabs stay end-to-end encrypted.</p>
+        <p>Hushwell for Teams layers on the controls admins ask for, like SSO and audit logs, so every seat stays locked down.</p>
+      </div>
+      <div class="reveal mt-10" style="transition-delay:.32s"><a href="#" class="group flex h-[35px] items-center justify-center gap-3 rounded-[20px] bg-cta px-6 text-[16px] leading-[35px] text-ink transition-colors duration-300 hover:bg-cta-hover">Read how Hushwell handles data<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<script>
+  // marquee: 9 aria-hidden copies of the first group (10 groups total, track moves -10% per loop)
+  (function () {
+    const first = document.querySelector("[data-group]");
+    const track = first.parentElement;
+    for (let i = 0; i < 9; i++) {
+      const c = first.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("button").forEach((b) => b.setAttribute("tabindex", "-1"));
+      track.appendChild(c);
+    }
+    // a chip flips its setting; every copy of that setting flips with it
+    track.addEventListener("click", (e) => {
+      const chip = e.target.closest(".toggle-chip");
+      if (!chip) return;
+      const next = chip.getAttribute("aria-pressed") !== "true";
+      track.querySelectorAll('.toggle-chip[data-key="' + chip.dataset.key + '"]').forEach((b) => b.setAttribute("aria-pressed", String(next)));
+    });
+    // opacity-only scroll reveal
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "-80px 0px" });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  })();
+</script>
+<script>const I18N = { zh: {
+  "Language": "语言",
+  "Yours by default, with you at the wheel": "数据默认归你，方向盘握在你手里",
+  "Yours by default": "数据默认归你",
+  "with you at the wheel": "方向盘握在你手里",
+  "Remember tabs": "记住标签页",
+  "Strip trackers": "拦截追踪器",
+  "Send crash reports": "发送崩溃报告",
+  "Hide my IP": "隐藏 IP",
+  "Learn from my notes": "从笔记中学习",
+  "On": "开",
+  "Off": "关",
+  "You decide what Hushwell remembers between sessions and which apps it can talk to. Your browsing is never sold or turned into ad profiles, and synced tabs stay end-to-end encrypted.": "Hushwell 在会话间记住什么、能连哪些应用，都由你决定。浏览记录从不出售，也不会变成广告画像；同步的标签页全程端到端加密。",
+  "Hushwell for Teams layers on the controls admins ask for, like SSO and audit logs, so every seat stays locked down.": "Hushwell 团队版补上管理员需要的控制项，比如 SSO 和审计日志，让每个席位都守得住。",
+  "Read how Hushwell handles data": "了解 Hushwell 如何处理数据"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

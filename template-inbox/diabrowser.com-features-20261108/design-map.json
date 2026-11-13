@@ -1,0 +1,47 @@
+{
+  "source": { "scope": "section", "sectionIndex": 8, "mobileSectionIndex": 11, "captured": "2026-11-08", "viewport": [1440, 900] },
+  "brand": "Hushwell",
+  "tokens": {
+    "colors": { "paper": "#fbfaf6", "tile": "#f8f8f8", "white": "#ffffff", "ink": "rgba(0,0,0,0.85)", "muted": "rgba(0,0,0,0.6)", "chip": "rgba(235,235,235,0.7)", "chipHover": "#ebebeb", "cta": "#efefef", "ctaHover": "#e6e4dd", "dotOn": "#f2fcb3", "dotOff": "#ffdc5c", "outline": "rgba(0,0,0,0.6)" },
+    "fonts": {
+      "en": {
+        "display": { "original": "Exposure VAR (commercial, 48px / 500)", "replacement": "Newsreader 400 (Google Fonts), 52px to match the optical size" },
+        "body": { "original": "ABC Oracle (commercial)", "replacement": "Inter 400" },
+        "mono": { "original": "ABC Oracle Triple (commercial, semi-mono)", "replacement": "Geist Mono 400, 15px" }
+      },
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 400", "reason": "serif editorial headline + sans body -> first row of the font table" }
+    },
+    "type": {
+      "title": { "size": "52px @1440 / 34px @390", "lineHeight": "58px / 40px", "weight": 400, "tracking": "-0.04em", "lines": "2, split by the marquee" },
+      "body": { "size": "22px / 16px", "lineHeight": "30px / 24px", "color": "rgba(0,0,0,0.6)", "maxWidth": "675px" },
+      "chip": { "size": "15px mono", "height": "35px", "radius": "20px", "gap": "14px", "padding": "0 16px" },
+      "link": { "size": "16px", "height": "35px", "radius": "20px", "padding": "0 24px" }
+    },
+    "layout": { "panel": "max-w 1180px, py 70px, flex column centered, page gutter 130px desktop / 10px mobile", "rhythm": "title 58 / gap 20 / marquee 35 / gap 20 / title 58 / gap 40 / copy / gap 40 / link 35", "outline": "SVG rect, 1px, dasharray 1 6, round caps, rx 12", "handles": "78x44 tile top center (shield icon), 76x28 tile bottom center (dome), both #f8f8f8, half outside the outline" },
+    "radii": ["20px", "50%", "12px", "5px"]
+  },
+  "patterns": [
+    "Warm off-white #fbfaf6 field; the only container is a dotted 1px outline, no fill and no shadow",
+    "Serif 400 headline in two lines with a full-width marquee running between them",
+    "Every interactive element is a flat 35px pill with a 20px radius on a translucent grey",
+    "Three type voices: serif headline, sans body at 60% black, mono setting names",
+    "Color only in 12px status dots (pale lime on, yellow off)",
+    "Symmetric decoration: one small tile on the top and bottom edge of the outline at the center"
+  ],
+  "principles": [
+    { "trigger": "explaining privacy controls", "decision": "show real-looking settings toggles as a ticker instead of a feature list", "reason": "the controls themselves are the message", "evidence": "50 chips (10 groups x 5) in a flex track moving right-to-left" },
+    { "trigger": "panel definition", "decision": "dotted 1px outline only", "reason": "keeps the block airy on the paper background", "evidence": "SVG rect stroke 60% black, dasharray 1 6, no background, no shadow", "restraint": true },
+    { "trigger": "emphasis", "decision": "no bold weights anywhere", "reason": "hierarchy comes from size and typeface change", "evidence": "serif 500 visually light, body 400, mono 400", "restraint": true },
+    { "trigger": "motion", "decision": "opacity-only reveals (0.4s) plus one linear loop", "reason": "the ticker is the only moving thing", "evidence": "reveals from opacity 0 with transform none; no scroll-driven or parallax effects", "restraint": true }
+  ],
+  "motion": {
+    "reveal": { "appliesTo": ["title line 1", "marquee", "title line 2", "copy", "link"], "from": { "opacity": 0 }, "duration": 0.4, "ease": "easeOut", "stagger": 0.08 },
+    "marquee": { "direction": "right-to-left", "speed": "about 12-15 px/s (90s per group)", "clip": "panel edges" },
+    "hover": { "chip": "background #ebebeb, 200ms", "link": "background #e6e4dd + arrow translateX(4px), 300ms" },
+    "click": "a chip flips On/Off; all copies of that setting flip together"
+  },
+  "sections": [
+    { "role": "features", "category": "功能介绍", "height": "600 @1440 / 606 @390", "columns": "marquee track of 10 equal groups", "counts": { "toggleChips": 50, "links": 1, "paragraphs": 2, "titleLines": 2 } }
+  ],
+  "assets": []
+}

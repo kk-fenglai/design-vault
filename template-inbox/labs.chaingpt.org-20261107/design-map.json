@@ -1,0 +1,434 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Nodewell Labs · Pixel-Grid Web3 Accelerator Site",
+    "scope": "site",
+    "category": "Web3",
+    "tags": [
+      "Light grey hairline grid",
+      "Pixel display type",
+      "Orange notched buttons",
+      "Card sliders",
+      "Monospace body",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Web3 accelerator site on a pale-grey hairline grid",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#e4e4e4",
+      "surface": "#f6f6f6",
+      "text": "#0e0e0e",
+      "textAlt": "#1b1b1b",
+      "muted": "#636363",
+      "border": "#9e9e9e",
+      "grey": "#848484",
+      "accent": "#ff7120",
+      "iconBox": "#e9e9e9"
+    },
+    "fonts": {
+      "display": {
+        "original": "LabsAmiga (custom pixel/stencil face)",
+        "replacement": "Silkscreen 400",
+        "reason": "商业/自制字体;用户指定在 Silkscreen / Pixelify Sans / VT323 里选最接近的,Silkscreen 是全大写方块字,和原站方块切口最像"
+      },
+      "body": {
+        "original": "RobotoMono",
+        "replacement": "Roboto Mono 400/700",
+        "reason": "Google Fonts 同名"
+      },
+      "zh": {
+        "display": "ZCOOL QingKe HuangYou 400",
+        "body": "Noto Sans SC 400/700",
+        "reason": "气质表「粗体展示、潮流、海报」行:像素大标题用窄长展示字,正文用 Noto Sans SC"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&family=Roboto+Mono:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "198px",
+        "weight": "400",
+        "lineHeight": "0.89",
+        "family": "pixel",
+        "mobile": "90px"
+      },
+      "h2": {
+        "size": "64px (72px team/faq/journal, 120px portfolio)",
+        "weight": "400",
+        "lineHeight": "0.91",
+        "letterSpacing": "-0.06em",
+        "mobile": "40px"
+      },
+      "h3": {
+        "size": "22px",
+        "weight": "400",
+        "lineHeight": "30.8px",
+        "family": "mono"
+      },
+      "body": {
+        "size": "18px",
+        "lineHeight": "25.2px"
+      },
+      "button": {
+        "size": "14px",
+        "transform": "uppercase"
+      },
+      "small": {
+        "size": "12–14px",
+        "color": "#636363"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1320px",
+      "columns": "4 × 330px hairline grid",
+      "navHeight": "81px (74px mobile)"
+    },
+    "radius": {
+      "panels": "0",
+      "buttons": "0 + clip-path notch 10–12px",
+      "bubbles": "51% 49% 48% 52% / 62% 44% 56% 38%",
+      "journalPosts": "8px"
+    },
+    "shadow": "none",
+    "buttons": {
+      "primaryOrange": "h-[42px] uppercase 14px, #ff7120 notched (top-left + bottom-right 10px), hover → #0e0e0e bg / #f6f6f6 text 300ms",
+      "panelLink": "h-[53px] bg #f6f6f6 px-24 16px, hover → bg #0e0e0e text #f6f6f6",
+      "outline": "h-[61px] 1px #9e9e9e border, transparent, hover → bg #f6f6f6"
+    }
+  },
+  "effects": [
+    {
+      "name": "gridlines",
+      "usedIn": [
+        "hero",
+        "program-title",
+        "footer word block"
+      ]
+    },
+    {
+      "name": "brackets",
+      "usedIn": [
+        "checklist",
+        "media cards",
+        "bubble boxes",
+        "journal link"
+      ]
+    },
+    {
+      "name": "bubble",
+      "usedIn": [
+        "founder fuel",
+        "program title",
+        "press",
+        "faq"
+      ]
+    },
+    {
+      "name": "btn-orange",
+      "usedIn": [
+        "nav",
+        "hero",
+        "founder fuel",
+        "program detail"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "所有结构都是 1px #9e9e9e 细线 + 4×330px 列网格,面板 #f6f6f6 嵌在 #e4e4e4 上",
+      "evidence": [
+        "hero",
+        "founder fuel",
+        "program",
+        "press",
+        "faq",
+        "footer"
+      ]
+    },
+    {
+      "rule": "每个区块标题都是放在 #f6f6f6 细线框里的黑色像素大字(64/72/120px,字距 -0.06em)",
+      "evidence": [
+        "founder fuel",
+        "program",
+        "portfolio",
+        "press",
+        "testimonials",
+        "team",
+        "faq",
+        "journal"
+      ]
+    },
+    {
+      "rule": "标题框旁边固定有一个 180px 装饰小格:玻璃气泡 / 黑底十字件 / 靶心图标",
+      "evidence": [
+        "s2",
+        "s3",
+        "s6",
+        "s7",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "rule": "唯一强调色 #ff7120 只出现在按钮、12px 角落小方块、勾、加号块",
+      "evidence": [
+        "nav",
+        "hero",
+        "checklist",
+        "faq"
+      ]
+    },
+    {
+      "rule": "正文全部等宽 Roboto Mono 400,小标签 12–14px #636363",
+      "evidence": [
+        "all"
+      ]
+    },
+    {
+      "rule": "内容区大多是横向滑动卡片 + 左侧/右上角 44px 箭头格",
+      "evidence": [
+        "program",
+        "portfolio",
+        "press",
+        "testimonials",
+        "team",
+        "journal"
+      ]
+    },
+    {
+      "rule": "零圆角零阴影,按钮靠 clip-path 切角",
+      "evidence": [
+        "全站 0 处 box-shadow"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要层次",
+      "decision": "只用细线和两种灰的面板,不用阴影",
+      "reason": "浅灰底上阴影会脏,细线网格本身就是视觉母题",
+      "evidence": "原站 shadows: []",
+      "restraint": true
+    },
+    {
+      "trigger": "品牌色",
+      "decision": "只留一个橙色,其他全黑白灰",
+      "reason": "让按钮和角落小方块成为唯一的视觉终点",
+      "evidence": "accent 只在按钮和小方块",
+      "restraint": true
+    },
+    {
+      "trigger": "标题要有记忆点",
+      "decision": "像素展示字只给标题,正文统一等宽字",
+      "reason": "终端/像素的科技感集中在大字上,正文保持可读",
+      "evidence": "h1/h2 LabsAmiga,其余 RobotoMono",
+      "restraint": false
+    },
+    {
+      "trigger": "动效",
+      "decision": "只有走马灯、气泡漂浮、淡入和标题擦入,没有视差和弹跳",
+      "reason": "网格版面靠秩序感,动效不打断它",
+      "evidence": "interaction-probe 只有走马灯位移,无视差",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "nav": "opacity 0→1 0.5s"
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0
+      },
+      "transition": {
+        "duration": 0.6,
+        "ease": "easeOut"
+      },
+      "once": true,
+      "stagger": 0.08,
+      "appliesTo": [
+        "press",
+        "testimonials",
+        "team",
+        "faq",
+        "journal"
+      ]
+    },
+    "headingWipe": {
+      "from": "inset(0 100% 0 0)",
+      "to": "inset(0 0 0 0)",
+      "duration": 0.6,
+      "ease": "steps(10)",
+      "appliesTo": "every h2 (原站 GSAP ScrollTrigger start top 92% 作用于 h2)"
+    },
+    "hover": {
+      "orangeButton": "bg → #0e0e0e, text → #f6f6f6, 300ms",
+      "panelLink": "bg → #0e0e0e, text → #f6f6f6, 300ms",
+      "outline": "bg → #f6f6f6",
+      "navLink": "color → #ff7120 300ms",
+      "projectCardArrow": "bg → #0e0e0e"
+    },
+    "loops": [
+      "hero marquee 50s linear",
+      "partner marquee 40s",
+      "bubbles move 5–13s",
+      "device floaty 6s",
+      "jack spin 18–24s",
+      "nav dots blink 1.2s steps",
+      "footer word flicker 5s"
+    ],
+    "sticky": [
+      "founder-fuel tube top 80px"
+    ],
+    "smoothScroll": {
+      "lib": "lenis",
+      "options": {
+        "lerp": 0.1
+      },
+      "note": "原站读不到参数,用 Lenis 默认 lerp 0.1"
+    },
+    "pointer": [],
+    "clipReveals": [],
+    "marquee": true,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "height": 81,
+      "layout": "grid 330px / 1fr / auto"
+    },
+    {
+      "role": "hero",
+      "height": 792,
+      "layout": "62px band + 258px marquee headline + 285px row (text / device / black box + partners bar) + 107px partner marquee"
+    },
+    {
+      "role": "content",
+      "name": "Founder fuel",
+      "height": 954,
+      "layout": "header 2fr/1fr/1fr, body 1fr/2fr/1fr: checklist + sticky tube + 2 track cards"
+    },
+    {
+      "role": "content",
+      "name": "Program title",
+      "height": 182,
+      "layout": "2 cols: bubble box / title panel"
+    },
+    {
+      "role": "features",
+      "name": "Program detail",
+      "height": 820,
+      "layout": "1fr/2fr/1fr: 11-card slider / tube token / text + buttons"
+    },
+    {
+      "role": "grid",
+      "name": "Portfolio",
+      "height": 926,
+      "layout": "title panel + network illustration + counter; 14 project cards with 2×2 stats"
+    },
+    {
+      "role": "grid",
+      "name": "Press",
+      "height": 577,
+      "layout": "header 660/330/1fr; 9 outlet cards, 4 visible"
+    },
+    {
+      "role": "testimonials",
+      "name": "Founder notes",
+      "height": 874,
+      "layout": "header 660/1fr/180; 7 quote cards"
+    },
+    {
+      "role": "team",
+      "name": "Crew",
+      "height": 616,
+      "layout": "header 660/1fr/138; 6 people cards"
+    },
+    {
+      "role": "faq",
+      "height": 819,
+      "layout": "header 330/330/1fr; 7 accordion rows"
+    },
+    {
+      "role": "grid",
+      "name": "Journal",
+      "height": 762,
+      "layout": "header 660/330/1fr; 3 posts"
+    },
+    {
+      "role": "footer",
+      "height": 1100,
+      "layout": "subscribe form / 4 link columns / legal bar / big word block"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "testimonial avatars",
+      "source": "picsum",
+      "ids": [
+        64,
+        1005,
+        1027,
+        996,
+        177,
+        669,
+        338
+      ],
+      "url": "https://picsum.photos/id/<id>/120/120"
+    },
+    {
+      "slot": "crew photos",
+      "source": "picsum",
+      "ids": [
+        65,
+        832,
+        978,
+        1012,
+        1011,
+        1006
+      ],
+      "url": "https://picsum.photos/id/<id>/430/366"
+    },
+    {
+      "slot": "journal author",
+      "source": "picsum",
+      "ids": [
+        978
+      ],
+      "url": "https://picsum.photos/id/978/120/120"
+    },
+    {
+      "slot": "robot renders, orange cube devices, coins, partner/outlet logos, news thumbnails",
+      "source": "placeholder",
+      "placeholder": "self-drawn geometric inline SVG"
+    }
+  ],
+  "responsive": {
+    "nav": "links collapse to a Site links button below md; Apply now hides below sm",
+    "grids": "three-column headers → title + 96px decor cell",
+    "h1": "198px → 90px",
+    "h2": "64/72px → 40px"
+  },
+  "substitutions": [
+    {
+      "what": "display font",
+      "original": "LabsAmiga",
+      "replacement": "Silkscreen"
+    },
+    {
+      "what": "3 videos + 3D renders",
+      "replacement": "self-drawn SVG + CSS loops"
+    },
+    {
+      "what": "cookie banner",
+      "replacement": "omitted"
+    }
+  ]
+}

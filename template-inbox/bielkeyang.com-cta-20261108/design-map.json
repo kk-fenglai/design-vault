@@ -1,0 +1,45 @@
+{
+  "source": { "scope": "section", "sectionIndex": 10, "role": "cta", "category": "CTA 横幅", "note": "原站 DOM 是 <footer> 里的第一块 div.inner(邀请语 + 三张团队肖像 + 右栏地址 / 标签);页脚底行(版权、姊妹工作室)不属于这块。初筛 roleGuess=grid 是误判,按截图定为 CTA" },
+  "brand": "Ostra & Lind",
+  "tokens": {
+    "colors": { "page": "#0e1527", "text": "#fffefb", "button": "#f5e3a3", "buttonText": "#000000", "buttonHoverBg": "#fffefb", "buttonHoverText": "#1f2117", "pill": "#18306d", "pillHover": "#000000", "imageTints": ["rgba(8,135,194,0.067)", "rgba(53,127,195,0.067)", "rgba(5,101,204,0.067)"] },
+    "fonts": {
+      "en": [
+        { "original": "Deckard(商业字体,几何感 grotesk,用于邀请语、人名、地址)", "replacement": "Instrument Serif 400(含斜体;用户 2026-11-13 要求的艺术感字体,有意偏离原站无衬线)" },
+        { "original": "ABC Rom Mono(商业等宽字体,用于所有小号大写字)", "replacement": "IBM Plex Mono 400" }
+      ],
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 400", "reason": "标题换成衬线展示字后,中文标题配宋体;小字保持无衬线" }
+    },
+    "type": {
+      "headline": { "desktop": "32px/1.3 400(1440;随视口放大到 1920 时 42.67px)", "mobile": "24px/1.3 -0.02em" },
+      "name": { "desktop": "24px/1.3 400", "mobile": "20px" },
+      "mono": { "desktop": "12px uppercase 0.3px,联系行行高 18.6px", "mobile": "11px" },
+      "address": "16px/1.4"
+    },
+    "spacing": { "sidePadding": "20px", "headlineTop": "30px", "buttonGap": "15px", "rowGap": { "desktop": "60px", "mobile": "80px" }, "cardGap": "2%(1440 下约 19px)", "sideColumnPaddingLeft": "140px", "pillGap": "5px" },
+    "radii": ["40px", "10px"],
+    "shadows": ["0 4px 20px rgba(69,69,61,0.04)(只在黄色按钮)"]
+  },
+  "patterns": [
+    "整块只用深海军蓝 #0e1527 一种底色,上面叠一层很淡的竖条网格纹理",
+    "两种字:几何 grotesk 负责大字(邀请语、人名、地址),等宽大写负责一切小字",
+    "小标题用圆括号包住:(Visit us)、(Managing director)",
+    "圆角只有两档:40px 胶囊和 10px 肖像框",
+    "唯一的亮色是一颗淡黄按钮,其余标签都是同色系深蓝胶囊",
+    "外链用文字箭头 ↗,按钮用 →"
+  ],
+  "principles": [
+    { "trigger": "联系页要有人味", "decision": "把三位负责人的肖像和直拨电话放在 CTA 里", "reason": "比表单更直接", "evidence": "3 张 296×370 肖像 + 姓名 / 职位 / 邮箱 / 电话" },
+    { "trigger": "深底需要一个焦点", "decision": "只给主按钮淡黄 #f5e3a3,其余全部米白文字 + 深蓝胶囊", "reason": "一个动作一个颜色", "evidence": "buttons.secondary #f5e3a3 只有 1 个" },
+    { "trigger": "克制项", "decision": "不用粗体、不加卡片描边和阴影(按钮那道 4% 阴影除外)、不加渐变光斑", "reason": "版面靠字体对比和肖像撑起", "evidence": "全块字重 400;卡片无 border / shadow" }
+  ],
+  "motion": { "reveal": { "appliesTo": ["headline", "button", "3 cards", "2 side groups"], "from": { "opacity": 0, "x": 15 }, "transition": "transform / opacity 0.25s cubic-bezier(0.39,0.575,0.565,1) / cubic-bezier(0.47,0,0.745,0.715)" }, "hover": { "button": "#f5e3a3 → #fffefb,文字 → #1f2117,0.25s", "pill": "#18306d → #000000,0.15s", "links": "下划线" }, "entrance": "none", "pointer": "none(原站该块背景是一块随指针变化的 canvas,本模板用静态 CSS 纹理)" },
+  "sections": [
+    { "role": "cta", "tag": "section", "layout": "上:两行邀请语 + 黄色胶囊按钮;下:左 2/3 三张等宽肖像卡(flex),右 1/4 侧栏(上:来访地址 + 3 个外链;下:8 个话题胶囊),侧栏上下两端对齐", "height": { "desktop": 695, "mobile": 1213 }, "mobile": "肖像两列换行,侧栏移到下方,外链一行", "elements": { "h2": 3, "images": 3, "cards": 3, "links": 20, "buttons": 1 } }
+  ],
+  "assets": [
+    { "slot": "portrait-1", "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" },
+    { "slot": "portrait-2", "url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" },
+    { "slot": "portrait-3", "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "source": { "scope": "section", "sectionIndex": 12, "role": "stats", "category": "数据展示", "capturedAt": "2026-11-08" },
+  "brand": { "name": "Brimwater", "city": "Fennmoor", "voice": "Public-data ledger: plain sentences, monospace figures, dated source line" },
+  "tokens": {
+    "colors": { "page": "#040c16", "panel": "#07101d", "field": "#08101c", "cream": "#eef3ff", "amber": "#faa80f", "cyan": "#00c8e8", "soft": "rgba(200,225,255,0.78)", "faint": "rgba(200,225,255,0.55)", "lineSoft": "rgba(200,225,255,0.06)", "lineMid": "rgba(200,225,255,0.12)" },
+    "fonts": {
+      "display": { "family": "Playfair Display", "weights": [700, 900], "italic": 700, "note": "same family as the original (Google Fonts)" },
+      "sans": { "family": "Barlow", "weights": [400, 700] },
+      "mono": { "family": "IBM Plex Mono", "weights": [400] },
+      "zh": { "heading": "Noto Serif SC 900 / 700", "body": "Noto Sans SC 400 / 700", "why": "serif editorial headline + sans body: serif row of the font table, body follows Barlow (sans)" }
+    },
+    "type": {
+      "label": "IBM Plex Mono 11px / 16.5px, 0.1em, uppercase, faint",
+      "h2": "Playfair Display 900, 56px (mobile 28px), line-height 0.94, -0.025em",
+      "h3": "Playfair Display 700, 26px (mobile 20px), line-height 1.25",
+      "intro": "Barlow 17px (mobile 14px) / 1.55, soft",
+      "figures": "IBM Plex Mono 11px, 0.1em, uppercase, faint",
+      "note": "Barlow 14px / 1.5, soft",
+      "linkRow": "IBM Plex Mono 10px, 0.1em, uppercase, cyan"
+    },
+    "container": { "maxWidth": "1280px", "paddingX": "40px (mobile 24px)" },
+    "radius": "none",
+    "shadow": "only the floating card: 0 12px 32px rgba(0,0,0,.35)"
+  },
+  "patterns": [
+    "Every label, figure and secondary link is IBM Plex Mono uppercase with 0.1em tracking",
+    "Hairline rules in rgba(200,225,255,.06): under the label, left of each ledger row, above the link row",
+    "Cyan is reserved for links; amber appears only on the newsletter card",
+    "No border radius anywhere",
+    "Data is set as text, never as charts or bars"
+  ],
+  "principles": [
+    { "trigger": "Six numeric data points", "decision": "Typeset them as a ledger (serif name, mono figure line, sentence)", "reason": "Reads like a public record rather than a dashboard", "evidence": "2×3 list with 2px left rules, no cards", "restraint": true },
+    { "trigger": "A subscribe prompt", "decision": "Float a single square card with an amber top rule", "reason": "The only place amber and shadow appear, so it reads as separate from the data", "evidence": "320px aside, 2px #faa80f top border", "restraint": false },
+    { "trigger": "Dark page", "decision": "No gradients, glows or blur on the block", "reason": "Contrast comes from cream serif type on #040c16", "evidence": "No background images or gradients measured in the block", "restraint": true }
+  ],
+  "sections": [
+    {
+      "role": "stats",
+      "layout": "block flow; ledger grid md:grid-cols-2 gap 20px/40px; 1 column below md",
+      "elements": ["mono label with bottom rule", "h2 serif", "intro paragraph with bold figure", "mono source line with link", "6 ledger rows (h3 link, mono figure line, sentence + Full page link)", "mono link row with top rule (12 links)", "floating newsletter card (desktop only)"],
+      "motion": { "scrollReveal": "none (original block has none)", "countUp": "added: 0 → value, 1.4s ease-out cubic, 0.08s stagger, 30% in view", "card": "opacity 0 / translateY(16px) → shown, transform .32s cubic-bezier(.22,1,.36,1), opacity .28s", "hover": "links underline; submit fills amber; close icon to cream" }
+    }
+  ],
+  "assets": []
+}
