@@ -14,7 +14,7 @@
 
 促销条(浅绿 40px,文案 + 米黄小胶囊)→ 吸顶导航(984px 内的半透明黑胶囊 + 12px 模糊:logo、4 个等宽字链接、账户、EN / 中文、砖红 Cart 胶囊)→ 蓝色首屏(左右各内缩 8px 的 40px 圆角色块,54px 标题 + 21px 简介 + 砖红按钮;右侧实拍包装袋随滚动下移 180px、从 4° 转到 -6°;右下角椭圆人像)→ 成分区(米白→橙绿的斜向渐变,54px 砖红标题,右侧斜放的第二个包装袋;22 个成分胶囊 + 4 张圆形图片的走马灯,50s 一圈,胶囊前的小圆点 3s 呼吸)→ 桃色产品卡(700px,标题、评分行、按钮、包装袋)→ 砖红「为什么」色块(三张 560px 照片卡,点 + 换成墨绿详情面,点 × 关回)→ 浅绿数据区(三张 #def7b0 卡:conic-gradient 饼图、两条进度条、圆环,进入视口时 1.4s 填充)→ 社区标题 → 会员轮播(5 张,当前张居中放大 422×562,左右箭头 + 名字)→ 信任双卡(墨绿营养师卡 / 墨绿描边检测卡,椭圆图片)→ 3:1 照片 CTA → 墨绿页脚(大号 logo 标、3 张图块 + "+99"、社交图标 / 三列链接、免责声明、订阅、底栏)。
 
-手机 390:导航只留 wordmark、EN / 中文、(0) 购物车和菜单按钮(展开墨绿面板);首屏 h1 28px,包装袋缩到 180px 放在文字下方;照片卡竖排;数据卡横向滚动;轮播缩成 180 / 280px;页脚上下排、链接两列。
+手机 390:导航只留 wordmark、EN / 中文、(0) 购物车和菜单按钮(展开墨绿面板);首屏 h1 28px,首屏照片缩到 180px 放在文字下方;照片卡竖排;数据卡横向滚动;轮播缩成 180 / 280px;页脚上下排、链接两列。
 
 ## 替代说明
 
@@ -25,7 +25,7 @@
 | logo 衬线 ABC Arizona Mix(商业字体) | Fraunces 500,只用于 wordmark、包装袋文字和「Dietitian pick」徽章 |
 | 中文 | 气质表第 2 行(中性无衬线、医疗健康):标题和正文都用 Noto Sans SC 500 / 400;中文 h1 / h2 行高 1.3,标题 `text-wrap: balance`、段落 `text-wrap: pretty` 避免孤字 |
 | 原站业务和全部文案 | 换成虚构品牌 Ovelle 的洛神花莓果冲饮;文案、数字、人名全部重写,不写医疗功效:数据区写明「会员问卷、自我报告、并非临床研究」,页脚保留自写的免责声明 |
-| 产品包装照片(多处) | Unsplash 实拍的空白包装袋照片(无品牌、无文字):首屏和产品卡用「粉白花丛上的白色铝箔袋」,成分区装饰用「手拿青绿色自封袋」;`.pouch-photo` 保持 300:520 比例、28px 圆角(2026-11-13 用户觉得自绘 SVG 袋太假,换掉) |
+| 产品包装照片(多处) | 不放包装:首屏用「铺满莓果的粉色奶昔碗」,产品卡用「点缀鲜花的草莓奶昔碗」,成分区装饰用「玻璃壶里正在泡的花草茶」,都是 Unsplash 照片;`.ritual-photo` 保持 300:520 竖框、28px 圆角(2026-11-13 用户先嫌自绘袋太假,又不要空白包装袋,要健康早餐 / 茶) |
 | 8 段视频(首屏小气泡、UGC 轮播、专家访谈、CTA 背景等) | 按要求去掉视频,换成 Unsplash 静态照片;视频的静音 / 暂停按钮一并去掉 |
 | 原站 3D 质感的数据图形(画布 / 图片) | CSS conic-gradient 饼图、圆环(mask 挖空)+ 圆角进度条,用 `@property --fill` 做填充动画 |
 | NSF 认证图章 | 玻璃小胶囊「Third-party tested」,不出现任何真实认证机构名 |
@@ -36,9 +36,10 @@
 
 ## 素材来源
 
-- 包装袋(首屏、产品卡):Unsplash https://unsplash.com/photos/2MfanGbOKYE ,`crop=focalpoint&fp-x=0.585` 让袋子落在竖图正中
-- 包装袋(成分区装饰):Unsplash https://unsplash.com/photos/ZUVQlvUy0LE
-- 两张都按约 600px 宽看过:袋子空白,没有品牌标志或可读文字
+- 首屏奶昔碗:https://unsplash.com/photos/kTsAm3qPnvE
+- 产品卡草莓奶昔碗:https://unsplash.com/photos/nkHBFwVBzkg
+- 成分区花草茶:https://unsplash.com/photos/OQJJULWPXYs
+- 三张都按约 600px 宽看过:没有品牌标志或可读文字
 
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
@@ -59,15 +60,17 @@ Unsplash 许可,直接外链 images.unsplash.com(2026-11-13 picsum.photos 打不
 - [x] 开场列出了全部依赖库(React、Tailwind CSS v4、motion/react、lucide-react)
 - [x] 字体有 Google Fonts 链接,并指定了 Tailwind 变量(`--font-sans / --font-mono / --font-serif`)
 - [x] 每个特殊视觉效果都有可直接粘贴的 CSS(三种区块渐变、卡片暗角、走马灯、圆点呼吸、Rise、Reveal、stat-ring / stat-hole / bar-fill、语言按钮、减少动态)
-- [x] 每个素材位置都有完整地址(Unsplash 直链,"must be exactly these URLs");包装袋也是 Unsplash 实拍照片
+- [x] 每个素材位置都有完整地址(Unsplash 直链,"must be exactly these URLs");首屏 / 产品卡 / 成分区是早餐和花草茶照片
 - [x] 每个区块都有容器类名、布局类名、内容原文
-- [x] 所有动画都有具体参数(Rise 0.7s y24 依次 0.1s;Reveal 0.8s 只淡入;走马灯 50s;圆点 3s;包装袋 scrollY 0–600 → y 0–180、4° → -6°;圆环 1.4s `cubic-bezier(.22,1,.36,1)`;轮播 500ms;按钮悬停 150 / 300 / 500ms)
+- [x] 所有动画都有具体参数(Rise 0.7s y24 依次 0.1s;Reveal 0.8s 只淡入;走马灯 50s;圆点 3s;首屏照片 scrollY 0–600 → y 0–180、4° → -6°;圆环 1.4s `cubic-bezier(.22,1,.36,1)`;轮播 500ms;按钮悬停 150 / 300 / 500ms)
 - [x] 所有图标都写了 lucide 组件名和尺寸(社交图标给出 SVG 路径)
 - [x] logo 是完整 SVG 代码
 - [x] 全文没有形容词式描述、没有相对引用、没有二选一(禁用词计数 0,对方域名计数 0,段落 18 个)
 - [x] 不看截图,仅凭文字就能还原页面(App.tsx 和 preview.html 都按 prompt.md 写;中文字典 106 条,三处同一份,由 prompt.md 直接生成)
 
 ## 验收记录
+
+**2026-11-13 包装袋照片换成早餐 / 花草茶(用户不要空白包装袋)**:首屏「铺满莓果的粉色奶昔碗」、产品卡「点缀鲜花的草莓奶昔碗」、成分区「玻璃壶里正在泡的花草茶」;组件 `Pouch` 改名 `RitualPhoto`,每张图有自己的 alt 和中文;1440 / 390 下 22 张图全部加载;tsc --strict 通过;i18n-check 见下;封面重新生成。
 
 **2026-11-13 补齐其余素材（用户要求「其他地方也要补上，素材可以多样化」）**：原来 19 处 Lorem Picsum 图（17 个地址）全部换成 Unsplash 直链，内容改得更多样：泡花草茶、窗边端杯、冰镇洛神花饮、海边粉色冰饮、田野、阅读、覆盆子、木槿花等；跟着画面改了 10 条 alt 和对应中文。1440 / 390 下 22 张图全部加载；tsc --strict 通过；i18n-check 见下。
 
@@ -85,6 +88,6 @@ Unsplash 许可,直接外链 images.unsplash.com(2026-11-13 picsum.photos 打不
 - 宽屏:原站 1920 / 2560 页高 8212 / 8662、h1 60px、左边距 280 / 600(内容约 1600px 居中);预览页高 7387 / 7367、h1 54px、左边距 368 / 688(内容 1200px 居中),两边首屏都是文字和包装袋聚在中间
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com;编译后无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - App.tsx:react 19 / motion / lucide-react 真实类型下 `tsc --noEmit --strict` 0 错误
-- 封面:make-cover 截首屏 1440×900 → 1200×750 webp(促销条 + 导航 + 三行标题 + 包装袋 + 人像气泡)
+- 封面:make-cover 截首屏 1440×900 → 1200×750 webp(促销条 + 导航 + 三行标题 + 奶昔碗照片 + 人像气泡)
 - 临时文件清理:按协调方要求没有用 cleanup-temp.py,只 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览截图、挑图拼图、临时脚本);输出目录里没有原站截图
 - 禁用词计数:0;域名命中:仅本文件来源行

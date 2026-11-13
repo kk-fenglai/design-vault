@@ -26,7 +26,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] .display { text
 html[lang="zh-CN"] p { text-wrap: pretty; }
 
 .essential-wash { background-image: linear-gradient(to left top, rgba(255,106,25,.2) 15%, rgba(236,255,201,.2) 80%, #fffbea 100%); }
-.pouch-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
+.ritual-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
 .peach-card { background-image: linear-gradient(135deg, #ffd3b0 0%, #fbe3b8 100%); }
 .lime-fade { background-color: #ecffc9; background-image: linear-gradient(#fffbea, #ecffc9 22%); }
 .card-shade { background-image: linear-gradient(rgba(0,0,0,0) 10%, rgba(0,0,0,.4) 65%); }
@@ -82,7 +82,9 @@ const ZH: Record<string, string> = {
   "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women.": "洛神花莓果风味冲饮，含十一种有研究依据的成分，轻松放进忙碌女性的每个早晨。",
   "Shop now": "立即选购",
   "Portrait of a woman": "女性肖像",
-  "Ovelle Daily Balance pouch": "Ovelle Daily Balance 冲饮袋",
+  "Pink smoothie bowls topped with berries": "铺满莓果的粉色奶昔碗",
+  "Strawberry smoothie bowl with fresh flowers": "点缀鲜花的草莓奶昔碗",
+  "Herbal tea steeping in a glass pot": "玻璃壶里正在泡的花草茶",
   "One simple, research-led formula for every stage of life": "一份简单、有研究依据的配方，陪你走过每个阶段",
   "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.": "无论处在人生哪个阶段，Ovelle 都给你一套简单的日常习惯，陪你度过激素让人不好过的日子。",
   "Hibiscus flower": "洛神花",
@@ -219,12 +221,13 @@ function Logo({ className }: { className?: string }) {
   );
 }
 
-const POUCH_PHOTO = "https://images.unsplash.com/photo-1627476271667-19ba9f4bdde7?w=640&h=1110&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.585&fp-y=0.5";
-const POUCH_IN_HAND = "https://images.unsplash.com/photo-1780586585172-dcdead6332c4?w=640&h=1110&q=80&auto=format&fit=crop";
+const HERO_PHOTO = "https://images.unsplash.com/photo-1621797350488-fb28c9217e3b?w=640&h=1110&q=80&auto=format&fit=crop";
+const CARD_PHOTO = "https://images.unsplash.com/photo-1504855328839-2f4baf9e0fd7?w=640&h=1110&q=80&auto=format&fit=crop";
+const TEA_PHOTO = "https://images.unsplash.com/photo-1758221052535-8119e3a816b7?w=640&h=1110&q=80&auto=format&fit=crop";
 
-function Pouch({ src, className }: { src: string; className?: string }) {
+function RitualPhoto({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const t = useT();
-  return <img src={src} alt={t("Ovelle Daily Balance pouch")} className={`pouch-photo ${className ?? ""}`} />;
+  return <img src={src} alt={t(alt)} className={`ritual-photo ${className ?? ""}`} />;
 }
 
 
@@ -331,7 +334,7 @@ function Hero() {
       </div>
       <div className="mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]">
         <motion.div style={{ y, rotate }}>
-          <Pouch src={POUCH_PHOTO} className="w-full drop-shadow-none" />
+          <RitualPhoto src={HERO_PHOTO} alt="Pink smoothie bowls topped with berries" className="w-full drop-shadow-none" />
         </motion.div>
       </div>
       <img src="https://images.unsplash.com/photo-1536914629078-6fda32a00cd2?w=400&h=280&q=80&auto=format&fit=crop&crop=faces" alt={t("Portrait of a woman")} className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />
@@ -378,7 +381,7 @@ function Essentials() {
           {t("Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.")}
         </p>
       </Reveal>
-      <Pouch src={POUCH_IN_HAND} className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" />
+      <RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" />
       <div className="relative z-10 mt-12 overflow-hidden md:mt-16">
         <div className="marquee-track flex w-max">
           <MarqueeGroup />
@@ -406,7 +409,7 @@ function HormoneCard() {
         </div>
         <a href="#shop" className={`mt-9 ${btnRust}`}>{t("Shop now")} <ChevronRight size={16} /></a>
       </div>
-      <Pouch src={POUCH_PHOTO} className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />
+      <RitualPhoto src={CARD_PHOTO} alt="Strawberry smoothie bowl with fresh flowers" className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />
     </Reveal>
   );
 }

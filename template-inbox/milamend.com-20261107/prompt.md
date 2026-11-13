@@ -35,7 +35,7 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 Add this exact CSS (section washes, marquee, pulsing pill dot, enter and reveal animations, stat ring and bar, language buttons, reduced motion):
 ```css
 .essential-wash { background-image: linear-gradient(to left top, rgba(255,106,25,.2) 15%, rgba(236,255,201,.2) 80%, #fffbea 100%); }
-.pouch-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
+.ritual-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
 .peach-card { background-image: linear-gradient(135deg, #ffd3b0 0%, #fbe3b8 100%); }
 .lime-fade { background-color: #ecffc9; background-image: linear-gradient(#fffbea, #ecffc9 22%); }
 .card-shade { background-image: linear-gradient(rgba(0,0,0,0) 10%, rgba(0,0,0,.4) 65%); }
@@ -65,9 +65,9 @@ Add this exact CSS (section washes, marquee, pulsing pill dot, enter and reveal 
 
 3. Main App Structure (`App.tsx`):
 - Wrap everything in a `LangProvider` (section 18), then a `<main>` with exactly these classes: `relative min-h-screen bg-cream font-sans font-medium text-forest`.
-- No page-level background layer: every block carries its own colour. Photos are Unsplash direct links (`https://images.unsplash.com/photo-…`, must be exactly the URLs given in each section). The product pouch is a real photo of a blank, unbranded pouch (the `Pouch` component below). No videos.
-- Pouch photos (must be exactly these URLs): `POUCH_PHOTO = "https://images.unsplash.com/photo-1627476271667-19ba9f4bdde7?w=640&h=1110&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.585&fp-y=0.5"` (a blank white pouch lying on pink and white daisy-like flowers, used in the hero and the hormone card) and `POUCH_IN_HAND = "https://images.unsplash.com/photo-1780586585172-dcdead6332c4?w=640&h=1110&q=80&auto=format&fit=crop"` (a hand holding a blank sage-green pouch, the decorative pouch in the Essentials block).
-- `Pouch` component (`({ src, className }: { src: string; className?: string })`): `` <img src={src} alt={t("Ovelle Daily Balance pouch")} className={`pouch-photo ${className ?? ""}`} /> ``. `.pouch-photo` (section 2) keeps the 300:520 pouch proportion with `object-fit: cover` and 28px corners.
+- No page-level background layer: every block carries its own colour. Photos are Unsplash direct links (`https://images.unsplash.com/photo-…`, must be exactly the URLs given in each section). There is no packaging shot: the hero, the Essentials block and the hormone card show healthy-breakfast and herbal-tea photos (the `RitualPhoto` component below). No videos.
+- Ritual photos (must be exactly these URLs): `HERO_PHOTO = "https://images.unsplash.com/photo-1621797350488-fb28c9217e3b?w=640&h=1110&q=80&auto=format&fit=crop"` (pink smoothie bowls topped with berries, hero), `CARD_PHOTO = "https://images.unsplash.com/photo-1504855328839-2f4baf9e0fd7?w=640&h=1110&q=80&auto=format&fit=crop"` (strawberry smoothie bowl with fresh flowers, hormone card) and `TEA_PHOTO = "https://images.unsplash.com/photo-1758221052535-8119e3a816b7?w=640&h=1110&q=80&auto=format&fit=crop"` (herbal tea steeping in a glass pot, decorative photo in the Essentials block).
+- `RitualPhoto` component (`({ src, alt, className }: { src: string; alt: string; className?: string })`): `` <img src={src} alt={t(alt)} className={`ritual-photo ${className ?? ""}`} /> ``. `.ritual-photo` (section 2) keeps a tall 300:520 frame with `object-fit: cover` and 28px corners. Alts: "Pink smoothie bowls topped with berries", "Strawberry smoothie bowl with fresh flowers", "Herbal tea steeping in a glass pot".
 - `Logo` mark (`size-7`, `currentColor`), exactly this SVG: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10" stroke="currentColor" stroke-width="2.4"/><path d="M16 8c0-3.6 2.8-6 6.6-6-.3 3.8-3 6-6.6 6z" fill="currentColor"/></svg>`.
 - Scroll reveal everywhere below the hero: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease: "easeOut" }}` (opacity only, no translate). Call this "Reveal" below.
 - Enter animation for the nav and hero children: `initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut", delay }}`. Call this "Rise" below.
@@ -95,19 +95,19 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 
 7. The Hero (`<section id="top">`):
 - Container: `relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:h-[844px] md:flex-row md:items-center md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-0`.
-- Animation: Rise on the headline (delay 0.1), paragraph (0.2) and button (0.3). The pouch moves with scroll: `y = useTransform(scrollY, [0, 600], [0, 180])` and `rotate = useTransform(scrollY, [0, 600], [4, -6])`, both clamped (use `[0, 0]` / `[4, 4]` under reduced motion).
-- Layout: text column `relative z-10 max-w-[600px]`; the pouch sits `mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]`.
+- Animation: Rise on the headline (delay 0.1), paragraph (0.2) and button (0.3). The hero photo moves with scroll: `y = useTransform(scrollY, [0, 600], [0, 180])` and `rotate = useTransform(scrollY, [0, 600], [4, -6])`, both clamped (use `[0, 0]` / `[4, 4]` under reduced motion).
+- Layout: text column `relative z-10 max-w-[600px]`; the hero photo sits `mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]`.
 - Content:
   - `<h1 className="display text-[28px] leading-[1.08] md:text-[54px]">`: "Your daily ritual for feeling at home in yourself."
   - `<p className="mt-5 max-w-[440px] text-[18px] leading-[1.375] text-white/80 md:mt-6 md:text-[21px]">`: "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women."
   - Button `<a href="#shop" className="mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:mt-12">`: "Shop now" + lucide `ChevronRight` size 16.
-  - `motion.div` with the pouch: `<Pouch src={POUCH_PHOTO} className="w-full drop-shadow-none" />`.
+  - `motion.div` with the photo: `<RitualPhoto src={HERO_PHOTO} alt="Pink smoothie bowls topped with berries" className="w-full drop-shadow-none" />`.
   - Floating portrait: `<img src="https://images.unsplash.com/photo-1536914629078-6fda32a00cd2?w=400&h=280&q=80&auto=format&fit=crop&crop=faces" alt="Portrait of a woman" className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />`.
 
 8. The Essentials (`<section>`):
 - Container: `essential-wash relative overflow-hidden py-16 md:py-[112px]`.
 - Animation: Reveal on the heading block; the marquee runs `marquee-track` (50s linear infinite, translateX 0 → -50%); each pill dot pulses with `pill-dot` (3s).
-- Layout: heading block `relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative pouch `<Pouch src={POUCH_IN_HAND} …>` with `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
+- Layout: heading block `relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative photo `<RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" …>` with `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
 - Content:
   - `<h2 className="display max-w-[640px] text-[36px] leading-[1.08] text-rust md:text-[54px]">`: "One simple, research-led formula for every stage of life"
   - `<p className="mt-6 max-w-[440px] text-[18px] leading-[1.375] text-black/60 md:text-[21px]">`: "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder."
@@ -118,12 +118,12 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 9. The Hormone card (`<div>`):
 - Container: `peach-card relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-[max(120px,calc((100%_-_1200px)/2))] md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0`.
 - Animation: Reveal on the whole card. Hover only on the button.
-- Layout: two columns, text left, pouch right.
+- Layout: two columns, text left, photo right.
 - Content:
   - Heading `<p role="heading" aria-level={2} className="display text-[36px] leading-[1.08] text-rust md:text-[54px]">`: "Hormone care, made simple"
   - Rating row `mt-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase text-rust`: five lucide `Star` size 16 `fill="currentColor" strokeWidth={0}` inside `<span className="flex" aria-label="Rated 4.8 out of 5">`, then `<a href="#reviews" className="underline underline-offset-2">4.8</a>`, a `size-1 rounded-full bg-rust` dot, `<a href="#reviews" className="underline underline-offset-2">Loved by 60,000+ members</a>`.
   - Button `<a href="#shop" className="mt-9 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark">`: "Shop now" + `ChevronRight` size 16.
-  - Right: `<Pouch src={POUCH_PHOTO} className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />`.
+  - Right: `<RitualPhoto src={CARD_PHOTO} alt="Strawberry smoothie bowl with fresh flowers" className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />`.
 
 10. The Why block (`<section>`):
 - Container: `relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16`.
@@ -203,9 +203,9 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Bottom bar: left `<a href="#affiliate" className="inline-flex items-center gap-1">Affiliate program <ArrowUpRight size={14} /></a>`; right `flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end`: "Privacy", "Terms", `<span className="text-lime/70">© 2026 Ovelle Inc. All rights reserved.</span>`.
 
 16. Responsive Notes:
-- Below `md`: header is 74px tall and shows only the wordmark, the EN / 中文 switch, the cart pill and the Menu button; the hero stacks text over a 180px pouch; h1 28px, h2 36px; the Why cards stack (480px tall); the stat cards scroll horizontally (85% wide each); slides shrink to 180 / 280px wide; the footer stacks with the link grid in two columns.
+- Below `md`: header is 74px tall and shows only the wordmark, the EN / 中文 switch, the cart pill and the Menu button; the hero stacks text over a 180px photo; h1 28px, h2 36px; the Why cards stack (480px tall); the stat cards scroll horizontally (85% wide each); slides shrink to 180 / 280px wide; the footer stacks with the link grid in two columns.
 - Wide screens: the colour panels stay full-bleed, but their content keeps a 1200px measure (`max(120px, calc((100% - 1200px) / 2))` side padding / margin, written as Tailwind arbitrary values with `_` for spaces), and the hero pouch stays 1040px from centre-aligned edges, so at 1920 and 2560 the text and pouch sit together in the middle.
-- Respect `prefers-reduced-motion`: the marquee, pill pulse and Rise stop, reveals show immediately, the pouch does not move with scroll (CSS block in section 2 plus `useReducedMotion`).
+- Respect `prefers-reduced-motion`: the marquee, pill pulse and Rise stop, reveals show immediately, the hero photo does not move with scroll (CSS block in section 2 plus `useReducedMotion`).
 
 17. Language (EN / 中文):
 - Default language is English. `type Lang = "en" | "zh"`. `LangContext` holds `{ lang, setLang }`; the initial value reads `localStorage.lang` inside try/catch (`"zh"` → zh, otherwise en); `setLang` writes `localStorage.lang` in try/catch and sets `document.documentElement.lang` to `en` or `zh-CN`, and `document.title` to "Ovelle · Daily hormone-balance drink for women" or its Chinese entry.
@@ -231,7 +231,9 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women.": "洛神花莓果风味冲饮，含十一种有研究依据的成分，轻松放进忙碌女性的每个早晨。",
   "Shop now": "立即选购",
   "Portrait of a woman": "女性肖像",
-  "Ovelle Daily Balance pouch": "Ovelle Daily Balance 冲饮袋",
+  "Pink smoothie bowls topped with berries": "铺满莓果的粉色奶昔碗",
+  "Strawberry smoothie bowl with fresh flowers": "点缀鲜花的草莓奶昔碗",
+  "Herbal tea steeping in a glass pot": "玻璃壶里正在泡的花草茶",
   "One simple, research-led formula for every stage of life": "一份简单、有研究依据的配方，陪你走过每个阶段",
   "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.": "无论处在人生哪个阶段，Ovelle 都给你一套简单的日常习惯，陪你度过激素让人不好过的日子。",
   "Hibiscus flower": "洛神花",
@@ -327,5 +329,5 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 - Only one box-shadow exists on the page: the 0 8px 20px rgba(190,67,0,0.2) shadow on the two marquee photos. Do not add shadows anywhere else.
 - Headings use weight 500 only (no 600 / 700); every label, nav link and button text is DM Mono, everything else Outfit.
 - Reveals are opacity-only (0 → 1, 0.8s); do not add slide, scale or blur reveals. Only the hero (and nav) use the y 24 → 0 Rise.
-- The pouch is always one of the two blank-pouch photos above; never draw a fake pouch in SVG or CSS, and never use a photo of branded packaging. Do not add videos, autoplay media or extra sections, badges, icons or copy beyond those listed above.
+- Never show packaging (no blank or branded pouches, no drawn SVG pouch); the three tall photos are always the breakfast and tea shots above. Do not add videos, autoplay media or extra sections, badges, icons or copy beyond those listed above.
 - Copy must not promise medical outcomes: keep the footer disclaimer and the "Self-reported answers, not a clinical study." line.
