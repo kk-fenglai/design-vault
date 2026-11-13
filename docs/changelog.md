@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Cogwright Labs FAQ（labs.chaingpt.org 功能区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/labs.chaingpt.org-faq-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `labs.chaingpt.org-20261107` 和网格功能区 `labs.chaingpt.org-grid-20261108` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
 ## 2026-11-13 · 删除 Furrow Commons FAQ（kyivcc.de 功能区）
 
 - 用户看过预览后说可以删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/kyivcc.de-faq-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `kyivcc.de-20261107` 没有动
