@@ -1960,7 +1960,8 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "e99fb857f715",
     "warns": [],
     "substitutions": [
       "PP Neue Montreal → Work Sans;Fragment Mono 原样;中文 Noto Sans SC",

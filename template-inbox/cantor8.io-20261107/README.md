@@ -73,3 +73,8 @@
 - App.tsx:`tsc --strict --noEmit`(react / motion / lucide-react / lenis 类型)0 错误
 - 封面:make-cover.mjs 截首屏 1440×900 → 1200×750 webp(顶栏 + 放射线球 + 标题 + 按钮),首屏没有照片
 - 临时文件:按任务要求只删除 scratchpad 下 `site-capture/cantor8.io/` 整个目录(110 个文件,约 7.1MB:原站截图、探针 JSON、预览截图),未使用 cleanup-temp.py
+
+## 上传记录
+
+- 2026-11-13:英文字体换成 Geist 后用户验收通过,要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `e99fb857f715`
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致,线上预览加载的是 Geist;线上共 88 个条目
