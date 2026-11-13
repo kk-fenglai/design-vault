@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-13 · Tondo(drasa.uk 整站)换首屏和下方图片
+
+- 用户要求换掉首屏素材和下面的图片。首屏字标下原来是空的品红区,现在加一张满宽圆角工作室实拍(`.hero-photo`,在标语后 0.24s 淡入上移);创始人人像从 Picsum 1027 换成明亮工作室人像;5 张作品图从几何色块 SVG 换成实拍(画廊、渡轮、电台话筒、书堆、美术课),悬停改为照片放大 1.04 + 卡片色正片叠底 55%。15 个成员字母图标不动
+- 全部直接用 `images.unsplash.com` 地址(Unsplash License,作者和页面写在 README),没有再用 picsum.photos:当时 picsum.photos 和 fastly.picsum.photos 都打不开(522 / 503 / 超时),库里大多数模板都用它,线上模板的图可能也暂时显示不出来
+- preview.html、App.tsx、prompt.md、README、design-map.json 同步更新,封面重新生成。验证:App.tsx `tsc --strict` 通过;1440 / 390 下 7 张图都加载成功、无横向溢出、无 JS 报错。还没上传(分支提交 `0d9e517`)
+
 ## 2026-11-13 · 上传发布 Halyard(cantor8.io 整站)
 
 - 英文字体换成 Geist 后用户验收通过。同 Plumbline 的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `e99fb857f715`;上传前按品牌名查重,没有重复
