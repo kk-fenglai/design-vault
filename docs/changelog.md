@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-13 · Ovelle（milamend.com 整站）补齐全部照片
+
+- 用户要求其他位置也补上素材，而且要多样化。原来 19 处 Lorem Picsum 图（picsum.photos 打不开，全部空白）换成 17 张 Unsplash 直链：首屏人像气泡、走马灯（覆盆子、木槿花）、三张翻转照片卡（玻璃壶倒花草茶、窗边端杯的女人、冰镇洛神花饮）、会员轮播（端红色饮品、捧杯、海边粉色冰饮、夕阳戴墨镜、看海）、信任卡（阅读、洛神花茶）、CTA 田野背景、页脚三张小图
+- 跟着画面改了 10 条 alt 和对应中文翻译（App.tsx、preview.html、prompt.md 三处字典同步）；README 素材表和 design-map 换成新地址和出处，封面重新生成
+- 验证：1440 / 390 下 22 张图全部加载；tsc --strict 通过；i18n-check 全部通过
+
 ## 2026-11-13 · Ovelle（milamend.com 整站）包装袋换成实拍照片
 
 - 用户觉得模板里的包装袋太假。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/milamend.com-20261107/`：三处自绘 SVG 包装袋换成 Unsplash 实拍的空白袋——首屏和产品卡用「粉白花丛上的白色铝箔袋」（呼应洛神花口味，`crop=focalpoint` 让袋子居中），成分区装饰用「手拿青绿色自封袋」；`.pouch-photo` 保持 300:520 比例、28px 圆角，首屏仍随滚动漂移
