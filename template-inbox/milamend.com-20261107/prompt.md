@@ -35,6 +35,7 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 Add this exact CSS (section washes, marquee, pulsing pill dot, enter and reveal animations, stat ring and bar, language buttons, reduced motion):
 ```css
 .essential-wash { background-image: linear-gradient(to left top, rgba(255,106,25,.2) 15%, rgba(236,255,201,.2) 80%, #fffbea 100%); }
+.pouch-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
 .peach-card { background-image: linear-gradient(135deg, #ffd3b0 0%, #fbe3b8 100%); }
 .lime-fade { background-color: #ecffc9; background-image: linear-gradient(#fffbea, #ecffc9 22%); }
 .card-shade { background-image: linear-gradient(rgba(0,0,0,0) 10%, rgba(0,0,0,.4) 65%); }
@@ -64,29 +65,9 @@ Add this exact CSS (section washes, marquee, pulsing pill dot, enter and reveal 
 
 3. Main App Structure (`App.tsx`):
 - Wrap everything in a `LangProvider` (section 18), then a `<main>` with exactly these classes: `relative min-h-screen bg-cream font-sans font-medium text-forest`.
-- No page-level background layer: every block carries its own colour. Photos come from Lorem Picsum (`https://picsum.photos/id/<N>/<w>/<h>`, must be exactly these URLs). The product pouch is the inline SVG `Pouch` component below, never a photo. No videos.
-- `Pouch` component (`({ className }: { className?: string })`), exactly this SVG, with `role="img"` and `aria-label={t("Ovelle Daily Balance pouch")}`; the "Feel at home in your body" and "30 servings" `<text>` strings go through `t()` ("Daily", "Balance" and "OVELLE" stay English); give each instance unique gradient ids with `useId()`:
-```html
-<svg viewBox="0 0 300 520" class="{className}">
-  <defs>
-    <linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2e6"/><stop offset="1" stop-color="#d9e2d1"/></linearGradient>
-    <radialGradient id="pd" cx=".42" cy=".4" r=".62"><stop offset="0" stop-color="#b8174f"/><stop offset=".45" stop-color="#e8457f"/><stop offset=".8" stop-color="#f7bfd3"/><stop offset="1" stop-color="#fdeaf1"/></radialGradient>
-  </defs>
-  <path d="M22 18h256l8 26v444a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14V44z" fill="url(#pb)"/>
-  <path d="M22 18h256l8 26H14z" fill="#cfd9c6"/>
-  <circle cx="28" cy="70" r="3" fill="#3e68a3"/><circle cx="272" cy="70" r="3" fill="#3e68a3"/>
-  <text x="150" y="92" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-style="italic" fill="#b8174f">Feel at home in your body</text>
-  <text x="34" y="128" font-family="Outfit, sans-serif" font-size="10" fill="#b8174f">30 servings</text>
-  <ellipse cx="128" cy="276" rx="96" ry="112" fill="url(#pd)" opacity=".55"/>
-  <ellipse cx="150" cy="268" rx="104" ry="118" fill="url(#pd)" opacity=".75"/>
-  <ellipse cx="170" cy="262" rx="100" ry="114" fill="url(#pd)"/>
-  <text x="170" y="258" text-anchor="middle" font-family="Fraunces, serif" font-size="24" fill="#fff">Daily</text>
-  <text x="170" y="286" text-anchor="middle" font-family="Fraunces, serif" font-size="24" fill="#fff">Balance</text>
-  <text x="34" y="452" font-family="Fraunces, serif" font-size="38" letter-spacing="3" fill="#b8174f">OVELLE</text>
-  <circle cx="252" cy="440" r="14" fill="none" stroke="#b8174f" stroke-width="2.5"/>
-  <path d="M252 426c0-6 4-10 10-10-.4 6-4.4 10-10 10z" fill="#b8174f"/>
-</svg>
-```
+- No page-level background layer: every block carries its own colour. Photos come from Lorem Picsum (`https://picsum.photos/id/<N>/<w>/<h>`, must be exactly these URLs). The product pouch is a real photo of a blank, unbranded pouch (the `Pouch` component below). No videos.
+- Pouch photos (must be exactly these URLs): `POUCH_PHOTO = "https://images.unsplash.com/photo-1627476271667-19ba9f4bdde7?w=640&h=1110&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.585&fp-y=0.5"` (a blank white pouch lying on pink and white daisy-like flowers, used in the hero and the hormone card) and `POUCH_IN_HAND = "https://images.unsplash.com/photo-1780586585172-dcdead6332c4?w=640&h=1110&q=80&auto=format&fit=crop"` (a hand holding a blank sage-green pouch, the decorative pouch in the Essentials block).
+- `Pouch` component (`({ src, className }: { src: string; className?: string })`): `` <img src={src} alt={t("Ovelle Daily Balance pouch")} className={`pouch-photo ${className ?? ""}`} /> ``. `.pouch-photo` (section 2) keeps the 300:520 pouch proportion with `object-fit: cover` and 28px corners.
 - `Logo` mark (`size-7`, `currentColor`), exactly this SVG: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10" stroke="currentColor" stroke-width="2.4"/><path d="M16 8c0-3.6 2.8-6 6.6-6-.3 3.8-3 6-6.6 6z" fill="currentColor"/></svg>`.
 - Scroll reveal everywhere below the hero: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, ease: "easeOut" }}` (opacity only, no translate). Call this "Reveal" below.
 - Enter animation for the nav and hero children: `initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: "easeOut", delay }}`. Call this "Rise" below.
@@ -120,13 +101,13 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - `<h1 className="display text-[28px] leading-[1.08] md:text-[54px]">`: "Your daily ritual for feeling at home in yourself."
   - `<p className="mt-5 max-w-[440px] text-[18px] leading-[1.375] text-white/80 md:mt-6 md:text-[21px]">`: "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women."
   - Button `<a href="#shop" className="mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:mt-12">`: "Shop now" + lucide `ChevronRight` size 16.
-  - `motion.div` with the pouch: `<Pouch className="w-full drop-shadow-none" />`.
+  - `motion.div` with the pouch: `<Pouch src={POUCH_PHOTO} className="w-full drop-shadow-none" />`.
   - Floating portrait: `<img src="https://picsum.photos/id/1027/400/280" alt="Portrait of a woman" className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />`.
 
 8. The Essentials (`<section>`):
 - Container: `essential-wash relative overflow-hidden py-16 md:py-[112px]`.
 - Animation: Reveal on the heading block; the marquee runs `marquee-track` (50s linear infinite, translateX 0 → -50%); each pill dot pulses with `pill-dot` (3s).
-- Layout: heading block `relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative pouch `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
+- Layout: heading block `relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative pouch `<Pouch src={POUCH_IN_HAND} …>` with `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
 - Content:
   - `<h2 className="display max-w-[640px] text-[36px] leading-[1.08] text-rust md:text-[54px]">`: "One simple, research-led formula for every stage of life"
   - `<p className="mt-6 max-w-[440px] text-[18px] leading-[1.375] text-black/60 md:text-[21px]">`: "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder."
@@ -142,7 +123,7 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Heading `<p role="heading" aria-level={2} className="display text-[36px] leading-[1.08] text-rust md:text-[54px]">`: "Hormone care, made simple"
   - Rating row `mt-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase text-rust`: five lucide `Star` size 16 `fill="currentColor" strokeWidth={0}` inside `<span className="flex" aria-label="Rated 4.8 out of 5">`, then `<a href="#reviews" className="underline underline-offset-2">4.8</a>`, a `size-1 rounded-full bg-rust` dot, `<a href="#reviews" className="underline underline-offset-2">Loved by 60,000+ members</a>`.
   - Button `<a href="#shop" className="mt-9 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark">`: "Shop now" + `ChevronRight` size 16.
-  - Right: `<Pouch className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />`.
+  - Right: `<Pouch src={POUCH_PHOTO} className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />`.
 
 10. The Why block (`<section>`):
 - Container: `relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16`.
@@ -251,8 +232,6 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   "Shop now": "立即选购",
   "Portrait of a woman": "女性肖像",
   "Ovelle Daily Balance pouch": "Ovelle Daily Balance 冲饮袋",
-  "Feel at home in your body": "自在，从身体开始",
-  "30 servings": "30 份装",
   "One simple, research-led formula for every stage of life": "一份简单、有研究依据的配方，陪你走过每个阶段",
   "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.": "无论处在人生哪个阶段，Ovelle 都给你一套简单的日常习惯，陪你度过激素让人不好过的日子。",
   "Hibiscus flower": "洛神花",
@@ -343,10 +322,10 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 ```
 
 18. Design Constraints (do not deviate):
-- Use exactly these colours: #fffbea, #ecffc9, #def7b0, #a8e06c, #00403a, #002b27, #be4300, #863d14, #3e68a3, #fff4ca, #003b17, white and black (with the opacities given), plus the pouch art colours #eef2e6, #d9e2d1, #cfd9c6, #b8174f, #e8457f, #f7bfd3, #fdeaf1 and the section washes in section 2. Rust #be4300 is the only button colour on cream, blue and peach blocks.
+- Use exactly these colours: #fffbea, #ecffc9, #def7b0, #a8e06c, #00403a, #002b27, #be4300, #863d14, #3e68a3, #fff4ca, #003b17, white and black (with the opacities given), plus the section washes in section 2. Rust #be4300 is the only button colour on cream, blue and peach blocks.
 - Every block is a large rounded colour panel (40px on desktop, 24px on phones); buttons, pills, tags and the nav are full pills (`rounded-full`); photos inside cards use 24px or `rounded-[50%]` ovals. No square corners on any panel.
 - Only one box-shadow exists on the page: the 0 8px 20px rgba(190,67,0,0.2) shadow on the two marquee photos. Do not add shadows anywhere else.
 - Headings use weight 500 only (no 600 / 700); every label, nav link and button text is DM Mono, everything else Outfit.
 - Reveals are opacity-only (0 → 1, 0.8s); do not add slide, scale or blur reveals. Only the hero (and nav) use the y 24 → 0 Rise.
-- Do not draw or show real product packaging photos; the pouch is always the inline SVG. Do not add videos, autoplay media or extra sections, badges, icons or copy beyond those listed above.
+- The pouch is always one of the two blank-pouch photos above; never draw a fake pouch in SVG or CSS, and never use a photo of branded packaging. Do not add videos, autoplay media or extra sections, badges, icons or copy beyond those listed above.
 - Copy must not promise medical outcomes: keep the footer disclaimer and the "Self-reported answers, not a clinical study." line.

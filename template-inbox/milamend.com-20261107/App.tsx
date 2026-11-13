@@ -26,6 +26,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] .display { text
 html[lang="zh-CN"] p { text-wrap: pretty; }
 
 .essential-wash { background-image: linear-gradient(to left top, rgba(255,106,25,.2) 15%, rgba(236,255,201,.2) 80%, #fffbea 100%); }
+.pouch-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
 .peach-card { background-image: linear-gradient(135deg, #ffd3b0 0%, #fbe3b8 100%); }
 .lime-fade { background-color: #ecffc9; background-image: linear-gradient(#fffbea, #ecffc9 22%); }
 .card-shade { background-image: linear-gradient(rgba(0,0,0,0) 10%, rgba(0,0,0,.4) 65%); }
@@ -53,7 +54,7 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 }
 */
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   ArrowUpRight, BadgeCheck, ChevronLeft, ChevronRight, CircleCheck, Leaf, Menu,
@@ -82,8 +83,6 @@ const ZH: Record<string, string> = {
   "Shop now": "立即选购",
   "Portrait of a woman": "女性肖像",
   "Ovelle Daily Balance pouch": "Ovelle Daily Balance 冲饮袋",
-  "Feel at home in your body": "自在，从身体开始",
-  "30 servings": "30 份装",
   "One simple, research-led formula for every stage of life": "一份简单、有研究依据的配方，陪你走过每个阶段",
   "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.": "无论处在人生哪个阶段，Ovelle 都给你一套简单的日常习惯，陪你度过激素让人不好过的日子。",
   "Hibiscus flower": "洛神花",
@@ -220,31 +219,12 @@ function Logo({ className }: { className?: string }) {
   );
 }
 
-function Pouch({ className }: { className?: string }) {
+const POUCH_PHOTO = "https://images.unsplash.com/photo-1627476271667-19ba9f4bdde7?w=640&h=1110&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.585&fp-y=0.5";
+const POUCH_IN_HAND = "https://images.unsplash.com/photo-1780586585172-dcdead6332c4?w=640&h=1110&q=80&auto=format&fit=crop";
+
+function Pouch({ src, className }: { src: string; className?: string }) {
   const t = useT();
-  const id = useId().replace(/:/g, "");
-  const pb = `pb${id}`, pd = `pd${id}`;
-  return (
-    <svg viewBox="0 0 300 520" className={className} role="img" aria-label={t("Ovelle Daily Balance pouch")}>
-      <defs>
-        <linearGradient id={pb} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eef2e6" /><stop offset="1" stopColor="#d9e2d1" /></linearGradient>
-        <radialGradient id={pd} cx=".42" cy=".4" r=".62"><stop offset="0" stopColor="#b8174f" /><stop offset=".45" stopColor="#e8457f" /><stop offset=".8" stopColor="#f7bfd3" /><stop offset="1" stopColor="#fdeaf1" /></radialGradient>
-      </defs>
-      <path d="M22 18h256l8 26v444a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14V44z" fill={`url(#${pb})`} />
-      <path d="M22 18h256l8 26H14z" fill="#cfd9c6" />
-      <circle cx="28" cy="70" r="3" fill="#3e68a3" /><circle cx="272" cy="70" r="3" fill="#3e68a3" />
-      <text x="150" y="92" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="13" fontStyle="italic" fill="#b8174f">{t("Feel at home in your body")}</text>
-      <text x="34" y="128" fontFamily="Outfit, sans-serif" fontSize="10" fill="#b8174f">{t("30 servings")}</text>
-      <ellipse cx="128" cy="276" rx="96" ry="112" fill={`url(#${pd})`} opacity=".55" />
-      <ellipse cx="150" cy="268" rx="104" ry="118" fill={`url(#${pd})`} opacity=".75" />
-      <ellipse cx="170" cy="262" rx="100" ry="114" fill={`url(#${pd})`} />
-      <text x="170" y="258" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="24" fill="#fff">Daily</text>
-      <text x="170" y="286" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="24" fill="#fff">Balance</text>
-      <text x="34" y="452" fontFamily="Fraunces, serif" fontSize="38" letterSpacing="3" fill="#b8174f">OVELLE</text>
-      <circle cx="252" cy="440" r="14" fill="none" stroke="#b8174f" strokeWidth="2.5" />
-      <path d="M252 426c0-6 4-10 10-10-.4 6-4.4 10-10 10z" fill="#b8174f" />
-    </svg>
-  );
+  return <img src={src} alt={t("Ovelle Daily Balance pouch")} className={`pouch-photo ${className ?? ""}`} />;
 }
 
 
@@ -351,7 +331,7 @@ function Hero() {
       </div>
       <div className="mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]">
         <motion.div style={{ y, rotate }}>
-          <Pouch className="w-full drop-shadow-none" />
+          <Pouch src={POUCH_PHOTO} className="w-full drop-shadow-none" />
         </motion.div>
       </div>
       <img src="https://picsum.photos/id/1027/400/280" alt={t("Portrait of a woman")} className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />
@@ -398,7 +378,7 @@ function Essentials() {
           {t("Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.")}
         </p>
       </Reveal>
-      <Pouch className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" />
+      <Pouch src={POUCH_IN_HAND} className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" />
       <div className="relative z-10 mt-12 overflow-hidden md:mt-16">
         <div className="marquee-track flex w-max">
           <MarqueeGroup />
@@ -426,7 +406,7 @@ function HormoneCard() {
         </div>
         <a href="#shop" className={`mt-9 ${btnRust}`}>{t("Shop now")} <ChevronRight size={16} /></a>
       </div>
-      <Pouch className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />
+      <Pouch src={POUCH_PHOTO} className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />
     </Reveal>
   );
 }

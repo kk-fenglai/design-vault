@@ -11,7 +11,7 @@
     "category": "医疗健康",
     "tags": [
       "Rounded colour blocks",
-      "Drawn product pouch",
+      "Real product photo",
       "Ingredient pill marquee",
       "Conic stat rings",
       "Mono labels",
@@ -298,7 +298,7 @@
     },
     {
       "role": "hero",
-      "name": "Blue hero: h1, paragraph, Shop now, drawn pouch (scroll-linked), round portrait"
+      "name": "Blue hero: h1, paragraph, Shop now, pouch photo (scroll-linked), round portrait"
     },
     {
       "role": "grid",
@@ -395,7 +395,13 @@
     },
     {
       "slot": "product pouch",
-      "src": "inline SVG (drawn)"
+      "src": "https://images.unsplash.com/photo-1627476271667-19ba9f4bdde7?w=640&h=1110&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.585&fp-y=0.5",
+      "credit": "Unsplash — https://unsplash.com/photos/2MfanGbOKYE"
+    },
+    {
+      "slot": "product pouch (in hand, Essentials)",
+      "src": "https://images.unsplash.com/photo-1780586585172-dcdead6332c4?w=640&h=1110&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/ZUVQlvUy0LE"
     }
   ],
   "substitutions": [
@@ -420,7 +426,7 @@
     },
     {
       "what": "product packaging photos",
-      "replacement": "inline SVG pouch with radial-gradient discs"
+      "replacement": "Unsplash photos of blank, unbranded pouches (2026-11-13: user found the drawn SVG pouch too fake)"
     },
     {
       "what": "3D-looking stat visuals",

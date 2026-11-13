@@ -6,13 +6,13 @@
 ## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
 1. 第 1 步「网站来源」选 **HTML 文件**,选 `preview.html`(已预编译 Tailwind,不再请求 cdn.tailwindcss.com)
-2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **医疗健康**,标题 `Ovelle · Colour-Block Women's Wellness Drink Site` / `Ovelle · 大圆角色块女性营养冲饮官网`,标签 `Rounded colour blocks, Drawn product pouch, Ingredient pill marquee, Conic stat rings, Mono labels, Bilingual EN/ZH` / `大圆角色块, 自绘包装袋, 成分胶囊走马灯, 圆环数据图, 等宽字标签, 中英双语`,简介见 meta.json;封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
+2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **医疗健康**,标题 `Ovelle · Colour-Block Women's Wellness Drink Site` / `Ovelle · 大圆角色块女性营养冲饮官网`,标签 `Rounded colour blocks, Real product photo, Ingredient pill marquee, Conic stat rings, Mono labels, Bilingual EN/ZH` / `大圆角色块, 实拍包装袋, 成分胶囊走马灯, 圆环数据图, 等宽字标签, 中英双语`,简介见 meta.json;封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
 3. 第 3 步「提示词与源码」:把 `prompt.md` 贴进「设计提示词」,`App.tsx` 贴进「源码」,语言选 tsx;点 **存为草稿**
 4. 到 /admin/templates 打开草稿,看预览、提示词、源码三个标签页都正常再发布
 
 ## 页面结构
 
-促销条(浅绿 40px,文案 + 米黄小胶囊)→ 吸顶导航(984px 内的半透明黑胶囊 + 12px 模糊:logo、4 个等宽字链接、账户、EN / 中文、砖红 Cart 胶囊)→ 蓝色首屏(左右各内缩 8px 的 40px 圆角色块,54px 标题 + 21px 简介 + 砖红按钮;右侧自绘包装袋随滚动下移 180px、从 4° 转到 -6°;右下角椭圆人像)→ 成分区(米白→橙绿的斜向渐变,54px 砖红标题,右侧斜放的第二个包装袋;22 个成分胶囊 + 4 张圆形图片的走马灯,50s 一圈,胶囊前的小圆点 3s 呼吸)→ 桃色产品卡(700px,标题、评分行、按钮、包装袋)→ 砖红「为什么」色块(三张 560px 照片卡,点 + 换成墨绿详情面,点 × 关回)→ 浅绿数据区(三张 #def7b0 卡:conic-gradient 饼图、两条进度条、圆环,进入视口时 1.4s 填充)→ 社区标题 → 会员轮播(5 张,当前张居中放大 422×562,左右箭头 + 名字)→ 信任双卡(墨绿营养师卡 / 墨绿描边检测卡,椭圆图片)→ 3:1 照片 CTA → 墨绿页脚(大号 logo 标、3 张图块 + "+99"、社交图标 / 三列链接、免责声明、订阅、底栏)。
+促销条(浅绿 40px,文案 + 米黄小胶囊)→ 吸顶导航(984px 内的半透明黑胶囊 + 12px 模糊:logo、4 个等宽字链接、账户、EN / 中文、砖红 Cart 胶囊)→ 蓝色首屏(左右各内缩 8px 的 40px 圆角色块,54px 标题 + 21px 简介 + 砖红按钮;右侧实拍包装袋随滚动下移 180px、从 4° 转到 -6°;右下角椭圆人像)→ 成分区(米白→橙绿的斜向渐变,54px 砖红标题,右侧斜放的第二个包装袋;22 个成分胶囊 + 4 张圆形图片的走马灯,50s 一圈,胶囊前的小圆点 3s 呼吸)→ 桃色产品卡(700px,标题、评分行、按钮、包装袋)→ 砖红「为什么」色块(三张 560px 照片卡,点 + 换成墨绿详情面,点 × 关回)→ 浅绿数据区(三张 #def7b0 卡:conic-gradient 饼图、两条进度条、圆环,进入视口时 1.4s 填充)→ 社区标题 → 会员轮播(5 张,当前张居中放大 422×562,左右箭头 + 名字)→ 信任双卡(墨绿营养师卡 / 墨绿描边检测卡,椭圆图片)→ 3:1 照片 CTA → 墨绿页脚(大号 logo 标、3 张图块 + "+99"、社交图标 / 三列链接、免责声明、订阅、底栏)。
 
 手机 390:导航只留 wordmark、EN / 中文、(0) 购物车和菜单按钮(展开墨绿面板);首屏 h1 28px,包装袋缩到 180px 放在文字下方;照片卡竖排;数据卡横向滚动;轮播缩成 180 / 280px;页脚上下排、链接两列。
 
@@ -25,7 +25,7 @@
 | logo 衬线 ABC Arizona Mix(商业字体) | Fraunces 500,只用于 wordmark、包装袋文字和「Dietitian pick」徽章 |
 | 中文 | 气质表第 2 行(中性无衬线、医疗健康):标题和正文都用 Noto Sans SC 500 / 400;中文 h1 / h2 行高 1.3,标题 `text-wrap: balance`、段落 `text-wrap: pretty` 避免孤字 |
 | 原站业务和全部文案 | 换成虚构品牌 Ovelle 的洛神花莓果冲饮;文案、数字、人名全部重写,不写医疗功效:数据区写明「会员问卷、自我报告、并非临床研究」,页脚保留自写的免责声明 |
-| 产品包装照片(多处) | 自绘 SVG 圆角袋:浅灰绿袋身 + 三层径向渐变粉色圆盘 + 自己的 logo 标,不复制原包装 |
+| 产品包装照片(多处) | Unsplash 实拍的空白包装袋照片(无品牌、无文字):首屏和产品卡用「粉白花丛上的白色铝箔袋」,成分区装饰用「手拿青绿色自封袋」;`.pouch-photo` 保持 300:520 比例、28px 圆角(2026-11-13 用户觉得自绘 SVG 袋太假,换掉) |
 | 8 段视频(首屏小气泡、UGC 轮播、专家访谈、CTA 背景等) | 按要求去掉视频,换成 Lorem Picsum 静态照片;视频的静音 / 暂停按钮一并去掉 |
 | 原站 3D 质感的数据图形(画布 / 图片) | CSS conic-gradient 饼图、圆环(mask 挖空)+ 圆角进度条,用 `@property --fill` 做填充动画 |
 | NSF 认证图章 | 玻璃小胶囊「Third-party tested」,不出现任何真实认证机构名 |
@@ -36,6 +36,10 @@
 
 ## 素材来源
 
+- 包装袋(首屏、产品卡):Unsplash https://unsplash.com/photos/2MfanGbOKYE ,`crop=focalpoint&fp-x=0.585` 让袋子落在竖图正中
+- 包装袋(成分区装饰):Unsplash https://unsplash.com/photos/ZUVQlvUy0LE
+- 两张都按约 600px 宽看过:袋子空白,没有品牌标志或可读文字
+
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
 | 首屏椭圆人像 | Lorem Picsum id 1027 | Roksolana Zasiadko(Unsplash) |
@@ -45,7 +49,7 @@
 | 信任卡椭圆图 | Picsum id 832 / 1060 | hieu le / Karl Fredrickson(Unsplash) |
 | CTA 背景 | Picsum id 778 | Julia Caesar(Unsplash) |
 | 页脚图块 | Picsum id 429 / 225 / 360 | Glen Carrie / Vee O / Cas Cornelissen(Unsplash) |
-| 包装袋、logo、社交图标 | 内联 SVG | 自绘 / lucide 路径(ISC) |
+| logo、社交图标 | 内联 SVG | 自绘 / lucide 路径(ISC) |
 | 其他图标 | lucide-react(User、ShoppingBag、Menu、X、ChevronLeft/Right、Star、Plus、Quote、BadgeCheck、Leaf、CircleCheck、ArrowUpRight) | ISC |
 
 Unsplash 许可,Lorem Picsum 转发。每张图都放到 600px 宽逐张看过:没有品牌标志、店招或可读文字;按画面内容改过 3 条 alt(326 是姜片柠檬水、778 是草地里转圈、1005 看不出性别)。
@@ -64,6 +68,8 @@ Unsplash 许可,Lorem Picsum 转发。每张图都放到 600px 宽逐张看过:�
 - [x] 不看截图,仅凭文字就能还原页面(App.tsx 和 preview.html 都按 prompt.md 写;中文字典 106 条,三处同一份,由 prompt.md 直接生成)
 
 ## 验收记录
+
+**2026-11-13 换包装袋素材（用户觉得自绘袋太假）**：三处 SVG 包装袋换成两张 Unsplash 实拍空白袋；1440 / 390 截图看过，袋子完整落在竖图中间；tsc --strict 通过；i18n-check 1440 / 390 × en / zh 全部通过（放行品牌名和人名；因 picsum 打不开，检查时把 picsum 地址临时换成占位图，文字不变）；封面重新生成。**注意：本模板其余 19 张图仍是 Lorem Picsum，picsum.photos 2026-11-13 打不开（522），这些位置现在是空白**；compare.js 没重跑（原站采集数据已不在）。
 
 - compare.js 最终得分(**编译后**的 preview.html,**按序号**,没用 `--map`):**100 / 100(85 / 85 项通过),结论:量化达标**,无 WARN,无「未比较」项
   - 各轮:96(#0 导航动效:Rise 加在 nav 自身而不是子元素;#2 卡片数 18 / 22:4 个短成分胶囊宽度不到 160px;#9 角色 other:CTA 的遮罩层被当成区块)→ 100(Rise 移到胶囊上、胶囊 `min-w-[168px]`、遮罩改成图片 `brightness-[0.7]`)→ 100(数据圆环类名从 `ring` 改成 `stat-ring`,避开 Tailwind 自带的 ring 工具类)→ 100(编译后)→ 100(换 3 条 alt、加宽屏 1200px 内容封顶、中文孤字修正后重新编译重打)
