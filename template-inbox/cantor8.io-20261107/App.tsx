@@ -1,8 +1,8 @@
 /* index.css
-@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap");
 @import "tailwindcss";
 @theme inline {
-  --font-sans: "Work Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fragment Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-cobalt: #044ab3;
   --color-ink: #151515;

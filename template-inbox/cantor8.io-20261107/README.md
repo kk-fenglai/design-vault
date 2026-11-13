@@ -18,7 +18,7 @@
 
 | 原站 | 本模板 |
 |---|---|
-| 字体 PP Neue Montreal(商业字体) | Work Sans 400 / 500(Google Fonts,按映射表 Neue Montreal → Work Sans;标题加 -0.02em 字距收紧,接近原站的窄体感) |
+| 字体 PP Neue Montreal(商业字体) | Geist 400 / 500(Google Fonts;2026-11-13 用户嫌 Work Sans 不够高级,改用 Geist;标题保留 -0.02em 字距收紧) |
 | 等宽 Fragment Mono | 同名(本身就在 Google Fonts) |
 | 中文 | Noto Sans SC 400 / 500(中性无衬线、科技 / 金融行;英文 400 不需要加粗;中文标题行高 1.3、字距 0;手机端首屏中文保持两行) |
 | 首屏 canvas 放射线球 | 自己写的 SVG 生成函数(固定种子随机,弯曲二次贝塞尔辐条 + 外圈点),CSS 120s 匀速旋转;没有复制原站脚本 |

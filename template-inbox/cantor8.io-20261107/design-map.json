@@ -4,7 +4,7 @@
   "tokens": {
     "colors": { "background": "#044ab3", "ink": "#151515", "paper": "#ffffff", "text": "#ffffff", "textOnPaper": "#044ab3", "accentDecor": "#70e3fe", "muted": "rgba(255,255,255,0.8)", "footerHeading": "#5b5b5b", "tile": "rgba(241,241,241,0.15)", "newsCard": "rgba(4,74,179,0.08)", "inputBorder": "rgba(255,255,255,0.25)", "navPanel": { "cobalt": "rgba(3,45,110,0.75)", "ink": "#0e0e0e", "paper": "#044ab3" } },
     "fonts": {
-      "sans": { "original": "PP Neue Montreal", "replacement": "Work Sans", "reason": "commercial font; mapping table Neue Montreal → Work Sans", "googleUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap" },
+      "sans": { "original": "PP Neue Montreal", "replacement": "Geist", "reason": "commercial font; replaced Work Sans with Geist (2026-11-13, user wanted a more refined English face)", "googleUrl": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap" },
       "mono": { "original": "Fragment Mono", "replacement": "Fragment Mono", "reason": "already on Google Fonts" },
       "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "neutral grotesk, tech / finance row of the table; English is 400 so no extra weight; zh headings line-height 1.3, letter-spacing 0" }
     },
@@ -78,7 +78,7 @@
     { "slot": "news images (original: photos)", "kind": "svg data URI", "source": "line drawings on cobalt drawn in code" }
   ],
   "substitutions": [
-    { "what": "font", "original": "PP Neue Montreal", "replacement": "Work Sans" },
+    { "what": "font", "original": "PP Neue Montreal", "replacement": "Geist" },
     { "what": "hero canvas", "original": "2D canvas radial lines", "replacement": "SVG orb generated in code" },
     { "what": "photos", "original": "skyscraper + news photos", "replacement": "white line art on cobalt" },
     { "what": "partner logos", "original": "real logos", "replacement": "fictional wordmarks" }

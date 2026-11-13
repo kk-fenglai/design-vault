@@ -3,12 +3,12 @@ Create a React frontend using Tailwind CSS v4, the `motion/react` library for an
 Please follow these exact specifications:
 
 1. Global CSS & Fonts (`index.css`):
-Load this exact Google Fonts stylesheet (Work Sans 400/500, Fragment Mono 400, Noto Sans SC 400/500 for Chinese) and use Work Sans as `--font-sans`, Fragment Mono as `--font-mono`. All type sizes are viewport-relative (`vw`) on desktop and switch to mobile values below 1024px. Paste this file exactly:
+Load this exact Google Fonts stylesheet (Geist 400/500, Fragment Mono 400, Noto Sans SC 400/500 for Chinese) and use Geist as `--font-sans`, Fragment Mono as `--font-mono`. All type sizes are viewport-relative (`vw`) on desktop and switch to mobile values below 1024px. Paste this file exactly:
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Fragment+Mono&family=Noto+Sans+SC:wght@400;500&display=swap");
 @import "tailwindcss";
 @theme inline {
-  --font-sans: "Work Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fragment Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-cobalt: #044ab3;
   --color-ink: #151515;
