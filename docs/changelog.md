@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Peony & Plume 作品网格（houseofhoney.com 功能区）
+
+- 用户看过预览后要求直接删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/houseofhoney.com-grid-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `houseofhoney.com-20261104` 和功能介绍 `houseofhoney.com-features-20261108` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
 ## 2026-11-13 · 上传发布 Ripplefare（menudurable.ca Hero 功能区）
 
 - 用户看过预览后同意发布，模板文件没有改动（全部 CSS 绘制，不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `b36cfd38066b`；上传前按品牌名查重，没有重复
