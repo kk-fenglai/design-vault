@@ -2458,7 +2458,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [
       "初筛 #10 → 采集 #9;标语原站是 SVG 图,标题字号未计分,手工量 160 vs 157px"
     ],
@@ -2467,7 +2467,8 @@
       "SVG 标语 + 针织图 mask → 文字 + 纯 CSS mask(两层 repeating-linear-gradient 小孔,缓慢下移)",
       "字标自绘双 V 针脚 SVG;标语「Ideas, looped」自写"
     ],
-    "notes": "按序号 100,i18n 全过"
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
   },
   {
     "date": "2026-11-08",
