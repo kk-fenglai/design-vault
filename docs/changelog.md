@@ -1,5 +1,9 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Cairnfield(angellist.com 整站)
+
+- 用户看过预览后要求删除:分支 `claude/upbeat-rubin-95dh1x` 上移除 `template-inbox/angellist.com-20261107/`(从没上传过,线上没有这个条目);`_scout/ledger.json` 该条 status 改为「已删除」并记 `deleted`(提交 `97af484`)
+
 ## 2026-11-13 · 上传发布 Plumbline(greenlock.io 整站)
 
 - 分支 `claude/upbeat-rubin-95dh1x` 有 64 个未上传模板(21 整站 + 43 功能区,其中 5 个未达标)。先在本地浏览器打开 10 个整站预览给用户验收,用户只批准了 Plumbline · Lilac Fan Serif Wealth Oversight Site / Plumbline · 淡紫扇叶衬线风财富监督官网(金融科技)
