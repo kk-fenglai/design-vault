@@ -1737,8 +1737,8 @@
     "dir": "template-inbox/clicktherapeutics.com-20261107",
     "scope": "site",
     "category": "医疗健康",
-    "title": "Lumenroot · Moire-Line Digital Therapeutics Site",
-    "titleZh": "Lumenroot · 青绿莫尔线条数字疗法官网",
+    "title": "Lumenroot · Sunlit Editorial Digital Therapeutics Site",
+    "titleZh": "Lumenroot · 阳光摄影风数字疗法官网",
     "taste": {
       "total": 78,
       "scores": {
@@ -1752,7 +1752,9 @@
     },
     "score": 97.6,
     "mode": "按序号",
-    "status": "未达标",
+    "status": "已上传",
+    "id": "da1270952479",
+    "exception": "严格分 97.6,用户 2026-11-13 看过换素材后的预览同意例外上传",
     "warns": [
       "#0 角色 other→hero:原站首屏区块只有 canvas 层,h1 不在里面;模板首屏带 h1,不为凑分移出",
       "#8 角色 other→faq:模板手风琴带 aria-expanded(无障碍),脚本判成 faq;原站没有,不删"

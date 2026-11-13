@@ -3,7 +3,7 @@
 来源:https://www.clicktherapeutics.com(仅记录出处;本模板为按其视觉语言重建的原创实现,不含对方的代码、文案或素材)
 生成:2026-11-07,site-to-template(云端会话,没有 Playwright MCP:探针用 site-scout 的 run-probe.mjs 直跑;截图、i18n-check、make-cover 用改了启动参数的临时副本跑在自带 Chromium 上;compile-preview 用原脚本)
 
-> **状态:未达标**:compare.js 编译后严格分 97.6(按序号,四舍五入显示 98,但门槛按未取整的分数判断)。剩下 2 条 WARN 都是语义标记的差别,按 verify.md 第 7 节不改结构凑分,见「验收记录」。上传前需要你决定要不要按例外处理。
+> **状态:严格分 97.6,用户同意例外,已上传(id `da1270952479`)**。原记录:compare.js 编译后严格分 97.6(按序号,四舍五入显示 98,但门槛按未取整的分数判断)。剩下 2 条 WARN 都是语义标记的差别,按 verify.md 第 7 节不改结构凑分,见「验收记录」。上传前需要你决定要不要按例外处理。
 
 ## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
@@ -90,3 +90,8 @@
 - App.tsx:react 19 / motion / lucide-react 真实类型下 `tsc --noEmit --strict` 0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(导航 + 四行大字 + 首屏人像 + 新闻卡),2026-11-13 换素材后重新生成
 - 禁用词计数 0;域名只出现在本文件来源行;临时文件只在会话 scratchpad 的 site-capture 目录,交付后整个删除(没用 cleanup-temp.py,按任务要求直接 rm -rf)
+
+## 上传记录
+
+- 2026-11-13:换完素材后用户验收预览，同意按例外发布(严格分 97.6)。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `da1270952479`
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览和封面字节数与本地一致;线上共 91 个条目
