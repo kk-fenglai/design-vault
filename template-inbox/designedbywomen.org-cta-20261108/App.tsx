@@ -34,7 +34,7 @@ const ZH: Record<string, string> = {
   "Maker of the Month": "本月创作者",
   "Explore her studio": "走进她的工作室",
   "Portrait of Isolde Varenne": "Isolde Varenne 的肖像",
-  "Striped wall panel by Isolde Varenne": "Isolde Varenne 的条纹墙面作品",
+  "Woven wall hanging by Isolde Varenne": "Isolde Varenne 的编织壁挂",
   "Language": "语言",
   "Ardent Archive · Maker of the Month": "Ardent Archive · 本月创作者",
 };
@@ -46,9 +46,9 @@ const useT = (): T => {
 };
 
 const MAKER = "Isolde Varenne";
-const PORTRAIT_DESKTOP = "https://picsum.photos/id/1027/1440/1754";
-const PORTRAIT_MOBILE = "https://picsum.photos/id/1027/780/560";
-const ARTWORK = "https://picsum.photos/id/951/632/632";
+const PORTRAIT_DESKTOP = "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&w=1440&h=1754&q=80";
+const PORTRAIT_MOBILE = "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&crop=faces&w=780&h=560&q=80";
+const ARTWORK = "https://images.unsplash.com/photo-1580661485007-c7d629416f73?auto=format&fit=crop&w=632&h=632&q=80";
 
 const REVEAL_EASE = [0.19, 1, 0.22, 1] as const;
 const PHOTO_EASE = [0.25, 0.46, 0.45, 0.94] as const;
@@ -115,7 +115,7 @@ function MakerBanner() {
           </div>
         </h3>
 
-        <motion.img {...photoIn} src={ARTWORK} alt={t("Striped wall panel by Isolde Varenne")} className="block size-[296px] object-cover md:mt-[48px] md:size-[316px]" />
+        <motion.img {...photoIn} src={ARTWORK} alt={t("Woven wall hanging by Isolde Varenne")} className="block size-[296px] object-cover md:mt-[48px] md:size-[316px]" />
 
         <motion.div {...reveal(0.15)} className="mt-6 md:mt-[70px]">
           <a href="#" className="ring-pill">

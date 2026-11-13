@@ -53,14 +53,14 @@ The banner is full width (edge to edge): a `<section>` with `relative grid overf
 - Animation: the eyebrow and the pill each use a scroll reveal `initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}` (pill delay 0.15). The marquee drifts continuously (section 2). Both photos fade in when in view: `initial={{ opacity: 0, scale: 1.08 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}`.
 - Content, in this order:
   - Eyebrow `<h2>`: "Maker of the Month" (`text-[15px] uppercase leading-[20px] text-paper`)
-  - Mobile portrait (below `md` only): `<img>` `mt-[44px] block h-[280px] w-full object-cover grayscale md:hidden`, src `https://picsum.photos/id/1027/780/560` (must be exactly this URL), alt "Portrait of Isolde Varenne".
+  - Mobile portrait (below `md` only): `<img>` `mt-[44px] block h-[280px] w-full object-cover grayscale md:hidden`, src `https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&crop=faces&w=780&h=560&q=80` (must be exactly this URL), alt "Portrait of Isolde Varenne".
   - Name marquee `<h3>`: `w-full overflow-hidden pt-[48px] pb-[30px] text-[16px] md:pt-[30px] md:pb-[40px]` containing one `div.marquee` with eight identical `<span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span>` (the person name is never translated).
-  - Artwork: `<img>` `block size-[296px] object-cover md:mt-[48px] md:size-[316px]`, src `https://picsum.photos/id/951/632/632` (must be exactly this URL), alt "Striped wall panel by Isolde Varenne". No border, no shadow, no rounding.
+  - Artwork: `<img>` `block size-[296px] object-cover md:mt-[48px] md:size-[316px]`, src `https://images.unsplash.com/photo-1580661485007-c7d629416f73?auto=format&fit=crop&w=632&h=632&q=80` (must be exactly this URL), alt "Woven wall hanging by Isolde Varenne". No border, no shadow, no rounding.
   - Pill wrapper `mt-6 md:mt-[70px]` containing `<a href="#">` with class `ring-pill` and children `<span class="pill-fill" aria-hidden="true"></span>` + the label "Explore her studio".
 
 7. The Portrait column (right, `md` and up):
 - Container: `relative hidden overflow-hidden md:block`
-- Content: one `<img>` `absolute inset-0 h-full w-full object-cover grayscale`, src `https://picsum.photos/id/1027/1440/1754` (must be exactly this URL), alt "Portrait of Isolde Varenne".
+- Content: one `<img>` `absolute inset-0 h-full w-full object-cover grayscale`, src `https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&w=1440&h=1754&q=80` (must be exactly this URL), alt "Portrait of Isolde Varenne".
 - Animation: scroll parallax — the image is always scaled 1.1 and shifted vertically by `(0.5 − progress) × 112px` where `progress` goes from 0 (section top enters the bottom of the viewport) to 1 (section bottom leaves the top). With motion: `useScroll({ target, offset: ["start end", "end start"] })` and `useTransform(scrollYProgress, [0, 1], [56, -56])` on `y`, `scale: 1.1`. No hover effect.
 
 8. Language (EN / 中文):
@@ -72,7 +72,7 @@ The banner is full width (edge to edge): a `<section>` with `relative grid overf
   "Maker of the Month": "本月创作者",
   "Explore her studio": "走进她的工作室",
   "Portrait of Isolde Varenne": "Isolde Varenne 的肖像",
-  "Striped wall panel by Isolde Varenne": "Isolde Varenne 的条纹墙面作品",
+  "Woven wall hanging by Isolde Varenne": "Isolde Varenne 的编织壁挂",
   "Language": "语言",
   "Ardent Archive · Maker of the Month": "Ardent Archive · 本月创作者"
 }

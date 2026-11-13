@@ -20,17 +20,17 @@
 | 正文字体 Lelo(自定义几何无衬线) | Figtree 400(Google Fonts) |
 | 中文 | Noto Sans SC 400(眉题、按钮);本块唯一的大字是人名,不翻译,所以没有加载 Noto Serif SC |
 | 原站 JS 跑马灯 | CSS `@keyframes` 线性漂移(桌面 28s / 手机 20s 一轮,约 100px/s,估计值) |
-| 原站人像(棕褐色老照片)和织物作品 | Lorem Picsum 人像 + 条纹墙面照片,人像用 `grayscale(1)` 处理 |
+| 原站人像(棕褐色老照片)和织物作品 | Unsplash 人像(工作室里的创作者)+ 编织壁挂照片,人像用 `grayscale(1)` 处理 |
 | 原站设计师姓名和文案 | 虚构创作者 Isolde Varenne,自写文案 |
 
-## 素材来源(Lorem Picsum,原图来自 Unsplash)
+## 素材来源(Unsplash 免费照片,直链 images.unsplash.com)
 
 | 位置 | 地址 | 作者 |
 |---|---|---|
-| 右侧人像 / 手机人像 | picsum.photos/id/1027 | Roksolana Zasiadko |
-| 方形作品 | picsum.photos/id/951 | Sérgio Rola |
+| 右侧人像 / 手机人像 | https://unsplash.com/photos/-O8GiLgK66w | Marina Nazina |
+| 方形作品 | https://unsplash.com/photos/lO5RV2Y2GxI | Drew Risner |
 
-两张都按实际裁切(720×877、390×280、316 方形)放到约 600px 宽看过:无品牌标志、无可读文字。
+两张都按实际裁切(720×877、390×280、316 方形)看过:无品牌标志、无可读文字(人像背后是虚化的装框画)。手机人像加了 `crop=faces`,横向裁切时脸保持在画面里。
 
 ## 检查清单(spec 第五节)
 
@@ -46,6 +46,8 @@
 - [x] 不看截图仅凭文字可还原
 
 ## 验收记录
+
+**2026-11-13 补上图片(用户反馈预览里没有图)**:picsum.photos 打不开,三处图片全是空白。换成 2 张 Unsplash 照片的直链(人像 1440×1754 和 780×560 两个裁切、作品 632×632);作品图的 alt 跟着画面改成 "Woven wall hanging by Isolde Varenne" / 「Isolde Varenne 的编织壁挂」,App.tsx、preview.html、prompt.md 三处字典同步;design-map 换成新地址和出处,封面重新生成。1440 / 390 下 3 张图全部加载;i18n-check 全部通过。下面记录里的外部请求域名 picsum.photos 现在是 images.unsplash.com。
 
 - **compare.js 最终得分(编译后的 preview.html):100 / 100,量化达标(手机端用了 `--mobile-map "1:0"`)**;**按序号(不加 map)96 / 100**。原因:原站手机端这一块被 extract.js 拆成 3 段(#9 人像 1 列、#10 跑马灯 8 列、#11 作品 + 按钮 1 列),预览是 1 段(第一个多列元素是 8 个名字的跑马灯,8 列);按序号会拿原站人像段对预览整块,两边块数不同,属于 verify.md 说的真错位,所以按对照表「原站手机第 2 段(跑马灯)→ 预览第 1 段」比,结果 8 / 8 PASS。桌面没有用 map,24 项里 23 项是桌面项,全部 PASS:页面背景 #ffffff、背景 #231f20 / #ffffff、文字 #ffffff、h2 15px / 400、h3 16px / 400、容器 none、页面总高 1057、区块数 1、角色 content、列数 2、高度 877 / 877、动效、primary 按钮高 71 / 110px 圆角 / 透明底 / 有悬停、最常用圆角 110px、无阴影、无渐变、手机导航
 - 原站数据裁剪(另存 desktop-cta.json / mobile-cta.json,只在临时目录):`sections` 桌面只留 #4、手机留 #9 / #10 / #11;`nav` 改成 `{ present: false }`;背景色去掉 `#000000 @50%`(整页遮罩层,截图里看不见);文字色只留 #ffffff(本块文字全白;橙色圆点是伪元素);强调色清空;`tokens.type` 的 h3 改为本块跑马灯外层 h3 的 16px(手机 14px)——原站和预览都是「16px 的 h3 里装 90px 的名字」,h1 / h4 / body / small / button 设 null(本块没有 `<p>`、没有 `<button>`);`buttons.primary` 保留(就是本块的「Discover her work」描边胶囊),悬停目标只留它;圆角只留 110px / 50%;阴影、渐变清空;容器宽度按只看这一块的量法 = none(两栏包裹层等于视口宽);页面总高 = 877 + 上下 10vh(手机 979 + 169)

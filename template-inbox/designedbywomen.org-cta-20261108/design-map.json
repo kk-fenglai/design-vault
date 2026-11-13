@@ -99,18 +99,18 @@
   "assets": [
     {
       "slot": "portrait",
-      "url": "https://picsum.photos/id/1027/1440/1754",
-      "credit": "Roksolana Zasiadko / Unsplash"
+      "url": "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&w=1440&h=1754&q=80",
+      "credit": "Marina Nazina / Unsplash (unsplash.com/photos/-O8GiLgK66w)"
     },
     {
       "slot": "portrait-mobile",
-      "url": "https://picsum.photos/id/1027/780/560",
-      "credit": "Roksolana Zasiadko / Unsplash"
+      "url": "https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&fit=crop&crop=faces&w=780&h=560&q=80",
+      "credit": "Marina Nazina / Unsplash (unsplash.com/photos/-O8GiLgK66w)"
     },
     {
       "slot": "artwork",
-      "url": "https://picsum.photos/id/951/632/632",
-      "credit": "Sérgio Rola / Unsplash"
+      "url": "https://images.unsplash.com/photo-1580661485007-c7d629416f73?auto=format&fit=crop&w=632&h=632&q=80",
+      "credit": "Drew Risner / Unsplash (unsplash.com/photos/lO5RV2Y2GxI)"
     }
   ]
 }
