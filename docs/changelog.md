@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 上传发布 Lumenroot(clicktherapeutics.com 整站)
+
+- 换完素材后用户验收通过，同意按例外发布（严格分 97.6，差在两条语义标记 WARN）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `da1270952479`
+- 验证（不登录）：中英详情页、封面、预览都是 200，预览和封面字节数与本地一致；线上共 91 个条目。分支上 meta / README / 台账（已上传 + exception 说明）已更新
+
 ## 2026-11-13 · Lumenroot(clicktherapeutics.com 整站)换掉全部素材
 
 - 用户要求把素材全部换掉，包括 Hero。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/clicktherapeutics.com-20261107/`：首屏莫尔 SVG、Companion 色块的莫尔、平台色块的斜线条纹、4 张新闻卡的 CSS 线条封面、手机界面的 2 张小图、3 张 Picsum 作者头像，全部换成 12 张 Unsplash 免费照片（直链 images.unsplash.com，README 和 design-map 记了出处）
