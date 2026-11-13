@@ -346,51 +346,51 @@
   "assets": [
     {
       "slot": "hero portrait bubble",
-      "src": "https://picsum.photos/id/1027/400/280",
-      "credit": "Lorem Picsum / Unsplash"
+      "src": "https://images.unsplash.com/photo-1536914629078-6fda32a00cd2?w=400&h=280&q=80&auto=format&fit=crop&crop=faces",
+      "credit": "Unsplash (see README)"
     },
     {
       "slot": "marquee photos",
       "src": [
-        "https://picsum.photos/id/102/320/240",
-        "https://picsum.photos/id/429/320/240"
+        "https://images.unsplash.com/photo-1530983820165-35b7aa38a105?w=320&h=240&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1775807554280-c56902eda335?w=320&h=240&q=80&auto=format&fit=crop"
       ]
     },
     {
       "slot": "why cards",
       "src": [
-        "https://picsum.photos/id/225/800/1200",
-        "https://picsum.photos/id/64/800/1200",
-        "https://picsum.photos/id/326/800/1200"
+        "https://images.unsplash.com/photo-1728320807529-ec4a80b5f33f?w=800&h=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1545386673-7723f55e5490?w=800&h=1200&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=800&h=1200&q=80&auto=format&fit=crop"
       ]
     },
     {
       "slot": "community slides",
       "src": [
-        "https://picsum.photos/id/65/844/1124",
-        "https://picsum.photos/id/1005/560/372",
-        "https://picsum.photos/id/399/844/1124",
-        "https://picsum.photos/id/777/844/1124",
-        "https://picsum.photos/id/996/844/1124"
+        "https://images.unsplash.com/photo-1604082196743-b651e6c3c83e?w=844&h=1124&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1120&h=744&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1512767549576-fec05bcc5305?w=844&h=1124&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1613279060105-b851f33ca66b?w=844&h=1124&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1762222378422-f0e3a236bc4a?w=844&h=1124&q=80&auto=format&fit=crop"
       ]
     },
     {
       "slot": "trust ovals",
       "src": [
-        "https://picsum.photos/id/832/750/520",
-        "https://picsum.photos/id/1060/750/520"
+        "https://images.unsplash.com/photo-1582079768381-0e81b88db423?w=750&h=520&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1757399905602-2ba223fffdba?w=750&h=520&q=80&auto=format&fit=crop"
       ]
     },
     {
       "slot": "cta",
-      "src": "https://picsum.photos/id/778/1920/640"
+      "src": "https://images.unsplash.com/photo-1780298481643-bbab539236aa?w=1920&h=640&q=80&auto=format&fit=crop"
     },
     {
       "slot": "footer tiles",
       "src": [
-        "https://picsum.photos/id/429/172/172",
-        "https://picsum.photos/id/225/172/172",
-        "https://picsum.photos/id/360/172/172"
+        "https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?w=344&h=344&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1563636680-28d36aeb83a4?w=344&h=344&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1523909693274-b57f4aea34cc?w=344&h=344&q=80&auto=format&fit=crop"
       ]
     },
     {
@@ -422,7 +422,7 @@
     },
     {
       "what": "8 videos (hero bubble, UGC carousel, expert clip, CTA background)",
-      "replacement": "Lorem Picsum still photos; video controls dropped"
+      "replacement": "Unsplash still photos (direct links); video controls dropped"
     },
     {
       "what": "product packaging photos",

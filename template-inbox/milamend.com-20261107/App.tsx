@@ -97,7 +97,7 @@ const ZH: Record<string, string> = {
   "Folate": "叶酸",
   "Tart cherry": "酸樱桃",
   "Fresh raspberries": "新鲜覆盆子",
-  "A bowl of raspberries": "一碗覆盆子",
+  "Hibiscus flower in bloom": "盛开的木槿花",
   "Hormone care, made simple": "激素养护，其实很简单",
   "Rated 4.8 out of 5": "评分 4.8 / 5",
   "Loved by 60,000+ members": "60,000+ 位会员的选择",
@@ -108,10 +108,10 @@ const ZH: Record<string, string> = {
   "Herbal tea in a glass pot": "玻璃壶里的花草茶",
   "Tested, then tested again": "检测，再检测",
   "Every batch is checked by an independent lab for purity and heavy metals before it ships. Results for each lot are published, and you can look yours up with the code on the pouch.": "每一批出厂前都由独立实验室检测纯度和重金属。各批次结果全部公开，用袋子上的批号就能查到你手里这一袋。",
-  "Woman in sunglasses in a sunny field": "阳光田野里戴墨镜的女性",
+  "Woman with a mug by the window": "窗边端着杯子的女人",
   "Built for real routines": "为真实的日常而设计",
   "Ovelle was designed with dietitians to fit a normal morning: stir into cold water, sip it on the way out, done. No pills to count and no extra steps on the busy days.": "Ovelle 和营养师一起设计，刚好放进普通的早晨：倒进凉水搅一搅，出门路上喝完就好。不用数药片，忙的日子也不多一道步骤。",
-  "Hand holding a cup of ginger lemon water": "手捧一杯姜柠檬水",
+  "Iced hibiscus drinks with mint": "加了薄荷的冰镇洛神花饮",
   "One scoop, many ways": "一勺，多种喝法",
   "Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings.": "兑气泡水、打进奶昔或者直接加冰都行。洛神花和莓果的味道三种喝法都站得住，每袋三十份。",
   "The numbers behind the ritual": "这份习惯背后的数字",
@@ -120,17 +120,17 @@ const ZH: Record<string, string> = {
   "enjoyed the taste with no added sugar": "喜欢它不加糖的味道",
   "reordered after finishing their first pouch": "喝完第一袋后选择回购",
   "None of this would exist without the women who shaped it": "没有一路参与的她们，就没有今天的 Ovelle",
-  "Woman with long hair at sunset": "夕阳下的长发女性",
+  "Woman holding a glass of red drink": "端着一杯红色饮品的女人",
   "Week 6 of my morning glass": "早晨一杯，第 6 周",
   "Person looking out over the sea": "眺望大海的人",
   "We started Ovelle with a few hundred women who were tired of choosing between being brushed off and taking something they could not stand.": "我们和几百位女性一起创办了 Ovelle。她们受够了只有两条路：要么被一句“没事”打发，要么吃自己根本受不了的东西。",
   "We wanted the in-between option to finally exist.": "我们想让中间那条路终于出现。",
   "— Ines, founder": "— Ines，创始人",
-  "Woman in warm evening light": "暖色暮光里的女性",
+  "Woman sipping from a mug": "捧着杯子小口喝的女人",
   "My desk-drawer staple": "办公桌抽屉常备",
-  "Woman sitting by a lake at golden hour": "黄昏时坐在湖边的女性",
+  "Hand holding an iced pink drink by the sea": "海边手里的一杯冰粉色饮品",
   "Iced, with lots of mint": "加冰，多放薄荷",
-  "Woman in a sunlit portrait": "阳光下的女性肖像",
+  "Woman in sunglasses at golden hour": "夕阳下戴墨镜的女人",
   "The one pouch I always reorder": "唯一一直回购的那一袋",
   "Previous": "上一位",
   "Next": "下一位",
@@ -143,15 +143,15 @@ const ZH: Record<string, string> = {
   "Dietitian pick": "营养师之选",
   "Chosen by 800+ practitioners": "800+ 位从业者推荐",
   "Made with care at every step": "每一步都用心",
-  "Coffee being brewed by hand": "手冲咖啡的过程",
+  "A cup of hibiscus tea with a flower": "一杯点缀着小花的洛神花茶",
   "Third-party tested": "第三方检测",
   "From choosing suppliers who share their test results to checking every finished batch in an independent lab, we look closely at each stage so you never have to wonder what is in the pouch.": "从挑选愿意公开检测结果的供应商，到把每一批成品送进独立实验室，每个环节我们都盯得很紧，你永远不必猜袋子里装了什么。",
   "How we test": "检测流程",
-  "Woman twirling in a sunlit meadow": "在阳光草地上转圈的女性",
+  "Woman gathering plants in a sunny field": "在阳光田野里采草的女人",
   "Start your own morning ritual": "开始属于你的早晨习惯",
   "Join thousands of women who made one small habit part of their day.": "加入成千上万位女性，把一个小习惯放进每一天。",
-  "Raspberries in a white cup": "白杯里的覆盆子",
-  "Tea pot with fresh flowers": "鲜花旁的茶壶",
+  "Fresh raspberries up close": "新鲜覆盆子特写",
+  "A cup of red tea": "一杯红色花草茶",
   "Coral flowers in bloom": "盛开的珊瑚色花朵",
   "Learn": "了解",
   "FAQ": "常见问题",
@@ -334,7 +334,7 @@ function Hero() {
           <Pouch src={POUCH_PHOTO} className="w-full drop-shadow-none" />
         </motion.div>
       </div>
-      <img src="https://picsum.photos/id/1027/400/280" alt={t("Portrait of a woman")} className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />
+      <img src="https://images.unsplash.com/photo-1536914629078-6fda32a00cd2?w=400&h=280&q=80&auto=format&fit=crop&crop=faces" alt={t("Portrait of a woman")} className="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block" />
     </section>
   );
 }
@@ -345,9 +345,9 @@ const marqueeItems = (t: T): MarqueeItem[] => {
   const pill = (name: string): MarqueeItem => ({ kind: "pill", name: t(name) });
   return [
     pill("Hibiscus flower"), pill("Myo-inositol"), pill("Magnesium glycinate"),
-    { kind: "photo", src: "https://picsum.photos/id/102/320/240", alt: t("Fresh raspberries") },
+    { kind: "photo", src: "https://images.unsplash.com/photo-1530983820165-35b7aa38a105?w=320&h=240&q=80&auto=format&fit=crop", alt: t("Fresh raspberries") },
     pill("Vitamin B6"), pill("Chromium"), pill("Cinnamon bark"), pill("Spearmint leaf"), pill("Vitamin D3"),
-    { kind: "photo", src: "https://picsum.photos/id/429/320/240", alt: t("A bowl of raspberries") },
+    { kind: "photo", src: "https://images.unsplash.com/photo-1775807554280-c56902eda335?w=320&h=240&q=80&auto=format&fit=crop", alt: t("Hibiscus flower in bloom") },
     pill("Zinc"), pill("Folate"), pill("Tart cherry"),
   ];
 };
@@ -413,9 +413,9 @@ function HormoneCard() {
 
 // ---------- Why ----------
 const whyCards = (t: T) => [
-  { n: "1", src: "https://picsum.photos/id/225/800/1200", alt: t("Herbal tea in a glass pot"), title: t("Tested, then tested again"), back: t("Every batch is checked by an independent lab for purity and heavy metals before it ships. Results for each lot are published, and you can look yours up with the code on the pouch.") },
-  { n: "2", src: "https://picsum.photos/id/64/800/1200", alt: t("Woman in sunglasses in a sunny field"), title: t("Built for real routines"), back: t("Ovelle was designed with dietitians to fit a normal morning: stir into cold water, sip it on the way out, done. No pills to count and no extra steps on the busy days.") },
-  { n: "3", src: "https://picsum.photos/id/326/800/1200", alt: t("Hand holding a cup of ginger lemon water"), title: t("One scoop, many ways"), back: t("Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings.") },
+  { n: "1", src: "https://images.unsplash.com/photo-1728320807529-ec4a80b5f33f?w=800&h=1200&q=80&auto=format&fit=crop", alt: t("Herbal tea in a glass pot"), title: t("Tested, then tested again"), back: t("Every batch is checked by an independent lab for purity and heavy metals before it ships. Results for each lot are published, and you can look yours up with the code on the pouch.") },
+  { n: "2", src: "https://images.unsplash.com/photo-1545386673-7723f55e5490?w=800&h=1200&q=80&auto=format&fit=crop", alt: t("Woman with a mug by the window"), title: t("Built for real routines"), back: t("Ovelle was designed with dietitians to fit a normal morning: stir into cold water, sip it on the way out, done. No pills to count and no extra steps on the busy days.") },
+  { n: "3", src: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=800&h=1200&q=80&auto=format&fit=crop", alt: t("Iced hibiscus drinks with mint"), title: t("One scoop, many ways"), back: t("Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings.") },
 ];
 const cardBtn = "absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20";
 function WhyCard({ card, i }: { card: ReturnType<typeof whyCards>[number]; i: number }) {
@@ -508,11 +508,11 @@ function Stats() {
 // ---------- Community ----------
 type Slide = { name: string; role: string } & ({ kind: "photo"; src: string; alt: string; caption: string } | { kind: "note" });
 const slides = (t: T): Slide[] => [
-  { kind: "photo", name: "Maya R.", role: t("Verified Ovelle member"), src: "https://picsum.photos/id/65/844/1124", alt: t("Woman with long hair at sunset"), caption: t("Week 6 of my morning glass") },
+  { kind: "photo", name: "Maya R.", role: t("Verified Ovelle member"), src: "https://images.unsplash.com/photo-1604082196743-b651e6c3c83e?w=844&h=1124&q=80&auto=format&fit=crop", alt: t("Woman holding a glass of red drink"), caption: t("Week 6 of my morning glass") },
   { kind: "note", name: "Ines", role: t("Founder") },
-  { kind: "photo", name: "Priya N.", role: t("Verified Ovelle member"), src: "https://picsum.photos/id/399/844/1124", alt: t("Woman in warm evening light"), caption: t("My desk-drawer staple") },
-  { kind: "photo", name: "Jo L.", role: t("Verified Ovelle member"), src: "https://picsum.photos/id/777/844/1124", alt: t("Woman sitting by a lake at golden hour"), caption: t("Iced, with lots of mint") },
-  { kind: "photo", name: "Camille D.", role: t("Verified Ovelle member"), src: "https://picsum.photos/id/996/844/1124", alt: t("Woman in a sunlit portrait"), caption: t("The one pouch I always reorder") },
+  { kind: "photo", name: "Priya N.", role: t("Verified Ovelle member"), src: "https://images.unsplash.com/photo-1512767549576-fec05bcc5305?w=844&h=1124&q=80&auto=format&fit=crop", alt: t("Woman sipping from a mug"), caption: t("My desk-drawer staple") },
+  { kind: "photo", name: "Jo L.", role: t("Verified Ovelle member"), src: "https://images.unsplash.com/photo-1613279060105-b851f33ca66b?w=844&h=1124&q=80&auto=format&fit=crop", alt: t("Hand holding an iced pink drink by the sea"), caption: t("Iced, with lots of mint") },
+  { kind: "photo", name: "Camille D.", role: t("Verified Ovelle member"), src: "https://images.unsplash.com/photo-1762222378422-f0e3a236bc4a?w=844&h=1124&q=80&auto=format&fit=crop", alt: t("Woman in sunglasses at golden hour"), caption: t("The one pouch I always reorder") },
 ];
 const arrowBtn = "grid h-[68px] w-11 place-items-center rounded-full border border-rust text-rust transition-colors duration-300 hover:bg-rust hover:text-white";
 function Community() {
@@ -539,7 +539,7 @@ function Community() {
             </div>
           ) : (
             <div key={s.name} className={`${base} bg-butter p-5 md:p-6`}>
-              <img src="https://picsum.photos/id/1005/560/372" alt={t("Person looking out over the sea")} loading="lazy" className="aspect-[3/2] w-full rounded-[12px] object-cover" />
+              <img src="https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1120&h=744&q=80&auto=format&fit=crop" alt={t("Person looking out over the sea")} loading="lazy" className="aspect-[3/2] w-full rounded-[12px] object-cover" />
               <div className="mt-4 space-y-3 text-[13px] leading-snug text-rust md:text-[14px]">
                 <Quote size={14} />
                 <p>{t("We started Ovelle with a few hundred women who were tired of choosing between being brushed off and taking something they could not stand.")}</p>
@@ -570,7 +570,7 @@ function Trust() {
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
         <Reveal className="flex flex-col items-center rounded-[24px] bg-forest px-5 py-10 text-center text-lime md:min-h-[765px] md:px-16">
           <h2 className="display text-[32px] leading-[1.08] md:text-[48px]">{t("Reviewed by registered dietitians")}</h2>
-          <img src="https://picsum.photos/id/832/750/520" alt={t("Woman reading at a table")} loading="lazy" className="mt-9 h-[200px] w-[290px] rounded-[50%] object-cover md:h-[260px] md:w-[375px]" />
+          <img src="https://images.unsplash.com/photo-1582079768381-0e81b88db423?w=750&h=520&q=80&auto=format&fit=crop" alt={t("Woman reading at a table")} loading="lazy" className="mt-9 h-[200px] w-[290px] rounded-[50%] object-cover md:h-[260px] md:w-[375px]" />
           <p className="mt-9 max-w-[460px] text-[18px] leading-[1.55]">{t("“Ovelle is one of the few blends I have seen that thinks about the whole day, not a single ingredient.”")}</p>
           <p className="mt-6 font-mono text-[12px]">Dana Whitcombe, RD</p>
           <p className="mt-1 font-mono text-[12px] text-lime/60">{t("Nutrition advisor")}</p>
@@ -584,7 +584,7 @@ function Trust() {
         <Reveal className="flex flex-col items-center rounded-[24px] border border-forest px-5 py-10 text-center text-forest md:min-h-[765px] md:px-16">
           <h2 className="display text-[32px] leading-[1.08] md:text-[48px]">{t("Made with care at every step")}</h2>
           <div className="relative mt-9 h-[200px] w-[290px] overflow-hidden rounded-[50%] md:h-[260px] md:w-[375px]">
-            <img src="https://picsum.photos/id/1060/750/520" alt={t("Coffee being brewed by hand")} loading="lazy" className="size-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1757399905602-2ba223fffdba?w=750&h=520&q=80&auto=format&fit=crop" alt={t("A cup of hibiscus tea with a flower")} loading="lazy" className="size-full object-cover" />
             <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white/30 px-4 py-2 text-[14px] text-white backdrop-blur-[16px]">{t("Third-party tested")}</span>
           </div>
           <p className="mt-9 max-w-[500px] text-[18px] leading-[1.375] md:text-[21px]">
@@ -604,7 +604,7 @@ function FinalCta() {
   const t = useT();
   return (
     <section className="relative grid h-[420px] place-items-center overflow-hidden rounded-t-[24px] bg-forest px-5 text-center md:h-[480px] md:rounded-t-[40px]">
-      <img src="https://picsum.photos/id/778/1920/640" alt={t("Woman twirling in a sunlit meadow")} loading="lazy" className="absolute inset-0 size-full object-cover brightness-[0.7]" />
+      <img src="https://images.unsplash.com/photo-1780298481643-bbab539236aa?w=1920&h=640&q=80&auto=format&fit=crop" alt={t("Woman gathering plants in a sunny field")} loading="lazy" className="absolute inset-0 size-full object-cover brightness-[0.7]" />
       <Reveal className="relative z-10 max-w-[440px]">
         <h2 className="display text-[24px] leading-[1.25] text-white md:text-[32px]">{t("Start your own morning ritual")}</h2>
         <p className="mt-4 text-[18px] leading-[1.55] text-white/80">{t("Join thousands of women who made one small habit part of their day.")}</p>
@@ -623,9 +623,9 @@ const footerCols = (t: T) => [
   { title: t("Account"), items: [t("Log in"), t("Help center"), t("Contact")] },
 ];
 const tiles = (t: T) => [
-  { src: "https://picsum.photos/id/429/172/172", alt: t("Raspberries in a white cup") },
-  { src: "https://picsum.photos/id/225/172/172", alt: t("Tea pot with fresh flowers") },
-  { src: "https://picsum.photos/id/360/172/172", alt: t("Coral flowers in bloom") },
+  { src: "https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?w=344&h=344&q=80&auto=format&fit=crop", alt: t("Fresh raspberries up close") },
+  { src: "https://images.unsplash.com/photo-1563636680-28d36aeb83a4?w=344&h=344&q=80&auto=format&fit=crop", alt: t("A cup of red tea") },
+  { src: "https://images.unsplash.com/photo-1523909693274-b57f4aea34cc?w=344&h=344&q=80&auto=format&fit=crop", alt: t("Coral flowers in bloom") },
 ];
 const linkCls = "transition-colors duration-300 hover:text-white";
 function Footer() {

@@ -26,7 +26,7 @@
 | 中文 | 气质表第 2 行(中性无衬线、医疗健康):标题和正文都用 Noto Sans SC 500 / 400;中文 h1 / h2 行高 1.3,标题 `text-wrap: balance`、段落 `text-wrap: pretty` 避免孤字 |
 | 原站业务和全部文案 | 换成虚构品牌 Ovelle 的洛神花莓果冲饮;文案、数字、人名全部重写,不写医疗功效:数据区写明「会员问卷、自我报告、并非临床研究」,页脚保留自写的免责声明 |
 | 产品包装照片(多处) | Unsplash 实拍的空白包装袋照片(无品牌、无文字):首屏和产品卡用「粉白花丛上的白色铝箔袋」,成分区装饰用「手拿青绿色自封袋」;`.pouch-photo` 保持 300:520 比例、28px 圆角(2026-11-13 用户觉得自绘 SVG 袋太假,换掉) |
-| 8 段视频(首屏小气泡、UGC 轮播、专家访谈、CTA 背景等) | 按要求去掉视频,换成 Lorem Picsum 静态照片;视频的静音 / 暂停按钮一并去掉 |
+| 8 段视频(首屏小气泡、UGC 轮播、专家访谈、CTA 背景等) | 按要求去掉视频,换成 Unsplash 静态照片;视频的静音 / 暂停按钮一并去掉 |
 | 原站 3D 质感的数据图形(画布 / 图片) | CSS conic-gradient 饼图、圆环(mask 挖空)+ 圆角进度条,用 `@property --fill` 做填充动画 |
 | NSF 认证图章 | 玻璃小胶囊「Third-party tested」,不出现任何真实认证机构名 |
 | 原站 logo(结形 M) | 自绘圆环 + 叶片标(`size-7` / 页脚 110px) |
@@ -42,24 +42,24 @@
 
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
-| 首屏椭圆人像 | Lorem Picsum id 1027 | Roksolana Zasiadko(Unsplash) |
-| 走马灯圆形图 | Picsum id 102 / 429 | Ben Moore / Glen Carrie(Unsplash) |
-| 照片卡 1–3 | Picsum id 225 / 64 / 326 | Vee O / Alexander Shustov / Dominik Martin(Unsplash) |
-| 轮播 | Picsum id 65 / 1005 / 399 / 777 / 996 | Alexander Shustov / Matthew Wiebe / Sunset Girl / Julia Caesar / Léa Dubedout(Unsplash) |
-| 信任卡椭圆图 | Picsum id 832 / 1060 | hieu le / Karl Fredrickson(Unsplash) |
-| CTA 背景 | Picsum id 778 | Julia Caesar(Unsplash) |
-| 页脚图块 | Picsum id 429 / 225 / 360 | Glen Carrie / Vee O / Cas Cornelissen(Unsplash) |
+| 首屏椭圆人像 | Portrait of a woman | https://unsplash.com/photos/jWLSwgJGv3g |
+| 走马灯圆形图 | Fresh raspberries / Hibiscus flower in bloom | https://unsplash.com/photos/gQyTxSrctvw / https://unsplash.com/photos/iGCjZy00xLg |
+| 照片卡 1–3 | Herbal tea in a glass pot / Woman with a mug by the window / Iced hibiscus drinks with mint | https://unsplash.com/photos/l5dn7nb1xM0 / https://unsplash.com/photos/3LbpZo8MG8A / https://unsplash.com/photos/sSnCZlEWN5E |
+| 轮播 | Woman holding a glass of red drink / Person looking out over the sea / Woman sipping from a mug / Hand holding an iced pink drink by the sea / Woman in sunglasses at golden hour | https://unsplash.com/photos/SoE_IKP0do8 / https://unsplash.com/photos/fk3XUcfTAvk / https://unsplash.com/photos/HVg-Nj9ySHs / https://unsplash.com/photos/e3iomuoQka0 / https://unsplash.com/photos/cbJEsJBkAz8 |
+| 信任卡椭圆图 | Woman reading at a table / A cup of hibiscus tea with a flower | https://unsplash.com/photos/JaH62ihQLuE / https://unsplash.com/photos/HJN7jqB2osA |
+| CTA 背景 | Woman gathering plants in a sunny field | https://unsplash.com/photos/Dl6u3N9NbeA |
+| 页脚图块 | Fresh raspberries up close / A cup of red tea / Coral flowers in bloom | https://unsplash.com/photos/t0A2NCMhXRQ / https://unsplash.com/photos/d2l4XbFILG8 / https://unsplash.com/photos/YTSolYn1n4s |
 | logo、社交图标 | 内联 SVG | 自绘 / lucide 路径(ISC) |
 | 其他图标 | lucide-react(User、ShoppingBag、Menu、X、ChevronLeft/Right、Star、Plus、Quote、BadgeCheck、Leaf、CircleCheck、ArrowUpRight) | ISC |
 
-Unsplash 许可,Lorem Picsum 转发。每张图都放到 600px 宽逐张看过:没有品牌标志、店招或可读文字;按画面内容改过 3 条 alt(326 是姜片柠檬水、778 是草地里转圈、1005 看不出性别)。
+Unsplash 许可,直接外链 images.unsplash.com(2026-11-13 picsum.photos 打不开后全部换掉)。每张图都放到 600px 宽逐张看过:没有品牌标志、店招或可读文字;按画面内容改过 3 条 alt(326 是姜片柠檬水、778 是草地里转圈、1005 看不出性别)。
 
 ## 检查清单
 
 - [x] 开场列出了全部依赖库(React、Tailwind CSS v4、motion/react、lucide-react)
 - [x] 字体有 Google Fonts 链接,并指定了 Tailwind 变量(`--font-sans / --font-mono / --font-serif`)
 - [x] 每个特殊视觉效果都有可直接粘贴的 CSS(三种区块渐变、卡片暗角、走马灯、圆点呼吸、Rise、Reveal、stat-ring / stat-hole / bar-fill、语言按钮、减少动态)
-- [x] 每个素材位置都有完整地址(Picsum,"must be exactly these URLs");包装袋给出完整 SVG
+- [x] 每个素材位置都有完整地址(Unsplash 直链,"must be exactly these URLs");包装袋也是 Unsplash 实拍照片
 - [x] 每个区块都有容器类名、布局类名、内容原文
 - [x] 所有动画都有具体参数(Rise 0.7s y24 依次 0.1s;Reveal 0.8s 只淡入;走马灯 50s;圆点 3s;包装袋 scrollY 0–600 → y 0–180、4° → -6°;圆环 1.4s `cubic-bezier(.22,1,.36,1)`;轮播 500ms;按钮悬停 150 / 300 / 500ms)
 - [x] 所有图标都写了 lucide 组件名和尺寸(社交图标给出 SVG 路径)
@@ -69,7 +69,9 @@ Unsplash 许可,Lorem Picsum 转发。每张图都放到 600px 宽逐张看过:�
 
 ## 验收记录
 
-**2026-11-13 换包装袋素材（用户觉得自绘袋太假）**：三处 SVG 包装袋换成两张 Unsplash 实拍空白袋；1440 / 390 截图看过，袋子完整落在竖图中间；tsc --strict 通过；i18n-check 1440 / 390 × en / zh 全部通过（放行品牌名和人名；因 picsum 打不开，检查时把 picsum 地址临时换成占位图，文字不变）；封面重新生成。**注意：本模板其余 19 张图仍是 Lorem Picsum，picsum.photos 2026-11-13 打不开（522），这些位置现在是空白**；compare.js 没重跑（原站采集数据已不在）。
+**2026-11-13 补齐其余素材（用户要求「其他地方也要补上，素材可以多样化」）**：原来 19 处 Lorem Picsum 图（17 个地址）全部换成 Unsplash 直链，内容改得更多样：泡花草茶、窗边端杯、冰镇洛神花饮、海边粉色冰饮、田野、阅读、覆盆子、木槿花等；跟着画面改了 10 条 alt 和对应中文。1440 / 390 下 22 张图全部加载；tsc --strict 通过；i18n-check 见下。
+
+**2026-11-13 换包装袋素材（用户觉得自绘袋太假）**：三处 SVG 包装袋换成两张 Unsplash 实拍空白袋；1440 / 390 截图看过，袋子完整落在竖图中间；tsc --strict 通过；i18n-check 1440 / 390 × en / zh 全部通过（放行品牌名和人名；因 picsum 打不开，检查时把 picsum 地址临时换成占位图，文字不变）；封面重新生成。compare.js 没重跑（原站采集数据已不在）。
 
 - compare.js 最终得分(**编译后**的 preview.html,**按序号**,没用 `--map`):**100 / 100(85 / 85 项通过),结论:量化达标**,无 WARN,无「未比较」项
   - 各轮:96(#0 导航动效:Rise 加在 nav 自身而不是子元素;#2 卡片数 18 / 22:4 个短成分胶囊宽度不到 160px;#9 角色 other:CTA 的遮罩层被当成区块)→ 100(Rise 移到胶囊上、胶囊 `min-w-[168px]`、遮罩改成图片 `brightness-[0.7]`)→ 100(数据圆环类名从 `ring` 改成 `stat-ring`,避开 Tailwind 自带的 ring 工具类)→ 100(编译后)→ 100(换 3 条 alt、加宽屏 1200px 内容封顶、中文孤字修正后重新编译重打)
@@ -81,7 +83,7 @@ Unsplash 许可,Lorem Picsum 转发。每张图都放到 600px 宽逐张看过:�
 - 未比较项手量:无(compare 没有打印「未比较」);首屏 h1 两边都是 54px / 500、三行、左对齐,左边距 128px
 - 手机 390 并排:原站手机首屏被抽奖弹窗挡住(没有绕过,只用它的 extract 数据);预览首屏、成分区、页脚看过,按钮文字不折行,无横向溢出(i18n-check 也确认)
 - 宽屏:原站 1920 / 2560 页高 8212 / 8662、h1 60px、左边距 280 / 600(内容约 1600px 居中);预览页高 7387 / 7367、h1 54px、左边距 368 / 688(内容 1200px 居中),两边首屏都是文字和包装袋聚在中间
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;编译后无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com;编译后无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - App.tsx:react 19 / motion / lucide-react 真实类型下 `tsc --noEmit --strict` 0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(促销条 + 导航 + 三行标题 + 包装袋 + 人像气泡)
 - 临时文件清理:按协调方要求没有用 cleanup-temp.py,只 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览截图、挑图拼图、临时脚本);输出目录里没有原站截图
