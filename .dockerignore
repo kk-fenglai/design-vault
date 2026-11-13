@@ -1,0 +1,15 @@
+# 不进镜像的文件:依赖和编译产物在镜像里重新生成,密钥只在运行时传入
+node_modules
+.next
+.git
+.env*
+.vercel
+.claude
+.superpowers
+.mcp.json
+storage
+template-inbox
+docs
+Dockerfile
+compose.yaml
+*.tsbuildinfo

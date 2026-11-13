@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-11-13 · 加 Docker 支持(分支 `docker`)
+
+- 新增 `Dockerfile`(三段构建,Next.js standalone 输出,`node:24-alpine`,以 `node` 用户运行)、`.dockerignore`、`compose.yaml`(读 `.env.local`,端口只绑 `127.0.0.1:3000`,带健康检查)和 `docs/deploy-docker.md`
+- `next.config.ts`:`NEXT_OUTPUT=standalone` 时才输出 standalone,只有 Dockerfile 设这个变量;Vercel 和本地开发不变
+- 在 AWS 巴黎服务器(2 vCPU / 4 GB,`dev` 用户的免 root Docker)上验证:构建 88 秒,镜像 343 MB;不带数据库配置启动,`/`、`/login`、`/robots.txt`、`/og.png`、CSS 都是 200,`/admin` 是 404,容器内是 `node` 用户,运行内存约 76 MB。放好 `.env.local`(Neon `dev` 分支 + 开发桶)后用 `docker compose up -d --build` 启动,容器 healthy;`/explore`、`/sections`、`/sites`、`/privacy`、`/terms`、`/sitemap.xml`(24 个地址)、`/llms.txt`、`/api/search?q=hero`、一个模板详情页和一张从 R2 取的封面图都是 200,日志里没有报错。站长登录和上传没有测
+- 没有改动正式站点,没有推送
+
 ## 2026-11-06 · 上传发布 2 个黑白像素鲨鱼模板
 
 - 用户要求直接发布。走 Chrome 里已登录的线上后台:页面加临时文件框塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,逐个 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知);提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
