@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 Sill & Sprout（howmanyplants.com 整站）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/howmanyplants.com-20261107/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期，保留记录是为了以后找站时不再选它
+- 这套只做到「达标」，没有上传过，线上没有要清理的条目
+
 ## 2026-11-13 · 上传发布 Ovelle（milamend.com 整站）
 
 - 用户验收通过（compare.js 100 分，达标）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `33b44616b798`
