@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-13 · Farlight(findyourbeacon.app 整站)首屏加元素
+
+- 用户觉得首屏太空,要元素多一些。原来只有左侧一列文字,现在 ≥1100px 改成两栏:左侧文字下加三栏数据行(2 min / 2 paths / 0 figures),右侧是仿制产品界面——慢转的虚线星环 + 同心圆 + 四角星,上面叠三张玻璃卡:自由日期主卡(进度正常标签、SEP 2042、1.8s 画出的增长曲线到「目标 192 万美元」虚线、末端脉冲点、16% 进度条)、右上浮动的两条路线对比卡、左下浮动的提取率柱状卡。数字沿用页面里已有的虚构数据
+- 新样式都写成 `.hv-*` 自定义 CSS(预览的 Tailwind 是预编译的,不用重编);手机端主卡下移、提取率卡挂到下方,不互相遮挡。preview.html、App.tsx、prompt.md(第 2 节 CSS + 首屏说明 + 完整标记)、README、design-map.json、meta.json 简介同步,封面重做
+- 验证:`tsc --strict --noUnusedLocals` 通过;1440 / 1280 / 390 英文和 1440 中文下无横向溢出、无 JS 报错,标题和右侧视觉不重叠。还没上传(分支提交 `c39e337`)
+
 ## 2026-11-13 · 上传发布 Tondo(drasa.uk 整站)
 
 - 换图后用户验收通过。上传前把 meta.json 的简介和标签改成实拍 / 双色调头像的说法(原来写的是几何图标、色块卡片)。同前两套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `0f4e4e2dfbf8`;上传前按品牌名查重,没有重复
