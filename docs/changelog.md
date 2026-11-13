@@ -1,5 +1,11 @@
 # 更改记录
 
+## 2026-11-13 · Ovelle（milamend.com 整站）包装袋换成实拍照片
+
+- 用户觉得模板里的包装袋太假。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/milamend.com-20261107/`：三处自绘 SVG 包装袋换成 Unsplash 实拍的空白袋——首屏和产品卡用「粉白花丛上的白色铝箔袋」（呼应洛神花口味，`crop=focalpoint` 让袋子居中），成分区装饰用「手拿青绿色自封袋」；`.pouch-photo` 保持 300:520 比例、28px 圆角，首屏仍随滚动漂移
+- `Pouch` 组件改成 `<img>`；去掉袋面文字用的两条翻译；prompt.md、README、design-map、meta（标签「自绘包装袋」→「实拍包装袋」）同步，封面重新生成
+- 验证：tsc --strict 通过；i18n-check 全部通过；1440 / 390 截图看过。**本模板另外 19 张图还是 Lorem Picsum，picsum.photos 目前打不开，这些位置（含封面右下的人像气泡）是空白**，还没处理
+
 ## 2026-11-13 · 上传发布 Lumenroot(clicktherapeutics.com 整站)
 
 - 换完素材后用户验收通过，同意按例外发布（严格分 97.6，差在两条语义标记 WARN）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `da1270952479`
