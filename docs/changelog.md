@@ -1,5 +1,14 @@
 # 更改记录
 
+## 2026-11-13 · 流水线加「品味关」:英文字体 + 照片素材
+
+- 用户看了这批改造的模板,觉得英文字体和照片素材太丑,要求写进流水线 skill。新增 `.claude/skills/site-to-template/references/taste.md`:
+  - 英文字体:Work Sans、Open Sans、Roboto、Lato、Montserrat、Poppins 等默认模板感的字不当主字体;按气质换 Geist / Manrope / Instrument Serif / Bricolage Grotesque / Geist Mono 等,拿不准时并排截图比
+  - 照片:图片位置默认放真实照片,头像 / 团队也放真人(风格不一时用双色调统一),不用自画几何色块、字母图标、空色块顶替;用 Unsplash 直链(`/photos/<id>/download` 跳转,403 是付费图),新模板不再用 picsum.photos
+  - 交接前的品味检查 4 条,没过不算达标
+- 接线:`SKILL.md` 第 2 步(字体、素材)和第 5 步(验收)引用 taste.md;`abstract-rules.md` 字体映射表里 Neue Montreal / Söhne / GT America 等改成 Geist,不再给 Work Sans;`assets.md` 头像改为放真人照片、渐变占位标「不推荐」、补无 key 取 Unsplash 直链的方法;`verify.md` 第 7 节加第 8 条品味检查;site-scout `references/brief.md` 的素材说明改成 Unsplash 优先 + 读 taste.md
+- 只改了仓库里的 skill;`~/.claude/skills/site-to-template` 是上游 kk-fenglai/site-to-template 的旧版本(和仓库版已分叉),没动
+
 ## 2026-11-13 · 删除 5 个整站草稿
 
 - 用户看过预览后要求把这批 10 个整站里没发布的全部删掉:分支 `claude/upbeat-rubin-95dh1x` 上移除 Brightwire(campaignmonitor.com)、Spindle(cassettemusic.com 整站)、Clearfold(deepjudge.ai)、Passalong(dropdeadgenerous.org)、QUAD(hex.inc)五个文件夹(都没上传过,线上没有),`_scout/ledger.json` 五条 status 改为「已删除」并记 `deleted`。cassettemusic.com 的 Hero 功能区模板(Midrange)是另一套,保留

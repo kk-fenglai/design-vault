@@ -102,13 +102,13 @@ touch "<scratchpad>/.s2t-run-{domain}"
 - **区块角色看图定**:`roleGuess` 只是规则的猜测,逐个打开 `section-<index>.jpeg` 判断它是什么(nav / hero / features / grid / stats / testimonials / pricing / faq / cta / content / footer),`tooTall` 的块按图上的分界拆成几块,图上看不出是独立区块的合并掉
 - **先找模式再写 map**(来自 taste):列 5–8 条贯穿全站的重复规律(「所有卡片 1px 描边 + 16px 圆角、没有阴影」「只有一种强调色」「标题只用 600 字重」),写进 `patterns[]`
 - **写出取舍**(来自 taste):3–4 条「触发 → 决策 → 理由 → 证据」,至少一条是**克制项**——这个站刻意不做什么。写进 `principles[]`,提示词末尾会变成 Design Constraints 禁令
-- 颜色写 hex/rgba;字体按映射表换成 Google Fonts 可用的替代并记下「原站用 X,这里用 Y」
+- 颜色写 hex/rgba;字体按映射表换成 Google Fonts 可用的替代并记下「原站用 X,这里用 Y」。**选字体前读 `references/taste.md` 第 1 节**:Work Sans、Open Sans、Montserrat 这类默认模板感的字不能当主字体(用户 2026-11-13 定)
 - 每个区块只留骨架(角色、布局、元素种类与数量、文案长度、图片比例);**动效按 scrollData 和 interactions 填**:哪些区块有滚动揭示、初始位移多少、过渡多久;主次按钮和卡片的悬停变化是什么。没采到的不要编
 - 所有文案在这一步就换成自己写的占位文案
 
 「截图是真相」:domData 里的数值和截图冲突时以截图为准;占页面面积不到 5% 的颜色当作装饰色,不进主色板。
 
-**素材来源(有图片/视频位置时)**:读 `references/assets.md`。列出素材槽位(位置、比例、氛围、英文关键词),然后用 AskUserQuestion 问用户素材从哪来:**帮我在网上找**(Pexels,没有 key 时用 Unsplash)/ **我自己提供**(用户给文件夹路径)/ **混合** / **先用渐变占位**。按选择取图、拼对照表让用户挑,结果写进 design-map 的 `assets[]`。
+**素材来源(有图片/视频位置时)**:读 `references/assets.md` 和 `references/taste.md` 第 2 节。图片位置默认放真实照片(头像、团队也是),不用自画几何色块或字母图标顶替;网上找图用 Unsplash 直链,新模板不再用 picsum.photos。列出素材槽位(位置、比例、氛围、英文关键词),然后用 AskUserQuestion 问用户素材从哪来:**帮我在网上找**(Pexels,没有 key 时用 Unsplash)/ **我自己提供**(用户给文件夹路径)/ **混合** / **先用渐变占位**。按选择取图、拼对照表让用户挑,结果写进 design-map 的 `assets[]`。
 
 ### 第 3 步 · 写提示词
 
@@ -142,7 +142,7 @@ grep -ic '{domain}' prompt.md
 node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站 desktop.json> <预览 preview-desktop.json> --mobile <原站 mobile.json> <预览 preview-mobile.json>
 ```
 
-它打印 PASS / WARN 表和得分:色板、字号阶梯、容器、导航、区块数量 / 角色 / 列数 / 高度 / 动效、按钮、圆角、阴影和渐变的克制项、手机端折叠。最后一行是**结论**:得分 ≥ 98(用户 2026-10-24 定的门槛)且色板、字号、区块数量没有 WARN 时打印「量化达标」并以 0 退出,否则打印「未达标」和原因并以 2 退出。**量化达标不等于可以上传,还要做完 verify.md 第 7 节的人工检查**(用户 2026-10-30 定);`--map` 只用于真的错位,不能用来消除 WARN。WARN 项按 verify.md 的说明逐个处理,改到达标为止(不限轮数,每轮后告诉用户当前分数)。再并排看原站和预览的截图确认留白节奏,用 `browser_network_requests` 确认没有请求对方域名。
+它打印 PASS / WARN 表和得分:色板、字号阶梯、容器、导航、区块数量 / 角色 / 列数 / 高度 / 动效、按钮、圆角、阴影和渐变的克制项、手机端折叠。最后一行是**结论**:得分 ≥ 98(用户 2026-10-24 定的门槛)且色板、字号、区块数量没有 WARN 时打印「量化达标」并以 0 退出,否则打印「未达标」和原因并以 2 退出。**量化达标不等于可以上传,还要做完 `taste.md` 第 3 节的品味检查(字体、空和假、图片加载、风格统一;用户 2026-11-13 定)和 verify.md 第 7 节的人工检查**(用户 2026-10-30 定);`--map` 只用于真的错位,不能用来消除 WARN。WARN 项按 verify.md 的说明逐个处理,改到达标为止(不限轮数,每轮后告诉用户当前分数)。再并排看原站和预览的截图确认留白节奏,用 `browser_network_requests` 确认没有请求对方域名。
 
 **这一步先不清理**:第 6 步编译后还要用 `site-capture/{domain}/` 里的原站数据再打一次分。
 
@@ -187,7 +187,7 @@ grep -ril '{domain}' <输出目录>    # 只应命中 README.md
 
 - 页面要登录、被 Cloudflare 拦、或 3 秒 + 3 秒后仍是骨架屏:告诉用户,请他提供截图或换一个公开页面;不要绕过验证
 - 页面是无限滚动的信息流:只采首屏到第一次加载更多之前的区块
-- 原站字体是商业字体(Söhne、GT America、Inter Display 付费版等):按映射表替换,README 里写明
+- 原站字体是商业字体(Söhne、GT America、Inter Display 付费版等):按映射表和 `taste.md` 第 1 节替换,README 里写明
 - 3D 分支走不通(探针读不到参数又没有截图可依、三轮审核仍不到 85 分且用户不想继续):3D 部分退回「同色系渐变 + 轻微动画」占位,README 写明原因
 - 原站依赖背景视频:当成一个 `kind: video` 的素材槽位,按 `references/assets.md` 问用户(Pexels 视频 `pexels.mjs --video` / 用户自己的视频 / 渐变 + 轻微动画占位)
 - 用户给的是截图而不是网址:跳过第 1 步的 extract.js,只凭截图做第 2 步,颜色和字号写「约」,README 里注明「来自截图,数值为估计」
