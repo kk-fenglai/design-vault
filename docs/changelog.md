@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 上传发布 Hushwell（diabrowser.com 功能介绍区）
+
+- 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `587d72865887`；上传前按品牌名查重，没有重复
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 104 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
 ## 2026-11-13 · 删除 Cogwright Labs 作品卡片轮播（labs.chaingpt.org 功能区）
 
 - 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/labs.chaingpt.org-grid-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。这个站的两个功能区（FAQ、卡片轮播）现在都删了，只剩整站模板 `labs.chaingpt.org-20261107`
