@@ -3,10 +3,10 @@
   "titleZh": "Tondo · 品红几何字标设计工作室与创意集体官网",
   "scope": "site",
   "category": "作品集",
-  "tags": ["Full-bleed magenta hero", "Geometric wordmark", "Curtain scroll", "Floating pill nav", "Colour-block cards", "Bilingual EN/ZH"],
-  "tagsZh": ["满版品红首屏", "几何拼字标", "幕布式滚动", "底部浮动胶囊导航", "色块卡片", "中英双语"],
-  "description": "Design studio and creative collective site: a sticky magenta hero with a block-built wordmark, a cream content curtain with two-tone headings, a founder portrait, a 15-member grid of colour geometric icons, colour-block work cards, a dark quote carousel, a typing CTA with cycling background colours and a fixed footer revealed underneath.",
-  "descriptionZh": "设计工作室与创意集体官网：钉住的品红首屏配几何拼成的字标，米白内容层像幕布一样盖上来，双色大标题、创始人肖像、15 位成员的彩色几何图标网格、色块作品卡、深色引言轮播、背景色循环的打字机行动区，以及滚到底才露出的固定页脚。",
+  "tags": ["Full-bleed magenta hero", "Geometric wordmark", "Curtain scroll", "Floating pill nav", "Duotone portraits", "Bilingual EN/ZH"],
+  "tagsZh": ["满版品红首屏", "几何拼字标", "幕布式滚动", "底部浮动胶囊导航", "双色调头像", "中英双语"],
+  "description": "Design studio and creative collective site: a sticky magenta hero with a block-built wordmark over a full-width studio photo, a cream content curtain with two-tone headings, a founder portrait, a 15-member grid of duotone portraits that turn full colour on hover, photo work cards with a colour tint on hover, a dark quote carousel, a typing CTA with cycling background colours and a fixed footer revealed underneath.",
+  "descriptionZh": "设计工作室与创意集体官网：钉住的品红首屏配几何拼成的字标和满宽工作室实拍，米白内容层像幕布一样盖上来，双色大标题、创始人肖像、15 位成员的双色调头像网格（悬停变彩色）、悬停叠色的实拍作品卡、深色引言轮播、背景色循环的打字机行动区，以及滚到底才露出的固定页脚。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

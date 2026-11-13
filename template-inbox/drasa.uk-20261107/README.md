@@ -99,3 +99,8 @@
 - App.tsx:用 react / motion / lucide-react 的类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(品红首屏 + 字标 + 标语 + 底部胶囊导航)。首屏只有字标、没有照片,忠于原站设计
 - 临时文件清理:没有用 cleanup-temp.py(scratchpad 根目录还有别的进程在用),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览截图、生成脚本、临时脚本副本);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 2026-11-13:换完首屏、创始人、作品图和成员头像后用户验收通过,要求发布;简介和标签同步改成实拍 / 双色调头像的说法。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `0f4e4e2dfbf8`
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致;线上共 89 个条目
