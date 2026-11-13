@@ -8,5 +8,5 @@
   "description": "Privacy features block on warm off-white: a dotted 1px panel with small tiles on its top and bottom edge, a two-line serif headline split by an endless right-to-left marquee of mono settings chips (yellow status dot, On / Off tag, click to flip), two centered grey paragraphs and a flat pill link. EN / 中文 switch included.",
   "descriptionZh": "米白底上的隐私功能介绍区：1px 虚线面板，上下边正中各有一个小把手；两行衬线大标题之间穿过一条从右向左无限滚动的设置开关走马灯（黄色状态圆点、等宽字设置名、开 / 关标签，点击可切换），下面是两段居中的灰色正文和一颗扁平胶囊链接。带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

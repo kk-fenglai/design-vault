@@ -66,3 +66,8 @@
 - App.tsx:本机 design-vault 没装 node_modules,tsc 只报「找不到 react / motion / lucide」类错误;用 esbuild 转译通过语法检查
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp(30KB),整块在首屏内,下方约 1/4 是页面米白底
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 site-capture 本站目录,交接前整目录删除(按 brief 不用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后同意发布,模板文件没有改动(不依赖外部图片,只用 Google Fonts)。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `587d72865887`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览和封面的 SHA-256 与本地一致;线上共 104 个条目
