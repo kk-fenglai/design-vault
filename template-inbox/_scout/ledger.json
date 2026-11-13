@@ -2649,7 +2649,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [
       "原站实测底色 #347e3d、桌面侧边距 40px(初筛描述有偏差,按实测做);问题/答案字号 extract.js 读不到,1440/1920/2560 手工量过一致",
       "仓库没有 node_modules,App.tsx 只做了部分类型检查"
@@ -2661,7 +2661,8 @@
       "jQuery slideDown → CSS grid-rows 0fr→1fr",
       "题材改为虚构社区花园 Furrow Commons,文案全部重写"
     ],
-    "notes": "按序号 100,i18n 全过;仓库首个 FAQ"
+    "notes": "按序号 100,i18n 全过;仓库首个 FAQ",
+    "deleted": "2026-11-13 用户看过后要求删除"
   },
   {
     "date": "2026-11-08",
