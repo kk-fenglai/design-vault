@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 上传发布 Brimwater（capetowndamlevels.co.za 数据展示区）
+
+- 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `2ca8b52408c5`；上传前按品牌名查重，没有重复
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 108 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
 ## 2026-11-13 · 上传发布 Peony & Plume 工作室宣言（houseofhoney.com 功能介绍区）
 
 - 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `24aa9c1b8cb9`；上传前按品牌名查重，线上没有 Peony & Plume 的条目
