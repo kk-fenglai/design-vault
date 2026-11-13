@@ -19,13 +19,13 @@ import { motion, useReducedMotion } from "motion/react";
 type Lang = "en" | "zh";
 type T = (s: string) => string;
 
-const PHOTO = "https://picsum.photos/id/14/1900/1330"; // Paul Jarvis on Unsplash, via Lorem Picsum
+const PHOTO = "https://images.unsplash.com/photo-1696599282496-2504004b3638?w=1900&h=1330&q=80&auto=format&fit=crop"; // Jean Vella on Unsplash
 
 const ZH: Record<string, string> = {
   Language: "语言",
   "Verse in motion": "写在胶片上的诗",
   "Watch our films": "观看我们的影片",
-  "Grey sea and dark rocks under a pale sky": "灰白天空下，深色礁石与平静的海",
+  "Dark rocks in a still, misty sea at dusk": "暮色里，平静如雾的海面与深色礁石",
 };
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });
@@ -94,7 +94,7 @@ function Hero() {
         <div className="relative h-[550px] w-full overflow-hidden bg-photo md:absolute md:inset-y-0 md:left-[28.75%] md:right-[75px] md:h-auto md:w-auto min-[1920px]:right-[100px]">
           <motion.img
             src={PHOTO}
-            alt={t("Grey sea and dark rocks under a pale sky")}
+            alt={t("Dark rocks in a still, misty sea at dusk")}
             initial={reduce ? false : { opacity: 0, scale: 1.1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ opacity: { duration: 0.75, ease: "easeOut" }, scale: { duration: 3.5, ease: [0.075, 0.82, 0.165, 1] } }}

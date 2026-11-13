@@ -24,5 +24,5 @@
   "description": "Cream two-column FAQ for a natural wine subscription: a mono uppercase eyebrow and a two-line green serif headline, four questions split by 1px green hairlines with outlined circle toggles that turn + into × as the answer slides open, an outlined ellipse button, and a full-height rounded grape photo on the right that fades in on load; the photo hides on mobile, with an EN / 中文 switch.",
   "descriptionZh": "自然酒订阅品牌的米白底两栏 FAQ：等宽大写眉题配两行深绿衬线大标题，四个问题之间用 1px 绿色细线分隔，右侧描边圆钮点开后由 + 转成 ×、答案向下展开，下方一颗描边椭圆按钮；右边是一张满高圆角葡萄照片，加载后淡入，手机端隐藏照片，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

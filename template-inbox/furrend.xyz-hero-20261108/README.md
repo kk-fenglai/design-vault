@@ -24,7 +24,7 @@
 | 正文 Inter | Inter 400 / 600 / 700(同款,Google Fonts) |
 | 中文 | 标题 ZCOOL KuaiLe(按「儿童、玩趣、圆润」一行选,与圆润粗体的英文展示字气质接近),正文 Noto Sans SC;中文标题行高 1.3 |
 | 云雾背景是一张云朵贴图 + 3 组漂浮动画 | CSS:三处白色径向光晕 + 内联 SVG feTurbulence 分形噪声(白色、按亮度出透明度),60s 缓慢漂移;减少动态效果时停止 |
-| 原站照片(两只猫) | Lorem Picsum 静态照片(裹着毯子的巴哥犬,室内床上) |
+| 原站照片(两只猫) | Unsplash 照片:两只开心的小狗坐在黄花前,对应文案里的 Biscuit 和 Juno(2026-11-13 换图:原来的 Lorem Picsum 巴哥犬照片在用户这边加载不出来) |
 | 原站入场:一段 3s 的 reveal 动画 | 照片 1.2s 淡入 + 轻微缩放;文字 0.6s 上移 24px,间隔 0.08s 依次出现 |
 | 文案 | 全部自写(Biscuit 和 Juno,里斯本面包店的两只店狗;日期 2026-10-28) |
 | brief 写的右栏「约 #e8400a」 | 按实测用 #d63f00 |
@@ -33,9 +33,9 @@
 
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
-| 左半照片 | `https://picsum.photos/id/1062/1152/1536`(Lorem Picsum) | Matthew Wiebe on Unsplash(Unsplash License) |
+| 左半照片 | `https://images.unsplash.com/photo-1782022491533-267c13b410bf?w=1152&h=1536&fit=crop&q=75&auto=format` | Unsplash(https://unsplash.com/photos/gWNnnzho1ds),Unsplash License |
 
-照片已在 900px 宽看过:巴哥犬裹着毯子坐在床上,没有可读文字、品牌标志。
+照片按实际大小看过:一只柯基和一只小白狗坐在石砖路上,背后是黄色的花,没有可读文字、品牌标志。
 
 ## 检查清单
 
@@ -59,6 +59,16 @@
 - 动效:原站滚动揭示 0 组 / 预览 0 组;入场有;按钮悬停实测 translateY(-2px) + 阴影 rgba(0,0,0,.2) 0 6px 20px
 - i18n-check(编译版):1440 / 390 × en / zh 全部通过;中文首屏和手机端看过,标题「Biscuit 和 Juno」一行,导语两行在逗号后断开,无难看断行;切中文再切回英文文字和 `<html lang>` 都还原
 - 手机 390:照片在上、深橙栏在下,按钮不折行,开关在右上角不压标题,无横向滚动
-- 外部请求(编译版):fonts.googleapis.com、fonts.gstatic.com、picsum.photos / fastly.picsum.photos;没有 cdn.tailwindcss.com,没有对方域名
+- 外部请求(编译版):fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 前是 picsum.photos);没有 cdn.tailwindcss.com,没有对方域名
 - 禁用词计数:0;域名命中:仅本文件来源行
 - 临时文件:做完删除整个 scratchpad 下 `site-capture/` 下本站的采集目录(按调用方要求不用 cleanup-temp.py)
+
+## 2026-11-13 换照片
+
+- 用户看预览时左半边没有图(原图走 picsum.photos,在用户的网络下加载超时),要求配一张图。换成 images.unsplash.com 上的两只小狗坐在黄花前的照片,和文案里的 Biscuit、Juno 对上,暖色也和橙底搭
+- preview.html、App.tsx、prompt.md(图片地址、alt 和中文字典)、design-map.json、台账同步改,封面重新生成;版式和动效没动,compare.js 没重跑
+
+## 上传记录
+
+- 2026-11-13:换完照片后用户看过预览,要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `fa526a4921ca`;上传前查重无同名条目
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 17798 字节、封面 67598 字节,与本地一致;`GET /api/items` 里 status=published,提示词和源码都有;线上共 101 个条目

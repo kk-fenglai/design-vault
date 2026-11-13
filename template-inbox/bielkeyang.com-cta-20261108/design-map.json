@@ -5,10 +5,10 @@
     "colors": { "page": "#0e1527", "text": "#fffefb", "button": "#f5e3a3", "buttonText": "#000000", "buttonHoverBg": "#fffefb", "buttonHoverText": "#1f2117", "pill": "#18306d", "pillHover": "#000000", "imageTints": ["rgba(8,135,194,0.067)", "rgba(53,127,195,0.067)", "rgba(5,101,204,0.067)"] },
     "fonts": {
       "en": [
-        { "original": "Deckard(商业字体,几何感 grotesk,用于邀请语、人名、地址)", "replacement": "Figtree 400" },
+        { "original": "Deckard(商业字体,几何感 grotesk,用于邀请语、人名、地址)", "replacement": "Instrument Serif 400(含斜体;用户 2026-11-13 要求的艺术感字体,有意偏离原站无衬线)" },
         { "original": "ABC Rom Mono(商业等宽字体,用于所有小号大写字)", "replacement": "IBM Plex Mono 400" }
       ],
-      "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线工作室站 → 表中「中性无衬线」一行" }
+      "zh": { "heading": "Noto Serif SC 400", "body": "Noto Sans SC 400", "reason": "标题换成衬线展示字后,中文标题配宋体;小字保持无衬线" }
     },
     "type": {
       "headline": { "desktop": "32px/1.3 400(1440;随视口放大到 1920 时 42.67px)", "mobile": "24px/1.3 -0.02em" },
@@ -38,8 +38,8 @@
     { "role": "cta", "tag": "section", "layout": "上:两行邀请语 + 黄色胶囊按钮;下:左 2/3 三张等宽肖像卡(flex),右 1/4 侧栏(上:来访地址 + 3 个外链;下:8 个话题胶囊),侧栏上下两端对齐", "height": { "desktop": 695, "mobile": 1213 }, "mobile": "肖像两列换行,侧栏移到下方,外链一行", "elements": { "h2": 3, "images": 3, "cards": 3, "links": 20, "buttons": 1 } }
   ],
   "assets": [
-    { "slot": "portrait-1", "url": "https://picsum.photos/id/1005/600/750", "author": "Matthew Wiebe", "unsplash": "https://unsplash.com/photos/tBtuxtLvAZs" },
-    { "slot": "portrait-2", "url": "https://picsum.photos/id/1027/600/750", "author": "Roksolana Zasiadko", "unsplash": "https://unsplash.com/photos/LyeduBb2Auk" },
-    { "slot": "portrait-3", "url": "https://picsum.photos/id/64/600/750", "author": "Alexander Shustov", "unsplash": "https://unsplash.com/photos/AHBiSKaENwc" }
+    { "slot": "portrait-1", "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" },
+    { "slot": "portrait-2", "url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" },
+    { "slot": "portrait-3", "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", "credit": "Unsplash" }
   ]
 }

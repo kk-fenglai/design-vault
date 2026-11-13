@@ -1,9 +1,9 @@
 /* index.css
-Google Fonts: https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,500&family=Inter:wght@300;600&family=IBM+Plex+Mono:wght@300&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300&display=swap
+Google Fonts: https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;600&family=IBM+Plex+Mono:wght@300&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300&display=swap
 
 @import "tailwindcss";
 @theme inline {
-  --font-display: "Newsreader", "Noto Serif SC", ui-serif, Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif SC", ui-serif, Georgia, serif;
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-ink: #0f0a07;
@@ -13,6 +13,8 @@ html { background-color: #0f0a07; color: #fafafa; -webkit-font-smoothing: antial
 html, body { overflow-x: clip; margin: 0; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .sg-title { line-height: 1.3; font-weight: 300; }
+.sg-title span:last-child { font-style: italic; }
+html[lang="zh-CN"] .sg-title span:last-child { font-style: normal; }
 html[lang="zh-CN"] p, html[lang="zh-CN"] span { text-wrap: pretty; }
 
 .sg-eyebrow { font-family: var(--font-mono); font-size: 14px; font-weight: 300; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -127,7 +129,7 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
     return () => controls.stop();
   }, [inView, reduce, value]);
   return (
-    <p ref={ref} className="sg-num m-0 font-display text-[clamp(3rem,4vw,4.25rem)] font-extralight leading-none tracking-[-0.035em]">
+    <p ref={ref} className="sg-num m-0 font-display text-[clamp(3.25rem,4.6vw,4.75rem)] font-light leading-none tracking-[-0.02em]">
       {Math.round(shown) + suffix}
     </p>
   );
@@ -160,7 +162,7 @@ function Stats() {
     <section className="relative mx-auto max-w-[1920px] bg-ink px-6 py-16 text-bone lg:px-12 lg:py-24">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24">
         <div>
-          <h2 className="sg-title mb-8 font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-extralight leading-[1.05] tracking-[-0.035em]">
+          <h2 className="sg-title mb-8 font-display text-[clamp(2.5rem,5.4vw,5.25rem)] font-light leading-[1] tracking-[-0.02em]">
             <span className="block">{t("When data is trusted,")}</span>
             <span className="block">{t("usage compounds")}</span>
           </h2>

@@ -217,30 +217,39 @@ const ZH: Record<string, string> = {
   "Burlwood home": "Burlwood 首页",
   "Shop categories": "商品分类",
   "Language": "语言",
-  "Parcels tied with string next to old photographs": "用麻绳捆好的包裹和几张老照片",
-  "Wooden trophy engraved with a race route": "刻有比赛路线的木质奖杯",
-  "A hiker looking over a misty mountain valley": "徒步者俯瞰雾气弥漫的山谷",
-  "Wooden board and tools laid out on a dark table": "深色桌面上摆着木板和工具",
-  "A father carrying his child along a beach": "父亲抱着孩子走在海滩上",
+  "A hiker crossing a ridge in front of an orange sunrise": "橙色晨光里，一位徒步者走过山脊",
+  "A road winding through green forest, seen from above": "俯瞰穿过绿色森林的蜿蜒公路",
+  "A runner on a palm-lined waterfront promenade": "棕榈树下的海滨步道上有人在跑步",
+  "A hiker on a grassy ridge at golden hour": "金色阳光下走在草坡山脊上的徒步者",
+  "Runners on a riverside path below a stone bridge": "石桥下的河岸小路上有人在跑步",
+  "Marathon runners filling a tree-lined avenue": "马拉松跑者跑满林荫大道",
+  "Two trail runners climbing out of a red canyon": "两位越野跑者从红色峡谷里跑上来",
+  "A runner beside the water under a wide sky": "开阔天空下沿着水边跑步的人",
+  "A footpath crossing red volcanic slopes below a peak": "山峰下穿过红色火山坡的小路",
+  "A lit archway in an old-town alley at night": "夜晚老城小巷里亮着灯的拱门",
+  "Runners in motion on a city street": "城市街道上奔跑的人群",
+  "A hiker on a ridge path above a mountain lake": "走在山脊小路上的徒步者，脚下是高山湖",
+  "A clay jug and a woven fan on a wooden shelf": "木搁板上的陶罐和编织扇",
+  "A kraft gift box tied with string and a green sprig": "系着棉绳、别着绿枝的牛皮纸礼盒",
   "5 stars": "5 星",
   "Previous review": "上一条评价",
   "Next review": "下一条评价",
-  "Hiking boots on a rocky summit": "岩石山顶上的登山靴",
-  "Paddling a canoe on a turquoise lake": "在碧绿湖面上划独木舟",
-  "Sitting above a sea of clouds": "坐在云海之上",
-  "Jumping at sunset on a hilltop": "日落时在山顶跃起",
-  "Walking across a sunny park": "走过阳光下的公园",
-  "Old wooden floorboards": "老旧的木地板",
-  "Holding wild flowers in a field": "在田野里手捧野花",
-  "Arms raised at the foot of a waterfall": "在瀑布脚下张开双臂",
-  "Standing by a mountain river": "站在山间河边",
-  "Resting in tall grass with a dog": "和狗一起在高草丛里歇脚",
-  "Granite cliffs above a forest river": "林间河流上方的花岗岩峭壁",
-  "Looking down a deep blue fjord": "俯瞰深蓝色的峡湾",
-  "Golden light over a meadow": "草地上的金色阳光",
+  "A trail runner below snowy peaks": "雪山下的越野跑者",
+  "A cyclist on a wet mountain road": "雨后山路上的骑行者",
+  "Two hikers looking over a misty valley": "两位徒步者望着雾气弥漫的山谷",
+  "Hikers on a summit against the sun": "逆光站在山顶的徒步者",
+  "A runner crossing pale desert hills": "跑过浅色荒漠山丘的人",
+  "A cyclist on a mountain road at sunrise": "日出时山路上的骑行者",
+  "Two climbers on a rocky ridge": "岩石山脊上的两位攀登者",
+  "A runner in a flowering alpine meadow": "开满花的高山草甸上的跑者",
+  "A cyclist on a gravel road through pine forest": "松林碎石路上的骑行者",
+  "A hiker on a rock above green valleys": "站在岩石上俯瞰绿色山谷的徒步者",
+  "A runner on a grassy ridge above the haze": "薄雾之上草坡山脊的跑者",
+  "Two cyclists leaning into a sunlit bend": "阳光下压弯过弯的两位骑行者",
+  "A trail runner on a path facing a snowy mountain": "面朝雪山跑在小路上的越野跑者",
   "Previous photo": "上一张照片",
   "Next photo": "下一张照片",
-  "Old hand tools laid out on a wooden workbench": "木工台上摆开的老式手工具",
+  "Woodworking tools on a workbench by a sunlit window": "窗边阳光下摆着木工工具的工作台",
   "Photo channel": "图片频道",
   "Video channel": "视频频道",
   "Community": "社区",
@@ -292,7 +301,6 @@ const GRID = "mx-auto grid max-w-[1680px] grid-cols-24 gap-x-[15px]";
 const PAD = "px-[15px] md:px-[45px]";
 
 /* ---------- self-drawn illustrations ---------- */
-const svgUri = (svg: string) => "data:image/svg+xml," + encodeURIComponent(svg);
 const starburst = (cx: number, cy: number, r1: number, r2: number, n: number) =>
   Array.from({ length: n * 2 }, (_, i) => {
     const r = i % 2 === 0 ? r1 : r2;
@@ -300,35 +308,13 @@ const starburst = (cx: number, cy: number, r1: number, r2: number, n: number) =>
     return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
   }).join(" ");
 
-type Base = "orange" | "ink" | "white" | "pink";
-const BASES: Record<Base, [string, string]> = { orange: ["#ff6500", "#d95600"], ink: ["#201100", "#120900"], white: ["#f7f7f7", "#e2e2e2"], pink: ["#f4a7d8", "#e48cc4"] };
-const trophy = (route: [number, number][], base: Base) => {
-  const [b, s] = BASES[base];
-  const pts = route.map(([x, y]) => `${50 + x},${70 + y}`).join(" ");
-  return svgUri(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260">` +
-      `<ellipse cx="120" cy="240" rx="92" ry="11" fill="#ededed"/>` +
-      `<polygon points="40,70 120,98 120,230 40,204" fill="#ecd2ae"/>` +
-      `<polygon points="120,98 200,70 200,204 120,230" fill="#dfbd92"/>` +
-      `<polygon points="40,70 120,42 200,70 120,98" fill="#f4e2c6"/>` +
-      `<polygon points="40,184 120,212 120,230 40,204" fill="${b}"/>` +
-      `<polygon points="120,212 200,184 200,204 120,230" fill="${s}"/>` +
-      `<g transform="matrix(1 0.35 0 1 0 0)">` +
-      `<polyline points="${pts}" fill="none" stroke="#7a4a1e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
-      `<rect x="52" y="146" width="22" height="3" rx="1.5" fill="#b98a5a"/><rect x="80" y="146" width="22" height="3" rx="1.5" fill="#b98a5a"/>` +
-      `<rect x="52" y="154" width="16" height="3" rx="1.5" fill="#b98a5a"/><rect x="80" y="154" width="16" height="3" rx="1.5" fill="#b98a5a"/></g>` +
-      `<g transform="matrix(1 -0.35 0 1 0 0)">` +
-      `<rect x="134" y="196" width="52" height="3" rx="1.5" fill="#a87a4c"/><rect x="138" y="204" width="44" height="3" rx="1.5" fill="#a87a4c"/>` +
-      `<rect x="142" y="212" width="36" height="3" rx="1.5" fill="#a87a4c"/><rect x="148" y="246" width="24" height="4" rx="2" fill="#a87a4c"/></g>` +
-      `<path d="M150 104 L190 90 M150 132 L192 117 M148 160 L186 147" stroke="#d2ad80" stroke-width="1.5" fill="none"/></svg>`,
-  );
-};
-
-const STEP_SVGS = [
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect x="30" y="30" width="140" height="160" rx="10" fill="#2e1a05"/><polyline points="52,160 70,120 92,132 104,90 130,100 148,60" fill="none" stroke="#ff6500" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="160" r="7" fill="#ffe7d2"/><circle cx="148" cy="60" r="7" fill="#ff6500"/><rect x="52" y="44" width="56" height="6" rx="3" fill="#ffe7d2" opacity=".5"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><rect x="30" y="30" width="140" height="160" rx="10" fill="#2e1a05"/><rect x="50" y="64" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="118" cy="67" r="9" fill="#ff6500"/><rect x="50" y="108" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="74" cy="111" r="9" fill="#ff6500"/><rect x="50" y="152" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="136" cy="155" r="9" fill="#ff6500"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><polygon points="40,70 100,48 160,70 100,92" fill="#f4e2c6"/><polygon points="40,70 100,92 100,190 40,168" fill="#ecd2ae"/><polygon points="100,92 160,70 160,168 100,190" fill="#dfbd92"/><g transform="matrix(1 -0.367 0 1 0 0)"><rect x="110" y="150" width="40" height="5" rx="2.5" fill="#7a4a1e"/><rect x="114" y="161" width="32" height="5" rx="2.5" fill="#7a4a1e"/><rect x="118" y="172" width="24" height="5" rx="2.5" fill="#7a4a1e"/></g><path d="M150 40 l14 -14 M164 40 l6 -6" stroke="#ff6500" stroke-width="4" stroke-linecap="round"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><polygon points="50,60 100,42 150,60 100,78" fill="#f4e2c6"/><polygon points="50,60 100,78 100,160 50,142" fill="#ecd2ae"/><polygon points="100,78 150,60 150,142 100,160" fill="#dfbd92"/><polygon points="50,128 100,146 100,160 50,142" fill="#ff6500"/><polygon points="100,146 150,128 150,142 100,160" fill="#d95600"/><circle cx="58" cy="190" r="10" fill="#ff6500"/><circle cx="86" cy="190" r="10" fill="#201100" stroke="#ffe7d2" stroke-width="2"/><circle cx="114" cy="190" r="10" fill="#f7f7f7"/><circle cx="142" cy="190" r="10" fill="#f4a7d8"/></svg>`,
+/* ---------- photos (Unsplash, cropped to each slot's ratio) ---------- */
+const U = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=80&auto=format&fit=crop`;
+const STEP_IMGS = [
+  U("1628918098760-471c0fad230c", 500, 550),
+  U("1692261080237-f09795811d7c", 500, 550),
+  U("1659930087003-2d64e33181f7", 500, 550),
+  U("1554757388-29a2a86ef02f", 500, 550) + "&crop=focalpoint&fp-x=0.4&fp-y=0.5",
 ];
 
 /* An image that fades in (opacity 0 → 1, 0.1s) once it is in view */
@@ -452,7 +438,7 @@ function Hero() {
             </div>
           </div>
           <div className="relative h-[380px] overflow-hidden rounded-t-[10px] md:h-[max(650px,calc(100vh-250px))]">
-            <FadeImg src="https://picsum.photos/id/998/1600/800" alt={t("Parcels tied with string next to old photographs")} className="absolute inset-0 size-full object-cover" />
+            <FadeImg src={U("1682686578615-39549501dd08", 1600, 800) + "&crop=bottom"} alt={t("A hiker crossing a ridge in front of an orange sunrise")} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-ink/30" />
             <svg viewBox="0 0 130 120" className="absolute bottom-[110px] left-[24px] w-[110px] -rotate-[8deg] md:bottom-auto md:left-[64%] md:top-[130px] md:w-[96px]" aria-hidden="true">
               <polygon points={starburst(72, 66, 50, 41, 18)} fill="#ff6500" />
@@ -536,17 +522,17 @@ function GiftGuide() {
 }
 
 /* ---------- Products ---------- */
-const PRODUCTS: { title: string; chips: string[]; meta: string; base: Base; route: [number, number][] }[] = [
-  { title: "Custom trophy with your own GPX route", chips: ["Run", "Trail", "Ride", "Hike", "Any route"], meta: "Any sport · Upload your file", base: "orange", route: [[4,40],[12,28],[20,34],[30,14],[40,22],[48,8],[56,18],[52,40],[36,50],[18,52],[4,40]] },
-  { title: "Harbour City Marathon & Half finisher", chips: ["Road race", "Official 2026"], meta: "Harbourside · Marathon / Half", base: "ink", route: [[2,50],[10,44],[14,30],[24,26],[30,12],[42,10],[50,20],[58,16]] },
-  { title: "Ridgeback Ultra Trail finisher", chips: ["Trail", "Ultra", "4 distances", "Official 2026"], meta: "Highlands · 92 km / 56 km / 31 km / 18 km", base: "white", route: [[4,10],[16,6],[22,18],[14,30],[26,38],[40,30],[52,40],[56,54]] },
-  { title: "River Loop Run finisher", chips: ["Road race", "Official 2026"], meta: "Riverside · 10K / Half", base: "pink", route: [[6,30],[18,18],[32,22],[44,10],[56,24],[46,40],[30,48],[14,44],[6,30]] },
-  { title: "Northgate Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Northgate · Marathon", base: "orange", route: [[2,40],[12,46],[24,36],[32,40],[40,26],[50,30],[58,12]] },
-  { title: "Canyon Rim Ultra finisher", chips: ["Trail", "Official 2026"], meta: "Red Canyon · 100 km / 80 km / 50 km", base: "ink", route: [[4,54],[8,38],[20,30],[18,16],[30,6],[44,14],[52,4]] },
-  { title: "Lakeshore Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Lakeshore · Marathon", base: "white", route: [[10,10],[30,8],[52,14],[56,32],[44,48],[22,52],[8,40],[10,10]] },
-  { title: "Volcano Island Ultra finisher", chips: ["Trail", "Official 2026"], meta: "Island loop · 165 km / 110 km", base: "pink", route: [[30,4],[46,12],[56,30],[48,48],[30,56],[12,48],[4,30],[14,12],[30,4]] },
-  { title: "Old Town Night Run finisher", chips: ["Road race", "Official 2026"], meta: "Old Town · Marathon / Half", base: "orange", route: [[4,24],[14,14],[26,20],[34,8],[46,16],[40,30],[52,40],[36,50],[20,42],[8,48]] },
-  { title: "Capital Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Capital · Marathon", base: "ink", route: [[6,46],[14,34],[28,40],[34,24],[48,28],[54,12],[40,6]] },
+const PRODUCTS: { title: string; chips: string[]; meta: string; img: string; alt: string }[] = [
+  { title: "Custom trophy with your own GPX route", chips: ["Run", "Trail", "Ride", "Hike", "Any route"], meta: "Any sport · Upload your file", img: "1670876639828-7658ec6257ab", alt: "A road winding through green forest, seen from above" },
+  { title: "Harbour City Marathon & Half finisher", chips: ["Road race", "Official 2026"], meta: "Harbourside · Marathon / Half", img: "1721448288613-7ae076ab03d7", alt: "A runner on a palm-lined waterfront promenade" },
+  { title: "Ridgeback Ultra Trail finisher", chips: ["Trail", "Ultra", "4 distances", "Official 2026"], meta: "Highlands · 92 km / 56 km / 31 km / 18 km", img: "1465188162913-8fb5709d6d57", alt: "A hiker on a grassy ridge at golden hour" },
+  { title: "River Loop Run finisher", chips: ["Road race", "Official 2026"], meta: "Riverside · 10K / Half", img: "1724839257410-2bcb69f0c54f", alt: "Runners on a riverside path below a stone bridge" },
+  { title: "Northgate Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Northgate · Marathon", img: "1452626038306-9aae5e071dd3", alt: "Marathon runners filling a tree-lined avenue" },
+  { title: "Canyon Rim Ultra finisher", chips: ["Trail", "Official 2026"], meta: "Red Canyon · 100 km / 80 km / 50 km", img: "1511389571644-a2550b195566", alt: "Two trail runners climbing out of a red canyon" },
+  { title: "Lakeshore Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Lakeshore · Marathon", img: "1639137063075-8cb2411a98d1", alt: "A runner beside the water under a wide sky" },
+  { title: "Volcano Island Ultra finisher", chips: ["Trail", "Official 2026"], meta: "Island loop · 165 km / 110 km", img: "1673219498597-45ae8b13cc9a", alt: "A footpath crossing red volcanic slopes below a peak" },
+  { title: "Old Town Night Run finisher", chips: ["Road race", "Official 2026"], meta: "Old Town · Marathon / Half", img: "1617703007251-41a597e1a711", alt: "A lit archway in an old-town alley at night" },
+  { title: "Capital Marathon finisher", chips: ["Road race", "Official 2026"], meta: "Capital · Marathon", img: "1759674915081-b38844dbb613", alt: "Runners in motion on a city street" },
 ];
 function Products() {
   const t = useT();
@@ -561,8 +547,8 @@ function Products() {
         <div className="col-span-24 h-[40px]" />
         {PRODUCTS.map((p) => (
           <article key={p.title} className="group col-span-24 mt-[20px] text-center md:col-span-6">
-            <div className="relative flex aspect-[0.93] items-center justify-center rounded-[10px] bg-white">
-              <FadeImg src={trophy(p.route, p.base)} alt={t("Wooden trophy engraved with a race route")} className="w-[70%]" />
+            <div className="relative flex aspect-[0.93] items-center justify-center overflow-hidden rounded-[10px] bg-white">
+              <FadeImg src={U(p.img, 700, 752)} alt={t(p.alt)} className="absolute inset-0 size-full object-cover" />
               <a href="#" className={`${BTN_WHITE} invisible absolute bottom-[20px] group-hover:visible`}>{t("Personalise")}</a>
             </div>
             <div className="mt-[15px] flex flex-wrap justify-center gap-[5px]">
@@ -599,7 +585,7 @@ function Steps() {
         {STEPS.map((s, k) => (
           <div key={s} className="col-span-24 mt-[60px] flex flex-col items-center text-center md:col-span-6">
             <span className="text-[13px] font-bold">0{k + 1}</span>
-            <FadeImg src={svgUri(STEP_SVGS[k])} alt="" className="mt-[20px] aspect-[0.91] w-[245px]" />
+            <FadeImg src={STEP_IMGS[k]} alt="" className="mt-[20px] aspect-[0.91] w-[245px] rounded-[10px] object-cover" />
             <h3 className="mt-[20px] max-w-[240px] text-[18px] font-bold leading-[22px]">{t(s)}</h3>
           </div>
         ))}
@@ -629,9 +615,9 @@ function ReadyCta() {
 
 /* ---------- Why order ---------- */
 const WHY = [
-  { id: 177, title: "Remember a big effort", alt: "A hiker looking over a misty mountain valley" },
-  { id: 490, title: "Make a piece for the shelf", alt: "Wooden board and tools laid out on a dark table" },
-  { id: 1001, title: "Give a gift that sticks", alt: "A father carrying his child along a beach" },
+  { id: "1533240332313-0db49b459ad6", title: "Remember a big effort", alt: "A hiker on a ridge path above a mountain lake" },
+  { id: "1612152661182-8d6c5e568c94", title: "Make a piece for the shelf", alt: "A clay jug and a woven fan on a wooden shelf" },
+  { id: "1764764138818-0b22ab4d4023", title: "Give a gift that sticks", alt: "A kraft gift box tied with string and a green sprig" },
 ];
 function WhyOrder() {
   const t = useT();
@@ -645,7 +631,7 @@ function WhyOrder() {
         </div>
         {WHY.map((w, k) => (
           <div key={w.id} className={`relative col-span-24 mt-[60px] aspect-[0.86] overflow-hidden rounded-[10px] md:col-span-7 ${k === 0 ? "md:col-start-2" : ""}`}>
-            <FadeImg src={`https://picsum.photos/id/${w.id}/800/930`} alt={t(w.alt)} className="absolute inset-0 size-full object-cover" />
+            <FadeImg src={U(w.id, 800, 930)} alt={t(w.alt)} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink/25 px-[30px] text-center text-white">
               <p className="text-[13px] font-bold">0{k + 1}</p>
               <p className="mt-[4px] font-display text-[24px] font-extrabold leading-[29px] tracking-[-0.02em] h-display">{t(w.title)}</p>
@@ -750,19 +736,27 @@ function Reviews() {
   );
 }
 
-const PHOTOS: [number, string][] = [
-  [455, "Hiking boots on a rocky summit"], [1011, "Paddling a canoe on a turquoise lake"], [685, "Sitting above a sea of clouds"],
-  [770, "Jumping at sunset on a hilltop"], [858, "Walking across a sunny park"], [307, "Old wooden floorboards"],
-  [64, "Holding wild flowers in a field"], [1035, "Arms raised at the foot of a waterfall"], [1044, "Standing by a mountain river"],
-  [1012, "Resting in tall grass with a dog"], [1043, "Granite cliffs above a forest river"], [1015, "Looking down a deep blue fjord"],
-  [65, "Golden light over a meadow"],
+const PHOTOS: [string, string][] = [
+  ["1498581444814-7e44d2fbe0e2", "A trail runner below snowy peaks"],
+  ["1687860910109-fb6c7a6c8a6b", "A cyclist on a wet mountain road"],
+  ["1573072738379-7c640e17ac4e", "Two hikers looking over a misty valley"],
+  ["1578592391689-0e3d1a1b52b9", "Hikers on a summit against the sun"],
+  ["1665502089396-0f5b9864bf1d", "A runner crossing pale desert hills"],
+  ["1710170600984-54bedde3bd04", "A cyclist on a mountain road at sunrise"],
+  ["1605548109944-9040d0972bf5", "Two climbers on a rocky ridge"],
+  ["1560354892-75d8f5d0b5e9", "A runner in a flowering alpine meadow"],
+  ["1632050592122-6b730e1ac63f", "A cyclist on a gravel road through pine forest"],
+  ["1519904981063-b0cf448d479e", "A hiker on a rock above green valleys"],
+  ["1530143311094-34d807799e8f", "A runner on a grassy ridge above the haze"],
+  ["1615845522846-02f89af04c2e", "Two cyclists leaning into a sunlit bend"],
+  ["1504025468847-0e438279542c", "A trail runner on a path facing a snowy mountain"],
 ];
 function PhotoStrip() {
   const t = useT();
   return (
     <Carousel as="section" className="relative overflow-hidden py-[60px]" step={428} start={-361} startIndex={1} count={13} labels={["Previous photo", "Next photo"]}>
       {PHOTOS.map(([id, alt]) => (
-        <FadeImg key={id} src={`https://picsum.photos/id/${id}/840/830`} alt={t(alt)} loading="lazy" className="aspect-[1.01] w-[418px] shrink-0 rounded-[10px] object-cover" />
+        <FadeImg key={id} src={U(id, 840, 830)} alt={t(alt)} loading="lazy" className="aspect-[1.01] w-[418px] shrink-0 rounded-[10px] object-cover" />
       ))}
     </Carousel>
   );
@@ -816,7 +810,7 @@ function Story() {
         <p className="mt-[12px] max-w-[440px] text-[14px] font-medium leading-[20px]">{t("Burlwood began where a love of sport met a woodworking bench: we wanted a simple object to hold the memory of a big day.")}</p>
         <a href="#" className={`${BTN_ORANGE} mt-[20px]`}>{t("Discover the workshop")}</a>
       </div>
-      <FadeImg src="https://picsum.photos/id/491/1210/1070" alt={t("Old hand tools laid out on a wooden workbench")} className="aspect-[1.13] w-full object-cover md:aspect-auto md:h-full" />
+      <FadeImg src={U("1788296817269-8df0458ab799", 1210, 1070)} alt={t("Woodworking tools on a workbench by a sunlit window")} className="aspect-[1.13] w-full object-cover md:aspect-auto md:h-full" />
     </section>
   );
 }

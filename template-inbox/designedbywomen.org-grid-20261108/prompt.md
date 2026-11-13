@@ -59,16 +59,16 @@ The section is full width (edge to edge) and carries the side padding. Inside it
 - Dragging: pointer down on the track records `startX` and `scrollLeft`, removes snapping (`snap-none`) while dragging, pointer move sets `scrollLeft = start − (x − startX)`; on pointer up the track smooth-scrolls to the nearest slide (`Math.round(scrollLeft / clientWidth) * clientWidth`) and snapping returns. Images use `draggable={false}`.
 - Image row inside each slide: `grid grid-cols-2 items-start gap-x-5 md:flex md:h-[358px] md:justify-between`. Each image is a `<figure>` with `md:w-[calc((100%-270px)/4)]`, containing an `<img>` `block w-full object-cover` with the aspect class given below. No rounded corners, no borders, no shadows, no hover effect.
 - Slide 1 images (must be exactly these URLs):
-  1. `https://picsum.photos/id/157/556/654`, alt "Steel stool draped with a woven blanket", `aspect-[278/327]`, figure `md:mt-[15px]`
-  2. `https://picsum.photos/id/225/556/694`, alt "Glass teapot beside a porcelain cup", `aspect-[278/347]`, figure `mt-10 md:mt-[6px]`
-  3. `https://picsum.photos/id/942/556/716`, alt "White concrete wall folding toward the sky", `aspect-[278/358]`, figure `mt-5 md:mt-0`
-  4. `https://picsum.photos/id/39/556/370`, alt "Record player tonearm resting on a disc", `aspect-[278/185]`, figure `mt-[60px] md:mt-[87px]`
+  1. `https://images.unsplash.com/photo-1626093037493-8af7163ac01b?w=900&h=1059&q=80&auto=format&fit=crop`, alt "Red bentwood chair against a dark wall", `aspect-[278/327]`, figure `md:mt-[15px]`
+  2. `https://images.unsplash.com/photo-1631125915973-e0d155a14e4e?w=900&h=1123&q=80&auto=format&fit=crop`, alt "Three hand-built clay vases on a plinth", `aspect-[278/347]`, figure `mt-10 md:mt-[6px]`
+  3. `https://images.unsplash.com/photo-1565626424178-c699f6601afd?w=900&h=1159&q=80&auto=format&fit=crop`, alt "Stacked concrete blocks in hard light", `aspect-[278/358]`, figure `mt-5 md:mt-0`
+  4. `https://images.unsplash.com/photo-1769255119650-f658d3dbc397?w=900&h=599&q=80&auto=format&fit=crop`, alt "Small table lamp glowing on a pale surface", `aspect-[278/185]`, figure `mt-[60px] md:mt-[87px]`
 - Slide 1 caption `<p>`: "Walk through forty hand-built pieces from the Ardent Archive, each one chosen for the way it quietly changes a room." (`mt-[100px] hidden max-w-[460px] text-[16px] leading-[28px] md:block`)
 - Slide 2 images (must be exactly these URLs):
-  1. `https://picsum.photos/id/954/556/600`, alt "Stairwell seen through a narrow window", `aspect-[278/300]`, figure `md:mt-[40px]`
-  2. `https://picsum.photos/id/488/556/716`, alt "Clay bowl on a wooden board", `aspect-[278/358]`, figure `mt-10 md:mt-0`
-  3. `https://picsum.photos/id/949/556/480`, alt "Spiral gallery under a glass dome", `aspect-[278/240]`, figure `mt-5 md:mt-[70px]`
-  4. `https://picsum.photos/id/26/556/672`, alt "Wallet, glasses and headphones laid out in a row", `aspect-[278/336]`, figure `mt-[60px] md:mt-[12px]`
+  1. `https://images.unsplash.com/photo-1608590766866-ae8d39690bbf?w=900&h=971&q=80&auto=format&fit=crop`, alt "Spiral staircase seen from below", `aspect-[278/300]`, figure `md:mt-[40px]`
+  2. `https://images.unsplash.com/photo-1643569556871-91ec60671ed7?w=900&h=1159&q=80&auto=format&fit=crop`, alt "Ring-shaped ceramic vase on a sand backdrop", `aspect-[278/358]`, figure `mt-10 md:mt-0`
+  3. `https://images.unsplash.com/photo-1610821165783-f58cafc76571?w=900&h=777&q=80&auto=format&fit=crop`, alt "Ribbed glasses casting long shadows", `aspect-[278/240]`, figure `mt-5 md:mt-[70px]`
+  4. `https://images.unsplash.com/photo-1621177555630-b861919c864f?w=900&h=1088&q=80&auto=format&fit=crop`, alt "Orange dome lamp lit in a dark room", `aspect-[278/336]`, figure `mt-[60px] md:mt-[12px]`
 - Slide 2 caption `<p>`: "Room two gathers chairs, vessels and stairwells drawn by makers whose names rarely made it onto the label." (same classes as the slide 1 caption)
 - Arrows: a wrapper `mt-[42px] flex items-center justify-between md:absolute md:bottom-0 md:right-0 md:mt-0 md:justify-end md:gap-[39px]` with two `<button type="button">`: aria-label "Previous" with lucide `MoveLeft` and aria-label "Next" with lucide `MoveRight`, icons `size={50}` on desktop / 35 below `md` (`h-[35px] w-[35px] md:h-[50px] md:w-[50px]`), `strokeWidth={1}`. Button classes: `grid h-[38px] w-[46px] place-items-center text-[13px] text-paper transition-opacity duration-[400ms] ease-[cubic-bezier(0.19,1,0.22,1)] disabled:opacity-30 md:h-[53px] md:w-[60px]`. Previous is disabled on slide 1, Next is disabled on slide 2. Clicking smooth-scrolls the track by one `clientWidth`; the active slide index follows the track's `scroll` event (`Math.round(scrollLeft / clientWidth)`).
 
@@ -86,14 +86,14 @@ The section is full width (edge to edge) and carries the side padding. Inside it
   "Previous": "上一组",
   "Next": "下一组",
   "Language": "语言",
-  "Steel stool draped with a woven blanket": "搭着织毯的钢制凳子",
-  "Glass teapot beside a porcelain cup": "玻璃茶壶与瓷杯",
-  "White concrete wall folding toward the sky": "折向天空的白色混凝土墙",
-  "Record player tonearm resting on a disc": "搁在唱片上的唱臂",
-  "Stairwell seen through a narrow window": "窄窗里的楼梯间",
-  "Clay bowl on a wooden board": "木板上的陶碗",
-  "Spiral gallery under a glass dome": "玻璃穹顶下的螺旋展廊",
-  "Wallet, glasses and headphones laid out in a row": "排成一行的钱包、眼镜与耳机",
+  "Red bentwood chair against a dark wall": "深色墙前的红色曲木椅",
+  "Three hand-built clay vases on a plinth": "台座上的三只手捏陶瓶",
+  "Stacked concrete blocks in hard light": "强光下堆叠的混凝土方块",
+  "Small table lamp glowing on a pale surface": "浅色台面上亮着的小台灯",
+  "Spiral staircase seen from below": "从下往上看的螺旋楼梯",
+  "Ring-shaped ceramic vase on a sand backdrop": "沙色背景前的环形陶瓷花瓶",
+  "Ribbed glasses casting long shadows": "投下长影的竖纹玻璃杯",
+  "Orange dome lamp lit in a dark room": "暗室里亮着的橙色圆罩灯",
   "Ardent Archive · Exhibition Gallery": "Ardent Archive · 展览画廊"
 }
 ```

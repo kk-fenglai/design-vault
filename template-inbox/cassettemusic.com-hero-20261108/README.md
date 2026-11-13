@@ -65,3 +65,7 @@
 - 封面:make-cover.mjs 截到电平表过渡中途(半透明格),改用 Playwright `reducedMotion: reduce` 截 1440×900(2 倍)→ 1200×750 webp,电平表停在初始形态
 - 禁用词计数:0;域名命中:仅本文件
 - 临时文件:本站的 site-capture 临时目录已整个删除(按任务要求不用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后同意发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `6c4143a1797f`;上传前按品牌名查重,没有重复。线上地址 https://design-vault-chi.vercel.app/t/6c4143a1797f

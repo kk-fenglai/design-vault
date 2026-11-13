@@ -57,7 +57,7 @@ const ZH: Record<string, string> = {
   "In a tiny Lisbon bakery, two shop dogs run the early shift their own way.": "里斯本一间小面包店里，两只店狗用自己的方式守着清早的班。",
   "October 28, 2026": "2026 年 10 月 28 日",
   "Read the tale": "读这个故事",
-  "A pug wrapped in a soft blanket on a bed": "裹着软毯子趴在床上的巴哥犬",
+  "Two happy dogs sitting in front of yellow flowers": "两只开心的小狗坐在一片黄花前",
   Language: "语言",
 };
 
@@ -68,8 +68,8 @@ const STORY = {
   date: "October 28, 2026",
   cta: "Read the tale",
   href: "#story",
-  image: "https://picsum.photos/id/1062/1152/1536",
-  alt: "A pug wrapped in a soft blanket on a bed",
+  image: "https://images.unsplash.com/photo-1782022491533-267c13b410bf?w=1152&h=1536&fit=crop&q=75&auto=format",
+  alt: "Two happy dogs sitting in front of yellow flowers",
 };
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });

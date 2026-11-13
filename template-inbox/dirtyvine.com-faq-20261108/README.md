@@ -44,7 +44,7 @@
 | swear-display / swear-text 500(Adobe Fonts 商业衬线) | Fraunces 400(opsz 9..144,`WONK 0`,Google Fonts);字重 ±100 内 |
 | DM Mono 500 | DM Mono 500(Google Fonts 开源字体,同名替用) |
 | 中文 | 衬线编辑感 + 英文正文也是衬线 → Noto Serif SC 400(标题和正文);等宽小标签回退 Noto Sans SC 500;中文标题行高 1.3、`word-break: keep-all` 让断行落在逗号后 |
-| 原站照片(无花果、奶酪、葡萄酒) | Lorem Picsum 葡萄照片(见下) |
+| 原站照片(无花果、奶酪、葡萄酒) | Unsplash 葡萄照片(见下) |
 | 原站眉题、标题、四个问题和答案、按钮文案 | 全部重写(自然酒订阅,虚构品牌 Bramblecup) |
 | 原站年龄确认弹窗、购物车抽屉、导航 | 不属于本块,不做(导航被 extract.js 误判为整页高,本块数据里设 `nav: {present:false}`) |
 | 无语言开关 | 加 EN / 中文 开关(块右上角,`data-s2t-ignore`) |
@@ -53,7 +53,7 @@
 
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
-| 右栏照片 `https://picsum.photos/id/674/1114/1404` | Lorem Picsum(会 302 到 fastly.picsum.photos) | Maja Petric / Unsplash(https://unsplash.com/photos/vGQ49l9I4EE),Unsplash License |
+| 右栏照片 `https://images.unsplash.com/photo-1423483641154-5411ec9c0ddf?w=1114&h=1404&fit=crop&q=75&auto=format` | images.unsplash.com 直连(2026-11-13 从 Lorem Picsum 换过来,同一张照片:picsum.photos 在本机和用户的 Chrome 里都加载超时) | Maja Petric / Unsplash(https://unsplash.com/photos/vGQ49l9I4EE),Unsplash License |
 
 照片按 600px 宽逐张看过:一双手捧着一串深色葡萄,背景是浅蓝衬衫,没有可读文字、品牌标志或店招。
 
@@ -79,7 +79,13 @@
 - 中文:看了 1440 和 390 的中文截图,标题「慢慢地种，/用心地斟。」在逗号处断行,不重叠;问题和按钮无难看断行
 - 交互:点开第一题 → aria-expanded=true、圆钮 rotate(45°)、答案高 125px;再点收起 → 高 0;按钮悬停 rgb(249,245,238) → rgb(41,164,90)、字色变米白;EN ↔ 中文 来回切换正常,`<html lang>`、`document.title` 同步,`localStorage.lang` 刷新后仍保持中文
 - i18n-check:1440 / 390 × en / zh 全部通过(放行 Bramblecup)
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos(→ fastly.picsum.photos);编译后无 cdn.tailwindcss.com,无原站域名
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 前是 picsum.photos);编译后无 cdn.tailwindcss.com,无原站域名
 - App.tsx:tsc 只报找不到 react / motion 类型(仓库根目录未装 react 类型)及由此带来的 JSX 隐式 any、`key` 属性报错,无语法错误
 - 封面:make-cover.mjs 截首屏 1440×900(2 倍像素 → 1200×750 webp),照片已淡入,标题、四行问题、按钮、语言开关都在画面里
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除(按任务要求未用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后要求上传。上传前发现右栏照片走 picsum.photos,在本机和用户的 Chrome 里都加载超时,改成 images.unsplash.com 上的同一张照片(Maja Petric),封面重新生成后再传
+- Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `dcdae74633ae`;上传前查重无同名条目
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 22048 字节、封面 43834 字节,与本地一致;`GET /api/items` 里 status=published,提示词和源码都有;线上共 96 个条目

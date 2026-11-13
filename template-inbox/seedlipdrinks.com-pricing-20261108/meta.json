@@ -5,7 +5,7 @@
   "category": "价格表",
   "tags": [
     "Arch frames",
-    "Pastel gradients",
+    "Real bottle photos",
     "Serif type",
     "Product price cards",
     "Peach background",
@@ -13,14 +13,14 @@
   ],
   "tagsZh": [
     "拱门画框",
-    "柔和渐变",
+    "实拍瓶子",
     "衬线字体",
     "产品价卡",
     "米桃色底",
     "中英双语"
   ],
-  "description": "Four equal product price cards on a peach page: each has an arch-topped gradient panel (peach, lime, orange, sky) with a botanical photo and a drawn bottle that slides up on scroll, a serif name with italic volume, a hairline-ruled description, a serif price and a solid deep-green BUY NOW button. Becomes a swipeable carousel on mobile, EN / 中文 pill top right.",
-  "descriptionZh": "米桃色页面上的四张等宽产品价卡：每张顶部是拱门形渐变画框（桃粉、黄绿、橙、天蓝），里面叠着草本照片和一只滚动时升起的瓶子；下方是衬线品名配斜体容量、上下细线夹住的说明、衬线价格和深绿实心「立即购买」按钮。手机端改为横向滑动，右上角是 EN / 中文 胶囊开关。",
+  "description": "Four equal product price cards on a peach page: each has an arch-topped frame holding a real bottle photo (peach, green, orange and blue in tone) that rises into place on scroll, a serif name with italic volume, a hairline-ruled description, a serif price and a solid deep-green BUY NOW button. Becomes a swipeable carousel on mobile, EN / 中文 pill top right.",
+  "descriptionZh": "米桃色页面上的四张等宽产品价卡：每张顶部是拱门形画框，里面是一张真实的瓶子照片（桃粉、绿、橙、蓝四种色调），滚动到时升起到位；下方是衬线品名配斜体容量、上下细线夹住的说明、衬线价格和深绿实心「立即购买」按钮。手机端改为横向滑动，右上角是 EN / 中文 胶囊开关。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

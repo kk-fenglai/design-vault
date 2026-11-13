@@ -46,21 +46,12 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
   - `EYEBROW` = `text-[13px] font-bold leading-[18px]`
   - `GRID` = `mx-auto grid max-w-[1680px] grid-cols-24 gap-x-[15px]` (a 24-column grid; every section below places its children with `col-span-*` / `col-start-*` on it)
   - `PAD` = `px-[15px] md:px-[45px]`
-- Images that come from Lorem Picsum or are SVG data URIs all fade in with motion: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.1, ease: "easeOut" }}` (a small `FadeImg` wrapper around `motion.img`). There are no other entrance or scroll-reveal animations on the page.
+- Every photo fades in with motion: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.1, ease: "easeOut" }}` (a small `FadeImg` wrapper around `motion.img`). There are no other entrance or scroll-reveal animations on the page.
 
-4. Self-drawn illustrations (use these exact SVGs; no product photos):
-- `svgUri(svg) = "data:image/svg+xml," + encodeURIComponent(svg)`.
+4. Self-drawn graphics and photos:
+- Every photo on the page is an Unsplash URL of the form `https://images.unsplash.com/photo-{id}?w={w}&h={h}&q=80&auto=format&fit=crop` (a helper `U(id, w, h)` builds it). The URLs are written out in full in each section below and must be used exactly; there are no drawn product or step illustrations.
 - `starburst(cx, cy, r1, r2, n)` returns the `points` string of a 2n-point star: for `i` in `0..2n-1`, radius `r1` when `i` is even and `r2` when odd, angle `PI * i / n - PI / 2`, each point `x.toFixed(1),y.toFixed(1)` joined with spaces.
 - Logo mark (`viewBox="0 0 32 32"`): `<rect width="32" height="32" rx="8" fill="#ff6500"/><polyline points="7,22 12,14 17,18 21,9 25,13" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`, followed by the lowercase wordmark "burlwood" in a `<span>`.
-- `trophy(route, base)` draws a wooden block trophy (`viewBox="0 0 240 260"`) where `base` is one of orange `["#ff6500","#d95600"]`, ink `["#201100","#120900"]`, white `["#f7f7f7","#e2e2e2"]`, pink `["#f4a7d8","#e48cc4"]` (`[b, s]`) and `pts = route.map(([x, y]) => (50 + x) + "," + (70 + y)).join(" ")`:
-```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260"><ellipse cx="120" cy="240" rx="92" ry="11" fill="#ededed"/><polygon points="40,70 120,98 120,230 40,204" fill="#ecd2ae"/><polygon points="120,98 200,70 200,204 120,230" fill="#dfbd92"/><polygon points="40,70 120,42 200,70 120,98" fill="#f4e2c6"/><polygon points="40,184 120,212 120,230 40,204" fill="${b}"/><polygon points="120,212 200,184 200,204 120,230" fill="${s}"/><g transform="matrix(1 0.35 0 1 0 0)"><polyline points="${pts}" fill="none" stroke="#7a4a1e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="146" width="22" height="3" rx="1.5" fill="#b98a5a"/><rect x="80" y="146" width="22" height="3" rx="1.5" fill="#b98a5a"/><rect x="52" y="154" width="16" height="3" rx="1.5" fill="#b98a5a"/><rect x="80" y="154" width="16" height="3" rx="1.5" fill="#b98a5a"/></g><g transform="matrix(1 -0.35 0 1 0 0)"><rect x="134" y="196" width="52" height="3" rx="1.5" fill="#a87a4c"/><rect x="138" y="204" width="44" height="3" rx="1.5" fill="#a87a4c"/><rect x="142" y="212" width="36" height="3" rx="1.5" fill="#a87a4c"/><rect x="148" y="246" width="24" height="4" rx="2" fill="#a87a4c"/></g><path d="M150 104 L190 90 M150 132 L192 117 M148 160 L186 147" stroke="#d2ad80" stroke-width="1.5" fill="none"/></svg>
-```
-- Step illustrations (`viewBox="0 0 200 220"`), in order:
-  - S1 `<rect x="30" y="30" width="140" height="160" rx="10" fill="#2e1a05"/><polyline points="52,160 70,120 92,132 104,90 130,100 148,60" fill="none" stroke="#ff6500" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="160" r="7" fill="#ffe7d2"/><circle cx="148" cy="60" r="7" fill="#ff6500"/><rect x="52" y="44" width="56" height="6" rx="3" fill="#ffe7d2" opacity=".5"/>`
-  - S2 `<rect x="30" y="30" width="140" height="160" rx="10" fill="#2e1a05"/><rect x="50" y="64" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="118" cy="67" r="9" fill="#ff6500"/><rect x="50" y="108" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="74" cy="111" r="9" fill="#ff6500"/><rect x="50" y="152" width="100" height="6" rx="3" fill="#ffe7d2" opacity=".35"/><circle cx="136" cy="155" r="9" fill="#ff6500"/>`
-  - S3 `<polygon points="40,70 100,48 160,70 100,92" fill="#f4e2c6"/><polygon points="40,70 100,92 100,190 40,168" fill="#ecd2ae"/><polygon points="100,92 160,70 160,168 100,190" fill="#dfbd92"/><g transform="matrix(1 -0.367 0 1 0 0)"><rect x="110" y="150" width="40" height="5" rx="2.5" fill="#7a4a1e"/><rect x="114" y="161" width="32" height="5" rx="2.5" fill="#7a4a1e"/><rect x="118" y="172" width="24" height="5" rx="2.5" fill="#7a4a1e"/></g><path d="M150 40 l14 -14 M164 40 l6 -6" stroke="#ff6500" stroke-width="4" stroke-linecap="round"/>`
-  - S4 `<polygon points="50,60 100,42 150,60 100,78" fill="#f4e2c6"/><polygon points="50,60 100,78 100,160 50,142" fill="#ecd2ae"/><polygon points="100,78 150,60 150,142 100,160" fill="#dfbd92"/><polygon points="50,128 100,146 100,160 50,142" fill="#ff6500"/><polygon points="100,146 150,128 150,142 100,160" fill="#d95600"/><circle cx="58" cy="190" r="10" fill="#ff6500"/><circle cx="86" cy="190" r="10" fill="#201100" stroke="#ffe7d2" stroke-width="2"/><circle cx="114" cy="190" r="10" fill="#f7f7f7"/><circle cx="142" cy="190" r="10" fill="#f4a7d8"/>`
 
 5. Marquee strip (used inside the Hero and the Footer):
 - Container: `flex h-[69px] items-center overflow-hidden bg-orange` plus `rounded-b-[10px]` (Hero) or `rounded-t-[10px]` (Footer).
@@ -85,7 +76,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
     - `<p className="mt-[16px] max-w-[440px] text-[14px] font-medium leading-[20px]">Their route, their finish time and your note on a trophy made by hand. Order by 19 December and it is under the tree.</p>`
     - Buttons row `mt-[20px] flex w-full flex-col items-center gap-[10px] md:flex-row md:justify-center`: "Design a custom trophy" (`BTN_ORANGE`) and "Browse official races" (`BTN_WHITE`).
   - Photo box `relative h-[380px] overflow-hidden rounded-t-[10px] md:h-[max(650px,calc(100vh-250px))]`:
-    - Image (must be exactly this URL): `https://picsum.photos/id/998/1600/800`, alt "Parcels tied with string next to old photographs", `absolute inset-0 size-full object-cover`.
+    - Image (must be exactly this URL): `https://images.unsplash.com/photo-1682686578615-39549501dd08?w=1600&h=800&q=80&auto=format&fit=crop&crop=bottom`, alt "A hiker crossing a ridge in front of an orange sunrise", `absolute inset-0 size-full object-cover`.
     - Scrim `absolute inset-0 bg-ink/30` (flat colour, not a gradient).
     - Price sticker `<svg viewBox="0 0 130 120" className="absolute bottom-[110px] left-[24px] w-[110px] -rotate-[8deg] md:bottom-auto md:left-[64%] md:top-[130px] md:w-[96px]">`: orange polygon `starburst(72, 66, 50, 41, 18)`, text "49 €" (x 72, y 77, middle, Plus Jakarta Sans 800, 30, white), ink polygon `starburst(30, 26, 25, 20, 14)`, text "59 €" (x 30, y 31, 13, white) and a strike line `x1=16 y1=34 x2=44 y2=20 stroke="#ff6500" stroke-width="2.5"`.
     - `<p className="absolute inset-x-0 bottom-[30px] text-center text-[10px] font-bold uppercase tracking-[0.18em] text-white">Works with any GPX file</p>`
@@ -112,26 +103,26 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 10. The Products (`<div className={PAD}>` > `<div id="trophies" className={GRID + " py-[60px]"}>`):
 - Heading block `col-span-24 text-center md:col-span-12 md:col-start-7`: EYEBROW "Sport trophies, fully personalised"; `<h2 className={"mt-[8px] " + H2}>Official races with the route already loaded, ready in two minutes</h2>`; `<p className="mx-auto mt-[12px] max-w-[440px] text-[14px] font-medium leading-[20px]">Route, finish time, details and message: you decide what goes on your trophy.</p>`. Then a spacer `col-span-24 h-[40px]`.
 - Ten `<article className="group col-span-24 mt-[20px] text-center md:col-span-6">` (four per row from `md`):
-  - Image box `relative flex aspect-[0.93] items-center justify-center rounded-[10px] bg-white` with the `trophy()` image (`w-[70%]`, alt "Wooden trophy engraved with a race route", FadeImg) and a `BTN_WHITE` link "Personalise" with `invisible absolute bottom-[20px] group-hover:visible` (appears on card hover).
+  - Image box `relative flex aspect-[0.93] items-center justify-center overflow-hidden rounded-[10px] bg-white` with the product photo (`absolute inset-0 size-full object-cover`, FadeImg, URL and alt from the list below) and a `BTN_WHITE` link "Personalise" with `invisible absolute bottom-[20px] group-hover:visible` (appears on card hover).
   - Chips `mt-[15px] flex flex-wrap justify-center gap-[5px]`: `rounded-full px-[8px] py-[2px] text-[11px] font-bold text-white`, first chip `bg-ink`, the rest `bg-orange`.
   - `<h3 className="mx-auto mt-[8px] max-w-[280px] font-display text-[20px] font-extrabold leading-[24px] tracking-[-0.02em] h-display">`, meta `<p className="mt-[4px] text-[14px] font-medium text-muted">`, price `<p className="mt-[8px] text-[14px] font-bold"><s className="mr-[6px] font-medium">49 €</s><span className="sr-only">now</span> 39 €</p>`, colour dots `mt-[8px] flex justify-center gap-[6px]` of four `size-[14px] rounded-[50%] border border-mist` filled #ff6500, #201100, #ffffff, #f4a7d8.
-  - Products (title / chips / meta / base / route):
-    1. "Custom trophy with your own GPX route" / Run, Trail, Ride, Hike, Any route / "Any sport · Upload your file" / orange / `[[4,40],[12,28],[20,34],[30,14],[40,22],[48,8],[56,18],[52,40],[36,50],[18,52],[4,40]]`
-    2. "Harbour City Marathon & Half finisher" / Road race, Official 2026 / "Harbourside · Marathon / Half" / ink / `[[2,50],[10,44],[14,30],[24,26],[30,12],[42,10],[50,20],[58,16]]`
-    3. "Ridgeback Ultra Trail finisher" / Trail, Ultra, 4 distances, Official 2026 / "Highlands · 92 km / 56 km / 31 km / 18 km" / white / `[[4,10],[16,6],[22,18],[14,30],[26,38],[40,30],[52,40],[56,54]]`
-    4. "River Loop Run finisher" / Road race, Official 2026 / "Riverside · 10K / Half" / pink / `[[6,30],[18,18],[32,22],[44,10],[56,24],[46,40],[30,48],[14,44],[6,30]]`
-    5. "Northgate Marathon finisher" / Road race, Official 2026 / "Northgate · Marathon" / orange / `[[2,40],[12,46],[24,36],[32,40],[40,26],[50,30],[58,12]]`
-    6. "Canyon Rim Ultra finisher" / Trail, Official 2026 / "Red Canyon · 100 km / 80 km / 50 km" / ink / `[[4,54],[8,38],[20,30],[18,16],[30,6],[44,14],[52,4]]`
-    7. "Lakeshore Marathon finisher" / Road race, Official 2026 / "Lakeshore · Marathon" / white / `[[10,10],[30,8],[52,14],[56,32],[44,48],[22,52],[8,40],[10,10]]`
-    8. "Volcano Island Ultra finisher" / Trail, Official 2026 / "Island loop · 165 km / 110 km" / pink / `[[30,4],[46,12],[56,30],[48,48],[30,56],[12,48],[4,30],[14,12],[30,4]]`
-    9. "Old Town Night Run finisher" / Road race, Official 2026 / "Old Town · Marathon / Half" / orange / `[[4,24],[14,14],[26,20],[34,8],[46,16],[40,30],[52,40],[36,50],[20,42],[8,48]]`
-    10. "Capital Marathon finisher" / Road race, Official 2026 / "Capital · Marathon" / ink / `[[6,46],[14,34],[28,40],[34,24],[48,28],[54,12],[40,6]]`
+  - Products (title / chips / meta / photo, must be exactly this URL / alt):
+    1. "Custom trophy with your own GPX route" / Run, Trail, Ride, Hike, Any route / "Any sport · Upload your file" / `https://images.unsplash.com/photo-1670876639828-7658ec6257ab?w=700&h=752&q=80&auto=format&fit=crop` / "A road winding through green forest, seen from above"
+    2. "Harbour City Marathon & Half finisher" / Road race, Official 2026 / "Harbourside · Marathon / Half" / `https://images.unsplash.com/photo-1721448288613-7ae076ab03d7?w=700&h=752&q=80&auto=format&fit=crop` / "A runner on a palm-lined waterfront promenade"
+    3. "Ridgeback Ultra Trail finisher" / Trail, Ultra, 4 distances, Official 2026 / "Highlands · 92 km / 56 km / 31 km / 18 km" / `https://images.unsplash.com/photo-1465188162913-8fb5709d6d57?w=700&h=752&q=80&auto=format&fit=crop` / "A hiker on a grassy ridge at golden hour"
+    4. "River Loop Run finisher" / Road race, Official 2026 / "Riverside · 10K / Half" / `https://images.unsplash.com/photo-1724839257410-2bcb69f0c54f?w=700&h=752&q=80&auto=format&fit=crop` / "Runners on a riverside path below a stone bridge"
+    5. "Northgate Marathon finisher" / Road race, Official 2026 / "Northgate · Marathon" / `https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=700&h=752&q=80&auto=format&fit=crop` / "Marathon runners filling a tree-lined avenue"
+    6. "Canyon Rim Ultra finisher" / Trail, Official 2026 / "Red Canyon · 100 km / 80 km / 50 km" / `https://images.unsplash.com/photo-1511389571644-a2550b195566?w=700&h=752&q=80&auto=format&fit=crop` / "Two trail runners climbing out of a red canyon"
+    7. "Lakeshore Marathon finisher" / Road race, Official 2026 / "Lakeshore · Marathon" / `https://images.unsplash.com/photo-1639137063075-8cb2411a98d1?w=700&h=752&q=80&auto=format&fit=crop` / "A runner beside the water under a wide sky"
+    8. "Volcano Island Ultra finisher" / Trail, Official 2026 / "Island loop · 165 km / 110 km" / `https://images.unsplash.com/photo-1673219498597-45ae8b13cc9a?w=700&h=752&q=80&auto=format&fit=crop` / "A footpath crossing red volcanic slopes below a peak"
+    9. "Old Town Night Run finisher" / Road race, Official 2026 / "Old Town · Marathon / Half" / `https://images.unsplash.com/photo-1617703007251-41a597e1a711?w=700&h=752&q=80&auto=format&fit=crop` / "A lit archway in an old-town alley at night"
+    10. "Capital Marathon finisher" / Road race, Official 2026 / "Capital · Marathon" / `https://images.unsplash.com/photo-1759674915081-b38844dbb613?w=700&h=752&q=80&auto=format&fit=crop` / "Runners in motion on a city street"
 - Footer of the block: `col-span-24 mt-[40px] flex justify-center` with `BTN_ORANGE` "See all products".
 - Animation: image fade only; the "Personalise" button appears on hover.
 
 11. The Steps (`<div className="bg-ink text-white px-[15px] md:px-[45px]">` > `GRID` + `py-[60px]`):
 - EYEBROW `col-span-24 text-center` "How do I make one?"; H2 `col-span-24 mt-[8px] text-center` "Ready in under two minutes"; `<p className="col-span-24 mx-auto mt-[12px] max-w-[480px] text-center text-[14px] font-medium leading-[20px]">Our builder turns a race or an adventure into a keepsake in a few clicks.</p>`.
-- Four steps `col-span-24 mt-[60px] flex flex-col items-center text-center md:col-span-6`: number `text-[13px] font-bold` ("01"–"04"), step image S1–S4 (`mt-[20px] aspect-[0.91] w-[245px]`, alt ""), `<h3 className="mt-[20px] max-w-[240px] text-[18px] font-bold leading-[22px]">`: "Pick the race you want, or upload your GPX file", "Adjust the stats and the details", "Add a message or your own artwork", "Choose the colour of the base".
+- Four steps `col-span-24 mt-[60px] flex flex-col items-center text-center md:col-span-6`: number `text-[13px] font-bold` ("01"–"04"), step photo (`mt-[20px] aspect-[0.91] w-[245px] rounded-[10px] object-cover`, alt "", FadeImg), `<h3 className="mt-[20px] max-w-[240px] text-[18px] font-bold leading-[22px]">`: "Pick the race you want, or upload your GPX file", "Adjust the stats and the details", "Add a message or your own artwork", "Choose the colour of the base". Step photos (must be exactly these URLs): 01 `https://images.unsplash.com/photo-1628918098760-471c0fad230c?w=500&h=550&q=80&auto=format&fit=crop`; 02 `https://images.unsplash.com/photo-1692261080237-f09795811d7c?w=500&h=550&q=80&auto=format&fit=crop`; 03 `https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=500&h=550&q=80&auto=format&fit=crop`; 04 `https://images.unsplash.com/photo-1554757388-29a2a86ef02f?w=500&h=550&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.4&fp-y=0.5`.
 - `col-span-24 mt-[40px] flex justify-center` with `BTN_ORANGE` "Start building your trophy".
 - Animation: image fade only.
 
@@ -143,7 +134,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 13. Why order (`<div className={PAD}>` > `GRID` + `py-[60px]`):
 - Heading block `col-span-24 text-center md:col-span-12 md:col-start-7`: EYEBROW "The perfect gift for an athlete"; H2 `mx-auto mt-[8px] max-w-[420px]` "Why order a personalised trophy?"; p `mx-auto mt-[12px] max-w-[440px] text-[14px] font-medium leading-[20px]` "To remember road races, half marathons, marathons, trails, hikes or long bike rides."
 - Three photo cards `relative col-span-24 mt-[60px] aspect-[0.86] overflow-hidden rounded-[10px] md:col-span-7`, first also `md:col-start-2`; image `absolute inset-0 size-full object-cover`; overlay `absolute inset-0 flex flex-col items-center justify-center bg-ink/25 px-[30px] text-center text-white` with `<p className="text-[13px] font-bold">01</p>` and `<p className="mt-[4px] font-display text-[24px] font-extrabold leading-[29px] tracking-[-0.02em] h-display">`.
-- Images (must be exactly these URLs): 01 "Remember a big effort" `https://picsum.photos/id/177/800/930` (alt "A hiker looking over a misty mountain valley"); 02 "Make a piece for the shelf" `https://picsum.photos/id/490/800/930` (alt "Wooden board and tools laid out on a dark table"); 03 "Give a gift that sticks" `https://picsum.photos/id/1001/800/930` (alt "A father carrying his child along a beach").
+- Images (must be exactly these URLs): 01 "Remember a big effort" `https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=800&h=930&q=80&auto=format&fit=crop` (alt "A hiker on a ridge path above a mountain lake"); 02 "Make a piece for the shelf" `https://images.unsplash.com/photo-1612152661182-8d6c5e568c94?w=800&h=930&q=80&auto=format&fit=crop` (alt "A clay jug and a woven fan on a wooden shelf"); 03 "Give a gift that sticks" `https://images.unsplash.com/photo-1764764138818-0b22ab4d4023?w=800&h=930&q=80&auto=format&fit=crop` (alt "A kraft gift box tied with string and a green sprig").
 - Animation: image fade only.
 
 14. Reviews heading (`<div className={PAD}>` > `GRID` + `py-[60px]`): EYEBROW "Customer reviews"; H2 `mt-[8px]` "Rated 4.8/5 by our customers"; `<p className="col-span-24 mt-[12px] text-center text-[14px] font-medium">1,240 verified reviews, 91% of them five stars. <a className="ml-[6px] text-[12px] font-bold underline-offset-2 hover:underline">Read all reviews</a></p>` (all `col-span-24 text-center`). Animation: none.
@@ -159,7 +150,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 
 16. Photo carousel (`<section className="relative overflow-hidden py-[60px]">`):
 - Same mechanics as the reviews carousel with 13 items, step 428px, start offset -361px and the active index starting at 1 (`x = -361 - (i - 1) * 428`), arrows "Previous photo" / "Next photo", 13 dots.
-- Images `aspect-[1.01] w-[418px] shrink-0 rounded-[10px] object-cover`, `loading="lazy"`, fade in; these exact URLs (`https://picsum.photos/id/{id}/840/830`) and alts: 455 "Hiking boots on a rocky summit"; 1011 "Paddling a canoe on a turquoise lake"; 685 "Sitting above a sea of clouds"; 770 "Jumping at sunset on a hilltop"; 858 "Walking across a sunny park"; 307 "Old wooden floorboards"; 64 "Holding wild flowers in a field"; 1035 "Arms raised at the foot of a waterfall"; 1044 "Standing by a mountain river"; 1012 "Resting in tall grass with a dog"; 1043 "Granite cliffs above a forest river"; 1015 "Looking down a deep blue fjord"; 65 "Golden light over a meadow".
+- Images `aspect-[1.01] w-[418px] shrink-0 rounded-[10px] object-cover`, `loading="lazy"`, fade in; these exact URLs and alts: `https://images.unsplash.com/photo-1498581444814-7e44d2fbe0e2?w=840&h=830&q=80&auto=format&fit=crop` "A trail runner below snowy peaks"; `https://images.unsplash.com/photo-1687860910109-fb6c7a6c8a6b?w=840&h=830&q=80&auto=format&fit=crop` "A cyclist on a wet mountain road"; `https://images.unsplash.com/photo-1573072738379-7c640e17ac4e?w=840&h=830&q=80&auto=format&fit=crop` "Two hikers looking over a misty valley"; `https://images.unsplash.com/photo-1578592391689-0e3d1a1b52b9?w=840&h=830&q=80&auto=format&fit=crop` "Hikers on a summit against the sun"; `https://images.unsplash.com/photo-1665502089396-0f5b9864bf1d?w=840&h=830&q=80&auto=format&fit=crop` "A runner crossing pale desert hills"; `https://images.unsplash.com/photo-1710170600984-54bedde3bd04?w=840&h=830&q=80&auto=format&fit=crop` "A cyclist on a mountain road at sunrise"; `https://images.unsplash.com/photo-1605548109944-9040d0972bf5?w=840&h=830&q=80&auto=format&fit=crop` "Two climbers on a rocky ridge"; `https://images.unsplash.com/photo-1560354892-75d8f5d0b5e9?w=840&h=830&q=80&auto=format&fit=crop` "A runner in a flowering alpine meadow"; `https://images.unsplash.com/photo-1632050592122-6b730e1ac63f?w=840&h=830&q=80&auto=format&fit=crop` "A cyclist on a gravel road through pine forest"; `https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=840&h=830&q=80&auto=format&fit=crop` "A hiker on a rock above green valleys"; `https://images.unsplash.com/photo-1530143311094-34d807799e8f?w=840&h=830&q=80&auto=format&fit=crop` "A runner on a grassy ridge above the haze"; `https://images.unsplash.com/photo-1615845522846-02f89af04c2e?w=840&h=830&q=80&auto=format&fit=crop` "Two cyclists leaning into a sunlit bend"; `https://images.unsplash.com/photo-1504025468847-0e438279542c?w=840&h=830&q=80&auto=format&fit=crop` "A trail runner on a path facing a snowy mountain".
 
 17. The FAQ (`<div className={PAD}>` > `<div id="faq" className={GRID + " py-[60px]"}>`):
 - Heading block `col-span-24 text-center md:col-span-14 md:col-start-6`: EYEBROW "Frequently asked questions"; H2 `mx-auto mt-[8px] max-w-[560px]` "We can't run the race for you, but we can answer your questions."
@@ -169,7 +160,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 
 18. Our story (`<section id="story" className="grid bg-white md:h-[540px] md:w-[85%] md:grid-cols-2">`, left-aligned, it does not span the full width from `md`):
 - Text column `flex flex-col items-center justify-center px-[30px] py-[60px] text-center md:px-[60px]`: EYEBROW "Our story"; H2 `mt-[8px] max-w-[320px]` "Burlwood, makers of keepsakes"; p `mt-[12px] max-w-[440px] text-[14px] font-medium leading-[20px]` "Burlwood began where a love of sport met a woodworking bench: we wanted a simple object to hold the memory of a big day."; `BTN_ORANGE` + `mt-[20px]` "Discover the workshop".
-- Image (must be exactly this URL) `https://picsum.photos/id/491/1210/1070`, alt "Old hand tools laid out on a wooden workbench", `aspect-[1.13] w-full object-cover md:aspect-auto md:h-full`. Animation: image fade only.
+- Image (must be exactly this URL) `https://images.unsplash.com/photo-1788296817269-8df0458ab799?w=1210&h=1070&q=80&auto=format&fit=crop`, alt "Woodworking tools on a workbench by a sunlit window", `aspect-[1.13] w-full object-cover md:aspect-auto md:h-full`. Animation: image fade only.
 
 19. The Footer (`<footer className={GRID + " " + PAD + " text-[10px] leading-[15px]"}>`):
 - Reassurance row `col-span-24 grid grid-cols-2 gap-y-[30px] py-[50px] md:grid-cols-4`: items `flex flex-col items-center text-center` with a lucide icon `size={40} strokeWidth={1.5} className="text-orange"` and `<span className="mt-[12px] max-w-[200px] text-[14px] font-bold leading-[18px] text-ink">`: CreditCard "Secure payment with 3D Secure", Package "Careful packaging, ready to gift", Timer "Made fast, shipped in 72 working hours", MessageCircle "Customer care that actually answers".
@@ -372,30 +363,39 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
   "Burlwood home": "Burlwood 首页",
   "Shop categories": "商品分类",
   "Language": "语言",
-  "Parcels tied with string next to old photographs": "用麻绳捆好的包裹和几张老照片",
-  "Wooden trophy engraved with a race route": "刻有比赛路线的木质奖杯",
-  "A hiker looking over a misty mountain valley": "徒步者俯瞰雾气弥漫的山谷",
-  "Wooden board and tools laid out on a dark table": "深色桌面上摆着木板和工具",
-  "A father carrying his child along a beach": "父亲抱着孩子走在海滩上",
+  "A hiker crossing a ridge in front of an orange sunrise": "橙色晨光里，一位徒步者走过山脊",
+  "A road winding through green forest, seen from above": "俯瞰穿过绿色森林的蜿蜒公路",
+  "A runner on a palm-lined waterfront promenade": "棕榈树下的海滨步道上有人在跑步",
+  "A hiker on a grassy ridge at golden hour": "金色阳光下走在草坡山脊上的徒步者",
+  "Runners on a riverside path below a stone bridge": "石桥下的河岸小路上有人在跑步",
+  "Marathon runners filling a tree-lined avenue": "马拉松跑者跑满林荫大道",
+  "Two trail runners climbing out of a red canyon": "两位越野跑者从红色峡谷里跑上来",
+  "A runner beside the water under a wide sky": "开阔天空下沿着水边跑步的人",
+  "A footpath crossing red volcanic slopes below a peak": "山峰下穿过红色火山坡的小路",
+  "A lit archway in an old-town alley at night": "夜晚老城小巷里亮着灯的拱门",
+  "Runners in motion on a city street": "城市街道上奔跑的人群",
+  "A hiker on a ridge path above a mountain lake": "走在山脊小路上的徒步者，脚下是高山湖",
+  "A clay jug and a woven fan on a wooden shelf": "木搁板上的陶罐和编织扇",
+  "A kraft gift box tied with string and a green sprig": "系着棉绳、别着绿枝的牛皮纸礼盒",
   "5 stars": "5 星",
   "Previous review": "上一条评价",
   "Next review": "下一条评价",
-  "Hiking boots on a rocky summit": "岩石山顶上的登山靴",
-  "Paddling a canoe on a turquoise lake": "在碧绿湖面上划独木舟",
-  "Sitting above a sea of clouds": "坐在云海之上",
-  "Jumping at sunset on a hilltop": "日落时在山顶跃起",
-  "Walking across a sunny park": "走过阳光下的公园",
-  "Old wooden floorboards": "老旧的木地板",
-  "Holding wild flowers in a field": "在田野里手捧野花",
-  "Arms raised at the foot of a waterfall": "在瀑布脚下张开双臂",
-  "Standing by a mountain river": "站在山间河边",
-  "Resting in tall grass with a dog": "和狗一起在高草丛里歇脚",
-  "Granite cliffs above a forest river": "林间河流上方的花岗岩峭壁",
-  "Looking down a deep blue fjord": "俯瞰深蓝色的峡湾",
-  "Golden light over a meadow": "草地上的金色阳光",
+  "A trail runner below snowy peaks": "雪山下的越野跑者",
+  "A cyclist on a wet mountain road": "雨后山路上的骑行者",
+  "Two hikers looking over a misty valley": "两位徒步者望着雾气弥漫的山谷",
+  "Hikers on a summit against the sun": "逆光站在山顶的徒步者",
+  "A runner crossing pale desert hills": "跑过浅色荒漠山丘的人",
+  "A cyclist on a mountain road at sunrise": "日出时山路上的骑行者",
+  "Two climbers on a rocky ridge": "岩石山脊上的两位攀登者",
+  "A runner in a flowering alpine meadow": "开满花的高山草甸上的跑者",
+  "A cyclist on a gravel road through pine forest": "松林碎石路上的骑行者",
+  "A hiker on a rock above green valleys": "站在岩石上俯瞰绿色山谷的徒步者",
+  "A runner on a grassy ridge above the haze": "薄雾之上草坡山脊的跑者",
+  "Two cyclists leaning into a sunlit bend": "阳光下压弯过弯的两位骑行者",
+  "A trail runner on a path facing a snowy mountain": "面朝雪山跑在小路上的越野跑者",
   "Previous photo": "上一张照片",
   "Next photo": "下一张照片",
-  "Old hand tools laid out on a wooden workbench": "木工台上摆开的老式手工具",
+  "Woodworking tools on a workbench by a sunlit window": "窗边阳光下摆着木工工具的工作台",
   "Photo channel": "图片频道",
   "Video channel": "视频频道",
   "Community": "社区",
@@ -436,11 +436,11 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 - Respect `prefers-reduced-motion` with the rule in section 2 (the marquee stops, image fades are instant).
 
 22. Design Constraints (do not deviate):
-- Use exactly these colours and no others: #fff5e9, #ffe7d2, #201100, #ff6500, #ffffff, #ededed, #d9d9d9, #7a7a7a, the hover colours #3b2208 and #c24d00, and the illustration colours listed in section 4. Orange #ff6500 is the only accent.
+- Use exactly these colours and no others: #fff5e9, #ffe7d2, #201100, #ff6500, #ffffff, #ededed, #d9d9d9, #7a7a7a, the hover colours #3b2208 and #c24d00, and the pink colour dot #f4a7d8. Orange #ff6500 is the only accent.
 - Depth comes only from colour blocks: do not add drop shadows; the only `box-shadow` on the page is the inset ring on `BTN_WHITE` (transparent at rest, 2px ink on hover).
 - Do not add gradients anywhere: the hero scrim and photo overlays are flat `bg-ink/30` and `bg-ink/25`.
 - Corners: 10px for every card, panel, image and photo box; 5px for every button and chip-like tag in the header and countdown; fully rounded only for product chips, carousel arrows and social buttons; `rounded-[50%]` only for icon circles and colour dots.
 - Section rhythm: every content section uses `py-[60px]`; the cream, ink and orange blocks alternate as listed in section 3 with no divider lines between sections.
 - Headings use only Plus Jakarta Sans 800; body text uses Manrope 500 and 700 only.
 - Do not add entrance, scroll-reveal or parallax animations beyond the image fade, the marquee, the card lift and the carousel slide described above.
-- Do not add sections, badges, icons or copy that are not listed above, and do not use photographs of trophies or medals; products are only the `trophy()` illustration.
+- Do not add sections, badges, icons or copy that are not listed above, and do not swap the photos: every image is one of the Unsplash URLs listed above, with no drawn product or step illustrations.

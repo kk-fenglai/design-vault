@@ -1,5 +1,5 @@
 /* index.css
-Load: https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap
+Load: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans:wght@300;400&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400&display=swap
 
 @import "tailwindcss";
 @theme inline {
@@ -18,6 +18,12 @@ html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased;
 html, body { overflow-x: clip; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .t-head { line-height: 1.3; }
+.t-head, .t-label { font-family: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif; font-weight: 400; }
+.t-head { letter-spacing: -0.01em; }
+.t-label { font-size: 24px; }
+.t-em { font-style: italic; }
+html[lang="zh-CN"] .t-head { font-weight: 600; }
+html[lang="zh-CN"] .t-em { font-style: normal; font-weight: 400; }
 
 .glow-field {
   background-color: #131313;
@@ -203,7 +209,7 @@ function Features() {
         {/* left column */}
         <div className="w-full lg:w-[511px]">
           <motion.h2 {...tilt(0)} className="t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]">
-            {t("Brand identity")} <span className="font-light">{t("in service of new ideas")}</span>
+            {t("Brand identity")} <span className="t-em">{t("in service of new ideas")}</span>
           </motion.h2>
           <motion.p {...tilt(0.1)} className="mt-[26px] text-[14.8px] leading-[1.3] font-light text-fog lg:text-[16px]">
             {t(
@@ -252,7 +258,7 @@ function Features() {
                     </span>
                   ))}
                 </button>
-                <div className="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">
+                <div className="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">
                   {c.label}
                 </div>
               </div>

@@ -217,8 +217,8 @@
       "slot": "faq-photo",
       "kind": "image",
       "ratio": "557:702",
-      "url": "https://picsum.photos/id/674/1114/1404",
-      "source": "Lorem Picsum",
+      "url": "https://images.unsplash.com/photo-1423483641154-5411ec9c0ddf?w=1114&h=1404&fit=crop&q=75&auto=format",
+      "source": "Unsplash",
       "credit": "Maja Petric / Unsplash (https://unsplash.com/photos/vGQ49l9I4EE)"
     }
   ]

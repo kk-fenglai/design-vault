@@ -42,7 +42,7 @@
 
 | 原站 | 本模板 |
 |---|---|
-| Tobias(商业衬线,字重 100) | Newsreader 200(opsz 6..72,Google Fonts)。brief 建议 Newsreader 400,但原站是极细笔画,400 明显偏粗,compare 字重也要求 ±100,改用 Newsreader 最细的 200 |
+| Tobias(商业衬线,字重 100) | Cormorant Garamond 300(Google Fonts,带书法感的细衬线;标题第二行用它的 Light Italic,HALCYNE 字标用 500)。2026-11-13 用户要求换成有艺术感的英文字体,替换了原来的 Newsreader 200,这一项从此有意偏离原站。这款字的 x 高度小,标题从 66px 放大到约 78px(1440 下)、数字从 57.6px 放大到 66px,字距 -0.035em → -0.02em |
 | ABC Diatype 300(商业无衬线) | Inter 300 |
 | ABC Diatype Mono 300 | IBM Plex Mono 300 |
 | 中文 | 编辑感衬线标题 + 无衬线正文 → 标题 Noto Serif SC 300(英文 ≤200,中文加到 300),正文 / 说明 Noto Sans SC 300;中文标题行高 1.3、字距归零,段落 `text-wrap: pretty` 防止单字成行 |
@@ -69,6 +69,8 @@
 
 ## 验收记录
 
+- **2026-11-13 换字体后**:下面的 compare.js 分数和手量数字是换字体之前(Newsreader 200)的,之后没有重跑。换后实测:1440 标题 77.8px / 字重 300、数字 66.2px;390 标题 40px、数字 52px;中英 × 1440 / 390 四种情况都没有横向溢出,Cormorant Garamond 的正体和斜体都已加载;中文标题不倾斜
+
 - **compare.js 最终得分(编译后的 preview.html,按序号):100 / 100,量化达标**(16 / 16 项 PASS,未用 `--map`)。分数轨迹:94(延伸线写在伪元素上,extract.js 读不到渐变 → 渐变 WARN)→ 100(延伸线改成真实的 `sg-ext` 元素)→ 100(编译后复测;之后改了宽屏限宽、手机端隐藏刻度,每次都重新编译复测,仍 100)
 - 原站数据按 verify.md「功能区模式」裁成这一块(另存 desktop-stats.json / mobile-stats.json):做法是在原站页面里把这一块以外的兄弟节点全部 `display:none` 后再跑 extract.js,让 tokens 只来自这一块;然后 `nav` 改成 `{ "present": false }`;页面背景改为本块底色 #0f0a07(原 body 底 #fafafa 是整页浅色底,不在这块周围);背景色去掉 body 的 #fafafa,留本块的 #0f0a07 / #000000(中间角点);`tokens.type` 只剩 h2(66.24px / 100)和 body(20px / 300),h1、h3、small、button 本来就读不到(null);本块无按钮(buttons、interactions.targets 为空)、无圆角、无阴影;页面总高改为 767 + 上下 10vh = 947(手机 1116 + 169 = 1285)
 - 未比较项手量:本块没有 h1 / h3 / 按钮。显眼元素手量(1440):数字 原站 57.6px / 100 / -2.016px / 行高 1,预览 57.6px / 200 / -0.035em(= -2.016px) / 1;等宽说明 原站 14px / 1.12px / 大写 / 50% 骨白,预览一致;链接 14px 等宽大写下划线,x=48,一致;数据框 x 798、宽 594、每行 190px,两边一致;块高 767,两边一致
@@ -78,7 +80,11 @@
 - 交互:EN ↔ 中文 来回切换正常,`<html lang>` 同步、`localStorage.lang` 记住选择;计数实测 60% / 29K / 180% → 87% / 42K / 262% → 99% / 47K / 296% → 100% / 48K / 300%;链接悬停透明度 0.7
 - 动效对照:原站本块无 reveal、无 sticky、无视差;预览 scroll-probe 也是 0 reveal / 0 sticky
 - i18n-check:1440 / 390 × en / zh 全部通过(放行 Sablegate、HALCYNE、Brisa、Kelpie、48K)
-- preview.html 外部请求:只有 fonts.googleapis.com、fonts.gstatic.com;编译后无 cdn.tailwindcss.com,无原站域名;已加载字体 Newsreader 200/500、Inter 300/600、IBM Plex Mono 300、Noto Sans SC 300(中文时另加载 Noto Serif SC)
+- preview.html 外部请求:只有 fonts.googleapis.com、fonts.gstatic.com;编译后无 cdn.tailwindcss.com,无原站域名;已加载字体 Cormorant Garamond 300/500/300 斜体、Inter 300/600、IBM Plex Mono 300、Noto Sans SC 300(中文时另加载 Noto Serif SC)
 - App.tsx:tsc 只报找不到 react / motion 类型(仓库未装依赖)及由此带来的 JSX 隐式 any,无语法错误
 - 封面:make-cover.mjs 截首屏 1440×900(2 倍像素 → 1200×750 webp),数字已是终值,标题、数据框和语言开关都在画面里
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 上传记录
+
+- 2026-11-13:换字体后用户验收通过,同意发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `7bda8dc0d9bf`;上传前按品牌名查重,没有重复。线上地址 https://design-vault-chi.vercel.app/t/7bda8dc0d9bf

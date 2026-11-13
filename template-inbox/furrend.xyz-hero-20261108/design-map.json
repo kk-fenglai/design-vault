@@ -113,8 +113,8 @@
     {
       "slot": "hero-photo",
       "ratio": "3:4",
-      "url": "https://picsum.photos/id/1062/1152/1536",
-      "credit": "Matthew Wiebe on Unsplash (via Lorem Picsum)"
+      "url": "https://images.unsplash.com/photo-1782022491533-267c13b410bf?w=1152&h=1536&fit=crop&q=75&auto=format",
+      "credit": "Unsplash, https://unsplash.com/photos/gWNnnzho1ds"
     }
   ]
 }

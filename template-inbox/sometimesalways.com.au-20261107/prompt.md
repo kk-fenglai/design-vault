@@ -1,4 +1,4 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a cream-and-tomato retro-poster wine shop page with a full-width red hero block, drawn bottles, starburst stickers, a 36-bottle grid and an EN / 中文 language switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a cream-and-tomato retro-poster wine shop page with a full-width red hero block, real bottle photographs, starburst stickers, a 36-bottle grid and an EN / 中文 language switch.
 
 Please follow these exact specifications:
 
@@ -44,6 +44,11 @@ Font roles: Schibsted Grotesk 400 / 500 for all UI text, Young Serif 400 only fo
 /* product card hovers */
 .cart-btn:hover { background-color: #eba900; border-color: #1a1a1a; text-decoration: none; }
 .stage:hover { background-color: #fcecc2; }
+/* bottle photos: product tile, arched frame on the sofa cards, cart thumbnail */
+.stage > :not(.bottle-shot) { z-index: 1; }
+.bottle-shot { aspect-ratio: 3 / 4; max-width: 100%; overflow: hidden; border: 1px solid #1a1a1a; border-radius: 16px; background: #fcecc2; }
+.bottle-frame { aspect-ratio: 3 / 5; overflow: hidden; border: 2px solid #1a1a1a; border-radius: 999px 999px 20px 20px; background: #fcecc2; box-shadow: 8px 8px 0 #1a1a1a; }
+.cart-thumb { width: 40px; height: 48px; flex-shrink: 0; object-fit: cover; border: 1px solid #1a1a1a; border-radius: 8px; }
 /* EN / 中文 switch */
 .lang button { height: 30px; padding: 0 9px; border: 1px solid #000000; border-radius: 9999px; font-size: 14px; line-height: 28px; background: transparent; color: #000000; }
 .lang button[aria-pressed="true"] { background: #1a1a1a; color: #ffecbd; }
@@ -61,27 +66,10 @@ html[lang="zh-CN"] .script-type { font-family: "Noto Sans SC", sans-serif; font-
 - Then, in this exact order: Header, PromoBar, `<main>` (Hero, Marquee A, Categories, Big Cards row 1, Big Cards row 2, Marquee B, Best Sellers heading, Product Grid, Newsletter, FAQ), Footer, Cart Drawer, Chat button.
 - All sections are full-bleed 1440px rows separated by 1px black borders (`border-black`); there is no centred max-width wrapper except the footer (`max-w-[1420px]`).
 - Two React contexts: `LangContext { lang, setLang }` and `CartContext { count, add, open, setOpen }`. `add()` increments `count` and opens the drawer.
-- Scroll reveal helper `Reveal` (used on every photo and drawn bottle below the hero): `<motion.div initial={{ opacity: 0, scale: zoom ? 0.9 : 1 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }} transition={{ duration: 0.2, ease: "easeInOut" }}>`; product bottles use `zoom`, photos and the big-card bottles do not.
-- Images: only these two photos, must be exactly these URLs: wood wall `https://picsum.photos/id/307/640/640` (category cards) and coffee cup `https://picsum.photos/id/63/1360/1360` (newsletter). Every bottle, can, sticker, logo and the sofa are drawn in code (section 4); no other images.
+- Scroll reveal helper `Reveal` (used on every photo below the hero): `<motion.div initial={{ opacity: 0, scale: zoom ? 0.9 : 1 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }} transition={{ duration: 0.2, ease: "easeInOut" }}>`; product photos use `zoom`, all other photos do not.
+- Images: every bottle, can and snack is a real photograph from Unsplash, referenced by photo id through `const photo = (id: string, w: number, h: number) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=75&auto=format``. The ids listed in sections 9, 10, 13, 14 and 17 must be used exactly; sizes: category cards `photo(id, 640, 640)`, big cards `photo(id, 480, 800)`, products `photo(id, 600, 800)`, newsletter `photo(id, 1360, 1360)`, cart rows `photo(id, 120, 144)`. Stickers, logo, cart star and the sofa are drawn in code (section 4); no other images.
 
 4. Drawn Art (copy exactly):
-- Bottle shapes (`viewBox="0 0 120 360"`, path `fill={glass}`, `stroke="#1a1a1a"`, `strokeWidth={2}`; capsule = `rect x={nx-1} y={top} width={nw+2} height={cap} rx={2}` filled with `cap`; highlight = `rect x={L+8} y={172} width={5} height={150} rx={2.5} fill="#ffffff" opacity={0.28}`):
-```ts
-const SHAPES = {
-  bordeaux: { d: "M50,20 H70 V115 C70,135 98,140 98,165 V342 Q98,352 88,352 H32 Q22,352 22,342 V165 C22,140 50,135 50,115 Z", nx: 50, nw: 20, top: 20, L: 22, R: 98, cap: 62 },
-  burgundy: { d: "M51,20 H69 V100 C69,160 100,170 100,215 V342 Q100,352 90,352 H30 Q20,352 20,342 V215 C20,170 51,160 51,100 Z", nx: 51, nw: 18, top: 20, L: 20, R: 100, cap: 58 },
-  flute: { d: "M48,20 H72 V105 C72,165 102,170 102,220 V342 Q102,354 90,354 H30 Q18,354 18,342 V220 C18,170 48,165 48,105 Z", nx: 48, nw: 24, top: 20, L: 18, R: 102, cap: 90 },
-  hock: { d: "M53,10 H67 V110 C67,165 92,175 92,215 V344 Q92,352 84,352 H36 Q28,352 28,344 V215 C28,175 53,165 53,110 Z", nx: 53, nw: 14, top: 10, L: 28, R: 92, cap: 60 },
-};
-```
-- Labels (`bw = R - L`, main shape `fill={labelColor}` with a 1.5px `#1a1a1a` stroke, details `fill={labelAccent}`):
-  - `rect`: rect `x=L+8 y=230 w=bw-16 h=88 rx=3`; details: rect `x=L+16 y=246 w=bw-32 h=8`, rect `x=L+16 y=262 w=(bw-32)*0.6 h=6`, circle `cx=60 cy=296 r=10`
-  - `arch`: path `M{L+8},318 V262 A{r},{r} 0 0 1 {R-8},262 V318 Z` with `r=(bw-16)/2`; details: circle `cx=60 cy=264 r=12`, rect `x=L+18 y=292 w=bw-36 h=6`
-  - `circle`: circle `cx=60 cy=272 r=min(bw/2-6, 38)`; details: ring circle `r*0.55` (`fill="none" strokeWidth={4}` in labelAccent), rect `x=48 y=269 w=24 h=6`
-  - `oval`: ellipse `cx=60 cy=274 rx=bw/2-8 ry=46`; details: rect `x=60-(rx-12) y=268 w=2*(rx-12) h=10`, circle `cx=60 cy=246 r=6`
-  - `band`: rect `x=L y=236 w=bw h=70`; details: rects `y=248` and `y=290` (full width, h=6), circle `cx=60 cy=271 r=9`
-  - `diamond`: polygon `60,224 {R-6},274 60,324 {L+6},274`; detail polygon `60,250 {60+(R-66)/2},274 60,298 {60-(54-L)/2},274`
-- Four-pack can (`kind: "can"`, `viewBox="0 0 240 220"`): three cans at x = 16, 88, 160 (`rect y=50 w=64 h=150 rx=8` in `glass`, 2px ink stroke), label band `rect y=104 h=46` in `labelColor`, accent dot `circle cx=x+32 cy=127 r=11`, highlight `rect x=x+8 y=62 w=5 h=128 rx=2.5 #ffffff 0.3`, cardboard carrier `rect x=8 y=36 w=224 h=30 rx=6 fill="#c99a5b"` with handle `rect x=100 y=44 w=40 h=12 rx=6` in ink.
 - Starburst sticker (`viewBox="0 0 100 100"`, group `rotate(-12 50 50)`): polygon of 40 points alternating radius 50 / 41 around (50, 50) starting at the top (`ang = PI*i/20 - PI/2`), `fill="#1a1a1a"`; three centred `font-display` texts in `#f8a500`: "25%" (`y=44`, size 21), "OFF" (`y=63`, size 17), "ANY SIX" (`y=77`, size 9).
 - Logo: `<svg viewBox="0 0 104 40" className="h-[34px] w-auto lg:h-[40px]"><text x="2" y="17" className="font-script" fontSize="18" fill="#1a1a1a">Now &amp;</text><text x="24" y="37" className="font-script" fontSize="20" fill="#1a1a1a">Often</text></svg>`
 - Cart star: `<svg viewBox="0 0 48 48" className="absolute inset-0 m-auto h-[40px] w-[40px] lg:h-[52px] lg:w-[52px]"><path d="M24 2 L29 19 L46 24 L29 29 L24 46 L19 29 L2 24 L19 19 Z" fill="#f37121" stroke="#1a1a1a" strokeWidth="1.5" strokeLinejoin="round" /></svg>`
@@ -113,17 +101,17 @@ const SHAPES = {
 
 9. Categories (`<section className="flex flex-wrap border-b border-black">`):
 - Four links, `w-1/2 p-3 lg:w-1/4 lg:p-5` with right borders between columns (`border-r` on 1 and 3, `lg:border-r` on 2; columns 1–2 also `border-b lg:border-b-0` for the mobile 2 × 2 grid).
-- Card art `relative aspect-square overflow-hidden rounded-[20px]` (transparent, no border, no shadow), layers in order: wood photo (`Reveal` fade, `absolute inset-0`, `object-cover`), tint `absolute inset-0 bg-[#b4581f] opacity-60 mix-blend-multiply`, yellow table `absolute inset-x-0 bottom-0 h-[28%] border-t border-black/30 bg-[#f2d21b]`, bottle `absolute bottom-[10%] left-1/2 h-[66%] w-auto -translate-x-1/2`, label `poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]`, sticker `absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]`.
+- Card art `relative aspect-square overflow-hidden rounded-[20px]` (transparent, no border, no shadow), layers in order: bottle photo filling the card (`Reveal` fade on `absolute inset-0`, `<img src={photo(id, 640, 640)} alt="" className="h-full w-full object-cover" loading="lazy" />`), label `poster-type-sm font-display absolute inset-x-0 top-[52%] -translate-y-1/2 text-center text-[30px] leading-none text-[#f8a500] lg:text-[54px]`, sticker `absolute right-2 top-2 h-[58px] w-[58px] lg:right-3 lg:top-3 lg:h-[100px] lg:w-[100px]`.
 - Below: `<h3 className="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">` and `<span className="mt-4 block text-[15px] leading-none">→ → →</span>`.
-- Data (label / caption / bottle): RED / RED WINE / `bordeaux #2b1a1f cap #d9a400 rect #2f9d8f + #f8a500`; WHITE / WHITE WINE / `hock #e9d27c cap #f6efe0 arch #ffffff + #2f6fd6`; ROSÉ / ROSÉ WINE / `bordeaux #f2a08a cap #d9a400 oval #f6efe0 + #1a1a1a`; BUBBLY / SPARKLING WINE / `flute #1d1a17 cap #1a1a1a band #cce499 + #1a1a1a`.
+- Data (label / caption / photo id): RED / RED WINE / `1569231993169-fe176108ac96` (red wine bottle and glass on a board); WHITE / WHITE WINE / `1561916542-c981c30f0cdb` (white wine bottle and glass on a board); ROSÉ / ROSÉ WINE / `1588982739125-3348243526b8` (rosé bottle between flowers on white); BUBBLY / SPARKLING WINE / `1758580815143-56b57211d579` (rosé sparkling bottle with two coupes).
 - Animation: photo fades in (Reveal); no hover.
 
 10. Big Cards (two rows): row 1 `<section className="flex flex-col border-b border-black lg:flex-row">`, row 2 `<section className="flex flex-col lg:flex-row">`.
 - Each card link `border-black p-3 lg:w-1/2 lg:p-5`; the left card adds `border-b lg:border-b-0 lg:border-r`.
-- Art `relative aspect-square overflow-hidden rounded-[20px]`: `corduroy absolute inset-0` sofa, bottle in `Reveal` (`absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2`), title `poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]` (one `block` span per line, colour inline), sticker `absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]`.
+- Art `relative aspect-square overflow-hidden rounded-[20px]`: `corduroy absolute inset-0` sofa, arched photo frame in `Reveal` (`bottle-frame absolute bottom-[6%] left-1/2 h-[72%] -translate-x-1/2`, containing `<img src={photo(id, 480, 800)} alt="" className="h-full w-full object-cover" loading="lazy" />`), title `poster-type font-display absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[52px] leading-[0.92] lg:text-[112px]` (one `block` span per line, colour inline), sticker `absolute right-[5%] top-[4%] h-[110px] w-[110px] lg:h-[190px] lg:w-[190px]`.
 - Below: `<h2 className="mt-4 text-[15px] font-medium uppercase leading-none lg:mt-5 lg:text-[25px]">` and `<span className="mt-2 block text-[13px] font-medium uppercase lg:text-[15px]">SHOP NOW</span>`.
-- Data (lines / caption / colour / bottle): ["CULT","PICKS"] / CULT PICKS / `#1f9d45` / `burgundy #e3cf8a cap #1a1a1a arch #f6efe0 + #7a1020`; ["UNDER","$50"] / WINES → UNDER FIFTY / `#9b5de5` / `bordeaux #1d1a17 cap #d72d1f band #e63946 + #ffecbd`; ["UNDER","$30"] / WINES → UNDER THIRTY / `#f8a500` / `hock #e6dc8a cap #f6efe0 circle #cce499 + #1f9d45`; ["ORGANIC"] / ORGANIC WINES / `#1f9d45` / `flute #1d1a17 cap #1a1a1a rect #5ab0c8 + #f8a500`.
-- Animation: bottle fades in; no hover.
+- Data (lines / caption / colour / photo id): ["CULT","PICKS"] / CULT PICKS / `#1f9d45` / `1517620034968-c04439d3618f` (stripe-capped bottle with eucalyptus); ["UNDER","$50"] / WINES → UNDER FIFTY / `#9b5de5` / `1716433586960-879dc7b4d607` (dark bottle on a marigold backdrop); ["UNDER","$30"] / WINES → UNDER THIRTY / `#f8a500` / `1678942903813-26c3055fc3b6` (bottle, glass and grapes on a lime-green backdrop); ["ORGANIC"] / ORGANIC WINES / `#1f9d45` / `1696189158608-969fd040ee47` (rosé bottle lying in pink blossom).
+- Animation: photo frame fades in; no hover.
 
 11. Marquee B: same container classes without `mt-5`; track `marquee-b flex shrink-0 whitespace-nowrap font-medium uppercase text-[18px] tracking-[0.08em] lg:text-[22px]`, separator `✦`, 32s linear infinite. Items: PICKED BY HUMANS, SHIPPED IN 2–4 DAYS, LOCAL & IMPORTED, TASTING BAR OPEN THURSDAYS, NO CODE NEEDED.
 
@@ -135,52 +123,52 @@ const SHAPES = {
   - Prices `mt-1 flex gap-2 text-[13px] lg:text-[16px]`: `<s className="opacity-60">{was}</s><span className="font-medium">{now}</span>`
   - Tag pill `mt-2 self-start rounded-full border border-black px-2 text-[11px] leading-[18px] lg:text-[12px]`, background: Lo-fi / Natural `#cce499`, Classic `#fcecc2`, Fresh Pick and Zero-Proof `#ffffff`
   - Wishlist toggle `absolute right-3 top-[58px] lg:right-5 lg:top-[66px]`, lucide `Heart` 18, filled and stroked `#e63946` when saved, aria-label "Save to wishlist"
-  - Stage `stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300` (hover tint `#fcecc2`): sticker `absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]`; when `lastFew`, pill "Last few!" `absolute right-0 top-2 rotate-6 rounded-full border border-black bg-[#e63946] px-2.5 py-1 font-display text-[11px] uppercase leading-none text-[#ffecbd] lg:text-[13px]`; bottle inside `Reveal zoom` sized `h-[230px] lg:h-[400px]` (cans `h-[150px] lg:h-[260px]`)
+  - Stage `stage relative mt-2 flex flex-1 items-center justify-center rounded-[20px] transition-colors duration-300` (hover tint `#fcecc2`): sticker `absolute left-0 top-1 h-[52px] w-[52px] lg:h-[88px] lg:w-[88px]`; when `lastFew`, pill "Last few!" `absolute right-0 top-2 rotate-6 rounded-full border border-black bg-[#e63946] px-2.5 py-1 font-display text-[11px] uppercase leading-none text-[#ffecbd] lg:text-[13px]`; photo tile `Reveal zoom` with `bottle-shot h-[230px] lg:h-[400px]` containing `<img src={photo(p.photo, 600, 800)} alt={name} className="h-full w-full object-cover" loading="lazy" />` (3:4 tile, 16px radius, 1px ink border; the sticker and the "Last few!" pill sit on top of the photo)
   - "Add to Cart" button `cart-btn mx-auto mt-2 h-[47px] rounded-[30px] border border-transparent px-[15px] text-[15px] underline underline-offset-4 transition-colors duration-300 lg:h-[62px] lg:rounded-[40px] lg:px-5 lg:text-[20px]` (hover fills `#eba900` with an ink border, no underline); click calls `add()`.
 - Data, must be exactly this:
 ```json
 [
-  {"name": "Paddock Lane Skin-Contact Riesling 2025", "was": "$34.00", "now": "$25.50", "tag": "Lo-fi / Natural", "kind": "hock", "glass": "#e8c66a", "cap": "#e9e2c8", "label": "arch", "labelColor": "#ffffff", "labelAccent": "#ff3409", "lastFew": false},
-  {"name": "Copperhill Adelaide Hills Chardonnay 2024", "was": "$42.00", "now": "$31.50", "tag": "Classic", "kind": "burgundy", "glass": "#e3cf8a", "cap": "#1a1a1a", "label": "oval", "labelColor": "#f6efe0", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Little Comet Sparkling Brut NV", "was": "$48.00", "now": "$36.00", "tag": "Classic", "kind": "flute", "glass": "#2f3b22", "cap": "#d9a400", "label": "rect", "labelColor": "#d72d1f", "labelAccent": "#f8a500", "lastFew": false},
-  {"name": "Tidewater Pinot Noir 2025", "was": "$31.00", "now": "$23.25", "tag": "Fresh Pick", "kind": "burgundy", "glass": "#1d1a17", "cap": "#ff7a1a", "label": "band", "labelColor": "#ff8a1f", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Juniper Row Grenache Rosé 2025", "was": "$28.00", "now": "$21.00", "tag": "Lo-fi / Natural", "kind": "bordeaux", "glass": "#f2a08a", "cap": "#f6efe0", "label": "circle", "labelColor": "#9b5de5", "labelAccent": "#ffecbd", "lastFew": true},
-  {"name": "Mossgate Field Blend 2024", "was": "$36.00", "now": "$27.00", "tag": "Fresh Pick", "kind": "burgundy", "glass": "#4f5f2a", "cap": "#1a1a1a", "label": "diamond", "labelColor": "#cce499", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Sundial Fiano 2025", "was": "$30.00", "now": "$22.50", "tag": "Fresh Pick", "kind": "bordeaux", "glass": "#e9d27c", "cap": "#f8a500", "label": "rect", "labelColor": "#2f6fd6", "labelAccent": "#ffecbd", "lastFew": false},
-  {"name": "Hollow Oak Shiraz 2023", "was": "$45.00", "now": "$33.75", "tag": "Classic", "kind": "bordeaux", "glass": "#1d1a17", "cap": "#7a1020", "label": "oval", "labelColor": "#f6efe0", "labelAccent": "#7a1020", "lastFew": false},
-  {"name": "Bluebell Pét-Nat Rosé 2025", "was": "$33.00", "now": "$24.75", "tag": "Lo-fi / Natural", "kind": "flute", "glass": "#f39a86", "cap": "#2f6fd6", "label": "arch", "labelColor": "#2f6fd6", "labelAccent": "#ffffff", "lastFew": false},
-  {"name": "Stonefruit Club Sauvignon Blanc 2025", "was": "$24.00", "now": "$18.00", "tag": "Fresh Pick", "kind": "bordeaux", "glass": "#e7dc8e", "cap": "#cce499", "label": "band", "labelColor": "#f8a500", "labelAccent": "#ff3409", "lastFew": false},
-  {"name": "Marigold Orange Pinot Gris 2025", "was": "$38.00", "now": "$28.50", "tag": "Lo-fi / Natural", "kind": "hock", "glass": "#e5902f", "cap": "#1a1a1a", "label": "circle", "labelColor": "#ffecbd", "labelAccent": "#e5902f", "lastFew": false},
-  {"name": "Night Heron Nebbiolo 2022", "was": "$64.00", "now": "$48.00", "tag": "Classic", "kind": "burgundy", "glass": "#1d1a17", "cap": "#1a1a1a", "label": "rect", "labelColor": "#14213d", "labelAccent": "#f8a500", "lastFew": false},
-  {"name": "Ferris Wheel Lambrusco NV", "was": "$26.00", "now": "$19.50", "tag": "Fresh Pick", "kind": "flute", "glass": "#1d1a17", "cap": "#e63946", "label": "circle", "labelColor": "#e63946", "labelAccent": "#ffffff", "lastFew": false},
-  {"name": "Saltbush Vermentino 2025", "was": "$29.00", "now": "$21.75", "tag": "Fresh Pick", "kind": "hock", "glass": "#e3d98c", "cap": "#3a8f5c", "label": "diamond", "labelColor": "#ffffff", "labelAccent": "#3a8f5c", "lastFew": false},
-  {"name": "Red Kite Cabernet Sauvignon 2022", "was": "$52.00", "now": "$39.00", "tag": "Classic", "kind": "bordeaux", "glass": "#1d1a17", "cap": "#1a1a1a", "label": "rect", "labelColor": "#f6efe0", "labelAccent": "#d72d1f", "lastFew": false},
-  {"name": "Lemon Grove Spritz Can 4-Pack", "was": "$18.00", "now": "$13.50", "tag": "Fresh Pick", "kind": "can", "glass": "#f6d23a", "cap": "#ffffff", "label": "band", "labelColor": "#ffffff", "labelAccent": "#ff3409", "lastFew": false},
-  {"name": "Quarry Road Chenin Blanc 2024", "was": "$35.00", "now": "$26.25", "tag": "Lo-fi / Natural", "kind": "burgundy", "glass": "#e6cf7a", "cap": "#8a5a1c", "label": "arch", "labelColor": "#f8a500", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Velvet Hour Gamay 2025", "was": "$32.00", "now": "$24.00", "tag": "Fresh Pick", "kind": "burgundy", "glass": "#2b1a1f", "cap": "#9b5de5", "label": "oval", "labelColor": "#9b5de5", "labelAccent": "#ffecbd", "lastFew": false},
-  {"name": "Wild Fennel Blanc de Blancs NV", "was": "$72.00", "now": "$54.00", "tag": "Classic", "kind": "flute", "glass": "#2f3b22", "cap": "#e9e2c8", "label": "rect", "labelColor": "#f6efe0", "labelAccent": "#2f3b22", "lastFew": true},
-  {"name": "Dusty Boots Tempranillo 2023", "was": "$27.00", "now": "$20.25", "tag": "Classic", "kind": "bordeaux", "glass": "#1d1a17", "cap": "#b5561d", "label": "band", "labelColor": "#b5561d", "labelAccent": "#ffecbd", "lastFew": false},
-  {"name": "Seaglass Albariño 2025", "was": "$31.00", "now": "$23.25", "tag": "Fresh Pick", "kind": "hock", "glass": "#dcd98e", "cap": "#5ab0c8", "label": "circle", "labelColor": "#5ab0c8", "labelAccent": "#ffffff", "lastFew": false},
-  {"name": "Moth & Lantern Syrah 2024", "was": "$39.00", "now": "$29.25", "tag": "Lo-fi / Natural", "kind": "burgundy", "glass": "#1d1a17", "cap": "#f8a500", "label": "diamond", "labelColor": "#1a1a1a", "labelAccent": "#f8a500", "lastFew": false},
-  {"name": "Coral Bay Rosé 2025", "was": "$22.00", "now": "$16.50", "tag": "Fresh Pick", "kind": "bordeaux", "glass": "#f4a294", "cap": "#ff3409", "label": "oval", "labelColor": "#ffffff", "labelAccent": "#ff3409", "lastFew": false},
-  {"name": "High Meadow Grüner Veltliner 2025", "was": "$34.00", "now": "$25.50", "tag": "Classic", "kind": "hock", "glass": "#e2dc90", "cap": "#1a1a1a", "label": "rect", "labelColor": "#cce499", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Tin Roof Montepulciano 2024", "was": "$25.00", "now": "$18.75", "tag": "Fresh Pick", "kind": "bordeaux", "glass": "#2b1a1f", "cap": "#9aa3a8", "label": "band", "labelColor": "#9aa3a8", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Honeycomb Late Harvest Semillon 2023", "was": "$30.00", "now": "$22.50", "tag": "Classic", "kind": "hock", "glass": "#d99a2b", "cap": "#f8a500", "label": "arch", "labelColor": "#ffecbd", "labelAccent": "#d99a2b", "lastFew": false},
-  {"name": "Pepperberry Sangiovese 2024", "was": "$33.00", "now": "$24.75", "tag": "Lo-fi / Natural", "kind": "burgundy", "glass": "#2b1a1f", "cap": "#d72d1f", "label": "circle", "labelColor": "#ffecbd", "labelAccent": "#d72d1f", "lastFew": false},
-  {"name": "Blood Orange Soda 4-Pack", "was": "$16.00", "now": "$12.00", "tag": "Zero-Proof", "kind": "can", "glass": "#ff7a1a", "cap": "#ffffff", "label": "band", "labelColor": "#ffecbd", "labelAccent": "#7a1020", "lastFew": false},
-  {"name": "Bright Side Prosecco NV", "was": "$24.00", "now": "$18.00", "tag": "Fresh Pick", "kind": "flute", "glass": "#2f3b22", "cap": "#f8a500", "label": "oval", "labelColor": "#f8a500", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Cinder Cone Mencía 2023", "was": "$41.00", "now": "$30.75", "tag": "Lo-fi / Natural", "kind": "bordeaux", "glass": "#1d1a17", "cap": "#1a1a1a", "label": "diamond", "labelColor": "#ff3409", "labelAccent": "#1a1a1a", "lastFew": false},
-  {"name": "Pale Moon Pinot Blanc 2025", "was": "$29.00", "now": "$21.75", "tag": "Fresh Pick", "kind": "burgundy", "glass": "#ece0a0", "cap": "#cfd6e6", "label": "circle", "labelColor": "#14213d", "labelAccent": "#ffecbd", "lastFew": false},
-  {"name": "Old Fence Mataro 2022", "was": "$46.00", "now": "$34.50", "tag": "Classic", "kind": "bordeaux", "glass": "#1d1a17", "cap": "#5a3a1a", "label": "rect", "labelColor": "#e9d8b4", "labelAccent": "#5a3a1a", "lastFew": false},
-  {"name": "Cloudline Riesling 2024", "was": "$27.00", "now": "$20.25", "tag": "Classic", "kind": "hock", "glass": "#e6dc8a", "cap": "#5ab0c8", "label": "band", "labelColor": "#ffffff", "labelAccent": "#5ab0c8", "lastFew": false},
-  {"name": "Kingfisher Chilled Red 2025", "was": "$28.00", "now": "$21.00", "tag": "Lo-fi / Natural", "kind": "burgundy", "glass": "#3a1a22", "cap": "#2f9d8f", "label": "arch", "labelColor": "#2f9d8f", "labelAccent": "#ffecbd", "lastFew": false},
-  {"name": "Lighthouse Crémant Rosé NV", "was": "$54.00", "now": "$40.50", "tag": "Classic", "kind": "flute", "glass": "#f2a08a", "cap": "#f6efe0", "label": "oval", "labelColor": "#ffffff", "labelAccent": "#e63946", "lastFew": false},
-  {"name": "Field Day Zero-Alc Sparkling NV", "was": "$20.00", "now": "$15.00", "tag": "Zero-Proof", "kind": "flute", "glass": "#2f3b22", "cap": "#cce499", "label": "rect", "labelColor": "#cce499", "labelAccent": "#2f3b22", "lastFew": false}
+  {"name": "Paddock Lane Skin-Contact Riesling 2025", "was": "$34.00", "now": "$25.50", "tag": "Lo-fi / Natural", "photo": "1783341239134-f3de6bf94243", "lastFew": false},
+  {"name": "Copperhill Adelaide Hills Chardonnay 2024", "was": "$42.00", "now": "$31.50", "tag": "Classic", "photo": "1548701427-ce7529d732b7", "lastFew": false},
+  {"name": "Little Comet Sparkling Brut NV", "was": "$48.00", "now": "$36.00", "tag": "Classic", "photo": "1743184579851-5ec9972100b3", "lastFew": false},
+  {"name": "Tidewater Pinot Noir 2025", "was": "$31.00", "now": "$23.25", "tag": "Fresh Pick", "photo": "1676024462895-619539731e07", "lastFew": false},
+  {"name": "Juniper Row Grenache Rosé 2025", "was": "$28.00", "now": "$21.00", "tag": "Lo-fi / Natural", "photo": "1614208406223-5b78888e8b4b", "lastFew": true},
+  {"name": "Mossgate Field Blend 2024", "was": "$36.00", "now": "$27.00", "tag": "Fresh Pick", "photo": "1717092068522-14f940bfa10e", "lastFew": false},
+  {"name": "Sundial Fiano 2025", "was": "$30.00", "now": "$22.50", "tag": "Fresh Pick", "photo": "1562160147-8318b0faa259", "lastFew": false},
+  {"name": "Hollow Oak Shiraz 2023", "was": "$45.00", "now": "$33.75", "tag": "Classic", "photo": "1592119748016-a61c40a44320", "lastFew": false},
+  {"name": "Bluebell Pét-Nat Rosé 2025", "was": "$33.00", "now": "$24.75", "tag": "Lo-fi / Natural", "photo": "1783341239463-2d7105fb3d18", "lastFew": false},
+  {"name": "Stonefruit Club Sauvignon Blanc 2025", "was": "$24.00", "now": "$18.00", "tag": "Fresh Pick", "photo": "1587057113573-743b565ac078", "lastFew": false},
+  {"name": "Marigold Orange Pinot Gris 2025", "was": "$38.00", "now": "$28.50", "tag": "Lo-fi / Natural", "photo": "1623870605316-bf5942ddb1d3", "lastFew": false},
+  {"name": "Night Heron Nebbiolo 2022", "was": "$64.00", "now": "$48.00", "tag": "Classic", "photo": "1577996947118-d820138a697e", "lastFew": false},
+  {"name": "Ferris Wheel Lambrusco NV", "was": "$26.00", "now": "$19.50", "tag": "Fresh Pick", "photo": "1652283818104-697ce60648fc", "lastFew": false},
+  {"name": "Saltbush Vermentino 2025", "was": "$29.00", "now": "$21.75", "tag": "Fresh Pick", "photo": "1710001582783-b4180273049a", "lastFew": false},
+  {"name": "Red Kite Cabernet Sauvignon 2022", "was": "$52.00", "now": "$39.00", "tag": "Classic", "photo": "1615212995111-bf114785c412", "lastFew": false},
+  {"name": "Lemon Grove Spritz Can 4-Pack", "was": "$18.00", "now": "$13.50", "tag": "Fresh Pick", "photo": "1649175933768-ea791dc3b635", "lastFew": false},
+  {"name": "Quarry Road Chenin Blanc 2024", "was": "$35.00", "now": "$26.25", "tag": "Lo-fi / Natural", "photo": "1719905260072-708b8b9fdd7b", "lastFew": false},
+  {"name": "Velvet Hour Gamay 2025", "was": "$32.00", "now": "$24.00", "tag": "Fresh Pick", "photo": "1713774788189-2cfff9b6b937", "lastFew": false},
+  {"name": "Wild Fennel Blanc de Blancs NV", "was": "$72.00", "now": "$54.00", "tag": "Classic", "photo": "1540033307641-353389a68e2a", "lastFew": true},
+  {"name": "Dusty Boots Tempranillo 2023", "was": "$27.00", "now": "$20.25", "tag": "Classic", "photo": "1783341240296-cec6bebc49a0", "lastFew": false},
+  {"name": "Seaglass Albariño 2025", "was": "$31.00", "now": "$23.25", "tag": "Fresh Pick", "photo": "1668204038830-91067287b3a9", "lastFew": false},
+  {"name": "Moth & Lantern Syrah 2024", "was": "$39.00", "now": "$29.25", "tag": "Lo-fi / Natural", "photo": "1733775882480-82601e835996", "lastFew": false},
+  {"name": "Coral Bay Rosé 2025", "was": "$22.00", "now": "$16.50", "tag": "Fresh Pick", "photo": "1658754491318-1f6d8b724f6b", "lastFew": false},
+  {"name": "High Meadow Grüner Veltliner 2025", "was": "$34.00", "now": "$25.50", "tag": "Classic", "photo": "1616438591016-b82421f9ccfb", "lastFew": false},
+  {"name": "Tin Roof Montepulciano 2024", "was": "$25.00", "now": "$18.75", "tag": "Fresh Pick", "photo": "1599153616848-4bb3fa7a1b3a", "lastFew": false},
+  {"name": "Honeycomb Late Harvest Semillon 2023", "was": "$30.00", "now": "$22.50", "tag": "Classic", "photo": "1707827914939-5a8e2e439870", "lastFew": false},
+  {"name": "Pepperberry Sangiovese 2024", "was": "$33.00", "now": "$24.75", "tag": "Lo-fi / Natural", "photo": "1768328155496-c66f09b96732", "lastFew": false},
+  {"name": "Blood Orange Soda 4-Pack", "was": "$16.00", "now": "$12.00", "tag": "Zero-Proof", "photo": "1781560149214-19cb36dd756d", "lastFew": false},
+  {"name": "Bright Side Prosecco NV", "was": "$24.00", "now": "$18.00", "tag": "Fresh Pick", "photo": "1782329566851-c0748a5577b6", "lastFew": false},
+  {"name": "Cinder Cone Mencía 2023", "was": "$41.00", "now": "$30.75", "tag": "Lo-fi / Natural", "photo": "1530367184358-c28b2007c3a1", "lastFew": false},
+  {"name": "Pale Moon Pinot Blanc 2025", "was": "$29.00", "now": "$21.75", "tag": "Fresh Pick", "photo": "1671706737032-ffccd46f34ff", "lastFew": false},
+  {"name": "Old Fence Mataro 2022", "was": "$46.00", "now": "$34.50", "tag": "Classic", "photo": "1628187832510-94b4d90445af", "lastFew": false},
+  {"name": "Cloudline Riesling 2024", "was": "$27.00", "now": "$20.25", "tag": "Classic", "photo": "1790029410263-ff37870a4341", "lastFew": false},
+  {"name": "Kingfisher Chilled Red 2025", "was": "$28.00", "now": "$21.00", "tag": "Lo-fi / Natural", "photo": "1600320183522-aa3523b18a46", "lastFew": false},
+  {"name": "Lighthouse Crémant Rosé NV", "was": "$54.00", "now": "$40.50", "tag": "Classic", "photo": "1600321894112-7b49f879968a", "lastFew": false},
+  {"name": "Field Day Zero-Alc Sparkling NV", "was": "$20.00", "now": "$15.00", "tag": "Zero-Proof", "photo": "1622736429567-3956da4b5b6b", "lastFew": false}
 ]
 ```
 
 14. Newsletter (`<section className="flex flex-col border-b border-black lg:flex-row">`):
-- Left `border-b border-black p-3 lg:w-1/2 lg:border-b-0 lg:border-r lg:p-5`: coffee photo in `Reveal`, `aspect-square w-full rounded-[20px] object-cover`, alt "Coffee cup on a red table".
+- Left `border-b border-black p-3 lg:w-1/2 lg:border-b-0 lg:border-r lg:p-5`: still-life photo `photo("1707827915071-228d086de69f", 1360, 1360)` (wine bottle, grapes and a lemon in afternoon sun) in `Reveal`, `aspect-square w-full rounded-[20px] object-cover`, alt "Wine bottle, grapes and a lemon in afternoon sun".
 - Right `p-3 lg:w-1/2 lg:p-5`: `<h2 className="text-[45px] font-medium leading-none tracking-[-0.02em] lg:text-[60px]">Stay in the loop!</h2>`; `<h3 className="mt-6 text-[15px] font-medium uppercase leading-[1.05] lg:text-[25px]">JOIN OUR LIST FOR FIRST DIBS ON NEW RELEASES, SMALL-BATCH ALLOCATIONS, TASTING NIGHTS AND THE ODD BOTTLE WE CAN'T STOP TALKING ABOUT.</h3>`; form `mt-6 flex flex-col gap-4`: email input placeholder "Your email" (`h-[47px] rounded-[40px] border border-black bg-transparent px-5 text-[15px] placeholder:text-black/50 lg:h-[62px] lg:text-[20px]`) and button "Sign Me Up!" (`h-[47px] rounded-[40px] bg-[#eba900] text-[15px] transition-colors duration-300 hover:bg-[#d29700] lg:h-[62px] lg:text-[20px]`); `<p className="mt-4 text-[15px] lg:text-[20px]">One email a week, tops. Unsubscribe anytime and we'll still be friends.</p>`.
 - Animation: photo fades in; button hover only.
 
@@ -202,7 +190,7 @@ const SHAPES = {
 
 17. Cart Drawer and Chat button:
 - Backdrop `fixed inset-0 z-40 bg-[rgba(89,97,29,0.5)] transition-opacity duration-300`, `opacity-0 pointer-events-none` when closed; click closes.
-- Drawer `<aside className="fixed right-0 top-0 z-50 flex h-full w-[92vw] max-w-[400px] flex-col border-l border-black bg-[#ffecbd] transition-transform duration-300">`, `translate-x-full` when closed. Header row `flex items-center justify-between border-b border-black px-5 py-4`: "Your Cart (count)" `text-[25px] font-medium leading-none` + close button lucide `X` 24 (aria-label "Close cart"). Then "Six bottles unlocks 25% off. Keep adding!" (`px-5 py-4 text-[16px]`), a progress track `mx-5 h-[10px] overflow-hidden rounded-full border border-black` with `bg-[#ff3409]` fill at `min(100, count/6*100)%`, "Pair it with" (`mt-6 px-5 pb-2 text-[16px] font-medium uppercase`), five rows `flex items-center gap-3 border-t border-black px-5 py-3` (48px bottle, name + price `text-[15px]`, button "Add" `h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] hover:bg-[#d29700]` calling `add()`): Picnic Rosé Can $9.00 (`bordeaux #f2a08a cap #f6efe0 circle #ffffff + #ff3409`), Ginger Fizz Soda $6.00 (`hock #e9d27c cap #1a1a1a band #f8a500 + #1a1a1a`), House Red 1L $22.00 (`burgundy #2b1a1f cap #d72d1f rect #f6efe0 + #d72d1f`), Olive Oil Crisps $7.50 (`flute #4f5f2a cap #cce499 oval #cce499 + #1a1a1a`), Tinned Sardines $12.00 (`bordeaux #5ab0c8 cap #1a1a1a diamond #ffecbd + #1a1a1a`). Footer `border-t border-black p-5`: "Subtotal" / "$0.00" row and "Checkout →" button `h-[48px] w-full rounded-full bg-[#eb6e15] text-[18px] text-[#ffecbd]`.
+- Drawer `<aside className="fixed right-0 top-0 z-50 flex h-full w-[92vw] max-w-[400px] flex-col border-l border-black bg-[#ffecbd] transition-transform duration-300">`, `translate-x-full` when closed. Header row `flex items-center justify-between border-b border-black px-5 py-4`: "Your Cart (count)" `text-[25px] font-medium leading-none` + close button lucide `X` 24 (aria-label "Close cart"). Then "Six bottles unlocks 25% off. Keep adding!" (`px-5 py-4 text-[16px]`), a progress track `mx-5 h-[10px] overflow-hidden rounded-full border border-black` with `bg-[#ff3409]` fill at `min(100, count/6*100)%`, "Pair it with" (`mt-6 px-5 pb-2 text-[16px] font-medium uppercase`), five rows `flex items-center gap-3 border-t border-black px-5 py-3` (photo thumbnail `<img src={photo(id, 120, 144)} alt="" className="cart-thumb" loading="lazy" />`, name + price `text-[15px]`, button "Add" `h-[31px] w-[120px] border border-[#eba900] bg-[#eba900] text-[15px] hover:bg-[#d29700]` calling `add()`): Picnic Rosé Can $9.00 (`1781560149584-813bd5d398af`, pink can on a stump), Ginger Fizz Soda $6.00 (`1626868207738-e5bc2c3e828a`, three cans in a box), House Red 1L $22.00 (`1569231993169-fe176108ac96`, the RED category photo), Olive Oil Crisps $7.50 (`1599490659101-963323d1da50`, crisps on yellow), Tinned Sardines $12.00 (`1658206888745-ffcde44b1937`, open sardine tin). Footer `border-t border-black p-5`: "Subtotal" / "$0.00" row and "Checkout →" button `h-[48px] w-full rounded-full bg-[#eb6e15] text-[18px] text-[#ffecbd]`.
 - Chat button `fixed bottom-5 right-5 z-30 flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#eb6e15] text-[#ffecbd] shadow-[0_8px_24px_rgba(0,0,0,0.16)]`, lucide `MessageCircle` 26, aria-label "Chat with us".
 
 18. Language (EN / 中文):
@@ -275,7 +263,7 @@ const SHAPES = {
   "Your email": "你的邮箱",
   "Sign Me Up!": "帮我订阅！",
   "One email a week, tops. Unsubscribe anytime and we'll still be friends.": "每周最多一封，随时退订，我们依然是朋友。",
-  "Coffee cup on a red table": "红色桌面上的一杯咖啡",
+  "Wine bottle, grapes and a lemon in afternoon sun": "午后阳光下的酒瓶、葡萄和柠檬",
   "FAQs": "常见问题",
   "How does the mix-six deal work?": "任选六瓶优惠怎么算？",
   "Add any six bottles to your cart and 25% comes off automatically at checkout. Mix reds, whites and bubbles however you like.": "购物车里放满任意六瓶，结账时自动减 25%。红、白、起泡随你搭配。",
@@ -359,10 +347,10 @@ const SHAPES = {
 - Respect `prefers-reduced-motion` (section 2 rule) and render reveals without motion.
 
 20. Design Constraints (do not deviate):
-- Use only these colours: cream `#ffecbd`, tomato `#ff3409`, marigold `#f8a500`, honey `#eba900` (hover `#d29700`), sofa orange `#f37121`, chat orange `#eb6e15`, ink `#000000` / `#1a1a1a`, nav red `#e63946`, wood tint `#b4581f`, table yellow `#f2d21b`, panel cream `#fcecc2`, pale green `#cce499`, olive backdrop `rgba(89,97,29,0.5)`, plus the listed lettering and bottle colours.
+- Use only these colours: cream `#ffecbd`, tomato `#ff3409`, marigold `#f8a500`, honey `#eba900` (hover `#d29700`), sofa orange `#f37121`, chat orange `#eb6e15`, ink `#000000` / `#1a1a1a`, nav red `#e63946`, panel cream `#fcecc2`, pale green `#cce499`, olive backdrop `rgba(89,97,29,0.5)`, plus the listed lettering colours; all other colour comes from the photographs.
 - Every divider is a 1px solid black line; rows and columns meet edge to edge with no gaps or gutters between them.
-- Only one box-shadow on the page: the chat button. Cards, photos and buttons have no shadows; depth on lettering comes only from the stacked `text-shadow` classes.
-- Corner radius is 20px for all art frames and FAQ rows, 40px (30px mobile) for the cart / form buttons, fully round for the hero button, tag pills and the language switch; the drawer's "Add" buttons are square.
+- Only two box-shadows on the page: the chat button and the hard `8px 8px 0 #1a1a1a` offset under the arched photo frames. Cards, product photos and buttons have no shadows; depth on lettering comes only from the stacked `text-shadow` classes.
+- Corner radius is 20px for all art frames and FAQ rows, 16px for product photo tiles, 8px for cart thumbnails, 40px (30px mobile) for the cart / form buttons, fully round for the hero button, tag pills and the language switch; the drawer's "Add" buttons are square.
 - Body and heading weights are only 400 and 500; all display lettering uses Bowlby One or Leckerli One, never a bold sans.
-- No photographs of products: every bottle, can, sticker and the sofa is drawn as specified.
+- Products are shown only as the listed Unsplash photographs (one per product, no drawn or generated bottles); the stickers, the logo and the sofa are drawn as specified.
 - Do not add sections, carousels, badges, icons or copy that are not listed above.

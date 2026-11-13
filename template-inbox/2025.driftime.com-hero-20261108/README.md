@@ -58,3 +58,8 @@
 - 禁用词计数 0;域名命中:仅本文件
 - 封面:make-cover.mjs 截首屏 1440×900 → 1200×750 webp(23 KB),内容完整(首屏只有文字和渐变,忠于设计)
 - 临时文件:按 brief 只删除会话的 site-capture/2025.driftime.com 目录(未用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后要求发布。文件没有改动(页面没有外部图片,只请求 Google Fonts)。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `362705f2aea0`;上传前查重无同名条目
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 20569 字节、封面 23370 字节,与本地一致;`GET /api/items` 里 status=published,提示词和源码都有;线上共 98 个条目

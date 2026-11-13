@@ -8,7 +8,6 @@
   --color-earth: #3a6443;
   --color-sand: #f4ebde;
   --color-vine: #29a45a;
-  --color-leaf: #2e9a4e;
 }
 html {
   background-color: #f9f5ee;
@@ -23,6 +22,9 @@ html[lang="zh-CN"] .bc-title { line-height: 1.3; word-break: keep-all; }
 html[lang="zh-CN"] p { text-wrap: pretty; }
 
 .bc-lang[aria-pressed="true"] { background: #3a6443; color: #f9f5ee; }
+.bc-art { display: flex; gap: 18px; aspect-ratio: 384 / 179; }
+.bc-art img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; border-radius: 50% 50% 12px 12px / 32.4% 32.4% 12px 12px; }
+@media (max-width: 1023px) { .bc-art { gap: 10px; } }
 (The `.bc-art` fade from the prompt is done with motion `whileInView` below.)
 */
 import { createContext, useContext, useEffect, useState } from "react";
@@ -36,7 +38,7 @@ const ZH: Record<string, string> = {
   "Chosen by hand, sent every month": "亲手挑选，每月寄到",
   "Each month Bramblecup gathers three living wines from growers we know by name. Every box arrives with tasting notes, a seasonal recipe and the story behind each bottle.": "每个月，Bramblecup 从熟识的酒农那里挑出三瓶自然酒。每一盒都附有品鉴笔记、一道应季食谱，以及每瓶酒背后的故事。",
   "Start your box": "开始订阅",
-  "A sprouting plant, a wine bottle and a bird in flight": "发芽的植物、酒瓶和飞鸟",
+  "Grapes on the vine, a wine bottle and a glass of white wine": "藤上的葡萄、酒瓶和一杯白葡萄酒",
   "Language": "语言",
   "Bramblecup — Monthly box CTA": "Bramblecup — 每月酒盒 CTA",
 };
@@ -68,19 +70,9 @@ function LangSwitch() {
   );
 }
 
-// A sprouting plant, a wine bottle and a bird in flight — flat cut-paper silhouettes
-function Silhouettes({ label }: { label: string }) {
-  return (
-    <svg className="block h-auto w-full" viewBox="0 0 384 179" fill="#2e9a4e" role="img" aria-label={label}>
-      <path d="M52 176 C49 150 50 118 48 66" fill="none" stroke="#2e9a4e" strokeWidth="5" strokeLinecap="round" />
-      <path d="M48 70 C30 62 16 46 18 30 C20 18 32 14 40 22 C38 10 44 2 52 2 C60 2 66 10 63 22 C72 14 84 18 84 30 C84 46 68 62 48 70 Z" />
-      <path d="M50 118 C62 100 86 94 108 104 C96 122 72 130 50 118 Z" />
-      <path d="M49 150 C40 136 18 132 2 140 C12 156 34 162 49 150 Z" />
-      <path d="M164 4 C164 2 166 1 168 1 H178 C180 1 182 2 182 4 V46 C182 60 198 70 198 104 V172 C198 175 196 177 193 177 H153 C150 177 148 175 148 172 V104 C148 70 164 60 164 46 Z" />
-      <path d="M238 12 C266 2 300 6 318 30 C324 38 328 44 330 50 L382 40 C376 54 364 62 348 66 C356 98 352 136 336 168 C330 178 316 178 318 164 C322 132 316 110 302 98 L268 128 C262 112 254 96 246 80 L298 70 C286 46 264 28 238 12 Z" />
-    </svg>
-  );
-}
+// Grapes on the vine, a wine bottle and a glass of white wine: three arched Unsplash photos
+const PHOTOS = ["1720135325422-8cc7f7f9014a", "1717092068522-14f940bfa10e", "1597905722448-a1df7c00000a"];
+const photo = (id: string) => `https://images.unsplash.com/photo-${id}?w=240&h=360&fit=crop&q=75&auto=format`;
 
 function Cta() {
   const t = useT();
@@ -97,8 +89,10 @@ function Cta() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
+          role="img"
+          aria-label={t("Grapes on the vine, a wine bottle and a glass of white wine")}
         >
-          <Silhouettes label={t("A sprouting plant, a wine bottle and a bird in flight")} />
+          {PHOTOS.map((id) => (<img key={id} src={photo(id)} alt="" />))}
         </motion.figure>
         <div className="mx-auto mt-8 max-w-[480px] lg:mt-10">
           <p className="text-[16px] leading-[1.14] tracking-[-0.02em] lg:text-[24px]">

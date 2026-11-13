@@ -43,10 +43,10 @@
 
 | 原站 | 本模板 |
 |---|---|
-| familjen(自托管的 Familjen Grotesk) | Familjen Grotesk(Google Fonts,自己的链接加载) |
-| neueHaas(Neue Haas Grotesk,商业字体) | Inter |
+| familjen(自托管的 Familjen Grotesk) | Instrument Serif 400 / 斜体(Google Fonts);2026-11-13 用户要求换英语字体,之前是 Familjen Grotesk |
+| neueHaas(Neue Haas Grotesk,商业字体) | DM Sans 400 / 600 / 斜体 800(2026-11-13 前是 Inter) |
 | 中文 | 站点气质属「中性无衬线 / 工作室」,中文标题和正文都用 Noto Sans SC 400,接在英文字体后面;中文下标题行高 1.3、字距归零 |
-| 卡 1、卡 3 循环视频(狮子头拟人) | Picsum 静态人物照片(换成普通人像,不沿用创意) |
+| 卡 1、卡 3 循环视频(狮子头拟人) | Unsplash 静态人物照片(换成普通人像,不沿用创意) |
 | 卡 1 的奖项 logo 轮换 | 5 个自绘几何 SVG(圆环、三角、四角星、双竖条、半圆) |
 | 5 个真实合作方 logo | 虚构字标 quorra / HALDEN / TESSEL ATELIER / nimbusrow / OAKVALE(纯文字 + 简单 SVG) |
 | 原站标题、副标、标签、说明和数字 | 全部重写:At a glance;60+ / 1.2K+ / 24+ 等均为虚构 |
@@ -58,8 +58,11 @@
 
 | 位置 | 来源 | 作者 / 许可 |
 |---|---|---|
-| 卡 1 人物照 | https://picsum.photos/id/1005/720/880 | Matthew Wiebe,Unsplash(https://unsplash.com/photos/tBtuxtLvAZs),经 Lorem Picsum |
-| 卡 3 人像 | https://picsum.photos/id/1027/600/450 | Roksolana Zasiadko,Unsplash(https://unsplash.com/photos/LyeduBb2Auk),经 Lorem Picsum |
+| 卡 1 人物照 | https://images.unsplash.com/photo-1650055679692-204bc4a243d7?w=720&h=880&fit=crop&q=75&auto=format | Unsplash(https://unsplash.com/photos/mgsiMjGJduM),Unsplash License |
+| 卡 3 人像 | https://images.unsplash.com/photo-1637325262485-5cf1abb98c05?w=600&h=450&fit=crop&q=75&auto=format | Unsplash(https://unsplash.com/photos/UWUlKFicthA) |
+| 标题里的胶囊小图 | https://images.unsplash.com/photo-1695712551704-685891ef2c5c?w=240&h=128&fit=crop&q=75&auto=format | Unsplash(https://unsplash.com/photos/z46zJzbt6EM) |
+| 卡 2 圆环照片 | https://images.unsplash.com/photo-1565371557106-c2abcc6fb36a?w=440&h=440&fit=crop&q=75&auto=format | Unsplash(https://unsplash.com/photos/Yzqq5YssljQ) |
+| 卡 3 头像 ×3 | images.unsplash.com,id 见 App.tsx 的 `FACES` | Unsplash(https://unsplash.com/photos/O9PGFf7fDEI 、https://unsplash.com/photos/40KbYdCYuHw 、https://unsplash.com/photos/Qt0ogPnhGWY) |
 
 两张都放到 600px 宽逐张看过:没有可读文字和品牌标志(候选 id 91 相机上有品牌字样,已弃用)。
 
@@ -90,7 +93,20 @@
 - 交互:滚到底后三张卡平放(rotateX 0、opacity 1),数字列实测滑到 60 / 1.2K / 24;开关中英来回切换正常,`<html lang>` 同步,标题逐字重排;语言按钮悬停变色
 - 动效对照:原站整页 reveals 20 组(本块所在高度 1 组:标题 + 字母 11 个元素),预览 1 组(卡片翻起);原站本块无 sticky、无指针视差(interaction-probe 的视差都在首屏和 12304px 处),预览也没有
 - i18n-check:1440 / 390 × en / zh 全部通过(放行 Morrowfield、quorra、HALDEN、TESSEL、ATELIER、nimbusrow、OAKVALE);「可能溢出」提示只来自标题的 `sr-only` 文字层(裁剪用,看不见),截图确认无溢出。中文截图:说明文字经过调整,无单字成行
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos(Picsum 跳转);编译后无 cdn.tailwindcss.com,无原站域名
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 前是 picsum.photos);编译后无 cdn.tailwindcss.com,无原站域名
 - App.tsx:tsc 只报找不到 react / motion 类型(仓库未装依赖)及由此带来的隐式 any,无语法错误
 - 封面:make-cover.mjs 截首屏时卡片还在翻起中途,所以自己用 Playwright 在 1600×1000(16:10,`prefers-reduced-motion` 让卡片平放、数字终值)滚到 120px 截图,2 倍像素缩成 1200×750 webp;标题、三张卡、合作方一行和语言开关都在画面里
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 2026-11-13 换英语字体、加图片元素
+
+- 用户要求换英语字体并增加一些图片元素
+- 字体:标题和三个数字从 Familjen Grotesk 换成衬线展示字 Instrument Serif(标题最后一个词用斜体,桌面 104px / 手机 40px,字距 -0.035em;数字 52px / 46px);正文、标签、按钮从 Inter 换成 DM Sans;中文标题配 Noto Serif SC。合作方字标里 quorra 改成衬线斜体,HALDEN、OAKVALE 改用 DM Sans(Instrument Serif 没有粗体)
+- 图片:原来两张 Picsum 照片在用户这边加载不出来,换成 Unsplash;另外新增三处:标题里「At a」和「glance」之间的胶囊小图(中文放在标题中间)、卡 2 白色圆盘外面的一圈建筑照片、卡 3 左上角的三个黑白头像。全页共 7 张图,都没有可读文字或品牌标志
+- 做法:新样式都写成 `.kf-*` 自定义 CSS(App.tsx 顶部、prompt.md 第 1 节),没有新增 Tailwind 类,preview.html 没有重新编译,只把预编译 CSS 里 `.font-display` / `.font-sans` 的字体名改了
+- 验证:1440 和 390 两个宽度、中英文都截图看过,7 张图和 5 个字体文件都加载成功,无脚本报错、无横向溢出;App.tsx `tsc --noEmit --strict` 通过;封面重新生成
+- 没做:compare.js 没重跑(原站探针数据已删)。这次改了标题字号和字体,上文「验收记录」里的分数和各项对比是改之前的结果,这个模板本来就是「未达标」(92 分)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后同意按例外发布(台账里 compare 分 92,未达标)。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `f1ed5d51901c`;上传前按品牌名查重,没有重复。线上地址 https://design-vault-chi.vercel.app/t/f1ed5d51901c

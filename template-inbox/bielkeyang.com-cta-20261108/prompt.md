@@ -3,12 +3,12 @@ Create a React frontend using Tailwind CSS v4, the `motion/react` library for an
 Please follow these exact specifications:
 
 1. Global CSS & Fonts (`index.css`):
-Load this exact Google Fonts stylesheet (Figtree for headlines and names, IBM Plex Mono for all small uppercase text, Noto Sans SC for Chinese) and set the Tailwind font variables:
-`https://fonts.googleapis.com/css2?family=Figtree:wght@400&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap`
+Load this exact Google Fonts stylesheet (Instrument Serif for the headline, names and address, IBM Plex Mono for all small uppercase text, Noto Serif SC for the Chinese headline and names, Noto Sans SC for the Chinese small text) and set the Tailwind font variables:
+`https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@400&display=swap`
 ```css
 @import "tailwindcss";
 @theme inline {
-  --font-sans: "Figtree", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-night: #0e1527;
   --color-cream: #fffefb;
@@ -20,6 +20,8 @@ html, body { background: #0e1527; color: #fffefb; -webkit-font-smoothing: antial
 html, body { overflow-x: clip; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .cta-head { line-height: 1.4; }
+.cta-accent { font-style: italic; }
+html[lang="zh-CN"] .cta-accent { font-style: normal; }
 ```
 
 2. The "bar-field" CSS:
@@ -54,7 +56,7 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
 
 6. The Header:
 - Container: `<div className="pt-[30px]">`
-- Headline: `<h2 className="cta-head reveal text-[24px] font-normal leading-[1.3] tracking-[-0.02em] md:text-[clamp(24px,2.2222vw,42.67px)] md:tracking-normal">` (32px at 1440px, growing with the viewport to 42.67px at 1920px) with two lines, each a `<span className="block">`: "Want to build a project with us?" and "Get in touch with Jonas, Ida or Selma." Colour `#fffefb`, weight 400.
+- Headline: `<h2 className="cta-head reveal text-[28px] font-normal leading-[1.15] tracking-[-0.01em] md:text-[clamp(28px,2.7778vw,53.33px)] md:tracking-normal">` (40px at 1440px, growing with the viewport to 53.33px at 1920px) with two lines: `<span className="block">` "Want to build a project with us?" and `<span className="cta-accent block">` "Get in touch with Jonas, Ida or Selma." (the second line is set in the italic cut in English and upright in Chinese) Colour `#fffefb`, weight 400.
 - Button: below the headline, `mt-[15px]`: `<a href="mailto:hello@ostralind.studio" className="cta-button reveal inline-flex h-10 items-center gap-2.5 rounded-[40px] bg-butter px-[16.8px] font-mono text-[11px] uppercase tracking-[0.3px] text-black shadow-[0_4px_20px_rgba(69,69,61,0.04)] transition-colors duration-[250ms] hover:bg-cream hover:text-ink md:text-[12px]">` with the text "Send us a message" followed by lucide `ArrowRight` (`size={14} strokeWidth={1.5}`).
 - Animation: no entrance animation; scroll reveal on the headline and the button (see section 9).
 
@@ -66,9 +68,9 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
   - Name: `<div className="mt-2.5 text-[20px] leading-[1.3] md:text-[24px]">`
   - Meta: `<div className="mt-1 font-mono text-[11px] uppercase leading-[18.6px] tracking-[0.3px] md:text-[12px]">` with three lines: the role in round brackets (`<div className="caption">`), the email (`<a className="block hover:underline">`), the phone (`<a className="block hover:underline">`).
 - Cards (exact copy and URLs; each image must be exactly this URL):
-  1. `https://picsum.photos/id/1005/600/750` — alt "Portrait of Jonas Ostra" — "Jonas Ostra" — "(Managing director)" — "jonas@ostralind.studio" — "+47 401 00 101"
-  2. `https://picsum.photos/id/1027/600/750` — alt "Portrait of Ida Lind" — "Ida Lind" — "(Commercial lead)" — "ida@ostralind.studio" — "+47 401 00 102"
-  3. `https://picsum.photos/id/64/600/750` — alt "Portrait of Selma Varga" — "Selma Varga" — "(Acting studio lead)" — "selma@ostralind.studio" — "+47 401 00 103"
+  1. `https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Jonas Ostra" — "Jonas Ostra" — "(Managing director)" — "jonas@ostralind.studio" — "+47 401 00 101"
+  2. `https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Ida Lind" — "Ida Lind" — "(Commercial lead)" — "ida@ostralind.studio" — "+47 401 00 102"
+  3. `https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Selma Varga" — "Selma Varga" — "(Acting studio lead)" — "selma@ostralind.studio" — "+47 401 00 103"
 - Animation: scroll reveal (section 9); no hover effect on the images; emails and phones underline on hover.
 
 8. The Team Row — side column (right quarter):
@@ -91,7 +93,7 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
 10. Language (EN / 中文):
 - Default language `en`. The choice is stored in `localStorage.lang` (wrap reads and writes in try/catch) and mirrored to `<html lang>` (`en` / `zh-CN`).
 - Keep `const ZH: Record<string, string>` and a `LangContext` holding `{ lang, setLang }`; `useT()` returns `t(s) => lang === "zh" ? ZH[s] ?? s : s`. Every visible string and every alt / aria-label passes through `t()`. The brand Ostra & Lind, the people's names, the street address, emails, phone numbers and platforms (Instagram, LinkedIn) stay in English.
-- Chinese uses Noto Sans SC 400 for both the headline and the mono lines (neutral grotesk studio site → neutral Chinese sans); under `html[lang="zh-CN"]` all `tracking-*` letter-spacing becomes 0 and the headline line height becomes 1.4.
+- Chinese uses Noto Serif SC 400 for the headline, names and address (serif display face → Chinese serif) and Noto Sans SC 400 for the mono lines; under `html[lang="zh-CN"]` all `tracking-*` letter-spacing becomes 0 and the headline line height becomes 1.4.
 - The Chinese dictionary must be exactly this:
 ```json
 {
@@ -127,7 +129,7 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
 
 12. Design Constraints (do not deviate):
 - Use exactly these colors and no others: #0e1527 (page and block background), #fffefb (all text, switch), #f5e3a3 (the one button), #18306d (topic pills), #000000 (button text, pill hover), #1f2117 (button hover text), plus the three 6.7%-alpha blue image tints listed above.
-- Only two typefaces: Figtree 400 for the headline, names and address; IBM Plex Mono 400 uppercase for every small label, contact line, link and pill. No bold weights anywhere.
+- Only two typefaces: Instrument Serif 400 (roman, plus its italic for the second headline line) for the headline, names and address; IBM Plex Mono 400 uppercase for every small label, contact line, link and pill. No bold weights anywhere.
 - Only two corner radii: 40px pills (button, topic pills, switch) and 10px on the portrait frames. The only shadow is the 4px / 20px, 4%-alpha one on the yellow button.
 - The background texture is the CSS bar grid from section 2 only; do not add glows, blurs, gradients on the block itself or extra decorative shapes.
 - One yellow button only; do not add forms, inputs, icons other than the two `ArrowRight`s, social logos, badges or copy that are not listed above.

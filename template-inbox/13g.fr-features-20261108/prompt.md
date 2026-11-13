@@ -1,10 +1,10 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a near-black features section with a two-line headline, outlined sector tags, four tilted color capsules that open into client marks, and an EN / 中文 switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a near-black features section with a two-line serif headline, outlined sector tags, four tilted color capsules that open into client marks, and an EN / 中文 switch.
 
 Please follow these exact specifications:
 
 1. Global CSS & Fonts (`index.css`):
 Load this exact Google Fonts stylesheet:
-`https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap`
+`https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans:wght@300;400&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400&display=swap`
 ```css
 @import "tailwindcss";
 @theme inline {
@@ -23,8 +23,14 @@ html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased;
 html, body { overflow-x: clip; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .t-head { line-height: 1.3; }
+.t-head, .t-label { font-family: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif; font-weight: 400; }
+.t-head { letter-spacing: -0.01em; }
+.t-label { font-size: 24px; }
+.t-em { font-style: italic; }
+html[lang="zh-CN"] .t-head { font-weight: 600; }
+html[lang="zh-CN"] .t-em { font-style: normal; font-weight: 400; }
 ```
-The `html` background (#131313) is also the page around the section.
+The `html` background (#131313) is also the page around the section. Typography: the headline (`t-head`) and the four capsule labels (`t-label`) use the serif display face Instrument Serif; everything else (paragraph, tags, small uppercase label, language switch) stays in Spline Sans.
 
 2. Custom CSS Effects:
 2a. The "glow field" CSS (section background: one dark-green light pool on the left edge over #131313):
@@ -89,7 +95,7 @@ Inside `<main>` place one `<section>` (the features section below) at full width
   - Hover: none on the capsules, discs, tags or labels; only the language buttons change text color.
   - Click: capsule open / close as described in 2b (0.45s transform, 0.3s fade, 0.04s stagger on the marks). When the tag list changes, each new tag fades in over 0.4s, staggered 0.05s.
 - Content, left column:
-  - Heading `<h2>` (`t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]`): "Brand identity" followed by a space and a `<span className="font-light">` with "in service of new ideas". It wraps to two lines at 1440px.
+  - Heading `<h2>` (`t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]`): "Brand identity" followed by a space and a `<span className="t-em">` with "in service of new ideas". The `t-head` rule sets it in Instrument Serif and `t-em` turns the second phrase italic (in Chinese: Noto Serif SC 600, with the second phrase upright at 400). It wraps to two lines at 1440px.
   - Paragraph (`mt-[26px] text-[14.8px] leading-[1.3] font-light text-fog lg:text-[16px]`): "For more than ten years we have helped innovators and B2B teams build the brand they actually need. Knowing how each of these markets works shapes the way we structure our offers, so every project ships as a complete, working identity rather than a loose set of files."
   - Sectors block (`mt-[60px] lg:mt-[89px]`):
     - Label (`text-[13.28px] leading-[1.2] font-light uppercase text-fog`): "Sectors our clients work in:"
@@ -104,7 +110,7 @@ Inside `<main>` place one `<section>` (the features section below) at full width
     - Capsule: a `<button type="button">` with `className="capsule {mint|citron|iris|orchid}"`, `aria-pressed={open === i}` and `aria-label="Show {label} clients"` (for example "Show SaaS clients"). Inside, five discs:
       - Arrow disc: `<span className="disc arrow">` with lucide `ArrowUp` (`size={36} strokeWidth={2}`).
       - Four mark discs: `<span className="disc" aria-hidden="true">` each holding one 40×40 inline SVG mark, `stroke="#ffffff" stroke-width="2.5" fill="none"`, in this order for every capsule: ring `<circle cx="20" cy="20" r="13"/>`; triangle `<path d="M20 7 L33 31 H7 Z"/>`; plus `<path d="M20 6 V34 M6 20 H34"/>`; stacked bars `<path d="M8 12 H32 M8 20 H26 M8 28 H20"/>`.
-    - Label (`mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]`): "SaaS", "Start-ups", "Agencies", "Impact firms" (the last one wraps to two lines).
+    - Label (`mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]`; `t-label` is the 24px Instrument Serif rule from section 1): "SaaS", "Start-ups", "Agencies", "Impact firms" (the last one wraps to two lines).
     - Colors in order: mint, citron, iris, orchid.
 
 6. Language (EN / 中文):

@@ -57,7 +57,7 @@ const ZH: Record<string, string> = {
   "Bramblecup — FAQ": "Bramblecup — 常见问题",
 };
 
-const PHOTO = "https://picsum.photos/id/674/1114/1404"; // Lorem Picsum · photo by Maja Petric on Unsplash
+const PHOTO = "https://images.unsplash.com/photo-1423483641154-5411ec9c0ddf?w=1114&h=1404&fit=crop&q=75&auto=format"; // photo by Maja Petric on Unsplash
 
 const faqs = (t: T) => [
   { q: t("Nothing added"), a: t("Most bottles on the shelf carry added sulfites, sugar and lab-grown yeast. Ours ferment on wild yeast from the vineyard, with a whisper of sulfur at most, so what you taste is the fruit and the year.") },

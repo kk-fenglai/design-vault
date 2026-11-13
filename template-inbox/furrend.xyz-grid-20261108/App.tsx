@@ -22,6 +22,8 @@ html[lang="zh-CN"] .display-black { line-height: 1.3; }
 .clip-scroller::-webkit-scrollbar { display: none; }
 .clip-scroller.is-dragging { cursor: grabbing; }
 .clip-scroller.is-dragging a { pointer-events: none; }
+.play-disc { transition: opacity 0.3s ease; }
+.is-playing .play-disc { opacity: 0; }
 
 .corner-tick { position: absolute; width: 24px; height: 24px; border-color: #ff4b00; border-style: solid; border-width: 0; pointer-events: none; }
 .corner-tick.tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
@@ -41,29 +43,33 @@ const ZH: Record<string, string> = {
   "Short films our members shot at home this month.": "看看成员们这个月在家拍的小短片。",
   "See all clips": "查看全部短片",
   "Play clip": "播放短片",
-  "Black puppy looking up from a wooden porch": "木地板上抬头看镜头的黑色小狗",
-  "Pug wrapped in a plaid blanket on a forest path": "林间小路上裹着格子毯的巴哥犬",
-  "Dog resting beside its owner in tall grass": "在高草丛里靠着主人休息的狗",
-  "Young tiger lying on a sandy floor": "趴在沙地上的小老虎",
-  "Coyote standing among dry branches": "站在枯枝间的郊狼",
-  "Two dachshunds sniffing a sunny lawn": "在阳光草坪上嗅来嗅去的两只腊肠犬",
+  "Corgi sitting on the grass with its tongue out": "坐在草地上吐着舌头的柯基",
+  "Grey cat wearing round sunglasses": "戴着圆框墨镜的灰猫",
+  "Brown and white border collie panting outdoors": "在户外喘着气的棕白边牧",
+  "Pug trotting across a grassy park": "在草地公园里小跑的巴哥犬",
+  "Siamese cat curled up inside a straw hat": "蜷在草帽里的暹罗猫",
+  "Pit bull panting with a wide grin": "咧着嘴喘气的比特犬",
+  "Tabby and white cat getting a chin scratch": "被挠着下巴的花白猫",
+  "Black and white border collie on a white backdrop": "白色背景前的黑白边牧",
+  "Puppies eating together from one bowl": "挤在一个碗边吃饭的小狗",
+  "Border collie looking straight into the camera": "直直盯着镜头的边牧",
   Language: "语言",
 };
 
-const PHOTOS: Record<number, string> = {
-  237: "Black puppy looking up from a wooden porch",
-  1025: "Pug wrapped in a plaid blanket on a forest path",
-  1012: "Dog resting beside its owner in tall grass",
-  593: "Young tiger lying on a sandy floor",
-  718: "Coyote standing among dry branches",
-  169: "Two dachshunds sniffing a sunny lawn",
-};
-// Ten cards, in order (photo ids repeat after the sixth card)
-const CLIPS = [237, 1025, 1012, 593, 718, 169, 1025, 237, 593, 1012].map((id) => ({
-  src: `https://picsum.photos/id/${id}/648/1152`,
-  alt: PHOTOS[id],
-  href: "#clips",
-}));
+// Ten clips, in order: Mixkit video id + description. `#t=1` makes the browser show the frame at 1s before playback.
+const CLIPS: { id: number; alt: string }[] = [
+  { id: 45864, alt: "Corgi sitting on the grass with its tongue out" },
+  { id: 49058, alt: "Grey cat wearing round sunglasses" },
+  { id: 1548, alt: "Brown and white border collie panting outdoors" },
+  { id: 45843, alt: "Pug trotting across a grassy park" },
+  { id: 4103, alt: "Siamese cat curled up inside a straw hat" },
+  { id: 50669, alt: "Pit bull panting with a wide grin" },
+  { id: 1778, alt: "Tabby and white cat getting a chin scratch" },
+  { id: 50686, alt: "Black and white border collie on a white backdrop" },
+  { id: 33017, alt: "Puppies eating together from one bowl" },
+  { id: 1552, alt: "Border collie looking straight into the camera" },
+];
+const clipSrc = (id: number) => `https://assets.mixkit.co/videos/${id}/${id}-720.mp4#t=1`;
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "en", setLang: () => {} });
 const useT = (): T => {
@@ -131,6 +137,44 @@ function useDragScroll() {
   return ref;
 }
 
+// One 9:16 clip card: muted looping video; mouse hover plays it, click / tap toggles play and pause
+function ClipCard({ id, alt, hover }: { id: number; alt: string; hover: string }) {
+  const t = useT();
+  const reduce = useReducedMotion();
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const play = () => { video.current?.play().catch(() => {}); };
+  const pause = () => video.current?.pause();
+  return (
+    <a
+      href="#clips"
+      onClick={(e) => { e.preventDefault(); if (playing) pause(); else play(); }}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse" && !reduce) play(); }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") pause(); }}
+      className={`relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] ${playing ? "is-playing" : ""} ${hover}`}
+    >
+      <video
+        ref={video}
+        src={clipSrc(id)}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={t(alt)}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="pointer-events-none h-full w-full object-cover"
+      />
+      <span
+        aria-label={t("Play clip")}
+        className="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60"
+      >
+        <Play size={24} fill="white" strokeWidth={0} className="ml-0.5 text-white" />
+      </span>
+    </a>
+  );
+}
+
 function ClipsPanel() {
   const t = useT();
   const reduce = useReducedMotion();
@@ -157,20 +201,8 @@ function ClipsPanel() {
 
       <div ref={scroller} className="clip-scroller mx-4 overflow-x-auto px-1 pt-4 md:mx-[60px] md:pt-14">
         <div className="flex w-max gap-10 md:gap-6">
-          {CLIPS.map((c, i) => (
-            <a
-              key={i}
-              href={c.href}
-              className={`relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] ${hover}`}
-            >
-              <img draggable={false} src={c.src} alt={t(c.alt)} loading={i >= 4 ? "lazy" : undefined} className="h-full w-full object-cover" />
-              <span
-                aria-label={t("Play clip")}
-                className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60"
-              >
-                <Play size={24} fill="white" strokeWidth={0} className="ml-0.5 text-white" />
-              </span>
-            </a>
+          {CLIPS.map((c) => (
+            <ClipCard key={c.id} id={c.id} alt={c.alt} hover={hover} />
           ))}
         </div>
       </div>

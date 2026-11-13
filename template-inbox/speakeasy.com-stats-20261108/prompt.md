@@ -4,11 +4,11 @@ Please follow these exact specifications:
 
 1. Global CSS & Fonts (`index.css`):
 Load this exact Google Fonts stylesheet:
-`https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,500&family=Inter:wght@300;600&family=IBM+Plex+Mono:wght@300&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300&display=swap`
+`https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;600&family=IBM+Plex+Mono:wght@300&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300&display=swap`
 ```css
 @import "tailwindcss";
 @theme inline {
-  --font-display: "Newsreader", "Noto Serif SC", ui-serif, Georgia, serif;
+  --font-display: "Cormorant Garamond", "Noto Serif SC", ui-serif, Georgia, serif;
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-ink: #0f0a07;
@@ -22,6 +22,8 @@ html {
 html, body { overflow-x: clip; margin: 0; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .sg-title { line-height: 1.3; font-weight: 300; }
+.sg-title span:last-child { font-style: italic; }
+html[lang="zh-CN"] .sg-title span:last-child { font-style: normal; }
 html[lang="zh-CN"] p, html[lang="zh-CN"] span { text-wrap: pretty; }
 ```
 
@@ -64,7 +66,7 @@ Inside `<main>`, render exactly one `<section>` (the stats block). It is full wi
 - Container: `relative mx-auto max-w-[1920px] bg-ink px-6 py-16 text-bone lg:px-12 lg:py-24`
 - Layout: one `<div>` with `grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-24` holding the Copy column then the Ledger column; after that grid, the language switch (absolutely positioned, last in the DOM, direct child of the section).
 - Copy column (`<div>`):
-  - Headline `<h2>`: `sg-title mb-8 font-display text-[clamp(2.25rem,4.6vw,4.5rem)] font-extralight leading-[1.05] tracking-[-0.035em]`, two lines, each a `<span class="block">`: "When data is trusted," / "usage compounds".
+  - Headline `<h2>`: `sg-title mb-8 font-display text-[clamp(2.5rem,5.4vw,5.25rem)] font-light leading-[1] tracking-[-0.02em]`, two lines, each a `<span class="block">`: "When data is trusted," / "usage compounds" (the second line is set in Cormorant Garamond Light Italic in English and upright in Chinese).
   - Body `<p>`: `m-0 max-w-[560px] text-[20px] font-light leading-[1.35] text-bone/70`, text: "Figures from teams on the catalog every day: company-wide access in weeks, pipelines audited by default, and queries that climb once approvals stop queueing."
   - Link `<a href="#">`: `sg-eyebrow mt-10 inline-block text-bone underline decoration-1 underline-offset-4 transition-opacity duration-200 hover:opacity-70`, text "Read the Brisa story" (rendered uppercase by the class).
 - Ledger column (`<div class="lg:pl-[4.8%] lg:pt-1.5">`) holding one `<div class="sg-frame">`:
@@ -72,7 +74,7 @@ Inside `<main>`, render exactly one `<section>` (the stats block). It is full wi
   - Then three rows, each `<div class="sg-row py-8 pl-6 lg:pl-8">`, each row containing, in order:
     - Two bottom hairline extensions `<span class="sg-ext b l" aria-hidden="true">` and `<span class="sg-ext b r" aria-hidden="true">`.
     - Two bottom corner nodes: rows 1 and 2 use `sg-node b l mid` and `sg-node b r mid`; row 3 uses `sg-node b l end` and `sg-node b r end`.
-    - Number `<p>`: `sg-num m-0 font-display text-[clamp(3rem,4vw,4.25rem)] font-extralight leading-none tracking-[-0.035em]`.
+    - Number `<p>`: `sg-num m-0 font-display text-[clamp(3.25rem,4.6vw,4.75rem)] font-light leading-none tracking-[-0.02em]`.
     - Label `<p>`: `sg-eyebrow mt-4 text-bone/50`.
     - Client line `<div>`: `mt-2.5 flex items-center gap-1.5 text-[16px] font-light leading-6 text-bone/70` = the client wordmark (`shrink-0`, `h-6`, `opacity-90`, `text-bone`, `inline-flex items-center`) followed by a `<span>` with the sentence.
   - Row data, exactly:
@@ -114,6 +116,6 @@ Inside `<main>`, render exactly one `<section>` (the stats block). It is full wi
 7. Design Constraints:
 - Do not add border-radius, box-shadow, cards or filled panels to the ledger; the only structure is the 1px `rgba(250,250,250,0.25)` hairlines, the 7px square nodes and their fading ticks.
 - Do not use any accent color; only `#0f0a07` and `#fafafa` at 100% / 70% / 50% (plus the `#242424` / `#000000` middle nodes).
-- Do not bold the headline or the numbers; both stay at weight 200 serif with -0.035em tracking.
+- Do not bold the headline or the numbers; both stay at weight 300 Cormorant Garamond with -0.02em tracking; the only italic is the second headline line.
 - Do not turn the link into a button; it stays a mono uppercase underlined text link.
 - Do not animate anything except the number count-up and the two hover states.

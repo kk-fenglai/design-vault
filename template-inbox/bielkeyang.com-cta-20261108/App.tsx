@@ -1,8 +1,8 @@
 /* index.css
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@400&display=swap");
 @import "tailwindcss";
 @theme inline {
-  --font-sans: "Figtree", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-night: #0e1527;
   --color-cream: #fffefb;
@@ -14,6 +14,8 @@ html, body { background: #0e1527; color: #fffefb; -webkit-font-smoothing: antial
 html, body { overflow-x: clip; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .cta-head { line-height: 1.4; }
+.cta-accent { font-style: italic; }
+html[lang="zh-CN"] .cta-accent { font-style: normal; }
 
 .bar-field { position: fixed; inset: 0; z-index: 0; background: #0e1527; pointer-events: none; }
 .bar-field::before {
@@ -62,9 +64,9 @@ const TITLE = "Ostra & Lind · Team Contact CTA";
 const EMAIL = "hello@ostralind.studio";
 
 const team = [
-  { img: "https://picsum.photos/id/1005/600/750", alt: "Portrait of Jonas Ostra", name: "Jonas Ostra", role: "(Managing director)", email: "jonas@ostralind.studio", phone: "+47 401 00 101", tint: "rgba(8,135,194,0.067)" },
-  { img: "https://picsum.photos/id/1027/600/750", alt: "Portrait of Ida Lind", name: "Ida Lind", role: "(Commercial lead)", email: "ida@ostralind.studio", phone: "+47 401 00 102", tint: "rgba(53,127,195,0.067)" },
-  { img: "https://picsum.photos/id/64/600/750", alt: "Portrait of Selma Varga", name: "Selma Varga", role: "(Acting studio lead)", email: "selma@ostralind.studio", phone: "+47 401 00 103", tint: "rgba(5,101,204,0.067)" },
+  { img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Jonas Ostra", name: "Jonas Ostra", role: "(Managing director)", email: "jonas@ostralind.studio", phone: "+47 401 00 101", tint: "rgba(8,135,194,0.067)" },
+  { img: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Ida Lind", name: "Ida Lind", role: "(Commercial lead)", email: "ida@ostralind.studio", phone: "+47 401 00 102", tint: "rgba(53,127,195,0.067)" },
+  { img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Selma Varga", name: "Selma Varga", role: "(Acting studio lead)", email: "selma@ostralind.studio", phone: "+47 401 00 103", tint: "rgba(5,101,204,0.067)" },
 ];
 const socials = ["Instagram", "LinkedIn", "Careers"];
 const topics = ["Public sector", "E-commerce", "Technology", "Nordic design", "Venues", "Food & drink", "Startups"];
@@ -110,9 +112,9 @@ function Header() {
   return (
     <div className="pt-[30px]">
       <Reveal i={0}>
-        <h2 className="cta-head text-[24px] font-normal leading-[1.3] tracking-[-0.02em] md:text-[clamp(24px,2.2222vw,42.67px)] md:tracking-normal">
+        <h2 className="cta-head text-[28px] font-normal leading-[1.15] tracking-[-0.01em] md:text-[clamp(28px,2.7778vw,53.33px)] md:tracking-normal">
           <span className="block">{t("Want to build a project with us?")}</span>
-          <span className="block">{t("Get in touch with Jonas, Ida or Selma.")}</span>
+          <span className="cta-accent block">{t("Get in touch with Jonas, Ida or Selma.")}</span>
         </h2>
       </Reveal>
       <Reveal i={1} className="mt-[15px]">

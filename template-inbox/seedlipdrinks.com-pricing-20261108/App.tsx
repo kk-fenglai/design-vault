@@ -27,70 +27,17 @@ html[lang="zh-CN"] .vol { font-style: normal; }
 }
 .arch[data-in] { opacity: 1; }
 .arch-photo {
-  mix-blend-mode: luminosity;
-  opacity: 0.3;
-  transform: translateY(0);
-  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.arch:hover .arch-photo { opacity: 0.6; transform: translateY(-5%); }
-.bottle {
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 36%;
-  height: 80%;
-  transform: translate(-50%, 100%);
+  transform: translateY(8%);
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.arch[data-in] .bottle { transform: translate(-50%, 0); }
-.bottle-cap { width: 34%; height: 8%; background-color: #154734; border-radius: 3px 3px 0 0; }
-.bottle-neck {
-  width: 30%;
-  height: 12%;
-  background-color: rgba(255, 255, 255, 0.4);
-  border-left: 1px solid rgba(255, 255, 255, 0.55);
-  border-right: 1px solid rgba(255, 255, 255, 0.55);
-}
-.bottle-body {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  background-color: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-bottom: 0;
-  border-radius: 44% 44% 0 0 / 18% 18% 0 0;
-}
-.bottle-body::before {
-  content: "";
-  position: absolute;
-  left: 14%;
-  top: 8%;
-  bottom: 8%;
-  width: 7%;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.45);
-}
-.bottle-label {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 30%;
-  height: 42%;
-  background-color: #fff1e4;
-  border-radius: 2px;
-  outline: 1px solid rgba(21, 71, 52, 0.3);
-  outline-offset: -6px;
-}
+.arch[data-in] .arch-photo { transform: translateY(0); }
+.arch[data-in]:hover .arch-photo { transform: translateY(-5%); }
 .lang-btn { color: #154734; border-radius: 9999px; transition: background-color 0.2s ease, color 0.2s ease; }
 .lang-btn[aria-pressed="true"] { background-color: #154734; color: #ffffff; }
 @media (prefers-reduced-motion: reduce) {
-  .arch, .arch-photo, .bottle, .lang-btn { transition: none; }
+  .arch, .arch-photo, .lang-btn { transition: none; }
   .arch { opacity: 1; }
-  .bottle { transform: translate(-50%, 0); }
+  .arch-photo { transform: none; }
 }
 */
 
@@ -108,10 +55,10 @@ const ZH: Record<string, string> = {
   "Orchard 11": "果园 11",
   "Tidepool 5": "潮池 5",
   ", 700ml": "，700ml",
-  "Pink blossoms against a pale sky": "淡蓝天空下的粉色花簇",
-  "Herbs, red onion and peppercorns on a board": "砧板上的香草、红洋葱和胡椒粒",
-  "Coral lily petals up close": "珊瑚色百合花瓣特写",
-  "Purple petunias with dark leaves": "深色叶片间的紫色矮牵牛",
+  "A hand holding a small bottle against a peach wall": "桃粉色墙前，一只手举着一小瓶酒",
+  "A small corked glass bottle among green leaves": "绿叶丛中的一只软木塞小玻璃瓶",
+  "A hand holding a bottle of bright orange drink": "一只手握着一瓶亮橙色的饮料",
+  "A blue glass bottle with botanicals inside": "装着草本的蓝色玻璃瓶",
   "Drawn from the warmth of a wood-fired kitchen. Toasted oak, pink peppercorn and dried peach meet a bright orange peel lift and a dry clove close.": "灵感来自柴火厨房的暖意。烘烤橡木、粉红胡椒与蜜桃干相遇，橙皮提亮香气，尾韵是干爽的丁香。",
   "Picked at the edge of a June field. Snap peas, lemon thyme and green basil, softened with a cool cucumber note and a crisp hay finish.": "采自六月的田埂边。甜豆、柠檬百里香和罗勒，叠上清凉的黄瓜香，收尾是爽脆的干草气息。",
   "A sunny citrus pour built on blood orange, yuzu and fresh ginger root. A pinch of grains of paradise keeps every sip lively and dry.": "以血橙、柚子和鲜姜调出一杯阳光般的柑橘风味，再添一撮天堂椒，让每一口都鲜活干爽。",
@@ -132,29 +79,29 @@ const cards = (t: T): Card[] => [
   {
     name: t("Hearth 27"),
     gradient: "linear-gradient(143deg, #f0bf9b 21.85%, #985746 100%)",
-    photo: "https://picsum.photos/id/106/600/800",
-    alt: t("Pink blossoms against a pale sky"),
+    photo: "https://images.unsplash.com/photo-1643373975689-3e4e89b9ee98?w=600&h=800&fit=crop&q=75&auto=format",
+    alt: t("A hand holding a small bottle against a peach wall"),
     description: t("Drawn from the warmth of a wood-fired kitchen. Toasted oak, pink peppercorn and dried peach meet a bright orange peel lift and a dry clove close."),
   },
   {
     name: t("Meadow 63"),
     gradient: "linear-gradient(141deg, #e3e48d 21.33%, #6a8b31 101.9%)",
-    photo: "https://picsum.photos/id/292/600/800",
-    alt: t("Herbs, red onion and peppercorns on a board"),
+    photo: "https://images.unsplash.com/photo-1638273884251-b08d19baf743?w=600&h=800&fit=crop&q=75&auto=format",
+    alt: t("A small corked glass bottle among green leaves"),
     description: t("Picked at the edge of a June field. Snap peas, lemon thyme and green basil, softened with a cool cucumber note and a crisp hay finish."),
   },
   {
     name: t("Orchard 11"),
     gradient: "linear-gradient(166deg, #fdd086 18.03%, #e35c2b 98.44%)",
-    photo: "https://picsum.photos/id/360/600/800",
-    alt: t("Coral lily petals up close"),
+    photo: "https://images.unsplash.com/photo-1566846128021-b940b0eec910?w=600&h=800&fit=crop&q=75&auto=format",
+    alt: t("A hand holding a bottle of bright orange drink"),
     description: t("A sunny citrus pour built on blood orange, yuzu and fresh ginger root. A pinch of grains of paradise keeps every sip lively and dry."),
   },
   {
     name: t("Tidepool 5"),
     gradient: "linear-gradient(143deg, #b9d3dc 21.85%, #3d868e 100%)",
-    photo: "https://picsum.photos/id/152/600/800",
-    alt: t("Purple petunias with dark leaves"),
+    photo: "https://images.unsplash.com/photo-1565195712699-0e12ad9d5ff9?w=600&h=800&fit=crop&q=75&auto=format",
+    alt: t("A blue glass bottle with botanicals inside"),
     description: t("Sea fennel, white grapefruit and a whisper of juniper, cut with bergamot and salted lime leaf. Small batch, back in stock this spring—check back soon!"),
   },
 ];
@@ -170,13 +117,6 @@ function Arch({ card }: { card: Card }) {
       style={{ backgroundImage: card.gradient }}
     >
       <img src={card.photo} alt={card.alt} loading="lazy" className="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover" />
-      <div aria-hidden="true" className="bottle">
-        <span className="bottle-cap" />
-        <span className="bottle-neck" />
-        <span className="bottle-body">
-          <span className="bottle-label" />
-        </span>
-      </div>
     </div>
   );
 }

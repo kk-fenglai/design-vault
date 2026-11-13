@@ -38,8 +38,8 @@
     }
   ],
   "assets": [
-    { "slot": "hero-photo", "kind": "image", "url": "https://picsum.photos/id/14/1900/1330", "credit": "Paul Jarvis on Unsplash (via Lorem Picsum)", "mood": "grey sea, dark coastal rocks, pale sky; no people, no text" }
+    { "slot": "hero-photo", "kind": "image", "url": "https://images.unsplash.com/photo-1696599282496-2504004b3638?w=1900&h=1330&q=80&auto=format&fit=crop", "credit": "Photo by Jean Vella on Unsplash — https://unsplash.com/photos/a-large-body-of-water-surrounded-by-rocks-pzWH8SsuSSs", "mood": "dark coastal rocks in a still, misty sea at dusk; no people, no text" }
   ],
   "nav": { "present": false },
-  "i18n": { "default": "en", "switch": "top-right cream outline pill", "dictionary": { "Language": "语言", "Verse in motion": "写在胶片上的诗", "Watch our films": "观看我们的影片", "Grey sea and dark rocks under a pale sky": "灰白天空下，深色礁石与平静的海" } }
+  "i18n": { "default": "en", "switch": "top-right cream outline pill", "dictionary": { "Language": "语言", "Verse in motion": "写在胶片上的诗", "Watch our films": "观看我们的影片", "Dark rocks in a still, misty sea at dusk": "暮色里，平静如雾的海面与深色礁石" } }
 }

@@ -15,8 +15,8 @@
       "photoCard": "#272727", "sand": "#e6e4e2", "disc": "#ffffff", "graphite": "#2f3135", "divider": "#d8d8d8"
     },
     "fonts": {
-      "display": { "original": "familjen (Familjen Grotesk, self-hosted)", "replacement": "Familjen Grotesk", "googleUrl": "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Inter:ital,wght@0,400;1,800&family=Noto+Sans+SC:wght@400&display=swap" },
-      "sans": { "original": "neueHaas (Neue Haas Grotesk, commercial)", "replacement": "Inter" },
+      "display": { "original": "familjen (Familjen Grotesk, self-hosted)", "replacement": "Instrument Serif (user-requested 2026-11-13; was Familjen Grotesk)", "googleUrl": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Familjen+Grotesk:wght@400;600;700&family=Inter:ital,wght@0,400;1,800&family=Noto+Sans+SC:wght@400&display=swap" },
+      "sans": { "original": "neueHaas (Neue Haas Grotesk, commercial)", "replacement": "DM Sans (was Inter)" },
       "zh": { "heading": "Noto Sans SC 400", "body": "Noto Sans SC 400", "reason": "中性无衬线、工作室/科技气质 → 表里「中性无衬线」一行" }
     },
     "type": {
@@ -30,7 +30,7 @@
     "shadow": "none"
   },
   "patterns": [
-    { "rule": "所有字号最大的文字(标题、数字)都用 Familjen Grotesk 400 + -0.06em 收紧字距,没有粗体", "evidence": ["h2", "三张卡片数字"] },
+    { "rule": "所有字号最大的文字(标题、数字)都用 Instrument Serif 400(标题 -0.035em、数字 -0.02em),没有粗体", "evidence": ["h2", "三张卡片数字"] },
     { "rule": "小标签一律 15.3px 大写 -0.02em,卡片内贴 36px 内边距", "evidence": ["三张卡片标签", "合作方标签"] },
     { "rule": "三张卡片同尺寸 356×439、7.2px 圆角、无描边无阴影,只靠底色区分(深灰照片 / 米灰 / 炭灰)", "evidence": ["cards"] },
     { "rule": "数字右下(或居中圆盘)+ 左下一句说明,数字后跟 27px 上标加号", "evidence": ["card1", "card2", "card3"] },
@@ -67,14 +67,14 @@
     }
   ],
   "assets": [
-    { "slot": "card-photo", "ratio": "356:439", "source": "picsum", "url": "https://picsum.photos/id/1005/720/880", "credit": "Photo by Matthew Wiebe on Unsplash — https://unsplash.com/photos/tBtuxtLvAZs (via Lorem Picsum id 1005)" },
-    { "slot": "card-portrait", "ratio": "296:219", "source": "picsum", "url": "https://picsum.photos/id/1027/600/450", "credit": "Photo by Roksolana Zasiadko on Unsplash — https://unsplash.com/photos/LyeduBb2Auk (via Lorem Picsum id 1027)" }
+    { "slot": "card-photo", "ratio": "356:439", "source": "unsplash", "url": "https://images.unsplash.com/photo-1650055679692-204bc4a243d7?w=720&h=880&fit=crop&q=75&auto=format", "credit": "Photo by Matthew Wiebe on Unsplash — https://unsplash.com/photos/tBtuxtLvAZs (via Lorem Picsum id 1005)" },
+    { "slot": "card-portrait", "ratio": "296:219", "source": "unsplash", "url": "https://images.unsplash.com/photo-1637325262485-5cf1abb98c05?w=600&h=450&fit=crop&q=75&auto=format", "credit": "Photo by Roksolana Zasiadko on Unsplash — https://unsplash.com/photos/LyeduBb2Auk (via Lorem Picsum id 1027)" }
   ],
   "responsive": { "cards": "row of 3 → horizontal snap scroller below lg (w-78vw, h-340px)", "h2": "85.5px → 30.5px", "partners": "static row → marquee below lg" },
   "substitutions": [
-    { "what": "font", "original": "familjen", "replacement": "Familjen Grotesk (Google Fonts)" },
-    { "what": "font", "original": "neueHaas", "replacement": "Inter" },
-    { "what": "card videos", "original": "looping videos in cards 1 and 3", "replacement": "still Picsum photos" },
+    { "what": "font", "original": "familjen", "replacement": "Instrument Serif (Google Fonts)" },
+    { "what": "font", "original": "neueHaas", "replacement": "DM Sans (was Inter)" },
+    { "what": "card videos", "original": "looping videos in cards 1 and 3", "replacement": "still Unsplash photos, plus a title pill, a ring photo and three avatars" },
     { "what": "award logos", "replacement": "5 self-drawn geometric SVG marks cycling" },
     { "what": "partner logos", "replacement": "5 invented text wordmarks" }
   ]

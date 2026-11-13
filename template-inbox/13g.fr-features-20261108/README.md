@@ -27,7 +27,7 @@
 
 | 原站 | 本模板 |
 |---|---|
-| Spline Sans Variable(自托管) | Spline Sans 300 / 400(Google Fonts,同一开源字体的官方分发);中文 Noto Sans SC 300 / 400(中性无衬线、代理机构 / B2B 气质 → 字体表「中性无衬线」一行) |
+| Spline Sans Variable(自托管) | 正文、标签、小号大写字:Spline Sans 300 / 400(Google Fonts,同一开源字体的官方分发)。**标题和四个胶囊标签:Instrument Serif(常规 + 斜体),中文 Noto Serif SC 400 / 600**——2026-11-13 用户要求字体更有艺术感后改的,从此有意偏离原站(原站全是无衬线);中文 Noto Sans SC 300 / 400(中性无衬线、代理机构 / B2B 气质 → 字体表「中性无衬线」一行) |
 | 胶囊里的真实客户 logo 圆钮 | 自画几何标志(圆环、三角、十字、三横线)内联 SVG |
 | 原站法语标题、简介、行业标签、胶囊标签 | 全部自写英文 + 中文,虚构品牌 Plover |
 | 原站按视口等比放大(rem 随宽度变) | 固定 px,1440 下一致,宽屏不放大(见验收记录) |
@@ -64,3 +64,15 @@
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com;编译后无 cdn.tailwindcss.com,无原站域名
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp,整块都在首屏内
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 site-capture 本站目录,交接前整目录删除
+
+## 字体更新(2026-11-13)
+
+- 用户觉得原来的字体不够有艺术感。标题和四个胶囊标签换成衬线展示字 Instrument Serif:标题前半句常规体、后半句斜体(原来是 400 / 300 两种字重的无衬线);胶囊标签 20px → 24px(衬线字同字号显小)。中文用 Noto Serif SC:标题前半句 600、后半句 400,不用斜体。正文、行业标签、小号大写字、语言开关仍是 Spline Sans
+- 做法:样式写在共用 CSS 里(`.t-head`、`.t-label`、`.t-em`),preview.html、App.tsx、prompt.md 第 1 节三处一致;预览的 Tailwind 是预编译的,不用重编
+- 验证:1440 下 document.fonts 里 Instrument Serif 常规 / 斜体已加载,h2 计算字体是 Instrument Serif,标题仍是两行;中文切换正常;无横向溢出。compare.js 没重跑,字体这一项从此与原站不同
+- meta.json:标签「Outline tags / 描边标签」换成「Serif headline / 衬线标题」,简介里「两种字重的标题」改成「后半句转斜体的衬线标题」;上面的上传步骤如与 meta.json 不一致,以 meta.json 为准
+
+## 上传记录
+
+- 2026-11-13 用户验收换字体后的版本,要求发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published),id `b628a99e6151`,https://design-vault-chi.vercel.app/t/b628a99e6151 ;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 30437 字节、封面 31354 字节,与本地一致,线上预览里已是 Instrument Serif;`GET /api/items` 里 status=published,中文标题、标签(含「衬线标题」)、简介都在;线上共 104 个条目

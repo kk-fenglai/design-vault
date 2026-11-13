@@ -62,3 +62,8 @@
 - App.tsx:本仓库没装 node_modules,tsc 只报 react / lucide-react 找不到模块及其连带的 JSX 类型错误,无其他语法错误
 - 封面:make-cover.mjs 首屏 1440×900 → 1200×750 webp,导航居中,未截吸顶态
 - 临时文件:原站截图和采集数据只在会话 scratchpad 的 site-capture/ 下本站目录,交接前整目录删除
+
+## 上传记录
+
+- 2026-11-13 用户看过预览后要求发布(内容未改)。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published),id `d31015c3f045`,https://design-vault-chi.vercel.app/t/d31015c3f045 ;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 19936 字节、封面 10278 字节,与本地一致;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 108 个条目

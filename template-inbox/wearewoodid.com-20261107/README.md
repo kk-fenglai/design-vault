@@ -12,7 +12,7 @@
 
 ## 页面结构
 
-深棕 30px 促销条 → 100px 顶栏(24 栏网格:橙色「Make a trophy」+ 两个链接 / 居中字标 / 问答、搜索、深棕购物车按钮、EN / 中文;绝对定位,不吸顶)→ 首屏:左右留 45px 的圆角大图(高 `max(650px, 100vh − 250px)`,深棕 30% 遮罩)+ 底部居中 30px 标题、段落、橙色 / 白色两个按钮 + 右上橙色爆炸贴价格标(49 € / 划掉的 59 €)→ 69px 橙色走马灯(20s 线性)→ 57px 深棕倒计时条(两个橙色数字块 + 两个半透明小标签)→ 送礼指南:6 张 10px 圆角卡片三列(第三张深棕 + 「Best seller」爆炸贴,悬停上移 5px)→ 商品:10 张商品卡四列(白底 0.93 比例图框 + 自绘木块奖杯、悬停出现「Personalise」按钮、深棕 / 橙色胶囊标签、划线价、四色圆点)+ 橙色按钮 → 满宽深棕四步流程(01–04 + 自绘插画)→ 满宽橙色行动区(两张 198px 深棕链接卡,悬停变深橙)→ 为什么定制:三张 0.86 比例照片卡 + 居中白字 → 评价标题 → 11 张评价卡轮播(第三张橙色汇总卡,星级为方块★)→ 13 张照片轮播 → FAQ(825px 白色面板、7 行折叠)→ 85% 宽白色品牌故事块(文字 + 1.13 比例照片)→ 页脚(4 个保障图标、橙色走马灯、深棕面板:字标、4 个橙色圆形社交按钮、5 列链接、法务行、支付小徽章)。
+深棕 30px 促销条 → 100px 顶栏(24 栏网格:橙色「Make a trophy」+ 两个链接 / 居中字标 / 问答、搜索、深棕购物车按钮、EN / 中文;绝对定位,不吸顶)→ 首屏:左右留 45px 的圆角大图(高 `max(650px, 100vh − 250px)`,深棕 30% 遮罩)+ 底部居中 30px 标题、段落、橙色 / 白色两个按钮 + 右上橙色爆炸贴价格标(49 € / 划掉的 59 €)→ 69px 橙色走马灯(20s 线性)→ 57px 深棕倒计时条(两个橙色数字块 + 两个半透明小标签)→ 送礼指南:6 张 10px 圆角卡片三列(第三张深棕 + 「Best seller」爆炸贴,悬停上移 5px)→ 商品:10 张商品卡四列(0.93 比例图框铺满对应赛事的场景照片、悬停出现「Personalise」按钮、深棕 / 橙色胶囊标签、划线价、四色圆点)+ 橙色按钮 → 满宽深棕四步流程(01–04 + 圆角照片)→ 满宽橙色行动区(两张 198px 深棕链接卡,悬停变深橙)→ 为什么定制:三张 0.86 比例照片卡 + 居中白字 → 评价标题 → 11 张评价卡轮播(第三张橙色汇总卡,星级为方块★)→ 13 张照片轮播 → FAQ(825px 白色面板、7 行折叠)→ 85% 宽白色品牌故事块(文字 + 1.13 比例照片)→ 页脚(4 个保障图标、橙色走马灯、深棕面板:字标、4 个橙色圆形社交按钮、5 列链接、法务行、支付小徽章)。
 
 手机 390:顶栏只留字标、橙色分类按钮(打开下拉面板)、搜索、图标购物车、EN / 中文;首屏文字移到图片上方(深棕字),按钮竖排,图片 380px;所有 24 栏子元素变单列;倒计时条标题在上、标签在下;轮播保持固定卡宽,用箭头切换。
 
@@ -23,9 +23,9 @@
 | 正文字体 General Sans(商业字体) | Manrope 400 / 500 / 700(映射表 General Sans → Manrope,几何感) |
 | 标题字体 Melun High(商业展示字,表里没有) | Plus Jakarta Sans 800(按「圆润几何展示」挑最接近、有 800 字重的 Google 字体);原站 700,本模板 800 以接近其粗壮感 |
 | 中文 | 气质表「粗体展示、运动」行:标题 Noto Sans SC 900,正文 Noto Sans SC 400 / 500 / 700;中文标题行高 1.3,h1 `word-break: keep-all` 避免单字断行 |
-| 首屏开箱实拍照(带品牌包装) | Picsum 捆扎包裹照片 + 深棕 30% 遮罩 + 自绘橙色爆炸贴价格标 |
-| 木质奖杯 / 地图刻纹商品图(原站产品) | 自绘 SVG 浅木色木块(三面体 + 底座色带 + 线条路线 + 刻字短线),10 条不同路线 × 4 种底座色 |
-| 四步流程的产品动图 | 自绘 SVG:路线选择、数据滑杆、刻字木块、底座色板 |
+| 首屏开箱实拍照(带品牌包装) | Unsplash 橙色晨光里的山脊徒步者(取照片下半部,人物在标题上方)+ 深棕 30% 遮罩 + 自绘橙色爆炸贴价格标 |
+| 木质奖杯 / 地图刻纹商品图(原站产品) | 每款赛事配一张对应场景的 Unsplash 照片(海滨步道、山脊、河岸、峡谷、火山坡、老城夜巷……),铺满图框。免费图库里找不到成套、不带文字和品牌的木质奖杯商品照,所以没有用奖杯照片 |
+| 四步流程的产品动图 | 4 张 Unsplash 照片:茶园里的弯路、看运动手表、铅笔在木板上画线、三抹颜料 |
 | 原站 logo | 自绘橙色圆角方块 + 白色折线标 + 小写字标 burlwood |
 | 第三方评价平台评分、运动 App 兼容徽标、支付品牌标 | 方块星级(纯文字★)、「Works with any GPX file」、通用 lucide 图标徽章 |
 | 原站 emoji 图标(分类卡、倒计时、标签) | lucide 图标(Footprints、Mountain、Sparkles、Bike、Backpack、Gift、Package) |
@@ -39,35 +39,49 @@
 
 | 位置 | 地址 | 作者 / 许可 |
 |---|---|---|
-| 首屏(捆扎包裹、老照片) | `https://picsum.photos/id/998/1600/800` | Joanna Kosinska — https://unsplash.com/photos/B6yDtYs2IgY |
-| 为什么定制 01(山谷徒步者) | `https://picsum.photos/id/177/800/930` | Danka & Peter — https://unsplash.com/photos/tvicgTdh7Fg |
-| 为什么定制 02(木板与厨具) | `https://picsum.photos/id/490/800/930` | Todd Quackenbush — https://unsplash.com/photos/x5SRhkFajrA |
-| 为什么定制 03(海滩父子) | `https://picsum.photos/id/1001/800/930` | Danielle MacInnes — https://unsplash.com/photos/1DkWWN1dr-s |
-| 品牌故事(木工台上的老工具) | `https://picsum.photos/id/491/1210/1070` | Todd Quackenbush — https://unsplash.com/photos/IClZBVw5W5A |
-| 照片轮播 1 登山靴 | `https://picsum.photos/id/455/840/830` | Amanda Sandlin — https://unsplash.com/photos/4F1ijaoCTlg |
-| 照片轮播 2 独木舟 | `https://picsum.photos/id/1011/840/830` | Roberto Nickson — https://unsplash.com/photos/7BjmDICVloE |
-| 照片轮播 3 云海 | `https://picsum.photos/id/685/840/830` | Joshua Earle — https://unsplash.com/photos/Dwheufds6kQ |
-| 照片轮播 4 日落跳跃 | `https://picsum.photos/id/770/840/830` | Joshua Earle — https://unsplash.com/photos/s00F6-W_OQ8 |
-| 照片轮播 5 公园行走 | `https://picsum.photos/id/858/840/830` | Taylor Jacobs — https://unsplash.com/photos/J1EM-LnV-Eg |
-| 照片轮播 6 木地板 | `https://picsum.photos/id/307/840/830` | Keith Misner — https://unsplash.com/photos/h0Vxgz5tyXA |
-| 照片轮播 7 田野野花 | `https://picsum.photos/id/64/840/830` | Alexander Shustov — https://unsplash.com/photos/AHBiSKaENwc |
-| 照片轮播 8 瀑布 | `https://picsum.photos/id/1035/840/830` | Jared Erondu — https://unsplash.com/photos/j4PaE7E2_Ws |
-| 照片轮播 9 山间河流 | `https://picsum.photos/id/1044/840/830` | Steve Carter — https://unsplash.com/photos/Ixp4YhCKZkI |
-| 照片轮播 10 草丛与狗 | `https://picsum.photos/id/1012/840/830` | Scott Webb — https://unsplash.com/photos/uAgLGG1WBd4 |
-| 照片轮播 11 花岗岩峭壁 | `https://picsum.photos/id/1043/840/830` | Christian Joudrey — https://unsplash.com/photos/mWRR1xj95hg |
-| 照片轮播 12 峡湾 | `https://picsum.photos/id/1015/840/830` | Alexey Topolyanskiy — https://unsplash.com/photos/-oWyJoSqBRM |
-| 照片轮播 13 草地金光 | `https://picsum.photos/id/65/840/830` | Alexander Shustov — https://unsplash.com/photos/2FrX56QL7P8 |
-| 10 款商品木块、4 张步骤插画、价格爆炸贴、Best seller 贴、logo | 内联 SVG(自绘,只有几何图形) | — |
+| 首屏(橙色晨光里的山脊徒步者) | `https://images.unsplash.com/photo-1682686578615-39549501dd08?w=1600&h=800&q=80&auto=format&fit=crop&crop=bottom` | NEOM — https://unsplash.com/photos/a-person-standing-on-top-of-a-mountain-nMzbnMzMjYU |
+| 商品 1 自定义路线(俯瞰林间弯路) | `https://images.unsplash.com/photo-1670876639828-7658ec6257ab?w=700&h=752&q=80&auto=format&fit=crop` | Felipe Dias — https://unsplash.com/photos/a-winding-road-in-the-middle-of-a-lush-green-forest-R6_-kCLOWdI |
+| 商品 2 Harbour City(海滨步道跑者) | `https://images.unsplash.com/photo-1721448288613-7ae076ab03d7?w=700&h=752&q=80&auto=format&fit=crop` | Kate Trysh — https://unsplash.com/photos/a-man-walking-down-a-sidewalk-next-to-palm-trees-gEzeai8Rq_g |
+| 商品 3 Ridgeback(金色山脊) | `https://images.unsplash.com/photo-1465188162913-8fb5709d6d57?w=700&h=752&q=80&auto=format&fit=crop` | Kalen Emsley — https://unsplash.com/photos/woman-walking-on-pathway-on-top-of-hill-at-golden-hour-7bwQXzbF6KE |
+| 商品 4 River Loop(石桥与河岸) | `https://images.unsplash.com/photo-1724839257410-2bcb69f0c54f?w=700&h=752&q=80&auto=format&fit=crop` | Gabriella Clare Marino — https://unsplash.com/photos/people-are-walking-along-a-path-next-to-a-river-ACZ6QlgdUVs |
+| 商品 5 Northgate(林荫大道上的马拉松) | `https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=700&h=752&q=80&auto=format&fit=crop` | Mārtiņš Zemlickis — https://unsplash.com/photos/people-running-on-road-during-daytime-NPFu4GfFZ7E |
+| 商品 6 Canyon Rim(红色峡谷) | `https://images.unsplash.com/photo-1511389571644-a2550b195566?w=700&h=752&q=80&auto=format&fit=crop` | Brian Erickson — https://unsplash.com/photos/two-person-running-through-the-field-FjgQIivGkzo |
+| 商品 7 Lakeshore(水边跑者) | `https://images.unsplash.com/photo-1639137063075-8cb2411a98d1?w=700&h=752&q=80&auto=format&fit=crop` | Freguesia de Estrela — https://unsplash.com/photos/a-bridge-over-a-body-of-water-YjkJyMf3O5k |
+| 商品 8 Volcano Island(火山坡小路) | `https://images.unsplash.com/photo-1673219498597-45ae8b13cc9a?w=700&h=752&q=80&auto=format&fit=crop` | Phil Mono — https://unsplash.com/photos/a-view-of-a-mountain-from-a-distance-3PW-GSg0OHk |
+| 商品 9 Old Town Night(老城夜巷) | `https://images.unsplash.com/photo-1617703007251-41a597e1a711?w=700&h=752&q=80&auto=format&fit=crop` | Parastoo Maleki — https://unsplash.com/photos/person-in-black-coat-walking-on-hallway-HAx2Dk5WuIY |
+| 商品 10 Capital(街头跑者,动态模糊) | `https://images.unsplash.com/photo-1759674915081-b38844dbb613?w=700&h=752&q=80&auto=format&fit=crop` | Pierre-Antoine FRANCK — https://unsplash.com/photos/runners-race-on-a-street-with-buildings-behind-u7-4f6NlGtw |
+| 步骤 01(茶园里的弯路) | `https://images.unsplash.com/photo-1628918098760-471c0fad230c?w=500&h=550&q=80&auto=format&fit=crop` | Navi — https://unsplash.com/photos/aerial-view-of-green-trees-and-river-vL0F-1-pruk |
+| 步骤 02(看运动手表) | `https://images.unsplash.com/photo-1692261080237-f09795811d7c?w=500&h=550&q=80&auto=format&fit=crop` | Audrey Langlois — https://unsplash.com/photos/a-man-in-a-yellow-jacket-holding-a-compass-Li5pdWsfpyY |
+| 步骤 03(铅笔在木板上画线) | `https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=500&h=550&q=80&auto=format&fit=crop` | Craft Kitties — https://unsplash.com/photos/person-marking-wooden-board-with-pencil-GfYA6q5ESLI |
+| 步骤 04(三抹颜料) | `https://images.unsplash.com/photo-1554757388-29a2a86ef02f?w=500&h=550&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.4&fp-y=0.5` | Ashley West Edwards — https://unsplash.com/photos/four-green-blue-and-pink-paints-usUA4BT_JiU |
+| 为什么定制 01(山脊小路) | `https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=800&h=930&q=80&auto=format&fit=crop` | Joel & Jasmin Førestbird — https://unsplash.com/photos/person-hiking-above-mountain-overlooking-river-znoL1m6MD_k |
+| 为什么定制 02(木搁板摆件) | `https://images.unsplash.com/photo-1612152661182-8d6c5e568c94?w=800&h=930&q=80&auto=format&fit=crop` | Fig & Rosewood — https://unsplash.com/photos/brown-wooden-table-decor-on-white-wooden-shelf-CIHvutNMN1M |
+| 为什么定制 03(牛皮纸礼盒) | `https://images.unsplash.com/photo-1764764138818-0b22ab4d4023?w=800&h=930&q=80&auto=format&fit=crop` | Raymond Petrik — https://unsplash.com/photos/gift-box-wrapped-with-twine-and-festive-greenery-l6A1CggyaS4 |
+| 照片轮播 1 雪山越野跑 | `https://images.unsplash.com/photo-1498581444814-7e44d2fbe0e2?w=840&h=830&q=80&auto=format&fit=crop` | Brian Metzler — https://unsplash.com/photos/man-in-white-shirt-and-blue-shorts-running-on-brown-ground-between-green-grass-during-daytime-nmWQ2SKvj5M |
+| 照片轮播 2 雨后山路骑行 | `https://images.unsplash.com/photo-1687860910109-fb6c7a6c8a6b?w=840&h=830&q=80&auto=format&fit=crop` | CLEMENT Ader — https://unsplash.com/photos/a-man-riding-a-bike-down-a-rain-soaked-road-d2MQU7RcckY |
+| 照片轮播 3 雾谷徒步 | `https://images.unsplash.com/photo-1573072738379-7c640e17ac4e?w=840&h=830&q=80&auto=format&fit=crop` | Nina Luong — https://unsplash.com/photos/two-men-standing-near-cliff-during-daytime-dy4QG5c5xWQ |
+| 照片轮播 4 逆光山顶 | `https://images.unsplash.com/photo-1578592391689-0e3d1a1b52b9?w=840&h=830&q=80&auto=format&fit=crop` | Kristjan Kotar — https://unsplash.com/photos/four-person-on-mountain-during-daytime--h15p84GY5k |
+| 照片轮播 5 荒漠跑者 | `https://images.unsplash.com/photo-1665502089396-0f5b9864bf1d?w=840&h=830&q=80&auto=format&fit=crop` | Mario Verduzco — https://unsplash.com/photos/a-man-running-in-the-desert-JzU-76CjAaQ |
+| 照片轮播 6 日出骑行 | `https://images.unsplash.com/photo-1710170600984-54bedde3bd04?w=840&h=830&q=80&auto=format&fit=crop` | Kirsten Frank — https://unsplash.com/photos/a-person-riding-a-bike-down-a-road-GEFJy-Jqtj4 |
+| 照片轮播 7 岩脊攀登 | `https://images.unsplash.com/photo-1605548109944-9040d0972bf5?w=840&h=830&q=80&auto=format&fit=crop` | Sylvain Mauroux — https://unsplash.com/photos/2-men-hiking-on-mountain-during-daytime-WI8phMvAEMI |
+| 照片轮播 8 花草甸跑者 | `https://images.unsplash.com/photo-1560354892-75d8f5d0b5e9?w=840&h=830&q=80&auto=format&fit=crop` | Brian Erickson — https://unsplash.com/photos/man-running-in-a-grassy-field-ukqBUIYk6zM |
+| 照片轮播 9 松林碎石路 | `https://images.unsplash.com/photo-1632050592122-6b730e1ac63f?w=840&h=830&q=80&auto=format&fit=crop` | Axel Brunst — https://unsplash.com/photos/a-man-riding-a-bike-down-a-dirt-road-zYMXTb-KoSA |
+| 照片轮播 10 岩石上的徒步者 | `https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=840&h=830&q=80&auto=format&fit=crop` | Lucas Clara — https://unsplash.com/photos/man-with-red-backpack-standing-on-cliff-facing-mountains-under-white-sky-during-daytime-hvPB-UCAmmU |
+| 照片轮播 11 草坡山脊跑者 | `https://images.unsplash.com/photo-1530143311094-34d807799e8f?w=840&h=830&q=80&auto=format&fit=crop` | Alessio Soggetti — https://unsplash.com/photos/man-running-on-the-mountain-GYr9A2CPMhY |
+| 照片轮播 12 过弯的骑行者 | `https://images.unsplash.com/photo-1615845522846-02f89af04c2e?w=840&h=830&q=80&auto=format&fit=crop` | Jack Delulio — https://unsplash.com/photos/man-in-black-jacket-riding-bicycle-on-road-during-daytime-oro0KHgeQ_g |
+| 照片轮播 13 面朝雪山 | `https://images.unsplash.com/photo-1504025468847-0e438279542c?w=840&h=830&q=80&auto=format&fit=crop` | Brian Erickson — https://unsplash.com/photos/man-running-on-edge-near-mountain-XFneC_rHR48 |
+| 品牌故事(窗边的木工台) | `https://images.unsplash.com/photo-1788296817269-8df0458ab799?w=1210&h=1070&q=80&auto=format&fit=crop` | HENG YIN — https://unsplash.com/photos/woodworking-tools-on-workshop-workbench-KKY0GrQPqVo |
+| 价格爆炸贴、Best seller 贴、logo | 内联 SVG(自绘,只有几何图形) | — |
 | 图标 | lucide | ISC |
 
-照片均为 Unsplash License(经 Lorem Picsum)。每张都按 600px 宽逐张看过:没有品牌标志、店招或可读文字;491 的圆形卷尺上有极小的标签,600px 下不可读,保留。看过后弃用的:431(小票文字可读)、527(管件法兰上有字)、1059(海报文字可读)、103 / 662(帆布鞋品牌特征)、201(笔记本和鼠标品牌)、839(自行车车架品牌字)、1036(帐篷上有字)、1060(背景有招牌)。
+照片均为 Unsplash License,直接用 `images.unsplash.com` 外链,每张按槽位比例带 `w`、`h`、`fit=crop` 参数(首屏另加 `crop=bottom`,步骤 04 加焦点参数,让三抹颜料完整入画)。2026-11-13 全部重选:每张都按 600px 宽逐张看过,没有品牌标志、店招或可读文字。看过后弃用的:终点线和奖牌类照片(赞助商横幅、号码布、奖牌上的赛事名)、木质奖杯 / 刻字木牌类(几乎都带文字或品牌)、一张短裤上有字的跑者腿部特写、一张骑行服背后有品牌字的、一组油漆罐(罐身有残字)、一张跑者被裁到画面边缘的。首屏照片的作者是 Unsplash 上的机构账号 NEOM,同样是 Unsplash License。
 
 ## 检查清单
 
 - [x] 开场列出了全部依赖库(React、Tailwind CSS v4、motion/react、lucide-react),并提到 EN / 中文 切换
 - [x] 字体有 Google Fonts 链接,并指定了 Tailwind 变量(`--font-sans` / `--font-display`)
 - [x] 每个特殊视觉效果都有可直接粘贴的 CSS(走马灯、语言按钮、中文排版规则、减少动态)
-- [x] 每个素材位置都有完整地址("must be exactly this URL");自绘图在第 4 段给出完整 SVG 和 `trophy()` / `starburst()` 规则
+- [x] 每个素材位置都有完整地址("must be exactly this URL");自绘图只剩 logo 和 `starburst()`,规则在第 4 段
 - [x] 每个区块都有容器类名、布局类名、内容原文(共用类名串在第 3 段定义一次,各段按名引用)
 - [x] 所有动画都有具体参数(图片淡入 0.1s easeOut、走马灯 20s linear、卡片上移 5px 300ms、按钮 150ms、轮播 0.5s easeOut、FAQ 图标旋转 200ms;每段写明有无入场 / 滚动揭示 / 悬停)
 - [x] 所有图标都写了 lucide 组件名和尺寸
@@ -87,7 +101,21 @@
 - 字体实测:document.fonts 里 Manrope 400/500/700、Plus Jakarta Sans 800、Noto Sans SC 400/500/700/900 均为 loaded,h1 计算字体是 Plus Jakarta Sans
 - 手机 390 并排:原站和预览首屏都是「字标 + 三个方形按钮 → 大标题 → 段落 → 竖排按钮 → 圆角照片 + 价格贴 → 橙色走马灯」;中段(分类卡单列、商品单列)和页脚看过,无横向溢出(scrollWidth 390),按钮文字不折行
 - 宽屏:原站 1920 / 2560 首屏图 1590×830、页面约 9.9k px;本模板首屏 1680×830(容器上限 1680px)、页面 9591px。首屏高度两边一致,宽度差 90px 记录在此
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 换图后;此前是 picsum.photos);编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - App.tsx:用 react 19 / motion / lucide-react 的真实类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(顶栏 + 圆角照片首屏 + 价格贴 + 走马灯)
 - 临时文件清理:没有用 cleanup-temp.py(scratchpad 根目录还有别的进程在用),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、区块截图、探针 JSON、预览截图、生成脚本);输出目录里没有任何原站截图
+
+## 素材更新(2026-11-13)
+
+- 原因:19 张 Lorem Picsum 照片在用户的网络下全部打不开(首屏、三张照片卡、照片轮播、品牌故事都是灰块),10 款商品又是同一个自绘木块换底色,用户认为素材不过关,要求全部重换并把图补齐
+- 换法:32 个图片位置全部换成 Unsplash 直链——首屏 1、商品 10、步骤 4、为什么定制 3、照片轮播 13、品牌故事 1。商品图框加 `overflow-hidden`,照片 `absolute inset-0 size-full object-cover` 铺满;步骤图加 `rounded-[10px] object-cover`;其余位置只换地址和 alt
+- 删掉的代码:`svgUri()`、`trophy()`、`BASES`、`STEP_SVGS` 和商品数据里的 `base` / `route`(App.tsx、prompt.md 第 4 段同步);新增 `U(id, w, h)` 拼地址
+- alt:28 条(步骤图 alt 仍为空)全部重写,App.tsx、preview.html、prompt.md 三处中文字典同步
+- 验证:1440 宽下 32 张图全部加载(懒加载的强制加载后复查,0 张失败),外部请求只有 fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com,无控制台错误;切到中文后 28 条 alt 没有残留英文;390 宽下同样 32 张加载、无横向溢出(scrollWidth 375);i18n-check 报的只有评价人名(首次验收时放行过)和读屏用的 now / 现价;App.tsx `tsc --strict --noUnusedLocals` 0 错误;封面按新首屏重新生成
+- 没重跑的:compare.js(原站采集数据在首次验收后已清理;这次没有动颜色、字号、间距和区块结构)
+
+## 上传记录
+
+- 2026-11-13 用户验收换图后的版本,要求发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published),id `195bc9f927cf`,https://design-vault-chi.vercel.app/t/195bc9f927cf ;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 144056 字节、封面 45634 字节,与本地一致;线上预览里图片都是 images.unsplash.com,没有 picsum;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 95 个条目

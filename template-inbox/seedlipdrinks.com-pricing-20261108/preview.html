@@ -28,70 +28,17 @@ html[lang="zh-CN"] .vol { font-style: normal; }
 }
 .arch[data-in] { opacity: 1; }
 .arch-photo {
-  mix-blend-mode: luminosity;
-  opacity: 0.3;
-  transform: translateY(0);
-  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.arch:hover .arch-photo { opacity: 0.6; transform: translateY(-5%); }
-.bottle {
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 36%;
-  height: 80%;
-  transform: translate(-50%, 100%);
+  transform: translateY(8%);
   transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.arch[data-in] .bottle { transform: translate(-50%, 0); }
-.bottle-cap { width: 34%; height: 8%; background-color: #154734; border-radius: 3px 3px 0 0; }
-.bottle-neck {
-  width: 30%;
-  height: 12%;
-  background-color: rgba(255, 255, 255, 0.4);
-  border-left: 1px solid rgba(255, 255, 255, 0.55);
-  border-right: 1px solid rgba(255, 255, 255, 0.55);
-}
-.bottle-body {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  background-color: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-bottom: 0;
-  border-radius: 44% 44% 0 0 / 18% 18% 0 0;
-}
-.bottle-body::before {
-  content: "";
-  position: absolute;
-  left: 14%;
-  top: 8%;
-  bottom: 8%;
-  width: 7%;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.45);
-}
-.bottle-label {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 30%;
-  height: 42%;
-  background-color: #fff1e4;
-  border-radius: 2px;
-  outline: 1px solid rgba(21, 71, 52, 0.3);
-  outline-offset: -6px;
-}
+.arch[data-in] .arch-photo { transform: translateY(0); }
+.arch[data-in]:hover .arch-photo { transform: translateY(-5%); }
 .lang-btn { color: #154734; border-radius: 9999px; transition: background-color 0.2s ease, color 0.2s ease; }
 .lang-btn[aria-pressed="true"] { background-color: #154734; color: #ffffff; }
 @media (prefers-reduced-motion: reduce) {
-  .arch, .arch-photo, .bottle, .lang-btn { transition: none; }
+  .arch, .arch-photo, .lang-btn { transition: none; }
   .arch { opacity: 1; }
-  .bottle { transform: translate(-50%, 0); }
+  .arch-photo { transform: none; }
 }
 </style>
 <style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Montserrat,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-top-\[52px\]{top:-52px}.right-\[16px\]{right:16px}.top-0{top:0}.-z-10{z-index:-10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.mt-auto{margin-top:auto}.flex{display:flex}.aspect-\[3\/4\]{aspect-ratio:3/4}.h-\[110\%\]{height:110%}.h-\[45px\]{height:45px}.min-h-screen{min-height:100vh}.w-\[170px\]{width:170px}.w-\[272px\]{width:272px}.w-full{width:100%}.max-w-\[1920px\]{max-width:1920px}.max-w-\[284px\]{max-width:284px}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-center{scroll-snap-align:center}.list-none{list-style-type:none}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-\[10vw\]{gap:10vw}.gap-\[2px\]{gap:2px}.gap-y-4{row-gap:1rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[3px\]{border-radius:3px}.rounded-full{border-radius:9999px}.rounded-t-full{border-top-left-radius:9999px;border-top-right-radius:9999px}.border{border-width:1px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(21 71 52/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(208 213 204/var(--tw-border-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(21 71 52/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(255 241 228/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-\[2px\]{padding:2px}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[15\.5vw\]{padding-left:15.5vw;padding-right:15.5vw}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.py-\[5px\]{padding-top:5px;padding-bottom:5px}.pb-\[8px\]{padding-bottom:8px}.pt-\[6px\]{padding-top:6px}.text-center{text-align:center}.font-sans{font-family:Montserrat,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Libre Caslon Text,Noto Serif SC,ui-serif,Georgia,serif}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.font-light{font-weight:300}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.2\]{line-height:1.2}.leading-\[24px\]{line-height:24px}.leading-\[27px\]{line-height:27px}.leading-\[30px\]{line-height:30px}.leading-none{line-height:1}.tracking-\[0\.1em\]{letter-spacing:.1em}.text-ink{--tw-text-opacity:1;color:rgb(21 71 52/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-100{transition-duration:.1s}.ease-linear{transition-timing-function:linear}@media (min-width:1024px){.lg\:right-\[40px\]{right:40px}.lg\:my-3{margin-top:.75rem;margin-bottom:.75rem}.lg\:h-\[51px\]{height:51px}.lg\:w-\[200px\]{width:200px}.lg\:w-auto{width:auto}.lg\:flex-1{flex:1 1 0%}.lg\:justify-center{justify-content:center}.lg\:gap-10{gap:2.5rem}.lg\:gap-y-5{row-gap:1.25rem}.lg\:overflow-visible{overflow:visible}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:px-\[40px\]{padding-left:40px;padding-right:40px}.lg\:py-3{padding-top:.75rem;padding-bottom:.75rem}.lg\:text-\[16px\]{font-size:16px}.lg\:text-\[18px\]{font-size:18px}.lg\:text-\[22px\]{font-size:22px}.lg\:text-\[26px\]{font-size:26px}.lg\:leading-\[27px\]{line-height:27px}.lg\:leading-\[31\.2px\]{line-height:31.2px}.lg\:leading-\[33px\]{line-height:33px}.lg\:leading-\[39px\]{line-height:39px}}@media (min-width:1280px){.xl\:right-\[80px\]{right:80px}.xl\:gap-12{gap:3rem}.xl\:px-\[80px\]{padding-left:80px;padding-right:80px}}</style>
@@ -103,8 +50,7 @@ html[lang="zh-CN"] .vol { font-style: normal; }
     <ul class="no-scrollbar flex list-none snap-x snap-mandatory gap-[10vw] overflow-x-auto px-[15.5vw] pb-[8px] pt-[6px] lg:justify-center lg:gap-10 lg:overflow-visible lg:px-[40px] xl:gap-12 xl:px-[80px]">
       <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
         <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(143deg, #f0bf9b 21.85%, #985746 100%)">
-          <img src="https://picsum.photos/id/106/600/800" alt="Pink blossoms against a pale sky" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
-          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+          <img src="https://images.unsplash.com/photo-1643373975689-3e4e89b9ee98?w=600&h=800&fit=crop&q=75&auto=format" alt="A hand holding a small bottle against a peach wall" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
         </div>
         <div>
           <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Hearth 27<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
@@ -117,8 +63,7 @@ html[lang="zh-CN"] .vol { font-style: normal; }
       </li>
       <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
         <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(141deg, #e3e48d 21.33%, #6a8b31 101.9%)">
-          <img src="https://picsum.photos/id/292/600/800" alt="Herbs, red onion and peppercorns on a board" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
-          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+          <img src="https://images.unsplash.com/photo-1638273884251-b08d19baf743?w=600&h=800&fit=crop&q=75&auto=format" alt="A small corked glass bottle among green leaves" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
         </div>
         <div>
           <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Meadow 63<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
@@ -131,8 +76,7 @@ html[lang="zh-CN"] .vol { font-style: normal; }
       </li>
       <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
         <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(166deg, #fdd086 18.03%, #e35c2b 98.44%)">
-          <img src="https://picsum.photos/id/360/600/800" alt="Coral lily petals up close" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
-          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+          <img src="https://images.unsplash.com/photo-1566846128021-b940b0eec910?w=600&h=800&fit=crop&q=75&auto=format" alt="A hand holding a bottle of bright orange drink" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
         </div>
         <div>
           <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Orchard 11<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
@@ -145,8 +89,7 @@ html[lang="zh-CN"] .vol { font-style: normal; }
       </li>
       <li class="flex w-[272px] shrink-0 snap-center flex-col gap-y-4 lg:w-auto lg:flex-1 lg:gap-y-5">
         <div class="arch relative aspect-[3/4] w-full overflow-hidden rounded-t-full" style="background-image: linear-gradient(143deg, #b9d3dc 21.85%, #3d868e 100%)">
-          <img src="https://picsum.photos/id/152/600/800" alt="Purple petunias with dark leaves" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
-          <div aria-hidden="true" class="bottle"><span class="bottle-cap"></span><span class="bottle-neck"></span><span class="bottle-body"><span class="bottle-label"></span></span></div>
+          <img src="https://images.unsplash.com/photo-1565195712699-0e12ad9d5ff9?w=600&h=800&fit=crop&q=75&auto=format" alt="A blue glass bottle with botanicals inside" loading="lazy" class="arch-photo absolute inset-x-0 top-0 h-[110%] w-full object-cover">
         </div>
         <div>
           <h3 class="w-full text-center text-[20px] font-normal leading-[24px] lg:text-[26px] lg:leading-[31.2px]">Tidepool 5<span class="vol italic text-[18px] leading-[27px] lg:text-[22px] lg:leading-[33px]">, 700ml</span></h3>
@@ -183,10 +126,10 @@ html[lang="zh-CN"] .vol { font-style: normal; }
   "Orchard 11": "果园 11",
   "Tidepool 5": "潮池 5",
   ", 700ml": "，700ml",
-  "Pink blossoms against a pale sky": "淡蓝天空下的粉色花簇",
-  "Herbs, red onion and peppercorns on a board": "砧板上的香草、红洋葱和胡椒粒",
-  "Coral lily petals up close": "珊瑚色百合花瓣特写",
-  "Purple petunias with dark leaves": "深色叶片间的紫色矮牵牛",
+  "A hand holding a small bottle against a peach wall": "桃粉色墙前，一只手举着一小瓶酒",
+  "A small corked glass bottle among green leaves": "绿叶丛中的一只软木塞小玻璃瓶",
+  "A hand holding a bottle of bright orange drink": "一只手握着一瓶亮橙色的饮料",
+  "A blue glass bottle with botanicals inside": "装着草本的蓝色玻璃瓶",
   "Drawn from the warmth of a wood-fired kitchen. Toasted oak, pink peppercorn and dried peach meet a bright orange peel lift and a dry clove close.": "灵感来自柴火厨房的暖意。烘烤橡木、粉红胡椒与蜜桃干相遇，橙皮提亮香气，尾韵是干爽的丁香。",
   "Picked at the edge of a June field. Snap peas, lemon thyme and green basil, softened with a cool cucumber note and a crisp hay finish.": "采自六月的田埂边。甜豆、柠檬百里香和罗勒，叠上清凉的黄瓜香，收尾是爽脆的干草气息。",
   "A sunny citrus pour built on blood orange, yuzu and fresh ginger root. A pinch of grains of paradise keeps every sip lively and dry.": "以血橙、柚子和鲜姜调出一杯阳光般的柑橘风味，再添一撮天堂椒，让每一口都鲜活干爽。",

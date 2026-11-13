@@ -18,10 +18,10 @@
       "nodeMidFill": "#000000"
     },
     "fonts": {
-      "display": { "original": "Tobias (commercial serif, weight 100)", "replacement": "Newsreader 200 (opsz 6..72)" },
+      "display": { "original": "Tobias (commercial serif, weight 100)", "replacement": "Cormorant Garamond 300(用户 2026-11-13 要求换成艺术感字体,原为 Cormorant Garamond 200) (opsz 6..72)" },
       "sans": { "original": "ABC Diatype 300", "replacement": "Inter 300" },
       "mono": { "original": "ABC Diatype Mono 300", "replacement": "IBM Plex Mono 300" },
-      "googleUrl": "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200&family=Inter:wght@300;400;600&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300;400&display=swap",
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;600&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300;400&display=swap",
       "zh": { "heading": "Noto Serif SC 300", "body": "Noto Sans SC 300", "reason": "衬线、编辑感标题 + 无衬线正文 → 表里第一行;英文标题 ≤200 字重,中文用 300" }
     },
     "type": {

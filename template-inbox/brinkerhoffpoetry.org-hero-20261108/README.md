@@ -22,14 +22,14 @@
 |---|---|
 | 字体 AdrianFine(展示衬线)/ AdrianText(正文衬线),自托管商业字体 | Newsreader 400(Google Fonts,opsz 自动,70px 时用 72 光学尺寸);中文 Noto Serif SC 400(衬线、编辑感,正文也是衬线) |
 | 标题「Poems on film」约 415px 宽 | 「Verse in motion」约 490px 宽,压图约 75px → 约 150px;中文「写在胶片上的诗」约 490px,同样压过照片 |
-| 原站照片(龙舌兰海岸) | Lorem Picsum id 14(灰海、深色礁石、白天空) |
+| 原站照片(龙舌兰海岸) | Unsplash 直链:暮色里雾一样平静的海面和深色礁石(2026-11-13 换,原来的 Lorem Picsum 图在用户网络下打不开) |
 | 标题入场(原站标题本身无可读的入场参数,下方块的文字揭示是 translateY 36px) | 标题整体上浮 36px 1.1s,不拆字(拆字会和双语替换冲突) |
 | 原站链接字距 normal | 0.04em(任务要求字距加宽,只略加) |
 | 原站文案 / 基金会名 | 全部重写:虚构品牌 Wrenmoor(只出现在 meta 和页面 title) |
 
 ## 素材来源
 
-- 照片:`https://picsum.photos/id/14/1900/1330`,Paul Jarvis on Unsplash(经 Lorem Picsum)。600px 宽逐张看过:无人物、无可读文字、无标志
+- 照片:`https://images.unsplash.com/photo-1696599282496-2504004b3638?w=1900&h=1330&q=80&auto=format&fit=crop`,Jean Vella on Unsplash — https://unsplash.com/photos/a-large-body-of-water-surrounded-by-rocks-pzWH8SsuSSs(Unsplash License)。放大看过:无人物、无可读文字、无标志(左上角远处有几栋很小的楼)。2026-11-13 换图后复查:1440 / 390 下照片加载、无横向溢出、无控制台错误,中英 alt 同步(App.tsx、preview.html、prompt.md、design-map 四处),封面重新生成
 - 无视频、无 logo、无图标
 
 ## 检查清单
@@ -55,7 +55,12 @@
 - 动效:原站首屏 animated 有;照片进场参数照下方区块 scroll-probe 读到的 scale(1.1)→1、0.75s / 3.5s。原站首屏以下有滚动揭示,本块没有,预览也没有
 - 交互实测:语言切换开 / 关(html lang 变 zh-CN / en,标题文字还原);链接 hover 下划线变透明(rgba(0,0,0,0)),0.3s ease-out
 - i18n-check:1440 / 390 × en / zh 全部通过(--allow "Wrenmoor");中文首屏桌面 / 手机截图无重叠、无难看断行
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos(及其 fastly.picsum.photos 跳转);编译后已无 cdn.tailwindcss.com;无原站域名
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 换图后;此前是 picsum.photos);编译后已无 cdn.tailwindcss.com;无原站域名
 - 禁用词计数:0;域名命中:仅本文件来源行
 - 封面:make-cover.mjs 首屏整屏 1200×750 webp,入场已播完
 - 临时文件:本次的 site-capture 临时目录已删除(按任务要求不用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13 用户验收补图后的版本,要求发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published),id `436f4e2e2ba1`,https://design-vault-chi.vercel.app/t/436f4e2e2ba1 ;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 15656 字节、封面 39720 字节,与本地一致,线上预览里的照片是 images.unsplash.com 地址;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 99 个条目

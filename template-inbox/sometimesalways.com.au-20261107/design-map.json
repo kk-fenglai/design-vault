@@ -4,7 +4,7 @@
     "title": "Now & Often · Retro Poster Wine Shop",
     "scope": "site",
     "category": "电商",
-    "tags": ["Cream & tomato red", "Retro poster lettering", "Starburst stickers", "Drawn bottles", "Edge-to-edge ruled grid", "Bilingual EN/ZH"],
+    "tags": ["Cream & tomato red", "Retro poster lettering", "Starburst stickers", "Real bottle photos", "Edge-to-edge ruled grid", "Bilingual EN/ZH"],
     "language": "en"
   },
   "tokens": {
@@ -26,7 +26,7 @@
     },
     "layout": { "containerMaxWidth": "1420px (footer only)", "rows": "full-bleed, 1px black rules between rows and columns", "cellPadding": "20px (12px mobile)" },
     "radius": { "art": "20px", "cartButton": "40px", "pill": "9999px", "drawerAdd": "0px" },
-    "shadow": { "only": "chat button 0 8px 24px rgba(0,0,0,0.16)" },
+    "shadow": { "only": "chat button 0 8px 24px rgba(0,0,0,0.16); arched photo frames 8px 8px 0 #1a1a1a" },
     "buttons": {
       "primary": { "tw": "h-[62px] rounded-[40px] border border-transparent px-5 text-[20px] underline", "hover": "bg #eba900 + ink border", "count": 36 },
       "secondary": { "tw": "h-[31px] w-[120px] bg-[#eba900] text-[15px] (square)", "where": "cart drawer suggestions", "count": 5 }
@@ -53,26 +53,26 @@
     { "role": "promo", "height": 42, "bg": "#f8a500", "font": "serif 18px", "motion": "fade 0.6s" },
     { "index": 1, "role": "hero", "height": "580 (clamp to 724)", "radius": 20, "bg": "#ff3409", "content": "2 poster lines + script word + starburst + pill button" },
     { "role": "marquee", "height": 42, "duration": "30s" },
-    { "index": 2, "role": "features", "columns": 4, "height": 446, "content": "square art (wood + table + bottle + label + sticker), h3 caption, arrows" },
+    { "index": 2, "role": "features", "columns": 4, "height": 446, "content": "square art (full-bleed bottle photo + label + sticker), h3 caption, arrows" },
     { "index": 3, "role": "content", "columns": 2, "height": 789, "content": "corduroy sofa art + poster title + sticker, h2 caption, SHOP NOW" },
     { "index": 4, "role": "content", "columns": 2, "height": 789 },
     { "role": "marquee", "height": 42, "duration": "32s", "tracking": "0.08em" },
     { "index": 5, "role": "heading", "tag": "h2", "height": 100 },
-    { "index": 6, "role": "grid", "columns": "36 items, 4 per row", "cardHeight": 651, "content": "name, struck price + price, tag pill, heart, sticker, bottle, Add to Cart" },
+    { "index": 6, "role": "grid", "columns": "36 items, 4 per row", "cardHeight": 651, "content": "name, struck price + price, tag pill, heart, sticker, 3:4 bottle photo, Add to Cart" },
     { "index": 7, "role": "newsletter", "columns": 2, "height": 720 },
     { "index": 8, "role": "faq", "rows": 6, "rowHeight": 62, "bg": "#eba900" },
     { "index": 9, "role": "footer", "links": 11, "legal": 4 }
   ],
   "motion": {
     "entry": "promo text fade 0.6s ease-in-out; hero fade 0.4s ease-out",
-    "scrollReveal": "photos opacity 0→1 0.2s; product bottles opacity 0→1 + scale 0.9→1 0.2s",
+    "scrollReveal": "photos opacity 0→1 0.2s; product photos opacity 0→1 + scale 0.9→1 0.2s",
     "loops": "marquee 30s / 32s linear",
     "hover": "Add to Cart fills #eba900; yellow buttons darken to #d29700; product stage tints #fcecc2",
     "appliesTo": ["promo", "hero", "categories", "bigCards", "grid", "newsletter", "faq"]
   },
   "assets": [
-    { "slot": "category wood wall", "kind": "image", "url": "https://picsum.photos/id/307/640/640", "author": "Keith Misner", "source": "https://unsplash.com/photos/h0Vxgz5tyXA" },
-    { "slot": "newsletter photo", "kind": "image", "url": "https://picsum.photos/id/63/1360/1360", "author": "Justin Leibow", "source": "https://unsplash.com/photos/ZJsseAxEcqM" },
-    { "slot": "bottles, cans, stickers, sofa, logo", "kind": "drawn", "url": null }
+    { "slot": "category, big-card, product and cart photos (49)", "kind": "image", "url": "https://images.unsplash.com/photo-<id> (ids in App.tsx)", "source": "see README 素材来源" },
+    { "slot": "newsletter photo", "kind": "image", "url": "https://images.unsplash.com/photo-1707827915071-228d086de69f", "source": "https://unsplash.com/photos/Ab23zn9_dJ0" },
+    { "slot": "stickers, sofa, logo", "kind": "drawn", "url": null }
   ]
 }

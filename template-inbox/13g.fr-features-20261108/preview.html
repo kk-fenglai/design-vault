@@ -6,7 +6,7 @@
 <title>Plover · Tilted Capsule Features</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spline+Sans:wght@300;400&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet">
 
 <style>
 html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased; }
@@ -14,6 +14,12 @@ html { background: #131313; color: #ffffff; -webkit-font-smoothing: antialiased;
 html, body { overflow-x: clip; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .t-head { line-height: 1.3; }
+.t-head, .t-label { font-family: "Instrument Serif", "Noto Serif SC", ui-serif, Georgia, serif; font-weight: 400; }
+.t-head { letter-spacing: -0.01em; }
+.t-label { font-size: 24px; }
+.t-em { font-style: italic; }
+html[lang="zh-CN"] .t-head { font-weight: 600; }
+html[lang="zh-CN"] .t-em { font-style: normal; font-weight: 400; }
 
 .glow-field {
   background-color: #131313;
@@ -86,7 +92,7 @@ html[lang="zh-CN"] .t-head { line-height: 1.3; }
     </div>
     <div class="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-0">
       <div class="w-full lg:w-[511px]">
-        <h2 class="reveal-tilt t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]">Brand identity <span class="font-light">in service of new ideas</span></h2>
+        <h2 class="reveal-tilt t-head text-[30.5px] leading-[1] font-normal lg:text-[44.48px]">Brand identity <span class="t-em">in service of new ideas</span></h2>
         <p class="reveal-tilt mt-[26px] text-[14.8px] leading-[1.3] font-light text-fog lg:text-[16px]" style="transition-delay:0.1s">For more than ten years we have helped innovators and B2B teams build the brand they actually need. Knowing how each of these markets works shapes the way we structure our offers, so every project ships as a complete, working identity rather than a loose set of files.</p>
         <div class="reveal-tilt mt-[60px] lg:mt-[89px]" style="transition-delay:0.2s">
           <div class="text-[13.28px] leading-[1.2] font-light uppercase text-fog">Sectors our clients work in:</div>
@@ -101,19 +107,19 @@ html[lang="zh-CN"] .t-head { line-height: 1.3; }
         <div class="grid grid-cols-2 justify-items-center gap-x-6 gap-y-12 lg:flex lg:justify-center lg:gap-16">
           <div class="flex w-24 flex-col items-center lg:w-24">
             <button type="button" class="capsule mint" data-i="0" aria-pressed="false" aria-label="Show SaaS clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
-            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">SaaS</div>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">SaaS</div>
           </div>
           <div class="flex w-24 flex-col items-center lg:w-24">
             <button type="button" class="capsule citron" data-i="1" aria-pressed="false" aria-label="Show Start-ups clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
-            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Start-ups</div>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">Start-ups</div>
           </div>
           <div class="flex w-24 flex-col items-center lg:w-24">
             <button type="button" class="capsule iris" data-i="2" aria-pressed="false" aria-label="Show Agencies clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
-            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Agencies</div>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">Agencies</div>
           </div>
           <div class="flex w-24 flex-col items-center lg:w-24">
             <button type="button" class="capsule orchid" data-i="3" aria-pressed="false" aria-label="Show Impact firms clients"><span class="disc arrow"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><circle cx="20" cy="20" r="13"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 7 L33 31 H7 Z"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M20 6 V34 M6 20 H34"/></svg></span><span class="disc" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#ffffff" stroke-width="2.5" fill="none"><path d="M8 12 H32 M8 20 H26 M8 28 H20"/></svg></span></button>
-            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] text-[20px] leading-[1] font-light text-white lg:-translate-x-[52px]">Impact firms</div>
+            <div class="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">Impact firms</div>
           </div>
         </div>
       </div>

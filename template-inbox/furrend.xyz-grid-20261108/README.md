@@ -23,7 +23,7 @@
 | 展示字 Catalpa Ultrablack(商业字体,单一超粗字重,登记为 400) | Rubik 可变字体,`font-weight: 400` + `font-variation-settings: "wght" 900`,当作单字重超粗展示字(本块原站标题是 div,字号不进分数) |
 | 正文 Inter | Inter(同款) |
 | 中文 | 标题 ZCOOL KuaiLe,正文 Noto Sans SC(「儿童、玩趣、圆润」一行) |
-| 10 段创作者竖版视频 | 10 张 Lorem Picsum 竖图(6 张照片循环),只保留播放圆钮的外观,不播放 |
+| 10 段创作者竖版视频 | 10 段 Mixkit 宠物短片(720p,静音循环;9 段是横版,由 `object-cover` 居中裁成 9:16)。不自动播放:鼠标悬停播放、移开暂停,点击 / 点按切换播放和暂停,播放时圆钮淡出。2026-11-13 用户要求加视频,替换了原来的 10 张 Lorem Picsum 竖图(picsum.photos 在用户网络下也打不开) |
 | brief 写的「约 2px 描边、约 20px 圆角、标题约 56px」 | 按实测:卡片 1px 描边、30px 圆角,面板 32px 圆角,标题 62px(手机 28px) |
 | 四角 L 形角括号 | 采集截图里不明显(可能是圆角外露出的橙色),按 brief 要求加上,2px 橙线,距角 14px |
 | 原站播放圆钮圆角 50% | 同样用 `rounded-[50%]` |
@@ -31,16 +31,20 @@
 
 ## 素材来源
 
-| 位置 | 来源 | 作者 / 许可 |
+| 位置 | 来源 | 画面 |
 |---|---|---|
-| 卡片 1、8 | `https://picsum.photos/id/237/648/1152` | André Spieker on Unsplash |
-| 卡片 2、7 | `https://picsum.photos/id/1025/648/1152` | Matthew Wiebe on Unsplash |
-| 卡片 3、10 | `https://picsum.photos/id/1012/648/1152` | Scott Webb on Unsplash |
-| 卡片 4、9 | `https://picsum.photos/id/593/648/1152` | Paula Borowska on Unsplash |
-| 卡片 5 | `https://picsum.photos/id/718/648/1152` | Josh Felise on Unsplash |
-| 卡片 6 | `https://picsum.photos/id/169/648/1152` | Noel Lopez on Unsplash |
+| 卡片 1 | `https://assets.mixkit.co/videos/45864/45864-720.mp4` | 坐在草地上吐舌头的柯基 |
+| 卡片 2 | `https://assets.mixkit.co/videos/49058/49058-720.mp4` | 戴圆框墨镜的灰猫 |
+| 卡片 3 | `https://assets.mixkit.co/videos/1548/1548-720.mp4` | 户外喘气的棕白边牧(原片就是竖版 720×1280) |
+| 卡片 4 | `https://assets.mixkit.co/videos/45843/45843-720.mp4` | 草地上小跑的巴哥犬 |
+| 卡片 5 | `https://assets.mixkit.co/videos/4103/4103-720.mp4` | 蜷在草帽里的暹罗猫 |
+| 卡片 6 | `https://assets.mixkit.co/videos/50669/50669-720.mp4` | 咧嘴喘气的比特犬 |
+| 卡片 7 | `https://assets.mixkit.co/videos/1778/1778-720.mp4` | 被挠下巴的花白猫 |
+| 卡片 8 | `https://assets.mixkit.co/videos/50686/50686-720.mp4` | 白色背景前的黑白边牧 |
+| 卡片 9 | `https://assets.mixkit.co/videos/33017/33017-720.mp4` | 挤在一个碗边吃饭的小狗 |
+| 卡片 10 | `https://assets.mixkit.co/videos/1552/1552-720.mp4` | 盯着镜头的边牧 |
 
-均为 Unsplash License(经 Lorem Picsum)。每张都按约 450×800 竖裁看过:黑色小狗、裹毯巴哥、草丛里的人和狗、小老虎、郊狼、两只腊肠犬;没有可读文字或品牌标志(1012 里的手表无字样)。
+均为 Mixkit 免费素材(Mixkit Stock Video Free License),直接引用 assets.mixkit.co 的地址,地址后加 `#t=1` 让浏览器在播放前显示第 1 秒的画面。10 段都按 9:16 居中裁切看过首帧:主体在画面中间,没有可读文字或品牌标志。
 
 ## 检查清单
 
@@ -57,6 +61,8 @@
 
 ## 验收记录
 
+- **2026-11-13 换成视频后**:下面的 compare.js 分数是换视频之前(10 张图片)的,之后没有重跑。换后实测(1440 和 390):10 段视频都加载出首帧;悬停第 2 张开始播放、圆钮透明度 1 → 0,点击暂停、再点继续,鼠标移开暂停;拖拽横滑正常(不会误触发播放);中文下 10 条视频说明都已翻译;手机点按可播放,没有横向溢出;控制台无报错
+
 - compare.js 最终得分(**编译后的** preview.html,按序号):**100 / 100(20 / 20),结论:量化达标**,无 WARN。第一轮 95(最常用圆角读成 9999px:播放圆钮用了 rounded-full),改成和原站一样的 `rounded-[50%]` 后 100;之后为手机端标题让开语言开关加了 `pr-24`,重新编译、重新打分仍是 100
 - 原站数据按 verify.md「功能区模式」裁剪(另存 desktop-grid.json / mobile-grid.json,原文件未改):`sections` 只留 #3;`nav` → `{present:false}`;`pageHeight` → 865(这一块的高度);`backgroundColors` 只留这一块的 #ffffff / #000000 / #000000@60%;`textColors` 只留 #ff4b00;`accentColors` 清空(这一块没有带底色的按钮 / 链接);`borderColors` 留 #ff4b00;`type`:这一块没有 h1–h4 / small / button,设 null;`body` 原值 18.4px 取自 Hero 导语,换成这一块副标的实测值(24px / 手机 16px,Inter 400);`radii` 只留这一块的 30px / 50% / 32px;`buttons` 和 `interactions.targets` 都来自别的块,清空
 - 未比较项:h1 / h2 / h3 / small / button 字号、主次按钮——这一块都没有。显眼元素手量(1440,原站 / 预览):标题 62px / 62px(预览用 h2);副标 24px / 24px;面板 1152×865 / 1152×872;卡片 324×576 / 324×576,第一张 x 距面板左 64 / 64;手机面板 358×695 / 358×约 700,卡片 300×533 / 300×533
@@ -64,7 +70,11 @@
 - 交互:鼠标从 x=700 拖到 400,滚动 0 → 300;卡片悬停实测 scale(1.02);语言切中文再切回英文,标题和 `<html lang>` 都还原
 - 动效:原站滚动揭示 0 组 / 预览 0 组;卡片悬停有;原站其他块的微小鼠标视差(< 4px)不属于这一块,不做
 - i18n-check(编译版):1440 / 390 × en / zh 全部通过;中文手机端看过:标题一行、副标一行,不压开关
-- 外部请求(编译版):fonts.googleapis.com、fonts.gstatic.com、picsum.photos / fastly.picsum.photos;没有对方域名
+- 外部请求(编译版):fonts.googleapis.com、fonts.gstatic.com、assets.mixkit.co(10 段视频,共约 45 MB,`preload="metadata"`,不播放时只取开头一小段);没有对方域名
 - 封面:面板比一屏高,封面截到卡片下缘,底部被裁掉一截(可接受)
 - 禁用词计数:0;域名命中:仅本文件来源行
 - 临时文件:做完删除整个 scratchpad 下 `site-capture/` 下本站的采集目录
+
+## 上传记录
+
+- 2026-11-13:换成视频后用户验收通过,同意发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `22da57678b4c`;上传前按品牌名查重,线上只有同品牌的 Hero 模板(fa526a4921ca),不是重复。线上地址 https://design-vault-chi.vercel.app/t/22da57678b4c

@@ -20,21 +20,23 @@
 | 正文字体 Lelo(自定义几何无衬线) | Figtree 400(Google Fonts) |
 | 中文 | 标题 Noto Serif SC 600(画廊 / 编辑感衬线站 → 衬线中文标题;英文 400 的展示字较粗,中文用 600 才压得住),正文 Noto Sans SC 400 |
 | Swiper 轮播 | 原生横向滚动 + scroll-snap + 鼠标拖拽(松手吸附到最近一屏)+ 箭头 |
-| 原站作品图(设计藏品) | Lorem Picsum 器物 / 建筑细节照片(见下表) |
+| 原站作品图(设计藏品) | Unsplash 器物 / 建筑细节照片(见下表) |
 | 原站文案 | 自写:虚构品牌 Ardent Archive 的「A Season of Quiet Objects」展 |
 
-## 素材来源(Lorem Picsum,原图来自 Unsplash)
+## 素材来源(Unsplash 直链,2026-11-13 全部重换)
 
 | 位置 | 地址 | 作者 |
 |---|---|---|
-| 第 1 屏 #1 钢凳 | picsum.photos/id/157 | koichi nakajima |
-| 第 1 屏 #2 玻璃茶壶 | picsum.photos/id/225 | Vee O |
-| 第 1 屏 #3 白色建筑 | picsum.photos/id/942 | Carl Nenzen Loven |
-| 第 1 屏 #4 唱机 | picsum.photos/id/39 | Luke Chesser |
-| 第 2 屏 #1 楼梯间 | picsum.photos/id/954 | Todd Quackenbush |
-| 第 2 屏 #2 陶碗 | picsum.photos/id/488 | Monstruo Estudio |
-| 第 2 屏 #3 螺旋展廊 | picsum.photos/id/949 | Drew Patrick Miller |
-| 第 2 屏 #4 随身物平铺 | picsum.photos/id/26 | Vadim Sherbakov |
+| 第 1 屏 #1 红色曲木椅 | `https://images.unsplash.com/photo-1626093037493-8af7163ac01b?w=900&h=1059&q=80&auto=format&fit=crop` | Lucrezia Carnelos — https://unsplash.com/photos/brown-wooden-chair-on-gray-floor-qfvlvIBrhOw |
+| 第 1 屏 #2 手捏陶瓶 | `https://images.unsplash.com/photo-1631125915973-e0d155a14e4e?w=900&h=1123&q=80&auto=format&fit=crop` | Yana Hurska — https://unsplash.com/photos/3-white-ceramic-jars-on-white-table-rAVSjxz6mNo |
+| 第 1 屏 #3 混凝土方块 | `https://images.unsplash.com/photo-1565626424178-c699f6601afd?w=900&h=1159&q=80&auto=format&fit=crop` | uve sanchez — https://unsplash.com/photos/grayscale-photography-of-concrete-blocks-9DRX_cW48RQ |
+| 第 1 屏 #4 小台灯 | `https://images.unsplash.com/photo-1769255119650-f658d3dbc397?w=900&h=599&q=80&auto=format&fit=crop` | Bhautik Patel — https://unsplash.com/photos/a-modern-lamp-with-a-wooden-base-glows-softly-VdrwI_63-Po |
+| 第 2 屏 #1 螺旋楼梯 | `https://images.unsplash.com/photo-1608590766866-ae8d39690bbf?w=900&h=971&q=80&auto=format&fit=crop` | Luke White — https://unsplash.com/photos/white-and-black-spiral-staircase-NOBZdtTTGrg |
+| 第 2 屏 #2 环形花瓶 | `https://images.unsplash.com/photo-1643569556871-91ec60671ed7?w=900&h=1159&q=80&auto=format&fit=crop` | Jocelyn Morales — https://unsplash.com/photos/a-white-vase-sitting-on-top-of-a-table-giRMqme_f-Q |
+| 第 2 屏 #3 竖纹玻璃杯 | `https://images.unsplash.com/photo-1610821165783-f58cafc76571?w=900&h=777&q=80&auto=format&fit=crop` | Julia Zolotova — https://unsplash.com/photos/clear-drinking-glass-on-brown-wooden-table-gKm4lAyB_T4 |
+| 第 2 屏 #4 橙色圆罩灯 | `https://images.unsplash.com/photo-1621177555630-b861919c864f?w=900&h=1088&q=80&auto=format&fit=crop` | Emilio Garcia — https://unsplash.com/photos/orange-and-black-floor-lamp-_bzFLkJyY6o |
+
+照片均为 Unsplash License,每张按槽位比例带 `w=900`、`h`、`fit=crop` 参数。2026-11-13 重换的原因:原来 8 张 Lorem Picsum 图在用户网络下打不开,作品墙是空的。新图都按页面上的实际裁切放到 600px 宽看过:无品牌标志、无可读文字。以下是首次选图(Picsum)时的记录:
 
 每张都按页面上的实际裁切放到约 600px 宽看过:无品牌标志、无可读文字。原先选的衣架图(id 535)在 278:358 裁切下露出一排日历数字,已换成陶碗(id 488);打字机(id 486)有品牌字、红色高跟鞋(id 21)背景有字迹,初选时已排除。
 
@@ -61,6 +63,11 @@
 - i18n-check(编译后):1440 / 390 中英全部通过;中文首屏和手机端看过,标题「器物静默的一季」一行、不折行,说明两行无难看断行
 - 手机 390:和原站并排看——原站每屏一张大图、箭头在图下两侧;预览每屏四张图排成两列错落网格、箭头同样在下方两侧(两屏四图的结构在窄屏上的取舍,说明文字和原站一样在手机端隐藏)。按钮文字不折行
 - 宽屏(只量不改):原站标题按 6.25vw 放大(1920 = 120px、2560 = 160px),图片固定 339×400;预览标题保持 90px,图片随宽度变大(1920 = 398×468、2560 = 558×656)。两边都无横向溢出。属已知差异
-- 外部请求(1920 / 2560 实测):fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;没有请求对方域名
+- 外部请求(1920 / 2560 实测):fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com(2026-11-13 换图后;此前是 picsum.photos);没有请求对方域名
 - 禁用词计数:0;域名命中:仅本文件
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 `site-capture/<域名>/`,两块都打完分后整目录删除(按任务要求用 `rm -rf`,未跑 cleanup-temp.py)
+
+## 素材更新(2026-11-13)
+
+- 8 张 Lorem Picsum 图全部换成 Unsplash 直链(见上面的素材来源表),alt 和中文翻译在 App.tsx、preview.html、prompt.md 三处同步,design-map 更新,封面重新生成
+- 验证:1440 / 390 下 8 张图全部加载、无横向溢出、无控制台错误;箭头切到第 2 屏正常;中文下 alt 无残留英文。compare.js 没重跑(只换了图片地址和 alt)

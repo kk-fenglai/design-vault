@@ -3,10 +3,10 @@
   "titleZh": "Morrowfield · 翻起式数据卡片",
   "scope": "section",
   "category": "数据展示",
-  "tags": ["Stats", "Gray-to-white gradient", "Three cards", "Rolling-digit counters", "Scroll flip-in", "Partner wordmarks", "Bilingual EN/ZH"],
-  "tagsZh": ["数据展示", "灰白渐变", "三张卡片", "滚轮式计数", "滚动翻起", "合作方字标", "中英双语"],
-  "description": "Gray-to-white key-figures block: a tight 85px grotesk title, three 356×439 cards (photo card with cycling badges, beige card with a white number disc, charcoal card with a portrait) that flip up from their top edge as you scroll while their numbers roll into place, and a row of five partner wordmarks split by thin dividers; with an EN / 中文 switch.",
-  "descriptionZh": "灰白渐变底的数据展示区：85px 收紧字距的无衬线大标题，下面三张 356×439 的卡片（带轮换徽标的照片卡、米灰底白色圆盘数字卡、炭灰底人像卡）随滚动从顶边依次翻起，数字像滚轮一样转到终值；底部一行五个合作方字标，用细竖线分隔，带中英切换。",
+  "tags": ["Stats", "Gray-to-white gradient", "Serif display type", "Three cards", "Rolling-digit counters", "Scroll flip-in", "Partner wordmarks", "Bilingual EN/ZH"],
+  "tagsZh": ["数据展示", "灰白渐变", "衬线展示字", "三张卡片", "滚轮式计数", "滚动翻起", "合作方字标", "中英双语"],
+  "description": "Gray-to-white key-figures block: a 104px serif display title with an inline photo pill and an italic last word, three 356×439 cards (photo card with cycling badges, beige card with a white number disc inside a photo ring, charcoal card with a portrait and an avatar stack) that flip up from their top edge as you scroll while their numbers roll into place, and a row of five partner wordmarks split by thin dividers; with an EN / 中文 switch.",
+  "descriptionZh": "灰白渐变底的数据展示区：104px 衬线大标题，中间嵌一枚胶囊小图、末词用斜体，下面三张 356×439 的卡片（带轮换徽标的照片卡、米灰底照片圆环里的白色圆盘数字卡、炭灰底人像卡配一组头像）随滚动从顶边依次翻起，数字像滚轮一样转到终值；底部一行五个合作方字标，用细竖线分隔，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

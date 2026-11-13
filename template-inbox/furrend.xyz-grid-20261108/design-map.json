@@ -110,54 +110,74 @@
   ],
   "assets": [
     {
-      "slot": "clip-1",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/237/648/1152"
+      "slot": "card-1",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/45864/45864-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "坐在草地上吐舌头的柯基"
     },
     {
-      "slot": "clip-2",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/1025/648/1152"
+      "slot": "card-2",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/49058/49058-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "戴圆框墨镜的灰猫"
     },
     {
-      "slot": "clip-3",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/1012/648/1152"
+      "slot": "card-3",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1548/1548-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "户外喘气的棕白边牧(原片就是竖版 720×1280)"
     },
     {
-      "slot": "clip-4",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/593/648/1152"
+      "slot": "card-4",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/45843/45843-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "草地上小跑的巴哥犬"
     },
     {
-      "slot": "clip-5",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/718/648/1152"
+      "slot": "card-5",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/4103/4103-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "蜷在草帽里的暹罗猫"
     },
     {
-      "slot": "clip-6",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/169/648/1152"
+      "slot": "card-6",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/50669/50669-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "咧嘴喘气的比特犬"
     },
     {
-      "slot": "clip-7",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/1025/648/1152"
+      "slot": "card-7",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1778/1778-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "被挠下巴的花白猫"
     },
     {
-      "slot": "clip-8",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/237/648/1152"
+      "slot": "card-8",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/50686/50686-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "白色背景前的黑白边牧"
     },
     {
-      "slot": "clip-9",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/593/648/1152"
+      "slot": "card-9",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/33017/33017-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "挤在一个碗边吃饭的小狗"
     },
     {
-      "slot": "clip-10",
-      "ratio": "9:16",
-      "url": "https://picsum.photos/id/1012/648/1152"
+      "slot": "card-10",
+      "type": "video",
+      "url": "https://assets.mixkit.co/videos/1552/1552-720.mp4#t=1",
+      "credit": "Mixkit Stock Video Free License",
+      "note": "盯着镜头的边牧"
     }
   ]
 }

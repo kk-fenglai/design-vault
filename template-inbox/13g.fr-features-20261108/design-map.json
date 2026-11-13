@@ -4,7 +4,7 @@
   "tokens": {
     "colors": { "ink": "#131313", "graphite": "#2b2b2b", "rule": "#424242", "fog": "#bababa", "ash": "#898989", "white": "#ffffff", "mint": "#8ddd8d", "citron": "#e0e055", "iris": "#6066ee", "orchid": "#faaafa", "glow": "rgba(81,122,81)", "pageAround": "#131313" },
     "fonts": {
-      "en": { "original": "Spline Sans Variable (self-hosted)", "replacement": "Spline Sans (Google Fonts)", "weights": [300, 400] },
+      "en": { "original": "Spline Sans Variable (self-hosted)", "replacement": "Spline Sans (Google Fonts) for body, tags and small labels; Instrument Serif (regular + italic) for the headline and capsule labels — a deliberate departure from the source, at the user's request (2026-11-13)", "weights": [300, 400] },
       "zh": { "heading": "Noto Sans SC 400/300", "body": "Noto Sans SC 300", "reason": "neutral grotesk, agency / B2B tone -> neutral sans row of the font table" }
     },
     "type": {

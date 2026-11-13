@@ -6,7 +6,7 @@
     "sectionIndex": 4
   },
   "meta": {
-    "title": "Bramblecup · Sand Panel CTA with Cut-paper Silhouettes",
+    "title": "Bramblecup · Sand Panel CTA with Arched Photo Trio",
     "scope": "section",
     "category": "CTA 横幅",
     "language": "en"
@@ -22,7 +22,7 @@
       "earth": "#3a6443",
       "sand": "#f4ebde",
       "vine": "#29a45a",
-      "leaf": "#2e9a4e (illustrations only)"
+      "leaf": "#2e9a4e (unused since the photo swap)"
     },
     "fonts": {
       "display": {
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "rule": "亮绿 #29a45a 只出现在实心按钮和插画上,是唯一的强调色",
+      "rule": "亮绿 #29a45a 只出现在实心按钮上,是唯一的强调色",
       "evidence": [
         "JOIN THE CLUB 底色",
         "描边按钮悬停底色"
@@ -156,7 +156,7 @@
     "enter": null,
     "reveals": [
       {
-        "target": "silhouettes",
+        "target": "photo trio",
         "from": {
           "opacity": 0
         },
@@ -189,8 +189,8 @@
           "copy": "Chosen by hand, sent every month"
         },
         {
-          "kind": "inline SVG",
-          "copy": "plant / bottle / bird silhouettes, 384×179 (mobile 224 wide)"
+          "kind": "3 Unsplash photos",
+          "copy": "grapes / bottle / glass arched photos, 384×179 row (mobile 224 wide)"
         },
         {
           "kind": "p",
