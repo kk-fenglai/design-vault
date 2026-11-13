@@ -1545,7 +1545,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [],
     "substitutions": [
       "品牌 grotesk → Inter;mono → JetBrains Mono;中文 Noto Sans SC",
@@ -1553,7 +1553,8 @@
       "JS 翻牌数字 → CSS @property 计数 + 数字滚条",
       "整页随滚动换强调色 → 每段固定强调色,导航跟随"
     ],
-    "notes": "按序号 100(77/77),无 WARN,i18n 全过,tsc --strict 通过"
+    "notes": "按序号 100(77/77),无 WARN,i18n 全过,tsc --strict 通过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
   },
   {
     "date": "2026-11-07",
