@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-11-13 · Lumenroot(clicktherapeutics.com 整站)换掉全部素材
+
+- 用户要求把素材全部换掉，包括 Hero。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/clicktherapeutics.com-20261107/`：首屏莫尔 SVG、Companion 色块的莫尔、平台色块的斜线条纹、4 张新闻卡的 CSS 线条封面、手机界面的 2 张小图、3 张 Picsum 作者头像，全部换成 12 张 Unsplash 免费照片（直链 images.unsplash.com，README 和 design-map 记了出处）
+- Companion 照片 30s 缓慢放大，左下暂停键改为控制它；首屏 h1 的横线缩到 233px，停在照片左边缘，不再戳到人物身上；顺手修了 Calder & Wynn 字标一直裂图的问题（data URI 里 `&amp;` 没转义）
+- 标题改成 Lumenroot · Sunlit Editorial Digital Therapeutics Site / 阳光摄影风数字疗法官网，标签「线条莫尔图形」→「真实摄影」；prompt.md、App.tsx、README、design-map、meta 同步，封面重新生成
+- 验证：1440 / 390 下 16 张外链图全部加载；i18n-check 全部通过；tsc --strict 通过。compare.js 没重跑（原站采集数据已不在），仍是换素材前的 97.6，状态仍为「未达标」
+
 ## 2026-11-13 · 流水线加「品味关」:英文字体 + 照片素材
 
 - 用户看了这批改造的模板,觉得英文字体和照片素材太丑,要求写进流水线 skill。新增 `.claude/skills/site-to-template/references/taste.md`:
