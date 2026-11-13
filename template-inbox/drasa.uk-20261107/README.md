@@ -23,7 +23,7 @@
 | 字体 Geist / Geist Mono | 同名(原站字体本身就在 Google Fonts) |
 | 中文 | 中性无衬线 grotesk 版面 → 气质表第 2 行:标题和正文都用 Noto Sans SC(400 / 500 / 600);首屏字标是图形,不需要展示字。中文 `.display` 行高 1.3、字距 0,`tracking-*` 归零 |
 | 首屏 / 页脚的几何字标(原站品牌名) | 自绘 TONDO 字标 SVG:带四分之一圆的 T、方孔圆盘 O、斜带 N、半圆 D、圆孔方块 O(右上阶梯缺口)+ 小圆环标记;只用基本几何,不描对方字形 |
-| 成员照片 + 彩色字母图标 | 15 个自绘几何字母 SVG(圆底 + 字母形),每人一种圆底色;悬停改为图标反色(原站悬停换成人像照片,这里不再引入 15 张人像) |
+| 成员照片 + 彩色字母图标 | 15 张 Unsplash 圆形头像:默认黑白照正片叠底到成员色(双色调),悬停淡入彩色原图;卡片底色照旧换成成员色(2026-11-13 用户要求换掉字母图标) |
 | 作品缩略图 | 5 个色块 + 自绘几何(三角切方块、台阶加圆球、直角括号、柱状加圆点、横条加半圆),悬停反色 |
 | 创始人照片 | Unsplash 明亮工作室人像(2026-11-13 换图) |
 | 右侧固定的第三方奖项徽章 | 删除(第三方品牌) |
@@ -44,10 +44,31 @@
 | 作品 3 Lowtide FM | `https://images.unsplash.com/photo-1627667050025-be23c83837e9` | Jacob Hodgson — https://unsplash.com/photos/XiZBXyRVesE(Unsplash License) |
 | 作品 4 Paperweight Press | `https://images.unsplash.com/photo-1670836037273-1da88ca47acd` | https://unsplash.com/photos/HuMCLXl-qeg(Unsplash License) |
 | 作品 5 Atlas Night School | `https://images.unsplash.com/photo-1757085242652-f8cd4d3de889` | Anya Richter — https://unsplash.com/photos/H-O7gUaKMow(Unsplash License) |
-| 字标、15 个成员图标、引号 | 内联 SVG / SVG data URI(自绘,只有几何图形) | — |
+| 成员头像 ×15 | 见下方「成员头像」表 | Unsplash License |
+| 字标、引号 | 内联 SVG / SVG data URI(自绘,只有几何图形) | — |
 | 图标 | lucide(ArrowUpRight、ArrowUp、ChevronLeft、ChevronRight、X) | ISC |
 
-2026-11-13 用户要求换掉首屏素材和下面的图片:原来的 Picsum 人像(picsum.photos 当时 522/503 打不开)和 5 张几何色块作品图换成上面 7 张 Unsplash 实拍,直接用 images.unsplash.com 地址;作品图悬停改为照片放大 1.04 + 卡片色正片叠底 55%。7 张都按 500px 宽看过:无可读文字、无品牌标志。
+2026-11-13 用户要求换掉首屏素材和下面的图片:原来的 Picsum 人像(picsum.photos 当时 522/503 打不开)和 5 张几何色块作品图换成上面 7 张 Unsplash 实拍,直接用 images.unsplash.com 地址;作品图悬停改为照片放大 1.04 + 卡片色正片叠底 55%。同日又把 15 个成员字母图标换成 Unsplash 圆形头像(8 女 7 男,大致对应名字)。全部图片都按 500px / 400px 宽看过:无可读文字、无品牌标志。
+
+### 成员头像
+
+| 成员 | Unsplash 页面 |
+|---|---|
+| Maren | https://unsplash.com/photos/kIdjY_IxDzM |
+| Idris | https://unsplash.com/photos/SNvrVyUYyK0 |
+| Oona | https://unsplash.com/photos/vb0XtMgY3Rs |
+| Teo | https://unsplash.com/photos/4N9KfayUiIc |
+| Saskia | https://unsplash.com/photos/nkRvJgdnc5c |
+| Ravi | https://unsplash.com/photos/eucPfcmTQig |
+| Lumi | https://unsplash.com/photos/u3WmDyKGsrY |
+| Benedikt | https://unsplash.com/photos/DvxlgRgX_Fo |
+| Kaia | https://unsplash.com/photos/uIJtDZIbSwI |
+| Nils | https://unsplash.com/photos/N8lRH2uxih4 |
+| Priya | https://unsplash.com/photos/HVbaH3p9B8k |
+| Joaquin | https://unsplash.com/photos/Pc0ToyoR5Xo |
+| Hedda | https://unsplash.com/photos/XS82bJZ0eRs |
+| Femi | https://unsplash.com/photos/2EGNqazbAMk |
+| Wren | https://unsplash.com/photos/xHIzZcPj_QQ |
 
 ## 检查清单
 

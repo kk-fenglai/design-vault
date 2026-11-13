@@ -50,6 +50,10 @@ Add this exact CSS. `.mark-in` is the hero wordmark entrance, `.caret` the typin
 .group:hover .work-photo { transform: scale(1.04); }
 .work-tint { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.3s ease; }
 .group:hover .work-tint { opacity: 0.55; }
+.member-photo { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; }
+.member-photo.duo { filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; }
+.member-photo.full { opacity: 0; transition: opacity 0.3s ease; }
+.group:hover .member-photo.full { opacity: 1; }
 .card-cta { opacity: 0; transform: translateY(72px); transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 .group:hover .card-cta { opacity: 1; transform: none; }
 .pop { opacity: 0; transform: translateY(12px) scale(0.92); transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -118,36 +122,34 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 
 8. Collective (`<section>`):
 - Container: `bg-lavender py-[var(--section-y)] text-ink2`.
-- Animation: no entrance, no scroll reveal. Hover on each member card: background changes to the member colour (`hover:bg-[var(--card)]`, `transition-[background] duration-300`), the icon cross-fades to its swapped-colour version (`transition-opacity duration-300`), and the `.card-cta` arrow button springs up.
+- Animation: no entrance, no scroll reveal. Hover on each member card: background changes to the member colour (`hover:bg-[var(--card)]`, `transition-[background] duration-300`), the portrait cross-fades from the member-colour duotone to the full-colour photo (`.member-photo.full`, opacity 0.3s), and the `.card-cta` arrow button springs up.
 - Layout: inner wrapper `mx-auto flex max-w-[1440px] flex-col gap-3 px-[var(--margin)] md:gap-4` with five direct children: the header row, then four card rows of 4, 4, 4 and 3 cards.
 - Content:
   - Header row `mb-11 flex flex-wrap items-end justify-between gap-6 md:mb-[85px]`: `<h2 className="display">` "Made by" / "the truly" / "Curious." (three `block` spans, the last one `text-magenta`), and the text link "Meet the members".
   - Card row: `flex flex-wrap gap-3 md:flex-nowrap md:gap-4`. The last row (3 cards) ends with an empty spacer `<span aria-hidden="true" className="hidden md:block md:w-[calc((100%-48px)/4)]" />` so its cards keep the four-column width.
   - Member card: `<a href="#" style={{ "--card": bg }} className="group relative flex h-[171px] w-[calc(50%-6px)] flex-col justify-between overflow-hidden rounded-[20px] bg-canvas p-5 transition-[background] duration-300 hover:bg-[var(--card)] md:h-[274px] md:w-[calc((100%-48px)/4)] md:p-7">`:
-    - Icon box `relative size-14 rounded-[100px] md:size-[100px]` holding two `<img alt="">` (`absolute inset-0 size-full`): the normal icon (`transition-opacity duration-300 group-hover:opacity-0`) and the swapped icon (`opacity-0 transition-opacity duration-300 group-hover:opacity-100`).
+    - Portrait box `relative size-14 overflow-hidden rounded-[100px] md:size-[100px]` with `style={{ backgroundColor: bg }}`, holding the same photo twice: `<img loading="lazy" decoding="async" alt={name} src={photo} className="member-photo duo" />` (grayscale, multiplied onto the member colour) and `<img loading="lazy" decoding="async" alt="" src={photo} className="member-photo full" />` (full colour, shown on hover). CSS in section 2.
     - Name `<span className="block text-[clamp(18px,1.6vw,23.04px)] font-medium leading-[1.15] tracking-[-0.02em]">`, role `<span className="mt-1.5 block font-mono text-xs font-medium uppercase tracking-[0.1em] text-[rgba(27,23,0,0.55)]">`.
     - Arrow button `card-cta absolute bottom-5 right-5 grid size-[45px] place-items-center rounded-[100px] bg-canvas text-magenta md:bottom-7 md:right-7` with lucide `ArrowUpRight` (`size={20}`, `strokeWidth={2.25}`).
-  - Icons are SVG data URIs built with `"data:image/svg+xml," + encodeURIComponent(svg)` from this exact template (normal: circle = bg, shape = fg; swapped: circle = fg, shape = bg):
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="{circle}"/><path fill="{shape}" fill-rule="evenodd" d="{d}"/></svg>`
-  - The 15 members, in this exact order (`--card` = bg):
+  - The 15 members, in this exact order (`--card` = bg; photo URLs must be exactly these, Unsplash):
 
-  | # | Name | Role | bg | fg | d |
-  |---|---|---|---|---|---|
-  | 1 | Maren | Brand Strategy | `#f0daff` | `#ff48a4` | `M28 72V28l22 22 22-22v44H60V50L50 60 40 50v22z` |
-  | 2 | Idris | Motion Design | `#ff48a4` | `#2b2b2b` | `M34 28h32v10H56v24h10v10H34V62h10V38H34z` |
-  | 3 | Oona | Type & Lettering | `#9e8a0f` | `#f0daff` | `M50 28a22 22 0 1 1 0 44a22 22 0 1 1 0-44zM50 41a9 9 0 1 0 0 18a9 9 0 1 0 0-18z` |
-  | 4 | Teo | Creative Code | `#ccd7ff` | `#ff5a25` | `M26 28h48v14H57v30H43V42H26z` |
-  | 5 | Saskia | Illustration | `#cdff4e` | `#2b2b2b` | `M30 28h40v12H42v6h28v26H30V60h28v-6H30z` |
-  | 6 | Ravi | 3D & Spatial | `#ff5a25` | `#ccd7ff` | `M32 28h22a14 14 0 0 1 0 28h-2l16 16H54L40 58v14h-8z` |
-  | 7 | Lumi | Photography | `#ff48a4` | `#cdff4e` | `M32 28h12v32h24v12H32zM62 30a6 6 0 1 1 0 12a6 6 0 1 1 0-12z` |
-  | 8 | Benedikt | Product Design | `#ff5a25` | `#cdff4e` | `M32 28h20a11 11 0 0 1 0 22a11 11 0 0 1 0 22H32zM44 37v4h6a2 2 0 0 0 0-4zM44 59v4h6a2 2 0 0 0 0-4z` |
-  | 9 | Kaia | Sound Design | `#ccd7ff` | `#2b2b2b` | `M30 28h12v18l16-18h14L54 50l18 22H58L42 54v18H30z` |
-  | 10 | Nils | Editorial Design | `#9e8a0f` | `#cdff4e` | `M30 72V28h12l16 24V28h12v44H58L42 48v24z` |
-  | 11 | Priya | Research & Naming | `#cdff4e` | `#ff48a4` | `M32 28h20a13 13 0 0 1 0 26h-8v18H32zM44 37v8h6a4 4 0 0 0 0-8z` |
-  | 12 | Joaquin | Art Direction | `#f0daff` | `#ff5a25` | `M56 28h12v28a16 16 0 0 1-32 0v-4h12v4a4 4 0 0 0 8 0z` |
-  | 13 | Hedda | Packaging | `#f0daff` | `#9e8a0f` | `M30 28h12v16h16V28h12v44H58V56H42v16H30z` |
-  | 14 | Femi | Engineering | `#cdff4e` | `#ff5a25` | `M32 28h36v12H44v8h18v12H44v12H32z` |
-  | 15 | Wren | Studio Operations | `#ff48a4` | `#ccd7ff` | `M26 28h12l6 24 6-16 6 16 6-24h12L64 72H54l-4-12-4 12H36z` |
+  | # | Name | Role | bg | photo |
+  |---|---|---|---|---|
+  | 1 | Maren | Brand Strategy | `#f0daff` | `https://images.unsplash.com/photo-1711574786585-18d57330f110?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 2 | Idris | Motion Design | `#ff48a4` | `https://images.unsplash.com/photo-1758523671918-cfe797ba54cb?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 3 | Oona | Type & Lettering | `#9e8a0f` | `https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 4 | Teo | Creative Code | `#ccd7ff` | `https://images.unsplash.com/photo-1674851993962-5ea73166e6dd?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 5 | Saskia | Illustration | `#cdff4e` | `https://images.unsplash.com/photo-1757348665310-0b68ed0ebc30?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 6 | Ravi | 3D & Spatial | `#ff5a25` | `https://images.unsplash.com/photo-1649433658557-54cf58577c68?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 7 | Lumi | Photography | `#ff48a4` | `https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 8 | Benedikt | Product Design | `#ff5a25` | `https://images.unsplash.com/photo-1758598497192-15ffa411c3de?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 9 | Kaia | Sound Design | `#ccd7ff` | `https://images.unsplash.com/photo-1779406338046-53c3e1061dda?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 10 | Nils | Editorial Design | `#9e8a0f` | `https://images.unsplash.com/photo-1651684215020-f7a5b6610f23?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 11 | Priya | Research & Naming | `#cdff4e` | `https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 12 | Joaquin | Art Direction | `#f0daff` | `https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 13 | Hedda | Packaging | `#f0daff` | `https://images.unsplash.com/photo-1652394871044-dec10bff6158?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 14 | Femi | Engineering | `#cdff4e` | `https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
+  | 15 | Wren | Studio Operations | `#ff48a4` | `https://images.unsplash.com/photo-1694299352873-0c29d862e87a?w=240&h=240&fit=crop&crop=faces&q=80&auto=format` |
 
 9. Labs (`<section>`):
 - Container: `pb-[clamp(24px,6.5vw,110px)] pt-[var(--section-y)]`.
@@ -333,7 +335,7 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 ```
 
 17. Responsive Notes:
-- Below `md`: the pill nav shows only "Menu", the divider and EN / 中文; the back-to-top button is hidden; all 12-column grids become one column; member rows wrap into two cards per line (`h-[171px]`, `size-14` icons); work cards stack in one column at their own aspect ratios; lab cards stack.
+- Below `md`: the pill nav shows only "Menu", the divider and EN / 中文; the back-to-top button is hidden; all 12-column grids become one column; member rows wrap into two cards per line (`h-[171px]`, `size-14` portraits); work cards stack in one column at their own aspect ratios; lab cards stack.
 - Headings scale with `clamp(48px, 7.5vw, 112px)` and section padding with `clamp(85px, 10.85vw, 180px)`; the hero is `min(100vw - 50px, 100vh) + 24px` tall, so at 390px it is 364px.
 - Respect `prefers-reduced-motion` (section 2 rule): no entrance, no typing animation (show the first phrase in full), no springs.
 
@@ -341,7 +343,7 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 - Use exactly these colours and no others: #0e0e0c, #f8f7f3, #ffffff, #121212, #1b1700, #5a5a58, #ff48a4, #ccd7ff, #f0daff, #ff5a25, #9e8a0f, #cdff4e, #dccb30, #e8d4c4, #efede6, #2b2b2b, #333333, rgba(17,17,17,0.05), rgba(18,18,18,0.12), rgba(27,23,0,0.55) and white at 45% / 55% / 10% / 30%.
 - Do not use gradients anywhere; every colour area is a flat fill.
 - Box-shadows only on the nav pill, the curtain's top edge and the back-to-top button — nowhere else (cards have no shadow).
-- Colour appears only as large flat blocks (hero, collective background, work images, member icons, CTA background) and in the magenta arrows, dots, quote marks and the one magenta heading word; all text is black, grey or white.
+- Colour appears only as large flat blocks (hero, collective background, work images, member portrait circles, CTA background) and in the magenta arrows, dots, quote marks and the one magenta heading word; all text is black, grey or white.
 - The hero holds only the wordmark, the tagline and empty magenta space — no photo, button or paragraph there.
 - No navigation bar at the top of the page; the only navigation is the bottom pill.
 - Headings use only weight 500, links 600, body 400; all section headings share the `.display` class.
