@@ -1923,7 +1923,8 @@
     },
     "score": 99,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
+    "id": "b828d4b69de8",
     "warns": [
       "#12 角色 other→footer:原站页脚是 <section>,模板用语义 <footer>"
     ],

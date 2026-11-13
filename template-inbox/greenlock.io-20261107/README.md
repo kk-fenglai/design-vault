@@ -73,3 +73,8 @@
 - **外部请求**:只有 fonts.googleapis.com、fonts.gstatic.com
 - **封面**:make-cover.mjs 首屏 1440×900 → 1200×750 webp,扇叶动画已播完
 - **临时文件清理**:按任务要求不用 cleanup-temp.py,完成后直接删除整个 scratchpad 本站的 `site-capture/` 子目录 目录(原站截图、探针 JSON、预览截图全部在内);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 2026-11-13:用户验收预览后要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `b828d4b69de8`
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览和封面字节数与本地一致;线上共 87 个条目
