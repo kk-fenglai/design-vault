@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-11-13 · 上传发布 Plumbline(greenlock.io 整站)
+
+- 分支 `claude/upbeat-rubin-95dh1x` 有 64 个未上传模板(21 整站 + 43 功能区,其中 5 个未达标)。先在本地浏览器打开 10 个整站预览给用户验收,用户只批准了 Plumbline · Lilac Fan Serif Wealth Oversight Site / Plumbline · 淡紫扇叶衬线风财富监督官网(金融科技)
+- 走 Chrome 里已登录的线上后台:页面加临时文件框塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `b828d4b69de8`;提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致;线上共 87 个条目
+- 分支上的 meta.json 改为 published、README 加上传记录、`_scout/ledger.json` 该条改为「已上传」并记 id(提交 `90e7fd5`,还没合并进 main)
+
 ## 2026-11-06 · 上传发布 2 个黑白像素鲨鱼模板
 
 - 用户要求直接发布。走 Chrome 里已登录的线上后台:页面加临时文件框塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,逐个 `POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知);提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
