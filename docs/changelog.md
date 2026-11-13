@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · 删除 5 个整站草稿
+
+- 用户看过预览后要求把这批 10 个整站里没发布的全部删掉:分支 `claude/upbeat-rubin-95dh1x` 上移除 Brightwire(campaignmonitor.com)、Spindle(cassettemusic.com 整站)、Clearfold(deepjudge.ai)、Passalong(dropdeadgenerous.org)、QUAD(hex.inc)五个文件夹(都没上传过,线上没有),`_scout/ledger.json` 五条 status 改为「已删除」并记 `deleted`。cassettemusic.com 的 Hero 功能区模板(Midrange)是另一套,保留
+- 这批 10 个整站的结果:发布 Plumbline、Halyard、Tondo、Farlight;删除 Cairnfield 和上面 5 个
+
 ## 2026-11-13 · 上传发布 Farlight(findyourbeacon.app 整站)
 
 - 首屏加元素后用户验收通过。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `a71c6e6b437c`;上传前按品牌名查重,没有重复
