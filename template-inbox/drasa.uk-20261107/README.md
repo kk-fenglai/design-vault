@@ -12,7 +12,7 @@
 
 ## 页面结构
 
-满版品红首屏(sticky 钉住,高 min(100vw−50px,100vh)+24px:自绘 TONDO 几何字标 + 「STUDIO + FIELDWORK」标语,其余是空的品红)→ 米白内容层带 24px 圆角上缘和向上的阴影,像幕布一样盖上来 → 理念(108px 两行大字,第二行灰 + 右侧段落和文字链接)→ 创始人(0.8 比例人像卡 + 胶囊标签 + 两行名字 + 段落)→ 淡蓝紫收藏区(三行标题,最后一词品红;4/4/4/3 四行成员卡,彩色几何字母图标,悬停换成员色、图标反色、右下圆钮弹出)→ 两张白底实验室卡 → 近期作品(两栏错落 5 张色块作品卡,悬停反色 + 圆钮)→ 深色引言轮播(5 张 730px 卡,前后圆钮,scrollLeft 平滑滚动)→ 打字机行动区(6 句循环,底色跟着句子在 6 种颜色间 1.2s 过渡)→ 固定在底层的深色页脚(白色字标 + 简介 + 三列链接 + 等宽版权行),内容滚完后露出。导航是屏幕底部居中的白色浮动胶囊(当前项深色滑块 + EN / 中文),右下角回顶按钮在页脚露出时出现。
+满版品红首屏(sticky 钉住,高 min(100vw−50px,100vh)+24px:自绘 TONDO 几何字标 + 「STUDIO + FIELDWORK」标语,下面是一张满宽圆角工作室实拍图)→ 米白内容层带 24px 圆角上缘和向上的阴影,像幕布一样盖上来 → 理念(108px 两行大字,第二行灰 + 右侧段落和文字链接)→ 创始人(0.8 比例人像卡 + 胶囊标签 + 两行名字 + 段落)→ 淡蓝紫收藏区(三行标题,最后一词品红;4/4/4/3 四行成员卡,彩色几何字母图标,悬停换成员色、图标反色、右下圆钮弹出)→ 两张白底实验室卡 → 近期作品(两栏错落 5 张色块作品卡,悬停反色 + 圆钮)→ 深色引言轮播(5 张 730px 卡,前后圆钮,scrollLeft 平滑滚动)→ 打字机行动区(6 句循环,底色跟着句子在 6 种颜色间 1.2s 过渡)→ 固定在底层的深色页脚(白色字标 + 简介 + 三列链接 + 等宽版权行),内容滚完后露出。导航是屏幕底部居中的白色浮动胶囊(当前项深色滑块 + EN / 中文),右下角回顶按钮在页脚露出时出现。
 
 手机 390:首屏 364px;胶囊只剩「Menu」+ EN / 中文,Menu 打开全屏深色菜单(从上方落下);网格全部单栏,成员卡两列;回顶按钮隐藏。宽于 1440 时内容 1440 居中,标题封顶 112px、区块上下留白封顶 180px(和原站一样不随屏宽无限变高)。
 
@@ -25,7 +25,7 @@
 | 首屏 / 页脚的几何字标(原站品牌名) | 自绘 TONDO 字标 SVG:带四分之一圆的 T、方孔圆盘 O、斜带 N、半圆 D、圆孔方块 O(右上阶梯缺口)+ 小圆环标记;只用基本几何,不描对方字形 |
 | 成员照片 + 彩色字母图标 | 15 个自绘几何字母 SVG(圆底 + 字母形),每人一种圆底色;悬停改为图标反色(原站悬停换成人像照片,这里不再引入 15 张人像) |
 | 作品缩略图 | 5 个色块 + 自绘几何(三角切方块、台阶加圆球、直角括号、柱状加圆点、横条加半圆),悬停反色 |
-| 创始人照片 | Picsum 1027 人像(灰背景) |
+| 创始人照片 | Unsplash 明亮工作室人像(2026-11-13 换图) |
 | 右侧固定的第三方奖项徽章 | 删除(第三方品牌) |
 | 文案、人名、项目名、客户名 | 全部虚构重写(Tondo、Margit Olander、15 位成员、Saltmarsh Gallery 等),中文另写 |
 | 首屏字标入场 hero-mark-in 0.9s cubic-bezier(.22,1,.36,1) | 同时长同缓动;关键帧读不到,写成 opacity 0→1 + 上移 40px(位移为估计) |
@@ -37,11 +37,17 @@
 
 | 位置 | 地址 | 作者 / 许可 |
 |---|---|---|
-| 创始人人像 | `https://picsum.photos/id/1027/1084/1355` | Roksolana Zasiadko — https://unsplash.com/photos/LyeduBb2Auk(Unsplash License,经 Lorem Picsum) |
-| 字标、15 个成员图标、5 张作品图、引号 | 内联 SVG / SVG data URI(自绘,只有几何图形) | — |
+| 首屏工作室图 | `https://images.unsplash.com/photo-1753164597532-43e1e15950bb` | https://unsplash.com/photos/VLNBBV6lG3g(Unsplash License) |
+| 创始人人像 | `https://images.unsplash.com/photo-1748015879337-ef95556c3749` | Polina Kuzovkova — https://unsplash.com/photos/bu_boI0bycw(Unsplash License) |
+| 作品 1 Saltmarsh Gallery | `https://images.unsplash.com/photo-1782879306468-8f41f4675205` | Declan Sun — https://unsplash.com/photos/CSQzl0eB5Tw(Unsplash License) |
+| 作品 2 Northbound Ferries | `https://images.unsplash.com/photo-1750882901109-98d2db0404f6` | Dmitry Romanoff — https://unsplash.com/photos/eYgJmysbbrU(Unsplash License) |
+| 作品 3 Lowtide FM | `https://images.unsplash.com/photo-1627667050025-be23c83837e9` | Jacob Hodgson — https://unsplash.com/photos/XiZBXyRVesE(Unsplash License) |
+| 作品 4 Paperweight Press | `https://images.unsplash.com/photo-1670836037273-1da88ca47acd` | https://unsplash.com/photos/HuMCLXl-qeg(Unsplash License) |
+| 作品 5 Atlas Night School | `https://images.unsplash.com/photo-1757085242652-f8cd4d3de889` | Anya Richter — https://unsplash.com/photos/H-O7gUaKMow(Unsplash License) |
+| 字标、15 个成员图标、引号 | 内联 SVG / SVG data URI(自绘,只有几何图形) | — |
 | 图标 | lucide(ArrowUpRight、ArrowUp、ChevronLeft、ChevronRight、X) | ISC |
 
-人像按 600px 宽看过:纯灰背景、无文字、无品牌标志。另看过的候选 64、91、342、823、836 等未用(人物不是正面肖像,或画面里有相机 / 街道招牌)。
+2026-11-13 用户要求换掉首屏素材和下面的图片:原来的 Picsum 人像(picsum.photos 当时 522/503 打不开)和 5 张几何色块作品图换成上面 7 张 Unsplash 实拍,直接用 images.unsplash.com 地址;作品图悬停改为照片放大 1.04 + 卡片色正片叠底 55%。7 张都按 500px 宽看过:无可读文字、无品牌标志。
 
 ## 检查清单
 
@@ -68,7 +74,7 @@
 - 字体实测:document.fonts 里 Geist 400/500/600、Geist Mono 500、Noto Sans SC 400/500/600 均为 loaded
 - 手机 390 并排:原站和预览首屏都是 364px 品红块 + 顶部字标,中段(成员两列、作品单列)和页脚截图看过,无横向溢出,按钮文字不折行
 - 宽屏:原站 1920 / 2560 时首屏 1104、h2 112px、成员卡 320px、页面 11193;本模板 1920 / 2560 时首屏 1104、h2 112px、成员卡 320px、页面 11286
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - App.tsx:用 react / motion / lucide-react 的类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(品红首屏 + 字标 + 标语 + 底部胶囊导航)。首屏只有字标、没有照片,忠于原站设计
 - 临时文件清理:没有用 cleanup-temp.py(scratchpad 根目录还有别的进程在用),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览截图、生成脚本、临时脚本副本);输出目录里没有任何原站截图

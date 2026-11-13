@@ -47,7 +47,7 @@
     { "rule": "颜色只在大色块里出现(满版首屏、收藏区底、作品图框、成员图标、CTA 底);卡片本身是米白或白色,没有描边就没有阴影", "evidence": ["hero", "collective", "work", "cta"] },
     { "rule": "卡片圆角 20 / 24px,胶囊 100px;只有浮动导航、幕布上缘、回顶按钮三处用阴影", "evidence": ["members", "labs", "quotes", "nav"] },
     { "rule": "12 栏网格、左右 clamp(20px,4vw,56px)、栏距 clamp(16px,1.4vw,24px)、区块上下 clamp(85px,10.85vw,180px)", "evidence": ["philosophy", "founder", "collective", "labs", "work", "testimonials", "cta"] },
-    { "rule": "悬停统一是「换色 + 右下角小圆钮弹出」:成员卡底色换成成员色、图标反色;作品图反色;圆钮从下方 72px 弹上来", "evidence": ["members", "work"] }
+    { "rule": "悬停统一是「换色 + 右下角小圆钮弹出」:成员卡底色换成成员色、图标反色;作品图放大并叠一层卡片色(正片叠底);圆钮从下方 72px 弹上来", "evidence": ["members", "work"] }
   ],
   "principles": [
     { "trigger": "首屏要有冲击力", "decision": "整屏一个纯色 + 一个巨大的几何字标,不放照片、按钮和副标题以外的东西", "reason": "让字标本身成为海报", "evidence": "首屏只有字标 + 一行标语", "restraint": true },
@@ -87,10 +87,11 @@
     { "role": "footer", "background": "#0e0e0c", "layout": "fixed 底层:白色字标 + 标语 + 12 栏(简介 1–5,三列链接 7–8 / 9–10 / 11–12)+ 等宽版权行" }
   ],
   "assets": [
-    { "slot": "founder portrait", "ratio": "0.8", "kind": "image", "url": "https://picsum.photos/id/1027/1084/1355", "credit": "Roksolana Zasiadko (Unsplash, via Lorem Picsum)" },
+    { "slot": "hero photo", "ratio": "fill", "kind": "image", "url": "https://images.unsplash.com/photo-1753164597532-43e1e15950bb", "credit": "Unsplash VLNBBV6lG3g" },
+    { "slot": "founder portrait", "ratio": "0.8", "kind": "image", "url": "https://images.unsplash.com/photo-1748015879337-ef95556c3749", "credit": "Polina Kuzovkova (Unsplash bu_boI0bycw)" },
     { "slot": "wordmark", "kind": "svg", "source": "自绘" },
     { "slot": "15 member icons", "kind": "svg data URI", "source": "自绘几何字母,每人一色" },
-    { "slot": "5 work images", "kind": "svg data URI", "source": "色块 + 自绘几何图形" }
+    { "slot": "5 work images", "kind": "image", "source": "Unsplash 实拍(画廊、渡轮、电台话筒、书堆、美术课),地址见 README" }
   ],
   "responsive": { "nav": "胶囊里只剩 Menu 按钮 + EN/中文;Menu 打开全屏深色菜单", "grids": "12 栏 → 单栏;成员行 flex-wrap 两列;作品单列;实验室单列", "h2": "108px → 48px", "hero": "390 宽时首屏 364px 高" },
   "substitutions": [

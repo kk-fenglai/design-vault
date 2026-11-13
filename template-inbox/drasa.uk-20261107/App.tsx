@@ -35,6 +35,12 @@ html[lang="zh-CN"] .display { line-height: 1.3; letter-spacing: 0; }
 .mark-in-2 { animation-delay: 0.12s; }
 @keyframes caret { 50% { opacity: 0; } }
 .caret { display: inline-block; width: 0.06em; height: 0.85em; margin-left: 0.06em; vertical-align: -0.06em; background: currentColor; animation: caret 1s steps(1) infinite; }
+.hero-photo { flex: 1 1 0%; min-height: 0; margin: clamp(16px, 2.2vw, 32px) 10px 10px; overflow: hidden; border-radius: 20px; background: #1b1700; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; animation: mark-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.work-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .work-photo { transform: scale(1.04); }
+.work-tint { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.3s ease; }
+.group:hover .work-tint { opacity: 0.55; }
 .card-cta { opacity: 0; transform: translateY(72px); transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 .group:hover .card-cta { opacity: 1; transform: none; }
 .pop { opacity: 0; transform: translateY(12px) scale(0.92); transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -66,6 +72,12 @@ const ZH: Record<string, string> = {
   "Tondo is a studio and a shared workbench. We help cultural brands find a shape of their own, using the same sketch-first methods our members trust every day.": "Tondo 是一间工作室，也是一张共用的工作台。我们帮文化品牌找到属于自己的形状，用的就是成员们每天都在用的「先画草图」的方法。",
   "Read our working notes": "读读我们的工作笔记",
   "Portrait of Margit Olander": "Margit Olander 的肖像",
+  "A designer pinning sketches to a studio wall": "设计师在工作室墙上钉草图",
+  "Gallery wall of framed black-and-white photographs": "挂满黑白照片的画廊墙",
+  "Ferry crossing a grey bay": "驶过灰色海湾的渡轮",
+  "Studio microphone in a radio booth": "电台录音间里的话筒",
+  "Stack of hardback books": "一摞精装书",
+  "Adults painting together at a workshop table": "围坐在工作台边画画的成年人",
   "Our founder": "创始人",
   "A Budapest-born art director, type designer and teacher who uses drawing, systems thinking and twenty years of print work to help teams see their brand plainly and make bolder calls.": "出生于布达佩斯的艺术总监、字体设计师和老师。她用手绘、系统思维和二十年的印刷经验，帮团队把自己的品牌看清楚，再做更大胆的决定。",
   "Read her story": "读她的故事",
@@ -167,11 +179,11 @@ const MEMBERS = [
   { name: "Wren", role: "Studio Operations", bg: "#ff48a4", fg: "#ccd7ff", d: "M26 28h12l6 24 6-16 6 16 6-24h12L64 72H54l-4-12-4 12H36z" },
 ];
 const WORK = [
-  { label: "Culture", title: "Saltmarsh Gallery", bg: "#ff5a25", fg: "#ccd7ff", w: 179, aspect: "aspect-[1.79/1]", place: "md:col-span-2 md:w-[68.15%]", shapes: (A: string, B: string) => `<path fill="${B}" d="M10 10h36v36H10z"/><path fill="${A}" d="M10 46L46 10v36z"/>` },
-  { label: "Transport", title: "Northbound Ferries", bg: "#cdff4e", fg: "#ff5a25", w: 80, aspect: "aspect-[0.8/1]", place: "md:row-span-2", shapes: (A: string, B: string) => `<path fill="${B}" d="M10 90V64h40v26zM18 64V48h24v16zM30 30a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/>` },
-  { label: "Audio", title: "Lowtide FM", bg: "#ff48a4", fg: "#cdff4e", w: 120, aspect: "aspect-[1.2/1]", place: "", shapes: (A: string, B: string) => `<path fill="${B}" d="M60 26h34v34H82V38H60zM60 66h12v12H60z"/>` },
-  { label: "Publishing", title: "Paperweight Press", bg: "#ccd7ff", fg: "#333333", w: 120, aspect: "aspect-[1.2/1]", place: "", shapes: (A: string, B: string) => `<path fill="${B}" d="M30 72V52h10v20zM46 72V40h10v32zM62 72V28h10v44zM84 24a6 6 0 1 1 0 12a6 6 0 1 1 0-12z"/>` },
-  { label: "Education", title: "Atlas Night School", bg: "#9e8a0f", fg: "#f0daff", w: 179, aspect: "aspect-[1.79/1]", place: "md:col-span-2 md:ml-[20.7%] md:w-[68.15%]", shapes: (A: string, B: string) => `<path fill="${B}" d="M70 30h40v10H70zM70 72a20 20 0 0 1 40 0z"/>` },
+  { label: "Culture", title: "Saltmarsh Gallery", bg: "#ff5a25", fg: "#ccd7ff", aspect: "aspect-[1.79/1]", place: "md:col-span-2 md:w-[68.15%]", img: "https://images.unsplash.com/photo-1782879306468-8f41f4675205?w=1600&h=894&q=80&auto=format&fit=crop", pos: "center", alt: "Gallery wall of framed black-and-white photographs" },
+  { label: "Transport", title: "Northbound Ferries", bg: "#cdff4e", fg: "#ff5a25", aspect: "aspect-[0.8/1]", place: "md:row-span-2", img: "https://images.unsplash.com/photo-1750882901109-98d2db0404f6?w=900&h=1125&q=80&auto=format&fit=crop", pos: "65% center", alt: "Ferry crossing a grey bay" },
+  { label: "Audio", title: "Lowtide FM", bg: "#ff48a4", fg: "#cdff4e", aspect: "aspect-[1.2/1]", place: "", img: "https://images.unsplash.com/photo-1627667050025-be23c83837e9?w=1100&h=917&q=80&auto=format&fit=crop", pos: "center", alt: "Studio microphone in a radio booth" },
+  { label: "Publishing", title: "Paperweight Press", bg: "#ccd7ff", fg: "#333333", aspect: "aspect-[1.2/1]", place: "", img: "https://images.unsplash.com/photo-1670836037273-1da88ca47acd?w=1100&h=917&q=80&auto=format&fit=crop", pos: "center", alt: "Stack of hardback books" },
+  { label: "Education", title: "Atlas Night School", bg: "#9e8a0f", fg: "#f0daff", aspect: "aspect-[1.79/1]", place: "md:col-span-2 md:ml-[20.7%] md:w-[68.15%]", img: "https://images.unsplash.com/photo-1757085242652-f8cd4d3de889?w=1600&h=894&q=80&auto=format&fit=crop", pos: "center", alt: "Adults painting together at a workshop table" },
 ];
 const QUOTES = [
   { text: "Working with Margit and the members changed how our whole team talks about the gallery. They found a mark that feels like the building and the sea at once.", name: "Ottilie Brandt", role: "Director, Saltmarsh Gallery" },
@@ -196,8 +208,6 @@ const FOOTER_COLS = [
 const svgUri = (svg: string) => "data:image/svg+xml," + encodeURIComponent(svg);
 const memberIcon = (circle: string, shape: string, d: string) =>
   svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${circle}"/><path fill="${shape}" fill-rule="evenodd" d="${d}"/></svg>`);
-const workImage = (W: number, A: string, B: string, shapes: (a: string, b: string) => string) =>
-  svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 100" preserveAspectRatio="xMidYMid slice"><rect width="${W}" height="100" fill="${A}"/>${shapes(A, B)}</svg>`);
 
 /* ---------- shared pieces ---------- */
 function Wordmark() {
@@ -251,7 +261,9 @@ function Hero() {
             {t("Studio + Fieldwork")}
           </motion.p>
         </div>
-        <div className="flex-1" />
+        <div className="hero-photo">
+          <img src="https://images.unsplash.com/photo-1753164597532-43e1e15950bb?w=2000&h=1100&q=80&auto=format&fit=crop" alt={t("A designer pinning sketches to a studio wall")} />
+        </div>
       </div>
     </section>
   );
@@ -283,7 +295,7 @@ function Founder() {
     <section className="pb-[var(--section-y)]">
       <div className={`${WRAP} grid grid-cols-12 items-center gap-x-[var(--gutter)] gap-y-10`}>
         <div className="col-span-12 aspect-[0.8/1] overflow-hidden rounded-[24px] bg-stone md:col-span-5">
-          <img src="https://picsum.photos/id/1027/1084/1355" alt={t("Portrait of Margit Olander")} className="size-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1748015879337-ef95556c3749?w=1100&h=1375&q=80&auto=format&fit=crop" alt={t("Portrait of Margit Olander")} className="size-full object-cover" />
         </div>
         <div className="col-span-12 md:col-start-7 md:col-span-5">
           <Chip label="Our founder" />
@@ -392,8 +404,8 @@ function Work() {
           {WORK.map((w) => (
             <a key={w.title} href="#" className={`group block ${w.place}`}>
               <div className={`relative overflow-hidden rounded-[20px] ${w.aspect}`} style={{ backgroundColor: w.bg }}>
-                <img alt="" src={workImage(w.w, w.bg, w.fg, w.shapes)} className="absolute inset-0 size-full" />
-                <img alt="" src={workImage(w.w, w.fg, w.bg, w.shapes)} className="absolute inset-0 size-full opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <img loading="lazy" decoding="async" alt={t(w.alt)} src={w.img} className="work-photo" style={{ objectPosition: w.pos }} />
+                <span className="work-tint" style={{ backgroundColor: w.bg }} />
                 <span className="card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta">
                   <ArrowUpRight size={24} strokeWidth={2.25} />
                 </span>

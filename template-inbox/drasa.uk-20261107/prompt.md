@@ -44,6 +44,12 @@ Add this exact CSS. `.mark-in` is the hero wordmark entrance, `.caret` the typin
 .mark-in-2 { animation-delay: 0.12s; }
 @keyframes caret { 50% { opacity: 0; } }
 .caret { display: inline-block; width: 0.06em; height: 0.85em; margin-left: 0.06em; vertical-align: -0.06em; background: currentColor; animation: caret 1s steps(1) infinite; }
+.hero-photo { flex: 1 1 0%; min-height: 0; margin: clamp(16px, 2.2vw, 32px) 10px 10px; overflow: hidden; border-radius: 20px; background: #1b1700; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; animation: mark-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.work-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .work-photo { transform: scale(1.04); }
+.work-tint { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0; transition: opacity 0.3s ease; }
+.group:hover .work-tint { opacity: 0.55; }
 .card-cta { opacity: 0; transform: translateY(72px); transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
 .group:hover .card-cta { opacity: 1; transform: none; }
 .pop { opacity: 0; transform: translateY(12px) scale(0.92); transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -84,7 +90,7 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 5. The Hero (`<section>`, sticky, behind the curtain):
 - Container: `sticky top-0 z-0 h-[calc(min(100vw-50px,100vh)+24px)] bg-magenta text-black`.
 - Animation: entrance only. The wordmark wrapper has `mark-in`; the tagline has `mark-in mark-in-2` (both from section 2). No scroll reveal, no hover.
-- Layout: `flex h-full flex-col` → first child `px-[10px] pt-[10px]` holding the wordmark and the tagline; second child `flex-1` (empty magenta space).
+- Layout: `flex h-full flex-col` → first child `px-[10px] pt-[10px]` holding the wordmark and the tagline; second child is the photo block `<div className="hero-photo">` (CSS in section 2: fills the remaining height, 10px side/bottom margin, 20px radius, the image fades up with `mark-in` 0.24s after the tagline) holding `<img src="https://images.unsplash.com/photo-1753164597532-43e1e15950bb?w=2000&h=1100&q=80&auto=format&fit=crop" alt="A designer pinning sketches to a studio wall" />` (must be exactly this URL).
 - Content:
   - The wordmark (section 4), `block h-auto w-full`.
   - Tagline `<p className="mt-[0.18em] text-[clamp(20px,4.3vw,62px)] font-semibold uppercase leading-none tracking-[-0.02em]">Studio + Fieldwork</p>`.
@@ -103,7 +109,7 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 - Animation: none (only the text link arrow hover from section 6).
 - Layout: inner wrapper `mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-x-[var(--gutter)] gap-y-10 px-[var(--margin)]`.
 - Content:
-  - Photo card `col-span-12 aspect-[0.8/1] overflow-hidden rounded-[24px] bg-stone md:col-span-5` with `<img src="https://picsum.photos/id/1027/1084/1355" alt="Portrait of Margit Olander" className="size-full object-cover" />` (must be exactly this URL).
+  - Photo card `col-span-12 aspect-[0.8/1] overflow-hidden rounded-[24px] bg-stone md:col-span-5` with `<img src="https://images.unsplash.com/photo-1748015879337-ef95556c3749?w=1100&h=1375&q=80&auto=format&fit=crop" alt="Portrait of Margit Olander" className="size-full object-cover" />` (must be exactly this URL).
   - Text column `col-span-12 md:col-start-7 md:col-span-5`:
     - Chip `inline-flex items-center gap-2 rounded-[100px] bg-chip px-3 py-[9px] font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink` with a `size-1.5 rounded-full bg-magenta` dot and the text "Our founder".
     - `<h2 className="display mt-6 md:mt-8">` "Margit" (`block`) / "Olander." (`block`).
@@ -155,24 +161,22 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
 
 10. Work (`<section>`):
 - Container: `pb-[var(--section-y)] pt-[clamp(24px,6.9vw,115px)]`.
-- Animation: no entrance, no scroll reveal. Hover on each work card: the swapped-colour image cross-fades in (`transition-opacity duration-300`) and a 56px `.card-cta` arrow springs up in the image's bottom-right corner.
+- Animation: no entrance, no scroll reveal. Hover on each work card: the photo scales to 1.04 (`.work-photo`, 0.6s) and the card colour fades in over it as a multiply tint at 55% (`.work-tint`, 0.3s) and a 56px `.card-cta` arrow springs up in the image's bottom-right corner.
 - Layout: inner wrapper `mx-auto flex max-w-[1440px] flex-col px-[var(--margin)]`; header `<header className="flex flex-wrap items-end justify-between gap-6">`; grid `mt-12 grid grid-cols-1 gap-y-14 md:mt-[72px] md:grid-cols-2 md:gap-x-[11.9%] md:gap-y-24`. All five cards are direct children of that grid.
 - Content:
   - Header: `<h2 className="display">` "Recent" (`block`) / "Work." (`block text-muted`), and the text link "Full archive".
   - Work card `<a href="#" className="group block">` with placement classes: card 1 `md:col-span-2 md:w-[68.15%]`; card 2 `md:row-span-2`; cards 3 and 4 none; card 5 `md:col-span-2 md:ml-[20.7%] md:w-[68.15%]`.
-    - Image box `relative overflow-hidden rounded-[20px] {aspect} bg-[{bg}]` with two `<img alt="">` (`absolute inset-0 size-full`): normal (A = bg, B = fg) and swapped (A = fg, B = bg, `opacity-0 transition-opacity duration-300 group-hover:opacity-100`), then the arrow `card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta` with lucide `ArrowUpRight` (`size={24}`, `strokeWidth={2.25}`).
+    - Image box `relative overflow-hidden rounded-[20px] {aspect} bg-[{bg}]` holding `<img loading="lazy" decoding="async" alt="{alt}" src="{photo}" className="work-photo" style={{ objectPosition: "{pos}" }} />` and `<span className="work-tint" style={{ backgroundColor: "{bg}" }} />`, then the arrow `card-cta absolute bottom-6 right-6 grid size-14 place-items-center rounded-[100px] bg-canvas text-magenta` with lucide `ArrowUpRight` (`size={24}`, `strokeWidth={2.25}`).
     - Label `mt-[22px] block font-mono text-xs font-medium uppercase tracking-[0.1em] text-muted`, title `<h3 className="mt-1.5 text-[clamp(28px,3.333vw,48px)] font-medium leading-[1.05] tracking-[-0.02em]">`.
-  - Image SVG template (data URI, same encoding as the member icons), `W` = viewBox width:
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 100" preserveAspectRatio="xMidYMid slice"><rect width="{W}" height="100" fill="{A}"/>{shapes}</svg>`
-  - The five cards, in this exact order:
+  - The five cards, in this exact order (photo URLs must be exactly these):
 
-  | # | Label | Title | bg | fg | W | aspect | shapes |
+  | # | Label | Title | bg (tint) | aspect | photo | object-position | alt |
   |---|---|---|---|---|---|---|---|
-  | 1 | Culture | Saltmarsh Gallery | `#ff5a25` | `#ccd7ff` | 179 | `aspect-[1.79/1]` | `<path fill="B" d="M10 10h36v36H10z"/><path fill="A" d="M10 46L46 10v36z"/>` |
-  | 2 | Transport | Northbound Ferries | `#cdff4e` | `#ff5a25` | 80 | `aspect-[0.8/1]` | `<path fill="B" d="M10 90V64h40v26zM18 64V48h24v16zM30 30a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/>` |
-  | 3 | Audio | Lowtide FM | `#ff48a4` | `#cdff4e` | 120 | `aspect-[1.2/1]` | `<path fill="B" d="M60 26h34v34H82V38H60zM60 66h12v12H60z"/>` |
-  | 4 | Publishing | Paperweight Press | `#ccd7ff` | `#333333` | 120 | `aspect-[1.2/1]` | `<path fill="B" d="M30 72V52h10v20zM46 72V40h10v32zM62 72V28h10v44zM84 24a6 6 0 1 1 0 12a6 6 0 1 1 0-12z"/>` |
-  | 5 | Education | Atlas Night School | `#9e8a0f` | `#f0daff` | 179 | `aspect-[1.79/1]` | `<path fill="B" d="M70 30h40v10H70zM70 72a20 20 0 0 1 40 0z"/>` |
+  | 1 | Culture | Saltmarsh Gallery | `#ff5a25` | `aspect-[1.79/1]` | `https://images.unsplash.com/photo-1782879306468-8f41f4675205?w=1600&h=894&q=80&auto=format&fit=crop` | center | Gallery wall of framed black-and-white photographs |
+  | 2 | Transport | Northbound Ferries | `#cdff4e` | `aspect-[0.8/1]` | `https://images.unsplash.com/photo-1750882901109-98d2db0404f6?w=900&h=1125&q=80&auto=format&fit=crop` | 65% center | Ferry crossing a grey bay |
+  | 3 | Audio | Lowtide FM | `#ff48a4` | `aspect-[1.2/1]` | `https://images.unsplash.com/photo-1627667050025-be23c83837e9?w=1100&h=917&q=80&auto=format&fit=crop` | center | Studio microphone in a radio booth |
+  | 4 | Publishing | Paperweight Press | `#ccd7ff` | `aspect-[1.2/1]` | `https://images.unsplash.com/photo-1670836037273-1da88ca47acd?w=1100&h=917&q=80&auto=format&fit=crop` | center | Stack of hardback books |
+  | 5 | Education | Atlas Night School | `#9e8a0f` | `aspect-[1.79/1]` | `https://images.unsplash.com/photo-1757085242652-f8cd4d3de889?w=1600&h=894&q=80&auto=format&fit=crop` | center | Adults painting together at a workshop table |
 
 11. Quotes (`<section>`):
 - Container: `overflow-hidden bg-night py-[var(--section-y)] text-white`.
@@ -245,6 +249,12 @@ This exact SVG, coloured with `currentColor` (a block-built "TONDO": a T with a 
   "Tondo is a studio and a shared workbench. We help cultural brands find a shape of their own, using the same sketch-first methods our members trust every day.": "Tondo 是一间工作室，也是一张共用的工作台。我们帮文化品牌找到属于自己的形状，用的就是成员们每天都在用的「先画草图」的方法。",
   "Read our working notes": "读读我们的工作笔记",
   "Portrait of Margit Olander": "Margit Olander 的肖像",
+  "A designer pinning sketches to a studio wall": "设计师在工作室墙上钉草图",
+  "Gallery wall of framed black-and-white photographs": "挂满黑白照片的画廊墙",
+  "Ferry crossing a grey bay": "驶过灰色海湾的渡轮",
+  "Studio microphone in a radio booth": "电台录音间里的话筒",
+  "Stack of hardback books": "一摞精装书",
+  "Adults painting together at a workshop table": "围坐在工作台边画画的成年人",
   "Our founder": "创始人",
   "A Budapest-born art director, type designer and teacher who uses drawing, systems thinking and twenty years of print work to help teams see their brand plainly and make bolder calls.": "出生于布达佩斯的艺术总监、字体设计师和老师。她用手绘、系统思维和二十年的印刷经验，帮团队把自己的品牌看清楚，再做更大胆的决定。",
   "Read her story": "读她的故事",
