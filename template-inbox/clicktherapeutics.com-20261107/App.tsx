@@ -26,16 +26,13 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 .lang-opt { height: 28px; min-width: 36px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 400; line-height: 1; color: #000000; transition: background-color .3s, color .3s; }
 .lang-opt[aria-pressed="true"] { background: #000000; color: #ffffff; }
 .dotted { text-decoration: underline dotted; text-decoration-thickness: 4px; text-underline-offset: 10px; cursor: help; }
-.art-rings { background: repeating-radial-gradient(circle at 34% 112%, #5ff8c1 0 2px, transparent 2px 5px), repeating-radial-gradient(circle at 92% -8%, #ffffff 0 1.5px, transparent 1.5px 4px), #accff9; }
-.art-stripes { background: repeating-linear-gradient(-45deg, #5ff8c1 0 9px, #ffffff 9px 16px, #accff9 16px 25px, #ffffff 25px 32px); }
-.art-burst { background: repeating-conic-gradient(from 0deg at 42% 64%, #5ff8c1 0 1.6deg, #ffffff 1.6deg 2.4deg, #accff9 2.4deg 4deg, #ffffff 4deg 4.8deg); }
-.stripe-block { background: repeating-linear-gradient(-16deg, #5ff8c1 0 2px, transparent 2px 7px); clip-path: polygon(0 0, 62% 0, 100% 14%, 74% 100%, 0 72%); }
-.stripe-bars { background: repeating-linear-gradient(0deg, #ffffff 0 2px, transparent 2px 7px); }
-.moire-spin { transform-box: view-box; animation: moire-spin 160s linear infinite; }
-.moire-drift { transform-box: view-box; animation: moire-drift 24s ease-in-out infinite alternate; }
-.moire-paused .moire-spin, .moire-paused .moire-drift { animation-play-state: paused; }
-@keyframes moire-spin { to { transform: rotate(360deg); } }
-@keyframes moire-drift { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@media (min-width: 768px) { .hero-rule { width: 233px !important; } }
+.ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-photo { display: block; flex-shrink: 0; width: calc(100% + 48px); max-width: none; height: 200px; margin: -24px -24px 24px; object-fit: cover; border-radius: 16px 16px 0 0; }
+@media (min-width: 768px) { .card-photo { height: 280px; } }
+.photo-drift { animation: photo-drift 30s ease-in-out infinite alternate; }
+.photo-paused .photo-drift { animation-play-state: paused; }
+@keyframes photo-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
 .slide-l { transform: translateX(-60%); transition: transform 1.2s cubic-bezier(.87,0,.13,1); }
@@ -289,27 +286,27 @@ const TAGLINE = [
   "Guided by your care team."
 ];
 const INTRO = { a: "Lumenroot builds prescription-grade software that helps people follow their care plans", u: "between visits", b: ". Working where behavioural science meets product design, we pair clinical rigour with the craft of great apps to open a new channel for everyday care.", tip: "Care that continues outside the clinic" };
-type Art = "rings" | "stripes" | "burst" | null;
+type Art = string | null;
 const AUTHORS = [
   {
     "name": "Mara Ellison",
     "role": "Founder & CEO",
-    "pic": 1027
+    "pic": "https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop"
   },
   {
     "name": "Theo Brandt",
     "role": "Chief Science Officer",
-    "pic": 1005
+    "pic": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&h=120&crop=faces&q=80&auto=format&fit=crop"
   },
   {
     "name": "Lena Voss",
     "role": "Head of Clinical Design",
-    "pic": 64
+    "pic": "https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=120&h=120&crop=faces&q=80&auto=format&fit=crop"
   }
 ];
 const LATEST: { art: Art; date: string; tags: string[]; title: string; author?: number }[] = [
   {
-    "art": "rings",
+    "art": "https://images.unsplash.com/photo-1607874963930-2edecc67a25a?w=1000&h=700&q=80&auto=format&fit=crop",
     "date": "06.12.2026",
     "tags": [
       "Research",
@@ -328,7 +325,7 @@ const LATEST: { art: Art; date: string; tags: string[]; title: string; author?: 
     "title": "The same design patterns that keep us scrolling can be turned toward healthier daily habits"
   },
   {
-    "art": "stripes",
+    "art": "https://images.unsplash.com/photo-1631980839320-77eed020776c?w=1000&h=700&q=80&auto=format&fit=crop",
     "date": "05.02.2026",
     "tags": [
       "Companion",
@@ -357,7 +354,7 @@ const LATEST: { art: Art; date: string; tags: string[]; title: string; author?: 
     "author": 2
   },
   {
-    "art": "burst",
+    "art": "https://images.unsplash.com/photo-1758691737543-09a1b2b715fa?w=1000&h=700&q=80&auto=format&fit=crop",
     "date": "03.11.2026",
     "tags": [
       "Regulation"
@@ -383,7 +380,7 @@ const LATEST: { art: Art; date: string; tags: string[]; title: string; author?: 
     "title": "Lumenroot opens its second research studio in Lisbon"
   },
   {
-    "art": "rings",
+    "art": "https://images.unsplash.com/photo-1581093577421-f561a654a353?w=1000&h=700&q=80&auto=format&fit=crop",
     "date": "01.08.2026",
     "tags": [
       "AI",
@@ -605,7 +602,6 @@ const SOCIAL: [string, string][] = [
     "M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"
   ]
 ];
-const ART_CLASS = { rings: "art-rings", stripes: "art-stripes", burst: "art-burst" } as const;
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 // ---------- shared pieces ----------
@@ -671,41 +667,6 @@ function useRevealAll() {
     document.querySelectorAll(".reveal, .slide-l, .slide-r, .slide-panel, .fade-in, .slide-x").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-}
-
-// ---------- moire ----------
-function spokes(x: number, y: number, R: number) {
-  let d = "";
-  for (let i = 0; i < 180; i++) {
-    const a = (i / 180) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-    d += `M${(x + c * 70).toFixed(1)} ${(y + s * 70).toFixed(1)}L${(x + c * R).toFixed(1)} ${(y + s * R).toFixed(1)}`;
-  }
-  return d;
-}
-let moireId = 0;
-function Moire({ bg, a, b, ring, cx, cy, w, h }: { bg: string; a: string; b: string; ring: string; cx: number; cy: number; w: number; h: number }) {
-  const id = useMemo(() => `moire-glow-${moireId++}`, []);
-  const R = Math.hypot(w, h) * 1.2;
-  const rings = useMemo(() => { const r: number[] = []; for (let v = 40; v < R * 0.6; v += 10) r.push(v); return r; }, [R]);
-  return (
-    <svg className="moire absolute inset-0 size-full" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id={id}>
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".85" />
-          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {bg !== "transparent" && <rect width={w} height={h} fill={bg} />}
-      <path d={spokes(cx, cy, R)} stroke={a} strokeWidth={3.4} fill="none" />
-      <g className="moire-spin" style={{ transformOrigin: `${cx + 26}px ${cy + 64}px` }}>
-        <path d={spokes(cx + 26, cy + 64, R)} stroke={b} strokeWidth={3.4} fill="none" />
-      </g>
-      <g className="moire-drift" style={{ transformOrigin: `${cx}px ${cy}px` }} fill="none" stroke={ring} strokeWidth={2} opacity={0.55}>
-        {rings.map((r) => <circle key={r} cx={cx} cy={cy} r={r} />)}
-      </g>
-      <circle cx={cx} cy={cy} r={230} fill={`url(#${id})`} />
-    </svg>
-  );
 }
 
 // ---------- sections ----------
@@ -784,13 +745,13 @@ function Hero() {
         </div>
       </div>
       <div className="relative h-[530px] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2">
-        <Moire bg="#ffffff" a="#5ff8c1" b="#accff9" ring="#ffffff" cx={370} cy={486} w={720} h={960} />
+        <img className="ph" src="https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop" alt="" aria-hidden="true" />
       </div>
       <div className="relative z-10 flex items-center justify-center px-4 py-3 md:absolute md:left-[300px] md:top-[455px] md:justify-start md:p-0">
         <motion.h1 {...rise(0.5)} className="text-center text-[14px] font-medium leading-[1.15] md:text-right">
           {TAGLINE.map((l) => <span key={l} className="block">{t(l)}</span>)}
         </motion.h1>
-        <span className="ml-1.5 hidden h-px w-[590px] bg-black md:block" />
+        <span className="ml-1.5 hero-rule hidden h-px w-[590px] bg-black md:block" />
         <span className="hidden size-1.5 rounded-full bg-black md:block" />
       </div>
     </section>
@@ -814,7 +775,7 @@ function Intro() {
 function Phone() {
   const t = useT();
   const rows: [string, string][] = [["Suggested", "1 activity a day"], ["Rhythm", "5 sessions a week"], ["Length", "8 weeks"]];
-  const tiles: [string, string, string][] = [["art-rings", "Guided Lesson", "~6 min"], ["art-stripes", "Focus Drill", "~15 min"]];
+  const tiles: [string, string, string][] = [["https://images.unsplash.com/photo-1496326401264-e18327e7d724?w=300&h=200&q=80&auto=format&fit=crop", "Guided Lesson", "~6 min"], ["https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?w=300&h=200&q=80&auto=format&fit=crop", "Focus Drill", "~15 min"]];
   const tabs = [[House, "Home"], [Calendar, "My Plan"], [BookOpen, "Learn"], [BriefcaseMedical, "Toolkit"]] as const;
   return (
     <div role="img" aria-label={t("Program screen on a phone")} className="relative h-[560px] w-[272px] shrink-0 rounded-[44px] border-[7px] border-[#1a1a1a] bg-white p-[6px]">
@@ -826,7 +787,7 @@ function Phone() {
         <div className="mt-3 grid grid-cols-2 gap-2">
           {tiles.map(([art, title, time]) => (
             <div key={title} className="rounded-xl border border-black/10 p-2">
-              <div className={`${art} h-[62px] rounded-lg`} />
+              <img src={art} alt="" className="h-[62px] w-full rounded-lg object-cover" />
               <p className="mt-2 text-[11px] font-medium leading-tight">{t(title)}</p>
               <p className="mt-2 flex items-center gap-1 text-[9px] text-black/60"><Timer size={10} /><span>{t(time)}</span></p>
             </div>
@@ -872,11 +833,11 @@ function Programs() {
 function Companion() {
   const t = useT();
   const [paused, setPaused] = useState(false);
-  useEffect(() => { document.body.classList.toggle("moire-paused", paused); }, [paused]);
+  useEffect(() => { document.body.classList.toggle("photo-paused", paused); }, [paused]);
   return (
     <section id="companion" className="relative flex min-h-[745px] items-end overflow-hidden rounded-[20px] bg-mint md:block md:h-[790px] md:min-h-0">
       <div className="slide-l absolute inset-0">
-        <Moire bg="transparent" a="#ffffff" b="#accff9" ring="#accff9" cx={470} cy={560} w={1440} h={790} />
+        <img className="ph photo-drift" src="https://images.unsplash.com/photo-1542123216-43b94383ca6a?w=2000&h=1100&q=80&auto=format&fit=crop" alt="" aria-hidden="true" style={{ objectPosition: "22% center" }} />
         <button type="button" aria-label={t(paused ? "Play animation" : "Pause animation")} onClick={() => setPaused((p) => !p)} className="absolute left-6 top-6 z-10 grid size-10 place-items-center rounded-full border border-black bg-white transition-colors duration-300 hover:bg-mist md:top-auto md:bottom-6">
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
@@ -907,8 +868,7 @@ function Platform() {
         </div>
       </div>
       <div className="relative h-[490px] w-full overflow-hidden rounded-[20px] bg-sky md:h-[700px] md:max-w-[927px]">
-        <div className="slide-r stripe-block absolute left-0 top-0 h-[86%] w-[70%]" />
-        <div className="slide-r stripe-bars absolute bottom-0 right-0 h-[46%] w-[65%]" style={{ transitionDelay: "0.15s" }} />
+        <div className="slide-r absolute inset-0"><img className="ph" src="https://images.unsplash.com/photo-1666886573421-d19e546cfc4e?w=1600&h=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true" /></div>
       </div>
     </div>
   );
@@ -941,12 +901,12 @@ function Latest() {
           const au = c.author !== undefined ? AUTHORS[c.author] : null;
           return (
             <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]">
-              {c.art && <div className={`${ART_CLASS[c.art]} -mx-6 -mt-6 mb-6 h-[200px] shrink-0 rounded-t-2xl md:h-[280px]`} />}
+              {c.art && <img src={c.art} alt="" className="card-photo" />}
               <Meta date={c.date} tags={c.tags} />
               <h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">{t(c.title)}</h3>
               {au && (
                 <div className="mt-auto flex items-center gap-2 pt-6">
-                  <img src={`https://picsum.photos/id/${au.pic}/120/120`} alt={t(`Portrait of ${au.name}`)} width={48} height={48} className="size-12 rounded-full object-cover" />
+                  <img src={au.pic} alt={t(`Portrait of ${au.name}`)} width={48} height={48} className="size-12 rounded-full object-cover" />
                   <div>
                     <p className="text-[14px] leading-[1.15]">{t(`By ${au.name}`)}</p>
                     <p className="text-[14px] leading-[1.15]">{t(au.role)}</p>

@@ -1,32 +1,116 @@
 {
-  "source": { "scope": "site", "category": "医疗健康", "capturedAt": "2026-11-07", "viewport": [1440, 900], "pageHeight": 7565, "is3d": false, "note": "首屏莫尔图形是 2D canvas,不是 WebGL;按要求用 SVG 自绘" },
-  "meta": { "brand": "Lumenroot (fictional digital-therapeutics company)", "language": "en + zh switch" },
+  "source": {
+    "scope": "site",
+    "category": "医疗健康",
+    "capturedAt": "2026-11-07",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pageHeight": 7565,
+    "is3d": false,
+    "note": "原站首屏莫尔图形是 2D canvas,不是 WebGL;模板 2026-11-13 起改用照片"
+  },
+  "meta": {
+    "brand": "Lumenroot (fictional digital-therapeutics company)",
+    "language": "en + zh switch"
+  },
   "tokens": {
-    "colors": { "background": "#ffffff", "ink": "#000000", "charcoal": "#222222", "mist": "#f4f4f4", "mist2": "#e9e9e9", "mint": "#5ff8c1", "sky": "#accff9", "rule": "rgba(0,0,0,.3)", "muted": "rgba(0,0,0,.45)" },
+    "colors": {
+      "background": "#ffffff",
+      "ink": "#000000",
+      "charcoal": "#222222",
+      "mist": "#f4f4f4",
+      "mist2": "#e9e9e9",
+      "mint": "#5ff8c1",
+      "sky": "#accff9",
+      "rule": "rgba(0,0,0,.3)",
+      "muted": "rgba(0,0,0,.45)"
+    },
     "fonts": {
-      "sans": { "original": "Suisse Intl Medium / Book(商业字体)", "replacement": "Inter Tight 400/500", "reason": "同为中性 grotesk,字面紧凑,100px 下观感接近" },
-      "zh": { "heading": "Noto Sans SC 500", "body": "Noto Sans SC 500", "reason": "气质表第 2 行:中性无衬线、医疗健康;md 以上中文 display 88/92px" },
+      "sans": {
+        "original": "Suisse Intl Medium / Book(商业字体)",
+        "replacement": "Inter Tight 400/500",
+        "reason": "同为中性 grotesk,字面紧凑,100px 下观感接近"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 500",
+        "body": "Noto Sans SC 500",
+        "reason": "气质表第 2 行:中性无衬线、医疗健康;md 以上中文 display 88/92px"
+      },
       "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap"
     },
     "type": {
-      "display": { "size": "100px", "lineHeight": "88px", "weight": "500", "mobile": "52px", "tag": "div(原站同样不是标题标签)" },
-      "h1": { "size": "14px", "weight": "500", "lineHeight": "1.15", "note": "首屏小号三行副标题才是 h1" },
-      "intro": { "size": "62px", "weight": "500", "lineHeight": "1.02", "mobile": "32px" },
-      "h2": { "size": "48px / 62px", "weight": "500", "mobile": "32px" },
-      "h3": { "size": "32px", "weight": "500", "lineHeight": "1.1", "mobile": "28px" },
-      "lead": { "size": "24px", "lineHeight": "1.2" },
-      "meta": { "size": "14px" },
-      "button": { "size": "16px", "weight": "500", "height": "43px" },
-      "langSwitch": { "size": "13px", "weight": "400" }
+      "display": {
+        "size": "100px",
+        "lineHeight": "88px",
+        "weight": "500",
+        "mobile": "52px",
+        "tag": "div(原站同样不是标题标签)"
+      },
+      "h1": {
+        "size": "14px",
+        "weight": "500",
+        "lineHeight": "1.15",
+        "note": "首屏小号三行副标题才是 h1"
+      },
+      "intro": {
+        "size": "62px",
+        "weight": "500",
+        "lineHeight": "1.02",
+        "mobile": "32px"
+      },
+      "h2": {
+        "size": "48px / 62px",
+        "weight": "500",
+        "mobile": "32px"
+      },
+      "h3": {
+        "size": "32px",
+        "weight": "500",
+        "lineHeight": "1.1",
+        "mobile": "28px"
+      },
+      "lead": {
+        "size": "24px",
+        "lineHeight": "1.2"
+      },
+      "meta": {
+        "size": "14px"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "500",
+        "height": "43px"
+      },
+      "langSwitch": {
+        "size": "13px",
+        "weight": "400"
+      }
     },
-    "layout": { "sidePadding": "20px / 16px", "container": "全宽,无居中容器;平台色块 max-w 927px", "sectionPaddingY": "48px", "dividers": "1px rgba(0,0,0,.3)" },
-    "radii": { "tag": "4px", "button": "6px", "chip": "8px", "card": "16px", "band": "20px", "phoneCard": "40px", "icon": "50%" },
-    "shadows": ["0 4px 10px rgba(0,0,0,.08) 仅浮动新闻卡"]
+    "layout": {
+      "sidePadding": "20px / 16px",
+      "container": "全宽,无居中容器;平台色块 max-w 927px",
+      "sectionPaddingY": "48px",
+      "dividers": "1px rgba(0,0,0,.3)"
+    },
+    "radii": {
+      "tag": "4px",
+      "button": "6px",
+      "chip": "8px",
+      "card": "16px",
+      "band": "20px",
+      "phoneCard": "40px",
+      "icon": "50%"
+    },
+    "shadows": [
+      "0 4px 10px rgba(0,0,0,.08) 仅浮动新闻卡"
+    ]
   },
   "effects": {
-    "moire": "两组 180 根径向辐条(第二组偏移 26/64 并 160s 旋转)+ 每 10px 一圈的细同心圆(24s ±3° 摆动)+ 中心白色径向渐变",
+    "photos": "2026-11-13 用户要求换掉全部素材:莫尔图形、线条色块、Picsum 头像全部换成 Unsplash 真实照片(见 assets)",
     "twoToneFill": "按钮背景 linear-gradient(上半实色, 下半透明/深色) 200% 高,悬停 background-position 0 100%,0.3s cubic-bezier(.87,0,.13,1)",
-    "lineArt": ["art-rings: 两个 repeating-radial-gradient", "art-stripes: 45° 条纹", "art-burst: repeating-conic-gradient", "stripe-block / stripe-bars: 平台色块里的斜线梯形和横线块"]
+    "lineArt": []
   },
   "patterns": [
     "全站只有一个字重 500,一种 grotesk;层级只靠字号 100/62/48/32/24/14",
@@ -35,55 +119,265 @@
     "标签统一 1px #222 描边 + 4px 圆角 + 14px",
     "主按钮统一黑底白字 6px 圆角 + 右上箭头,悬停上下翻色",
     "区块之间用 1px 30% 黑横线分隔,色块用 20px 圆角",
-    "图形全部是线条莫尔/条纹,不用照片(除作者头像)"
+    "图片位置全部用 Unsplash 真实照片(2026-11-13 用户要求换掉线条图形)"
   ],
   "principles": [
-    { "trigger": "需要视觉记忆点", "decision": "用青绿/浅蓝线条莫尔图形代替照片和插画", "reason": "科技 + 医疗的气质,又不用真人照片", "evidence": "首屏右半、薄荷色块、平台色块、Latest 卡片封面全是线条图形", "restraint": false },
-    { "trigger": "卡片需要层次", "decision": "只用 #f4f4f4 底色,不用描边和阴影", "reason": "白底上浅灰块足够区分", "evidence": "原站阴影只来自第三方无障碍插件和新闻小卡", "restraint": true },
-    { "trigger": "标题要有冲击力", "decision": "只放大字号到 100/62px,字重保持 500,不加粗、不大写、不加字距", "reason": "grotesk 在大字号下自带重量", "evidence": "全站 h2/h3/段落都是 500", "restraint": true },
-    { "trigger": "色彩", "decision": "两种色块色只做大面积底色,不做文字色和描边", "reason": "保持黑白信息层清晰", "evidence": "文字只有黑 / #222 / 白", "restraint": true }
+    {
+      "trigger": "需要视觉记忆点",
+      "decision": "原站的线条图形改成 Unsplash 真实照片(2026-11-13 用户要求)",
+      "reason": "科技 + 医疗的气质,又不用真人照片",
+      "evidence": "首屏右半、薄荷色块、平台色块、Latest 卡片封面全是线条图形",
+      "restraint": false
+    },
+    {
+      "trigger": "卡片需要层次",
+      "decision": "只用 #f4f4f4 底色,不用描边和阴影",
+      "reason": "白底上浅灰块足够区分",
+      "evidence": "原站阴影只来自第三方无障碍插件和新闻小卡",
+      "restraint": true
+    },
+    {
+      "trigger": "标题要有冲击力",
+      "decision": "只放大字号到 100/62px,字重保持 500,不加粗、不大写、不加字距",
+      "reason": "grotesk 在大字号下自带重量",
+      "evidence": "全站 h2/h3/段落都是 500",
+      "restraint": true
+    },
+    {
+      "trigger": "色彩",
+      "decision": "两种色块色只做大面积底色,不做文字色和描边",
+      "reason": "保持黑白信息层清晰",
+      "evidence": "文字只有黑 / #222 / 白",
+      "restraint": true
+    }
   ],
   "motion": {
     "enter": "首屏四行大字和 h1 依次 rise(y24,0.8s,延迟 0.05–0.5s)",
     "scrollReveal": [
-      { "section": "companion", "from": "translateX(-60%)", "duration": "1.2s", "ease": "cubic-bezier(.87,0,.13,1)", "basis": "原站 svg 从 -1297px 滑入" },
-      { "section": "platform", "from": "translateX(60%)", "duration": "1.2s", "basis": "原站 svg 从 +1204px 滑入" },
-      { "section": "latest/publications", "from": "opacity 0", "duration": "0.4s", "basis": "原站 opacity .2s" },
-      { "section": "collaborators", "from": "opacity 0 + translateX(100px)", "duration": "0.6s", "basis": "原站 x +100 opacity 0" },
-      { "section": "contact", "from": "translateX(-100%)", "duration": "1s", "basis": "原站 x -710" },
-      { "section": "intro/programs/platform 文字", "from": "y24 opacity 0", "duration": "0.7s", "basis": "补充,原站无" }
+      {
+        "section": "companion",
+        "from": "translateX(-60%)",
+        "duration": "1.2s",
+        "ease": "cubic-bezier(.87,0,.13,1)",
+        "basis": "原站 svg 从 -1297px 滑入"
+      },
+      {
+        "section": "platform",
+        "from": "translateX(60%)",
+        "duration": "1.2s",
+        "basis": "原站 svg 从 +1204px 滑入"
+      },
+      {
+        "section": "latest/publications",
+        "from": "opacity 0",
+        "duration": "0.4s",
+        "basis": "原站 opacity .2s"
+      },
+      {
+        "section": "collaborators",
+        "from": "opacity 0 + translateX(100px)",
+        "duration": "0.6s",
+        "basis": "原站 x +100 opacity 0"
+      },
+      {
+        "section": "contact",
+        "from": "translateX(-100%)",
+        "duration": "1s",
+        "basis": "原站 x -710"
+      },
+      {
+        "section": "intro/programs/platform 文字",
+        "from": "y24 opacity 0",
+        "duration": "0.7s",
+        "basis": "补充,原站无"
+      }
     ],
-    "hover": ["主按钮上下翻色 0.3s", "导航小圆圈填黑", "卡片 #f4f4f4→#e9e9e9 0.3s", "圆形箭头 #222→#000"],
-    "loop": ["莫尔辐条 160s 旋转", "同心圆 24s 摆动", "新闻小卡 5s 轮换"],
+    "hover": [
+      "主按钮上下翻色 0.3s",
+      "导航小圆圈填黑",
+      "卡片 #f4f4f4→#e9e9e9 0.3s",
+      "圆形箭头 #222→#000"
+    ],
+    "loop": [
+      "Companion 照片 30s 缓慢放大",
+      "同心圆 24s 摆动",
+      "新闻小卡 5s 轮换"
+    ],
     "header": "透明 + 1px 黑底线,滚动后白底,向下滚动隐藏、向上显示"
   },
   "sections": [
-    { "i": 0, "role": "hero", "layout": "左 100px 四行大字 + 右半莫尔面板 + 横线连到莫尔中心的 14px 三行 h1", "height": 960 },
-    { "i": 1, "role": "intro", "layout": "62px 大段落 + 虚线下划线术语 + 主按钮", "height": 488 },
-    { "i": 2, "role": "showcase", "layout": "两等分:左 #f4f4f4 40px 圆角卡里 HTML 手机界面,右标题 + 段落 + 按钮", "height": 784 },
-    { "i": 3, "role": "content", "layout": "薄荷 20px 圆角色块,莫尔铺底,右侧白卡(标签、62px 标题、段落、按钮),左下暂停键", "height": 790 },
-    { "i": 4, "role": "content", "layout": "左 453px 文字列,右 927px 浅蓝色块 + 斜线梯形 + 横线块", "height": 700 },
-    { "i": 5, "role": "grid", "layout": "标题行 + 查看全部 + 圆形箭头;10 张 453px 卡片横向滚动,部分带线条封面和作者头像", "height": 785 },
-    { "i": 6, "role": "features", "layout": "同上,10 张论文卡,底部 logo 圆章 + 作者", "height": 717 },
-    { "i": 7, "role": "logos", "layout": "62px 宣言 + 箭头;4 张合作方字标卡横向滚动", "height": 694 },
-    { "i": 8, "role": "faq", "layout": "两等分:左浅蓝联系面板,右 8 条手风琴 + 按钮", "height": 807 },
-    { "i": 9, "role": "cta", "layout": "薄荷 16px 圆角订阅条,两列:48px 两行标题 / 下划线邮箱输入", "height": 201 },
-    { "i": 10, "role": "footer", "layout": "14 个链接一个列表每行 4 个 + 联系邮箱 + 社交;底部大 logo + 版权", "height": 363 }
+    {
+      "i": 0,
+      "role": "hero",
+      "layout": "左 100px 四行大字 + 右半人像照片 + 横线连到照片左边缘的 14px 三行 h1",
+      "height": 960
+    },
+    {
+      "i": 1,
+      "role": "intro",
+      "layout": "62px 大段落 + 虚线下划线术语 + 主按钮",
+      "height": 488
+    },
+    {
+      "i": 2,
+      "role": "showcase",
+      "layout": "两等分:左 #f4f4f4 40px 圆角卡里 HTML 手机界面,右标题 + 段落 + 按钮",
+      "height": 784
+    },
+    {
+      "i": 3,
+      "role": "content",
+      "layout": "20px 圆角色块,整幅照片铺底,右侧白卡(标签、62px 标题、段落、按钮),左下暂停键",
+      "height": 790
+    },
+    {
+      "i": 4,
+      "role": "content",
+      "layout": "左 453px 文字列,右 927px 浅蓝色块 + 斜线梯形 + 横线块",
+      "height": 700
+    },
+    {
+      "i": 5,
+      "role": "grid",
+      "layout": "标题行 + 查看全部 + 圆形箭头;10 张 453px 卡片横向滚动,部分带线条封面和作者头像",
+      "height": 785
+    },
+    {
+      "i": 6,
+      "role": "features",
+      "layout": "同上,10 张论文卡,底部 logo 圆章 + 作者",
+      "height": 717
+    },
+    {
+      "i": 7,
+      "role": "logos",
+      "layout": "62px 宣言 + 箭头;4 张合作方字标卡横向滚动",
+      "height": 694
+    },
+    {
+      "i": 8,
+      "role": "faq",
+      "layout": "两等分:左浅蓝联系面板,右 8 条手风琴 + 按钮",
+      "height": 807
+    },
+    {
+      "i": 9,
+      "role": "cta",
+      "layout": "薄荷 16px 圆角订阅条,两列:48px 两行标题 / 下划线邮箱输入",
+      "height": 201
+    },
+    {
+      "i": 10,
+      "role": "footer",
+      "layout": "14 个链接一个列表每行 4 个 + 联系邮箱 + 社交;底部大 logo + 版权",
+      "height": 363
+    }
   ],
-  "responsive": { "nav": "< lg 收起链接,显示圆形菜单键;语言开关和 What's new? 保留", "hero": "< md 上下排:52px 标题、530px 莫尔、居中 h1", "carousels": "< md 卡片 330px / 300px,仍可横滑,无箭头", "footer": "< md 链接两列", "newsWidget": "< md 隐藏" },
+  "responsive": {
+    "nav": "< lg 收起链接,显示圆形菜单键;语言开关和 What's new? 保留",
+    "hero": "< md 上下排:52px 标题、530px 照片、居中 h1",
+    "carousels": "< md 卡片 330px / 300px,仍可横滑,无箭头",
+    "footer": "< md 链接两列",
+    "newsWidget": "< md 隐藏"
+  },
   "assets": [
-    { "slot": "author avatar 1", "url": "https://picsum.photos/id/1027/120/120", "credit": "Roksolana Zasiadko (Unsplash)" },
-    { "slot": "author avatar 2", "url": "https://picsum.photos/id/1005/120/120", "credit": "Matthew Wiebe (Unsplash)" },
-    { "slot": "author avatar 3", "url": "https://picsum.photos/id/64/120/120", "credit": "Alexander Shustov (Unsplash)" },
-    { "slot": "moire / line art / phone / wordmarks / logo", "url": null, "credit": "自绘 SVG / CSS" }
+    {
+      "slot": "hero",
+      "role": "Hero 右半",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/L-Xvj3toHoM"
+    },
+    {
+      "slot": "companion",
+      "role": "Companion 色块整幅",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1542123216-43b94383ca6a?w=2000&h=1100&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/SqADfudS8x4"
+    },
+    {
+      "slot": "platform",
+      "role": "平台色块",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1666886573421-d19e546cfc4e?w=1600&h=1200&q=80&auto=format&fit=crop",
+      "credit": "Photo by Nappy on Unsplash — https://unsplash.com/photos/hr8hIdFQ0uI"
+    },
+    {
+      "slot": "latest-1",
+      "role": "Latest 卡 1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1607874963930-2edecc67a25a?w=1000&h=700&q=80&auto=format&fit=crop",
+      "credit": "Photo by Ksenia Yakovleva on Unsplash — https://unsplash.com/photos/YT6COuf1gY0"
+    },
+    {
+      "slot": "latest-3",
+      "role": "Latest 卡 3",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1631980839320-77eed020776c?w=1000&h=700&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/jyhMTbdYVF0"
+    },
+    {
+      "slot": "latest-6",
+      "role": "Latest 卡 6",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1758691737543-09a1b2b715fa?w=1000&h=700&q=80&auto=format&fit=crop",
+      "credit": "Photo by Vitaly Gariev on Unsplash — https://unsplash.com/photos/5V6KbvRcnV8"
+    },
+    {
+      "slot": "latest-9",
+      "role": "Latest 卡 9",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1581093577421-f561a654a353?w=1000&h=700&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/8yS04veb1TQ"
+    },
+    {
+      "slot": "phone-1",
+      "role": "手机界面小图 Guided Lesson",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1496326401264-e18327e7d724?w=300&h=200&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/f8nHGR0kOqA"
+    },
+    {
+      "slot": "phone-2",
+      "role": "手机界面小图 Focus Drill",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?w=300&h=200&q=80&auto=format&fit=crop",
+      "credit": "Photo by Emma Simpson on Unsplash — https://unsplash.com/photos/mNGaaLeWEp0"
+    },
+    {
+      "slot": "avatar-1",
+      "role": "作者头像 Mara Ellison",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/HVbaH3p9B8k"
+    },
+    {
+      "slot": "avatar-2",
+      "role": "作者头像 Theo Brandt",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&h=120&crop=faces&q=80&auto=format&fit=crop",
+      "credit": "Photo by Christian Buehner on Unsplash — https://unsplash.com/photos/DItYlc26zVI"
+    },
+    {
+      "slot": "avatar-3",
+      "role": "作者头像 Lena Voss",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=120&h=120&crop=faces&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/vb0XtMgY3Rs"
+    },
+    {
+      "slot": "phone UI / wordmarks / logo",
+      "url": null,
+      "credit": "自绘 HTML / SVG"
+    }
   ],
   "substitutions": [
     "Suisse Intl → Inter Tight",
-    "canvas 莫尔动画 → SVG 辐条 + 同心圆 + 径向渐变 + 旋转",
+    "canvas 莫尔动画 → Unsplash 人像照片",
     "手机截图 → HTML/CSS 手机界面",
     "合作方真实 logo → 虚构文字字标 SVG",
     "新闻 / 论文配图 → CSS 线条色块",
-    "作者照片 → Lorem Picsum 头像",
+    "作者照片 → Unsplash 头像",
     "UserWay 无障碍插件、TrustArc cookie 条 → 不做"
   ]
 }

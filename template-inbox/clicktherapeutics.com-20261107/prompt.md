@@ -1,4 +1,4 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a digital-therapeutics company site: white page, black 100px grotesk headline, a mint and sky-blue line moire graphic, rounded colour blocks, card carousels and an EN / 中文 switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a digital-therapeutics company site: white page, black 100px grotesk headline, editorial photography (a portrait in the hero, lifestyle and clinical photos in the colour blocks and news cards), rounded mint and sky-blue colour blocks, card carousels and an EN / 中文 switch.
 
 Please follow these exact specifications:
 
@@ -20,7 +20,7 @@ Load this exact Google Fonts stylesheet (in `index.html` or as the first `@impor
 Every heading and paragraph uses weight 500 (`font-medium`); the only weight-400 text is the language switch.
 
 2. Custom CSS Effects:
-Add this exact CSS below the theme block (page base, Chinese overrides, the two-tone fill buttons, the language switch, the dotted term underline, the four line-art fills, the moire animation, the enter and scroll-reveal states, the accordion, the header states and reduced motion):
+Add this exact CSS below the theme block (page base, Chinese overrides, the two-tone fill buttons, the language switch, the dotted term underline, the photo fills, the slow photo zoom, the enter and scroll-reveal states, the accordion, the header states and reduced motion):
 ```css
 html { background: #ffffff; color: #000000; -webkit-font-smoothing: antialiased; }
 html, body { overflow-x: clip; }
@@ -38,16 +38,13 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 .lang-opt { height: 28px; min-width: 36px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 400; line-height: 1; color: #000000; transition: background-color .3s, color .3s; }
 .lang-opt[aria-pressed="true"] { background: #000000; color: #ffffff; }
 .dotted { text-decoration: underline dotted; text-decoration-thickness: 4px; text-underline-offset: 10px; cursor: help; }
-.art-rings { background: repeating-radial-gradient(circle at 34% 112%, #5ff8c1 0 2px, transparent 2px 5px), repeating-radial-gradient(circle at 92% -8%, #ffffff 0 1.5px, transparent 1.5px 4px), #accff9; }
-.art-stripes { background: repeating-linear-gradient(-45deg, #5ff8c1 0 9px, #ffffff 9px 16px, #accff9 16px 25px, #ffffff 25px 32px); }
-.art-burst { background: repeating-conic-gradient(from 0deg at 42% 64%, #5ff8c1 0 1.6deg, #ffffff 1.6deg 2.4deg, #accff9 2.4deg 4deg, #ffffff 4deg 4.8deg); }
-.stripe-block { background: repeating-linear-gradient(-16deg, #5ff8c1 0 2px, transparent 2px 7px); clip-path: polygon(0 0, 62% 0, 100% 14%, 74% 100%, 0 72%); }
-.stripe-bars { background: repeating-linear-gradient(0deg, #ffffff 0 2px, transparent 2px 7px); }
-.moire-spin { transform-box: view-box; animation: moire-spin 160s linear infinite; }
-.moire-drift { transform-box: view-box; animation: moire-drift 24s ease-in-out infinite alternate; }
-.moire-paused .moire-spin, .moire-paused .moire-drift { animation-play-state: paused; }
-@keyframes moire-spin { to { transform: rotate(360deg); } }
-@keyframes moire-drift { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@media (min-width: 768px) { .hero-rule { width: 233px !important; } }
+.ph { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-photo { display: block; flex-shrink: 0; width: calc(100% + 48px); max-width: none; height: 200px; margin: -24px -24px 24px; object-fit: cover; border-radius: 16px 16px 0 0; }
+@media (min-width: 768px) { .card-photo { height: 280px; } }
+.photo-drift { animation: photo-drift 30s ease-in-out infinite alternate; }
+.photo-paused .photo-drift { animation-play-state: paused; }
+@keyframes photo-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
 .slide-l { transform: translateX(-60%); transition: transform 1.2s cubic-bezier(.87,0,.13,1); }
@@ -73,17 +70,13 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 
 3. Main App Structure (`App.tsx`):
 - Wrap everything in a `LangProvider` (section 19) and a `<div id="page">`; the body is `bg-white text-ink`.
-- No background image or video anywhere. The only imagery is the inline moire SVG (section 5), the CSS line-art fills (`.art-rings`, `.art-stripes`, `.art-burst`, `.stripe-block`, `.stripe-bars`), three Lorem Picsum avatars (section 12) and four inline SVG partner wordmarks (section 14).
+- No video anywhere. Imagery is twelve Unsplash photos, each used at exactly the URL given in its section (hero portrait, Companion band, Platform panel, two phone tiles, four news-card covers, three author avatars), plus four inline SVG partner wordmarks (section 14). Every photo uses `object-cover`; decorative photos have `alt=""`.
 - A single `IntersectionObserver` (`rootMargin: "0px 0px -80px 0px"`, unobserve after the first hit) adds the class `in` to every `.reveal`, `.slide-l`, `.slide-r`, `.slide-panel`, `.fade-in` and `.slide-x` element. In React implement it as a `useReveal()` hook that returns a ref callback, or one effect in `App` that queries these classes after mount.
 
 4. Content Wrapper:
 Inside `#page`, in this exact order: the fixed `<header>` (section 6), then `<main>` holding Hero, Intro, Programs, Companion, Platform, Latest, Publications, Collaborators, Contact & Q&A, Newsletter, then the `<footer>` (section 17), then the floating news widget `<aside>` (section 18). Every block spans the full viewport width; side padding is `px-4 md:px-5` (16px / 20px); there is no centred max-width container.
 
-5. The Moire graphic (`<Moire />` component, used in the Hero and the Companion band):
-- Props: `bg` (fill or "transparent"), `a` (first spoke colour), `b` (second spoke colour), `ring` (ring colour), `cx`, `cy` (centre in viewBox units), `w`, `h` (viewBox size). Render `<svg className="moire absolute inset-0 size-full" viewBox="0 0 w h" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`.
-- Let `R = Math.hypot(w, h) * 1.2`. A spoke path for centre (x, y) is 180 segments: for i in 0..179, angle `a = i / 180 * 2π`, segment from `(x + cos a * 70, y + sin a * 70)` to `(x + cos a * R, y + sin a * R)` (`M…L…` per segment, coordinates to 1 decimal).
-- Layers, in order: a `<radialGradient id="moire-glow-<unique>">` with stops `0: #ffffff @ .85` and `1: #ffffff @ 0`; a full `<rect>` filled with `bg` (skip when transparent); the spoke path at (cx, cy) with `stroke={a} strokeWidth={3.4} fill="none"`; a `<g className="moire-spin" style={{ transformOrigin: `${cx + 26}px ${cy + 64}px` }}>` holding the spoke path at (cx + 26, cy + 64) with `stroke={b} strokeWidth={3.4}`; a `<g className="moire-drift" style={{ transformOrigin: `${cx}px ${cy}px` }} fill="none" stroke={ring} strokeWidth={2} opacity={0.55}>` holding circles at (cx, cy) with r = 40, 50, 60 … while r < R * 0.6; finally a circle at (cx, cy), r 230, filled with the glow gradient.
-- Animation: `.moire-spin` rotates 360° in 160s linear infinite; `.moire-drift` swings −3° → 3° in 24s ease-in-out alternate. Adding `moire-paused` to `<body>` pauses both (section 10).
+5. Photos: every photo is an `<img>` with `alt=""` (avatars excepted) and the class `ph` (block, 100% × 100%, `object-fit: cover`) unless stated otherwise. The Companion photo also gets `photo-drift` (scale 1 → 1.08 over 30s, alternate); adding `photo-paused` to `<body>` pauses it (section 10).
 
 6. The Navigation (`<header id="site-header">`):
 - Container: `fixed inset-x-0 top-0 z-50 h-[72px] border-b border-black`, transparent at the top of the page. On scroll: add `is-solid` (white background) when `scrollY > 10`; add `is-hidden` (translateY −100%, 0.4s `cubic-bezier(.87,0,.13,1)`) when `scrollY > 400` and the user scrolls down; remove it when scrolling up or while the mobile menu is open.
@@ -99,8 +92,8 @@ Inside `#page`, in this exact order: the fixed `<header>` (section 6), then `<ma
 - Container: `relative overflow-hidden md:h-[960px]`.
 - Animation: each headline line and the h1 use `.rise` (0.8s `cubic-bezier(.22,1,.36,1)`, y 24 → 0, opacity 0 → 1) with delays 0.05s, 0.15s, 0.25s, 0.35s and 0.5s. In React: `initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}`. No hover.
 - Headline block `relative z-10 px-4 pb-8 pt-[110px] md:px-5 md:pt-[86px]` holding a `div.display` (not a heading tag) `text-[52px] font-medium leading-[0.92] md:text-[100px] md:leading-[88px]` with four block lines: "Where", "research", "becomes", "software."; the last line adds `pl-[90px] md:pl-[180px]`.
-- Moire panel `relative h-[530px] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2` holding `<Moire bg="#ffffff" a="#5ff8c1" b="#accff9" ring="#ffffff" cx={370} cy={486} w={720} h={960} />`.
-- Tagline row `relative z-10 flex items-center justify-center px-4 py-3 md:absolute md:left-[300px] md:top-[455px] md:justify-start md:p-0`: an `<h1>` (`text-center text-[14px] font-medium leading-[1.15] md:text-right`) with three block lines "Programs built from research.", "Delivered on your phone.", "Guided by your care team.", then (md and up only) a `ml-1.5 h-px w-[590px] bg-black` rule ending in a `size-1.5 rounded-full bg-black` dot that lands on the moire centre.
+- Photo panel `relative h-[530px] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2` holding `<img className="ph" src="https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop" alt="" aria-hidden="true" />` (must be exactly this URL: a woman standing in a sunlit colonnade, eyes closed).
+- Tagline row `relative z-10 flex items-center justify-center px-4 py-3 md:absolute md:left-[300px] md:top-[455px] md:justify-start md:p-0`: an `<h1>` (`text-center text-[14px] font-medium leading-[1.15] md:text-right`) with three block lines "Programs built from research.", "Delivered on your phone.", "Guided by your care team.", then (md and up only) a `hero-rule ml-1.5 h-px w-[590px] bg-black` rule (233px wide from md up, so it ends at the photo's left edge) ending in a `size-1.5 rounded-full bg-black` dot at the photo's edge.
 
 8. The Intro (`<div id="intro">`, not a section):
 - Container: `border-b border-black/30 px-4 py-12 md:px-5`.
@@ -112,43 +105,43 @@ Inside `#page`, in this exact order: the fixed `<header>` (section 6), then `<ma
 - Container: `flex flex-col gap-6 px-4 py-12 md:flex-row md:px-5`.
 - Animation: card, heading and text group each `.reveal`.
 - Left: `flex h-[420px] items-center justify-center overflow-hidden rounded-[40px] bg-mist md:h-[688px] md:flex-1` holding a `origin-center scale-[0.66] md:scale-100` wrapper with the phone mock-up.
-- Phone mock-up (HTML/CSS only, `role="img" aria-label="Program screen on a phone"`): frame `relative h-[560px] w-[272px] rounded-[44px] border-[7px] border-[#1a1a1a] bg-white p-[6px]`; island `absolute left-1/2 top-[8px] h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-[#1a1a1a]`; screen `flex h-full flex-col overflow-hidden rounded-[34px] bg-white px-4 pt-3` with: "9:41" (`text-[10px]`), "What's next" (`mt-6 text-[17px]`), "This week" (`mt-1.5 text-[10px] text-black/50`); a `mt-3 grid grid-cols-2 gap-2` of two tiles (`rounded-xl border border-black/10 p-2`: a `h-[62px] rounded-lg` art box — `.art-rings` then `.art-stripes` —, title `mt-2 text-[11px]` "Guided Lesson" / "Focus Drill", and `mt-2 flex items-center gap-1 text-[9px] text-black/60` with lucide `Timer` size 10 and "~6 min" / "~15 min"); a `mt-3 divide-y divide-black/10 text-[11px]` list of rows `flex justify-between py-2.5`: "Suggested" / "1 activity a day", "Rhythm" / "5 sessions a week", "Length" / "8 weeks" (values `text-black/70`), then "Notes" with "Each week mixes short lessons with hands-on drills." (`mt-1.5 text-[10px] leading-snug text-black/70`); and a tab bar `mt-auto grid grid-cols-4 border-t border-black/10 pb-4 pt-2 text-center text-[9px] text-black/60` with lucide `House`, `Calendar` (this one `text-[#3b6fe0]`), `BookOpen`, `BriefcaseMedical` (size 16) over "Home", "My Plan", "Learn", "Toolkit".
+- Phone mock-up (HTML/CSS only, `role="img" aria-label="Program screen on a phone"`): frame `relative h-[560px] w-[272px] rounded-[44px] border-[7px] border-[#1a1a1a] bg-white p-[6px]`; island `absolute left-1/2 top-[8px] h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-[#1a1a1a]`; screen `flex h-full flex-col overflow-hidden rounded-[34px] bg-white px-4 pt-3` with: "9:41" (`text-[10px]`), "What's next" (`mt-6 text-[17px]`), "This week" (`mt-1.5 text-[10px] text-black/50`); a `mt-3 grid grid-cols-2 gap-2` of two tiles (`rounded-xl border border-black/10 p-2`: an `<img className="h-[62px] w-full rounded-lg object-cover" alt="">` — `https://images.unsplash.com/photo-1496326401264-e18327e7d724?w=300&h=200&q=80&auto=format&fit=crop` then `https://images.unsplash.com/photo-1477332552946-cfb384aeaf1c?w=300&h=200&q=80&auto=format&fit=crop` (must be exactly these URLs) —, title `mt-2 text-[11px]` "Guided Lesson" / "Focus Drill", and `mt-2 flex items-center gap-1 text-[9px] text-black/60` with lucide `Timer` size 10 and "~6 min" / "~15 min"); a `mt-3 divide-y divide-black/10 text-[11px]` list of rows `flex justify-between py-2.5`: "Suggested" / "1 activity a day", "Rhythm" / "5 sessions a week", "Length" / "8 weeks" (values `text-black/70`), then "Notes" with "Each week mixes short lessons with hands-on drills." (`mt-1.5 text-[10px] leading-snug text-black/70`); and a tab bar `mt-auto grid grid-cols-4 border-t border-black/10 pb-4 pt-2 text-center text-[9px] text-black/60` with lucide `House`, `Calendar` (this one `text-[#3b6fe0]`), `BookOpen`, `BriefcaseMedical` (size 16) over "Home", "My Plan", "Learn", "Toolkit".
 - Right: `flex flex-col justify-between gap-8 md:flex-1 md:pb-10`: `<h2>` "Digital programs, built for real routines." (`text-[32px] font-medium leading-[1.05] md:text-[48px]`); then a group with `<p className="lead max-w-[640px] text-[20px] leading-[1.2] md:text-[24px]">` "We design, study and bring to market software programs that clinicians can prescribe for people whose needs are still underserved." and the primary button "See the programs on our platform" (`mt-6`).
 
 10. The Companion band (`<section id="companion">`):
 - Container: `relative flex min-h-[745px] items-end overflow-hidden rounded-[20px] bg-mint md:block md:h-[790px] md:min-h-0`.
-- Animation: the moire layer `.slide-l` (translateX −60% → 0, 1.2s `cubic-bezier(.87,0,.13,1)`); the white card `.reveal`.
-- Moire layer `slide-l absolute inset-0` holding `<Moire bg="transparent" a="#ffffff" b="#accff9" ring="#accff9" cx={470} cy={560} w={1440} h={790} />` and a pause button `absolute left-6 top-6 z-10 grid size-10 place-items-center rounded-full border border-black bg-white transition-colors duration-300 hover:bg-mist md:top-auto md:bottom-6` (lucide `Pause` / `Play` size 16, `aria-label` "Pause animation" / "Play animation") that toggles `moire-paused` on `<body>`.
+- Animation: the photo layer `.slide-l` (translateX −60% → 0, 1.2s `cubic-bezier(.87,0,.13,1)`); the white card `.reveal`.
+- Photo layer `slide-l absolute inset-0` holding `<img className="ph photo-drift" src="https://images.unsplash.com/photo-1542123216-43b94383ca6a?w=2000&h=1100&q=80&auto=format&fit=crop" alt="" aria-hidden="true" style={{ objectPosition: "22% center" }} />` (must be exactly this URL: a woman on a balcony checking her phone, placed left so the white card never covers her) and a pause button `absolute left-6 top-6 z-10 grid size-10 place-items-center rounded-full border border-black bg-white transition-colors duration-300 hover:bg-mist md:top-auto md:bottom-6` (lucide `Pause` / `Play` size 16, `aria-label` "Pause animation" / "Play animation") that toggles `photo-paused` on `<body>`.
 - Card wrapper `relative z-10 w-full p-4 md:absolute md:inset-y-12 md:right-5 md:w-[690px] md:p-0`; card `flex h-full flex-col rounded-[20px] bg-white p-6 md:p-10`: a tag "Companion" (tag style below, `self-start`); `<h2>` "Care plans just gained a software layer: Companion Programs." (`mt-8 text-[32px] font-medium leading-[1.05] md:mt-10 md:text-[62px] md:leading-[1.02]`); bottom group (`mt-8 md:mt-auto`) with `<p className="lead text-[20px] leading-[1.2] md:text-[24px]">` "Companion programs pair an app with an existing prescription, adding structure, reminders and coaching around the medicine a person already takes." and the primary button "Discover Companion" (`mt-6`).
 - Tag style (everywhere a tag is named): `rounded-[4px] border border-charcoal px-[5px] py-[3px] text-[14px] leading-[1.15]`.
 
 11. The Platform block (`<div id="platform">`):
 - Container: `flex flex-col gap-8 border-b border-black/30 px-4 pb-12 pt-12 md:flex-row md:gap-5 md:px-5`.
-- Animation: heading and text group `.reveal`; the two stripe layers `.slide-r` (translateX 60% → 0, 1.2s `cubic-bezier(.87,0,.13,1)`, the second delayed 0.15s).
+- Animation: heading and text group `.reveal`; the photo layer `.slide-r` (translateX 60% → 0, 1.2s `cubic-bezier(.87,0,.13,1)`).
 - Left `flex flex-col justify-between gap-8 md:w-[453px] md:shrink-0 md:py-10`: `<h2>` "One shared platform. Many ways to support care." (`text-[32px] font-medium leading-[1.05] md:text-[48px]`); group with `<p className="lead text-[20px] leading-[1.2] md:text-[24px]">` "Our modular platform approaches a condition from several directions at once, combining established behavioural methods with our own engagement engine to deliver programs designed around daily life." and the primary button "Learn more about our platform" (`mt-6`).
-- Right panel `relative h-[490px] w-full overflow-hidden rounded-[20px] bg-sky md:h-[700px] md:max-w-[927px]` with `stripe-block absolute left-0 top-0 h-[86%] w-[70%]` and `stripe-bars absolute bottom-0 right-0 h-[46%] w-[65%]`.
+- Right panel `relative h-[490px] w-full overflow-hidden rounded-[20px] bg-sky md:h-[700px] md:max-w-[927px]` holding `<div className="slide-r absolute inset-0"><img className="ph" src="https://images.unsplash.com/photo-1666886573421-d19e546cfc4e?w=1600&h=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true" /></div>` (must be exactly this URL: two clinicians reading a tablet).
 
 12. Latest at Lumenroot (`<section id="latest">`):
 - Container: `overflow-hidden border-b border-black/30 py-12`.
 - Animation: each card `.fade-in` (opacity 0 → 1, 0.4s, delays 0s / 0.08s / 0.16s for the first three, 0.16s for the rest). Card hover: background `#f4f4f4 → #e9e9e9` over 0.3s (`hover:bg-mist-2`, transition from `.fade-in`). Arrow buttons hover `bg-charcoal → bg-black`.
 - Header `mb-6 flex items-center gap-6 px-4 md:px-5`: `<h2 className="flex-1 text-[18px] font-medium leading-[1.2] md:text-[24px]">` "Latest at Lumenroot"; right `flex items-center gap-5`: link "View all" (`text-[18px] leading-[1.2] md:text-[24px]`), a `hidden h-6 w-px bg-black/30 md:block` divider, and (md and up) two buttons `grid size-10 place-items-center rounded-full bg-charcoal text-white transition-colors duration-300 hover:bg-black` with lucide `ChevronLeft` / `ChevronRight` size 18 (`aria-label` "Previous" / "Next") that scroll the track by one card width + 20px (`scrollBy`, smooth).
 - Track `track flex snap-x gap-5 overflow-x-auto scroll-smooth scroll-px-4 px-4 md:scroll-px-5 md:px-5`; card (`<a>`) `card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]`.
-- Card content: optional art strip `-mx-6 -mt-6 mb-6 h-[200px] shrink-0 rounded-t-2xl md:h-[280px]` with class `art-rings` / `art-stripes` / `art-burst`; meta row `flex flex-wrap items-center gap-x-2 gap-y-2`: date (`text-[14px] leading-[1.15]`), a `mx-2 h-4 w-px bg-black` bar, then the tags; `<h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">` title; optional author row `mt-auto flex items-center gap-2 pt-6`: avatar `size-12 rounded-full object-cover`, then two `text-[14px] leading-[1.15]` lines "By <name>" and the role.
+- Card content: optional cover photo `<img className="card-photo" alt="">` (bleeds to the card edges, 200px / 280px tall, top corners rounded); meta row `flex flex-wrap items-center gap-x-2 gap-y-2`: date (`text-[14px] leading-[1.15]`), a `mx-2 h-4 w-px bg-black` bar, then the tags; `<h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">` title; optional author row `mt-auto flex items-center gap-2 pt-6`: avatar `size-12 rounded-full object-cover`, then two `text-[14px] leading-[1.15]` lines "By <name>" and the role.
 - The ten cards, in order:
-  1. art `rings` · date "06.12.2026" · tags "Research", "Companion" · title "Why the prescriptions of tomorrow may ship with an app"
-  2. art `none` · date "05.28.2026" · tags "Design", "Sleep", "Digital Programs" · title "The same design patterns that keep us scrolling can be turned toward healthier daily habits"
-  3. art `stripes` · date "05.02.2026" · tags "Companion", "Platform" · title "Software layers for medicine: what a companion program adds" · author Mara Ellison
-  4. art `none` · date "04.18.2026" · tags "Policy" · title "Smarter medicines are coming. Here is how software fits in." · author Theo Brandt
-  5. art `none` · date "03.30.2026" · tags "Policy", "Companion" · title "Could new guidance unlock software-paired therapies?" · author Lena Voss
-  6. art `burst` · date "03.11.2026" · tags "Regulation" · title "Reading the new draft guidance on software labelling" · author Theo Brandt
-  7. art `none` · date "02.20.2026" · tags "Industry" · title "The real economics of prescribed digital programs" · author Mara Ellison
-  8. art `none` · date "01.29.2026" · tags "News" · title "Lumenroot opens its second research studio in Lisbon"
-  9. art `rings` · date "01.08.2026" · tags "AI", "Platform" · title "How we use machine learning to personalise program pacing" · author Lena Voss
-  10. art `none` · date "12.15.2025" · tags "Culture" · title "Ten years of building software that sits beside medicine" · author Mara Ellison
+  1. cover `https://images.unsplash.com/photo-1607874963930-2edecc67a25a?w=1000&h=700&q=80&auto=format&fit=crop` (must be exactly this URL) · date "06.12.2026" · tags "Research", "Companion" · title "Why the prescriptions of tomorrow may ship with an app"
+  2. no cover · date "05.28.2026" · tags "Design", "Sleep", "Digital Programs" · title "The same design patterns that keep us scrolling can be turned toward healthier daily habits"
+  3. cover `https://images.unsplash.com/photo-1631980839320-77eed020776c?w=1000&h=700&q=80&auto=format&fit=crop` (must be exactly this URL) · date "05.02.2026" · tags "Companion", "Platform" · title "Software layers for medicine: what a companion program adds" · author Mara Ellison
+  4. no cover · date "04.18.2026" · tags "Policy" · title "Smarter medicines are coming. Here is how software fits in." · author Theo Brandt
+  5. no cover · date "03.30.2026" · tags "Policy", "Companion" · title "Could new guidance unlock software-paired therapies?" · author Lena Voss
+  6. cover `https://images.unsplash.com/photo-1758691737543-09a1b2b715fa?w=1000&h=700&q=80&auto=format&fit=crop` (must be exactly this URL) · date "03.11.2026" · tags "Regulation" · title "Reading the new draft guidance on software labelling" · author Theo Brandt
+  7. no cover · date "02.20.2026" · tags "Industry" · title "The real economics of prescribed digital programs" · author Mara Ellison
+  8. no cover · date "01.29.2026" · tags "News" · title "Lumenroot opens its second research studio in Lisbon"
+  9. cover `https://images.unsplash.com/photo-1581093577421-f561a654a353?w=1000&h=700&q=80&auto=format&fit=crop` (must be exactly this URL) · date "01.08.2026" · tags "AI", "Platform" · title "How we use machine learning to personalise program pacing" · author Lena Voss
+  10. no cover · date "12.15.2025" · tags "Culture" · title "Ten years of building software that sits beside medicine" · author Mara Ellison
 - Authors:
-  - Mara Ellison — "Founder & CEO" — avatar `https://picsum.photos/id/1027/120/120` (must be exactly this URL), alt "Portrait of Mara Ellison"
-  - Theo Brandt — "Chief Science Officer" — avatar `https://picsum.photos/id/1005/120/120` (must be exactly this URL), alt "Portrait of Theo Brandt"
-  - Lena Voss — "Head of Clinical Design" — avatar `https://picsum.photos/id/64/120/120` (must be exactly this URL), alt "Portrait of Lena Voss"
+  - Mara Ellison — "Founder & CEO" — avatar `https://images.unsplash.com/photo-1768221677463-191fc4e15690?w=120&h=120&crop=faces&q=80&auto=format&fit=crop` (must be exactly this URL), alt "Portrait of Mara Ellison"
+  - Theo Brandt — "Chief Science Officer" — avatar `https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=120&h=120&crop=faces&q=80&auto=format&fit=crop` (must be exactly this URL), alt "Portrait of Theo Brandt"
+  - Lena Voss — "Head of Clinical Design" — avatar `https://images.unsplash.com/photo-1595085610978-b5e35eb24dcf?w=120&h=120&crop=faces&q=80&auto=format&fit=crop` (must be exactly this URL), alt "Portrait of Lena Voss"
 
 13. Recent publications (`<section id="publications">`):
 - Container, header, arrow buttons, track and animation exactly as section 12, with the heading "Recent publications".
@@ -410,12 +403,12 @@ Inside `#page`, in this exact order: the fixed `<header>` (section 6), then `<ma
 
 20. Responsive Notes:
 - Below `lg` (1024px) the five nav links and "Partner with us" hide and the round menu button appears; the language switch and "What's new?" stay visible.
-- Below `md` (768px): the hero stacks headline (52px), a 530px-tall moire panel and the centred tagline (no rule); the Programs, Platform and Contact blocks stack; the Companion band keeps the moire as a full background with the white card at the bottom; carousel cards become 330px (Latest, Publications) and 300px (Collaborators) wide and stay horizontally scrollable without arrow buttons; the footer link list becomes two columns; the news widget hides.
+- Below `md` (768px): the hero stacks headline (52px), a 530px-tall photo panel and the centred tagline (no rule); the Programs, Platform and Contact blocks stack; the Companion band keeps the photo as a full background with the white card at the bottom; carousel cards become 330px (Latest, Publications) and 300px (Collaborators) wide and stay horizontally scrollable without arrow buttons; the footer link list becomes two columns; the news widget hides.
 - `html, body { overflow-x: clip }`; respect `prefers-reduced-motion` (all animation and transition off, reveal states shown).
 
 21. Design Constraints (do not deviate):
 - Use only these colours: #ffffff, #000000, #222222, #f4f4f4, #e9e9e9, #5ff8c1, #accff9, plus black at 30% / 45% / 60% / 70% for rules and secondary text and `#3b6fe0` only for the active phone tab. No other accent colours.
-- Colour blocks are flat fills (mint, sky, mist, white); the only patterns are the moire SVG and the five line-art fills from section 2. Do not add gradients to backgrounds, text or borders, and no glows or blurs.
+- Colour blocks are flat fills (mint, sky, mist, white); the only imagery is the photos listed in section 5. Do not add gradients to backgrounds, text or borders, and no glows or blurs.
 - Shadows appear only on the floating news widget (`0 4px 10px rgba(0,0,0,.08)`); cards, buttons and panels have none.
 - Radius scale is fixed: 4px tags, 6px primary buttons, 8px header chips and widget, 16px cards and newsletter, 20px colour bands, 40px the phone card, full circles for icon buttons. Do not mix in other radii.
 - One type family (Inter Tight, Noto Sans SC for Chinese), weight 500 for all copy; sizes only 100 / 62 / 48 / 32 / 28 / 24 / 18 / 16 / 14 / 12px. No uppercase labels, no letter-spacing tweaks.
