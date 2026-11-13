@@ -51,6 +51,43 @@ html[lang="zh-CN"] .wordmark { letter-spacing: 0.22em !important; }
 
 2c. The "fi-range" CSS — the calculator sliders (navy filled part via a `--p` percentage set inline):
 ```css
+.hv-wrap { position: relative; display: grid; gap: 56px; }
+@media (min-width: 1100px) { .hv-wrap { grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 48px; } .hv-wrap h1 { font-size: clamp(56px, 5.9vw, 88px); } }
+.hv-stats { display: flex; flex-wrap: wrap; gap: 28px 0; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); max-width: 560px; }
+.hv-stat { padding-right: 28px; margin-right: 28px; border-right: 1px solid rgba(255,255,255,0.1); }
+.hv-stat:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.hv-stat b { display: block; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1; color: #ffffff; }
+.hv-stat span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.5); }
+.hv-visual { position: relative; width: 100%; max-width: 430px; aspect-ratio: 430 / 540; justify-self: center; }
+.hv-orbit { position: absolute; left: -16%; top: -12%; width: 132%; height: 124%; pointer-events: none; color: rgba(169,176,230,0.22); }
+.hv-orbit .hv-spin { transform-origin: 50% 50%; animation: hvSpin 60s linear infinite; }
+.hv-card { position: absolute; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(160deg, rgba(40,51,95,0.92) 0%, rgba(20,32,58,0.94) 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hv-main { left: 6%; right: 4%; top: 13%; padding: 22px 22px 64px; }
+.hv-paths { right: -2%; top: 0; width: 56%; padding: 14px 16px; animation: hvFloat 7s ease-in-out infinite; }
+.hv-rate { left: -4%; bottom: 0; width: 50%; padding: 14px 16px; animation: hvFloat 8s ease-in-out 1.2s infinite; }
+.hv-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.hv-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 9999px; background: rgba(127,212,168,0.12); color: #9fe3bf; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.hv-chip::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: #7fd4a8; box-shadow: 0 0 0 3px rgba(127,212,168,0.18); }
+.hv-date { margin-top: 10px; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 46px; line-height: 1; letter-spacing: -0.01em; }
+.hv-sub { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.hv-chart { display: block; width: 100%; height: 108px; margin-top: 14px; overflow: visible; }
+.hv-chart .hv-line { stroke-dasharray: 520; stroke-dashoffset: 520; animation: hvDraw 1.8s cubic-bezier(0.22,1,0.36,1) 0.5s forwards; }
+.hv-pulse { transform-box: fill-box; transform-origin: center; animation: hvPulse 2.4s ease-out infinite; }
+.hv-bar { height: 6px; margin-top: 8px; border-radius: 9999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.hv-bar i { display: block; height: 100%; width: 16%; border-radius: inherit; background: linear-gradient(90deg, #a9b0e6, #b9c2ff); }
+.hv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hv-path { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: rgba(255,255,255,0.6); }
+.hv-path strong { font-size: 13px; font-weight: 600; color: #ffffff; white-space: nowrap; }
+.hv-path.alt strong { color: #b9c2ff; }
+.hv-gain { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.14); font-size: 11px; font-weight: 600; color: #9fe3bf; }
+.hv-gauge { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px; }
+.hv-gauge i { flex: 1; border-radius: 2px; background: rgba(255,255,255,0.14); }
+.hv-gauge i.on { background: #a9b0e6; }
+@keyframes hvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes hvSpin { to { transform: rotate(360deg); } }
+@keyframes hvDraw { to { stroke-dashoffset: 0; } }
+@keyframes hvPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (max-width: 640px) { .hv-visual { aspect-ratio: 390 / 600; } .hv-visual { margin-bottom: 64px; } .hv-main { top: 27%; left: 4%; right: 2%; } .hv-rate { bottom: -64px; } .hv-paths { width: 64%; } .hv-rate { width: 58%; } .hv-date { font-size: 38px; } .hv-stat b { font-size: 26px; } }
 .fi-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
 .fi-range::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
 .fi-range::-moz-range-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
@@ -84,13 +121,53 @@ Sections are full-bleed (each paints its own background) and use `px-5 md:px-14`
 6. The Hero (`<section>`):
 - Container: `relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-navy px-5 pb-12 pt-[100px] md:min-h-screen md:px-14 md:pb-20 md:pt-[140px]`, with `<div class="hero-grid">` and `<div class="hero-glow">` as its first children.
 - Animation: on load each child plays `fadeUp` (from `opacity 0, translateY(20px)`): eyebrow `0.8s ease both`; headline `0.9s ease 0.1s both`; paragraph `0.9s ease 0.2s both`; button `0.8s ease 0.3s both`; notes `0.8s ease 0.4s both`. In App.tsx use `initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration, delay, ease: "easeOut" }}` with the same numbers. No scroll reveal, no hover besides the button.
-- Layout: copy block `relative max-w-[900px]`, left aligned.
+- Layout: a `hv-wrap` grid (CSS in section 2): one column below 1100px (the visual stacks under the copy), and from 1100px `minmax(0,1fr) 430px` with the headline capped at `clamp(56px, 5.9vw, 88px)`. First cell is the copy block `relative max-w-[900px]`, left aligned; second cell is the product visual `hv-visual` (fades up with the paragraph, `0.9s ease 0.2s`).
 - Content:
   - Eyebrow `flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white/55`: a `<span class="h-px w-7 bg-white/30">` then "Independence planner".
   - Headline `<h1 class="mt-6 font-serif text-[52px] leading-[1.02] tracking-[-0.005em] md:text-[96px]">`: "Pin down the year " then `<em class="italic text-white/60">work turns optional.</em>`
   - Paragraph `mt-8 max-w-[480px] text-base font-light leading-[1.7] text-white/60`: "An honest freedom date built from numbers you control. Tweak a figure, weigh two paths, and watch how every decision moves the finish line."
   - Button `mt-12 inline-flex h-[52px] w-full items-center justify-center rounded-[4px] bg-white px-9 text-base font-semibold text-navy transition-opacity duration-200 hover:opacity-85 md:w-auto` linking to `#calculator`: "See my date".
   - Notes `mt-5 space-y-0.5 text-[12px] leading-[1.6] text-white/45`, two lines: "Set up a private workspace in about two minutes. No planner sign-off needed." / "Your figures stay yours—never passed to an advisor, bank or broker."
+  - Stat row under the notes (`hv-stats`, fades up with the notes): three items split by hairlines — "2 min" / "to your first date", "2 paths" / "compared side by side", "0 figures" / "shared with anyone" (value in Playfair 30px, label 12px white/50).
+  - Product visual `hv-visual` (`aria-hidden`, 430:540 box): a slow-rotating dotted orbit with concentric rings and a four-point star behind three glass cards — the main "Freedom date" card (green "On track" chip, SEP 2042 in Playfair 46px, a growth curve that draws in over 1.8s up to a dashed "Target $1.92M" line with a pulsing end dot, a 16% progress bar and "$310k of $1.92M"); a floating "Two paths" card top-right (Current plan SEP 2042 vs Save $8k more a year MAR 2039, "3 yrs 6 mo sooner" in mint); a floating "Drawdown rate 3.75%" card bottom-left with a 10-bar gauge (first six lit). The two small cards bob 8px (7s / 8s). Below 640px the main card drops to 27% so the top card does not cover the date, and the rate card hangs 64px below the box. Use this exact markup (in App.tsx the same structure as JSX, every string through `t()`):
+
+```html
+    <div class="fu5 hv-stats">
+      <div class="hv-stat"><b>2 min</b><span>to your first date</span></div>
+      <div class="hv-stat"><b>2 paths</b><span>compared side by side</span></div>
+      <div class="hv-stat"><b>0 figures</b><span>shared with anyone</span></div>
+    </div>
+  <div class="fu3 hv-visual" aria-hidden="true">
+    <svg class="hv-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true"><g class="hv-spin"><circle cx="200" cy="200" r="190" stroke="currentColor" stroke-dasharray="2 6"/><circle cx="390" cy="200" r="3" fill="#a9b0e6"/></g><circle cx="200" cy="200" r="140" stroke="currentColor"/><circle cx="200" cy="200" r="92" stroke="currentColor" opacity="0.6"/><path d="M200 168 L206 194 L232 200 L206 206 L200 232 L194 206 L168 200 L194 194 Z" fill="rgba(169,176,230,0.18)"/></svg>
+    <div class="hv-card hv-main">
+      <div class="hv-row"><p class="hv-label">Freedom date</p><span class="hv-chip">On track</span></div>
+      <p class="hv-date"><span>SEP</span> 2042</p>
+      <p class="hv-sub">15 years, 10 months to go</p>
+      <svg class="hv-chart" viewBox="0 0 300 108" preserveAspectRatio="none" fill="none">
+        <defs><linearGradient id="hvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2ff" stop-opacity="0.32"/><stop offset="1" stop-color="#b9c2ff" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="14" x2="300" y2="14" stroke="rgba(255,255,255,0.28)" stroke-dasharray="4 5"/>
+        <text x="0" y="9" fill="rgba(255,255,255,0.5)" font-size="9" font-family="JetBrains Mono, monospace">Target $1.92M</text>
+        <path d="M4 98 C40 96 70 92 100 86 C130 80 150 70 175 60 C205 48 230 34 255 24 C270 18 282 16 292 14 L292 108 L4 108 Z" fill="url(#hvFill)"/>
+        <path class="hv-line" d="M4 98 C40 96 70 92 100 86 C130 80 150 70 175 60 C205 48 230 34 255 24 C270 18 282 16 292 14" stroke="#b9c2ff" stroke-width="2" stroke-linecap="round"/>
+        <circle class="hv-pulse" cx="292" cy="14" r="4" fill="#b9c2ff"/><circle cx="292" cy="14" r="4" fill="#ffffff"/>
+      </svg>
+      <div class="hv-row" style="margin-top:14px"><p class="hv-label">Progress to target</p><p style="font-size:12px;font-weight:600">16%</p></div>
+      <div class="hv-bar"><i></i></div>
+      <p class="hv-sub">$310k of $1.92M</p>
+    </div>
+    <div class="hv-card hv-paths">
+      <p class="hv-label">Two paths</p>
+      <div class="hv-path"><span>Current plan</span><strong><span>SEP</span> 2042</strong></div>
+      <div class="hv-path alt"><span>Save $8k more a year</span><strong><span>MAR</span> 2039</strong></div>
+      <p class="hv-gain">3 yrs 6 mo sooner</p>
+    </div>
+    <div class="hv-card hv-rate">
+      <div class="hv-row"><p class="hv-label">Drawdown rate</p><p style="font-size:13px;font-weight:600">3.75%</p></div>
+      <div class="hv-gauge"><i class="on" style="height:30%"></i><i class="on" style="height:42%"></i><i class="on" style="height:55%"></i><i class="on" style="height:68%"></i><i class="on" style="height:80%"></i><i class="on" style="height:92%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:56%"></i></div>
+      <p class="hv-sub">Within the safe range</p>
+    </div>
+  </div>
+```
 
 7. The Method (`<section id="method">`):
 - Container: `bg-paper px-5 py-20 text-ink md:px-14 md:py-[120px]`
@@ -176,6 +253,21 @@ Sections are full-bleed (each paints its own background) and use `px-5 md:px-14`
   "Open menu": "打开菜单",
   "Language": "语言",
   "Independence planner": "财务自由规划",
+  "2 min": "2 分钟",
+  "to your first date": "算出第一个日期",
+  "2 paths": "2 条路线",
+  "compared side by side": "并排对比",
+  "0 figures": "0 条数据",
+  "shared with anyone": "外传给任何人",
+  "Freedom date": "自由日期",
+  "On track": "进度正常",
+  "Target $1.92M": "目标 192 万美元",
+  "$310k of $1.92M": "31 万 / 192 万美元",
+  "Two paths": "两条路线",
+  "Save $8k more a year": "每年多存 8 千美元",
+  "MAR": "3 月",
+  "3 yrs 6 mo sooner": "提前 3 年 6 个月",
+  "Within the safe range": "处在稳健区间",
   "Pin down the year": "算准那一年：",
   "work turns optional.": "工作从此变成可选项。",
   "An honest freedom date built from numbers you control. Tweak a figure, weigh two paths, and watch how every decision moves the finish line.": "一个诚实的自由日期，完全由你掌握的数字算出。改一个数、比两条路，看清每个决定怎样推动终点线。",

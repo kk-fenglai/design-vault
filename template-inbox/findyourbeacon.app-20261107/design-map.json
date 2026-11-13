@@ -51,7 +51,7 @@
   },
   "sections": [
     { "role": "nav", "layout": "logo | 3 centered links | sign in + EN/中文 + CTA; mobile menu button" },
-    { "role": "hero", "layout": "single column left, max-w 900, min-h screen, grid + glow layers", "elements": ["eyebrow", "h1 with italic tail", "p", "button", "2 note lines"] },
+    { "role": "hero", "layout": "two columns from 1100px (copy + 430px product visual), stacked below; min-h screen, grid + glow layers", "elements": ["eyebrow", "h1 with italic tail", "p", "button", "2 note lines", "3-stat row", "orbit rings + star", "freedom-date card with growth curve and progress bar", "floating two-paths card", "floating drawdown gauge card"] },
     { "role": "features", "name": "Method", "layout": "header + 3 gradient cards with mini screens" },
     { "role": "content", "name": "Calculator", "layout": "424px inputs (5 sliders) | stat strip + progress + SVG chart + button" },
     { "role": "features", "name": "Features", "layout": "header + 2×2 gradient cards with light panels + CTA band + disclaimer" },

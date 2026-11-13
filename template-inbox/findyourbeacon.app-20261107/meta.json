@@ -5,8 +5,8 @@
   "category": "金融科技",
   "tags": ["Navy", "Serif italic accents", "Grid background", "Live calculator", "SVG chart", "Bilingual EN/ZH"],
   "tagsZh": ["海军蓝", "衬线斜体强调", "网格背景", "实时计算器", "SVG 折线图", "中英双语"],
-  "description": "Landing page for a fictional financial-independence planner: a navy grid hero with a 96px Playfair headline and grey italic tail, three gradient step cards, a live five-slider calculator with an SVG projection chart, 2×2 feature cards with light UI panels, an FAQ and a closing call to action.",
-  "descriptionZh": "虚构财务自由规划工具的落地页：海军蓝细网格首屏配 96px Playfair 大标题和灰色斜体尾句；三张渐变步骤卡；五个滑块的实时计算器带 SVG 走势图；2×2 功能卡里是浅色界面面板；最后是常见问题和收尾号召。",
+  "description": "Landing page for a fictional financial-independence planner: a navy grid hero with a Playfair headline, grey italic tail and a stat row beside a product visual of floating glass cards (freedom date with a growth curve, two-path comparison, drawdown gauge), three gradient step cards, a live five-slider calculator with an SVG projection chart, 2×2 feature cards with light UI panels, an FAQ and a closing call to action.",
+  "descriptionZh": "虚构财务自由规划工具的落地页：海军蓝细网格首屏配 Playfair 大标题、灰色斜体尾句和三栏数据，右侧是浮动玻璃卡组成的产品界面（带增长曲线的自由日期、两条路线对比、提取率柱状图）；三张渐变步骤卡；五个滑块的实时计算器带 SVG 走势图；2×2 功能卡里是浅色界面面板；最后是常见问题和收尾号召。",
   "sourceLang": "tsx",
   "status": "draft"
 }

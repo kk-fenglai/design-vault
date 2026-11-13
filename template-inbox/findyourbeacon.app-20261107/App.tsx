@@ -33,6 +33,43 @@ html[lang="zh-CN"] .wordmark { letter-spacing: 0.22em !important; }
 .hero-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 80px 80px; }
 .hero-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 560px at 88% 14%, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 65%); }
 .cta-rings::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-radial-gradient(ellipse 60% 50% at 50% 55%, rgba(0,0,0,0) 0 64px, rgba(0,0,0,0.12) 64px 66px); -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 55%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 55% 60% at 50% 55%, #000 30%, transparent 75%); }
+.hv-wrap { position: relative; display: grid; gap: 56px; }
+@media (min-width: 1100px) { .hv-wrap { grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 48px; } .hv-wrap h1 { font-size: clamp(56px, 5.9vw, 88px); } }
+.hv-stats { display: flex; flex-wrap: wrap; gap: 28px 0; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); max-width: 560px; }
+.hv-stat { padding-right: 28px; margin-right: 28px; border-right: 1px solid rgba(255,255,255,0.1); }
+.hv-stat:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.hv-stat b { display: block; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1; color: #ffffff; }
+.hv-stat span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.5); }
+.hv-visual { position: relative; width: 100%; max-width: 430px; aspect-ratio: 430 / 540; justify-self: center; }
+.hv-orbit { position: absolute; left: -16%; top: -12%; width: 132%; height: 124%; pointer-events: none; color: rgba(169,176,230,0.22); }
+.hv-orbit .hv-spin { transform-origin: 50% 50%; animation: hvSpin 60s linear infinite; }
+.hv-card { position: absolute; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(160deg, rgba(40,51,95,0.92) 0%, rgba(20,32,58,0.94) 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hv-main { left: 6%; right: 4%; top: 13%; padding: 22px 22px 64px; }
+.hv-paths { right: -2%; top: 0; width: 56%; padding: 14px 16px; animation: hvFloat 7s ease-in-out infinite; }
+.hv-rate { left: -4%; bottom: 0; width: 50%; padding: 14px 16px; animation: hvFloat 8s ease-in-out 1.2s infinite; }
+.hv-label { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.hv-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 9999px; background: rgba(127,212,168,0.12); color: #9fe3bf; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.hv-chip::before { content: ""; width: 6px; height: 6px; border-radius: 9999px; background: #7fd4a8; box-shadow: 0 0 0 3px rgba(127,212,168,0.18); }
+.hv-date { margin-top: 10px; font-family: "Playfair Display", "Noto Serif SC", Georgia, serif; font-size: 46px; line-height: 1; letter-spacing: -0.01em; }
+.hv-sub { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.hv-chart { display: block; width: 100%; height: 108px; margin-top: 14px; overflow: visible; }
+.hv-chart .hv-line { stroke-dasharray: 520; stroke-dashoffset: 520; animation: hvDraw 1.8s cubic-bezier(0.22,1,0.36,1) 0.5s forwards; }
+.hv-pulse { transform-box: fill-box; transform-origin: center; animation: hvPulse 2.4s ease-out infinite; }
+.hv-bar { height: 6px; margin-top: 8px; border-radius: 9999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.hv-bar i { display: block; height: 100%; width: 16%; border-radius: inherit; background: linear-gradient(90deg, #a9b0e6, #b9c2ff); }
+.hv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hv-path { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; color: rgba(255,255,255,0.6); }
+.hv-path strong { font-size: 13px; font-weight: 600; color: #ffffff; white-space: nowrap; }
+.hv-path.alt strong { color: #b9c2ff; }
+.hv-gain { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.14); font-size: 11px; font-weight: 600; color: #9fe3bf; }
+.hv-gauge { display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px; }
+.hv-gauge i { flex: 1; border-radius: 2px; background: rgba(255,255,255,0.14); }
+.hv-gauge i.on { background: #a9b0e6; }
+@keyframes hvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes hvSpin { to { transform: rotate(360deg); } }
+@keyframes hvDraw { to { stroke-dashoffset: 0; } }
+@keyframes hvPulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (max-width: 640px) { .hv-visual { aspect-ratio: 390 / 600; } .hv-visual { margin-bottom: 64px; } .hv-main { top: 27%; left: 4%; right: 2%; } .hv-rate { bottom: -64px; } .hv-paths { width: 64%; } .hv-rate { width: 58%; } .hv-date { font-size: 38px; } .hv-stat b { font-size: 26px; } }
 .fi-range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; }
 .fi-range::-webkit-slider-runnable-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
 .fi-range::-moz-range-track { height: 4px; border-radius: 9999px; background: linear-gradient(90deg, #1e264c var(--p), #ced2e0 var(--p)); }
@@ -58,6 +95,21 @@ const ZH: Record<string, string> = {
   "Open menu": "打开菜单",
   "Language": "语言",
   "Independence planner": "财务自由规划",
+  "2 min": "2 分钟",
+  "to your first date": "算出第一个日期",
+  "2 paths": "2 条路线",
+  "compared side by side": "并排对比",
+  "0 figures": "0 条数据",
+  "shared with anyone": "外传给任何人",
+  "Freedom date": "自由日期",
+  "On track": "进度正常",
+  "Target $1.92M": "目标 192 万美元",
+  "$310k of $1.92M": "31 万 / 192 万美元",
+  "Two paths": "两条路线",
+  "Save $8k more a year": "每年多存 8 千美元",
+  "MAR": "3 月",
+  "3 yrs 6 mo sooner": "提前 3 年 6 个月",
+  "Within the safe range": "处在稳健区间",
   "Pin down the year": "算准那一年：",
   "work turns optional.": "工作从此变成可选项。",
   "An honest freedom date built from numbers you control. Tweak a figure, weigh two paths, and watch how every decision moves the finish line.": "一个诚实的自由日期，完全由你掌握的数字算出。改一个数、比两条路，看清每个决定怎样推动终点线。",
@@ -268,12 +320,18 @@ const rise = (delay: number, duration = 0.8) => ({
   transition: { duration, delay, ease: "easeOut" as const },
 });
 
+const HERO_STATS = [["2 min","to your first date"],["2 paths","compared side by side"],["0 figures","shared with anyone"]];
+const HERO_LINE = "M4 98 C40 96 70 92 100 86 C130 80 150 70 175 60 C205 48 230 34 255 24 C270 18 282 16 292 14";
+const HERO_AREA = HERO_LINE + " L292 108 L4 108 Z";
+const HERO_GAUGE = [0.3,0.42,0.55,0.68,0.8,0.92,1,0.86,0.7,0.56];
+
 function Hero() {
   const t = useT();
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-navy px-5 pb-12 pt-[100px] md:min-h-screen md:px-14 md:pb-20 md:pt-[140px]">
       <div className="hero-grid" />
       <div className="hero-glow" />
+      <div className="hv-wrap">
       <div className="relative max-w-[900px]">
         <motion.p {...rise(0)} className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white/55">
           <span className="h-px w-7 bg-white/30" />
@@ -289,6 +347,47 @@ function Hero() {
         <motion.div {...rise(0.4)} className="mt-5 space-y-0.5 text-[12px] leading-[1.6] text-white/45">
           {NOTES.map((n) => <p key={n}>{t(n)}</p>)}
         </motion.div>
+        <motion.div {...rise(0.4)} className="hv-stats">
+          {HERO_STATS.map(([v, l]) => (
+            <div key={v} className="hv-stat"><b>{t(v)}</b><span>{t(l)}</span></div>
+          ))}
+        </motion.div>
+      </div>
+      <motion.div {...rise(0.2, 0.9)} className="hv-visual" aria-hidden="true">
+        <svg className="hv-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true"><g className="hv-spin"><circle cx="200" cy="200" r="190" stroke="currentColor" strokeDasharray="2 6"/><circle cx="390" cy="200" r="3" fill="#a9b0e6"/></g><circle cx="200" cy="200" r="140" stroke="currentColor"/><circle cx="200" cy="200" r="92" stroke="currentColor" opacity="0.6"/><path d="M200 168 L206 194 L232 200 L206 206 L200 232 L194 206 L168 200 L194 194 Z" fill="rgba(169,176,230,0.18)"/></svg>
+        <div className="hv-card hv-main">
+          <div className="hv-row"><p className="hv-label">{t("Freedom date")}</p><span className="hv-chip">{t("On track")}</span></div>
+          <p className="hv-date">{t("SEP")} 2042</p>
+          <p className="hv-sub">{t("15 years, 10 months to go")}</p>
+          <svg className="hv-chart" viewBox="0 0 300 108" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="hvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9c2ff" stopOpacity="0.32" /><stop offset="1" stopColor="#b9c2ff" stopOpacity="0" /></linearGradient>
+            </defs>
+            <line x1="0" y1="14" x2="300" y2="14" stroke="rgba(255,255,255,0.28)" strokeDasharray="4 5" />
+            <text x="0" y="9" fill="rgba(255,255,255,0.5)" fontSize="9" fontFamily="JetBrains Mono, monospace">{t("Target $1.92M")}</text>
+            <path d={HERO_AREA} fill="url(#hvFill)" />
+            <path className="hv-line" d={HERO_LINE} stroke="#b9c2ff" strokeWidth="2" strokeLinecap="round" />
+            <circle className="hv-pulse" cx="292" cy="14" r="4" fill="#b9c2ff" />
+            <circle cx="292" cy="14" r="4" fill="#ffffff" />
+          </svg>
+          <div className="hv-row" style={{ marginTop: 14 }}><p className="hv-label">{t("Progress to target")}</p><p style={{ fontSize: 12, fontWeight: 600 }}>16%</p></div>
+          <div className="hv-bar"><i /></div>
+          <p className="hv-sub">{t("$310k of $1.92M")}</p>
+        </div>
+        <div className="hv-card hv-paths">
+          <p className="hv-label">{t("Two paths")}</p>
+          <div className="hv-path"><span>{t("Current plan")}</span><strong>{t("SEP")} 2042</strong></div>
+          <div className="hv-path alt"><span>{t("Save $8k more a year")}</span><strong>{t("MAR")} 2039</strong></div>
+          <p className="hv-gain">{t("3 yrs 6 mo sooner")}</p>
+        </div>
+        <div className="hv-card hv-rate">
+          <div className="hv-row"><p className="hv-label">{t("Drawdown rate")}</p><p style={{ fontSize: 13, fontWeight: 600 }}>3.75%</p></div>
+          <div className="hv-gauge">
+            {HERO_GAUGE.map((h, k) => <i key={k} className={k <= 5 ? "on" : undefined} style={{ height: `${Math.round(h * 100)}%` }} />)}
+          </div>
+          <p className="hv-sub">{t("Within the safe range")}</p>
+        </div>
+      </motion.div>
       </div>
     </section>
   );
