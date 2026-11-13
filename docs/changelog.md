@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-11-13 · Halyard(cantor8.io 整站)英文字体换成 Geist
+
+- 用户觉得英文字体不够高级。原站是商业字体 PP Neue Montreal,之前用 Work Sans 代替;现在 preview.html、App.tsx、prompt.md 的无衬线字体全部改成 Geist 400 / 500(Google Fonts),等宽 Fragment Mono 是原站字体,不改;README、design-map.json 的替代说明同步更新,封面重新生成
+- 验证:1440 / 390 下 Geist 已加载、无横向溢出、无 JS 报错。还没上传(分支提交 `491e76a`)
+
 ## 2026-11-13 · 删除 Cairnfield(angellist.com 整站)
 
 - 用户看过预览后要求删除:分支 `claude/upbeat-rubin-95dh1x` 上移除 `template-inbox/angellist.com-20261107/`(从没上传过,线上没有这个条目);`_scout/ledger.json` 该条 status 改为「已删除」并记 `deleted`(提交 `97af484`)
