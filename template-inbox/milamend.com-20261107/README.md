@@ -91,3 +91,8 @@ Unsplash 许可,直接外链 images.unsplash.com(2026-11-13 picsum.photos 打不
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(促销条 + 导航 + 三行标题 + 奶昔碗照片 + 人像气泡)
 - 临时文件清理:按协调方要求没有用 cleanup-temp.py,只 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、探针 JSON、预览截图、挑图拼图、临时脚本);输出目录里没有原站截图
 - 禁用词计数:0;域名命中:仅本文件来源行
+
+## 上传记录
+
+- 2026-11-13:换完早餐 / 花草茶照片、补齐全部图片后用户验收通过。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `33b44616b798`
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览和封面字节数与本地一致;线上共 92 个条目
