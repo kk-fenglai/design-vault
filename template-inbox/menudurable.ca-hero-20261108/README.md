@@ -56,3 +56,8 @@
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com(无原站域名)
 - 禁用词计数:0;域名命中:仅本文件
 - 临时文件:按要求只删除 scratchpad 下 本站的 `site-capture/<域名>/` 目录(未用 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-13:用户看过预览后同意发布,模板文件没有改动(全部 CSS 绘制,不依赖外部图片,只用 Google Fonts)。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `b36cfd38066b`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览和封面的 SHA-256 与本地一致;线上共 100 个条目
