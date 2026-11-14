@@ -8,5 +8,5 @@
   "description": "Membership site for a city cycling club, laid out like a printed poster in three greens: a white-and-black uppercase headline crossed by a full-width tilted white strip button, a manifesto with cut-paper stickers that fade in, a promise block with a polygon heart, a perks list in a staircase indent, an application form of skewed white paper bands, a black plus-sign FAQ and a sticker footer.",
   "descriptionZh": "城市骑行俱乐部的会员官网，用三档绿色铺成一张印刷海报：黑白两段的大写主标题被一条横穿整屏的倾斜白条按钮压住；宣言区配淡入的剪纸贴纸，承诺区放一颗多边形白色爱心，会员福利按阶梯缩进排列；申请表是一条条歪斜的白纸输入框，FAQ 用黑色粗加号展开，页脚是贴纸拼贴。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

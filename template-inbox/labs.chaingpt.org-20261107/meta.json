@@ -1,26 +1,28 @@
 {
-  "title": "Nodewell Labs · Pixel-Grid Web3 Accelerator Site",
-  "titleZh": "Nodewell Labs · 像素网格 Web3 加速器官网",
+  "title": "Nodewell Labs · Serif Hairline-Grid Web3 Accelerator Site",
+  "titleZh": "Nodewell Labs · 衬线细线网格 Web3 加速器官网",
   "scope": "site",
   "category": "Web3",
   "tags": [
     "Light grey hairline grid",
-    "Pixel display type",
+    "Serif display type",
     "Orange notched buttons",
     "Card sliders",
     "Monospace body",
+    "Black-and-white photos",
     "Bilingual EN/ZH"
   ],
   "tagsZh": [
     "浅灰细线网格",
-    "像素展示字",
+    "衬线展示字",
     "橙色切角按钮",
     "卡片滑动",
     "等宽正文",
+    "黑白照片",
     "中英双语"
   ],
-  "description": "Web3 accelerator site on a pale-grey hairline grid: a 198px pixel-type marquee headline over a floating geometric device, a partner ticker, a sector checklist with a sticky glass tube, an eleven-step program slider, portfolio cards with funding stats, press cards, founder quotes, crew cards with bios, an orange-plus FAQ, journal posts and a subscribe footer.",
-  "descriptionZh": "铺在浅灰细线网格上的 Web3 加速器官网：198px 像素字走马灯大标题叠着漂浮的几何装置，合作伙伴滚动条，赛道勾选清单配吸顶玻璃管，十一步孵化流程滑动卡片，带融资数据的投资组合卡片，媒体报道、创始人评价、可展开简介的团队卡片，橙色加号常见问题，博客文章和订阅页脚。",
+  "description": "Web3 accelerator site on a pale-grey hairline grid: a 198px serif marquee headline over a circuit-board video, a partner ticker, a sector checklist with a sticky data-centre video, an eleven-step program slider, portfolio cards with funding stats, press cards, founder quotes, crew cards with bios, an orange-plus FAQ, journal posts and a subscribe footer, all photos and footage in black and white.",
+  "descriptionZh": "铺在浅灰细线网格上的 Web3 加速器官网：198px 衬线走马灯大标题下接电路板特写视频，合作伙伴滚动条，赛道勾选清单配吸顶机房视频，十一步孵化流程滑动卡片，带融资数据的投资组合卡片，媒体报道、创始人评价、可展开简介的团队卡片，橙色加号常见问题，博客文章和订阅页脚，照片和视频统一黑白。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

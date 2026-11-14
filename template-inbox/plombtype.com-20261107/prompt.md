@@ -62,18 +62,22 @@ html[lang="zh-CN"] .zh-loose { line-height: 1.3; }
 /* loops */
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
-@keyframes squish { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.72); } }
-.spring-l, .spring-r { transform-box: view-box; animation: squish 1.5s ease-in-out infinite; }
-.spring-l { transform-origin: 470px 160px; }
-.spring-r { transform-origin: 830px 160px; animation-delay: .75s; }
+.toy-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 32px; }
+.band-photo { display: block; width: 100%; max-width: 1200px; margin: 0 auto; height: auto; aspect-ratio: 15 / 4; object-fit: cover; border-radius: 24px; }
+.band-photo--wide { max-width: 1300px; aspect-ratio: 65 / 16; }
+.jack-photo { display: block; width: 70%; margin-left: auto; height: auto; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 24px; }
+.ad-photo { display: block; width: 75%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.cta-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 9999px; }
+.use-photo { display: block; height: 240px; object-fit: cover; border-radius: 16px; flex-shrink: 0; }
+.logo-photo { display: block; width: 28px; height: 28px; object-fit: cover; border-radius: 9999px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 ```
 
 3. Main App Structure (`App.tsx`):
-- The page has no external images or videos. Every picture is an inline SVG made of flat geometric shapes, given verbatim below. Colors only from the palette.
+- Every picture slot is a real Unsplash photo (vintage tin and wooden toys, a baby mobile, a rainbow spring, a jumping child, a spinning top, printed matter and kites), given as exact `<img>` tags below with `alt=""` because they are decorative; the photo classes are in the CSS above. The two inline glyph icons in the Somersault block stay SVG. Text colours only from the palette.
 - Render, in this order: the fixed `<header>` (section 5), the menu drawer (section 6), the fixed sticker button (section 7), a `<main id="top">` holding sections 8–22, then the `<footer>` (section 23).
 - Every block inside `<main>` and the footer carries `data-tone="light"` (yellow nav over blue / red) or `data-tone="dark"` (navy nav over white / yellow / green). Listed per block below.
-- There is no entrance animation and no scroll-reveal animation anywhere. The only motion: the nav colour transition, nav link hover scale, the sticker hover, the BOING springs, and two marquees.
+- There is no entrance animation and no scroll-reveal animation anywhere. The only motion: the nav colour transition, nav link hover scale, the sticker hover and two marquees.
 
 4. Content Wrapper:
 Blocks are full-bleed (no centered page container). Only the weights list uses `mx-auto w-[calc(100%-2rem)] max-w-[1728px]`. Block order: Hero group, 1957, Captain Bubblegum tester, newspaper tester, BOING, green sample list, №3 block, ad tester 1, ad tester 2, Somersault block, In use, marquee bar, glyph map, info, Get the font, footer.
@@ -85,8 +89,8 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 - Left (`flex items-center gap-4`):
   - Menu button: `grid size-[30px] place-items-center rounded-[4px] border border-current text-base font-normal`, `aria-label="Open menu"`, lucide `Menu` size 18. Opens the drawer and sets `aria-expanded="true"`.
   - `<h1 class="hidden text-base font-[350] tracking-[0.02em] md:block">` containing `<a href="#top" class="nav-link inline-block">Pogo</a>`.
-- Center: `<a href="#top" aria-label="Tinplate Type home" class="nav-link absolute left-1/2 flex -translate-x-1/2 items-center gap-2">` with this exact logo SVG:
-  `<svg viewBox="0 0 32 32" class="size-7" aria-hidden="true"><circle cx="9" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="23" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="14" y="10" width="4" height="18" rx="2" fill="currentColor"/><rect x="10" y="22" width="12" height="4" rx="2" fill="currentColor"/></svg>`
+- Center: `<a href="#top" aria-label="Tinplate Type home" class="nav-link absolute left-1/2 flex -translate-x-1/2 items-center gap-2">` with this exact logo image (a round crop of a wooden clown toy):
+  `<img src="https://images.unsplash.com/photo-1622403718261-bd0e7dd01216?w=112&amp;h=112&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="" class="logo-photo">`
   followed by `<span class="hidden font-display text-[22px] font-extrabold lowercase italic tracking-[-0.02em] sm:inline">tinplate type</span>`.
 - Right (`flex items-center gap-2`): the language group `<div role="group" aria-label="Language" class="flex gap-1">` with `<button data-lang="en" class="lang-btn">EN</button>` and `<button data-lang="zh" class="lang-btn">中文</button>` (visible at every width), then a basket link `<a href="#get" aria-label="Basket" class="grid size-[30px] place-items-center rounded-full border border-current text-[13px]">0</a>`.
 
@@ -99,9 +103,9 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 
 8. Hero group (`data-tone="light"`):
 - Container: `relative overflow-hidden bg-pool pb-[74px]`. Three children:
-- Decoration layer: `absolute inset-0` (`aria-hidden`), holding `<div class="absolute left-1/2 top-[150px] w-[78vw] -translate-x-1/2 md:top-[110px] md:w-[46vw] md:max-w-[640px]">` with this exact wind-up pogo toy SVG (static):
+- Decoration layer: `absolute inset-0` (`aria-hidden`), holding `<div class="absolute left-1/2 top-[150px] w-[78vw] -translate-x-1/2 md:top-[110px] md:w-[46vw] md:max-w-[640px]">` with this exact photo of a red tin robot on black (static):
   ```html
-  <svg viewBox="0 0 600 800" fill="none" aria-hidden="true" class="h-auto w-full"><rect x="284" y="430" width="32" height="300" rx="16" fill="#01283f"/><polyline points="300,600 338,622 262,643 338,665 262,687 338,708 300,730" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="420" width="50" height="150" rx="25" fill="#19b846"/><rect x="318" y="420" width="50" height="150" rx="25" fill="#19b846"/><rect x="200" y="560" width="200" height="26" rx="13" fill="#01283f"/><rect x="130" y="270" width="90" height="40" rx="20" fill="#ff1f3d" transform="rotate(-30 175 290)"/><rect x="380" y="270" width="90" height="40" rx="20" fill="#ff1f3d" transform="rotate(30 425 290)"/><circle cx="128" cy="250" r="30" fill="#ffffff"/><circle cx="472" cy="250" r="30" fill="#ffffff"/><rect x="200" y="250" width="200" height="210" rx="70" fill="#ff1f3d"/><circle cx="300" cy="360" r="26" fill="#ffffff"/><rect x="400" y="335" width="56" height="16" fill="#01283f"/><circle cx="476" cy="318" r="24" stroke="#01283f" stroke-width="14"/><circle cx="476" cy="368" r="24" stroke="#01283f" stroke-width="14"/><circle cx="300" cy="170" r="90" fill="#ffffff"/><circle cx="268" cy="165" r="11" fill="#01283f"/><circle cx="332" cy="165" r="11" fill="#01283f"/><path d="M270 205q30 24 60 0" stroke="#01283f" stroke-width="9" stroke-linecap="round"/><circle cx="240" cy="198" r="13" fill="#ff1f3d" fill-opacity=".55"/><circle cx="360" cy="198" r="13" fill="#ff1f3d" fill-opacity=".55"/><polygon points="300,40 248,108 352,108" fill="#19b846"/><circle cx="300" cy="38" r="14" fill="#ff1f3d"/></svg>
+  <img src="https://images.unsplash.com/photo-1681767097415-9210f6910a2d?w=900&amp;h=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="toy-photo">
   ```
 - Hero: `relative mt-8 flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden`, containing `<h2 class="font-display text-[15vw] font-bold uppercase leading-none text-lemon md:text-[14.17vw] min-[1440px]:text-[204px]">Pogo</h2>` (204px at 1440px wide), drawn over the toy.
 - Weights list: `relative mx-auto grid w-[calc(100%-2rem)] max-w-[1728px] grid-cols-12 gap-x-4 pt-12 font-display text-[22px] leading-[1.25] text-lemon md:gap-x-8 md:text-[44px]` with two `<ul>`s:
@@ -127,24 +131,24 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 - Toolbar below in `<div class="mt-10 text-center">`, justify `justify-center`.
 
 12. Newspaper tester (`<section data-tone="dark" class="flex flex-col bg-white px-4 pb-6 pt-8 md:min-h-[1178px] md:px-6">`):
-- First this exact hanging-mobile SVG (static):
+- First this exact photo of a felt sheep mobile (static):
   ```html
-  <svg viewBox="0 0 1200 320" fill="none" aria-hidden="true" class="mx-auto h-auto w-full max-w-[1200px]"><path d="M120 70Q600 10 1080 70" stroke="#01283f" stroke-width="6" stroke-linecap="round"/><line x1="200" y1="52" x2="200" y2="160" stroke="#01283f" stroke-width="3"/><polygon points="200.0,148.0 216.5,187.3 259.0,190.8 226.6,218.7 236.4,260.2 200.0,238.0 163.6,260.2 173.4,218.7 141.0,190.8 183.5,187.3" fill="#ff1f3d" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="360" y1="25" x2="360" y2="90" stroke="#01283f" stroke-width="3"/><circle cx="360" cy="140" r="50" fill="#fffb73" stroke="#01283f" stroke-width="4"/><line x1="520" y1="12" x2="520" y2="200" stroke="#01283f" stroke-width="3"/><polygon points="520,200 580,300 460,300" fill="#6bbcff" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="690" y1="12" x2="690" y2="110" stroke="#01283f" stroke-width="3"/><polygon points="690.0,98.0 706.5,137.3 749.0,140.8 716.6,168.7 726.4,210.2 690.0,188.0 653.6,210.2 663.4,168.7 631.0,140.8 673.5,137.3" fill="#fffb73" stroke="#01283f" stroke-width="4" stroke-linejoin="round"/><line x1="860" y1="28" x2="860" y2="180" stroke="#01283f" stroke-width="3"/><circle cx="860" cy="230" r="50" fill="#19b846" stroke="#01283f" stroke-width="4"/><line x1="1010" y1="54" x2="1010" y2="100" stroke="#01283f" stroke-width="3"/><rect x="970" y="110" width="80" height="80" fill="#ff1f3d" stroke="#01283f" stroke-width="4" transform="rotate(45 1010 150)"/></svg>
+  <img src="https://images.unsplash.com/photo-1543346242-2b8e41fb91ca?w=2400&amp;h=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="band-photo">
   ```
 - Sample classes `sample mt-6 max-h-[9.6em] overflow-hidden font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]`, defaults weight `400`, align left, text: "DAYTON, OHIO. — “I bounce a little higher every morning. By next summer I will clear the garden fence.” So said Lou Pemberton, nine years old and the newest hope of the neighbourhood pogo league. He practises behind the bakery on Elm Street, where the pavement is smooth and the baker keeps score on a chalkboard."
 - Toolbar in `<div class="mt-auto pt-8 text-center">`, justify `justify-center`.
 
 13. BOING block (`<section data-tone="dark" class="overflow-hidden bg-lemon px-4 pb-12 pt-10 md:min-h-[720px]">`):
 - `<div class="whitespace-nowrap text-center font-display text-[18.5vw] font-black leading-[0.9] text-cherry">BOING!!!</div>`
-- `<div class="mt-10">` with this exact SVG; the two `<g>` springs squash with `.spring-l` / `.spring-r` (`squish` 1.5s ease-in-out infinite, right one delayed 0.75s):
+- `<div class="mt-10">` with this exact photo of a rainbow spring (static):
   ```html
-  <svg viewBox="0 0 1300 320" fill="none" aria-hidden="true" class="mx-auto h-auto w-full max-w-[1300px]"><g class="spring-l"><polyline points="150,160 190,230 230,90 270,230 310,90 350,230 390,90 430,230 470,160" stroke="#6bbcff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="160" r="34" fill="#6bbcff"/></g><g class="spring-r"><polyline points="830,160 870,230 910,90 950,230 990,90 1030,230 1070,90 1110,230 1150,160" stroke="#6bbcff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1170" cy="160" r="34" fill="#6bbcff"/></g><path d="M20 120h60M10 160h70M20 200h60M1220 120h60M1220 160h70M1220 200h60" stroke="#19b846" stroke-width="12" stroke-linecap="round"/><polygon points="650.0,5.0 671.2,80.8 727.5,25.8 708.0,102.0 784.2,82.5 729.2,138.8 805.0,160.0 729.2,181.2 784.2,237.5 708.0,218.0 727.5,294.2 671.2,239.2 650.0,315.0 628.8,239.2 572.5,294.2 592.0,218.0 515.8,237.5 570.8,181.2 495.0,160.0 570.8,138.8 515.8,82.5 592.0,102.0 572.5,25.8 628.8,80.8" fill="#ff1f3d"/><circle cx="650" cy="160" r="52" fill="#ffffff"/></svg>
+  <img src="https://images.unsplash.com/photo-1594352482403-21fa735068ce?w=2600&amp;h=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="band-photo band-photo--wide">
   ```
 
 14. Green sample list (`<div data-tone="dark" class="relative bg-white pt-8">`), two children:
-- Track: `pointer-events-none absolute inset-0 z-10` (`aria-hidden`) holding `<div class="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]">` with this exact jack-in-the-box SVG (static, it stays in view while the list scrolls under it):
+- Track: `pointer-events-none absolute inset-0 z-10` (`aria-hidden`) holding `<div class="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]">` with this exact photo of a wooden clown toy (static, it stays in view while the list scrolls under it):
   ```html
-  <svg viewBox="0 0 400 560" fill="none" aria-hidden="true" class="h-auto w-full"><polyline points="200,220 246,241 154,263 246,284 154,306 246,327 154,349 200,370" stroke="#ff1f3d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><rect x="80" y="360" width="240" height="170" rx="18" fill="#01283f"/><polygon points="200.0,391.0 214.1,425.6 251.4,428.3 222.8,452.4 231.7,488.7 200.0,469.0 168.3,488.7 177.2,452.4 148.6,428.3 185.9,425.6" fill="#fffb73"/><rect x="60" y="330" width="150" height="26" rx="13" fill="#19b846" transform="rotate(-24 60 350)"/><circle cx="200" cy="140" r="72" fill="#ff1f3d"/><circle cx="176" cy="132" r="10" fill="#ffffff"/><circle cx="224" cy="132" r="10" fill="#ffffff"/><path d="M178 170q22 16 44 0" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/><polygon points="200,18 160,80 240,80" fill="#19b846"/><circle cx="200" cy="16" r="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/></svg>
+  <img src="https://images.unsplash.com/photo-1585826728922-fe44c53a2f59?w=800&amp;h=1120&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="jack-photo">
   ```
 - List: `relative overflow-hidden px-4 pb-8 md:px-6`, fourteen `<div class="row">` lines (color, size and spacing from `.row`), each with inline weight / style:
   1. "Lighthouse Keeper" — `font-weight: 300`
@@ -171,15 +175,15 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 
 16. Ad tester 1 (`<section data-tone="dark" class="grid grid-cols-1 gap-4 bg-white p-4 md:min-h-[680px] md:grid-cols-12 md:gap-8">`):
 - Left `flex flex-col md:col-span-7`: toolbar first (justify `justify-start`), then sample `sample mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]`, defaults weight `600i`, align left, text: "Jump Higher… In Just 7 Days! Send For Our 2 Free Spring Secrets Today — Only $1 For The Booklet, $5 For The Full Kit"
-- Right `flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:col-span-5` with this exact pogo-stick SVG:
+- Right `flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:col-span-5` with this exact photo of a jumping child:
   ```html
-  <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" class="h-auto w-3/4"><path d="M70 330q-30-140 40-250M330 330q30-140-40-250" stroke="#6bbcff" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18"/><rect x="190" y="60" width="20" height="280" rx="10" fill="#01283f"/><rect x="120" y="58" width="160" height="28" rx="14" fill="#ff1f3d"/><rect x="110" y="56" width="34" height="32" rx="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/><rect x="256" y="56" width="34" height="32" rx="12" fill="#fffb73" stroke="#01283f" stroke-width="4"/><rect x="130" y="244" width="140" height="24" rx="12" fill="#19b846"/><polyline points="200,272 226,283 174,293 226,304 174,315 226,325 200,336" stroke="#ff1f3d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="352" r="16" fill="#01283f"/></svg>
+  <img src="https://images.unsplash.com/photo-1611596534346-94839c5622ab?w=800&amp;h=800&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="" class="ad-photo">
   ```
 
 17. Ad tester 2 (same section classes as 16):
-- First child `order-2 flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:order-1 md:col-span-5` with this exact spinning-top SVG:
+- First child `order-2 flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:order-1 md:col-span-5` with this exact photo of a striped wooden spinning top:
   ```html
-  <svg viewBox="0 0 400 400" fill="none" aria-hidden="true" class="h-auto w-3/4"><ellipse cx="200" cy="350" rx="130" ry="16" stroke="#6bbcff" stroke-width="7" stroke-dasharray="10 14"/><rect x="189" y="96" width="22" height="90" rx="11" fill="#01283f"/><polygon points="90,190 310,190 200,340" fill="#fffb73" stroke="#01283f" stroke-width="5" stroke-linejoin="round"/><polygon points="126,240 274,240 254,268 146,268" fill="#ff1f3d"/><polygon points="165,300 235,300 218,324 182,324" fill="#19b846"/><ellipse cx="200" cy="190" rx="112" ry="30" fill="#ff1f3d" stroke="#01283f" stroke-width="5"/><path d="M40 150q-22 40 0 80M360 150q22 40 0 80" stroke="#19b846" stroke-width="9" stroke-linecap="round"/></svg>
+  <img src="https://images.unsplash.com/photo-1518440067858-55678e303a04?w=800&amp;h=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="ad-photo">
   ```
 - Second child `order-1 flex flex-col md:order-2 md:col-span-7`: toolbar (justify `justify-start`) then the sample (same classes as 16), defaults weight `500`, align left, text: "Learn Amazing—Even Daring Pogo Tricks In Minutes — Bounce Like A Champion Without Leaving Your Yard"
 
@@ -190,22 +194,22 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 
 19. In use (`<section data-tone="dark" class="bg-[#f3f3f3] px-4 pb-6 pt-4">`):
 - `<h3 class="mb-3 inline-block rounded-[4px] bg-black px-2 py-0.5 text-[12px] font-normal uppercase text-white">Pogo in use</h3>`
-- `<div class="overflow-hidden">` → `<div class="marquee flex w-max gap-4 pr-4">` holding four `<figure class="shrink-0">` (poster SVG + `<figcaption class="mt-1.5 text-[11px] text-black">`), then an `aria-hidden` `<div class="flex gap-4">` repeating the same four figures (the track scrolls left 50% in 40s, linear, infinite):
+- `<div class="overflow-hidden">` → `<div class="marquee flex w-max gap-4 pr-4">` holding four `<figure class="shrink-0">` (photo + `<figcaption class="mt-1.5 text-[11px] text-black">`), then an `aria-hidden` `<div class="flex gap-4">` repeating the same four figures (the track scrolls left 50% in 40s, linear, infinite):
   - Poster 1 (`270×240`), caption "Spring Fête poster. Atelier Mirabel":
     ```html
-    <svg viewBox="0 0 270 240" class="h-[240px] w-[270px] shrink-0" aria-hidden="true"><rect width="270" height="240" rx="16" fill="#01283f"/><circle cx="30" cy="30" r="14" fill="#6bbcff"/><circle cx="72" cy="30" r="14" fill="#6bbcff"/><circle cx="114" cy="30" r="14" fill="#6bbcff"/><circle cx="156" cy="30" r="14" fill="#6bbcff"/><circle cx="198" cy="30" r="14" fill="#6bbcff"/><circle cx="240" cy="30" r="14" fill="#6bbcff"/><circle cx="30" cy="72" r="14" fill="#6bbcff"/><circle cx="72" cy="72" r="14" fill="#6bbcff"/><circle cx="114" cy="72" r="14" fill="#6bbcff"/><circle cx="156" cy="72" r="14" fill="#6bbcff"/><circle cx="198" cy="72" r="14" fill="#6bbcff"/><circle cx="240" cy="72" r="14" fill="#6bbcff"/><circle cx="30" cy="114" r="14" fill="#6bbcff"/><circle cx="72" cy="114" r="14" fill="#6bbcff"/><circle cx="114" cy="114" r="14" fill="#6bbcff"/><circle cx="156" cy="114" r="14" fill="#6bbcff"/><circle cx="198" cy="114" r="14" fill="#6bbcff"/><circle cx="240" cy="114" r="14" fill="#6bbcff"/><circle cx="30" cy="156" r="14" fill="#6bbcff"/><circle cx="72" cy="156" r="14" fill="#6bbcff"/><circle cx="114" cy="156" r="14" fill="#6bbcff"/><circle cx="156" cy="156" r="14" fill="#6bbcff"/><circle cx="198" cy="156" r="14" fill="#6bbcff"/><circle cx="240" cy="156" r="14" fill="#6bbcff"/><circle cx="30" cy="198" r="14" fill="#6bbcff"/><circle cx="72" cy="198" r="14" fill="#6bbcff"/><circle cx="114" cy="198" r="14" fill="#6bbcff"/><circle cx="156" cy="198" r="14" fill="#6bbcff"/><circle cx="198" cy="198" r="14" fill="#6bbcff"/><circle cx="240" cy="198" r="14" fill="#6bbcff"/><text x="60" y="214" font-family="Rubik, sans-serif" font-weight="900" font-size="230" fill="#fffb73">P</text></svg>
+    <img src="https://images.unsplash.com/photo-1510511336377-1a9caa095849?w=540&amp;h=480&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="use-photo" style="width:270px">
     ```
   - Poster 2 (`400×240`), caption "Jelly Bar menu. Otto Varga":
     ```html
-    <svg viewBox="0 0 400 240" class="h-[240px] w-[400px] shrink-0" aria-hidden="true"><rect width="400" height="240" rx="16" fill="#fffb73"/><circle cx="120" cy="120" r="88" fill="#ff1f3d"/><circle cx="210" cy="120" r="88" fill="#6bbcff" fill-opacity=".9"/><circle cx="300" cy="120" r="88" fill="#19b846" fill-opacity=".85"/><polygon points="210.0,80.0 220.6,105.4 248.0,107.6 227.1,125.6 233.5,152.4 210.0,138.0 186.5,152.4 192.9,125.6 172.0,107.6 199.4,105.4" fill="#ffffff"/></svg>
+    <img src="https://images.unsplash.com/photo-1618842676088-c4d48a6a7c9d?w=800&amp;h=480&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="use-photo" style="width:400px">
     ```
   - Poster 3 (`280×240`), caption "Bounce Club zine. Studio Pell":
     ```html
-    <svg viewBox="0 0 280 240" class="h-[240px] w-[280px] shrink-0" aria-hidden="true"><rect width="280" height="240" rx="16" fill="#19b846"/><circle cx="208" cy="66" r="38" fill="#ff1f3d"/><polyline points="20,160 50,194 80,126 110,194 140,126 170,194 200,126 230,194 260,160" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <img src="https://images.unsplash.com/photo-1694022861804-840f61d1c452?w=560&amp;h=480&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="use-photo" style="width:280px">
     ```
   - Poster 4 (`390×240`), caption "Kite Week signage. Nanna Holm":
     ```html
-    <svg viewBox="0 0 390 240" class="h-[240px] w-[390px] shrink-0" aria-hidden="true"><rect width="390" height="240" rx="16" fill="#ff1f3d"/><rect y="150" width="390" height="34" fill="#fffb73"/><polygon points="20,140 90,20 160,140" fill="#6bbcff"/><polygon points="120,140 190,40 260,140" fill="#01283f"/><text x="250" y="170" font-family="Rubik, sans-serif" font-style="italic" font-weight="800" font-size="200" fill="#ffffff">g</text></svg>
+    <img src="https://images.unsplash.com/photo-1641792113723-667c35b6766b?w=780&amp;h=480&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="use-photo" style="width:390px">
     ```
 
 20. Marquee bar (`<div data-tone="dark" class="overflow-hidden bg-clover py-3">`):
@@ -231,9 +235,9 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
   - Left: `grid grid-cols-2 gap-x-8 gap-y-4` of label (`text-[11px] uppercase tracking-[0.04em]`) / value (`text-[14px]`) pairs: "Design" "Ines Calloway"; "Release" "March 2026"; "Engineering" "Tomas Rehn"; "Last updated" "—"; "Graphic design" "Ines Calloway, Juno Abara"; an empty cell; "Formats" "Statics (OTF, TTF, WOFF2), Variable (TTF)". Below: `mt-16 flex items-center justify-between border-y border-black py-2 text-[11px] uppercase tracking-[0.04em]` with "Language support" and "214 Latin languages".
   - Right: "About" (`text-[11px] uppercase tracking-[0.04em]`), then `<p class="mt-1 text-[18px] font-[350] leading-[1.35]">Pogo is a rounded display sans with soft corners and springy, top-heavy proportions. Its name comes from the jumping stick, and the letters keep a little of that bounce: wide bowls, short descenders and terminals that look squeezed between two fingers. Seven weights from Light to Black, each with a true italic, cover everything from tiny labels to shouty posters.</p>` and `<p class="mt-5 text-[18px] font-[350] leading-[1.35]">Pogo began in 2019 as a lettering set for a children’s theatre and was redrawn from scratch for this release. The new version adds extended Latin, fractions, a full set of currency signs and a variable font, so one file can travel from a menu board to a festival poster.</p>`.
 - Get the font (`<section id="get" data-tone="light" class="bg-pool px-4 py-24 text-center text-white">`):
-  - `<div class="relative mx-auto w-[min(70vw,360px)]">` with this exact SVG, and over it `<div class="absolute inset-x-0 top-[52%] flex justify-center"><a href="#get" class="sticker sticker-xl">GET THE FONT!</a></div>`:
+  - `<div class="relative mx-auto w-[min(70vw,360px)]">` with this exact round photo of a blue tin robot, and over it `<div class="absolute inset-x-0 top-[52%] flex justify-center"><a href="#get" class="sticker sticker-xl">GET THE FONT!</a></div>`:
     ```html
-    <svg viewBox="0 0 360 360" fill="none" aria-hidden="true" class="h-auto w-full"><circle cx="180" cy="190" r="128" fill="#ff1f3d"/><polygon points="286.0,18.0 301.3,53.0 339.3,56.7 310.7,82.0 318.9,119.3 286.0,100.0 253.1,119.3 261.3,82.0 232.7,56.7 270.7,53.0" fill="#19b846"/><circle cx="140" cy="170" r="12" fill="#ffffff"/><circle cx="220" cy="170" r="12" fill="#ffffff"/><path d="M140 225q40 30 80 0" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/><rect x="40" y="250" width="60" height="16" rx="8" fill="#01283f" transform="rotate(-20 70 258)"/></svg>
+    <img src="https://images.unsplash.com/photo-1546776230-bb86256870ce?w=720&amp;h=720&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="cta-photo">
     ```
   - `<div class="mt-14 space-y-4 text-[14px]">`: "Or try it first in the testers above."; "Pogo is released under the SIL Open Font License, Version 1.1." + `<br>` + "Use it freely in print, on screen and in apps — personal or commercial."; a link `underline underline-offset-2` "Download the sources and the full specimen PDF."
 
@@ -373,11 +377,11 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
 25. Responsive Notes:
 - Breakpoint `md` (768px). Below it: the `<h1>` font name hides (menu button, logo icon, language switch and basket stay); the wordmark text next to the logo shows from `sm`; the weights list stacks (roman list, then italic list, left-aligned); testers 16/17 stack to one column with the image panel under the text; the glyph cells are 6 per row and 56px high; footer link columns go two-up.
 - Hero word: `15vw` on phones, `14.17vw` from `md`, capped at 204px from 1440px.
-- Respect `prefers-reduced-motion` (CSS in section 2 stops the springs, marquees and transitions).
+- Respect `prefers-reduced-motion` (CSS in section 2 stops the marquees and transitions).
 
 26. Design Constraints (do not deviate):
 - Use only these colors: #6bbcff, #fffb73, #19b846, #ff1f3d, #01283f, #ffffff, #000000, #f7f0f0, #f3f3f3, rgba(25,184,70,.12) and the stated opacities. Each block is one flat color; never mix two block colors in one background.
-- No photos, no raster images, no gradients except the sticker sheen; illustrations are flat geometric SVG shapes only (circles, rectangles, stars, zig-zags).
-- No entrance or scroll-reveal animations; the giant words and testers are static. The only loops are the BOING springs and the two marquees.
+- Photos only in the slots given, in rounded frames (the CTA photo is a circle); no gradients except the sticker sheen; no extra illustrations.
+- No entrance or scroll-reveal animations; the giant words and testers are static. The only loops are the two marquees.
 - The only shadows are on the sticker buttons; blocks, cards and panels have none.
 - Display text is always Rubik in the weight / italic stated; interface text is always Inter at 11–18px. Do not add body copy paragraphs, badges or sections that are not listed above.

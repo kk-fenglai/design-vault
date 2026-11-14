@@ -69,3 +69,8 @@
 - App.tsx:用 react 类型 + motion / lucide 的类型 shim 跑 `tsc --strict --noEmit`,0 错误
 - 封面:make-cover.mjs 截首屏 1440×900 → 1200×750 webp(顶栏 + 大标题 + 点阵球),首屏只有文字和点阵,没有照片
 - 临时文件:按任务要求只删除 scratchpad 下 `site-capture/temporal.xyz/` 整个目录(原站截图、探针 JSON、预览截图),未使用 cleanup-temp.py
+
+## 上传记录
+
+- 2026-11-14:用户看过预览后要求发布。发布前做了品味检查:页面没有外链图片(点阵球体和波浪是原站本身的抽象图形),无空色块,字体 Inter / JetBrains Mono 不在禁用名单。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `4b8d25784a13`;上传前按品牌名查重,线上没有 Epochline
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览 43232 字节、封面 68344 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 7 个中文标签都在;线上共 113 个条目

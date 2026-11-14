@@ -91,3 +91,8 @@
 - 新增 `.bc-art` 的 flex 排版和 `.bc-art img` 两条 CSS(App.tsx 顶部和 prompt.md 第 2 节),没有新增 Tailwind 类,preview.html 不用重新编译
 - 标题、标签、简介里的「剪纸插画」改成「拱形照片」(中英文都改);上文「检查清单」「验收记录」里提到插画 / SVG 的地方是换图之前的记录
 - compare.js 没重跑(原站探针数据已删);块高和各间距没变
+
+## 上传记录
+
+- 2026-11-14:用户审核预览后要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `6847bc2828c0`;线上已有的同名 Bramblecup 是另一块 FAQ 模板(dcdae74633ae),不算重复
+- 验证(不登录):中英详情页、预览、封面都是 200,线上预览 17184 字节、封面 27442 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 7 个中文标签都在;线上共 117 个条目

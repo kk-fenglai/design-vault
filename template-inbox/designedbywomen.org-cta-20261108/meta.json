@@ -8,5 +8,5 @@
   "description": "Split call-to-action banner: a near-black left half with a small uppercase eyebrow, a 90px serif name drifting as a marquee with orange dots, a square artwork and an outlined pill, beside a full-height grayscale portrait with scroll parallax; stacks to one column on mobile, with an EN / 中文 switch.",
   "descriptionZh": "左右分屏的 CTA 横幅：左半近黑底，小号大写眉题、以橙色圆点分隔并持续横向漂移的 90px 衬线姓名、一张方形作品图和白色描边胶囊按钮；右半是带滚动视差的满高黑白人像。手机端上下堆叠，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

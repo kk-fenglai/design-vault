@@ -341,8 +341,80 @@
   ],
   "assets": [
     {
-      "slot": "all illustrations",
-      "source": "inline SVG, drawn from circles/rects/stars/zig-zags"
+      "slot": "首屏(黑底红色铁皮机器人)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1681767097415-9210f6910a2d?w=900&h=1200&q=80&auto=format&fit=crop",
+      "credit": "Townsend Walton — https://unsplash.com/photos/Yu6BO9Mc7oQ"
+    },
+    {
+      "slot": "顶栏 logo 图标(木头小丑头像,圆形裁切)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1622403718261-bd0e7dd01216?w=112&h=112&q=80&auto=format&fit=crop&crop=faces",
+      "credit": "Sandy Millar — https://unsplash.com/photos/NNtdOuq1hqc"
+    },
+    {
+      "slot": "挂饰横幅(毛毡小羊挂饰)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1543346242-2b8e41fb91ca?w=2400&h=640&q=80&auto=format&fit=crop",
+      "credit": "charlesdeluvio — https://unsplash.com/photos/2vfwTakDTIo"
+    },
+    {
+      "slot": "BOING 横幅(彩虹弹簧圈)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1594352482403-21fa735068ce?w=2600&h=640&q=80&auto=format&fit=crop",
+      "credit": "Adam Valstar — https://unsplash.com/photos/tvuFYFSyv2A"
+    },
+    {
+      "slot": "字样行旁的吸顶图(木头小丑玩具)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1585826728922-fe44c53a2f59?w=800&h=1120&q=80&auto=format&fit=crop",
+      "credit": "Kevin Grieve — https://unsplash.com/photos/8yrqPnsFjag"
+    },
+    {
+      "slot": "广告 1(跳起来的男孩)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1611596534346-94839c5622ab?w=800&h=800&q=80&auto=format&fit=crop&crop=faces",
+      "credit": "9picturebyng — https://unsplash.com/photos/1co5SXHpgLI"
+    },
+    {
+      "slot": "广告 2(彩色木陀螺)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1518440067858-55678e303a04?w=800&h=800&q=80&auto=format&fit=crop",
+      "credit": "Markus Spiske — https://unsplash.com/photos/hGb5WqRrWIg"
+    },
+    {
+      "slot": "GET THE FONT 圆图(蓝色铁皮机器人)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1546776230-bb86256870ce?w=720&h=720&q=80&auto=format&fit=crop",
+      "credit": "Emilipothèse — https://unsplash.com/photos/LEPhZkQbUrk"
+    },
+    {
+      "slot": "In use 1 · Spring Fête poster(色卡和放大镜)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1510511336377-1a9caa095849?w=540&h=480&q=80&auto=format&fit=crop",
+      "credit": "Markus Spiske — https://unsplash.com/photos/hqCEQTc5gZA"
+    },
+    {
+      "slot": "In use 2 · Jelly Bar menu(叠叠圈玩具)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1618842676088-c4d48a6a7c9d?w=800&h=480&q=80&auto=format&fit=crop",
+      "credit": "Tomáš Petz — https://unsplash.com/photos/O8eo2BC1SOI"
+    },
+    {
+      "slot": "In use 3 · Bounce Club zine(摄影小册子)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1694022861804-840f61d1c452?w=560&h=480&q=80&auto=format&fit=crop",
+      "credit": "Hans — https://unsplash.com/photos/j75EeK0k8UI"
+    },
+    {
+      "slot": "In use 4 · Kite Week signage(风筝)",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1641792113723-667c35b6766b?w=780&h=480&q=80&auto=format&fit=crop",
+      "credit": "VD Photography — https://unsplash.com/photos/mBVc54fVYSM"
+    },
+    {
+      "slot": "Somersault inline glyph icons",
+      "source": "inline SVG"
     }
   ],
   "responsive": {

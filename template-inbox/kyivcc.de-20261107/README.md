@@ -65,3 +65,8 @@
 - App.tsx:装 @types/react + motion 后 `tsc --strict --jsx react-jsx` 0 错误;ZH 字典与 prompt.md、preview.html 是同一份(另含 `(16+)`、`, ` 两个键,preview 里用 `data-zh` 实现)
 - 封面:make-cover.mjs(换成本机 chromium 路径的副本)截首屏 1440×900 @2x → 1200×750 webp,首屏是标题 + 白条按钮,无人物
 - 临时文件清理:按要求没有用 cleanup-temp.py,做完直接删除整个 site-capture/<域名> 目录(原站截图、预览截图、探针 JSON、临时脚本);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 2026-11-14:用户审核预览后要求发布(自绘剪纸 SVG 保留,没换照片)。Chrome 里已登录的线上后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `c08382160241`;上传前按品牌名查重,线上没有 Crankside
+- 验证(不登录):中英详情页、预览、封面都是 200,线上预览 46020 字节、封面 39988 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 6 个中文标签都在;线上共 118 个条目

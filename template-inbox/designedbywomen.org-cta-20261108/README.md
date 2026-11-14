@@ -61,3 +61,8 @@
 - 封面:截首屏 1440×900;本块 877px 高,封面上下各露一条白色页面底,可以接受
 - 禁用词计数:0;域名命中:仅本文件
 - 临时文件:原站截图和采集数据只放在会话 scratchpad 的 `site-capture/<域名>/`,两块都打完分后整目录删除(按任务要求用 `rm -rf`,未跑 cleanup-temp.py)
+
+## 上传记录
+
+- 2026-11-14:用户审核预览后要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `aba51fd08528`;上传前按品牌名查重,线上没有 Ardent Archive
+- 验证(不登录):中英详情页、预览、封面都是 200,线上预览 18415 字节、封面 55552 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 6 个中文标签都在;线上共 115 个条目

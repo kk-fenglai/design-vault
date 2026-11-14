@@ -319,51 +319,169 @@
   ],
   "assets": [
     {
-      "slot": "hero photo",
+      "slot": "hero",
       "kind": "image",
       "ratio": "0.73",
-      "url": "https://picsum.photos/id/366/800/1100",
-      "credit": "Rayi Christian Wicaksono — https://unsplash.com/photos/6PF6DaiWz48"
+      "url": "https://images.unsplash.com/photo-1635183783375-98e857771351?w=800&h=1100&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Lesia and Serhii Artymovych — https://unsplash.com/photos/gx3CR7UabgM"
     },
     {
-      "slot": "work: Low Battery",
+      "slot": "latest",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1693513190160-53065d2b982c?w=600&h=600&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Marjan Sadeghi — https://unsplash.com/photos/97s1DGbdb_M"
+    },
+    {
+      "slot": "lowbattery",
       "kind": "image",
       "ratio": "0.8",
-      "url": "https://picsum.photos/id/26/920/1150",
-      "credit": "Vadim Sherbakov — https://unsplash.com/photos/tCICLJ5ktBE"
+      "url": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=920&h=1150&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Lee Campbell — https://unsplash.com/photos/GI6L2pkiZgQ"
     },
     {
-      "slot": "work: Repair Shop",
+      "slot": "copper",
       "kind": "image",
       "ratio": "0.67",
-      "url": "https://picsum.photos/id/60/920/1373",
-      "credit": "Vadim Sherbakov — https://unsplash.com/photos/Hi9GSwWkCJk"
+      "url": "https://images.unsplash.com/photo-1509281373149-e957c6296406?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Ajeet Mestry — https://unsplash.com/photos/UBhpOIHnazM"
     },
     {
-      "slot": "book slide B",
+      "slot": "night",
       "kind": "image",
-      "ratio": "1",
-      "url": "https://picsum.photos/id/24/1200/1200",
-      "credit": "Alejandro Escamilla — https://unsplash.com/photos/cZhUxIQjILg"
+      "ratio": "0.84",
+      "url": "https://images.unsplash.com/photo-1688039763740-9036cb5d566e?w=920&h=1095&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Koen Sweers — https://unsplash.com/photos/O6B3_2ylHLo"
     },
     {
-      "slot": "Patreon latest card",
+      "slot": "repair",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://images.unsplash.com/photo-1676630444903-163fe485c5d1?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Bermix Studio — https://unsplash.com/photos/y9RGeKyVpM8"
+    },
+    {
+      "slot": "signal",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://images.unsplash.com/photo-1764151825324-4be510cd1e0f?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Oskar Kadaksoo — https://unsplash.com/photos/0JBIm-D_N80"
+    },
+    {
+      "slot": "solder",
+      "kind": "image",
+      "ratio": "0.84",
+      "url": "https://images.unsplash.com/photo-1581090465980-58ea88b43443?w=920&h=1095&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "ThisisEngineering — https://unsplash.com/photos/RfYU06eTL0s"
+    },
+    {
+      "slot": "bookA",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=1200&h=1200&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "emarts emarts — https://unsplash.com/photos/ZCTh4f4mv18"
+    },
+    {
+      "slot": "bookB",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1670830977838-d56c4af8e97e?w=1200&h=1200&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Myznik Egor — https://unsplash.com/photos/FS-BO7SAXg4"
+    },
+    {
+      "slot": "drawing",
+      "kind": "image",
+      "ratio": "0.68",
+      "url": "https://images.unsplash.com/photo-1593472807861-5bb884af28f6?w=900&h=1324&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Andrés Gómez — https://unsplash.com/photos/RP7cgKNW2-g"
+    },
+    {
+      "slot": "phone",
       "kind": "image",
       "ratio": "1.67",
-      "url": "https://picsum.photos/id/160/680/408",
-      "credit": "Thom — https://unsplash.com/photos/Zdcq3iKly6g"
+      "url": "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=680&h=408&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Daniel Schludi — https://unsplash.com/photos/mbGxz7pt0jM"
     },
     {
-      "slot": "radio visual",
+      "slot": "thumbNotes",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=96&h=96&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125",
+      "credit": "Mike Tinnion — https://unsplash.com/photos/3ym6i13Y9LU"
+    },
+    {
+      "slot": "thumbHello",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=96&h=96&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125",
+      "credit": "Sebastian Banasiewcz — https://unsplash.com/photos/oXXc-s5nNy8"
+    },
+    {
+      "slot": "radio",
       "kind": "image",
       "ratio": "1.78",
-      "url": "https://picsum.photos/id/1078/1600/900",
-      "credit": "Vladimir Kudinov — https://unsplash.com/photos/KBX9XHk266s"
+      "url": "https://images.unsplash.com/photo-1633294666093-ab54f43a947a?w=1600&h=900&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.8",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Andrea De Santis — https://unsplash.com/photos/i2BcaGXomv0"
     },
     {
-      "slot": "posters ×4, book stack, line drawing, products ×4, sticker collage, logo, badge",
+      "slot": "pBook",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Jan Kahánek — https://unsplash.com/photos/g3O5ZtRk2E4"
+    },
+    {
+      "slot": "pPrint",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Crew — https://unsplash.com/photos/9u2GMRE8MdE"
+    },
+    {
+      "slot": "pGold",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1558882224-dda166733046?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Vinicius \"amnx\" Amano — https://unsplash.com/photos/17NCG_wOkMY"
+    },
+    {
+      "slot": "pTee",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Luis Quintero — https://unsplash.com/photos/3qqiMT2LdR8"
+    },
+    {
+      "slot": "collage",
+      "kind": "image",
+      "ratio": "3.0",
+      "url": "https://images.unsplash.com/photo-1436918898788-ebce04d38e46?w=2840&h=946&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Bruno Martins — https://unsplash.com/photos/OhJmwB4XWLE"
+    },
+    {
+      "slot": "logo + sticker",
       "kind": "svg",
-      "source": "self-drawn inline SVG (geometry only, no text except brand)"
+      "credit": "self-drawn inline SVG"
     }
   ]
 }

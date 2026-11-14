@@ -1,8 +1,8 @@
 /* index.css
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&family=Roboto+Mono:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Roboto+Mono:wght@400;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap");
 @import "tailwindcss";
 @theme inline {
-  --font-pixel: "Silkscreen", "ZCOOL QingKe HuangYou", monospace;
+  --font-pixel: "Fraunces", "Noto Serif SC", Georgia, serif;
   --font-mono: "Roboto Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-page: #e4e4e4;
   --color-panel: #f6f6f6;
@@ -31,17 +31,16 @@
   .btn-orange:hover > .btn-bg { background: #0e0e0e; }
   .notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
   .notch-tl { clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
-  .bubble { border-radius: 51% 49% 48% 52% / 62% 44% 56% 38%; background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ececec 38%, #c9c9c9 72%, #b4b4b4 100%); animation: move 9s ease-in-out infinite; }
-  @keyframes move { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 33% { transform: translate(4px, -6px) rotate(6deg); } 66% { transform: translate(-3px, 4px) rotate(-4deg); } }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .marquee-50 { animation: marquee 50s linear infinite; }
   .marquee-40 { animation: marquee 40s linear infinite; }
-  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  .floaty { animation: floaty 6s ease-in-out infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spin-slow { animation: spin 18s linear infinite; transform-origin: 50% 50%; transform-box: fill-box; }
-  @keyframes pulse-core { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
-  .pulse-core { animation: pulse-core 2.4s ease-in-out infinite; }
+  .ph { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .ph-hero { height: auto; aspect-ratio: 400 / 520; }
+  @media (min-width: 768px) { .hero-media { top: 0 !important; bottom: 0; width: 400px !important; } .hero-media .ph-hero { height: 100%; aspect-ratio: auto; } }
+  .ph-tile { position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+  .ph-tube { width: 300px; height: 620px; margin: 40px auto 0; }
+  .ph-fill { position: absolute; top: 37px; left: 30px; width: calc(100% - 60px); height: calc(100% - 74px); }
+  .ph-post { height: auto; aspect-ratio: 446 / 250; }
   @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
   .blink { animation: blink 1.2s steps(1) infinite; }
   @keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 94% { opacity: .4; } 96% { opacity: 1; } }
@@ -55,7 +54,11 @@
   .lang-btn:hover { color: #ff7120; }
   .lang-btn[aria-pressed="true"]:hover { color: #f6f6f6; }
   html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  .font-pixel { font-weight: 600; font-optical-sizing: auto; }
+  h2.font-pixel { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  .font-pixel.tracking-\[-0\.06em\] { letter-spacing: -0.03em; }
   html[lang="zh-CN"] .font-pixel { line-height: 1.3; letter-spacing: 0 !important; }
+  html:not([lang="zh-CN"]) .hero-title { transform: translateY(-0.15em); }
   html[lang="zh-CN"] .hero-title { font-size: 72px; line-height: 1; }
   @media (min-width: 768px) { html[lang="zh-CN"] .hero-title { font-size: 156px; } }
   html[lang="zh-CN"] .keep { word-break: keep-all; }
@@ -271,6 +274,19 @@ const ZH: Record<string, string> = {
   "Portrait of Owen Fairley": "Owen Fairley 的照片",
   "Portrait of Hanna Berg": "Hanna Berg 的照片",
   "Portrait of Rafael Duarte": "Rafael Duarte 的照片",
+  "Close-up of a glowing circuit board": "发光电路板特写",
+  "Processor held in tweezers": "镊子夹着的处理器",
+  "Silicon wafer under studio light": "灯光下的硅晶圆",
+  "Walking through a data centre aisle": "走过数据中心的机柜通道",
+  "Laptop keyboard in low light": "暗光下的笔记本键盘",
+  "Founder sketching a plan on a whiteboard": "在白板上画方案的创始人",
+  "Network cables in a server rack": "机柜里的网线",
+  "Patch panel full of network cables": "插满网线的配线架",
+  "Close-up of a circuit board": "电路板特写",
+  "Code on a laptop screen": "笔记本屏幕上的代码",
+  "Founders working in a shared studio": "在共享工作室里忙碌的创始团队",
+  "Rocket trail arcing across the evening sky": "划过傍晚天空的火箭尾迹",
+  "Two founders mapping a plan on a whiteboard": "两位创始人在白板上梳理方案",
   "Your e-mail": "你的邮箱",
   "Subscribe": "订阅"
 };
@@ -328,22 +344,22 @@ const media: [string, string][] = [
   ["Coinlit", "Nodewell Labs adds three operators to its venture team."],
   ["Blocktalk", "Five lessons from a year of backing onchain games."]
 ];
-const notes: [string, string, number, string][] = [
-  ["Mara Lindqvist", "Founder of Driftnet", 64, "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped."],
-  ["Tomas Achebe", "CEO of Lumapay", 1005, "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day."],
-  ["Ines Varga", "Co-Founder of Saltglass", 1027, "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room."],
-  ["Leah Okafor", "COO of Tidepool", 996, "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth."],
-  ["Jonah Reyes", "Founder of Mossgrid", 177, "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today."],
-  ["Priya Raman", "Head of Growth, Runeforge", 669, "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper."],
-  ["Daniel Kowal", "Founder of Wickbridge", 338, "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us."]
+const notes: [string, string, string, string][] = [
+  ["Mara Lindqvist", "Founder of Driftnet", "1699899657680-421c2c2d5064", "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped."],
+  ["Tomas Achebe", "CEO of Lumapay", "1605980776566-0486c3ac7617", "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day."],
+  ["Ines Varga", "Co-Founder of Saltglass", "1589729132389-8f0e0b55b91e", "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room."],
+  ["Leah Okafor", "COO of Tidepool", "1632765854612-9b02b6ec2b15", "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth."],
+  ["Jonah Reyes", "Founder of Mossgrid", "1596075780750-81249df16d19", "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today."],
+  ["Priya Raman", "Head of Growth, Runeforge", "1609436132311-e4b0c9370469", "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper."],
+  ["Daniel Kowal", "Founder of Wickbridge", "1558730234-d8b2281b0d00", "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us."]
 ];
-const crew: [string, string, number, string][] = [
-  ["Sana Ortiz", "Residency director", 65, "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews."],
-  ["Mei Tanaka", "Platform lead", 832, "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on."],
-  ["Clara Voss", "Investment partner", 978, "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years."],
-  ["Owen Fairley", "Program manager", 1012, "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal."],
-  ["Hanna Berg", "Community lead", 1011, "Designs launch campaigns and the creator program that brings real early users to new products."],
-  ["Rafael Duarte", "Venture network", 1006, "Connects founders with follow-on investors and runs our quarterly investor days."]
+const crew: [string, string, string, string][] = [
+  ["Sana Ortiz", "Residency director", "1573497019940-1c28c88b4f3e", "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews."],
+  ["Mei Tanaka", "Platform lead", "1600481176431-47ad2ab2745d", "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on."],
+  ["Clara Voss", "Investment partner", "1685760259914-ee8d2c92d2e0", "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years."],
+  ["Owen Fairley", "Program manager", "1661859425965-0dc4dd6fb907", "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal."],
+  ["Hanna Berg", "Community lead", "1701096374092-bb70915fdc5c", "Designs launch campaigns and the creator program that brings real early users to new products."],
+  ["Rafael Duarte", "Venture network", "1522529599102-193c0d76b5b6", "Connects founders with follow-on investors and runs our quarterly investor days."]
 ];
 const faqs: [string, string][] = [
   ["What is the residency program?", "A twelve-week, hands-on program for early teams. You get funding, weekly reviews with our partners and a launch plan built around your product, ending with a Demo Day in front of our investor network."],
@@ -359,50 +375,25 @@ const posts: [string, string, string, string, number][] = [
   ["Planning Airdrops", "The Real Cost of Airdrops (and How to Plan for It Early)", "Playbooks", "September 2, 2026", 1],
   ["Pre-Seed Decks", "What We Look For in a Pre-Seed Deck, Slide by Slide", "Playbooks", "August 12, 2026", 2]
 ];
-const postArt: string[] = [
-  '<rect width="446" height="250" fill="#dcdcdc"/><path d="M0 200c80-40 160-40 240 0s160 40 206 10V250H0z" fill="#cfcfcf"/><circle cx="110" cy="180" r="38" fill="#ececec" stroke="#bdbdbd"/><circle cx="360" cy="70" r="26" fill="#ececec" stroke="#bdbdbd"/><rect x="220" y="60" width="120" height="120" rx="26" fill="#ff7120"/><rect x="236" y="76" width="88" height="88" rx="18" fill="#f6f6f6"/><rect x="248" y="88" width="64" height="64" rx="10" fill="#1b1b1b"/><rect x="272" y="112" width="16" height="16" fill="#ff7120"/><rect x="250" y="190" width="60" height="40" rx="8" fill="#ececec" stroke="#bdbdbd"/>',
-  '<rect width="446" height="250" fill="#e0e0e0"/><path d="M200 40a130 70 0 0 1 220 0z" fill="#ff7120"/><path d="M230 40a100 60 0 0 1 160 0z" fill="#f6f6f6"/><path d="M260 40a70 45 0 0 1 100 0z" fill="#ff7120"/><path d="M210 40l90 120M410 40l-90 120M310 40v120" stroke="#9e9e9e"/><rect x="282" y="150" width="56" height="56" rx="12" fill="#1b1b1b"/><rect x="302" y="170" width="16" height="16" fill="#ff7120"/><circle cx="240" cy="200" r="20" fill="#ececec" stroke="#bdbdbd"/><circle cx="390" cy="200" r="20" fill="#ececec" stroke="#bdbdbd"/>',
-  '<rect width="446" height="250" fill="#d9d9d9"/><g fill="#f6f6f6" stroke="#bdbdbd"><rect x="150" y="50" width="200" height="140" rx="10"/><rect x="170" y="70" width="160" height="12"/><rect x="170" y="92" width="110" height="8"/></g><rect x="170" y="112" width="40" height="60" fill="#ff7120"/><rect x="220" y="132" width="40" height="40" fill="#1b1b1b"/><rect x="270" y="150" width="40" height="22" fill="#9e9e9e"/><circle cx="380" cy="200" r="24" fill="#ececec" stroke="#bdbdbd"/>'
+const postPhotos: [string, string][] = [
+  ["1563461660947-507ef49e9c47", "Founders working in a shared studio"],
+  ["1457364887197-9150188c107b", "Rocket trail arcing across the evening sky"],
+  ["1580842455689-d11052308c25", "Two founders mapping a plan on a whiteboard"]
 ];
 const NAV = [["Programs", "#programs"], ["Portfolio", "#portfolio"], ["Press", "#press"], ["Founders", "#founders"], ["Crew", "#crew"], ["FAQ", "#faq"], ["Residency", "#programs"], ["Journal", "#journal"]];
-const pic = (id: number, w = 120, h = 120) => `https://picsum.photos/id/${id}/${w}/${h}`;
+const photo = (id: string, w: number, h: number, crop = "entropy") => `https://images.unsplash.com/photo-${id}?w=${w * 2}&h=${h * 2}&q=80&auto=format&fit=crop&crop=${crop}`;
+const pic = (id: string, w = 120, h = 120) => photo(id, w, h, "faces");
+const HERO_VIDEO = "https://assets.mixkit.co/videos/47051/47051-720.mp4";
+const RACK_VIDEO = "https://assets.mixkit.co/videos/23282/23282-720.mp4";
+const Tile = ({ id, alt }: { id: string; alt: string }) => {
+  const t = useT();
+  return <img src={photo(id, 132, 132)} alt={t(alt)} width={132} height={132} loading="lazy" className="ph ph-tile" />;
+};
 
 /* ---------- self-drawn illustrations (inline SVG markup) ---------- */
 const ART = {
   logo: `<rect x="2" y="2" width="40" height="40" rx="10" fill="#ff7120"/><rect x="9" y="9" width="26" height="26" rx="6" fill="#f6f6f6"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/><path d="M21 17.5h5.5V23" stroke="#0e0e0e" stroke-width="2" fill="none"/>`,
   footLogo: `<rect x="2" y="2" width="40" height="40" rx="10" fill="none" stroke="#0e0e0e" stroke-width="4"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/>`,
-  device: `<defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".5" stop-color="#f7f7f7"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient></defs>
-          <rect x="170" y="0" width="60" height="120" rx="10" fill="url(#metal)" stroke="#c4c4c4"/>
-          <path d="M184 20v80M196 20v80M208 20v80M220 20v80" stroke="#bdbdbd"/>
-          <rect x="60" y="150" width="70" height="170" rx="18" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="270" y="150" width="70" height="170" rx="18" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="100" y="110" width="200" height="250" rx="40" fill="#efefef" stroke="#c9c9c9"/>
-          <rect x="135" y="160" width="130" height="130" rx="22" fill="#1b1b1b"/>
-          <g class="pulse-core"><rect x="160" y="185" width="80" height="80" rx="8" fill="#ff7120"/><path d="M170 200h60M170 215h60M170 230h60M170 245h60M185 190v70M200 190v70M215 190v70" stroke="#ffb27f" stroke-width="2"/></g>
-          <rect x="120" y="370" width="160" height="140" rx="30" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="85" y="400" width="40" height="34" rx="8" fill="#5a5a5a"/>
-          <line x1="40" y1="235" x2="60" y2="235" stroke="#9e9e9e"/><circle cx="30" cy="235" r="10" fill="#f6f6f6" stroke="#9e9e9e"/><rect x="25" y="230" width="10" height="10" fill="#ff7120"/>
-          <line x1="340" y1="235" x2="360" y2="235" stroke="#9e9e9e"/><circle cx="370" cy="235" r="10" fill="#f6f6f6" stroke="#9e9e9e"/>`,
-  jack: `<g class="spin-slow"><rect x="48" y="8" width="24" height="104" rx="12" fill="#efefef"/><rect x="48" y="8" width="24" height="104" rx="12" fill="#e0e0e0" transform="rotate(60 60 60)"/><rect x="48" y="8" width="24" height="104" rx="12" fill="#f6f6f6" transform="rotate(120 60 60)"/><circle cx="60" cy="18" r="5" fill="#9e9e9e"/><circle cx="60" cy="60" r="7" fill="#c9c9c9"/></g>`,
-  tube1: `<defs><linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#d4d4d4"/><stop offset=".25" stop-color="#f4f4f4"/><stop offset=".75" stop-color="#f0f0f0"/><stop offset="1" stop-color="#cdcdcd"/></linearGradient></defs>
-            <rect x="40" y="0" width="280" height="90" rx="18" fill="url(#glass)" stroke="#c7c7c7"/>
-            <rect x="60" y="90" width="240" height="440" fill="#ececec" opacity=".55" stroke="#cfcfcf"/>
-            <line x1="180" y1="90" x2="180" y2="530" stroke="#d6d6d6"/>
-            <g class="floaty"><rect x="110" y="190" width="140" height="140" rx="28" fill="#ff7120"/><rect x="126" y="206" width="108" height="108" rx="18" fill="#f6f6f6"/><rect x="138" y="218" width="84" height="84" rx="10" fill="#1b1b1b"/><path d="M150 240h60M150 260h60M150 280h60M170 228v64M190 228v64" stroke="#2c2c2c"/><rect x="172" y="252" width="16" height="16" fill="#ff7120"/>
-              <line x1="180" y1="330" x2="180" y2="380" stroke="#9e9e9e"/><circle cx="180" cy="392" r="12" fill="#f6f6f6" stroke="#9e9e9e"/></g>
-            <rect x="60" y="445" width="240" height="6" fill="#ff7120"/>
-            <rect x="30" y="530" width="300" height="170" rx="24" fill="url(#glass)" stroke="#c7c7c7"/>`,
-  tube2: `<rect x="60" y="0" width="240" height="560" fill="#ececec" opacity=".55" stroke="#cfcfcf"/>
-          <line x1="180" y1="0" x2="180" y2="560" stroke="#d6d6d6"/>
-          <g class="floaty" style="animation-duration:7s"><g class="spin-slow" style="animation-duration:24s"><rect x="105" y="140" width="150" height="150" rx="34" fill="#ff7120"/><rect x="128" y="163" width="104" height="104" rx="22" fill="none" stroke="#f6f6f6" stroke-width="8"/><rect x="166" y="201" width="28" height="28" fill="#f6f6f6"/></g></g>
-          <circle cx="110" cy="380" r="6" fill="#f6f6f6" stroke="#bdbdbd"/><circle cx="240" cy="110" r="5" fill="#f6f6f6" stroke="#bdbdbd"/><circle cx="220" cy="420" r="4" fill="#f6f6f6" stroke="#bdbdbd"/>
-          <rect x="60" y="470" width="240" height="6" fill="#ff7120"/>
-          <rect x="30" y="560" width="300" height="96" rx="24" fill="url(#glass)" stroke="#c7c7c7"/>`,
-  network: `<g stroke="#d2d2d2" stroke-width="14" stroke-linecap="round" fill="none"><path d="M160 60h330M160 60v330M80 230h500M400 230v250M160 390h240"/></g>
-          <g fill="#f3f3f3" stroke="#cfcfcf"><circle cx="160" cy="60" r="26"/><circle cx="160" cy="390" r="26"/><circle cx="80" cy="230" r="24"/><circle cx="580" cy="230" r="24"/><circle cx="400" cy="480" r="24"/><rect x="470" y="36" width="50" height="50" rx="10"/><rect x="134" y="205" width="52" height="52" rx="10"/></g>
-          <circle cx="80" cy="230" r="9" fill="#ff7120"/><circle cx="580" cy="230" r="9" fill="#ff7120"/><circle cx="400" cy="480" r="9" fill="#ff7120"/>
-          <g class="floaty"><rect x="220" y="140" width="170" height="170" rx="30" fill="#ff7120"/><rect x="238" y="158" width="134" height="134" rx="22" fill="#f6f6f6"/><rect x="252" y="172" width="106" height="106" rx="14" fill="#1b1b1b"/><path d="M252 207h106M252 243h106M287 172v106M323 172v106" stroke="#2e2e2e"/><rect x="295" y="215" width="20" height="20" fill="#ff7120"/></g>
-          <g class="floaty" style="animation-duration:8s"><rect x="500" y="320" width="120" height="120" rx="26" fill="#ff7120"/><rect x="514" y="334" width="92" height="92" rx="18" fill="#f6f6f6"/><rect x="524" y="344" width="72" height="72" rx="10" fill="#1b1b1b"/><rect x="552" y="372" width="16" height="16" fill="#ff7120"/></g>`,
   card1: `<path d="M8 38l22-12 22 12-22 12z"/><path d="M8 38v8l22 12 22-12v-8"/><path d="M30 50v8"/><path d="M26 14l14-7 14 7-14 7z"/><path d="M26 14v12l14 7 14-7V14"/>`,
   card2: `<path d="M10 52h12V40h12V28h12V16h14"/><path d="M10 52l8 6h12V46h12V34h12V22h8"/><path d="M60 16v8"/><path d="M22 40v6M34 28v6M46 16v6"/>`,
 };
@@ -457,9 +448,6 @@ const OrangeButton = ({ children, href, className = "" }: { children: ReactNode;
   <a href={href} className={`btn-orange inline-flex h-[42px] items-center justify-center text-[14px] uppercase ${className}`}><span className="btn-bg" />{children}</a>
 );
 const Square = () => <span className="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink" />;
-const Bubbles = ({ items }: { items: [string, string, string, string, string][] }) => (
-  <>{items.map(([l, tp, w, h, d], k) => <span key={k} className="bubble absolute" style={{ left: l, top: tp, width: w, height: h, animationDuration: d }} />)}</>
-);
 const Target = ({ className }: { className: string }) => (
   <span className={className} aria-hidden="true"><CircleDot size={20} strokeWidth={1.5} className="text-muted" /></span>
 );
@@ -540,15 +528,15 @@ function Hero() {
             <OrangeButton href="#apply" className="mt-[34px] w-full max-w-[278px]">{t("Apply to the residency")}</OrangeButton>
           </div>
           <div className="relative order-1 h-[300px] overflow-hidden md:order-none md:h-auto md:overflow-visible">
-            <div className="absolute left-1/2 top-[-10px] w-[300px] -translate-x-1/2 md:top-[-210px] md:w-[400px]">
-              <Svg art={ART.device} viewBox="0 0 400 520" className="floaty block w-full" />
+            <div className="absolute left-1/2 top-[-10px] w-[300px] -translate-x-1/2 md:top-[-210px] md:w-[400px] hero-media">
+              <video src={HERO_VIDEO} autoPlay muted loop playsInline aria-label={t("Close-up of a glowing circuit board")} className="ph ph-hero notch" />
             </div>
           </div>
           <div className="order-3 hidden md:order-none md:block">
             <div className="relative h-[180px] w-[180px] border border-line bg-ink2">
               <span className="absolute left-[14px] top-[14px] h-[8px] w-[8px] border-l border-t border-panel" /><span className="absolute right-[14px] top-[14px] h-[8px] w-[8px] border-r border-t border-panel" />
               <span className="absolute bottom-[14px] left-[14px] h-[8px] w-[8px] border-b border-l border-panel" /><span className="absolute bottom-[14px] right-[14px] h-[8px] w-[8px] border-b border-r border-panel" />
-              <Svg art={ART.jack} viewBox="0 0 120 120" className="absolute inset-[30px]" />
+              <Tile id="1494083306499-e22e4a457632" alt="Processor held in tweezers" />
             </div>
             <div className="absolute bottom-0 right-0 flex h-[44px] w-[330px] border-l border-t border-line bg-panel">
               <span className="flex flex-1 items-center justify-center text-[14px] uppercase">{t("Our partners:")}</span>
@@ -593,7 +581,7 @@ function FounderFuel() {
           <div className="hidden md:block" />
           <div className="relative flex md:border-l md:border-line">
             <div className="brackets relative h-full w-full bg-panel md:w-[180px]">
-              <Bubbles items={[["24%", "30%", "34%", "34%", "9s"], ["46%", "20%", "30%", "30%", "12s"], ["42%", "46%", "32%", "32%", "7s"]]} />
+              <Tile id="1587845323226-bad89242c735" alt="Silicon wafer under studio light" />
             </div>
           </div>
         </div>
@@ -606,7 +594,7 @@ function FounderFuel() {
             <div className="px-4 py-6 md:px-[36px] md:pt-[37px]"><OrangeButton href="#apply" className="w-full max-w-[256px]">{t("Pitch your project")}</OrangeButton></div>
           </div>
           <div className="relative hidden md:block">
-            <div className="sticky top-[80px]"><Svg art={ART.tube1} viewBox="0 0 360 700" className="mx-auto block w-[360px]" /></div>
+            <div className="sticky top-[80px]"><video src={RACK_VIDEO} autoPlay muted loop playsInline aria-label={t("Walking through a data centre aisle")} className="ph ph-tube notch" /></div>
           </div>
           <div className="border-line md:border-l">
             <div className="h-auto border-b border-line px-4 py-6 md:h-[168px] md:px-[32px] md:pt-[52px]">
@@ -630,7 +618,7 @@ function ProgramTitle() {
     <section className="relative">
       <div className="mx-auto grid h-[72px] max-w-[1320px] grid-cols-[96px_1fr] border border-line md:h-[182px] md:grid-cols-2">
         <div className="relative flex border-r border-line">
-          <div className="brackets relative h-full w-full bg-panel md:w-[180px]"><Bubbles items={[["22%", "22%", "56%", "56%", "11s"]]} /></div>
+          <div className="brackets relative h-full w-full bg-panel md:w-[180px]"><Tile id="1597265936344-ab3da42c24fe" alt="Laptop keyboard in low light" /></div>
           <Target className="hidden h-[42px] w-[42px] place-items-center border-b border-r border-line bg-panel md:grid" />
         </div>
         <div className="flex items-center justify-center bg-panel"><Wipe className="font-pixel text-[34px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">{t("The program")}</Wipe></div>
@@ -659,7 +647,7 @@ function ProgramDetail() {
             </div>
             <Arrows step={s.step} label="" className="flex h-[45px] w-[90px] border-b border-r border-line" />
           </div>
-          <div className="relative hidden overflow-hidden md:block"><Svg art={ART.tube2} viewBox="0 0 360 656" className="mx-auto block w-[360px]" /></div>
+          <div className="relative hidden overflow-hidden md:block"><img src={photo("1642957325322-10f21662f462", 300, 520, "faces")} alt={t("Founder sketching a plan on a whiteboard")} width={300} height={520} loading="lazy" className="ph ph-fill notch" /></div>
           <div className="min-w-0 md:border-l md:border-line">
             <div className="border-b border-line px-4 py-6 md:h-[297px] md:px-[37px] md:pt-[52px]"><p className="max-w-[260px] text-[15px] leading-[1.5] md:text-[16px]">{t("Shipping in web3 takes more than a wire transfer. We join your standups, open our network and stay through the hard quarters — so your launch lands with real users and a team that can carry it.")}</p></div>
             <div className="flex flex-col items-start gap-4 px-4 py-6 md:px-[24px] md:pt-[36px]">
@@ -689,7 +677,7 @@ function Portfolio() {
             <Wipe className="mt-[24px] font-pixel text-[64px] leading-[0.91] tracking-[-0.06em] md:mt-[34px] md:text-[120px]">{t("Port")}<br />{t("folio")}</Wipe>
           </div>
           <div className="relative h-[260px] flex-1 md:h-auto">
-            <Svg art={ART.network} viewBox="0 0 640 520" className="absolute left-[2%] top-0 h-[260px] w-[96%] md:left-[90px] md:top-[-100px] md:h-[520px] md:w-[640px]" />
+            <img src={photo("1558494949-ef010cbdcc31", 640, 520)} alt={t("Network cables in a server rack")} width={640} height={520} loading="lazy" className="ph notch absolute left-[2%] top-0 h-[260px] w-[96%] md:left-[90px] md:top-[-100px] md:h-[520px] md:w-[640px]" />
             <a href="#portfolio" className="absolute right-0 top-0 z-10 flex border border-line bg-panel md:right-[44px]">
               <span className="flex flex-col px-[20px] py-[16px]"><span className="text-[15px]">{t("All projects")}</span><span className="font-pixel text-[44px] leading-[1]">14</span></span>
               <span className="grid h-[44px] w-[44px] place-items-center bg-ink2 text-panel"><ArrowRight size={18} strokeWidth={2.5} /></span>
@@ -731,7 +719,7 @@ function Press() {
           <div className="flex flex-1 items-center bg-panel px-4 py-6 md:px-[36px]"><Wipe className="font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">{t("In the press")}</Wipe></div>
           <div className="relative w-[96px] border-l border-line md:w-auto md:border-r">
             <div className="brackets relative h-full w-full bg-panel md:ml-[148px] md:w-[180px] md:border-x md:border-line">
-              <Bubbles items={[["22%", "34%", "34%", "34%", "8s"], ["44%", "22%", "30%", "30%", "10s"], ["40%", "48%", "30%", "30%", "6s"]]} />
+              <Tile id="1544197150-b99a580bb7a8" alt="Patch panel full of network cables" />
             </div>
           </div>
           <div className="hidden items-end justify-end md:flex"><Arrows step={s.step} label="articles" className="flex h-[54px] w-[138px] border-l border-t border-line" /></div>
@@ -763,7 +751,7 @@ function FounderNotes() {
             <h3 className="ml-[44px] mt-[62px] flex max-w-[220px] gap-[10px] text-[22px] leading-[30.8px]"><Square />{t("Hear it from the teams")}</h3>
             <Target className="absolute right-0 top-0 grid h-[42px] w-[42px] place-items-center border-b border-l border-line bg-panel" />
           </div>
-          <div className="relative w-[96px] bg-ink2 md:w-auto"><Svg art={ART.jack} viewBox="0 0 120 120" className="absolute inset-[18%]" /></div>
+          <div className="relative w-[96px] bg-ink2 md:w-auto"><Tile id="1765256931300-ceeaed648d21" alt="Close-up of a circuit board" /></div>
         </div>
         <div className="relative mt-[40px] md:mt-[73px] md:pl-[66px]">
           <Arrows step={s.step} label="notes" className="absolute left-[-41px] top-[264px] z-10 hidden h-[88px] w-[84px] border border-line bg-page md:flex [&>button:first-child]:border-r [&>button:first-child]:border-line" />
@@ -789,14 +777,14 @@ function FounderNotes() {
   );
 }
 
-function CrewCard({ n, r, id, b, i }: { n: string; r: string; id: number; b: string; i: number }) {
+function CrewCard({ n, r, id, b, i }: { n: string; r: string; id: string; b: string; i: number }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <motion.div {...revealProps((i % 4) * 0.08)} className="relative w-[240px] shrink-0 border border-line bg-panel md:w-[273px]">
       <div className="h-[75px] border-b border-line pt-[16px] text-center"><h3 className="text-[16px]">{n}</h3><p className="mt-[8px] text-[12px] uppercase text-muted">{t(r)}</p></div>
       <div className="relative mx-[29px] border-x border-line">
-        <img src={pic(id, 430, 366)} alt={t(`Portrait of ${n}`)} width={215} height={183} loading="lazy" className="notch h-[183px] w-full object-cover grayscale" />
+        <img src={pic(id, 215, 183)} alt={t(`Portrait of ${n}`)} width={215} height={183} loading="lazy" className="notch h-[183px] w-full object-cover grayscale" />
         {open && <div className="absolute inset-0 bg-ink2/95 p-[16px] text-[12px] leading-[1.6] text-panel">{t(b)}</div>}
       </div>
       <div className="flex h-[55px] items-center justify-between border-t border-line">
@@ -855,7 +843,7 @@ function Faq() {
           <div className="flex items-center justify-center bg-panel px-4 py-6"><Wipe className="font-pixel text-[48px] leading-[0.91] tracking-[-0.06em] md:text-[72px]">{t("FAQ")}</Wipe></div>
           <div className="relative border-l border-line">
             <div className="brackets relative h-full w-full bg-panel md:ml-[150px] md:w-[180px] md:border-x md:border-line">
-              <Bubbles items={[["24%", "30%", "34%", "34%", "13s"], ["46%", "42%", "30%", "30%", "5s"]]} />
+              <Tile id="1555066931-4365d14bab8c" alt="Code on a laptop screen" />
             </div>
           </div>
           <div className="col-span-2 border-t border-line px-4 py-5 md:col-span-1 md:border-t-0 md:px-[134px] md:pt-[60px]">
@@ -891,12 +879,12 @@ function Journal() {
               {posts.map(([lab, title, c, d, k], i) => (
                 <motion.article key={title} {...revealProps(i * 0.08)} className="w-[300px] shrink-0 rounded-[8px] md:w-[446px]">
                   <div className="relative overflow-hidden rounded-[8px] border border-line">
-                    <Svg art={postArt[k]} viewBox="0 0 446 250" className="block h-auto w-full" />
+                    <img src={photo(postPhotos[k][0], 446, 250)} alt={t(postPhotos[k][1])} width={446} height={250} loading="lazy" className="ph ph-post" />
                     <span className="absolute bottom-0 left-0 max-w-[60%] bg-panel px-[16px] py-[10px] text-[15px] leading-[1.3]">{t(lab)}</span>
                   </div>
                   <h3 className="mt-[24px] text-[18px] leading-[1.45] md:text-[22px]">{t(title)}</h3>
                   <div className="mt-[30px] flex items-center gap-[10px] text-[14px]">
-                    <img src={pic(978)} alt="Clara Voss" width={34} height={34} loading="lazy" className="h-[34px] w-[34px] object-cover grayscale" />
+                    <img src={pic("1685760259914-ee8d2c92d2e0")} alt="Clara Voss" width={34} height={34} loading="lazy" className="h-[34px] w-[34px] object-cover grayscale" />
                     <span className="text-muted">{t("by")}</span><span>Clara Voss</span>
                   </div>
                   <div className="mt-[18px] flex justify-between border-y border-line py-[16px] text-[13px]"><span>{t(c)}</span><span>{t(d)}</span></div>

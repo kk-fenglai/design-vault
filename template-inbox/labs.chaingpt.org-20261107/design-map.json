@@ -35,8 +35,8 @@
     "fonts": {
       "display": {
         "original": "LabsAmiga (custom pixel/stencil face)",
-        "replacement": "Silkscreen 400",
-        "reason": "商业/自制字体;用户指定在 Silkscreen / Pixelify Sans / VT323 里选最接近的,Silkscreen 是全大写方块字,和原站方块切口最像"
+        "replacement": "Fraunces 600 (opsz 9..144)",
+        "reason": "2026-11-13 用户要求把像素字换成英文艺术字体;并排比过 Syne、Instrument Serif、Bricolage Grotesque、Unbounded、Bodoni Moda,Fraunces 笔画够重,撑得住原来像素大字的分量,又有书法感"
       },
       "body": {
         "original": "RobotoMono",
@@ -44,11 +44,11 @@
         "reason": "Google Fonts 同名"
       },
       "zh": {
-        "display": "ZCOOL QingKe HuangYou 400",
+        "display": "Noto Serif SC 600",
         "body": "Noto Sans SC 400/700",
-        "reason": "气质表「粗体展示、潮流、海报」行:像素大标题用窄长展示字,正文用 Noto Sans SC"
+        "reason": "英文展示字换成衬线后,中文标题配思源宋体,正文仍用 Noto Sans SC"
       },
-      "googleUrl": "https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&family=Roboto+Mono:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&display=swap"
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Roboto+Mono:wght@400;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap"
     },
     "type": {
       "h1": {
@@ -152,7 +152,7 @@
       ]
     },
     {
-      "rule": "每个区块标题都是放在 #f6f6f6 细线框里的黑色像素大字(64/72/120px,字距 -0.06em)",
+      "rule": "每个区块标题都是放在 #f6f6f6 细线框里的黑色衬线大字(Fraunces 600,64/72/120px,字距 -0.03em)",
       "evidence": [
         "founder fuel",
         "program",
@@ -225,8 +225,8 @@
     },
     {
       "trigger": "标题要有记忆点",
-      "decision": "像素展示字只给标题,正文统一等宽字",
-      "reason": "终端/像素的科技感集中在大字上,正文保持可读",
+      "decision": "衬线展示字只给标题,正文统一等宽字",
+      "reason": "艺术感集中在衬线大字上,等宽正文保留科技感和可读性",
       "evidence": "h1/h2 LabsAmiga,其余 RobotoMono",
       "restraint": false
     },
@@ -370,42 +370,89 @@
   ],
   "assets": [
     {
+      "slot": "hero video",
+      "source": "mixkit",
+      "ids": [
+        47051
+      ],
+      "url": "https://assets.mixkit.co/videos/47051/47051-720.mp4"
+    },
+    {
+      "slot": "founder-fuel sticky video",
+      "source": "mixkit",
+      "ids": [
+        23282
+      ],
+      "url": "https://assets.mixkit.co/videos/23282/23282-720.mp4"
+    },
+    {
       "slot": "testimonial avatars",
-      "source": "picsum",
+      "source": "unsplash",
       "ids": [
-        64,
-        1005,
-        1027,
-        996,
-        177,
-        669,
-        338
+        "1699899657680-421c2c2d5064",
+        "1605980776566-0486c3ac7617",
+        "1589729132389-8f0e0b55b91e",
+        "1632765854612-9b02b6ec2b15",
+        "1596075780750-81249df16d19",
+        "1609436132311-e4b0c9370469",
+        "1558730234-d8b2281b0d00"
       ],
-      "url": "https://picsum.photos/id/<id>/120/120"
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
     },
     {
-      "slot": "crew photos",
-      "source": "picsum",
+      "slot": "crew photos (Clara Voss also journal author)",
+      "source": "unsplash",
       "ids": [
-        65,
-        832,
-        978,
-        1012,
-        1011,
-        1006
+        "1573497019940-1c28c88b4f3e",
+        "1600481176431-47ad2ab2745d",
+        "1685760259914-ee8d2c92d2e0",
+        "1661859425965-0dc4dd6fb907",
+        "1701096374092-bb70915fdc5c",
+        "1522529599102-193c0d76b5b6"
       ],
-      "url": "https://picsum.photos/id/<id>/430/366"
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
     },
     {
-      "slot": "journal author",
-      "source": "picsum",
+      "slot": "photo tiles (hero, founder fuel, program, press, founder notes, faq)",
+      "source": "unsplash",
       "ids": [
-        978
+        "1494083306499-e22e4a457632",
+        "1587845323226-bad89242c735",
+        "1597265936344-ab3da42c24fe",
+        "1544197150-b99a580bb7a8",
+        "1765256931300-ceeaed648d21",
+        "1555066931-4365d14bab8c"
       ],
-      "url": "https://picsum.photos/id/978/120/120"
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
     },
     {
-      "slot": "robot renders, orange cube devices, coins, partner/outlet logos, news thumbnails",
+      "slot": "program column photo",
+      "source": "unsplash",
+      "ids": [
+        "1642957325322-10f21662f462"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
+    },
+    {
+      "slot": "portfolio photo",
+      "source": "unsplash",
+      "ids": [
+        "1558494949-ef010cbdcc31"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
+    },
+    {
+      "slot": "journal covers",
+      "source": "unsplash",
+      "ids": [
+        "1563461660947-507ef49e9c47",
+        "1457364887197-9150188c107b",
+        "1580842455689-d11052308c25"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
+    },
+    {
+      "slot": "logos, partner marks, line icons",
       "source": "placeholder",
       "placeholder": "self-drawn geometric inline SVG"
     }
@@ -420,11 +467,11 @@
     {
       "what": "display font",
       "original": "LabsAmiga",
-      "replacement": "Silkscreen"
+      "replacement": "Fraunces 600"
     },
     {
       "what": "3 videos + 3D renders",
-      "replacement": "self-drawn SVG + CSS loops"
+      "replacement": "real Mixkit footage + Unsplash photos, shown black and white (.ph grayscale)"
     },
     {
       "what": "cookie banner",

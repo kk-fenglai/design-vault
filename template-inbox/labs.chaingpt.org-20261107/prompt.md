@@ -1,13 +1,13 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, `lucide-react` for icons and `lenis` for smooth scrolling. I want to build a web3 accelerator site on a pale-grey hairline grid with a 198px pixel-type marquee headline, orange notched buttons and an EN / 中文 switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, `lucide-react` for icons and `lenis` for smooth scrolling. I want to build a web3 accelerator site on a pale-grey hairline grid with a 198px serif marquee headline, orange notched buttons and an EN / 中文 switch.
 
 Please follow these exact specifications:
 
 1. Global CSS & Fonts (`index.css`):
-Load this exact Google Fonts stylesheet: `https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&family=Roboto+Mono:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;700&display=swap`. Roboto Mono is the body font for every element (`font-mono` on the root wrapper); Silkscreen is the display font (`font-pixel`) and is only used for the hero headline, section titles, the "14" counter, the "LABS" logo word, pixel wordmarks and the footer word. Chinese falls back to ZCOOL QingKe HuangYou inside `font-pixel` and to Noto Sans SC inside `font-mono`.
+Load this exact Google Fonts stylesheet: `https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Roboto+Mono:wght@400;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap`. Roboto Mono is the body font for every element (`font-mono` on the root wrapper); Fraunces 600 (optical sizing on) is the display font (`font-pixel`, the class name is kept from the original pixel version) and is only used for the hero headline, section titles, the "14" counter, the "LABS" logo word, the alternate wordmarks and the footer word; where a title carries `tracking-[-0.06em]` the display face is relaxed to -0.03em by the CSS below. Chinese falls back to Noto Serif SC 600 inside `font-pixel` and to Noto Sans SC inside `font-mono`.
 ```css
 @import "tailwindcss";
 @theme inline {
-  --font-pixel: "Silkscreen", "ZCOOL QingKe HuangYou", monospace;
+  --font-pixel: "Fraunces", "Noto Serif SC", Georgia, serif;
   --font-mono: "Roboto Mono", "Noto Sans SC", ui-monospace, monospace;
   --color-page: #e4e4e4;
   --color-panel: #f6f6f6;
@@ -25,7 +25,7 @@ html.lenis, html.lenis body { height: auto; }
 ```
 
 2. Custom CSS Effects:
-Add this exact custom CSS (hairline grid, corner brackets, notched orange button, glass bubbles, marquee, loops, language switch, Chinese overrides, reduced motion):
+Add this exact custom CSS (hairline grid, corner brackets, notched orange button, photo frames, marquee, loops, language switch, Chinese overrides, reduced motion):
 ```css
 .gridlines { background-image: linear-gradient(90deg, transparent calc(25% - 1px), #9e9e9e calc(25% - 1px), #9e9e9e 25%, transparent 25%, transparent calc(50% - 1px), #9e9e9e calc(50% - 1px), #9e9e9e 50%, transparent 50%, transparent calc(75% - 1px), #9e9e9e calc(75% - 1px), #9e9e9e 75%, transparent 75%); }
 @media (max-width: 767px) { .gridlines { background-image: linear-gradient(90deg, transparent calc(50% - 1px), #9e9e9e calc(50% - 1px), #9e9e9e 50%, transparent 50%); } }
@@ -41,17 +41,16 @@ Add this exact custom CSS (hairline grid, corner brackets, notched orange button
 .btn-orange:hover > .btn-bg { background: #0e0e0e; }
 .notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
 .notch-tl { clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
-.bubble { border-radius: 51% 49% 48% 52% / 62% 44% 56% 38%; background: radial-gradient(circle at 32% 28%, #ffffff 0%, #ececec 38%, #c9c9c9 72%, #b4b4b4 100%); animation: move 9s ease-in-out infinite; }
-@keyframes move { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 33% { transform: translate(4px, -6px) rotate(6deg); } 66% { transform: translate(-3px, 4px) rotate(-4deg); } }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-50 { animation: marquee 50s linear infinite; }
 .marquee-40 { animation: marquee 40s linear infinite; }
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-.floaty { animation: floaty 6s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.spin-slow { animation: spin 18s linear infinite; transform-origin: 50% 50%; transform-box: fill-box; }
-@keyframes pulse-core { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
-.pulse-core { animation: pulse-core 2.4s ease-in-out infinite; }
+.ph { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.ph-hero { height: auto; aspect-ratio: 400 / 520; }
+@media (min-width: 768px) { .hero-media { top: 0 !important; bottom: 0; width: 400px !important; } .hero-media .ph-hero { height: 100%; aspect-ratio: auto; } }
+.ph-tile { position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+.ph-tube { width: 300px; height: 620px; margin: 40px auto 0; }
+.ph-fill { position: absolute; top: 37px; left: 30px; width: calc(100% - 60px); height: calc(100% - 74px); }
+.ph-post { height: auto; aspect-ratio: 446 / 250; }
 @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
 .blink { animation: blink 1.2s steps(1) infinite; }
 @keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 94% { opacity: .4; } 96% { opacity: 1; } }
@@ -65,7 +64,11 @@ Add this exact custom CSS (hairline grid, corner brackets, notched orange button
 .lang-btn:hover { color: #ff7120; }
 .lang-btn[aria-pressed="true"]:hover { color: #f6f6f6; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+.font-pixel { font-weight: 600; font-optical-sizing: auto; }
+h2.font-pixel { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.font-pixel.tracking-\[-0\.06em\] { letter-spacing: -0.03em; }
 html[lang="zh-CN"] .font-pixel { line-height: 1.3; letter-spacing: 0 !important; }
+html:not([lang="zh-CN"]) .hero-title { transform: translateY(-0.15em); }
 html[lang="zh-CN"] .hero-title { font-size: 72px; line-height: 1; }
 @media (min-width: 768px) { html[lang="zh-CN"] .hero-title { font-size: 156px; } }
 html[lang="zh-CN"] .keep { word-break: keep-all; }
@@ -85,7 +88,7 @@ html[lang="zh-CN"] .keep { word-break: keep-all; }
 - Wrap the page in a `<div>` with exactly these classes: `page-zoom relative min-h-screen overflow-x-clip bg-page font-mono text-ink` (`page-zoom` scales the 1440px layout up in steps on wide screens, see section 2).
 - Background layer: none. The page colour is flat `#e4e4e4`; all structure comes from 1px `border-line` (#9e9e9e) borders and the `.gridlines` background.
 - Smooth scroll: in a `useEffect`, unless `prefers-reduced-motion: reduce` matches, create `new Lenis({ lerp: 0.1 })` and drive it with `requestAnimationFrame` (`lenis.raf(time)`); destroy it on unmount.
-- No external images except the Lorem Picsum portraits listed in sections 12, 13 and 15 (they must be exactly these URLs: `https://picsum.photos/id/<id>/120/120` for avatars and `https://picsum.photos/id/<id>/430/366` for crew photos, all shown with the `grayscale` class). Every illustration is the self-drawn inline SVG given in section 19.
+- Media are real photos and footage, all shown in black and white through the `.ph` class (grayscale + slight contrast) so they sit inside the grey-and-orange palette: two Mixkit videos (hero circuit board `https://assets.mixkit.co/videos/47051/47051-720.mp4`, data-centre aisle `https://assets.mixkit.co/videos/23282/23282-720.mp4`, both `autoPlay muted loop playsInline`) and Unsplash photos listed in section 19 (`https://images.unsplash.com/photo-<id>?w=<2×w>&h=<2×h>&q=80&auto=format&fit=crop&crop=entropy`, portraits use `crop=faces`). No drawn devices, blobs or placeholder shapes in photo slots; the only self-drawn SVGs are the logos, partner marks and line icons in section 19.
 
 4. Content Wrapper:
 Sections stack full width in this exact order: Nav, Hero, Founder Fuel, Program Title, Program Detail, Portfolio, Press, Founder Notes, Crew, FAQ, Journal, Footer. Inside each section the content sits in a `mx-auto max-w-[1320px]` container (60px side gutters at 1440px). The four-column rhythm is 330px per column.
@@ -102,82 +105,82 @@ Sections stack full width in this exact order: Nav, Hero, Founder Fuel, Program 
 
 6. The Hero (`<section id="top">`):
 - Container: `relative`; inner frame `relative mx-auto max-w-[1320px] border-x border-line`.
-- Animation: enter none (headline loops instead); the marquee track uses `marquee-50` (50s linear infinite, translateX 0 → -50%); the device SVG floats with `floaty` (6s); the jack shape spins with `spin-slow` (18s); the partner strip runs `marquee-40`. Scroll reveal none. Hover: orange button turns `#0e0e0e` with `#f6f6f6` text (300ms).
+- Animation: enter none (headline loops instead); the marquee track uses `marquee-50` (50s linear infinite, translateX 0 → -50%); the hero video loops silently; the partner strip runs `marquee-40`. Scroll reveal none. Hover: orange button turns `#0e0e0e` with `#f6f6f6` text (300ms).
 - Layout and content, top to bottom:
   - Left of the frame at ≥1280px: a 42×42 `border border-line bg-panel` box at `left-[17px] top-[18px]` holding an X cross: `<svg width="26" height="26" viewBox="0 0 26 26"><path d="M1 1l24 24M25 1L1 25" stroke="#636363"/><rect x="10" y="10" width="6" height="6" fill="#636363"/></svg>` (`hidden xl:grid`).
   - Right social rail at ≥1280px: `absolute right-[18px] top-[18px] z-10 hidden w-[42px] flex-col border border-line bg-panel xl:flex` with five 42px cells: lucide `CircleDot size={20} strokeWidth={1.5}` in `text-muted` (with `border-b border-line`), then links with lucide `Twitter`, `Send`, `PenLine`, `Linkedin` (size 16), aria-labels "X / Twitter", "Telegram", "Journal", "LinkedIn", hover `text-accent`.
   - Row A: `gridlines hidden h-[62px] border-b border-line md:block` (empty).
-  - Row B (headline): `gridlines relative h-[150px] overflow-hidden border-b border-line md:h-[258px]`. Four 12px `bg-accent` squares: top ones at `left-[16px] top-[16px]` / `right-[16px] top-[16px]`, bottom ones at `bottom-[20px] left-[16px]` / `bottom-[20px] right-[16px]`. A wrapper `absolute inset-x-0 top-[22px] md:top-[42px]` holds the track `marquee-50 flex w-max` with two identical `<h1>` (second one `aria-hidden`): "Funding the frontier", classes `hero-title whitespace-nowrap pr-[0.4em] font-pixel text-[90px] leading-[0.89] text-ink2 md:text-[198px]` (Silkscreen renders it uppercase-looking). Under it, `absolute bottom-[16px] left-[50px] flex gap-[26px] text-[14px] uppercase` with "Funding" and "Frontier".
+  - Row B (headline): `gridlines relative h-[150px] overflow-hidden border-b border-line md:h-[258px]`. Four 12px `bg-accent` squares: top ones at `left-[16px] top-[16px]` / `right-[16px] top-[16px]`, bottom ones at `bottom-[20px] left-[16px]` / `bottom-[20px] right-[16px]`. A wrapper `absolute inset-x-0 top-[22px] md:top-[42px]` holds the track `marquee-50 flex w-max` with two identical `<h1>` (second one `aria-hidden`): "Funding the frontier", classes `hero-title whitespace-nowrap pr-[0.4em] font-pixel text-[90px] leading-[0.89] text-ink2 md:text-[198px]` (set in Fraunces 600, sentence case). Under it, `absolute bottom-[16px] left-[50px] flex gap-[26px] text-[14px] uppercase` with "Funding" and "Frontier".
   - Row C: `relative grid border-b border-line md:h-[285px] md:grid-cols-[330px_1fr_330px]`.
     - Text cell (`order-2 px-4 pb-6 pt-5 md:order-none md:border-r md:border-line md:px-[25px] md:pt-[38px]`): paragraph "Backing the sharpest onchain builders — turning early ideas into networks people use every day." (`keep max-w-[300px] text-[15px] leading-[1.45] md:text-[18px] md:leading-[25.2px]`), then orange button "Apply to the residency" (`btn-orange mt-[34px] inline-flex h-[42px] w-full max-w-[278px] items-center justify-center text-[14px] uppercase`).
-    - Device cell (`relative order-1 h-[300px] overflow-hidden md:order-none md:h-auto md:overflow-visible`): positioning wrapper `absolute left-1/2 top-[-10px] w-[300px] -translate-x-1/2 md:top-[-210px] md:w-[400px]` around SVG A1 (`floaty block w-full`, viewBox `0 0 400 520`), so the device rises over the headline row.
-    - Right cell (`order-3 hidden md:block`): a 180×180 `relative border border-line bg-ink2` box with four 8px corner ticks in `border-panel` at 14px insets and SVG A2 at `absolute inset-[30px]`; pinned to the bottom-right a bar `absolute bottom-0 right-0 flex h-[44px] w-[330px] border-l border-t border-line bg-panel` with "Our partners:" (`flex flex-1 items-center justify-center text-[14px] uppercase`) and two 44px arrow buttons (lucide `ChevronLeft` / `ChevronRight`, size 18, strokeWidth 2.5, aria-labels "Previous partners" / "Next partners"), the first with `border-l border-line`.
+    - Device cell (`relative order-1 h-[300px] overflow-hidden md:order-none md:h-auto md:overflow-visible`): positioning wrapper `absolute left-1/2 top-[-10px] w-[300px] -translate-x-1/2 md:top-[-210px] md:w-[400px]` plus the class `hero-media`, around the circuit-board video (`ph ph-hero notch`, aria-label "Close-up of a glowing circuit board"). On mobile the video is a 300px-wide 400:520 frame; from `md` `.hero-media` pins it to the cell (top 0 to bottom, 400px wide) so it never covers the headline row.
+    - Right cell (`order-3 hidden md:block`): a 180×180 `relative border border-line bg-ink2` box with four 8px corner ticks in `border-panel` at 14px insets and the photo tile `ph ph-tile` (processor held in tweezers, `1494083306499-e22e4a457632`); pinned to the bottom-right a bar `absolute bottom-0 right-0 flex h-[44px] w-[330px] border-l border-t border-line bg-panel` with "Our partners:" (`flex flex-1 items-center justify-center text-[14px] uppercase`) and two 44px arrow buttons (lucide `ChevronLeft` / `ChevronRight`, size 18, strokeWidth 2.5, aria-labels "Previous partners" / "Next partners"), the first with `border-l border-line`.
   - Partner strip: `relative overflow-hidden border-b border-line bg-panel md:ml-[calc(50%-660px)]` (starts at the frame's left edge and bleeds to the right viewport edge) with `marquee-40 flex w-max` repeating the partner list twice. Each cell: `flex h-[80px] w-[220px] shrink-0 items-center justify-center gap-[12px] border-r border-line md:h-[107px] md:w-[356px]` = mark SVG (section 19, `MARK[i % 8]`, 34px) + name; even cells `text-[24px] font-bold tracking-[-0.04em]`, odd cells `font-pixel text-[24px]`.
 
 7. Founder Fuel (`<section id="programs">`):
 - Container: `relative pt-[66px]`; frame `mx-auto max-w-[1320px] border-x border-line`.
-- Animation: title uses the wipe (section 18); bubbles loop with `move`; scroll reveal none; hover: orange button.
+- Animation: title uses the wipe (section 18); no loops; scroll reveal none; hover: orange button.
 - Layout: header row `grid grid-cols-[1fr_96px] border-y border-line md:h-[182px] md:grid-cols-[2fr_1fr_1fr]`; body `grid md:h-[700px] md:grid-cols-[1fr_2fr_1fr]`.
 - Content:
-  - Header: title cell `flex items-center border-r border-line bg-panel px-4 py-6 md:px-[48px]` with h2 "Founder fuel" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`); an empty `hidden md:block` cell; a bubble cell `relative flex md:border-l md:border-line` holding `brackets relative h-full w-full bg-panel md:w-[180px]` with three `bubble absolute` spans (left/top/width/height/duration): 24%/30%/34%/34%/9s, 46%/20%/30%/30%/12s, 42%/46%/32%/32%/7s.
+  - Header: title cell `flex items-center border-r border-line bg-panel px-4 py-6 md:px-[48px]` with h2 "Founder fuel" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`); an empty `hidden md:block` cell; a photo cell `relative flex md:border-l md:border-line` holding `brackets relative h-full w-full bg-panel md:w-[180px]` with the photo tile `ph ph-tile` (silicon wafer, `1587845323226-bad89242c735`).
   - Left column (`border-line md:border-r`): h3 block `flex h-[100px] items-start border-b border-line px-4 pt-6 md:h-[168px] md:px-[30px] md:pt-[52px]` with h3 "Fuel for onchain teams" (`flex gap-[10px] text-[18px] leading-[1.4] md:text-[22px] md:leading-[30.8px]`, led by an 8×8 `bg-ink` square with `mt-[11px]`). Then a checklist `grid grid-cols-2 md:block` of four rows `brackets flex h-[60px] items-center justify-center gap-[10px] border-b border-line text-[16px] md:h-[71px]` (rows 2 and 4 add `border-l md:border-l-0`), each with lucide `Check size={18} strokeWidth={3.5} strokeLinecap="square"` in `text-accent`: "Onchain AI", "Payments", "Infrastructure", "Gaming". Then `px-4 py-6 md:px-[36px] md:pt-[37px]` with orange button "Pitch your project" (`w-full max-w-[256px]`).
-  - Middle column (`relative hidden md:block`): a `sticky top-[80px]` wrapper with SVG A3 (`mx-auto block w-[360px]`, viewBox `0 0 360 700`).
+  - Middle column (`relative hidden md:block`): a `sticky top-[80px]` wrapper with the data-centre aisle video (`ph ph-tube notch`, 300×620, aria-label "Walking through a data centre aisle").
   - Right column (`border-line md:border-l`): `h-auto border-b border-line px-4 py-6 md:h-[168px] md:px-[32px] md:pt-[52px]` with h3 "Patient capital" (same h3 classes and square) and `ml-[18px] mt-[6px] text-[14px] text-muted` "Support across our network". Then `grid grid-cols-2` of two track cards (`flex h-[260px] flex-col border-b border-line bg-panel p-[15px] md:h-[297px]`, the first also `border-r`): top row `flex justify-between text-[12px]` with a 6px `bg-ink` square and "01" / "02"; an icon box `notch mt-[26px] grid aspect-[1.1] place-items-center bg-[#e9e9e9]` holding a 70×70 line icon (A4 / A5, `fill="none" stroke="#0e0e0e" strokeWidth="1.2"`); label at the bottom `mt-auto text-[15px] leading-[1.45]`: "Residency & Launch Track", "Pre-seed & Seed Checks".
 
 8. Program Title (`<section>`):
 - Container: `mx-auto grid h-[72px] max-w-[1320px] grid-cols-[96px_1fr] border border-line md:h-[182px] md:grid-cols-2`.
-- Animation: title wipe; one bubble loop; no reveal; no hover.
-- Content: left cell `relative flex border-r border-line` with `brackets relative h-full w-full bg-panel md:w-[180px]` holding one bubble (22%/22%/56%/56%/11s) and, from `md`, a 42×42 `border-b border-r border-line bg-panel` CircleDot cell; right cell `flex items-center justify-center bg-panel` with h2 "The program" (`font-pixel text-[34px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`).
+- Animation: title wipe; no loops; no reveal; no hover.
+- Content: left cell `relative flex border-r border-line` with `brackets relative h-full w-full bg-panel md:w-[180px]` holding the photo tile `ph ph-tile` (laptop keyboard in low light, `1597265936344-ab3da42c24fe`) and, from `md`, a 42×42 `border-b border-r border-line bg-panel` CircleDot cell; right cell `flex items-center justify-center bg-panel` with h2 "The program" (`font-pixel text-[34px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`).
 
 9. Program Detail (`<section>`):
 - Container: frame `mx-auto max-w-[1320px] border-x border-line`.
-- Animation: slider track `transition-transform duration-500 ease-out`; the SVG A6 token floats (`floaty` 7s) and spins (`spin-slow` 24s); no reveal; hover: arrows `hover:text-accent`, orange button, outline link `hover:bg-panel hover:text-accent`.
+- Animation: slider track `transition-transform duration-500 ease-out`; no reveal; hover: arrows `hover:text-accent`, orange button, outline link `hover:bg-panel hover:text-accent`.
 - Layout: header `grid grid-cols-1 border-b border-line md:h-[164px] md:grid-cols-[1fr_2fr_1fr]`; body `grid md:h-[656px] md:grid-cols-[1fr_2fr_1fr]` (side columns get `min-w-0`).
 - Content:
   - Header: left `px-4 py-6 md:px-[37px] md:pt-[52px]` h3 "Zero to mainnet" + muted "From whiteboard to listing"; empty middle; right (`hidden md:block`) h3 "Hands-on model" + muted "We stay past the wire".
   - Left body column (`min-w-0 md:border-r md:border-line`): slider viewport `overflow-hidden border-b border-line` with a `flex` track of the 11 services as track cards (same card as section 7, `h-[300px] w-1/2 shrink-0 border-r border-line md:h-[297px]`, numbered 01–11, icons from `serviceArt`); under it an arrow pair `flex h-[45px] w-[90px] border-b border-r border-line` (aria-labels "Previous" / "Next").
-  - Middle (`relative hidden overflow-hidden md:block`): SVG A6 (`mx-auto block w-[360px]`, viewBox `0 0 360 656`).
+  - Middle (`relative hidden overflow-hidden md:block`): a photo `ph ph-fill notch` of a founder sketching on a whiteboard (`1642957325322-10f21662f462`, 300×520, `crop=faces`).
   - Right column (`min-w-0 md:border-l md:border-line`): `border-b border-line px-4 py-6 md:h-[297px] md:px-[37px] md:pt-[52px]` paragraph (`max-w-[260px] text-[15px] leading-[1.5] md:text-[16px]`): "Shipping in web3 takes more than a wire transfer. We join your standups, open our network and stay through the hard quarters — so your launch lands with real users and a team that can carry it." Then `flex flex-col items-start gap-4 px-4 py-6 md:px-[24px] md:pt-[36px]` with orange button "Join the next cohort" (`w-full max-w-[282px]`) and an outline link "Read the playbook" (`inline-flex h-[61px] w-full max-w-[282px] items-center justify-between border border-line px-[20px] text-[14px] transition-colors duration-300 hover:bg-panel hover:text-accent`, lucide `ArrowUpRight size={16}`).
 
 10. Portfolio (`<section id="portfolio">`):
 - Container: `relative pt-[40px] md:pt-[120px]`; inner `relative mx-auto max-w-[1320px]`.
-- Animation: title wipe; two orange tiles in A7 float; slider `transition-transform duration-500`; no reveal; hover: project card arrow cell `group-hover:bg-ink group-hover:text-panel` (300ms), "View all projects" `hover:bg-ink hover:text-panel`.
+- Animation: title wipe; slider `transition-transform duration-500`; no reveal; hover: project card arrow cell `group-hover:bg-ink group-hover:text-panel` (300ms), "View all projects" `hover:bg-ink hover:text-panel`.
 - Layout: top `flex flex-col md:flex-row`; then the card slider.
 - Content:
   - Title panel `relative z-10 border border-line bg-panel px-4 py-6 md:w-[528px] md:px-[42px] md:py-[38px]`: eyebrow "Teams we've backed" (`flex items-center gap-[10px] text-[18px] md:text-[22px]`, 8px `bg-ink` square), h2 "Port" / line break / "folio" (`mt-[24px] font-pixel text-[64px] leading-[0.91] tracking-[-0.06em] md:mt-[34px] md:text-[120px]`).
-  - Illustration cell `relative h-[260px] flex-1 md:h-auto`: SVG A7 `absolute left-[2%] top-0 h-[260px] w-[96%] md:left-[90px] md:top-[-100px] md:h-[520px] md:w-[640px]`; counter link `absolute right-0 top-0 z-10 flex border border-line bg-panel md:right-[44px]` = `flex flex-col px-[20px] py-[16px]` ("All projects" `text-[15px]`, "14" `font-pixel text-[44px] leading-[1]`) + a 44px `bg-ink2 text-panel` cell with lucide `ArrowRight size={18} strokeWidth={2.5}`.
+  - Illustration cell `relative h-[260px] flex-1 md:h-auto`: photo `ph notch absolute left-[2%] top-0 h-[260px] w-[96%] md:left-[90px] md:top-[-100px] md:h-[520px] md:w-[640px]` (network cables in a server rack, `1558494949-ef010cbdcc31`, 640×520); counter link `absolute right-0 top-0 z-10 flex border border-line bg-panel md:right-[44px]` = `flex flex-col px-[20px] py-[16px]` ("All projects" `text-[15px]`, "14" `font-pixel text-[44px] leading-[1]`) + a 44px `bg-ink2 text-panel` cell with lucide `ArrowRight size={18} strokeWidth={2.5}`.
   - Slider block `relative mt-[60px] md:mt-[72px] md:pl-[66px]`: arrow pair `absolute left-[-41px] top-[128px] z-10 hidden h-[88px] w-[84px] border border-line bg-page md:flex` (first button `border-r border-line`, aria "Previous projects" / "Next projects"); viewport `overflow-hidden px-4 md:px-0`; track `flex gap-[16px] md:gap-[27px]` with 14 cards: `group flex w-[300px] shrink-0 flex-col border border-line bg-panel md:w-[382px]` = tag (`self-start border-b border-r border-line px-[10px] py-[6px] text-[12px]`), logo row (`flex h-[132px] items-center justify-center gap-[10px] border-b border-line`, mark 30px + name; every third card from index 1 uses `font-pixel text-[22px]`, the others `text-[22px] font-bold tracking-[-0.03em]`), then `grid grid-cols-[1fr_1fr_88px]`: a 2×2 stat grid (cells `border-b border-r border-line px-[16px] pb-[12px] pt-[16px]`, value `text-[20px] leading-none`, label `mt-[10px] text-[12px] text-muted`: "Funds raised", "Community growth", "Peak ROI", "Partners") and an arrow cell (`grid place-items-center border-b border-line`).
   - Under the slider `mt-[20px] flex justify-end px-4 md:px-[44px]`: link "View all projects" (`inline-flex h-[53px] items-center gap-3 bg-panel px-[24px] text-[16px] transition-colors duration-300 hover:bg-ink hover:text-panel`, ArrowRight 16).
 
 11. Press (`<section id="press">`):
 - Container: `relative pt-[47px] md:pt-[60px]`; inner `mx-auto max-w-[1320px]`.
-- Animation: title wipe; bubbles; scroll reveal on every article: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, ease: "easeOut", delay: (i % 4) * 0.08 }}`; hover: the article's ArrowUpRight moves `translate-x-[2px] -translate-y-[2px]` (300ms).
+- Animation: title wipe; scroll reveal on every article: `initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, ease: "easeOut", delay: (i % 4) * 0.08 }}`; hover: the article's ArrowUpRight moves `translate-x-[2px] -translate-y-[2px]` (300ms).
 - Layout: header `flex border border-line md:grid md:h-[182px] md:grid-cols-[660px_330px_1fr]`; slider below.
-- Content: title cell `flex flex-1 items-center bg-panel px-4 py-6 md:px-[36px]` h2 "In the press" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`); bubble cell `relative w-[96px] border-l border-line md:w-auto md:border-r` → `brackets relative h-full w-full bg-panel md:ml-[148px] md:w-[180px] md:border-x md:border-line` with bubbles 22%/34%/34%/34%/8s, 44%/22%/30%/30%/10s, 40%/48%/30%/30%/6s; arrow cell `hidden items-end justify-end md:flex` → `flex h-[54px] w-[138px] border-l border-t border-line` (aria "Previous articles" / "Next articles"). Slider viewport `overflow-hidden border-b border-line`, track `flex` of nine article links `brackets group flex h-[300px] w-[86%] shrink-0 flex-col px-[34px] pt-[40px] md:h-[392px] md:w-1/4`: row `flex items-start gap-[10px]` = mark (`MARK[(i + 2) % 8]`, 28px) + outlet (`text-[18px] font-bold tracking-[-0.03em]`) + ArrowUpRight 16 (`-mt-[8px]`); headline `mt-[30px] max-w-[250px] text-[14px] leading-[1.6] text-muted`.
+- Content: title cell `flex flex-1 items-center bg-panel px-4 py-6 md:px-[36px]` h2 "In the press" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]`); photo cell `relative w-[96px] border-l border-line md:w-auto md:border-r` → `brackets relative h-full w-full bg-panel md:ml-[148px] md:w-[180px] md:border-x md:border-line` with the photo tile `ph ph-tile` (patch panel full of network cables, `1544197150-b99a580bb7a8`); arrow cell `hidden items-end justify-end md:flex` → `flex h-[54px] w-[138px] border-l border-t border-line` (aria "Previous articles" / "Next articles"). Slider viewport `overflow-hidden border-b border-line`, track `flex` of nine article links `brackets group flex h-[300px] w-[86%] shrink-0 flex-col px-[34px] pt-[40px] md:h-[392px] md:w-1/4`: row `flex items-start gap-[10px]` = mark (`MARK[(i + 2) % 8]`, 28px) + outlet (`text-[18px] font-bold tracking-[-0.03em]`) + ArrowUpRight 16 (`-mt-[8px]`); headline `mt-[30px] max-w-[250px] text-[14px] leading-[1.6] text-muted`.
 
 12. Founder Notes (`<section id="founders">`):
 - Container: `relative pt-[60px] md:pt-[74px]`; inner `mx-auto max-w-[1320px]`.
-- Animation: title wipe; jack spins (22s); card reveal as in section 11 with delay `(i % 3) * 0.08`; no hover.
+- Animation: title wipe; card reveal as in section 11 with delay `(i % 3) * 0.08`; no hover.
 - Layout: header `flex border border-line md:grid md:h-[182px] md:grid-cols-[660px_1fr_180px]`; slider block `relative mt-[40px] md:mt-[73px] md:pl-[66px]`, arrow pair at `left-[-41px] top-[264px]` (same classes as section 10, aria "Previous notes" / "Next notes"), track `flex gap-[16px] md:gap-[27px]`.
-- Content: title cell `flex flex-1 items-center bg-panel px-4 py-6 md:justify-center md:px-[36px]` h2 "Founder notes"; middle (`relative hidden md:block md:border-l md:border-line`) h3 "Hear it from the teams" (`ml-[44px] mt-[62px] flex max-w-[220px] gap-[10px] text-[22px] leading-[30.8px]`) and a 42px CircleDot cell at the top-right (`border-b border-l border-line bg-panel`); right cell `relative w-[96px] bg-ink2 md:w-auto` with SVG A2 at `absolute inset-[18%]`. Seven cards `flex w-[300px] shrink-0 flex-col border border-line bg-panel md:min-h-[620px] md:w-[382px]`: top `flex items-center gap-[22px] px-[24px] pt-[26px]` = avatar `<img>` (`https://picsum.photos/id/<id>/120/120`, alt "Portrait of <name>", `notch h-[70px] w-[70px] object-cover grayscale md:h-[88px] md:w-[88px]`) + name h3 (`text-[20px] leading-[1.3] md:text-[22px]`) + role (`mt-[8px] text-[14px] text-muted`); body `mt-[52px] grid flex-1 grid-cols-[1fr_90px]` = quote (`px-[24px] pb-[24px] text-[13px] leading-[1.75]`) + cell `grid place-items-center border-l border-t border-line` with lucide `Twitter size={18}`.
+- Content: title cell `flex flex-1 items-center bg-panel px-4 py-6 md:justify-center md:px-[36px]` h2 "Founder notes"; middle (`relative hidden md:block md:border-l md:border-line`) h3 "Hear it from the teams" (`ml-[44px] mt-[62px] flex max-w-[220px] gap-[10px] text-[22px] leading-[30.8px]`) and a 42px CircleDot cell at the top-right (`border-b border-l border-line bg-panel`); right cell `relative w-[96px] bg-ink2 md:w-auto` with the photo tile `ph ph-tile` (circuit board close-up, `1765256931300-ceeaed648d21`). Seven cards `flex w-[300px] shrink-0 flex-col border border-line bg-panel md:min-h-[620px] md:w-[382px]`: top `flex items-center gap-[22px] px-[24px] pt-[26px]` = avatar `<img>` (`pic(id)` = Unsplash 240×240 `crop=faces`, alt "Portrait of <name>", `notch h-[70px] w-[70px] object-cover grayscale md:h-[88px] md:w-[88px]`) + name h3 (`text-[20px] leading-[1.3] md:text-[22px]`) + role (`mt-[8px] text-[14px] text-muted`); body `mt-[52px] grid flex-1 grid-cols-[1fr_90px]` = quote (`px-[24px] pb-[24px] text-[13px] leading-[1.75]`) + cell `grid place-items-center border-l border-t border-line` with lucide `Twitter size={18}`.
 
 13. Crew (`<section id="crew">`):
 - Container: `relative pt-[60px] md:pt-[74px]`; inner `mx-auto max-w-[1320px]`.
 - Animation: title wipe; card reveal with delay `(i % 4) * 0.08`; hover: "Bio" button `hover:text-accent`.
 - Layout: header `flex border border-line md:grid md:h-[206px] md:grid-cols-[660px_1fr_138px]`; slider viewport `mt-[40px] overflow-hidden px-4 md:mt-[72px] md:px-[27px]`, track `flex gap-[16px] md:gap-[57px]`.
-- Content: h2 "Our crew" (`md:text-[72px]`, otherwise as section 12); middle h3 "Operators backing operators" (`ml-[44px] mt-[60px] max-w-[260px]`); right `flex items-end` → arrows `flex h-[54px] w-[110px] border-l border-line md:w-[138px] md:border-t` (aria "Previous people" / "Next people"). Six cards `relative w-[240px] shrink-0 border border-line bg-panel md:w-[273px]`: head `h-[75px] border-b border-line pt-[16px] text-center` (name h3 `text-[16px]`, role `mt-[8px] text-[12px] uppercase text-muted`); photo frame `relative mx-[29px] border-x border-line` with `<img>` `https://picsum.photos/id/<id>/430/366` (`notch h-[183px] w-full object-cover grayscale`); foot `flex h-[55px] items-center justify-between border-t border-line` = 29px side cells (`border-r` / `border-l`) around a button "Bio" + lucide `Plus size={14}` in `text-accent` (`flex items-center gap-[6px] text-[12px] uppercase`, `aria-pressed`). Pressing it lays the bio over the photo: `absolute inset-0 bg-ink2/95 p-[16px] text-[12px] leading-[1.6] text-panel`.
+- Content: h2 "Our crew" (`md:text-[72px]`, otherwise as section 12); middle h3 "Operators backing operators" (`ml-[44px] mt-[60px] max-w-[260px]`); right `flex items-end` → arrows `flex h-[54px] w-[110px] border-l border-line md:w-[138px] md:border-t` (aria "Previous people" / "Next people"). Six cards `relative w-[240px] shrink-0 border border-line bg-panel md:w-[273px]`: head `h-[75px] border-b border-line pt-[16px] text-center` (name h3 `text-[16px]`, role `mt-[8px] text-[12px] uppercase text-muted`); photo frame `relative mx-[29px] border-x border-line` with `<img>` `pic(id, 215, 183)` (`notch h-[183px] w-full object-cover grayscale`); foot `flex h-[55px] items-center justify-between border-t border-line` = 29px side cells (`border-r` / `border-l`) around a button "Bio" + lucide `Plus size={14}` in `text-accent` (`flex items-center gap-[6px] text-[12px] uppercase`, `aria-pressed`). Pressing it lays the bio over the photo: `absolute inset-0 bg-ink2/95 p-[16px] text-[12px] leading-[1.6] text-panel`.
 
 14. FAQ (`<section id="faq">`):
 - Container: `relative pt-[60px] md:pt-[96px]`; inner `relative mx-auto max-w-[1320px]`; at ≥1280px an X-cross box at `absolute left-[-41px] top-0` (same as the hero box).
-- Animation: title wipe; bubbles; rows reveal with delay `i * 0.05`; opening a row rotates the orange plus 45° (300ms) and expands the answer with `grid-template-rows 0fr → 1fr` over 400ms.
+- Animation: title wipe; rows reveal with delay `i * 0.05`; opening a row rotates the orange plus 45° (300ms) and expands the answer with `grid-template-rows 0fr → 1fr` over 400ms.
 - Layout: header `grid grid-cols-[1fr_96px] border border-line md:h-[182px] md:grid-cols-[330px_330px_1fr]`, then a `h-px bg-line` rule, then seven rows.
-- Content: title cell `flex items-center justify-center bg-panel px-4 py-6` h2 "FAQ" (`font-pixel text-[48px] leading-[0.91] tracking-[-0.06em] md:text-[72px]`); bubble cell `relative border-l border-line` → `brackets relative h-full w-full bg-panel md:ml-[150px] md:w-[180px] md:border-x md:border-line` with bubbles 24%/30%/34%/34%/13s and 46%/42%/30%/30%/5s; text cell `col-span-2 border-t border-line px-4 py-5 md:col-span-1 md:border-t-0 md:px-[134px] md:pt-[60px]` with h3 "Common questions" and muted "Short answers to what founders ask us first". Each row `border-b border-line`: `<button aria-expanded>` `flex w-full items-center justify-between gap-4 px-4 py-[18px] text-left md:px-[45px] md:py-[20px]` with the question h3 (`text-[14px] leading-[1.5] md:text-[16px]`) and `notch grid h-[40px] w-[40px] shrink-0 place-items-center bg-accent md:h-[50px] md:w-[50px]` holding lucide `Plus size={26} strokeWidth={1.6}`; answer `max-w-[820px] px-4 pb-[24px] text-[14px] leading-[1.7] text-muted md:px-[45px]`.
+- Content: title cell `flex items-center justify-center bg-panel px-4 py-6` h2 "FAQ" (`font-pixel text-[48px] leading-[0.91] tracking-[-0.06em] md:text-[72px]`); photo cell `relative border-l border-line` → `brackets relative h-full w-full bg-panel md:ml-[150px] md:w-[180px] md:border-x md:border-line` with the photo tile `ph ph-tile` (code on a laptop screen, `1555066931-4365d14bab8c`); text cell `col-span-2 border-t border-line px-4 py-5 md:col-span-1 md:border-t-0 md:px-[134px] md:pt-[60px]` with h3 "Common questions" and muted "Short answers to what founders ask us first". Each row `border-b border-line`: `<button aria-expanded>` `flex w-full items-center justify-between gap-4 px-4 py-[18px] text-left md:px-[45px] md:py-[20px]` with the question h3 (`text-[14px] leading-[1.5] md:text-[16px]`) and `notch grid h-[40px] w-[40px] shrink-0 place-items-center bg-accent md:h-[50px] md:w-[50px]` holding lucide `Plus size={26} strokeWidth={1.6}`; answer `max-w-[820px] px-4 pb-[24px] text-[14px] leading-[1.7] text-muted md:px-[45px]`.
 
 15. Journal (`<section id="journal">`):
 - Container: `relative pt-[60px] md:pt-[70px]`; inner `mx-auto max-w-[1320px]`.
 - Animation: title wipe; post reveal with delay `i * 0.08`; hover: "Read the journal" `hover:bg-ink hover:text-panel`.
 - Layout: header `grid border border-line md:h-[184px] md:grid-cols-[660px_330px_1fr]`; slider block `relative mt-[40px] md:mt-[72px] md:pl-[108px]`, arrows at `left-[-41px] top-[208px]` (aria "Previous posts" / "Next posts"), track `flex gap-[16px] md:gap-[214px]`.
-- Content: h2 "Field notes" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[72px]`, centred in `bg-panel`); middle `brackets flex flex-col items-start justify-center border-t border-line px-4 py-5 md:border-l md:border-t-0 md:px-[92px]` with link "Read the journal" (`inline-flex h-[53px] items-center whitespace-nowrap bg-panel px-[24px] text-[16px]`) and under it a 42px `bg-ink2 text-panel` ArrowRight cell; right `hidden md:block` with a top-right CircleDot cell. Three posts `w-[300px] shrink-0 rounded-[8px] md:w-[446px]`: art box `relative overflow-hidden rounded-[8px] border border-line` with SVG `postArt[k]` (viewBox `0 0 446 250`) and a label `absolute bottom-0 left-0 max-w-[60%] bg-panel px-[16px] py-[10px] text-[15px] leading-[1.3]`; title h3 `mt-[24px] text-[18px] leading-[1.45] md:text-[22px]`; author row `mt-[30px] flex items-center gap-[10px] text-[14px]` = `<img>` `https://picsum.photos/id/978/120/120` (alt "Clara Voss", `h-[34px] w-[34px] object-cover grayscale`) + muted "by" + "Clara Voss"; meta row `mt-[18px] flex justify-between border-y border-line py-[16px] text-[13px]` with category and date.
+- Content: h2 "Field notes" (`font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[72px]`, centred in `bg-panel`); middle `brackets flex flex-col items-start justify-center border-t border-line px-4 py-5 md:border-l md:border-t-0 md:px-[92px]` with link "Read the journal" (`inline-flex h-[53px] items-center whitespace-nowrap bg-panel px-[24px] text-[16px]`) and under it a 42px `bg-ink2 text-panel` ArrowRight cell; right `hidden md:block` with a top-right CircleDot cell. Three posts `w-[300px] shrink-0 rounded-[8px] md:w-[446px]`: art box `relative overflow-hidden rounded-[8px] border border-line` with the cover photo `ph ph-post` from `postPhotos[k]` (446×250, alt as listed) and a label `absolute bottom-0 left-0 max-w-[60%] bg-panel px-[16px] py-[10px] text-[15px] leading-[1.3]`; title h3 `mt-[24px] text-[18px] leading-[1.45] md:text-[22px]`; author row `mt-[30px] flex items-center gap-[10px] text-[14px]` = `<img>` `pic("1685760259914-ee8d2c92d2e0")` (alt "Clara Voss", `h-[34px] w-[34px] object-cover grayscale`) + muted "by" + "Clara Voss"; meta row `mt-[18px] flex justify-between border-y border-line py-[16px] text-[13px]` with category and date.
 
 16. The Footer (`<footer id="apply">`):
 - Container: `relative mt-[60px] md:mt-[110px]`.
@@ -391,6 +394,19 @@ Sections stack full width in this exact order: Nav, Hero, Founder Fuel, Program 
   "Portrait of Owen Fairley": "Owen Fairley 的照片",
   "Portrait of Hanna Berg": "Hanna Berg 的照片",
   "Portrait of Rafael Duarte": "Rafael Duarte 的照片",
+  "Close-up of a glowing circuit board": "发光电路板特写",
+  "Processor held in tweezers": "镊子夹着的处理器",
+  "Silicon wafer under studio light": "灯光下的硅晶圆",
+  "Walking through a data centre aisle": "走过数据中心的机柜通道",
+  "Laptop keyboard in low light": "暗光下的笔记本键盘",
+  "Founder sketching a plan on a whiteboard": "在白板上画方案的创始人",
+  "Network cables in a server rack": "机柜里的网线",
+  "Patch panel full of network cables": "插满网线的配线架",
+  "Close-up of a circuit board": "电路板特写",
+  "Code on a laptop screen": "笔记本屏幕上的代码",
+  "Founders working in a shared studio": "在共享工作室里忙碌的创始团队",
+  "Rocket trail arcing across the evening sky": "划过傍晚天空的火箭尾迹",
+  "Two founders mapping a plan on a whiteboard": "两位创始人在白板上梳理方案",
   "Your e-mail": "你的邮箱",
   "Subscribe": "订阅"
 }
@@ -450,21 +466,21 @@ const media = [
   ["Blocktalk", "Five lessons from a year of backing onchain games."]
 ];
 const notes = [
-  ["Mara Lindqvist", "Founder of Driftnet", 64, "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped."],
-  ["Tomas Achebe", "CEO of Lumapay", 1005, "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day."],
-  ["Ines Varga", "Co-Founder of Saltglass", 1027, "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room."],
-  ["Leah Okafor", "COO of Tidepool", 996, "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth."],
-  ["Jonah Reyes", "Founder of Mossgrid", 177, "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today."],
-  ["Priya Raman", "Head of Growth, Runeforge", 669, "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper."],
-  ["Daniel Kowal", "Founder of Wickbridge", 338, "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us."]
+  ["Mara Lindqvist", "Founder of Driftnet", "1699899657680-421c2c2d5064", "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped."],
+  ["Tomas Achebe", "CEO of Lumapay", "1605980776566-0486c3ac7617", "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day."],
+  ["Ines Varga", "Co-Founder of Saltglass", "1589729132389-8f0e0b55b91e", "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room."],
+  ["Leah Okafor", "COO of Tidepool", "1632765854612-9b02b6ec2b15", "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth."],
+  ["Jonah Reyes", "Founder of Mossgrid", "1596075780750-81249df16d19", "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today."],
+  ["Priya Raman", "Head of Growth, Runeforge", "1609436132311-e4b0c9370469", "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper."],
+  ["Daniel Kowal", "Founder of Wickbridge", "1558730234-d8b2281b0d00", "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us."]
 ];
 const crew = [
-  ["Sana Ortiz", "Residency director", 65, "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews."],
-  ["Mei Tanaka", "Platform lead", 832, "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on."],
-  ["Clara Voss", "Investment partner", 978, "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years."],
-  ["Owen Fairley", "Program manager", 1012, "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal."],
-  ["Hanna Berg", "Community lead", 1011, "Designs launch campaigns and the creator program that brings real early users to new products."],
-  ["Rafael Duarte", "Venture network", 1006, "Connects founders with follow-on investors and runs our quarterly investor days."]
+  ["Sana Ortiz", "Residency director", "1573497019940-1c28c88b4f3e", "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews."],
+  ["Mei Tanaka", "Platform lead", "1600481176431-47ad2ab2745d", "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on."],
+  ["Clara Voss", "Investment partner", "1685760259914-ee8d2c92d2e0", "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years."],
+  ["Owen Fairley", "Program manager", "1661859425965-0dc4dd6fb907", "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal."],
+  ["Hanna Berg", "Community lead", "1701096374092-bb70915fdc5c", "Designs launch campaigns and the creator program that brings real early users to new products."],
+  ["Rafael Duarte", "Venture network", "1522529599102-193c0d76b5b6", "Connects founders with follow-on investors and runs our quarterly investor days."]
 ];
 const faqs = [
   ["What is the residency program?", "A twelve-week, hands-on program for early teams. You get funding, weekly reviews with our partners and a launch plan built around your product, ending with a Demo Day in front of our investor network."],
@@ -480,60 +496,30 @@ const posts = [
   ["Planning Airdrops", "The Real Cost of Airdrops (and How to Plan for It Early)", "Playbooks", "September 2, 2026", 1],
   ["Pre-Seed Decks", "What We Look For in a Pre-Seed Deck, Slide by Slide", "Playbooks", "August 12, 2026", 2]
 ];
-const postArt = [
-  '<rect width="446" height="250" fill="#dcdcdc"/><path d="M0 200c80-40 160-40 240 0s160 40 206 10V250H0z" fill="#cfcfcf"/><circle cx="110" cy="180" r="38" fill="#ececec" stroke="#bdbdbd"/><circle cx="360" cy="70" r="26" fill="#ececec" stroke="#bdbdbd"/><rect x="220" y="60" width="120" height="120" rx="26" fill="#ff7120"/><rect x="236" y="76" width="88" height="88" rx="18" fill="#f6f6f6"/><rect x="248" y="88" width="64" height="64" rx="10" fill="#1b1b1b"/><rect x="272" y="112" width="16" height="16" fill="#ff7120"/><rect x="250" y="190" width="60" height="40" rx="8" fill="#ececec" stroke="#bdbdbd"/>',
-  '<rect width="446" height="250" fill="#e0e0e0"/><path d="M200 40a130 70 0 0 1 220 0z" fill="#ff7120"/><path d="M230 40a100 60 0 0 1 160 0z" fill="#f6f6f6"/><path d="M260 40a70 45 0 0 1 100 0z" fill="#ff7120"/><path d="M210 40l90 120M410 40l-90 120M310 40v120" stroke="#9e9e9e"/><rect x="282" y="150" width="56" height="56" rx="12" fill="#1b1b1b"/><rect x="302" y="170" width="16" height="16" fill="#ff7120"/><circle cx="240" cy="200" r="20" fill="#ececec" stroke="#bdbdbd"/><circle cx="390" cy="200" r="20" fill="#ececec" stroke="#bdbdbd"/>',
-  '<rect width="446" height="250" fill="#d9d9d9"/><g fill="#f6f6f6" stroke="#bdbdbd"><rect x="150" y="50" width="200" height="140" rx="10"/><rect x="170" y="70" width="160" height="12"/><rect x="170" y="92" width="110" height="8"/></g><rect x="170" y="112" width="40" height="60" fill="#ff7120"/><rect x="220" y="132" width="40" height="40" fill="#1b1b1b"/><rect x="270" y="150" width="40" height="22" fill="#9e9e9e"/><circle cx="380" cy="200" r="24" fill="#ececec" stroke="#bdbdbd"/>'
+const postPhotos: [string, string][] = [
+  ["1563461660947-507ef49e9c47", "Founders working in a shared studio"],
+  ["1457364887197-9150188c107b", "Rocket trail arcing across the evening sky"],
+  ["1580842455689-d11052308c25", "Two founders mapping a plan on a whiteboard"]
 ];
-const pic = (id: number, w = 120, h = 120) => `https://picsum.photos/id/${id}/${w}/${h}`;
+const photo = (id: string, w: number, h: number, crop = "entropy") => `https://images.unsplash.com/photo-${id}?w=${w * 2}&h=${h * 2}&q=80&auto=format&fit=crop&crop=${crop}`;
+const pic = (id: string, w = 120, h = 120) => photo(id, w, h, "faces");
 ```
 Self-drawn SVG markup (render each inside an `<svg aria-hidden="true">` with the given viewBox, e.g. via `dangerouslySetInnerHTML`):
 - A0 logo, viewBox `0 0 44 44`: `<rect x="2" y="2" width="40" height="40" rx="10" fill="#ff7120"/><rect x="9" y="9" width="26" height="26" rx="6" fill="#f6f6f6"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/><path d="M21 17.5h5.5V23" stroke="#0e0e0e" stroke-width="2" fill="none"/>`
 - A8 footer logo, viewBox `0 0 44 44`: `<rect x="2" y="2" width="40" height="40" rx="10" fill="none" stroke="#0e0e0e" stroke-width="4"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/>`
-- A1 hero device, viewBox `0 0 400 520`: `<defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".5" stop-color="#f7f7f7"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient></defs>
-          <rect x="170" y="0" width="60" height="120" rx="10" fill="url(#metal)" stroke="#c4c4c4"/>
-          <path d="M184 20v80M196 20v80M208 20v80M220 20v80" stroke="#bdbdbd"/>
-          <rect x="60" y="150" width="70" height="170" rx="18" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="270" y="150" width="70" height="170" rx="18" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="100" y="110" width="200" height="250" rx="40" fill="#efefef" stroke="#c9c9c9"/>
-          <rect x="135" y="160" width="130" height="130" rx="22" fill="#1b1b1b"/>
-          <g class="pulse-core"><rect x="160" y="185" width="80" height="80" rx="8" fill="#ff7120"/><path d="M170 200h60M170 215h60M170 230h60M170 245h60M185 190v70M200 190v70M215 190v70" stroke="#ffb27f" stroke-width="2"/></g>
-          <rect x="120" y="370" width="160" height="140" rx="30" fill="url(#metal)" stroke="#c4c4c4"/>
-          <rect x="85" y="400" width="40" height="34" rx="8" fill="#5a5a5a"/>
-          <line x1="40" y1="235" x2="60" y2="235" stroke="#9e9e9e"/><circle cx="30" cy="235" r="10" fill="#f6f6f6" stroke="#9e9e9e"/><rect x="25" y="230" width="10" height="10" fill="#ff7120"/>
-          <line x1="340" y1="235" x2="360" y2="235" stroke="#9e9e9e"/><circle cx="370" cy="235" r="10" fill="#f6f6f6" stroke="#9e9e9e"/>`
-- A2 jack shape, viewBox `0 0 120 120`: `<g class="spin-slow"><rect x="48" y="8" width="24" height="104" rx="12" fill="#efefef"/><rect x="48" y="8" width="24" height="104" rx="12" fill="#e0e0e0" transform="rotate(60 60 60)"/><rect x="48" y="8" width="24" height="104" rx="12" fill="#f6f6f6" transform="rotate(120 60 60)"/><circle cx="60" cy="18" r="5" fill="#9e9e9e"/><circle cx="60" cy="60" r="7" fill="#c9c9c9"/></g>`
-- A3 founder-fuel tube, viewBox `0 0 360 700`: `<defs><linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#d4d4d4"/><stop offset=".25" stop-color="#f4f4f4"/><stop offset=".75" stop-color="#f0f0f0"/><stop offset="1" stop-color="#cdcdcd"/></linearGradient></defs>
-            <rect x="40" y="0" width="280" height="90" rx="18" fill="url(#glass)" stroke="#c7c7c7"/>
-            <rect x="60" y="90" width="240" height="440" fill="#ececec" opacity=".55" stroke="#cfcfcf"/>
-            <line x1="180" y1="90" x2="180" y2="530" stroke="#d6d6d6"/>
-            <g class="floaty"><rect x="110" y="190" width="140" height="140" rx="28" fill="#ff7120"/><rect x="126" y="206" width="108" height="108" rx="18" fill="#f6f6f6"/><rect x="138" y="218" width="84" height="84" rx="10" fill="#1b1b1b"/><path d="M150 240h60M150 260h60M150 280h60M170 228v64M190 228v64" stroke="#2c2c2c"/><rect x="172" y="252" width="16" height="16" fill="#ff7120"/>
-              <line x1="180" y1="330" x2="180" y2="380" stroke="#9e9e9e"/><circle cx="180" cy="392" r="12" fill="#f6f6f6" stroke="#9e9e9e"/></g>
-            <rect x="60" y="445" width="240" height="6" fill="#ff7120"/>
-            <rect x="30" y="530" width="300" height="170" rx="24" fill="url(#glass)" stroke="#c7c7c7"/>`
-- A6 program tube, viewBox `0 0 360 656` (reuses the `glass` gradient from A3): `<rect x="60" y="0" width="240" height="560" fill="#ececec" opacity=".55" stroke="#cfcfcf"/>
-          <line x1="180" y1="0" x2="180" y2="560" stroke="#d6d6d6"/>
-          <g class="floaty" style="animation-duration:7s"><g class="spin-slow" style="animation-duration:24s"><rect x="105" y="140" width="150" height="150" rx="34" fill="#ff7120"/><rect x="128" y="163" width="104" height="104" rx="22" fill="none" stroke="#f6f6f6" stroke-width="8"/><rect x="166" y="201" width="28" height="28" fill="#f6f6f6"/></g></g>
-          <circle cx="110" cy="380" r="6" fill="#f6f6f6" stroke="#bdbdbd"/><circle cx="240" cy="110" r="5" fill="#f6f6f6" stroke="#bdbdbd"/><circle cx="220" cy="420" r="4" fill="#f6f6f6" stroke="#bdbdbd"/>
-          <rect x="60" y="470" width="240" height="6" fill="#ff7120"/>
-          <rect x="30" y="560" width="300" height="96" rx="24" fill="url(#glass)" stroke="#c7c7c7"/>`
-- A7 portfolio network, viewBox `0 0 640 520`: `<g stroke="#d2d2d2" stroke-width="14" stroke-linecap="round" fill="none"><path d="M160 60h330M160 60v330M80 230h500M400 230v250M160 390h240"/></g>
-          <g fill="#f3f3f3" stroke="#cfcfcf"><circle cx="160" cy="60" r="26"/><circle cx="160" cy="390" r="26"/><circle cx="80" cy="230" r="24"/><circle cx="580" cy="230" r="24"/><circle cx="400" cy="480" r="24"/><rect x="470" y="36" width="50" height="50" rx="10"/><rect x="134" y="205" width="52" height="52" rx="10"/></g>
-          <circle cx="80" cy="230" r="9" fill="#ff7120"/><circle cx="580" cy="230" r="9" fill="#ff7120"/><circle cx="400" cy="480" r="9" fill="#ff7120"/>
-          <g class="floaty"><rect x="220" y="140" width="170" height="170" rx="30" fill="#ff7120"/><rect x="238" y="158" width="134" height="134" rx="22" fill="#f6f6f6"/><rect x="252" y="172" width="106" height="106" rx="14" fill="#1b1b1b"/><path d="M252 207h106M252 243h106M287 172v106M323 172v106" stroke="#2e2e2e"/><rect x="295" y="215" width="20" height="20" fill="#ff7120"/></g>
-          <g class="floaty" style="animation-duration:8s"><rect x="500" y="320" width="120" height="120" rx="26" fill="#ff7120"/><rect x="514" y="334" width="92" height="92" rx="18" fill="#f6f6f6"/><rect x="524" y="344" width="72" height="72" rx="10" fill="#1b1b1b"/><rect x="552" y="372" width="16" height="16" fill="#ff7120"/></g>`
+
 - A4 / A5 track-card icons, viewBox `0 0 70 70`: `<path d="M8 38l22-12 22 12-22 12z"/><path d="M8 38v8l22 12 22-12v-8"/><path d="M30 50v8"/><path d="M26 14l14-7 14 7-14 7z"/><path d="M26 14v12l14 7 14-7V14"/>` and `<path d="M10 52h12V40h12V28h12V16h14"/><path d="M10 52l8 6h12V46h12V34h12V22h8"/><path d="M60 16v8"/><path d="M22 40v6M34 28v6M46 16v6"/>`
 
 20. Responsive Notes:
-- Below `md` (768px): nav links collapse behind the "Site links" button; the header is 74px; every three-column header becomes a title cell plus a 96px bubble / jack cell (`flex` or `grid-cols-[1fr_96px]`); sticky tubes and the program token are hidden; the hero headline is 90px and the device sits above the paragraph; sliders show one card plus a peek (`w-[300px]`, media `w-[86%]`); the checklist becomes 2×2; footer columns become 2×2.
+- Below `md` (768px): nav links collapse behind the "Site links" button; the header is 74px; every three-column header becomes a title cell plus a 96px photo cell (`flex` or `grid-cols-[1fr_96px]`); the sticky aisle video and the program photo are hidden; the hero headline is 90px and the hero video sits above the paragraph; sliders show one card plus a peek (`w-[300px]`, media `w-[86%]`); the checklist becomes 2×2; footer columns become 2×2.
 - From `xl` (1280px) the side boxes (X cross, social rail) appear outside the 1320px frame.
 - Respect `prefers-reduced-motion`: the CSS in section 2 removes loops and transitions, and Lenis is not started.
 
 21. Design Constraints (do not deviate):
-- Use exactly these colours: #e4e4e4, #f6f6f6, #0e0e0e, #1b1b1b, #636363, #9e9e9e, #848484, #ff7120 (plus the greys inside the given SVG art and #e9e9e9 icon boxes). Orange #ff7120 appears only on buttons, small corner squares, check marks, the plus tiles and inside the illustrations.
+- Use exactly these colours: #e4e4e4, #f6f6f6, #0e0e0e, #1b1b1b, #636363, #9e9e9e, #848484, #ff7120 (plus the greys inside the given SVG art and #e9e9e9 icon boxes). Orange #ff7120 appears only on buttons, small corner squares, check marks, the plus tiles and the logo marks.
 - Do not add box-shadows anywhere; depth comes only from 1px `border-line` hairlines and panel colour changes.
-- Corners stay square: no rounded corners on panels, cards or buttons. The only rounding is the bubble blob radius and the 8px journal posts; buttons get their shape from the 10–12px clip-path notches.
-- Only two type families: Silkscreen for display, Roboto Mono for everything else; all weights 400 except the bold wordmarks.
-- Do not add gradients, glows or blur beyond the `.gridlines`, `.brackets`, `.bubble` and SVG gradients given above.
+- Corners stay square: no rounded corners on panels, cards or buttons. The only rounding is the 8px journal posts; buttons get their shape from the 10–12px clip-path notches.
+- Only two type families: Fraunces 600 for display, Roboto Mono for everything else; body weights 400 except the bold wordmarks.
+- Do not add gradients, glows or blur beyond the `.gridlines` and `.brackets` given above; photos stay black and white.
 - Section titles always sit in a `bg-panel` box framed by hairlines; do not place big titles directly on the page grey.
 - Do not add sections, badges, icons or copy that are not listed above.

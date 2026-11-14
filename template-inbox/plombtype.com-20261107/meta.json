@@ -3,10 +3,26 @@
   "titleZh": "Pogo · 玩具色块单款字体样张页",
   "scope": "site",
   "category": "其他",
-  "tags": ["Type specimen", "Color-block rotation", "Giant display type", "Live type tester", "Glyph map", "Geometric toy illustrations", "Bilingual EN/ZH"],
-  "tagsZh": ["字体样张", "色块轮换", "巨型字样", "试打字区", "字符总览", "几何玩具插画", "中英双语"],
-  "description": "Single-typeface specimen page for a rounded toy-like font: full-bleed color blocks rotating blue, white, yellow and red, a 204px hero word over a flat geometric wind-up toy, weight list, giant figure, four editable type testers (weight, case, size, alignment), a bouncing BOING graphic, green sample rows under a sticky jack-in-the-box, a glyph map with preview card, credits and a tilted GET THE FONT! sticker.",
-  "descriptionZh": "圆润玩具感字体的单款样张页：蓝、白、黄、红整屏色块轮换，204px 首屏大字压在几何发条玩具上，字重列表、巨型数字、四个可编辑试打区（字重、大小写、字号、对齐）、会弹的 BOING 图形、吸顶玩具下的绿色字样行、带预览卡的字符总览、字体信息，以及一枚歪着贴的「免费下载」贴纸按钮。",
+  "tags": [
+    "Type specimen",
+    "Color-block rotation",
+    "Giant display type",
+    "Live type tester",
+    "Glyph map",
+    "Vintage toy photos",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "字体样张",
+    "色块轮换",
+    "巨型字样",
+    "试打字区",
+    "字符总览",
+    "复古玩具照片",
+    "中英双语"
+  ],
+  "description": "Single-typeface specimen page for a rounded toy-like font: full-bleed color blocks rotating blue, white, yellow and red, a 204px hero word over a photo of a red tin robot, weight list, giant figure, four editable type testers (weight, case, size, alignment), a BOING block with a rainbow spring photo, green sample rows beside a sticky wooden clown toy photo, a glyph map with preview card, credits and a tilted GET THE FONT! sticker over a round tin-robot photo.",
+  "descriptionZh": "圆润玩具感字体的单款样张页：蓝、白、黄、红整屏色块轮换，204px 首屏大字压在红色铁皮机器人照片上，字重列表、巨型数字、四个可编辑试打区（字重、大小写、字号、对齐）、配彩虹弹簧圈照片的 BOING 区、旁边吸顶木头小丑照片的绿色字样行、带预览卡的字符总览、字体信息，以及压在圆形铁皮机器人照片上、歪着贴的「免费下载」贴纸按钮。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

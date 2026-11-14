@@ -71,3 +71,8 @@
 
 - 8 张 Lorem Picsum 图全部换成 Unsplash 直链(见上面的素材来源表),alt 和中文翻译在 App.tsx、preview.html、prompt.md 三处同步,design-map 更新,封面重新生成
 - 验证:1440 / 390 下 8 张图全部加载、无横向溢出、无控制台错误;箭头切到第 2 屏正常;中文下 alt 无残留英文。compare.js 没重跑(只换了图片地址和 alt)
+
+## 上传记录
+
+- 2026-11-14:用户审核预览后要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `7b2abfb062ca`;上传前查重,线上没有同名模板
+- 验证(不登录):中英详情页、预览、封面都是 200,线上预览 24490 字节、封面 27110 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 6 个中文标签都在;线上共 116 个条目

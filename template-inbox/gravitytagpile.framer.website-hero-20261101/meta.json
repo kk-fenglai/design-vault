@@ -8,5 +8,5 @@
   "description": "One-screen hero where sixteen glossy pill tags drop from the top, pile up on the floor, and can be grabbed, thrown, or kicked up with a tap; matter-js physics, EN / 中文 switch.",
   "descriptionZh": "一屏式首屏：十六枚带光泽的胶囊标签从顶部落下堆在地面，可以抓起、甩出，或点一下地板把它们弹起来；matter-js 物理引擎，带中英切换。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "published"
 }

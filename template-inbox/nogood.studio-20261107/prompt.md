@@ -86,14 +86,14 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
 7. The Hero (`<section>`, 979px tall at 1440px):
 - Container: `grid md:grid-cols-[55%_1fr] lg:grid-cols-[50%_1fr_20%] bg-lime border-b border-ink`
 - Animation: no enter animation; the sticker rotates (`.badge-spin`) and the log cursor blinks (`.blink`). No scroll reveal.
-- Column 1 (`p-[10px] md:border-r border-ink`): a photo box `relative aspect-[0.73] overflow-hidden bg-sand` with the image `https://picsum.photos/id/366/800/1100` (must be exactly this URL, alt "Black and white desk with a keyboard, a mug and a hand on the mouse", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`) and Artwork A1 placed `badge-spin absolute right-[9%] bottom-[30%] w-[17%] h-auto`.
+- Column 1 (`p-[10px] md:border-r border-ink`): a photo box `relative aspect-[0.73] overflow-hidden bg-sand` with the image `https://images.unsplash.com/photo-1635183783375-98e857771351?w=800&h=1100&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A hand sketching with a pencil", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`) and Artwork A1 placed `badge-spin absolute right-[9%] bottom-[30%] w-[17%] h-auto`.
 - Column 2 (`flex flex-col lg:border-r border-ink`):
   - `<h1>` inside `p-[10px]`: "Drawings built from old machines, night radio and the open internet." (`text-[28.8px] leading-[28.8px] md:text-[48px] md:leading-[48px] tracking-[-0.48px] max-w-[400px]`)
   - Paragraph pushed to the bottom (`mt-[40px] md:mt-auto p-[10px] text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]`): "I'm Ines, drawing as Offkey from a small studio in Lisbon. The alias started in 2020 as a place to try things out and make work that actually felt like mine."
   - System log (`border-t border-ink`): header `px-[10px] pt-[10px] pb-[28px] font-pixel text-[16px] uppercase tracking-[0.8px]` reading "System log" followed by a blinking `_` (`.blink`, `aria-hidden`); then five rows `grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink`, label `font-pixel text-[12.8px] uppercase tracking-[0.8px]`, value link `text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate`: Project → "Signal Fair Poster" (`#work`); Product → "The Offkey Book" (`#book`); Extra → "Book press pack" (`#book`); Status → "Packed, signed, posted" (`#shop`); Patreon → "Phone Wallpaper / Nov '26" (`#patreon`).
 - Column 3 (`hidden lg:flex flex-col`):
   - Now block `p-[10px] border-b border-ink`: label "Now" (`font-pixel text-[16px] uppercase tracking-[0.8px]`); paragraph `mt-[4px] text-[16px] leading-[24px]`: "I opened a Patreon and, as usual, it became my newest fixation. Commissions are slow, so I'm spending the month on" + link "The Offkey Book" (underlined, `#book`) + "."; then link "Read more" (`inline-block mt-[24px] text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors`, `#patreon`).
-  - Shop block `p-[10px] border-b border-ink`: label = link "Shop" (underlined) + "> Latest"; a link box `block mt-[10px] aspect-square bg-ink2 overflow-hidden` (`aria-label="The Offkey Book — €65"`) holding Artwork A2 (`w-full h-full`); caption link "The Offkey Book — €65" (`inline-block mt-[8px] text-[16px] underline underline-offset-[3px]`).
+  - Shop block `p-[10px] border-b border-ink`: label = link "Shop" (underlined) + "> Latest"; a link box `relative block mt-[10px] aspect-square bg-ember overflow-hidden` (`aria-label="The Offkey Book — €65"`) holding the photo `https://images.unsplash.com/photo-1693513190160-53065d2b982c?w=600&h=600&q=80&auto=format&fit=crop` (must be exactly this URL, alt "An old writing desk under framed sketches", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`); caption link "The Offkey Book — €65" (`inline-block mt-[8px] text-[16px] underline underline-offset-[3px]`).
   - Supporters block `mt-auto p-[10px]`: label "Recent supporters" (`mb-[10px]`), then `<ul class="flex flex-col gap-[6px]">` of five rows `flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]`, name `text-[16px]`, amount `font-pixel text-[12px] uppercase`: Juno Park — 3 coffees; teo_draws — 1 coffee; Bas — 5 coffees; Paper Moth Club — 1 coffee; rr91 — 1 coffee.
 
 8. The Featured Strip (`<section>`, 228px tall at 1440px):
@@ -112,16 +112,16 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
 - Animation: scroll reveal on every tile: `<motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay }}>` with `delay` 0 / 0.1 (column 1 top / bottom), 0.1 / 0.2 (column 2), 0.2 / 0.3 (column 3). Hover: tag background → lime (`hover:bg-lime transition-colors`).
 - Tile: `<motion.article class="p-[10px] border-b border-ink2">` → image box `relative aspect-[{ratio}] overflow-hidden {bg}` → caption `flex items-center gap-[10px] pt-[10px]` with `<span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]">{TITLE} / <span class="font-sans normal-case tracking-normal text-[14px]">{Client}</span></span>` and a tag link `inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors`.
 - Tiles (column, ratio, picture, title, client, tag):
-  - Column 1 top: `aspect-[0.8] bg-ember`, photo `https://picsum.photos/id/26/920/1150` (must be exactly this URL, alt "Headphones, glasses and a watch laid out on grey felt", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`) — "Low Battery" / "Halcyon Audio" / "Ad campaign".
-  - Column 1 bottom: `aspect-[0.67]`, Artwork A3 (`absolute inset-0 w-full h-full`) — "Copper Mine" / "Ferrous Radio" / "Event poster".
-  - Column 2 top: `aspect-[0.84]`, Artwork A4 — "Night Shift" / "Grainline" / "Editorial".
-  - Column 2 bottom: `aspect-[0.67] bg-lime`, photo `https://picsum.photos/id/60/920/1373` (must be exactly this URL, alt "Desk seen from above with a monitor, tablet, keyboard and notebook", same image classes) — "Repair Shop" / "Openbench" / "Illustration".
-  - Column 3 top: `aspect-[0.67]`, Artwork A5 — "Signal Fair 5" / "Fairground Co." / "Event poster".
-  - Column 3 bottom: `aspect-[0.84]`, Artwork A6 — "Solder Sunday" / "Wirehouse" / "Illustration".
+  - Column 1 top: `aspect-[0.8] bg-ember`, photo `https://images.unsplash.com/photo-1484704849700-f032a568e944?w=920&h=1150&q=80&auto=format&fit=crop` (must be exactly this URL, alt "Vintage headphones on a desk", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`) — "Low Battery" / "Halcyon Audio" / "Ad campaign".
+  - Column 1 bottom: `aspect-[0.67] bg-lime`, photo `https://images.unsplash.com/photo-1509281373149-e957c6296406?w=920&h=1373&q=80&auto=format&fit=crop` (must be exactly this URL, alt "An old television on a stool against a brick wall", same image classes) — "Copper Mine" / "Ferrous Radio" / "Event poster".
+  - Column 2 top: `aspect-[0.84] bg-lime`, photo `https://images.unsplash.com/photo-1688039763740-9036cb5d566e?w=920&h=1095&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A studio microphone lit up at night", same image classes) — "Night Shift" / "Grainline" / "Editorial".
+  - Column 2 bottom: `aspect-[0.67] bg-ember`, photo `https://images.unsplash.com/photo-1676630444903-163fe485c5d1?w=920&h=1373&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A repairer soldering a circuit board under a magnifier", same image classes) — "Repair Shop" / "Openbench" / "Illustration".
+  - Column 3 top: `aspect-[0.67] bg-ember`, photo `https://images.unsplash.com/photo-1764151825324-4be510cd1e0f?w=920&h=1373&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A radio mast rising out of the haze", same image classes) — "Signal Fair 5" / "Fairground Co." / "Event poster".
+  - Column 3 bottom: `aspect-[0.84] bg-sand`, photo `https://images.unsplash.com/photo-1581090465980-58ea88b43443?w=920&h=1095&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A soldering iron tip with a wisp of smoke", same image classes) — "Solder Sunday" / "Wirehouse" / "Illustration".
 
 11. The Book (`<div id="book">`, 871px tall at 1440px):
 - Container: `flex flex-col md:flex-row bg-ink text-cream` (a flex row with unequal columns, not a grid).
-- Animation: the picture box swaps Artwork A7 (`.slide-a`) and the photo (`.slide-b`) every 4s with `steps(1)`; no scroll reveal. Hover: button background → lime.
+- Animation: the picture box swaps the two photos (`.slide-a` and `.slide-b`) every 4s with `steps(1)`; no scroll reveal. Hover: button background → lime.
 - Left `md:w-[39.5%] flex flex-col p-[10px] pb-[24px] md:pb-[10px] md:border-r border-ink2`:
   - `<h1 class="keep font-display text-[72px] leading-[64.8px] md:text-[88px] md:leading-[79.2px] uppercase text-lime">` "The Offkey Book"
   - Paragraph `mt-[64px] md:mt-auto text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]`: "A self-published art book collecting five years of commissions and personal work, with notes on the ideas and machines behind each piece."
@@ -129,7 +129,7 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
   - Row `grid grid-cols-2 gap-[10px] py-[8px] border-t border-ink2`: "The Offkey Book" (`text-[16px]`) | "€65" (`text-right font-pixel text-[16px]`).
   - Row `grid grid-cols-2 gap-[10px] pb-[10px] font-mono text-[12px]`: "Signed & numbered — 61 / 300 left" | "+ shipping" (`text-right`).
   - Button link `flex items-center justify-center h-[30px] rounded-[2px] bg-cream text-ink font-pixel text-[16px] uppercase tracking-[0.8px] hover:bg-lime transition-colors`: "Reserve a copy" (`#shop`).
-- Right `flex-1 p-[10px]`: box `relative aspect-square overflow-hidden bg-ink2` holding Artwork A7 (`slide-a absolute inset-0 w-full h-full`) and `<div class="slide-b absolute inset-0 bg-ember">` with the photo `https://picsum.photos/id/24/1200/1200` (must be exactly this URL, alt "An open book lying on a wooden table", `w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`).
+- Right `flex-1 p-[10px]`: box `relative aspect-square overflow-hidden bg-ink2` holding `<div class="slide-a absolute inset-0 bg-lime">` with the photo `https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=1200&h=1200&q=80&auto=format&fit=crop` (must be exactly this URL, alt "Pulling a screen print by hand", `w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`) and `<div class="slide-b absolute inset-0 bg-ember">` with the photo `https://images.unsplash.com/photo-1670830977838-d56c4af8e97e?w=1200&h=1200&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A desk under a wall of animal sketches", `w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`).
 
 12. The Patreon Block (`<section id="patreon">`, 732px tall at 1440px):
 - Container: `grid md:grid-cols-[40%_35%_1fr] border-y border-ink` (cream page background shows through).
@@ -138,11 +138,11 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
   - `<h1 class="text-[28.8px] leading-[28.8px] md:text-[48px] md:leading-[48px] tracking-[-0.48px]">` "Back Offkey on" + link "Patreon" (`underline underline-offset-[4px] hover:text-slate transition-colors`) + "and help me draw more of my own work."
   - Paragraph `mt-[32px] md:mt-auto text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]`: link "Patreon" (underlined) + "is where I post sketches, process notes and the long story behind each piece, plus the odd rant about the gadgets I can't stop drawing."
   - Button link `mt-[16px] flex items-center justify-center h-[30px] rounded-[2px] bg-ink text-cream font-pixel text-[16px] uppercase tracking-[0.8px] hover:bg-slate transition-colors`: "Join on Patreon".
-- Middle `p-[10px] md:border-r border-ink`: box `aspect-[0.68] bg-ink overflow-hidden` holding Artwork A8 (`w-full h-full`).
+- Middle `p-[10px] md:border-r border-ink`: box `relative aspect-[0.68] bg-sand overflow-hidden` holding the photo `https://images.unsplash.com/photo-1593472807861-5bb884af28f6?w=900&h=1324&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A pencil portrait drawing in a sketchbook", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`).
 - Right `hidden md:flex flex-col gap-[10px] p-[10px]`:
   - Label "Latest on Patreon" (`font-pixel text-[16px] uppercase tracking-[0.8px]`).
-  - Card link `group block border border-ink rounded-[2px] p-[10px]`: photo box `relative aspect-[1.67] overflow-hidden bg-lime` with `https://picsum.photos/id/160/680/408` (must be exactly this URL, alt "A phone lying face up on a desk", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply` + the hover zoom classes); then `block mt-[18px] text-[16px] underline underline-offset-[3px]` "Phone Wallpaper / November '26"; `block mt-[18px] text-[15px] leading-[24px]` "One of the last pieces from The Offkey Book, reworked as a bright phone wallpaper and a dark desktop version."; `block mt-[18px] font-mono text-[12px]` "02/11/2026".
-  - Two row links `flex items-center gap-[12px] border border-ink rounded-[2px] p-[10px]`, each with a 48px thumbnail (Artwork A9 and A10, `size-[48px] shrink-0`), an underlined title `text-[16px]` and a date `font-mono text-[12px] mt-[4px]`: "The Monthly Notes / October '26" — "30/10/2026"; "Hello from Offkey Patreon" — "27/10/2026".
+  - Card link `group block border border-ink rounded-[2px] p-[10px]`: photo box `relative aspect-[1.67] overflow-hidden bg-lime` with `https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=680&h=408&q=80&auto=format&fit=crop` (must be exactly this URL, alt "A cassette tape with loose ribbon on orange", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply` + the hover zoom classes); then `block mt-[18px] text-[16px] underline underline-offset-[3px]` "Phone Wallpaper / November '26"; `block mt-[18px] text-[15px] leading-[24px]` "One of the last pieces from The Offkey Book, reworked as a bright phone wallpaper and a dark desktop version."; `block mt-[18px] font-mono text-[12px]` "02/11/2026".
+  - Two row links `flex items-center gap-[12px] border border-ink rounded-[2px] p-[10px]`, each with a 48px photo thumbnail (`https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=96&h=96&q=80&auto=format&fit=crop` and `https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=96&h=96&q=80&auto=format&fit=crop`, `alt=""`, `size-[48px] shrink-0 object-cover grayscale contrast-125`), an underlined title `text-[16px]` and a date `font-mono text-[12px] mt-[4px]`: "The Monthly Notes / October '26" — "30/10/2026"; "Hello from Offkey Patreon" — "27/10/2026".
 
 13. The Radio Header (`<section id="radio">`, 248px tall at 1440px):
 - Container: `grid md:grid-cols-[30%_45%_1fr] bg-lime border-b border-ink`
@@ -155,7 +155,7 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
 - Container: `bg-lime p-[10px] border-b border-ink` → box `relative aspect-[0.9] md:aspect-[1.78] overflow-hidden bg-lime`.
 - Animation: the on-air and live dots blink (`.blink`); no reveal. Hover: control text → lime.
 - Content:
-  - Photo `https://picsum.photos/id/1078/1600/900` (must be exactly this URL, alt "An office tower at night with rows of lit windows", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`).
+  - Photo `https://images.unsplash.com/photo-1633294666093-ab54f43a947a?w=1600&h=900&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.8` (must be exactly this URL, alt "A wall stacked with vintage radios", `absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`).
   - Bottom shade `absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[#1c1c1c]/70 to-transparent`.
   - Player window `absolute left-[12px] top-[12px] md:left-[24px] md:top-[24px] w-[calc(100%-24px)] md:w-[340px] bg-ink text-cream border border-cream`: title bar `flex items-center justify-between h-[26px] px-[10px] border-b border-cream font-pixel text-[12.8px] uppercase tracking-[0.8px]` with `<span class="flex-1">Offkey radio</span>` and a blinking 6px `bg-signal` dot + "On air"; body `p-[10px] font-mono text-[12px] leading-[18px]`: "Now playing" (`uppercase`), "Low Tide Club — Slow Static" (`text-lime`), progress track `mt-[10px] h-[6px] bg-ink2` with fill `h-full w-[38%] bg-lime`, "01:42 / 04:31" (`mt-[6px]`).
   - Controls `absolute left-[12px] right-[12px] bottom-[12px] md:left-[24px] md:right-auto md:bottom-[24px] flex gap-[2px]`, four cells `md:w-[160px] h-[44px] grid place-items-center bg-ink font-pixel text-[13px] uppercase tracking-[0.8px]`, each with an inner `inline-flex items-center gap-[8px]`: button lucide `SkipBack size={16}` + "Prev" (`hidden md:grid`, `text-cream hover:text-lime transition-colors`); button lucide `Play size={16}` + "Play" (`flex-1 md:flex-none`, visible at every width); button lucide `SkipForward size={16}` + "Next" (`hidden md:grid`); span `hidden md:grid text-lime` with a blinking 8px `bg-signal` dot + "Live".
@@ -167,18 +167,18 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
 
 16. The Shop (`<div id="shop">`, 1072px tall at 1440px):
 - Container: `flex flex-col md:flex-row border-b border-ink`
-- Animation: no reveal; hover zooms each product artwork (`transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]`).
+- Animation: no reveal; hover zooms each product photo (`transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]`).
 - Left `md:w-[30%] p-[10px] md:border-r border-ink`: sticky paragraph `md:sticky md:top-[10px] text-[28px] leading-[32px] md:text-[32px] md:leading-[35.2px] tracking-[-0.32px]`: "Small batches, printed nearby. Packed by hand and posted from the Lisbon studio."
-- Right `flex-1 grid grid-cols-1 sm:grid-cols-2 gap-[10px] p-[10px]`: four `group block` links, each a square box `aspect-square overflow-hidden` (background `bg-sand`, the third `bg-ink`) holding an artwork with the hover zoom classes, and a caption `block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]`:
-  - Artwork A11 — "The Offkey Book — €65"
-  - Artwork A12 — "Night Market Print — 50x70cm — €110"
-  - Artwork A13 — "Gold Line Print — 50x70cm — Sold out"
-  - Artwork A14 — "Repair Club Tee — Black — €32"
+- Right `flex-1 grid grid-cols-1 sm:grid-cols-2 gap-[10px] p-[10px]`: four `group block` links, each a square box `aspect-square overflow-hidden` (backgrounds `bg-sand`, `bg-lime`, `bg-ember`, `bg-sand`) holding a photo (`w-full h-full object-cover grayscale contrast-125 mix-blend-multiply` + the hover zoom classes, `loading="lazy"`), and a caption `block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]`:
+  - photo `https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?w=1000&h=1000&q=80&auto=format&fit=crop` (alt "A sketchbook and pencil on a wooden table") — "The Offkey Book — €65"
+  - photo `https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?w=1000&h=1000&q=80&auto=format&fit=crop` (alt "Two framed prints on a white wall") — "Night Market Print — 50x70cm — €110"
+  - photo `https://images.unsplash.com/photo-1558882224-dda166733046?w=1000&h=1000&q=80&auto=format&fit=crop` (alt "A framed grid of yellow artworks") — "Gold Line Print — 50x70cm — Sold out"
+  - photo `https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=1000&h=1000&q=80&auto=format&fit=crop` (alt "A plain black T-shirt") — "Repair Club Tee — Black — €32"
 
 17. The Footer (`<footer>`, about 850px tall at 1440px):
 - Container: `bg-lime`
 - Animation: none (link hover colour only).
-- Collage `p-[10px]` holding Artwork A15 (`block w-full h-auto`).
+- Collage `p-[10px]` holding the photo `https://images.unsplash.com/photo-1436918898788-ebce04d38e46?w=2840&h=946&q=80&auto=format&fit=crop` (alt "Wooden letterpress type spread across a table", `width=1420 height=473`, `block w-full h-auto grayscale contrast-125 mix-blend-multiply`, `loading="lazy"`) so it prints lime on the footer.
 - Grid `grid md:grid-cols-[1fr_200px_288px] gap-y-[24px] px-[10px] pb-[14px]`:
   - Column 1 `flex flex-col`: `<h1 class="font-display text-[32px] leading-[32px] md:text-[48px] md:leading-[48px] uppercase max-w-[460px]">` "Freelance drawings built from old machines, night radio and the open internet."; paragraph `mt-[40px] text-[16px]`: "Say hello —" + link "hello@offkey.example" (underlined).
   - Columns 2 and 3: `<ul class="flex flex-col justify-end md:items-end gap-[2px] font-pixel text-[20px] leading-[28px] uppercase tracking-[0.8px]">`, links `underline underline-offset-[3px] hover:text-slate transition-colors`: Work, Shop, About, Now, Radio | Mastodon, Bluesky, Patreon, X, Instagram.
@@ -287,28 +287,28 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
   "Offkey home": "Offkey 首页",
   "Language": "语言",
   "Open menu": "打开菜单",
-  "Black and white desk with a keyboard, a mug and a hand on the mouse": "黑白桌面：键盘、马克杯和握着鼠标的手",
-  "Three stacked orange copies of the art book": "三本叠放的橙色画集",
-  "Headphones, glasses and a watch laid out on grey felt": "摆在灰色毛毡上的耳机、眼镜和手表",
-  "Abstract poster: a cream cube split by orange lightning on black": "抽象海报：黑底上被橙色闪电劈开的米色立方体",
-  "Abstract poster: a black monitor showing a pixel moon on neon green": "抽象海报：荧光绿底上显示像素月亮的黑色显示器",
-  "Desk seen from above with a monitor, tablet, keyboard and notebook": "俯拍的桌面：显示器、平板、键盘和笔记本",
-  "Abstract poster: a black radio mast sending rings under a green sun": "抽象海报：绿色太阳下发出同心圆的黑色电台铁塔",
-  "Abstract poster: a soldering iron over circuit lines on sand": "抽象海报：沙色底上的电烙铁与电路线",
-  "Eight copies of the art book stacked on a dark table": "深色桌面上叠放的八本画集",
-  "An open book lying on a wooden table": "摊开在木桌上的书",
-  "Line drawing of an old monitor, keyboard and speakers joined by cables": "线稿：用线缆连在一起的旧显示器、键盘和音箱",
-  "A phone lying face up on a desk": "平放在桌上的手机",
-  "An office tower at night with rows of lit windows": "夜里亮着一排排窗户的办公楼",
-  "Three orange copies of the art book fanned out": "扇形摊开的三本橙色画集",
-  "A framed green print with black squares and a ring": "装框的绿色版画，上面是黑色方块和圆环",
-  "A dark framed print drawn in thin gold lines": "用细金线绘制的深色装框版画",
-  "A black T-shirt with a green geometric print": "印有绿色几何图案的黑色 T 恤",
-  "A collage of black stickers with green line patterns": "带绿色线条图案的黑色贴纸拼贴"
+  "A hand sketching with a pencil": "握着铅笔画速写的手",
+  "An old writing desk under framed sketches": "挂满装框速写的老式书桌",
+  "Vintage headphones on a desk": "桌上的复古耳机",
+  "An old television on a stool against a brick wall": "砖墙前小凳上的老电视",
+  "A studio microphone lit up at night": "夜里亮着灯的录音棚话筒",
+  "A repairer soldering a circuit board under a magnifier": "戴着放大镜焊电路板的维修师",
+  "A radio mast rising out of the haze": "从薄雾里升起的广播塔",
+  "A soldering iron tip with a wisp of smoke": "冒着细烟的电烙铁头",
+  "Pulling a screen print by hand": "手工刷丝网印刷",
+  "A desk under a wall of animal sketches": "贴满动物速写的墙下的工作台",
+  "A pencil portrait drawing in a sketchbook": "速写本里的铅笔肖像",
+  "A cassette tape with loose ribbon on orange": "橙色背景上散开磁带的卡带",
+  "A wall stacked with vintage radios": "堆满一整面墙的老收音机",
+  "A sketchbook and pencil on a wooden table": "木桌上的速写本和铅笔",
+  "Two framed prints on a white wall": "白墙上的两幅装框画",
+  "A framed grid of yellow artworks": "装框的黄色格子装饰画",
+  "A plain black T-shirt": "一件黑色 T 恤",
+  "Wooden letterpress type spread across a table": "摊满桌面的木活字"
 }
 ```
 
-19. Artwork SVGs (paste exactly; add the classes given in each section and keep `role="img"` with the `aria-label` passed through `t()`):
+19. Logo and sticker SVGs (paste exactly; every other image slot is a real Unsplash photo given in its section, all shown black and white through `grayscale contrast-125`, and multiplied onto the lime / orange / sand box behind it except the Patreon thumbnails; add the classes given in each section and keep `role="img"` with the `aria-label` passed through `t()`):
 - Artwork A0 — logo (, aria-hidden):
 ```html
 <svg viewBox="0 0 80 32" width="80" height="32" aria-hidden="true"><g transform="rotate(-5 40 16)"><rect x="3" y="5" width="74" height="22" fill="#1c1c1c"/><rect x="7" y="9" width="66" height="14" fill="none" stroke="#d0fa66" stroke-width="1"/><text x="40" y="21" text-anchor="middle" font-family="Pixelify Sans, monospace" font-size="13" letter-spacing="1.5" fill="#d0fa66">OFFKEY</text></g></svg>
@@ -324,172 +324,6 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
           <rect x="49" y="64" width="4" height="4" fill="#1c1c1c"/><rect x="53" y="67" width="14" height="4" fill="#1c1c1c"/><rect x="67" y="64" width="4" height="4" fill="#1c1c1c"/>
         </svg>
 ```
-- Artwork A2 — shop latest — book stack thumbnail:
-```html
-<svg viewBox="0 0 300 300" role="img" aria-label="Three stacked orange copies of the art book">
-            <rect width="300" height="300" fill="#2c2c2c"/>
-            <g transform="rotate(-10 150 150)"><rect x="70" y="50" width="150" height="200" fill="#c9561f"/></g>
-            <g transform="rotate(-4 150 150)"><rect x="78" y="52" width="150" height="200" fill="#e0682a"/></g>
-            <g transform="rotate(3 150 150)"><rect x="86" y="54" width="150" height="200" fill="#f2762e"/><rect x="100" y="70" width="122" height="22" fill="#1c1c1c"/><circle cx="161" cy="160" r="38" fill="none" stroke="#1c1c1c" stroke-width="8"/><rect x="141" y="140" width="40" height="40" fill="#d0fa66"/><rect x="100" y="222" width="54" height="14" fill="#1c1c1c"/></g>
-          </svg>
-```
-- Artwork A3 — poster — cube and lightning:
-```html
-<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract poster: a cream cube split by orange lightning on black">
-            <rect width="400" height="600" fill="#1c1c1c"/>
-            <polygon points="0,120 150,60 110,250 260,180 70,600 0,600" fill="#f2762e"/>
-            <polygon points="400,40 300,260 380,230 280,520 400,420" fill="#f2762e"/>
-            <polygon points="200,170 320,230 200,290 80,230" fill="#fbfaf3"/>
-            <polygon points="80,230 200,290 200,430 80,370" fill="#e9e5db"/>
-            <polygon points="320,230 200,290 200,430 320,370" fill="#2c2c2c" stroke="#fbfaf3" stroke-width="3"/>
-            <circle cx="140" cy="330" r="34" fill="none" stroke="#1c1c1c" stroke-width="10"/>
-            <circle cx="140" cy="330" r="10" fill="#f2762e"/>
-            <rect x="228" y="300" width="70" height="10" fill="#f2762e"/><rect x="228" y="322" width="50" height="10" fill="#f2762e"/>
-            <rect x="40" y="500" width="120" height="14" fill="#fbfaf3"/><rect x="40" y="524" width="80" height="14" fill="#fbfaf3"/>
-            <rect x="300" y="520" width="60" height="40" fill="none" stroke="#fbfaf3" stroke-width="4"/>
-          </svg>
-```
-- Artwork A4 — poster — pixel moon monitor:
-```html
-<svg viewBox="0 0 400 476" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract poster: a black monitor showing a pixel moon on neon green">
-            <rect width="400" height="476" fill="#d0fa66"/>
-            <rect x="60" y="70" width="280" height="210" rx="14" fill="#1c1c1c"/>
-            <rect x="80" y="90" width="240" height="150" fill="#2c2c2c"/>
-            <g fill="#d0fa66"><rect x="170" y="110" width="20" height="20"/><rect x="150" y="130" width="20" height="20"/><rect x="150" y="150" width="20" height="20"/><rect x="150" y="170" width="20" height="20"/><rect x="170" y="190" width="20" height="20"/><rect x="190" y="200" width="20" height="20"/><rect x="210" y="190" width="20" height="20"/></g>
-            <g fill="#fbfaf3"><rect x="260" y="110" width="8" height="8"/><rect x="110" y="200" width="8" height="8"/><rect x="280" y="190" width="8" height="8"/></g>
-            <rect x="180" y="280" width="40" height="40" fill="#1c1c1c"/>
-            <rect x="120" y="320" width="160" height="16" fill="#1c1c1c"/>
-            <rect x="70" y="360" width="260" height="60" fill="none" stroke="#1c1c1c" stroke-width="6"/>
-            <g fill="#1c1c1c"><rect x="86" y="374" width="24" height="12"/><rect x="118" y="374" width="24" height="12"/><rect x="150" y="374" width="24" height="12"/><rect x="182" y="374" width="24" height="12"/><rect x="214" y="374" width="24" height="12"/><rect x="246" y="374" width="24" height="12"/><rect x="278" y="374" width="36" height="12"/><rect x="86" y="394" width="228" height="12"/></g>
-          </svg>
-```
-- Artwork A5 — poster — radio mast:
-```html
-<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract poster: a black radio mast sending rings under a green sun">
-            <rect width="400" height="600" fill="#f2762e"/>
-            <g fill="none" stroke="#1c1c1c" stroke-width="6"><circle cx="200" cy="170" r="60"/><circle cx="200" cy="170" r="100"/><circle cx="200" cy="170" r="140"/><circle cx="200" cy="170" r="180"/></g>
-            <circle cx="200" cy="170" r="30" fill="#d0fa66"/>
-            <polygon points="200,200 140,520 260,520" fill="#1c1c1c"/>
-            <g stroke="#f2762e" stroke-width="4"><line x1="186" y1="270" x2="214" y2="270"/><line x1="172" y1="340" x2="228" y2="340"/><line x1="158" y1="410" x2="242" y2="410"/><line x1="146" y1="480" x2="254" y2="480"/><line x1="186" y1="270" x2="228" y2="340"/><line x1="214" y1="270" x2="172" y2="340"/><line x1="172" y1="340" x2="242" y2="410"/><line x1="228" y1="340" x2="158" y2="410"/></g>
-            <rect y="520" width="400" height="80" fill="#1c1c1c"/>
-            <g fill="#d0fa66"><rect x="30" y="548" width="24" height="24"/><rect x="64" y="548" width="24" height="24"/><rect x="98" y="548" width="24" height="24"/><rect x="300" y="548" width="70" height="24"/></g>
-          </svg>
-```
-- Artwork A6 — poster — soldering iron:
-```html
-<svg viewBox="0 0 400 476" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract poster: a soldering iron over circuit lines on sand">
-            <rect width="400" height="476" fill="#e9e5db"/>
-            <rect width="400" height="110" fill="#f2762e"/>
-            <g fill="none" stroke="#1c1c1c" stroke-width="5"><path d="M40 300 H150 V200 H260"/><path d="M40 360 H210 V260 H360"/><path d="M120 430 V330 H300 V420"/></g>
-            <g fill="#1c1c1c"><circle cx="40" cy="300" r="10"/><circle cx="260" cy="200" r="10"/><circle cx="360" cy="260" r="10"/><circle cx="120" cy="430" r="10"/><circle cx="300" cy="420" r="10"/></g>
-            <rect x="150" y="300" width="110" height="80" fill="#1c1c1c"/>
-            <g fill="#1c1c1c"><rect x="160" y="384" width="8" height="16"/><rect x="180" y="384" width="8" height="16"/><rect x="200" y="384" width="8" height="16"/><rect x="220" y="384" width="8" height="16"/><rect x="240" y="384" width="8" height="16"/></g>
-            <rect x="172" y="320" width="66" height="10" fill="#d0fa66"/>
-            <g transform="rotate(35 300 120)"><rect x="200" y="108" width="140" height="24" fill="#1c1c1c"/><rect x="340" y="114" width="70" height="12" fill="#fbfaf3" stroke="#1c1c1c" stroke-width="3"/></g>
-          </svg>
-```
-- Artwork A7 — book stack (slide A):
-```html
-<svg viewBox="0 0 860 860" role="img" aria-label="Eight copies of the art book stacked on a dark table">
-          <rect width="860" height="860" fill="#2c2c2c"/>
-          <g transform="rotate(-2 430 230)"><rect x="200" y="200" width="470" height="56" fill="#fbfaf3"/><rect x="200" y="200" width="470" height="8" fill="#f2762e"/><rect x="200" y="242" width="470" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="230" y="218" width="70" height="16"/><rect x="420" y="218" width="40" height="16"/><rect x="540" y="218" width="90" height="16"/></g></g>
-          <g transform="rotate(1.5 430 290)"><rect x="170" y="262" width="480" height="56" fill="#fbfaf3"/><rect x="170" y="262" width="480" height="8" fill="#f2762e"/><rect x="170" y="304" width="480" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="200" y="280" width="70" height="16"/><rect x="390" y="280" width="40" height="16"/><rect x="510" y="280" width="90" height="16"/></g></g>
-          <g transform="rotate(-1 430 350)"><rect x="215" y="324" width="460" height="56" fill="#fbfaf3"/><rect x="215" y="324" width="460" height="8" fill="#f2762e"/><rect x="215" y="366" width="460" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="245" y="342" width="70" height="16"/><rect x="435" y="342" width="40" height="16"/><rect x="555" y="342" width="90" height="16"/></g></g>
-          <g transform="rotate(3 430 410)"><rect x="160" y="386" width="490" height="56" fill="#fbfaf3"/><rect x="160" y="386" width="490" height="8" fill="#f2762e"/><rect x="160" y="428" width="490" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="190" y="404" width="70" height="16"/><rect x="380" y="404" width="40" height="16"/><rect x="500" y="404" width="90" height="16"/></g></g>
-          <g transform="rotate(-2.5 430 470)"><rect x="205" y="448" width="470" height="56" fill="#fbfaf3"/><rect x="205" y="448" width="470" height="8" fill="#f2762e"/><rect x="205" y="490" width="470" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="235" y="466" width="70" height="16"/><rect x="425" y="466" width="40" height="16"/><rect x="545" y="466" width="90" height="16"/></g></g>
-          <g transform="rotate(1 430 530)"><rect x="185" y="510" width="480" height="56" fill="#fbfaf3"/><rect x="185" y="510" width="480" height="8" fill="#f2762e"/><rect x="185" y="552" width="480" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="215" y="528" width="70" height="16"/><rect x="405" y="528" width="40" height="16"/><rect x="525" y="528" width="90" height="16"/></g></g>
-          <g transform="rotate(-1.5 430 590)"><rect x="175" y="572" width="500" height="56" fill="#fbfaf3"/><rect x="175" y="572" width="500" height="8" fill="#f2762e"/><rect x="175" y="614" width="500" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="205" y="590" width="70" height="16"/><rect x="395" y="590" width="40" height="16"/><rect x="515" y="590" width="90" height="16"/></g></g>
-          <g transform="rotate(0.5 430 650)"><rect x="195" y="634" width="470" height="56" fill="#fbfaf3"/><rect x="195" y="634" width="470" height="8" fill="#f2762e"/><rect x="195" y="676" width="470" height="5" fill="#d0fa66"/><g fill="#1c1c1c"><rect x="225" y="652" width="70" height="16"/><rect x="415" y="652" width="40" height="16"/><rect x="535" y="652" width="90" height="16"/></g></g>
-        </svg>
-```
-- Artwork A8 — Patreon line drawing:
-```html
-<svg viewBox="0 0 484 712" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Line drawing of an old monitor, keyboard and speakers joined by cables">
-          <rect width="484" height="712" fill="#1c1c1c"/>
-          <g fill="none" stroke="#fbfaf3" stroke-width="3" stroke-linejoin="round">
-            <rect x="112" y="150" width="260" height="210" rx="22"/>
-            <path d="M190 360 L170 410 H314 L294 360"/>
-            <rect x="96" y="430" width="292" height="64" rx="6"/>
-            <path d="M112 452 H372 M112 472 H372 M150 430 V494 M190 430 V494 M230 430 V494 M270 430 V494 M310 430 V494 M350 430 V494"/>
-            <path d="M372 280 C440 300 440 420 410 520 S330 600 300 640"/>
-            <path d="M112 300 C40 330 40 480 80 560"/>
-            <rect x="34" y="560" width="120" height="110" rx="4"/><circle cx="94" cy="600" r="22"/><circle cx="94" cy="648" r="10"/>
-            <rect x="270" y="610" width="170" height="70" rx="4"/><circle cx="304" cy="645" r="16"/><path d="M336 630 H420 M336 645 H420 M336 660 H400"/>
-            <path d="M242 150 L242 70 M242 70 L212 40 M242 70 L272 40"/>
-          </g>
-          <rect x="136" y="172" width="212" height="164" rx="12" fill="#d0fa66"/>
-          <g fill="#1c1c1c"><rect x="196" y="220" width="16" height="16"/><rect x="272" y="220" width="16" height="16"/><rect x="190" y="270" width="12" height="12"/><rect x="202" y="282" width="80" height="12"/><rect x="282" y="270" width="12" height="12"/></g>
-        </svg>
-```
-- Artwork A9 — Patreon thumbnail 1 (aria-hidden):
-```html
-<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#f2762e"/><rect x="10" y="10" width="28" height="6" fill="#1c1c1c"/><rect x="10" y="22" width="20" height="6" fill="#1c1c1c"/><rect x="30" y="30" width="8" height="8" fill="#d0fa66"/></svg>
-```
-- Artwork A10 — Patreon thumbnail 2 (aria-hidden):
-```html
-<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#e9e5db"/><circle cx="24" cy="24" r="14" fill="none" stroke="#1c1c1c" stroke-width="4"/><rect x="18" y="18" width="12" height="12" fill="#f2762e"/></svg>
-```
-- Artwork A11 — product — book:
-```html
-<svg viewBox="0 0 500 500" role="img" aria-label="Three orange copies of the art book fanned out">
-            <rect width="500" height="500" fill="#e9e5db"/>
-            <g transform="rotate(-9 250 250)"><rect x="130" y="95" width="230" height="310" fill="#c9561f"/></g>
-            <g transform="rotate(-4 250 250)"><rect x="140" y="95" width="230" height="310" fill="#e0682a"/></g>
-            <g transform="rotate(2 250 250)"><rect x="150" y="95" width="230" height="310" fill="#f2762e"/><rect x="172" y="120" width="186" height="34" fill="#1c1c1c"/><circle cx="265" cy="255" r="58" fill="none" stroke="#1c1c1c" stroke-width="12"/><rect x="235" y="225" width="60" height="60" fill="#d0fa66"/><rect x="172" y="360" width="80" height="20" fill="#1c1c1c"/></g>
-          </svg>
-```
-- Artwork A12 — product — framed print:
-```html
-<svg viewBox="0 0 500 500" role="img" aria-label="A framed green print with black squares and a ring">
-            <rect width="500" height="500" fill="#fbfaf3"/>
-            <rect x="110" y="55" width="280" height="390" fill="#1c1c1c"/>
-            <rect x="124" y="69" width="252" height="362" fill="#fbfaf3"/>
-            <rect x="150" y="95" width="200" height="310" fill="#d0fa66"/>
-            <rect x="175" y="125" width="150" height="150" fill="none" stroke="#1c1c1c" stroke-width="10"/>
-            <rect x="205" y="155" width="90" height="90" fill="#1c1c1c"/>
-            <circle cx="250" cy="200" r="22" fill="#f2762e"/>
-            <rect x="175" y="305" width="150" height="12" fill="#1c1c1c"/><rect x="175" y="327" width="100" height="12" fill="#1c1c1c"/><rect x="175" y="365" width="30" height="20" fill="#1c1c1c"/>
-          </svg>
-```
-- Artwork A13 — product — gold line print:
-```html
-<svg viewBox="0 0 500 500" role="img" aria-label="A dark framed print drawn in thin gold lines">
-            <rect width="500" height="500" fill="#1c1c1c"/>
-            <rect x="120" y="60" width="260" height="380" fill="#2c2c2c" stroke="#111111" stroke-width="10"/>
-            <g fill="none" stroke="#c9a45c" stroke-width="3"><circle cx="250" cy="190" r="70"/><circle cx="250" cy="190" r="40"/><path d="M160 300 H340 M160 330 H340 M200 360 H300"/><rect x="190" y="130" width="120" height="120"/><path d="M180 120 L320 260 M320 120 L180 260"/></g>
-          </svg>
-```
-- Artwork A14 — product — tee:
-```html
-<svg viewBox="0 0 500 500" role="img" aria-label="A black T-shirt with a green geometric print">
-            <rect width="500" height="500" fill="#e9e5db"/>
-            <path d="M185 70 Q250 105 315 70 L420 120 L385 210 L345 192 V430 H155 V192 L115 210 L80 120 Z" fill="#1c1c1c"/>
-            <rect x="195" y="160" width="110" height="130" fill="#d0fa66"/>
-            <polygon points="215,270 250,180 285,270" fill="#1c1c1c"/>
-            <rect x="238" y="232" width="24" height="24" fill="#d0fa66"/>
-            <rect x="210" y="300" width="80" height="8" fill="#fbfaf3"/>
-          </svg>
-```
-- Artwork A15 — footer sticker collage:
-```html
-<svg viewBox="0 0 1420 473" role="img" aria-label="A collage of black stickers with green line patterns">
-      <rect width="1420" height="473" fill="#d0fa66"/>
-      <g stroke="#d0fa66" stroke-width="5" fill="#1c1c1c">
-        <g transform="rotate(-12 170 130)"><rect x="30" y="40" width="290" height="170" rx="18"/><rect x="60" y="70" width="110" height="110" rx="6" fill="none"/><path d="M200 80 H290 M200 110 H290 M200 140 H260" fill="none"/></g>
-        <circle cx="690" cy="120" r="150"/><circle cx="690" cy="120" r="110" fill="none"/><path d="M660 60 V170 M690 60 V170 M720 60 V170" fill="none" stroke-width="12"/>
-        <g transform="rotate(8 1000 150)"><rect x="900" y="-20" width="210" height="320" rx="14"/><path d="M920 40 L1090 200 M920 100 L1090 260 M920 160 L1040 270" fill="none"/></g>
-        <g transform="rotate(4 450 330)"><rect x="300" y="250" width="320" height="180" rx="20"/><circle cx="390" cy="340" r="36" fill="none"/><circle cx="530" cy="340" r="36" fill="none"/><rect x="420" y="320" width="80" height="40" fill="none"/></g>
-        <g transform="rotate(-22 700 380)"><rect x="620" y="260" width="170" height="260" rx="10"/><rect x="645" y="285" width="120" height="60" fill="none"/><path d="M650 380 h20 m15 0 h20 m15 0 h20 M650 410 h20 m15 0 h20 m15 0 h20 M650 440 h20 m15 0 h20 m15 0 h20" fill="none"/></g>
-        <polygon points="1120,473 1300,180 1420,380 1420,473"/>
-        <path d="M1200 420 L1300 260 L1360 360" fill="none"/>
-        <g transform="rotate(14 1320 90)"><rect x="1220" y="10" width="220" height="150" rx="12"/><path d="M1245 50 H1410 M1245 85 H1380 M1245 120 H1330" fill="none"/></g>
-        <circle cx="160" cy="380" r="95"/><path d="M110 380 H210 M160 330 V430" fill="none"/><circle cx="160" cy="380" r="60" fill="none"/>
-        <polygon points="860,300 940,300 900,360 960,360 840,470 880,385 830,385" stroke-width="4"/>
-        <g transform="rotate(-6 1070 390)"><rect x="960" y="320" width="230" height="130" rx="65"/><path d="M1000 385 H1150" fill="none" stroke-width="8"/></g>
-        <polygon points="560,20 585,75 645,80 600,118 615,175 560,145 505,175 520,118 475,80 535,75" stroke-width="4"/>
-      </g>
-    </svg>
-```
 
 20. Responsive Notes:
 - Below `md` (768px): nav links, radio pill and cart hide and the Menu button opens the stacked panel; every grid becomes one column; the hero's third column, the Patreon latest-post column and the radio tips column hide; the hero h1 is 28.8px; the book title is 72px and the radio title 56px; the radio visual becomes `aspect-[0.9]` and only the Play control shows.
@@ -497,7 +331,7 @@ Announcement marquee (`<div>`), Navigation (`<nav>`), mobile menu panel, then `<
 - Respect `prefers-reduced-motion` with the CSS in section 2; wrap the app in `<MotionConfig reducedMotion="user">` so the tile reveal is skipped too.
 
 21. Design Constraints (do not deviate):
-- Use only these colours: #d0fa66, #1c1c1c, #2c2c2c, #fbfaf3, #e9e5db, #e94736, #f2762e, #677483, #4caf50, #c9a45c (plus the darker book-cover oranges #c9561f / #e0682a and the frame #111111 inside the artworks). Neon green is the only large accent; orange appears only in artwork, tags and status dots.
+- Use only these colours: #d0fa66, #1c1c1c, #2c2c2c, #fbfaf3, #e9e5db, #e94736, #f2762e, #677483, #4caf50, #c9a45c. Neon green is the only large accent; orange appears only as a photo duotone, tags and status dots.
 - Do not add box-shadows anywhere; structure comes only from 1px `border-ink` / `border-ink2` lines and solid blocks.
 - Do not add any max-width container or side margins inside the page (the only cap is the 1728px body); every block runs edge to edge with 10px gutters.
 - Radii are only `rounded-[2px]` (tags, rows, cards, buttons), `rounded-full` (radio pill) and `rounded-[50%]` (dots). No other rounding.

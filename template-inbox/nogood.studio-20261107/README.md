@@ -24,8 +24,8 @@
 | 像素展示字 Offbit(商业字体) | Pixelify Sans 400(表里没有像素字,按「展示字」挑 Google Fonts 里最接近的像素字) |
 | 等宽字 PP Supply Mono(商业字体) | JetBrains Mono 400 |
 | 中文 | 版面是中性无衬线 + 海报式像素大字 → 气质表「粗体展示、潮流、海报」行:正文和 h1/h2 陈述用 Noto Sans SC 400;像素大标题(书名、电台名、页脚大字、走马灯)用窄长的 ZCOOL QingKe HuangYou;小号像素标签退回 Noto Sans SC。中文 h1/h2 行高 1.3,书名 / 电台名 `word-break: keep-all` 避免「电 / 台」断开 |
-| 原站复古科技风人物插画(首屏人物、作品墙 9 张、Patreon 人像、电台场景、页脚贴纸墙) | 不复制:作品墙 4 张为自绘几何海报(立方体 + 闪电、像素月亮显示器、电台铁塔、电烙铁电路),2 张为 Picsum 照片 + 橙 / 绿单色叠印;首屏改为黑白叠印照片 + 自绘旋转贴纸;Patreon 中间改为自绘线稿(显示器、键盘、音箱);电台场景改为夜景楼宇叠印照片 + 自绘播放器;页脚改为纯几何贴纸拼贴(无文字) |
-| 画集实拍、商品图(书、版画、T 恤) | 自绘 SVG 书堆 / 书封 / 装框版画 / 金线版画 / T 恤剪影 + 一张 Picsum 翻开的书 |
+| 原站复古科技风人物插画(首屏人物、作品墙 9 张、Patreon 人像、电台场景、页脚贴纸墙) | 不复制:2026-11-14 用户嫌自绘几何插画难看,全部换成和业务对得上的 Unsplash 真实照片(画速写的手、复古耳机、老电视、录音棚话筒、焊电路板、广播塔、电烙铁、铅笔肖像、收音机墙、木活字),统一 `grayscale contrast-125 mix-blend-multiply` 叠在荧光绿 / 橙 / 沙色底上,成为品牌色双色调 |
+| 画集实拍、商品图(书、版画、T 恤) | Unsplash 照片:老式书桌、丝网印刷、贴满速写的工作台、速写本、装框画、格子装饰画、黑 T 恤,同样双色调 |
 | 比特币相关文案(sats 打赏、节点、BTC 支付) | 换成「请杯咖啡」打赏、打印队列 / 邮购订单状态,避免照搬原站主题 |
 | 原站 logo | 自绘倾斜黑底 OFFKEY 字标 SVG |
 | 文案、项目名、客户名 | 全部虚构重写(Offkey、Ines、Halcyon Audio、Grainline、Ferrous Radio、Openbench、Fairground Co.、Wirehouse 等),中文另写 |
@@ -36,23 +36,37 @@
 
 | 位置 | 地址 | 作者 / 许可 |
 |---|---|---|
-| 首屏照片(键盘、杯子、手) | `https://picsum.photos/id/366/800/1100` | Rayi Christian Wicaksono — https://unsplash.com/photos/6PF6DaiWz48 |
-| 作品 Low Battery(耳机、眼镜、手表) | `https://picsum.photos/id/26/920/1150` | Vadim Sherbakov — https://unsplash.com/photos/tCICLJ5ktBE |
-| 作品 Repair Shop(俯拍桌面) | `https://picsum.photos/id/60/920/1373` | Vadim Sherbakov — https://unsplash.com/photos/Hi9GSwWkCJk |
-| 画集轮播第二帧(翻开的书) | `https://picsum.photos/id/24/1200/1200` | Alejandro Escamilla — https://unsplash.com/photos/cZhUxIQjILg |
-| Patreon 最新帖子(桌上的手机) | `https://picsum.photos/id/160/680/408` | Thom — https://unsplash.com/photos/Zdcq3iKly6g |
-| 电台大图(夜间办公楼) | `https://picsum.photos/id/1078/1600/900` | Vladimir Kudinov — https://unsplash.com/photos/KBX9XHk266s |
-| 4 张海报、书堆、线稿、2 个缩略图、4 张商品图、贴纸拼贴、字标、贴纸徽章 | 内联 SVG(自绘,只有几何图形) | — |
+| 首屏照片(画速写的手) | `https://images.unsplash.com/photo-1635183783375-98e857771351?w=800&h=1100&q=80&auto=format&fit=crop` | Lesia and Serhii Artymovych — https://unsplash.com/photos/gx3CR7UabgM |
+| 首屏 Shop › Latest(挂满装框速写的老式书桌) | `https://images.unsplash.com/photo-1693513190160-53065d2b982c?w=600&h=600&q=80&auto=format&fit=crop` | Marjan Sadeghi — https://unsplash.com/photos/97s1DGbdb_M |
+| 作品 Low Battery(复古耳机) | `https://images.unsplash.com/photo-1484704849700-f032a568e944?w=920&h=1150&q=80&auto=format&fit=crop` | Lee Campbell — https://unsplash.com/photos/GI6L2pkiZgQ |
+| 作品 Copper Mine(砖墙前的老电视) | `https://images.unsplash.com/photo-1509281373149-e957c6296406?w=920&h=1373&q=80&auto=format&fit=crop` | Ajeet Mestry — https://unsplash.com/photos/UBhpOIHnazM |
+| 作品 Night Shift(录音棚话筒) | `https://images.unsplash.com/photo-1688039763740-9036cb5d566e?w=920&h=1095&q=80&auto=format&fit=crop` | Koen Sweers — https://unsplash.com/photos/O6B3_2ylHLo |
+| 作品 Repair Shop(戴放大镜焊电路板) | `https://images.unsplash.com/photo-1676630444903-163fe485c5d1?w=920&h=1373&q=80&auto=format&fit=crop` | Bermix Studio — https://unsplash.com/photos/y9RGeKyVpM8 |
+| 作品 Signal Fair 5(雾中广播塔) | `https://images.unsplash.com/photo-1764151825324-4be510cd1e0f?w=920&h=1373&q=80&auto=format&fit=crop` | Oskar Kadaksoo — https://unsplash.com/photos/0JBIm-D_N80 |
+| 作品 Solder Sunday(电烙铁) | `https://images.unsplash.com/photo-1581090465980-58ea88b43443?w=920&h=1095&q=80&auto=format&fit=crop` | ThisisEngineering — https://unsplash.com/photos/RfYU06eTL0s |
+| 画集轮播第一帧(丝网印刷) | `https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=1200&h=1200&q=80&auto=format&fit=crop` | emarts emarts — https://unsplash.com/photos/ZCTh4f4mv18 |
+| 画集轮播第二帧(动物速写墙下的工作台) | `https://images.unsplash.com/photo-1670830977838-d56c4af8e97e?w=1200&h=1200&q=80&auto=format&fit=crop` | Myznik Egor — https://unsplash.com/photos/FS-BO7SAXg4 |
+| Patreon 大图(铅笔肖像) | `https://images.unsplash.com/photo-1593472807861-5bb884af28f6?w=900&h=1324&q=80&auto=format&fit=crop` | Andrés Gómez — https://unsplash.com/photos/RP7cgKNW2-g |
+| Patreon 最新帖子(橙底卡带) | `https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=680&h=408&q=80&auto=format&fit=crop` | Daniel Schludi — https://unsplash.com/photos/mbGxz7pt0jM |
+| Patreon 缩略图 1(笔记本) | `https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=96&h=96&q=80&auto=format&fit=crop` | Mike Tinnion — https://unsplash.com/photos/3ym6i13Y9LU |
+| Patreon 缩略图 2(耳机) | `https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=96&h=96&q=80&auto=format&fit=crop` | Sebastian Banasiewcz — https://unsplash.com/photos/oXXc-s5nNy8 |
+| 电台大图(收音机墙,焦点下移) | `https://images.unsplash.com/photo-1633294666093-ab54f43a947a?w=1600&h=900&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.8` | Andrea De Santis — https://unsplash.com/photos/i2BcaGXomv0 |
+| 商品 The Offkey Book(速写本) | `https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?w=1000&h=1000&q=80&auto=format&fit=crop` | Jan Kahánek — https://unsplash.com/photos/g3O5ZtRk2E4 |
+| 商品 Night Market Print(装框画) | `https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?w=1000&h=1000&q=80&auto=format&fit=crop` | Crew — https://unsplash.com/photos/9u2GMRE8MdE |
+| 商品 Gold Line Print(格子装饰画) | `https://images.unsplash.com/photo-1558882224-dda166733046?w=1000&h=1000&q=80&auto=format&fit=crop` | Vinicius "amnx" Amano — https://unsplash.com/photos/17NCG_wOkMY |
+| 商品 Repair Club Tee(黑 T 恤) | `https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=1000&h=1000&q=80&auto=format&fit=crop` | Luis Quintero — https://unsplash.com/photos/3qqiMT2LdR8 |
+| 页脚横幅(木活字) | `https://images.unsplash.com/photo-1436918898788-ebce04d38e46?w=2840&h=946&q=80&auto=format&fit=crop` | Bruno Martins — https://unsplash.com/photos/OhJmwB4XWLE |
+| 字标、贴纸徽章 | 内联 SVG(自绘) | — |
 | 图标 | lucide(Menu、SkipBack、Play、SkipForward) | ISC |
 
-照片均为 Unsplash License(经 Lorem Picsum),全部做灰度 + 单色叠印。每张都按 600px 宽逐张看过:没有品牌标志和店招;366 的键盘键帽上有通用按键字样(home、delete 等),不涉及品牌,保留。看过后弃用的:486(打字机上有品牌字)、36 和 250(相机品牌)、355(镜头品牌字)、39(唱头品牌字)、532(电脑和数位板品牌)、96(背景里有游戏机标志)、1073(书页文字可读)。
+照片均为 Unsplash License(下载跳转都是 302,不是 Unsplash+),全部做灰度 + 单色叠印。2026-11-14 换图时每张都按约 600px 宽逐张看过:弃用了印着品牌字样的 Pigma 针管笔、Komet 收音机、robotron 电脑、National Panasonic 卡带机、Zenith 收音机,以及正文能读出来的翻开的书;收音机墙裁切焦点下移,避开最上面一排印着品牌的卡带机。木活字是散落的单个字模,拼不成词。
 
 ## 检查清单
 
 - [x] 开场列出了全部依赖库(React、Tailwind CSS v4、motion/react、lucide-react)
 - [x] 字体有 Google Fonts 链接,并指定了 Tailwind 变量(`--font-sans / --font-pixel / --font-display / --font-mono`)
 - [x] 每个特殊视觉效果都有可直接粘贴的 CSS(走马灯、贴纸旋转、闪烁、均衡器、书图切换、语言按钮、减少动态)
-- [x] 每个素材位置都有完整地址("must be exactly this URL"),自绘图在第 19 段给出完整 SVG(A0–A15)
+- [x] 每个素材位置都有完整地址("must be exactly this URL"),照片地址写在各区块里,自绘图只剩第 19 段的字标和贴纸(A0、A1)
 - [x] 每个区块都有容器类名、布局类名、内容原文
 - [x] 所有动画都有具体参数(走马灯 45 / 30 / 20s linear、作品格 motion whileInView 0.6s y16 逐格延迟 0–0.3s、旋转 24s、闪烁 1s steps(1)、均衡器 1.6s、书图 8s steps(1)、商品悬停 400ms scale 1.03;每个区块写明有无入场 / 滚动揭示 / 悬停)
 - [x] 所有图标都写了 lucide 组件名和尺寸
@@ -62,6 +76,7 @@
 
 ## 验收记录
 
+- **2026-11-14 换素材(用户嫌首屏和其他素材难看)**:6 张挂掉的 Picsum 照片和 14 处自绘几何插画全部换成 20 张 Unsplash 真实照片,统一双色调;App.tsx 删掉 14 个不再用的插画组件,preview.html、prompt.md、README、design-map、meta 同步。`tsc --strict` 通过;1440 / 390 截图看过,全部图片加载成功,无脚本报错、无横向溢出;中文模式下新替代文字都有翻译。compare.js 没重跑(原站探针数据已删),下面的分数是换图前的
 - compare.js 最终得分(编译后的 preview.html,**按序号**):**100 / 100(70 / 70 项通过),结论:量化达标**,没有 WARN,没用 `--map` / `--pinned`(原站 sticky 只是几列文字吸顶,没有整屏钉住的幕)
   - 各轮:93(导航 relative、电台区被空叠印层截成区块、无渐变、手机 #12 列数)→ 99(改为背景色 + mix-blend 叠印、导航改 static)→ 100(播放器控制格改 grid、书区手机留白)→ 100(编译后)→ 100(加 1728px 宽屏上限后重新编译重打)
   - 对比项:色板(页面背景 #fbfaf3、背景 #d0fa66 / #1c1c1c / #e9e5db、文字 #1c1c1c / #fbfaf3 / #d0fa66、强调 #fbfaf3 / #1c1c1c)、字号阶梯(h1 48 / h2 32 / h3 24 / body 20.8 / small 12.8 / button 16,全部 400)、容器 none、页面总高 7432 vs 7398、导航 57px static 8 个链接无模糊、9 个区块的角色(hero、content、other、other、other、content、other、pricing、footer)/ 列数(3、2、3、1、3、3、4、2、3)/ 高度 / 动效、最常用圆角 2px、无阴影、有渐变、手机菜单按钮、手机 #1 #2 #9 两列、手机 h1 28.8px
@@ -72,7 +87,13 @@
 - 字体实测:document.fonts 里 Inter、Pixelify Sans、JetBrains Mono、Noto Sans SC、ZCOOL QingKe HuangYou 均为 loaded
 - 手机 390 并排:原站和预览首屏都是「整宽图 + 下方标题 + 自述」;预览中段(作品单列、书区)和页脚截图看过,无横向溢出,按钮文字不折行
 - 宽屏:原站在 1728px 处封顶居中(1920 / 2560 时页面都是 7534px,首屏约 1171px);本模板同样 `max-w-[1728px]`,1920 / 2560 时首屏 1174px、页面 8631px(作品墙和书区按比例变高,差异记录在此)
-- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
+- preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com;编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求
 - App.tsx:用 react 19 / motion / lucide-react 的真实类型跑 `tsc --noEmit --strict`,0 错误
 - 封面:make-cover 截首屏 1440×900 → 1200×750 webp(顶栏 + 首屏三栏 + 黑白照片 + 贴纸)
 - 临时文件清理:没有用 cleanup-temp.py(scratchpad 根目录还有别的进程在用),直接 `rm -rf` 了 scratchpad 下本站的 site-capture 目录(原站截图、区块截图、探针 JSON、预览截图、生成脚本);输出目录里没有任何原站截图
+
+## 上传记录
+
+- 2026-11-14:首屏和全部素材换成 Unsplash 真实照片后,用户要求发布。Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `78292d05eeb6`;上传前按品牌名查重,线上没有 Offkey
+- 验证(不登录):中英详情页、封面、预览都是 200,线上预览 69342 字节、封面 77764 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 7 个中文标签都在;线上共 112 个条目
+- 说明:compare.js 没有在换素材后重跑(原站探针数据早已删除),台账分数是换之前的
