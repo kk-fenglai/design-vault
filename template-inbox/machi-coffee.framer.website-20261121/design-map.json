@@ -1,0 +1,563 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-21",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Kumo · Sky-Blue Cold Brew Café Site",
+    "scope": "site",
+    "category": "餐饮",
+    "tags": [
+      "Sky blue",
+      "Full-bleed hero photo",
+      "Pastel product cards",
+      "Ticker headline",
+      "Giant footer wordmark",
+      "Inter",
+      "Bilingual EN/ZH"
+    ],
+    "description": "One-page cold brew café site: full-bleed sky photo hero with a faded ticker line, four pastel drink cards, a pale-blue story band with stats, a photo CTA and a giant wordmark footer.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "ink": "#0c0e0f",
+      "muted": "#5a5f66",
+      "accent": "#0a7cc4",
+      "sky": "#ddf2fd",
+      "field": "#f4f5f6",
+      "peach": "#f6e1d0",
+      "sage": "#e3ead2",
+      "butter": "#fbedcb",
+      "blush": "#f6dcdd",
+      "line": "rgba(10,124,196,0.35)"
+    },
+    "fonts": {
+      "sans": {
+        "original": "Inter (self-hosted by the original)",
+        "replacement": "Inter",
+        "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap",
+        "reason": "same family, loaded from Google Fonts"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 700",
+        "body": "Noto Sans SC 400/500",
+        "reason": "neutral grotesk Inter site → 中性无衬线一行,标题用 Noto Sans SC"
+      },
+      "mono": null
+    },
+    "type": {
+      "h1": {
+        "size": "72px",
+        "weight": "700",
+        "lineHeight": "1",
+        "letterSpacing": "-0.04em",
+        "tw": "text-5xl md:text-[72px] font-bold leading-none tracking-[-0.04em]"
+      },
+      "h2": {
+        "size": "52px",
+        "weight": "700",
+        "lineHeight": "1.05",
+        "letterSpacing": "-0.03em",
+        "tw": "text-[40px] md:text-[52px] font-bold leading-[1.05] tracking-[-0.03em]"
+      },
+      "h2cta": {
+        "size": "40px",
+        "weight": "600",
+        "lineHeight": "1.1",
+        "letterSpacing": "-0.025em",
+        "tw": "text-[32px] md:text-[40px] font-semibold leading-[1.1] tracking-[-0.025em]"
+      },
+      "h3": {
+        "size": "28px",
+        "weight": "600",
+        "lineHeight": "1.2",
+        "letterSpacing": "-0.01em",
+        "tw": "text-2xl md:text-[28px] font-semibold leading-[1.2] tracking-[-0.01em]"
+      },
+      "ticker": {
+        "size": "100px",
+        "weight": "700",
+        "lineHeight": "1",
+        "letterSpacing": "-0.04em",
+        "tw": "text-[56px] md:text-[100px] font-bold uppercase leading-none tracking-[-0.04em]"
+      },
+      "body": {
+        "size": "18px",
+        "weight": "400",
+        "lineHeight": "1.5",
+        "tw": "text-lg leading-[1.5]"
+      },
+      "small": {
+        "size": "14px",
+        "weight": "400",
+        "tw": "text-sm"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "600",
+        "tw": "text-base font-semibold"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1350px",
+      "tw": "mx-auto w-full max-w-[1350px] px-5 xl:px-0",
+      "navPaddingX": "32px",
+      "sectionGap": "100px"
+    },
+    "radius": {
+      "card": "28px",
+      "button": "9999px",
+      "image": "28px"
+    },
+    "shadow": {
+      "card": "none"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "inline-flex h-[62px] items-center rounded-full bg-ink px-10 text-base font-semibold text-white"
+      },
+      "light": {
+        "tw": "inline-flex h-[62px] items-center rounded-full bg-white px-10 text-base font-semibold text-ink"
+      },
+      "outline": {
+        "tw": "inline-flex h-[52px] items-center rounded-full border border-black/10 bg-white px-7 text-sm font-semibold text-ink"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "ticker",
+      "css": ".ticker-track{display:flex;width:max-content;animation:ticker 36s linear infinite}@keyframes ticker{to{transform:translateX(-50%)}}",
+      "usedIn": [
+        "hero"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "所有按钮都是胶囊:h-[62px] px-10 16px/600;照片和彩色底上用白底黑字,白底和浅色底上用黑底白字",
+      "evidence": [
+        "nav",
+        "hero",
+        "products",
+        "story",
+        "cta"
+      ]
+    },
+    {
+      "rule": "所有卡片和图框 28px 圆角,无边框、无阴影",
+      "evidence": [
+        "products",
+        "story image"
+      ]
+    },
+    {
+      "rule": "大标题 Inter 700 + 负字距(h1 -0.04em,h2 -0.03em),小标题 600",
+      "evidence": [
+        "hero",
+        "products",
+        "story",
+        "footer"
+      ]
+    },
+    {
+      "rule": "唯一的品牌蓝 #0a7cc4 只出现在 eyebrow 和故事区分隔线;其余是黑、灰、白加 4 种粉彩卡片底",
+      "evidence": [
+        "story",
+        "products"
+      ]
+    },
+    {
+      "rule": "内容宽 1350px 居中,区块之间固定 100px 间距",
+      "evidence": [
+        "products",
+        "story",
+        "footer"
+      ]
+    },
+    {
+      "rule": "首屏以下每个块都是 opacity 0 + 向下位移 40–80px 的滚动揭示,无其他动效",
+      "evidence": [
+        "products",
+        "story",
+        "cta",
+        "footer"
+      ]
+    },
+    {
+      "rule": "≥1470px 是第三档版式:字号整体放大一级,首屏/故事区/页脚变左右分栏",
+      "evidence": [
+        "hero",
+        "story",
+        "footer"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "产品要有区分度",
+      "decision": "每张卡一种粉彩底色,UI 本身保持黑白",
+      "reason": "颜色交给饮品和照片",
+      "evidence": "卡片底 #f6e1d0/#e3ead2/#fbedcb/#f6dcdd,按钮全是黑或白",
+      "restraint": false
+    },
+    {
+      "trigger": "卡片需要层次",
+      "decision": "只靠底色块,不用阴影和描边",
+      "reason": "粉彩块和白底对比已够",
+      "evidence": "卡片 shadow none / border none",
+      "restraint": true
+    },
+    {
+      "trigger": "首屏要有动感",
+      "decision": "只有一条慢速走马灯大字,压在照片上很淡",
+      "reason": "照片是主角",
+      "evidence": "ticker 100px 700 黑色约 10% 不透明",
+      "restraint": true
+    },
+    {
+      "trigger": "悬停反馈",
+      "decision": "按钮只换底色并让文字上滚一行,卡片不动",
+      "reason": "不和照片抢注意力",
+      "evidence": "实测:悬停后黑按钮底色变 #0a7cc4、白按钮变 #f4f5f6,两层文字上移 19px;卡片无变化",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "initial": {
+        "opacity": 0,
+        "y": 24
+      },
+      "animate": {
+        "opacity": 1,
+        "y": 0
+      },
+      "transition": {
+        "duration": 0.7,
+        "ease": [
+          0.44,
+          0,
+          0.56,
+          1
+        ]
+      },
+      "stagger": 0.1,
+      "appliesTo": [
+        "nav",
+        "hero"
+      ]
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 60
+      },
+      "transition": {
+        "duration": 0.8,
+        "ease": [
+          0.44,
+          0,
+          0.56,
+          1
+        ]
+      },
+      "once": true,
+      "appliesTo": [
+        "products (heading y80, cards y60)",
+        "story (image y40, copy y80, stats y60)",
+        "cta (y80)",
+        "footer (y60)"
+      ]
+    },
+    "hover": {
+      "navLink": "opacity → 0.7, 200ms cubic-bezier(0.44,0,0.56,1)",
+      "primaryButton": "dark pill bg → #0a7cc4, light pill bg → #f4f5f6, 300ms cubic-bezier(0.44,0,0.56,1); label rolls up one line (two stacked copies, overflow clip)",
+      "card": "none"
+    },
+    "sticky": [],
+    "pointer": [],
+    "smoothScroll": null,
+    "clipReveals": [],
+    "marquee": "hero ticker line, 36s linear loop leftward",
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "name": "Nav",
+      "layout": "absolute over hero, h-[88px], logo left, links centered, CTA right",
+      "padding": "px-8",
+      "elements": [
+        {
+          "kind": "logo",
+          "copy": "kumo",
+          "tw": "text-[30px] font-bold tracking-[-0.04em] text-white"
+        },
+        {
+          "kind": "links",
+          "items": [
+            "Menu",
+            "Our story",
+            "Sourcing"
+          ],
+          "tw": "text-base font-medium text-white"
+        },
+        {
+          "kind": "lang-switch"
+        },
+        {
+          "kind": "button",
+          "copy": "Find a cafe",
+          "variant": "light"
+        }
+      ]
+    },
+    {
+      "role": "hero",
+      "name": "Hero",
+      "layout": "full-bleed photo h-screen max 900px; ticker band at top 23%; copy bottom-left",
+      "elements": [
+        {
+          "kind": "image",
+          "slot": "hero",
+          "ratio": "16:10"
+        },
+        {
+          "kind": "ticker",
+          "copy": "Slow steeped overnight • Poured over clear ice •"
+        },
+        {
+          "kind": "h1",
+          "copy": "Cold cups. / Warm afternoons."
+        },
+        {
+          "kind": "p",
+          "copy": "Single-origin beans, steeped for a full night and served over clear ice. Smooth, bright and ready when you are."
+        },
+        {
+          "kind": "button",
+          "copy": "See the menu",
+          "variant": "primary"
+        }
+      ]
+    },
+    {
+      "role": "grid",
+      "name": "Products",
+      "layout": "heading row (h2 left, outline button right) + 2-col grid gap-8; cards h-[640px]",
+      "elements": [
+        {
+          "kind": "h2",
+          "copy": "Four cold cups, / made to share"
+        },
+        {
+          "kind": "button",
+          "copy": "View all drinks",
+          "variant": "outline"
+        },
+        {
+          "kind": "cards",
+          "count": 4,
+          "card": "rounded-[28px] pt-9 px-8, h3 + p max-w-[360px] + light button, photo frame bottom-centered w-[260px] h-[330px] rounded-t-[20px]"
+        }
+      ]
+    },
+    {
+      "role": "content",
+      "name": "Story",
+      "layout": "bg #ddf2fd band; full-width image card 2.4:1 with giant faded wordmark; copy column max-w-[520px]; divider; 3 stats; button",
+      "elements": [
+        {
+          "kind": "image",
+          "slot": "story",
+          "ratio": "2.4:1"
+        },
+        {
+          "kind": "eyebrow",
+          "copy": "OUR STORY"
+        },
+        {
+          "kind": "h2",
+          "copy": "Steeped slowly, / poured for sunshine"
+        },
+        {
+          "kind": "p",
+          "count": 2
+        },
+        {
+          "kind": "stats",
+          "items": [
+            "16h",
+            "3",
+            "0g"
+          ]
+        },
+        {
+          "kind": "button",
+          "copy": "Meet our farms",
+          "variant": "primary"
+        }
+      ]
+    },
+    {
+      "role": "cta",
+      "name": "Photo CTA",
+      "layout": "full-bleed photo h-[640px], 160deg dark scrim, copy top-left p-10 pt-14",
+      "elements": [
+        {
+          "kind": "image",
+          "slot": "cta",
+          "ratio": "2.25:1"
+        },
+        {
+          "kind": "h2",
+          "copy": "Clear ice. Honest beans. / A better cold brew."
+        },
+        {
+          "kind": "button",
+          "copy": "Learn more",
+          "variant": "light"
+        }
+      ]
+    },
+    {
+      "role": "footer",
+      "name": "Footer",
+      "layout": "blurb + newsletter pill; 2-col links; giant wordmark; bottom bar",
+      "padding": "pt-16 pb-7 px-10",
+      "elements": [
+        {
+          "kind": "h3",
+          "copy": "Cold brew made slowly, inspired by long summer afternoons"
+        },
+        {
+          "kind": "newsletter",
+          "label": "Newsletter",
+          "placeholder": "you@example.com",
+          "button": "Subscribe"
+        },
+        {
+          "kind": "columns",
+          "items": {
+            "Drinks": [
+              "Iced oat latte",
+              "Iced matcha cloud",
+              "Cold brew",
+              "Find a cafe"
+            ],
+            "Company": [
+              "Our story",
+              "Sourcing",
+              "Contact"
+            ]
+          }
+        },
+        {
+          "kind": "social",
+          "label": "Follow",
+          "icons": [
+            "Instagram",
+            "Facebook",
+            "Youtube"
+          ]
+        },
+        {
+          "kind": "wordmark",
+          "copy": "kumo",
+          "size": "33vw"
+        },
+        {
+          "kind": "bottom",
+          "left": "© 2026 kumo coffee",
+          "right": "Brewed in small batches"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero",
+      "ratio": "16:10",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/8679624/pexels-photo-8679624.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "credit": "Pexels — https://www.pexels.com/photo/women-clinking-cups-with-cold-juice-on-the-background-of-a-blue-sky-8679624/",
+      "mood": "saturated blue sky with soft clouds, two hands clinking iced drinks centre-right"
+    },
+    {
+      "slot": "card-1",
+      "ratio": "0.8:1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=800&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/clear-glass-filled-ice-coffee-vZOZJH_xkUk"
+    },
+    {
+      "slot": "card-2",
+      "ratio": "0.8:1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1749280447307-31a68eb38673?w=800&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/iced-matcha-latte-on-table-VKWjhlgFFwc"
+    },
+    {
+      "slot": "card-3",
+      "ratio": "0.8:1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=800&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/yellow-fruit-juice-on-glass-cup-pPhN8HFzkDE"
+    },
+    {
+      "slot": "card-4",
+      "ratio": "0.8:1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1560351520-48e05f3d7d16?w=800&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/clear-drinking-glass-with-red-tea-RXP4tr0isG0"
+    },
+    {
+      "slot": "story",
+      "ratio": "2.4:1",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/12652901/pexels-photo-12652901.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      "credit": "Pexels — https://www.pexels.com/photo/drink-with-lemon-slice-12652901/",
+      "mood": "blue sky and sea horizon, one tall iced glass centred"
+    },
+    {
+      "slot": "cta",
+      "ratio": "2.25:1",
+      "source": "unsplash",
+      "url": "https://images.unsplash.com/photo-1633379207988-01066ba8a55d?w=1920&q=80&auto=format&fit=crop",
+      "credit": "Unsplash — https://unsplash.com/photos/a-drink-with-a-straw-in-it-sitting-on-a-table-JesLJI3-9aM"
+    }
+  ],
+  "responsive": {
+    "nav": "below md: links and CTA hidden; language switch + Menu icon stay",
+    "grids": "products 2 → 1 column below md; stats stay 3 columns with gap-4",
+    "h1": "72px → 48px",
+    "h2": "52px → 40px",
+    "cards": "640px → 560px tall",
+    "wordmark": "33vw",
+    "wide": "≥1470px:首屏满屏、正文和按钮移到右下,h1 96px,滚动大字 180px,h2 64px,卡片 760px 高,故事区左图右文,CTA 文案对齐 1350 容器,页脚左简介右两列"
+  },
+  "substitutions": [
+    {
+      "what": "font",
+      "original": "Inter (self-hosted by the original)",
+      "replacement": "Inter via Google Fonts"
+    },
+    {
+      "what": "hero cut-out drink renders layered over sky",
+      "replacement": "single stock photo with the ticker line laid over it"
+    },
+    {
+      "what": "product can renders",
+      "replacement": "stock drink photos in a rounded-top frame"
+    },
+    {
+      "what": "brand and copy",
+      "replacement": "fictional brand kumo, all copy rewritten"
+    }
+  ]
+}

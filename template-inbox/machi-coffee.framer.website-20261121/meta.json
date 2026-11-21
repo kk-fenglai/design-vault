@@ -1,0 +1,12 @@
+{
+  "title": "Kumo · Sky-Blue Cold Brew Café Site",
+  "titleZh": "Kumo · 蓝天冷萃咖啡馆官网",
+  "scope": "site",
+  "category": "餐饮",
+  "tags": ["Sky-blue hero photo", "Pastel product cards", "Faded ticker headline", "Rolling-label pill buttons", "Giant footer wordmark", "Bilingual EN/ZH"],
+  "tagsZh": ["蓝天首屏照片", "粉彩产品卡", "半透明走马灯大字", "文字上滚胶囊按钮", "页脚巨型字标", "中英双语"],
+  "description": "Cold brew café one-pager: full-bleed blue-sky hero with a faded scrolling headline, four pastel drink cards, a pale-blue story band with three stats, a photo CTA with a dark corner scrim and a footer closed by a full-width wordmark. Pill buttons roll their label on hover; a third layout kicks in from 1470px.",
+  "descriptionZh": "冷萃咖啡馆单页官网：满屏蓝天首屏照片上压一行半透明走马灯大字，四张粉彩饮品卡，浅蓝品牌故事区带三项数据，左上角压暗的照片号召区，页脚以撑满整行的品牌字标收尾。胶囊按钮悬停时文字上滚，1470px 以上切换宽屏版式。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
