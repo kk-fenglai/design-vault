@@ -38,6 +38,14 @@
 - 正式环境的值留底在 `.env.production.local`(不提交、不上传);Vercel 上 Production 用正式库和正式桶,Preview 用 `dev` 分支和开发桶
 - 改变量:`vercel env add <名字> production --force`,改完要重新部署才生效
 
+## 用 GitHub Actions 上传模板
+
+`.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html` 和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。只建草稿、不发布;id 由目录名算出,重复运行会跳过。带 `preview.zip` 的模板仍然手动上传。
+
+需要在 GitHub 仓库 Settings → Secrets and variables → Actions 里由站长填写这些 Repository secrets(值和 Vercel Production 一样,本机不保存):`DATABASE_URL`、`S3_ENDPOINT`、`S3_BUCKET`、`S3_ACCESS_KEY_ID`、`S3_SECRET_ACCESS_KEY`。`S3_REGION` 在工作流里写死为 `auto`。
+
+本地对开发库试跑:`node --env-file=.env.local scripts/upload-template.mjs template-inbox/<目录>`;加 `--dry-run` 只检查文件和 meta.json,不连库。
+
 ## 从零搭一遍
 
 1. 登录:`vercel login`、`npx neonctl auth`、`npx wrangler login`
