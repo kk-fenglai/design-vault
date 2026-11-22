@@ -12,7 +12,7 @@ All images are direct Higgsfield generation results served through the images.hi
 
 | Asset | Exact URL | Used for |
 |---|---|---|
-| Scene video (Kling 3.0, 10.04 s, 241 frames, 24 fps, 1280×720, H.264, a single keyframe, moov at the front of the file, CORS open) | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_145142_a39216fc-13cf-4ce3-baf8-d9bdbfd5f955.mp4 | Scroll-scrubbed background behind the hero and the story (desktop only) |
+| Scene video (Kling 3.0, 10.04 s, 241 frames, 24 fps, 1280×720, H.264, a single keyframe, moov at the front of the file, CORS open) | https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_145142_a39216fc-13cf-4ce3-baf8-d9bdbfd5f955.mp4 | Scroll-scrubbed background behind the hero and the story (desktop only). The hosted preview ships the same file as `novu-fox-orbit-720p.mp4` next to `index.html` and reads it by that relative path; the download zip contains both. |
 | Hero still (2048×1360 original) | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_8a9e6889-76aa-4688-81b5-4452d9afa4ad.png&w=2048&q=85 | Hero image on phones, with reduced motion, and when the video pipeline fails. The `w` parameter is the viewport width × devicePixelRatio × 1.05, rounded to a multiple of 64, with a minimum of 1024 and a maximum of 2048. |
 | Story still (2048×1360 original) | https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261107_005547_a3e2027b-0bcb-455d-bef4-6c0c6d722cb1.png&w=2048&q=85 (same width rule) | Full-body walking fox in the same three cases |
 | Story still, small | the same story URL with &w=480 | Blurred backdrop behind the story still (stills mode, wide screens) |
@@ -152,18 +152,18 @@ The backdrop is a plain seamless bone-white studio with a soft floor shadow, and
    - draws the frame onto an OffscreenCanvas the size of the video (2D context with willReadFrequently);
    - closes the frame;
    - averages the RGB of the left and right 4-pixel columns, which become that frame's edge colours;
-   - converts the canvas to a JPEG blob at quality .88;
+   - converts the canvas to a JPEG blob at quality .95 (lower qualities visibly soften the fur);
    - posts back the index, the time, the blob and the edge colours.
 6. The main thread stores each blob and its edge colours by index. The first stored frame (index 0) switches the scene on: it sizes the canvas, renders, waits two animation frames, then adds "scene-on" so the canvas fades in.
-7. Fallback when WebCodecs, Worker, OffscreenCanvas or ReadableStream is missing, or the pipeline fails: play the video once, muted, at playbackRate .5, inside a 2×2px fixed element at opacity .01 (it has to be painted for frame callbacks to fire). Capture each presented frame with requestVideoFrameCallback, file it by round(mediaTime × 24), and store it the same way.
+7. Fallback when WebCodecs, Worker, OffscreenCanvas or ReadableStream is missing, or the pipeline fails: play the video once, muted, at playbackRate .5, inside a 2×2px fixed element at opacity .01 (it has to be painted for frame callbacks to fire). Capture each presented frame with requestVideoFrameCallback, file it by round(mediaTime × 24), and store it the same way (JPEG .95).
 8. Last resort: if requestVideoFrameCallback is missing, the fallback video errors, or frame 0 still hasn't arrived after 20 s, switch to stills mode (remove "video-bg", add "stills", load the hero and story stills) and ignore any frames that arrive later.
 
 The page also works inside a sandboxed iframe with an opaque origin (CSP `sandbox allow-scripts`): the CORS fetch, blob-URL workers and OffscreenCanvas all still work there, and every localStorage access is wrapped in try/catch.
 
 **Rendering**:
-- The canvas backing size is its CSS size × min(devicePixelRatio, 1.5).
+- The canvas backing size is its CSS size × min(devicePixelRatio, 2), so the 720p frame is resampled once, straight to device pixels. Before drawing set `imageSmoothingEnabled = true` and `imageSmoothingQuality = "high"` (re-set it after every resize, which resets the context).
 - The stage progress P (0 to 1) is −(stage top) ÷ (stage height − viewport height).
-- The target frame is min(1, P ÷ .85) × 240, so the last frame is reached at 85% of the stage and then held.
+- The target frame is round(min(1, P ÷ .85) × 240), so the last frame is reached at 85% of the stage and then held. Rounding matters: with a fractional target the playhead comes to rest between two frames and the blend below leaves a permanent double image. Rounded, it always settles on one sharp frame, and blending only happens while it is moving.
 - A playhead eases toward the target every animation frame: cur += (target − cur) × (1 − (1 − k)^(dt ÷ 16.7)), where k = .6 when Lenis is running and .25 otherwise. It snaps once within .02.
 - **Sub-frame blending**: draw frame floor(cur), then draw the next frame on top at globalAlpha equal to the fractional part.
 - Decoded ImageBitmaps live in an LRU window of 56 bitmaps (close evicted bitmaps). Each animation frame queues decodes (createImageBitmap from the JPEG blob, at most 8 in flight) for every frame between the playhead and the target plus 14 beyond, and 4 frames behind. If the exact frame isn't decoded yet, draw the nearest decoded frame within 12 instead of freezing.

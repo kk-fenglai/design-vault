@@ -1,11 +1,13 @@
 # Novu® London · Scroll-Orbit Fashion Landing
 
-来源:用户粘贴的设计提示词「Novu® London — full recreation brief」。素材和 VirtualFit 是同一位 Higgsfield 作者(`user_38xzZboKViGWJOttwIXH07lWA1P`),按用户 2026-11-22 对该作者素材的决定:可免费使用,暂时外链原地址。不是 site-to-template 抽取,没有原站可对照打分。
+来源:用户粘贴的设计提示词「Novu® London — full recreation brief」。素材和 VirtualFit 是同一位 Higgsfield 作者(`user_38xzZboKViGWJOttwIXH07lWA1P`)。用户 2026-11-22 确认狐狸视频可以使用;图片按该作者素材的决定可免费使用,暂时外链原地址。不是 site-to-template 抽取,没有原站可对照打分。
 生成:2026-11-22
 
 ## 上传
 
-运行 GitHub Actions 的「Upload template」工作流,输入 `novu-london-fashion-20261122`,会建成草稿,到 /admin/templates 检查后再发布。行业整站模板 · 电商。源码语言 html:`App.html` 和 `preview.html` 是同一个文件。
+运行 GitHub Actions 的「Upload template」工作流,输入 `novu-london-fashion-20261122`,会建成草稿,到 /admin/templates 检查后再发布。行业整站模板 · 电商。源码语言 html:`App.html` 和 `preview.html` 是同一个文件(视频地址指向原作者 cloudfront,单独打开也能用)。
+
+预览用 `preview.zip`:`index.html` + `novu-fox-orbit-720p.mp4`(原视频,一字节未改)。`index.html` 就是 `preview.html`,只把 `VIDEO` 改成相对路径 `novu-fox-orbit-720p.mp4`。上传后 zip 存成 `source-<t>.zip`,解锁的访客在详情页点「下载」就拿到页面和视频;解压到 `site-<t>/` 做在线预览,视频走我们自己的存储,不再外链。改了 `preview.html` 后要重新打 zip(见下方「重新打包」)。
 
 ## 和原提示词的差别(都已写进 prompt.md)
 
@@ -15,11 +17,27 @@
 4. 视频管线全部失败时(没有 requestVideoFrameCallback、备用视频出错、20 秒还没拿到第一帧),改为显示两张静态图(第 8 节第 8 步),不会一直是空白底色
 5. 「PLAY TRAILER」原文没写行为,这里让它在 6 秒内滚完整个环绕镜头(第 5 节)
 6. 手机上:面板标题允许换行(「STREETWEAR, BUT」在 390 宽放不下);® 用负边距抵消词间空格;「NVU0023.」标签上移到 bottom 76px,不被 NOVUBAR 挡住
-7. 字标适配在 `document.fonts` 的 loadingdone 事件里再跑一次,防止 Archivo 宽度轴晚到时间距算错
+7. 清晰度(第 8 节 Rendering):目标帧取整,播放头停下时总是落在单帧上,不再停在两帧之间、一直叠着两张半透明的画面;画布按 devicePixelRatio 最高 2 绘制并用 `imageSmoothingQuality: "high"`;缓存帧 JPEG 质量 .88 → .95。按屏幕截图在 1440×900、2 倍像素下测拉普拉斯方差(数值越大越清楚):原来停在两帧之间的位置提高 54–62%(38.69 帧 2.4 → 3.9,172.24 帧 4.8 → 7.4),原本就停在整帧的位置基本不变(0–8%),剩下的软是 720p 片源本身
+8. 字标适配在 `document.fonts` 的 loadingdone 事件里再跑一次,防止 Archivo 宽度轴晚到时间距算错
+
+## 重新打包
+
+```bash
+python3 - <<'EOF'
+import re, zipfile
+t = "template-inbox/novu-london-fashion-20261122"
+html = re.sub(r'const VIDEO="[^"]+";', 'const VIDEO="novu-fox-orbit-720p.mp4";', open(f"{t}/preview.html", encoding="utf8").read())
+with zipfile.ZipFile(f"{t}/preview.zip", "w") as z:
+    z.writestr("index.html", html, compress_type=zipfile.ZIP_DEFLATED)
+    z.write("<视频路径>", "novu-fox-orbit-720p.mp4", compress_type=zipfile.ZIP_STORED)
+EOF
+```
+
+视频原地址见 prompt.md 第 1 节。
 
 ## 素材
 
-全部外链原作者地址(cloudfront 视频 + `images.higgs.ai` 转 cloudfront 的图片),用户决定暂时不转存。原作者删掉后:电脑上视频拿不到,20 秒后退回静态图;静态图也没了就只剩底色。
+视频放在我们自己的存储(preview.zip 里),用户 2026-11-22 要求它作为资源供下载。三张图仍外链 `images.higgs.ai`,原作者删掉后手机版和失败兜底只剩底色。
 
 | 素材 | 用途 |
 |---|---|

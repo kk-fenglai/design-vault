@@ -510,7 +510,7 @@ function giveUp(){
   gaveUp=true;useScene=false;useStills();
 }
 function sizeCanvas(){
-  const r=Math.min(devicePixelRatio||1,1.5);
+  const r=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(canvas.clientWidth*r);canvas.height=Math.round(canvas.clientHeight*r);lastKey="";
 }
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
@@ -520,7 +520,7 @@ async function work({i,t,frame}){
   if(!c){c=new OffscreenCanvas(frame.displayWidth,frame.displayHeight);x=c.getContext("2d",{willReadFrequently:true})}
   x.drawImage(frame,0,0,c.width,c.height);frame.close();
   const e=[edge(0),edge(c.width-4)];
-  const blob=await c.convertToBlob({type:"image/jpeg",quality:.88});
+  const blob=await c.convertToBlob({type:"image/jpeg",quality:.95});
   postMessage({i,t,blob,e});
 }
 onmessage=m=>{q=q.then(()=>work(m.data)).catch(err=>postMessage({i:m.data.i,error:String(err)}))};`;
@@ -588,7 +588,7 @@ function fallbackVideo(){
   const edge=x0=>{const d=x.getImageData(x0,0,4,720).data;let r=0,g=0,b=0;const n=d.length/4;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}return[r/n|0,g/n|0,b/n|0]};
   const cb=(now,md)=>{
     const i=Math.round(md.mediaTime*FPS);
-    if(i<=LAST&&!blobs[i]){x.drawImage(v,0,0,1280,720);const e=[edge(0),edge(1276)];c.toBlob(b=>b&&store(i,b,e),"image/jpeg",.88)}
+    if(i<=LAST&&!blobs[i]){x.drawImage(v,0,0,1280,720);const e=[edge(0),edge(1276)];c.toBlob(b=>b&&store(i,b,e),"image/jpeg",.95)}
     if(!v.ended)v.requestVideoFrameCallback(cb);
   };
   v.requestVideoFrameCallback(cb);
@@ -626,7 +626,7 @@ function render(force){
   const key=n0[0]+"|"+(n1?a:0)+"|"+tt+"|"+canvas.width+"x"+canvas.height;
   if(!force&&key===lastKey)return;
   lastKey=key;
-  const cw=canvas.width,ch=canvas.height,fw=1280,fh=720;
+  const cw=canvas.width,ch=canvas.height,fw=n0[1].width,fh=n0[1].height;
   const boxH=Math.max(cw*900/1440,ch),s0=Math.max(cw/fw,boxH/fh);
   const r0=[(cw-fw*s0)/2,(boxH-fh*s0)/2,fw*s0,fh*s0];
   const s1=ch/fh,r1=[(cw-fw*s1)/2,0,fw*s1,fh*s1];
@@ -634,6 +634,7 @@ function render(force){
   const e=edges[n0[0]]||[[233,230,225],[233,230,225]];
   ctx.fillStyle=css(e[0]);ctx.fillRect(0,0,cw/2,ch);
   ctx.fillStyle=css(e[1]);ctx.fillRect(cw/2,0,cw-cw/2,ch);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   ctx.globalAlpha=1;ctx.drawImage(n0[1],x,y,w,h);
   if(n1){ctx.globalAlpha=a;ctx.drawImage(n1,x,y,w,h);ctx.globalAlpha=1}
   const fe=w*.06;
@@ -677,7 +678,7 @@ function loop(now){
   }
   if(sceneLive){
     const st=stage.getBoundingClientRect(),P=clamp(-st.top/(st.height-vh));
-    const target=Math.min(1,P/.85)*LAST;
+    const target=Math.round(Math.min(1,P/.85)*LAST);
     const k=lenis?.6:.25;
     cur+=(target-cur)*(1-Math.pow(1-k,dt/16.7));
     if(Math.abs(target-cur)<.02)cur=target;

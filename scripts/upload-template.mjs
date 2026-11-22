@@ -1,5 +1,6 @@
-// 把 template-inbox/<目录> 作为草稿写进数据库和对象存储,效果等同在 /admin/upload 选 HTML 文件 + 封面 + 存为草稿:
-//   node scripts/upload-template.mjs template-inbox/<目录> [--dry-run]
+// 把 template-inbox/<目录> 作为草稿写进数据库和对象存储,效果等同在 /admin/upload 选 HTML 文件(或 zip)+ 封面 + 存为草稿:
+//   node scripts/upload-template.mjs template-inbox/<目录> [--dry-run] [--publish]
+// --publish 直接建成已发布;它绕过网站的发布接口,不会往 Discord 发新模板通知
 // 需要 DATABASE_URL 和 S3_*(和网站同一套变量)。生产库只在 GitHub Actions 里跑(.github/workflows/upload-template.yml)。
 // id 由目录名算出,重复执行时发现已存在就跳过,不会建出两条。
 import { createHash } from "node:crypto";
@@ -7,12 +8,16 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { hasBilingualText, INDUSTRIES, SECTION_TYPES, SOURCE_LANGS } from "../src/lib/types.ts";
 import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
+import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
 
 const MAX_HTML_BYTES = 4 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
+const MAX_UNZIPPED_BYTES = 300 * 1024 * 1024;
 const COVER_NAMES = IMAGE_EXTS.map((ext) => `cover.${ext}`);
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
+const publish = args.includes("--publish");
 const dirArg = args.find((a) => !a.startsWith("--"));
 if (!dirArg) throw new Error("用法:node scripts/upload-template.mjs template-inbox/<目录> [--dry-run]");
 
@@ -38,9 +43,6 @@ if (!hasBilingualText(text)) throw new Error("meta.json:标题中英文都必填
 if (!categories.includes(meta.category)) throw new Error(`meta.json:category「${meta.category}」不在 ${scope} 的分类表里`);
 const lang = SOURCE_LANGS.includes(meta.sourceLang) ? meta.sourceLang : "tsx";
 
-if (await exists(path.join(dir, "preview.zip"))) throw new Error("带 assets/ 的 preview.zip 还不支持,请在 /admin/upload 手动上传");
-const html = await readFile(path.join(dir, "preview.html"));
-if (html.length > MAX_HTML_BYTES) throw new Error(`preview.html 超过 4MB(${html.length} 字节)`);
 const coverName = (await Promise.all(COVER_NAMES.map(async (n) => ((await exists(path.join(dir, n))) ? n : null)))).find(Boolean);
 const cover = coverName ? await readFile(path.join(dir, coverName)) : null;
 const prompt = await readText("prompt.md");
@@ -48,12 +50,35 @@ const code = await readText(`App.${lang}`);
 
 const id = createHash("sha256").update(path.basename(dir)).digest("hex").slice(0, 12);
 const stamp = Date.now().toString(36);
-const entry = `index-${stamp}.html`;
 const coverRel = cover ? `cover-${stamp}.${extOf(coverName)}` : undefined;
-const objects = [
-  { rel: entry, body: html, contentType: mimeOf(entry) },
-  ...(cover ? [{ rel: coverRel, body: cover, contentType: mimeOf(coverRel) }] : []),
-];
+const preview = (await exists(path.join(dir, "preview.zip"))) ? await zipPreview(await readFile(path.join(dir, "preview.zip"))) : await htmlPreview();
+const objects = [...preview.objects, ...(cover ? [{ rel: coverRel, body: cover, contentType: mimeOf(coverRel) }] : [])];
+
+// 和 lib/upload-plan.ts 的 planUploads 同一套命名:zip 存成 source-<t>.zip(详情页的「下载」),解压到 site-<t>/ 做预览
+async function zipPreview(zip) {
+  if (zip.length > MAX_UPLOAD_BYTES) throw new Error(`preview.zip 超过 100MB(${zip.length} 字节)`);
+  const { unzipSync } = await import("fflate");
+  const site = [];
+  let unzipped = 0;
+  for (const [name, body] of Object.entries(unzipSync(new Uint8Array(zip)))) {
+    if (SKIP_ZIP_ENTRY.test(name)) continue;
+    if (!name || name.startsWith("/") || name.includes("\\") || name.split("/").some((p) => p === "" || p === "." || p === "..")) throw new Error(`preview.zip 里有非法路径:${name}`);
+    unzipped += body.length;
+    site.push({ rel: `site-${stamp}/${name}`, body: Buffer.from(body), contentType: mimeOf(name) });
+  }
+  if (unzipped > MAX_UNZIPPED_BYTES) throw new Error("preview.zip 解压后超过 300MB");
+  const entry = pickEntry(site.map((o) => o.rel.slice(`site-${stamp}/`.length)));
+  if (!entry) throw new Error("preview.zip 里没有 HTML");
+  const file = `source-${stamp}.zip`;
+  return { kind: "site", entry: `site-${stamp}/${entry}`, file, objects: [{ rel: file, body: zip, contentType: mimeOf(file) }, ...site] };
+}
+
+async function htmlPreview() {
+  const html = await readFile(path.join(dir, "preview.html"));
+  if (html.length > MAX_HTML_BYTES) throw new Error(`preview.html 超过 4MB(${html.length} 字节)`);
+  const entry = `index-${stamp}.html`;
+  return { kind: "html", entry, file: entry, objects: [{ rel: entry, body: html, contentType: mimeOf(entry) }] };
+}
 const row = {
   id,
   title: text.title,
@@ -64,18 +89,18 @@ const row = {
   scope,
   category: meta.category,
   tags: text.tags,
-  kind: "html",
-  entry,
-  file: entry,
+  kind: preview.kind,
+  entry: preview.entry,
+  file: preview.file,
   cover: coverRel,
   coverType: cover ? "image" : undefined,
-  status: "draft",
+  status: publish ? "published" : "draft",
   featured: false,
   createdAt: new Date().toISOString(),
 };
 const bytes = objects.reduce((sum, o) => sum + o.body.length, 0);
 
-console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category}`);
+console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category}  ${row.status}`);
 for (const o of objects) console.log(`  items/${id}/${o.rel}  ${o.contentType}  ${o.body.length} B`);
 console.log(`  prompt ${prompt.length} 字符,源码 App.${lang} ${code.length} 字符`);
 if (!prompt || !code) throw new Error("缺少 prompt.md 或源码文件");
@@ -109,7 +134,7 @@ try {
       await s3.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects: objects.map((o) => ({ Key: key(o.rel) })), Quiet: true } }));
       throw err;
     }
-    console.log(`已建草稿 ${id}:/admin/templates/${id}`);
+    console.log(`${publish ? "已发布" : "已建草稿"} ${id}:/admin/templates/${id}`);
   }
 } finally {
   await sql.end();

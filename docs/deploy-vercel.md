@@ -40,7 +40,7 @@
 
 ## 用 GitHub Actions 上传模板
 
-`.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html` 和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。只建草稿、不发布;id 由目录名算出,重复运行会跳过。带 `preview.zip` 的模板仍然手动上传。
+`.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html`(或 `preview.zip`)和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。有 `preview.zip` 时按整站 zip 处理:原包存成 `source-<t>.zip`(详情页「下载」),解压到 `site-<t>/` 做预览。默认只建草稿;勾选 `publish` 输入则直接建成已发布,但这条路绕过网站的发布接口,不会发 Discord 新模板通知。id 由目录名算出,重复运行会跳过。
 
 密钥放在 GitHub 仓库 Settings → Environments → `Vercel Production` 的 Environment secrets 里,由站长填写(本机不保存),工作流用 `environment: Vercel Production` 读取:`DATABASE_URL`、`S3_ENDPOINT`、`S3_REGION`、`S3_BUCKET`、`S3_ACCESS_KEY_ID`、`S3_SECRET_ACCESS_KEY`。
 
