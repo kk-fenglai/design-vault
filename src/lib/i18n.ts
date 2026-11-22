@@ -217,6 +217,12 @@ const zh = {
     passwordSaved: "密码已保存",
     admin: "进入后台",
     logout: "退出登录",
+    deleteTitle: "删除账号",
+    deleteBody: "删除后,你的邮箱、密码、邀请链接和解锁记录都会被清除,无法恢复。你邀请过的朋友账号不受影响。",
+    deleteButton: "删除账号",
+    deleteConfirm: "确定要删除吗?这一步无法撤销。",
+    deleteConfirmButton: "确认删除",
+    cancel: "取消",
   },
   community: {
     nav: "加入 Discord 社区",
@@ -228,12 +234,12 @@ const zh = {
   },
   privacy: {
     title: "隐私说明",
-    updated: "更新于 2026-10-31",
+    updated: "更新于 2026-11-22",
     sections: [
       { h: "我们收集什么", p: "注册时只收集你的邮箱地址;另外记录注册时间、注册时的 IP 地址(用于防止刷号)、邀请关系、解锁状态,以及你是否愿意接收新模板通知邮件。" },
       { h: "用来做什么", p: "邮箱用于发送登录验证码和识别你的账号;只有你主动勾选同意后,我们才会给你发新模板通知邮件。我们不出售、不出租你的信息。" },
       { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件;以后的每封通知邮件里也会有退订链接。" },
-      { h: "保存与删除", p: "数据保存在我们使用的云数据库中。如果想删除账号和全部数据,请发邮件联系站长,我们会在收到后尽快处理。" },
+      { h: "保存与删除", p: "数据保存在我们使用的云数据库中。你可以随时在「我的账号」页面底部(或 iOS App 的「我的」页面)删除账号,邮箱、密码、邀请链接和解锁记录会立即清除。" },
       { h: "Cookie", p: "我们只使用必要的 cookie:登录状态、界面语言,以及你通过邀请链接打开网站时记下的邀请码(30 天)。没有广告 cookie。访问统计不使用 cookie,见下一节。" },
       { h: "访问统计", p: "我们使用 Vercel Web Analytics 统计页面访问,以及少量操作(注册、解锁模板、复制提示词、点击「交给 AI 构建」、下载源码或 3D 模型)。它不使用 cookie,也不收集邮箱、提示词、源码正文或邀请码;事件里只带模板编号、界面语言和所点工具的名称。数据由 Vercel 按其自身政策保存。除此之外没有别的跟踪。" },
     ],
@@ -554,6 +560,7 @@ const zh = {
     htmlTooLarge: "单个 HTML 文件不能超过 4MB:{0}",
     uploadIncomplete: "有文件没有上传完整,请重试",
     bilingualRequired: "标题的英文和中文都必须填写;标签、简介填了一种语言,另一种也必须填写",
+    adminCannotDelete: "站长账号不能删除",
   },
 };
 
@@ -767,6 +774,12 @@ const en: Messages = {
     passwordSaved: "Password saved",
     admin: "Open admin",
     logout: "Log out",
+    deleteTitle: "Delete account",
+    deleteBody: "This removes your email, password, invite link and unlocks for good. Friends you invited keep their accounts.",
+    deleteButton: "Delete account",
+    deleteConfirm: "Delete your account? This can't be undone.",
+    deleteConfirmButton: "Delete for good",
+    cancel: "Cancel",
   },
   community: {
     nav: "Join the Discord community",
@@ -778,12 +791,12 @@ const en: Messages = {
   },
   privacy: {
     title: "Privacy notice",
-    updated: "Updated 2026-10-31",
+    updated: "Updated 2026-11-22",
     sections: [
       { h: "What we collect", p: "When you sign up we only collect your email address. We also record when you signed up, the IP address used (to prevent fake accounts), who invited you, what you've unlocked, and whether you agreed to receive new-template emails." },
       { h: "How we use it", p: "Your email is used to send sign-in codes and identify your account. We only send new-template emails if you opted in. We never sell or rent your information." },
       { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time, and every such email will include an unsubscribe link." },
-      { h: "Storage and deletion", p: "Data is stored in the cloud database we use. To delete your account and all of its data, email the site owner and we'll handle it as soon as possible." },
+      { h: "Storage and deletion", p: "Data is stored in the cloud database we use. You can delete your account at any time at the bottom of the My account page (or the Profile tab in the iOS app); your email, password, invite link and unlocks are removed right away." },
       { h: "Cookies", p: "We only use necessary cookies: your sign-in session, your interface language, and the invite code remembered for 30 days when you open an invite link. No advertising cookies. Visit statistics do not use cookies; see the next section." },
       { h: "Analytics", p: "We use Vercel Web Analytics to count page views and a few actions (sign-up, unlocking a template, copying a prompt, clicking Build with AI, and downloading source or a 3D model). It does not use cookies, and it does not collect your email, prompt text, source code or invite code. An event carries only a template id, the interface language and the name of the tool you clicked. Vercel stores that data under its own policy. No other tracking is used." },
     ],
@@ -1103,6 +1116,7 @@ const en: Messages = {
     htmlTooLarge: "A single HTML file can't exceed 4MB: {0}",
     uploadIncomplete: "Some files didn't finish uploading. Please try again",
     bilingualRequired: "The title is required in both English and Chinese; tags and description need both languages if either is filled in",
+    adminCannotDelete: "The admin account can't be deleted",
   },
 };
 

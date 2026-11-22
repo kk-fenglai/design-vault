@@ -192,6 +192,19 @@ export async function setMarketing(userId: string, optIn: boolean) {
   await sql`update users set marketing_opt_in = ${optIn}, marketing_opt_in_at = ${optIn ? new Date() : null} where id = ${userId}`;
 }
 
+/**
+ * 删除账号(用户自己在账号页或 iOS App 里操作):删 users 行和这个邮箱的验证码;
+ * 被他邀请的人保留账号,invited_by 由外键 on delete set null 置空。站长账号由调用方拒绝
+ */
+export async function deleteUser(userId: string) {
+  return sql.begin(async (tx) => {
+    const [row] = await tx<{ email: string }[]>`delete from users where id = ${userId} returning email`;
+    if (!row) return false;
+    await tx`delete from login_codes where email = ${row.email}`;
+    return true;
+  });
+}
+
 export async function inviteCount(userId: string) {
   const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from users where invited_by = ${userId}`;
   return count;

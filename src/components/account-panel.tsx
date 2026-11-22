@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Gift, KeyRound, LayoutDashboard, Loader2, LogOut, Unlock, Users } from "lucide-react";
+import { Check, Copy, Gift, KeyRound, LayoutDashboard, Loader2, LogOut, Trash2, Unlock, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -40,6 +40,7 @@ export function AccountPanel({
   const [hasPassword, setHasPassword] = useState(initialHasPassword);
   const [password, setPassword] = useState("");
   const [passwordState, setPasswordState] = useState<{ busy?: boolean; done?: boolean; error?: string }>({});
+  const [deleteState, setDeleteState] = useState<{ confirming?: boolean; busy?: boolean; error?: string }>({});
 
   // 完整地址要等到浏览器里才知道域名
   useEffect(() => setLink(`${window.location.origin}/?ref=${inviteCode}`), [inviteCode]);
@@ -78,6 +79,17 @@ export function AccountPanel({
     } else {
       setPasswordState({ error: ((await res?.json().catch(() => ({}))) as { error?: string } | undefined)?.error || t.login.failed });
     }
+  }
+
+  async function deleteAccount() {
+    setDeleteState({ confirming: true, busy: true });
+    const res = await fetch("/api/account", { method: "DELETE" }).catch(() => null);
+    if (res?.ok) {
+      router.push("/");
+      router.refresh();
+      return;
+    }
+    setDeleteState({ confirming: true, error: ((await res?.json().catch(() => ({}))) as { error?: string } | undefined)?.error || t.login.failed });
   }
 
   async function logout() {
@@ -212,6 +224,47 @@ export function AccountPanel({
           {t.login.privacy}
         </Link>
       </section>
+
+      {!isAdmin && (
+        <section className={panel}>
+          <h2 className="flex items-center gap-2 text-base font-medium text-white">
+            <Trash2 className="size-4" /> {t.account.deleteTitle}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-white/60">{t.account.deleteBody}</p>
+          {deleteState.confirming ? (
+            <div className="mt-4 rounded-2xl border border-red-400/30 bg-red-500/10 p-4">
+              <p className="text-sm text-red-200">{t.account.deleteConfirm}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={deleteAccount}
+                  disabled={deleteState.busy}
+                  className="flex h-9 items-center gap-1.5 rounded-full bg-red-500 px-4 text-sm font-medium text-white hover:bg-red-400 disabled:opacity-60"
+                >
+                  {deleteState.busy && <Loader2 className="size-4 animate-spin" />} {t.account.deleteConfirmButton}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeleteState({})}
+                  disabled={deleteState.busy}
+                  className="h-9 rounded-full border border-white/15 px-4 text-sm text-white hover:bg-white/10"
+                >
+                  {t.account.cancel}
+                </button>
+              </div>
+              {deleteState.error && <p className="mt-2 text-xs text-red-400">{deleteState.error}</p>}
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setDeleteState({ confirming: true })}
+              className="mt-4 flex h-9 items-center gap-1.5 rounded-full border border-red-400/40 px-4 text-sm text-red-300 hover:bg-red-500/10"
+            >
+              <Trash2 className="size-4" /> {t.account.deleteButton}
+            </button>
+          )}
+        </section>
+      )}
     </div>
   );
 }
