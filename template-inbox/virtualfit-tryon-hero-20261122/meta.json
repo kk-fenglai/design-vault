@@ -1,0 +1,12 @@
+{
+  "title": "VirtualFit · Spatial Try-On Hero",
+  "titleZh": "VirtualFit · 空间试衣首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Virtual try-on", "visionOS glass", "3D card arc", "Scan-line reveal", "Custom cursor", "Bilingual EN/ZH"],
+  "tagsZh": ["虚拟试衣", "visionOS 毛玻璃", "3D 卡片弧形轮播", "扫描线换装", "自定义光标", "中英双语"],
+  "description": "Single-screen fashion try-on hero: a man stands in a blurred living room while frosted-glass garment cards curve around him in a 3D arc. Drag, flick, scroll or click a card; when it settles, a glowing scan line sweeps down and reveals him wearing that garment. Glass tab bar, tool rail, buy card with rolling text and a TRY ON / DRAG cursor. Plain HTML, CSS and JS, no libraries.",
+  "descriptionZh": "服装试衣单屏首屏：男模站在虚化的客厅里，毛玻璃衣服卡片在他身边排成 3D 弧形。拖动、甩动、滚轮或点击卡片切换，停稳后一道发光扫描线从上往下扫过，给他换上那件衣服。配有毛玻璃分类标签、左侧工具栏、文字上滚的购买卡和会显示「试穿 / 拖动」的光标。纯 HTML、CSS、JS，不依赖任何库。",
+  "sourceLang": "html",
+  "status": "draft"
+}
