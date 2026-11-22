@@ -2,7 +2,7 @@
 
 `mobile/` 是 Design Vault 的 iPhone App,用 Expo(SDK 58、expo-router、React Native、TypeScript)写。它只调用网站的公开接口,不连数据库,不带任何密钥。计划和界面决定见 `docs/plans/2026-11-22-ios-app-expo.md`(M1 一节和 Appendix E)。
 
-能做的:首页浏览、搜索、筛选和排序,模板详情,全屏在线预览,「动态」列表和未读数字,中英切换(M1);欢迎页、邮箱注册(验证码)和注册后引导、密码登录和验证码登录、用免费次数解锁并复制提示词和源码、收藏(存在手机上,断网可看)、「我的」页(邀请链接、设置密码、新模板邮件开关、退出、删除账号)(M2)。推送在 A3。
+能做的:首页浏览、搜索、筛选和排序,模板详情,全屏在线预览,「动态」列表和未读数字,中英切换(M1);欢迎页、邮箱注册(验证码)和注册后引导、密码登录和验证码登录、用免费次数解锁并复制提示词和源码、收藏(存在手机上,断网可看)、「我的」页(邀请链接、设置密码、新模板邮件开关、退出、删除账号)(M2);新模板推送:「动态」页的卡片或「我的 → 设置 → 新模板通知」打开,点通知进入模板详情(A3)。
 
 ## 运行
 
@@ -37,6 +37,21 @@ npx expo export --platform web # 导出到 mobile/dist/
 
 web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`),web 版存 `localStorage`;web 导出按页面拆包,断网后第一次打开的页面加载不了,iPhone 版是一个包,不受影响。
 
+## 推送通知
+
+- 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,用户拒绝过的话再点「开」会提示去 iPhone「设置」里打开。
+- 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出都再提交一次,让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
+- 点通知:App 在前台时通知照样以横幅显示;点开(App 在运行或从冷启动)都进入 `t/<id>`(`src/components/push-device.native.ts`)。
+- 需要 `expo-notifications` 插件(`app.json` 里已加),它给 iOS 加上 `aps-environment` 权限。
+
+### Expo Go、开发版、web 版能不能收到
+
+- Expo 文档(SDK 58,「Push notifications: What you need to know」)写的是:推送要用 development build,Expo Go 里没有这个能力。
+- 但 `expo-notifications` 58.1.9 的代码只在 **Android** 的 Expo Go 里直接报错;**iOS** 的 Expo Go 只在开发模式打一条警告,照样去取令牌。所以 iPhone 上用 Expo Go 也许能收到,本机没有 iPhone,没验证过。在 Expo Go 里打开开关后,从后台发布一个测试模板试一下:收不到就说明要用开发版。
+- 开发版(development build)一定能收:要付费的 Apple Developer 账号(99 美元一年),先登记测试用的 iPhone,再 `npx eas-cli@latest build --profile development --platform ios`,第一次构建时对「设置推送通知」和「生成 APNs 密钥」都选 yes(或者手动 `npx eas-cli@latest credentials`)。仓库里还没有 `eas.json` 和 `expo-dev-client`,做开发版时再加。TestFlight 和 App Store 版用同一套 APNs 密钥,也能收。
+- iOS 模拟器要 Mac 上的 Xcode 14 以上(macOS 13+、iOS 16+),本机是 Linux,用不了。
+- web 版(自动化检查用)没有推送:「动态」页不显示卡片,「我的」里的开关点「开」只提示「通知只能在 iPhone App 里使用」。
+
 ## 环境变量
 
 | 变量 | 默认值 | 作用 |
@@ -53,7 +68,8 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | `mobile/src/app/(tabs)/` | 底部悬浮标签栏(`_layout.tsx`,没登录又没点过「先逛逛」时先去欢迎页)和 4 个 tab:首页 `index.tsx`、收藏 `saved.tsx`、动态 `new.tsx`、我的 `profile.tsx` |
 | `mobile/src/app/t/[id].tsx` | 模板详情 |
 | `mobile/src/app/preview/[id].tsx` | 全屏在线预览。`components/live-frame.tsx` 在 iOS 上用 `react-native-webview`,`live-frame.web.tsx` 在浏览器里用 iframe(sandbox 和网站一致) |
-| `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时 |
+| `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:开关状态(存在手机上)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
+| `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时 |
 | `mobile/src/lib/session.ts`、`token-store(.native).ts` | 登录令牌:iPhone 存钥匙串,读出时过期就当未登录 |
 | `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount`;接口返回 401 就退出 |
 | `mobile/src/lib/favorites.ts`、`components/saved.ts` | 收藏:每条存一份卡片数据,收藏时把封面下载到磁盘缓存,所以断网也能看;另存注册引导里选的兴趣分类,首页「精选」排序把它们排在前面 |

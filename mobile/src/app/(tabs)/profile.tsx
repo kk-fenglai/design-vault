@@ -12,6 +12,7 @@ import { Button, ErrorText, Field, LinkButton } from '@/components/form';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { PageHead } from '@/components/page-head';
+import { pushPref, turnOffPush, turnOnPush } from '@/components/push';
 import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
 import { Text } from '@/components/text';
@@ -51,6 +52,7 @@ export default function ProfileScreen() {
         <Group label="settings">
           {session && account && !account.isAdmin ? <PasswordRow account={account} /> : null}
           {session && account ? <EmailsRow account={account} /> : null}
+          <AlertsRow />
           <LanguageRow />
         </Group>
         <Group label="about">
@@ -229,6 +231,23 @@ function EmailsRow({ account }: { account: Account }) {
     <View style={styles.item}>
       <Text style={styles.itemText}>{t('templateEmails')}</Text>
       <Segmented label={t('templateEmails')} value={account.marketing} options={[{ value: true, label: t('on') }, { value: false, label: t('off') }]} onChange={set} testID="emails" />
+    </View>
+  );
+}
+
+function AlertsRow() {
+  const { t } = useT();
+  const on = pushPref.useValue() === 'on';
+  const set = async (next: boolean) => {
+    if (next === on) return;
+    if (!next) return turnOffPush();
+    const result = await turnOnPush();
+    if (result !== 'pushOn') toast(t(result));
+  };
+  return (
+    <View style={styles.item}>
+      <Text style={styles.itemText}>{t('pushAlerts')}</Text>
+      <Segmented label={t('pushAlerts')} value={on} options={[{ value: true, label: t('on') }, { value: false, label: t('off') }]} onChange={set} testID="push-alerts" />
     </View>
   );
 }

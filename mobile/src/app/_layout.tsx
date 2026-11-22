@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { refreshAccount } from '@/components/auth';
 import { ItemsProvider } from '@/components/items';
 import { LocaleProvider } from '@/components/locale';
+import { PushBridge } from '@/components/push';
 import { ToastHost } from '@/components/toast';
 import { color } from '@/theme';
 
@@ -45,6 +46,7 @@ export default function RootLayout() {
           <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         </Stack>
         <ToastHost />
+        <PushBridge />
       </ItemsProvider>
     </LocaleProvider>
   );

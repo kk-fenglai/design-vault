@@ -109,6 +109,14 @@ export function unlockItem(itemId: string): Promise<unknown> {
   return request('/api/unlock', { method: 'POST', body: { itemId } });
 }
 
+export function registerPush(token: string, locale: Locale): Promise<unknown> {
+  return request('/api/push', { method: 'POST', body: { token, locale } });
+}
+
+export function unregisterPush(token: string): Promise<unknown> {
+  return request('/api/push', { method: 'DELETE', body: { token } });
+}
+
 /** Video covers are not shown yet; every live template has an image cover today. */
 export function coverUrl(item: Pick<ItemSummary, 'id' | 'cover' | 'coverType'>): string | null {
   return item.cover && item.coverType !== 'video' ? API_BASE + fileUrl(item.id, item.cover) : null;
