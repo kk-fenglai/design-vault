@@ -1,6 +1,6 @@
 // 把 template-inbox/<目录> 作为草稿写进数据库和对象存储,效果等同在 /admin/upload 选 HTML 文件(或 zip)+ 封面 + 存为草稿:
 //   node scripts/upload-template.mjs template-inbox/<目录> [--dry-run] [--publish]
-// --publish 直接建成已发布;它绕过网站的发布接口,不会往 Discord 发新模板通知
+// --publish 直接建成已发布;它绕过网站的发布接口,不会往 Discord 发新模板通知,但会给 iOS App 发推送(src/lib/push.ts,读同一个库的 push_tokens)
 // 需要 DATABASE_URL 和 S3_*(和网站同一套变量)。生产库只在 GitHub Actions 里跑(.github/workflows/upload-template.yml)。
 // id 由目录名算出,重复执行时发现已存在就跳过,不会建出两条。
 import { createHash } from "node:crypto";
@@ -104,6 +104,7 @@ console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category
 for (const o of objects) console.log(`  items/${id}/${o.rel}  ${o.contentType}  ${o.body.length} B`);
 console.log(`  prompt ${prompt.length} 字符,源码 App.${lang} ${code.length} 字符`);
 if (!prompt || !code) throw new Error("缺少 prompt.md 或源码文件");
+console.log(publish ? "  发布后给 iOS App 推送新模板通知;不发 Discord 通知" : "  草稿:不推送,不发 Discord 通知");
 if (dryRun) process.exit(0);
 
 const { default: postgres } = await import("postgres");
@@ -135,6 +136,10 @@ try {
       throw err;
     }
     console.log(`${publish ? "已发布" : "已建草稿"} ${id}:/admin/templates/${id}`);
+    if (publish) {
+      const { notifyPublished } = await import("../src/lib/push.ts");
+      await notifyPublished([row], sql);
+    }
   }
 } finally {
   await sql.end();

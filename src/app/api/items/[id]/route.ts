@@ -2,6 +2,7 @@ import { after, NextResponse } from "next/server";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
 import { isVisible, itemForViewer } from "@/lib/item-access";
+import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
 import { deleteItem, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
@@ -75,8 +76,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
   });
 
   if (!item) return apiError("notFound", 404);
-  // 只在草稿 → 已发布的那一次通知 Discord
-  if (!wasPublished && item.status === "published") after(() => announcePublished([item]));
+  // 只在草稿 → 已发布的那一次通知 Discord 和 App
+  if (!wasPublished && item.status === "published") after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
   return NextResponse.json(item);
 }
 

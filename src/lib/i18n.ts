@@ -561,6 +561,8 @@ const zh = {
     uploadIncomplete: "有文件没有上传完整,请重试",
     bilingualRequired: "标题的英文和中文都必须填写;标签、简介填了一种语言,另一种也必须填写",
     adminCannotDelete: "站长账号不能删除",
+    invalidPushToken: "推送令牌无效",
+    tooManyPushTokens: "登记次数太多,请 1 小时后再试",
   },
 };
 
@@ -1117,6 +1119,8 @@ const en: Messages = {
     uploadIncomplete: "Some files didn't finish uploading. Please try again",
     bilingualRequired: "The title is required in both English and Chinese; tags and description need both languages if either is filled in",
     adminCannotDelete: "The admin account can't be deleted",
+    invalidPushToken: "Invalid push token",
+    tooManyPushTokens: "Too many devices registered. Try again in an hour",
   },
 };
 
