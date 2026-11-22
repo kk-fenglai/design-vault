@@ -1,12 +1,24 @@
 import { after, NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
+import { isVisible, itemForViewer } from "@/lib/item-access";
 import { apiError } from "@/lib/locale";
 import { deleteItem, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
 import { hasBilingualText, normalizeCategory } from "@/lib/types";
 
 type Ctx = { params: Promise<{ id: string }> };
+
+/**
+ * 模板详情(公开,iOS App 用):草稿对非站长 404;没解锁时不含提示词和源码,带 locked: true。
+ * 认 cookie 和 Authorization: Bearer 两种登录;按用户返回不同内容,所以不让共享缓存
+ */
+export async function GET(_req: Request, { params }: Ctx) {
+  const { id } = await params;
+  const [item, user] = await Promise.all([getItem(id), currentUser()]);
+  if (!item || !isVisible(item, Boolean(user?.isAdmin))) return apiError("notFound", 404);
+  return NextResponse.json(itemForViewer(item, canAccess(user, id)), { headers: { "cache-control": "private, no-store" } });
+}
 
 /** 编辑元数据(仅站长):{ featured?, status?, title?, description?, scope?, category?, tags?, prompt?, source? } */
 export async function PATCH(req: Request, { params }: Ctx) {

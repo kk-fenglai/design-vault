@@ -1,11 +1,14 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { sql } from "./db";
+import { bearerToken, makeToken, safeEqual, signPayload, verifyToken } from "./session-token";
 import { isFreeItem } from "./site-config";
 
-// 用户登录:邮箱 + 密码(注册时验证一次邮箱),忘记密码用邮箱验证码;会话为 HMAC 签名的 cookie(<userId>.<过期时间>.<签名>);
+export { safeEqual };
+
+// 用户登录:邮箱 + 密码(注册时验证一次邮箱),忘记密码用邮箱验证码;会话为 HMAC 签名的令牌(<userId>.<过期时间>.<签名>),
+// 网页放在 cookie 里,iOS App 放在 Authorization: Bearer 里(见 session-token.ts);
 // 站长只有一个:ADMIN_EMAIL,密码是环境变量 ADMIN_PASSWORD(不走验证码,发信出问题也进得了后台)
 const COOKIE = "dv_session";
 const MAX_AGE = 30 * 24 * 60 * 60;
@@ -19,13 +22,7 @@ function secret() {
 }
 
 export function sign(payload: string) {
-  return createHmac("sha256", secret()).update(payload).digest("base64url");
-}
-
-export function safeEqual(a: string, b: string) {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  return ab.length === bb.length && timingSafeEqual(ab, bb);
+  return signPayload(payload, secret());
 }
 
 /**
@@ -58,16 +55,18 @@ export function checkAdminLogin(email: unknown, password: unknown) {
   return safeEqual(password, expected) && emailOk;
 }
 
+/** 写会话 cookie,并返回同一个令牌给 App 用(登录接口在请求带 client: "app" 时放进响应) */
 export async function startSession(userId: string) {
-  const expires = Date.now() + MAX_AGE * 1000;
-  const payload = `${userId}.${expires}`;
-  (await cookies()).set(COOKIE, `${payload}.${sign(payload)}`, {
+  const expiresAt = Date.now() + MAX_AGE * 1000;
+  const token = makeToken(userId, expiresAt, secret());
+  (await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: MAX_AGE,
   });
+  return { token, expiresAt: new Date(expiresAt).toISOString() };
 }
 
 export async function endSession() {
@@ -88,8 +87,11 @@ export interface SessionUser {
   hasPassword: boolean;
 }
 
-/** 当前登录用户;同一次请求里只查一次数据库 */
-export const currentUser = cache(async () => userFromToken((await cookies()).get(COOKIE)?.value));
+/** 当前登录用户:先看 Authorization: Bearer(App),再看 cookie(网页);同一次请求里只查一次数据库 */
+export const currentUser = cache(async () => {
+  const bearer = bearerToken((await headers()).get("authorization"));
+  return userFromToken(bearer ?? (await cookies()).get(COOKIE)?.value);
+});
 
 /** proxy.ts 用:请求进路由之前判断是不是站长(那里拿不到 next/headers 的 cookies()) */
 export async function isAdminRequest(req: { cookies: { get(name: string): { value: string } | undefined } }) {
@@ -97,9 +99,9 @@ export async function isAdminRequest(req: { cookies: { get(name: string): { valu
 }
 
 async function userFromToken(token: string | undefined): Promise<SessionUser | null> {
-  if (!token || !process.env.SESSION_SECRET) return null;
-  const [id, expires, signature] = token.split(".");
-  if (!id || !(Number(expires) > Date.now()) || !safeEqual(signature ?? "", sign(`${id}.${expires}`))) return null;
+  if (!process.env.SESSION_SECRET) return null;
+  const id = verifyToken(token, secret());
+  if (!id) return null;
 
   const [row] = await sql<{ email: string; email_display: string; unlocked_at: Date | null; free_item_id: string | null; invite_code: string; marketing_opt_in: boolean; has_password: boolean }[]>`
     select email, email_display, unlocked_at, free_item_id, invite_code, marketing_opt_in, password_hash is not null as has_password
