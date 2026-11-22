@@ -1,0 +1,116 @@
+// 把 template-inbox/<目录> 作为草稿写进数据库和对象存储,效果等同在 /admin/upload 选 HTML 文件 + 封面 + 存为草稿:
+//   node scripts/upload-template.mjs template-inbox/<目录> [--dry-run]
+// 需要 DATABASE_URL 和 S3_*(和网站同一套变量)。生产库只在 GitHub Actions 里跑(.github/workflows/upload-template.yml)。
+// id 由目录名算出,重复执行时发现已存在就跳过,不会建出两条。
+import { createHash } from "node:crypto";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { hasBilingualText, INDUSTRIES, SECTION_TYPES, SOURCE_LANGS } from "../src/lib/types.ts";
+import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
+
+const MAX_HTML_BYTES = 4 * 1024 * 1024;
+const COVER_NAMES = IMAGE_EXTS.map((ext) => `cover.${ext}`);
+
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const dirArg = args.find((a) => !a.startsWith("--"));
+if (!dirArg) throw new Error("用法:node scripts/upload-template.mjs template-inbox/<目录> [--dry-run]");
+
+const inbox = path.resolve("template-inbox");
+const dir = path.resolve(dirArg);
+if (path.dirname(dir) !== inbox) throw new Error(`只能上传 template-inbox/ 下的一级目录:${dirArg}`);
+
+const exists = (file) => stat(file).then((s) => s.isFile(), () => false);
+const readText = async (name) => ((await exists(path.join(dir, name))) ? (await readFile(path.join(dir, name), "utf8")).replace(/\r\n/g, "\n").trim() : "");
+
+const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8"));
+const scope = meta.scope === "section" ? "section" : "site";
+const categories = scope === "section" ? SECTION_TYPES : INDUSTRIES;
+const text = {
+  title: String(meta.title ?? "").trim(),
+  titleZh: String(meta.titleZh ?? "").trim(),
+  description: String(meta.description ?? "").trim(),
+  descriptionZh: String(meta.descriptionZh ?? "").trim(),
+  tags: (meta.tags ?? []).map(String).filter(Boolean),
+  tagsZh: (meta.tagsZh ?? []).map(String).filter(Boolean),
+};
+if (!hasBilingualText(text)) throw new Error("meta.json:标题中英文都必填;简介、标签填了一种语言就要两种都填");
+if (!categories.includes(meta.category)) throw new Error(`meta.json:category「${meta.category}」不在 ${scope} 的分类表里`);
+const lang = SOURCE_LANGS.includes(meta.sourceLang) ? meta.sourceLang : "tsx";
+
+if (await exists(path.join(dir, "preview.zip"))) throw new Error("带 assets/ 的 preview.zip 还不支持,请在 /admin/upload 手动上传");
+const html = await readFile(path.join(dir, "preview.html"));
+if (html.length > MAX_HTML_BYTES) throw new Error(`preview.html 超过 4MB(${html.length} 字节)`);
+const coverName = (await Promise.all(COVER_NAMES.map(async (n) => ((await exists(path.join(dir, n))) ? n : null)))).find(Boolean);
+const cover = coverName ? await readFile(path.join(dir, coverName)) : null;
+const prompt = await readText("prompt.md");
+const code = await readText(`App.${lang}`);
+
+const id = createHash("sha256").update(path.basename(dir)).digest("hex").slice(0, 12);
+const stamp = Date.now().toString(36);
+const entry = `index-${stamp}.html`;
+const coverRel = cover ? `cover-${stamp}.${extOf(coverName)}` : undefined;
+const objects = [
+  { rel: entry, body: html, contentType: mimeOf(entry) },
+  ...(cover ? [{ rel: coverRel, body: cover, contentType: mimeOf(coverRel) }] : []),
+];
+const row = {
+  id,
+  title: text.title,
+  description: text.description,
+  titleZh: text.titleZh,
+  descriptionZh: text.descriptionZh || undefined,
+  tagsZh: text.tagsZh.length ? text.tagsZh : undefined,
+  scope,
+  category: meta.category,
+  tags: text.tags,
+  kind: "html",
+  entry,
+  file: entry,
+  cover: coverRel,
+  coverType: cover ? "image" : undefined,
+  status: "draft",
+  featured: false,
+  createdAt: new Date().toISOString(),
+};
+const bytes = objects.reduce((sum, o) => sum + o.body.length, 0);
+
+console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category}`);
+for (const o of objects) console.log(`  items/${id}/${o.rel}  ${o.contentType}  ${o.body.length} B`);
+console.log(`  prompt ${prompt.length} 字符,源码 App.${lang} ${code.length} 字符`);
+if (!prompt || !code) throw new Error("缺少 prompt.md 或源码文件");
+if (dryRun) process.exit(0);
+
+const { default: postgres } = await import("postgres");
+const { DeleteObjectsCommand, PutObjectCommand, S3Client } = await import("@aws-sdk/client-s3");
+for (const name of ["DATABASE_URL", "S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"]) {
+  if (!process.env[name]) throw new Error(`缺少环境变量 ${name}`);
+}
+const sql = postgres(process.env.DATABASE_URL, { max: 1, prepare: false, onnotice: () => {} });
+const s3 = new S3Client({
+  region: process.env.S3_REGION || "auto",
+  endpoint: process.env.S3_ENDPOINT || undefined,
+  forcePathStyle: true,
+  credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY },
+});
+const Bucket = process.env.S3_BUCKET;
+const key = (rel) => `items/${id}/${rel}`;
+
+try {
+  const [existing] = await sql`select meta->>'status' as status from items where id = ${id}`;
+  if (existing) {
+    console.log(`已存在(${existing.status}),跳过`);
+  } else {
+    await Promise.all(objects.map((o) => s3.send(new PutObjectCommand({ Bucket, Key: key(o.rel), Body: o.body, ContentType: o.contentType }))));
+    try {
+      await sql`insert into items (id, meta, prompt, source, views, bytes, created_at)
+        values (${id}, ${sql.json(row)}, ${prompt}, ${sql.json({ code, lang })}, 0, ${bytes}, ${row.createdAt})`;
+    } catch (err) {
+      await s3.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects: objects.map((o) => ({ Key: key(o.rel) })), Quiet: true } }));
+      throw err;
+    }
+    console.log(`已建草稿 ${id}:/admin/templates/${id}`);
+  }
+} finally {
+  await sql.end();
+}

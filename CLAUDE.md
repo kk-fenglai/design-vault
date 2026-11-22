@@ -58,6 +58,7 @@
 
 - **每次上传模板(包括用 API / 浏览器脚本代传),标题必须有中英文两个版本;简介、标签可以不填,填了就中英文都要填**(Claude 代传时简介和标签也照样两种语言都写):英文填 `title` / `description` / `tags`,中文填 `titleZh` / `descriptionZh` / `tagsZh`。中文按中文习惯写、用全角标点,不逐词直译;品牌名、人名保持英文。`template-inbox/<目录>/meta.json` 里也写这六个字段
 - 暂时没有自动翻译:两种语言都由上传的人(或 Claude)写好再提交
+- 代传到线上:提交 `template-inbox/<目录>` 后运行 GitHub Actions 的「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录>`),它跑 `scripts/upload-template.mjs` 建草稿,密钥在 Environment `Vercel Production` 的 secrets 里(见 `docs/deploy-vercel.md`);本机没有生产库和正式桶的密钥,不要索要
 
 ## 设计提示词
 
