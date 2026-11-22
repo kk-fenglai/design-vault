@@ -69,7 +69,7 @@ const ITEMS=[
    - shadows `inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.12), 0 20px 50px -24px rgba(40,30,20,.45)`
 4. **Tabs `.tabs.glass`:**
    - Layout: fixed, centred, top 4.2vh, z 30, padding 5px, radius 999px, gap 2px.
-   - Buttons: `Tops` (active), `Bottoms`, `Outerwear`, `Shoes`, `Accessories`. Each is 38px tall with 0 22px padding, Inter 500 14px, colour `rgba(30,30,32,.72)`; the active one is `#111`.
+   - Buttons: `T-shirts` (active), `Sweaters`, `Shirts`, `Hoodies`, `Ringer Tees`, one per garment in `ITEMS` order. Each is 38px tall with 0 22px padding, Inter 500 14px, colour `rgba(30,30,32,.72)`; the active one is `#111`.
    - A sliding white pill (`rgba(255,255,255,.92)`, shadow `0 4px 14px -6px rgba(0,0,0,.3)`) sits under the active tab. It moves with `transform` and `width` over .6s `--ease`. Re-measure it after fonts load, on resize and after a language change.
 5. **Rail `.rail.glass`:**
    - Layout: fixed, left `max(18px,1.8vw)`, vertically centred, padding 8px, gap 10px, radius 999px.
@@ -166,7 +166,7 @@ On load, `#mCur` stays hidden and the first scan reveals the model from nothing.
 - **Click:** a click (moved under 6px) on a card sets `target` so that card comes to the centre.
 - **Wheel:** horizontal or vertical delta builds up past 60, then steps ±1 with at least 260ms between steps.
 - **Keys and buttons:** arrow keys and the arrow buttons step ±1.
-- **Tabs:** clicking a tab slides the pill to it and adds 5 to `target`, so the arc does a full lap and lands back on the same garment.
+- **Tabs:** tab `i` belongs to `ITEMS[i]`. Clicking it moves `target` the shortest way (at most ±2 steps) to the nearest index that is `i` mod 5, and slides the pill. Whenever a garment settles and `tryOn(k)` runs, the pill moves to tab `k`, so arrows, drag, wheel and card clicks keep the tab bar in sync.
 
 ## 9. Phones (≤767px) and reduced motion
 
@@ -193,7 +193,7 @@ On load, `#mCur` stays hidden and the first scan reveals the model from nothing.
 ```json
 {
   "VirtualFit: Spatial Try-On": "VirtualFit：空间试衣",
-  "Tops": "上衣", "Bottoms": "下装", "Outerwear": "外套", "Shoes": "鞋履", "Accessories": "配饰",
+  "T-shirts": "T 恤", "Sweaters": "卫衣", "Shirts": "衬衫", "Hoodies": "连帽衫", "Ringer Tees": "撞色 T 恤",
   "Basic T-shirt": "基础 T 恤", "Basic Sweater": "基础卫衣", "Linen Shirt": "亚麻衬衫", "Grey Hoodie": "灰色连帽衫", "Ringer Tee": "撞色边 T 恤",
   "White": "白色", "Ash": "烟灰", "Charcoal": "炭灰", "Navy": "藏青", "Oat": "燕麦色", "Sage": "鼠尾草绿", "Black": "黑色",
   "Sand": "沙色", "Sky": "天蓝", "Olive": "橄榄绿", "Heather": "麻灰", "Bone": "骨白", "Forest": "森林绿",

@@ -127,7 +127,7 @@ html[lang="zh-CN"] [data-track]{letter-spacing:0}
 
 <nav class="tabs glass" aria-label="Categories">
   <span class="pill"></span>
-  <button class="on" data-k="Tops">Tops</button><button data-k="Bottoms">Bottoms</button><button data-k="Outerwear">Outerwear</button><button data-k="Shoes">Shoes</button><button data-k="Accessories">Accessories</button>
+  <button class="on" data-k="T-shirts">T-shirts</button><button data-k="Sweaters">Sweaters</button><button data-k="Shirts">Shirts</button><button data-k="Hoodies">Hoodies</button><button data-k="Ringer Tees">Ringer Tees</button>
 </nav>
 
 <div class="lang glass" role="group" aria-label="Language">
@@ -181,7 +181,7 @@ const ITEMS=[
 ];
 const ZH={
   "VirtualFit: Spatial Try-On":"VirtualFit：空间试衣",
-  "Tops":"上衣","Bottoms":"下装","Outerwear":"外套","Shoes":"鞋履","Accessories":"配饰",
+  "T-shirts":"T 恤","Sweaters":"卫衣","Shirts":"衬衫","Hoodies":"连帽衫","Ringer Tees":"撞色 T 恤",
   "Basic T-shirt":"基础 T 恤","Basic Sweater":"基础卫衣","Linen Shirt":"亚麻衬衫","Grey Hoodie":"灰色连帽衫","Ringer Tee":"撞色边 T 恤",
   "White":"白色","Ash":"烟灰","Charcoal":"炭灰","Navy":"藏青","Oat":"燕麦色","Sage":"鼠尾草绿","Black":"黑色","Sand":"沙色","Sky":"天蓝",
   "Olive":"橄榄绿","Heather":"麻灰","Bone":"骨白","Forest":"森林绿",
@@ -259,7 +259,7 @@ const figPos=k=>ITEMS[k].m+"% 100%";
 let anims=[];
 function tryOn(k){
   updateBuy(k,shown!==-1);
-  shown=k;
+  shown=k;markTab(k);
   anims.forEach(a=>a.cancel());anims=[];
   mNext.style.backgroundPosition=figPos(k);
   grid.style.webkitMaskPosition=grid.style.maskPosition=figPos(k);
@@ -363,9 +363,10 @@ addEventListener("wheel",e=>{
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")target++;else if(e.key==="ArrowLeft")target--});
 $(".arrow.prev").onclick=()=>target--;
 $(".arrow.next").onclick=()=>target++;
-tabs.forEach(b=>b.onclick=()=>{
-  if(b.classList.contains("on"))return;
-  tabs.forEach(x=>x.classList.toggle("on",x===b));placePill();target+=5;
+function markTab(k){tabs.forEach((x,i)=>x.classList.toggle("on",i===k));placePill()}
+tabs.forEach((b,i)=>b.onclick=()=>{
+  const r=Math.round(target);let d=mod(i-r,5);if(d>2)d-=5;
+  target=r+d;markTab(i);
 });
 $$(".rail button").forEach(b=>b.onclick=()=>$$(".rail button").forEach(x=>x.classList.toggle("on",x===b)));
 
