@@ -9,6 +9,7 @@ import { useItems } from '@/components/items';
 import { useT } from '@/components/locale';
 import { SortSheet } from '@/components/sort-sheet';
 import { ErrorState, OfflineBanner } from '@/components/states';
+import { interestsStore } from '@/components/saved';
 import { TemplateCard } from '@/components/template-card';
 import { Text } from '@/components/text';
 import { TYPE_FILTERS, categoryTabs, isScope, visibleItems, type Browse, type CategoryTab, type TypeFilter } from '@/lib/browse';
@@ -19,29 +20,22 @@ export default function HomeScreen() {
   const { t, locale } = useT();
   const insets = useSafeAreaInsets();
   const { feed, refreshing, refresh } = useItems();
-  const params = useLocalSearchParams<{ type?: TypeFilter; category?: string }>();
+  const params = useLocalSearchParams<{ type?: TypeFilter; category?: string; at?: string }>();
+  const interests = new Set(interestsStore.useValue());
   const [browse, setBrowse] = useState<Browse>({ type: 'all', category: null, sort: 'featured', query: '' });
   const [sortOpen, setSortOpen] = useState(false);
 
-  // "See all" on a detail page links here with a preset type and category; apply it once per distinct preset.
-  const preset = params.type ? `${params.type}|${params.category ?? ''}` : '';
+  // "See all" on a detail page links here with a preset type and category plus a tap time; apply it once per tap.
+  const preset = params.type ? `${params.type}|${params.category ?? ''}|${params.at ?? ''}` : '';
   const [appliedPreset, setAppliedPreset] = useState('');
   if (preset !== appliedPreset) {
     setAppliedPreset(preset);
     if (params.type) setBrowse((b) => ({ ...b, type: params.type!, category: params.category ?? null, query: '' }));
   }
 
-  if (feed.status === 'loading') {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator color={color.accent} />
-      </View>
-    );
-  }
-  if (feed.status === 'error') return <ErrorState onRetry={refresh} busy={refreshing} />;
-
-  const items = feed.items;
-  const visible = visibleItems(items, browse, categoryEn);
+  // The search bar and chips render right away, so a slow or unreachable network shows a spinner or a retry under them, never a blank screen.
+  const items = feed.status === 'ready' ? feed.items : [];
+  const visible = visibleItems(items, browse, categoryEn, interests);
   const tabs: CategoryTab[] = [null, ...categoryTabs(items, browse.type, categoriesOf)];
   const tabLabel = (c: CategoryTab) => (c === null ? t('all') : isScope(c) ? t(`type_${c}`) : categoryLabel(c, locale));
 
@@ -102,16 +96,20 @@ export default function HomeScreen() {
           })}
         </ScrollView>
       </View>
-      {feed.offline ? <OfflineBanner /> : null}
-      <FlatList
-        data={visible}
-        keyExtractor={(i) => i.id}
-        renderItem={({ item }) => <TemplateCard item={item} />}
-        contentContainerStyle={styles.list}
-        keyboardDismissMode="on-drag"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.accent} />}
-        ListEmptyComponent={<Text style={styles.empty}>{t('noMatch')}</Text>}
-      />
+      {feed.status === 'ready' && feed.offline ? <OfflineBanner /> : null}
+      {feed.status === 'loading' ? <ActivityIndicator color={color.accent} style={styles.loading} testID="home-loading" /> : null}
+      {feed.status === 'error' ? <ErrorState onRetry={refresh} busy={refreshing} /> : null}
+      {feed.status === 'ready' ? (
+        <FlatList
+          data={visible}
+          keyExtractor={(i) => i.id}
+          renderItem={({ item }) => <TemplateCard item={item} />}
+          contentContainerStyle={styles.list}
+          keyboardDismissMode="on-drag"
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.accent} />}
+          ListEmptyComponent={<Text style={styles.empty}>{t('noMatch')}</Text>}
+        />
+      ) : null}
       <Pressable style={[styles.fab, shadow.fab, { bottom: Math.max(insets.bottom - 10, 16) + 88 }]} onPress={surprise}>
         <Icon name="shuffle" tint="#fff" />
         <Text weight="semibold" style={styles.fabText}>
@@ -125,7 +123,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: color.bg },
+  loading: { marginTop: 48 },
   head: { paddingHorizontal: 20, backgroundColor: color.bg },
   searchRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },
   search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 52, borderRadius: radius.pill, paddingHorizontal: 18 },

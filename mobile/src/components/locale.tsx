@@ -1,6 +1,7 @@
 import { getLocales } from 'expo-localization';
 import { createContext, use, useState, type ReactNode } from 'react';
 
+import { setApiLang } from '@/lib/api';
 import { messages, type Locale, type MessageKey } from '@/lib/i18n';
 import { KEYS, storage } from '@/lib/storage';
 
@@ -16,6 +17,8 @@ const LocaleContext = createContext<LocaleValue | null>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setState] = useState(initialLocale);
+  // Server error texts come back in this language.
+  setApiLang(locale);
   const value: LocaleValue = {
     locale,
     t: (key) => messages[locale][key],

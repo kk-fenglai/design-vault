@@ -8,8 +8,10 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { refreshAccount } from '@/components/auth';
 import { ItemsProvider } from '@/components/items';
 import { LocaleProvider } from '@/components/locale';
+import { ToastHost } from '@/components/toast';
 import { color } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -22,6 +24,10 @@ export default function RootLayout() {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
 
+  useEffect(() => {
+    refreshAccount();
+  }, []);
+
   if (!ready) return null;
 
   return (
@@ -32,7 +38,13 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="t/[id]" />
           <Stack.Screen name="preview/[id]" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
+          <Stack.Screen name="signup" />
+          <Stack.Screen name="verify" />
+          <Stack.Screen name="login" />
+          <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         </Stack>
+        <ToastHost />
       </ItemsProvider>
     </LocaleProvider>
   );

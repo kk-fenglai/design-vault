@@ -1,14 +1,25 @@
+import { isFreeItem } from '@site/site-config';
+import type { ItemSummary } from '@site/types';
 import { Link, router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { refreshAccount, useAuth } from '@/components/auth';
+import { Confetti } from '@/components/confetti';
 import { Cover } from '@/components/cover';
+import { errorMessage } from '@/components/errors';
+import { Button } from '@/components/form';
 import { Icon, iconFor } from '@/components/icon';
 import { useReadyItems } from '@/components/items';
 import { useT } from '@/components/locale';
+import { copyText } from '@/components/share';
 import { ErrorState } from '@/components/states';
-import { useDetail } from '@/components/use-detail';
+import { HeartButton } from '@/components/template-card';
 import { Text } from '@/components/text';
+import { toast } from '@/components/toast';
+import { useDetail, type Access } from '@/components/use-detail';
+import { countView, unlockItem } from '@/lib/api';
 import { categoryLabel, formatDate, formatViews, itemText } from '@/lib/i18n';
 import { color, glass, radius, shadow } from '@/theme';
 
@@ -18,6 +29,11 @@ export default function DetailScreen() {
   const insets = useSafeAreaInsets();
   const all = useReadyItems();
   const load = useDetail(id);
+  const [burst, setBurst] = useState(0);
+
+  useEffect(() => {
+    countView(id).catch(() => {});
+  }, [id]);
 
   const back = (
     <Pressable style={[styles.back, glass, { top: insets.top + 12 }]} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel={t('back')}>
@@ -35,7 +51,9 @@ export default function DetailScreen() {
   }
 
   const item = load.item;
+  const access = load.access;
   const text = itemText(item, locale);
+  const unlockedStamp = access?.locked === false && !isFreeItem(item.id);
   const similar = all.filter((x) => x.category === item.category && x.id !== item.id).slice(0, 8);
 
   return (
@@ -44,13 +62,13 @@ export default function DetailScreen() {
         <View style={[styles.hero, { paddingTop: insets.top + 66 }]}>
           <View style={[styles.tilt, shadow.tilt]}>
             <Cover item={item} radius={22} />
-            {item.model ? (
+            {unlockedStamp || item.model ? (
               <View style={styles.stamp}>
                 <View style={styles.stampIcon}>
-                  <Icon name="box" size={14} tint="#fff" />
+                  <Icon name={unlockedStamp ? 'check' : 'box'} size={14} tint="#fff" strokeWidth={unlockedStamp ? 2.6 : 1.8} />
                 </View>
                 <Text weight="bold" style={{ fontSize: 14 }}>
-                  3D
+                  {unlockedStamp ? t('unlocked') : '3D'}
                 </Text>
               </View>
             ) : null}
@@ -77,20 +95,21 @@ export default function DetailScreen() {
           ) : (
             <Text style={styles.desc}>{t('noPreview')}</Text>
           )}
+          <Take id={item.id} access={access} reload={load.reload} onUnlocked={() => setBurst((n) => n + 1)} />
           {text.description ? <Text style={styles.desc}>{text.description}</Text> : null}
+          {access?.locked === false && access.prompt ? <PromptBox prompt={access.prompt} /> : null}
           {similar.length ? (
             <>
               <View style={styles.sec}>
                 <Text weight="bold" style={styles.secTitle}>
                   {t('similar')}
                 </Text>
-                <Link href={{ pathname: '/', params: { type: item.scope, category: item.category } }} asChild>
-                  <Pressable>
-                    <Text weight="semibold" style={styles.seeAll}>
-                      {t('seeAll')}
-                    </Text>
-                  </Pressable>
-                </Link>
+                {/* "at" makes every tap a new preset, so it re-applies even after the filters were changed by hand. */}
+                <Pressable onPress={() => router.navigate({ pathname: '/', params: { type: item.scope, category: item.category, at: String(Date.now()) } })} accessibilityRole="link">
+                  <Text weight="semibold" style={styles.seeAll}>
+                    {t('seeAll')}
+                  </Text>
+                </Pressable>
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.hscroll} contentContainerStyle={styles.hscrollContent}>
                 {similar.map((s) => (
@@ -109,7 +128,82 @@ export default function DetailScreen() {
         </View>
       </ScrollView>
       {back}
+      <View style={[styles.heart, { top: insets.top + 12 }]}>
+        <HeartButton item={all.find((x) => x.id === item.id) ?? ({ hasPrompt: false, hasSource: false, ...item } satisfies ItemSummary)} size={44} />
+      </View>
+      <Confetti burst={burst} />
     </View>
+  );
+}
+
+function Take({ id, access, reload, onUnlocked }: { id: string; access: Access | null; reload: () => void; onUnlocked: () => void }) {
+  const { t } = useT();
+  const { session, account } = useAuth();
+  const [busy, setBusy] = useState(false);
+
+  if (!access) return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
+
+  if (!access.locked) {
+    return (
+      <>
+        {access.prompt ? <Button label={t('copyPrompt')} icon="copy" tone="soft" onPress={() => copyText(access.prompt!, t('promptCopied'))} testID="copy-prompt" /> : null}
+        {access.source ? <Button label={t('copySource')} icon="code" tone="light" onPress={() => copyText(access.source!.code, t('sourceCopied'))} testID="copy-source" /> : null}
+      </>
+    );
+  }
+
+  const unlock = async () => {
+    if (!session) {
+      toast(t('loginToUnlock'));
+      router.push('/welcome');
+      return;
+    }
+    setBusy(true);
+    try {
+      await unlockItem(id);
+      onUnlocked();
+      toast(t('unlockedToast'));
+      reload();
+      refreshAccount();
+    } catch (e) {
+      toast(errorMessage(e, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const used = Boolean(account?.freeItemId && account.freeItemId !== id);
+  return (
+    <>
+      <Button label={t('unlock')} icon="lock" tone="soft" busy={busy} onPress={unlock} testID="unlock" />
+      <Text style={styles.note}>{t(used ? 'lockedNoteUsed' : 'lockedNote')}</Text>
+    </>
+  );
+}
+
+function PromptBox({ prompt }: { prompt: string }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  const long = prompt.length > 600;
+  return (
+    <>
+      <View style={styles.sec}>
+        <Text weight="bold" style={styles.secTitle}>
+          {t('prompt')}
+        </Text>
+        {long ? (
+          <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button">
+            <Text weight="semibold" style={styles.seeAll}>
+              {open ? t('showLess') : t('showMore')}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
+      <View style={styles.prompt} testID="prompt-text">
+        <Text selectable style={styles.promptText} numberOfLines={open ? undefined : 12}>
+          {prompt}
+        </Text>
+      </View>
+    </>
   );
 }
 
@@ -124,6 +218,10 @@ function Row({ icon, text }: { icon: Parameters<typeof Icon>[0]['name']; text: s
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
+  heart: { position: 'absolute', right: 20 },
+  note: { fontSize: 13.5, lineHeight: 19.5, color: color.sub, textAlign: 'center' },
+  prompt: { backgroundColor: '#fff', borderWidth: 1, borderColor: color.line, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 16 },
+  promptText: { fontSize: 14, lineHeight: 21.7, color: color.body },
   back: { position: 'absolute', left: 20, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   hero: { paddingHorizontal: 26, paddingBottom: 10, backgroundImage: `linear-gradient(180deg, ${color.accentSoft}, ${color.bg})` },
   tilt: { transform: [{ rotate: '-2.5deg' }], borderRadius: 26, borderWidth: 4, borderColor: '#fff', backgroundColor: '#ddd' },

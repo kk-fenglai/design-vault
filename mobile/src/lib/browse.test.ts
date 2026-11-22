@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import type { ItemSummary } from '@site/types';
 
-import { categoryTabs, newestDate, unseenCount, visibleItems, type Browse } from './browse.ts';
+import { categoryTabs, newestDate, pickTemplates, unseenCount, visibleItems, type Browse } from './browse.ts';
 import { categoryEn, itemText } from './i18n.ts';
 
 function item(over: Partial<ItemSummary> & Pick<ItemSummary, 'id'>): ItemSummary {
@@ -49,6 +49,17 @@ test('sorts: featured first, newest, most viewed', () => {
   assert.deepEqual(ids({ sort: 'featured' }), ['pricing', 'shop', 'hero-old']);
   assert.deepEqual(ids({ sort: 'newest' }), ['shop', 'pricing', 'hero-old']);
   assert.deepEqual(ids({ sort: 'popular' }), ['hero-old', 'shop', 'pricing']);
+});
+
+test('featured sort puts chosen interests after featured picks', () => {
+  const liked = new Set(['Hero 首屏']);
+  assert.deepEqual(visibleItems(items, { ...all, sort: 'featured' }, categoryEn, liked).map((i) => i.id), ['pricing', 'hero-old', 'shop']);
+  assert.deepEqual(visibleItems(items, { ...all, sort: 'newest' }, categoryEn, liked).map((i) => i.id), ['shop', 'pricing', 'hero-old']);
+});
+
+test('onboarding picks come from chosen categories, or everything when none match', () => {
+  assert.deepEqual(pickTemplates(items, new Set(['电商'])).map((i) => i.id), ['shop']);
+  assert.deepEqual(pickTemplates(items, new Set(['游戏'])).map((i) => i.id), ['pricing', 'hero-old', 'shop']);
 });
 
 test('search matches English and Chinese titles, tags and category labels', () => {
