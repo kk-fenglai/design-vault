@@ -42,7 +42,7 @@
 
 `.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html` 和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。只建草稿、不发布;id 由目录名算出,重复运行会跳过。带 `preview.zip` 的模板仍然手动上传。
 
-需要在 GitHub 仓库 Settings → Secrets and variables → Actions 里由站长填写这些 Repository secrets(值和 Vercel Production 一样,本机不保存):`DATABASE_URL`、`S3_ENDPOINT`、`S3_BUCKET`、`S3_ACCESS_KEY_ID`、`S3_SECRET_ACCESS_KEY`。`S3_REGION` 在工作流里写死为 `auto`。
+密钥放在 GitHub 仓库 Settings → Environments → `Vercel Production` 的 Environment secrets 里,由站长填写(本机不保存),工作流用 `environment: Vercel Production` 读取:`DATABASE_URL`、`S3_ENDPOINT`、`S3_REGION`、`S3_BUCKET`、`S3_ACCESS_KEY_ID`、`S3_SECRET_ACCESS_KEY`。
 
 本地对开发库试跑:`node --env-file=.env.local scripts/upload-template.mjs template-inbox/<目录>`;加 `--dry-run` 只检查文件和 meta.json,不连库。
 
