@@ -20,4 +20,8 @@ export const KEYS = {
   lang: 'dv.lang',
   lastSeen: 'dv.newLastSeen',
   itemsCache: 'dv.itemsCache',
+  account: 'dv.account',
+  saved: 'dv.saved',
+  interests: 'dv.interests',
+  welcomed: 'dv.welcomed',
 } as const;

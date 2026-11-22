@@ -1,22 +1,54 @@
+import { isFreeItem } from '@site/site-config';
 import type { ItemSummary } from '@site/types';
 import { Link } from 'expo-router';
-import { Pressable, Share, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { useAuth } from '@/components/auth';
 import { Cover } from '@/components/cover';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
+import { toggleSave, useIsSaved } from '@/components/saved';
+import { shareLink } from '@/components/share';
 import { Text } from '@/components/text';
-import { shareUrl } from '@/lib/api';
-import { categoryLabel, formatDate, formatViews, itemText } from '@/lib/i18n';
+import { shareUrl, type Account } from '@/lib/api';
+import { categoryLabel, formatDate, formatViews, itemText, type MessageKey } from '@/lib/i18n';
 import { color, glass, radius } from '@/theme';
 
-export function shareTemplate(item: ItemSummary, title: string) {
-  const url = shareUrl(item.id);
-  Share.share({ message: `${title} ${url}`, url, title }).catch(() => {});
+/** Same rule as canAccess() on the website: the free sample for everyone, otherwise invite-unlocked or this template's free unlock. */
+export function hasAccess(account: Account | null, id: string): boolean {
+  return isFreeItem(id) || Boolean(account && (account.unlockedAll || account.freeItemId === id));
+}
+
+export function cardBadges(item: ItemSummary, account: Account | null): MessageKey[] {
+  const badges: MessageKey[] = [];
+  if (isFreeItem(item.id)) badges.push('free');
+  else if (hasAccess(account, item.id)) badges.push('unlocked');
+  if (item.model) badges.push('badge3d');
+  return badges;
+}
+
+export function shareTemplate(item: ItemSummary, title: string, copied: string) {
+  shareLink({ url: shareUrl(item.id), title, copied });
+}
+
+export function HeartButton({ item, size = 38 }: { item: ItemSummary; size?: number }) {
+  const { t } = useT();
+  const saved = useIsSaved(item.id);
+  return (
+    <Pressable
+      style={[styles.act, glass, { width: size, height: size, borderRadius: size / 2 }]}
+      accessibilityRole="button"
+      accessibilityLabel={t('saveAction')}
+      aria-pressed={saved}
+      onPress={() => toggleSave(item, { saved: t('savedToast'), removed: t('removedToast') })}>
+      <Icon name={saved ? 'heartFill' : 'heart'} tint={saved ? color.danger : color.ink} />
+    </Pressable>
+  );
 }
 
 export function TemplateCard({ item }: { item: ItemSummary }) {
   const { locale, t } = useT();
+  const { account } = useAuth();
   const { title } = itemText(item, locale);
   return (
     <View style={styles.card}>
@@ -27,9 +59,10 @@ export function TemplateCard({ item }: { item: ItemSummary }) {
           </Pressable>
         </Link>
         <View style={styles.acts}>
-          <Pressable style={[styles.act, glass]} accessibilityLabel={t('share')} onPress={() => shareTemplate(item, title)}>
+          <Pressable style={[styles.act, glass]} accessibilityRole="button" accessibilityLabel={t('share')} onPress={() => shareTemplate(item, title, t('linkCopied'))}>
             <Icon name="share" />
           </Pressable>
+          <HeartButton item={item} />
         </View>
       </View>
       <Link href={`/t/${item.id}`} asChild>
@@ -49,17 +82,20 @@ export function TemplateCard({ item }: { item: ItemSummary }) {
             {formatViews(item.views)} {t('views')}
           </Text>
         </View>
-        {item.model ? (
-          <View style={styles.badge}>
-            <Text weight="semibold" style={styles.badgeText}>
-              {t('badge3d')}
+        {cardBadges(item, account).map((b) => (
+          <View key={b} style={[styles.badge, b === 'free' && styles.badgeFree, b === 'unlocked' && styles.badgeOk]}>
+            {b === 'unlocked' ? <Icon name="check" size={13} tint={BADGE_INK.unlocked} strokeWidth={2.4} /> : null}
+            <Text weight="semibold" style={[styles.badgeText, { color: BADGE_INK[b] ?? color.badgeInk }]}>
+              {t(b)}
             </Text>
           </View>
-        ) : null}
+        ))}
       </View>
     </View>
   );
 }
+
+const BADGE_INK: Partial<Record<MessageKey, string>> = { free: '#4b34c7', unlocked: '#1e7a41' };
 
 const styles = StyleSheet.create({
   card: { gap: 6 },
@@ -70,6 +106,8 @@ const styles = StyleSheet.create({
   badges: { flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 },
   views: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   viewsText: { fontSize: 13.5, fontVariant: ['tabular-nums'] },
-  badge: { height: 24, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, justifyContent: 'center' },
+  badge: { height: 24, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  badgeFree: { backgroundColor: color.accentSoft },
+  badgeOk: { backgroundColor: '#e4f6ea' },
   badgeText: { fontSize: 12, color: color.badgeInk },
 });

@@ -1,7 +1,9 @@
+import { Redirect } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs, type TabTriggerSlotProps } from 'expo-router/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAuth, welcomed } from '@/components/auth';
 import { Icon, type IconName } from '@/components/icon';
 import { useItems, useReadyItems } from '@/components/items';
 import { useT } from '@/components/locale';
@@ -22,6 +24,10 @@ export default function TabsLayout() {
   const items = useReadyItems();
   const { lastSeen } = useItems();
   const unseen = items.length ? unseenCount(items, lastSeen) : 0;
+  const { session } = useAuth();
+  const passedWelcome = welcomed.useValue();
+
+  if (!session && !passedWelcome) return <Redirect href="/welcome" />;
 
   return (
     <Tabs style={{ flex: 1 }}>

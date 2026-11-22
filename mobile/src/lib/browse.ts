@@ -28,13 +28,16 @@ function haystack(item: Searchable, categoryEn: (c: string) => string): string {
 }
 
 const byNewest = (a: ItemSummary, b: ItemSummary) => b.createdAt.localeCompare(a.createdAt);
-const SORTERS: Record<Sort, (a: ItemSummary, b: ItemSummary) => number> = {
-  featured: (a, b) => Number(b.featured) - Number(a.featured) || byNewest(a, b),
-  newest: byNewest,
-  popular: (a, b) => b.views - a.views || byNewest(a, b),
-};
 
-export function visibleItems(items: ItemSummary[], b: Browse, categoryEn: (c: string) => string): ItemSummary[] {
+/** Featured puts the owner's picks first, then the categories chosen during onboarding, then the newest. */
+function sorter(sort: Sort, interests: ReadonlySet<string>): (a: ItemSummary, b: ItemSummary) => number {
+  const liked = (i: ItemSummary) => Number(interests.has(i.category));
+  if (sort === 'featured') return (a, b) => Number(b.featured) - Number(a.featured) || liked(b) - liked(a) || byNewest(a, b);
+  if (sort === 'popular') return (a, b) => b.views - a.views || byNewest(a, b);
+  return byNewest;
+}
+
+export function visibleItems(items: ItemSummary[], b: Browse, categoryEn: (c: string) => string, interests: ReadonlySet<string> = new Set()): ItemSummary[] {
   const q = b.query.trim().toLowerCase();
   return items
     .filter((i) => {
@@ -43,7 +46,13 @@ export function visibleItems(items: ItemSummary[], b: Browse, categoryEn: (c: st
       if (isScope(b.category) ? i.scope !== b.category : b.category && i.category !== b.category) return false;
       return !q || haystack(i, categoryEn).includes(q);
     })
-    .sort(SORTERS[b.sort]);
+    .sort(sorter(b.sort, interests));
+}
+
+/** Six onboarding picks: templates in the chosen categories (all templates when none match), featured first, then most viewed. */
+export function pickTemplates(items: ItemSummary[], interests: ReadonlySet<string>): ItemSummary[] {
+  const matching = items.filter((i) => interests.has(i.category));
+  return [...(matching.length ? matching : items)].sort((a, b) => Number(b.featured) - Number(a.featured) || b.views - a.views).slice(0, 6);
 }
 
 /** Category tabs for a type chip: scopes under All / Featured, otherwise that scope's categories that have templates. */
