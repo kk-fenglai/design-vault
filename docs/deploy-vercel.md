@@ -40,11 +40,23 @@
 
 ## 用 GitHub Actions 上传模板
 
-`.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html`(或 `preview.zip`)和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。有 `preview.zip` 时按整站 zip 处理:原包存成 `source-<t>.zip`(详情页「下载」),解压到 `site-<t>/` 做预览。默认只建草稿;勾选 `publish` 输入则直接建成已发布,但这条路绕过网站的发布接口,不会发 Discord 新模板通知。id 由目录名算出,重复运行会跳过。
+`.github/workflows/upload-template.yml` 手动触发,输入 `template-inbox/` 下的目录名,运行 `scripts/upload-template.mjs`:把 `preview.html`(或 `preview.zip`)和封面传进 R2,在数据库建一条草稿(和 `/admin/upload` 存草稿的结果一样)。有 `preview.zip` 时按整站 zip 处理:原包存成 `source-<t>.zip`(详情页「下载」),解压到 `site-<t>/` 做预览。默认只建草稿;勾选 `publish` 输入则直接建成已发布,但这条路绕过网站的发布接口,不会发 Discord 新模板通知(Discord 的 Webhook 地址只在 Vercel 上,Actions 里没有);iOS App 的新模板推送照发:脚本直接调用 `src/lib/push.ts` 的 `notifyPublished()`,用同一个 `DATABASE_URL` 读 `push_tokens`,不需要新的密钥。`--dry-run` 的输出写明会不会推送。id 由目录名算出,重复运行会跳过。
 
 密钥放在 GitHub 仓库 Settings → Environments → `Vercel Production` 的 Environment secrets 里,由站长填写(本机不保存),工作流用 `environment: Vercel Production` 读取:`DATABASE_URL`、`S3_ENDPOINT`、`S3_REGION`、`S3_BUCKET`、`S3_ACCESS_KEY_ID`、`S3_SECRET_ACCESS_KEY`。
 
 本地对开发库试跑:`node --env-file=.env.local scripts/upload-template.mjs template-inbox/<目录>`;加 `--dry-run` 只检查文件和 meta.json,不连库。
+
+## 用 GitHub Actions 给生产库建表
+
+`.github/workflows/db-init.yml` 手动触发(Actions → DB init → Run workflow),在 Environment `Vercel Production` 里用 secret `DATABASE_URL` 运行 `scripts/db-init.mjs`,把 `db/schema.sql` 应用到生产库。只建缺少的表、列和索引,可重复执行。新增表的代码合并上线后跑一次,例如 iOS App 推送用的 `push_tokens`:没建表之前网站照常发布,只是不推送(日志里记一次「push_tokens 表不存在」),`POST /api/push` 会报 500。
+
+## iOS App 推送
+
+模板从草稿变成已发布时(新建直接发布、编辑页、批量发布、上传脚本 `--publish`),`src/lib/push.ts` 的 `notifyPublished()` 在响应之后(`after()`)按每台设备的语言发「New template · 标题」/「新模板 · 中文标题」,点开进入模板详情。走 Expo 的推送服务(`https://exp.host/--/api/v2/push/send`,每次 100 条),失败只记日志。Expo 回执里是 `DeviceNotRegistered` 的令牌(App 已删除或关了通知)当场从 `push_tokens` 删掉;没有读 15 分钟后的推送回执(`getReceipts`),那需要定时任务。
+
+- 不需要新的环境变量。`EXPO_PUSH_URL` 只给本地测试用(指向记录请求的假服务器),线上不要设置。
+- 以后在 expo.dev 打开 Enhanced Security for Push Notifications 时,要给请求加 `Authorization: Bearer <EXPO_ACCESS_TOKEN>`,现在没有开。
+- App 登记令牌:`POST /api/push { token, locale }`(公开,同一 IP 每小时最多 20 个新令牌,已登记的令牌重复提交不算;带登录令牌时记下 `user_id`),关闭通知:`DELETE /api/push { token }`。
 
 ## 从零搭一遍
 

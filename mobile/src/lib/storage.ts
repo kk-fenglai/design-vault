@@ -24,4 +24,6 @@ export const KEYS = {
   saved: 'dv.saved',
   interests: 'dv.interests',
   welcomed: 'dv.welcomed',
+  push: 'dv.push',
+  pushToken: 'dv.pushToken',
 } as const;

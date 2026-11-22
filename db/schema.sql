@@ -57,3 +57,15 @@ create index if not exists code_sends_ip on code_sends (ip, created_at);
 
 -- 密码登录(2026-10-26):scrypt 哈希,格式 scrypt$<salt>$<key>;只用验证码注册、还没设密码的用户为空
 alter table users add column if not exists password_hash text;
+
+-- iOS App 的 Expo 推送令牌(2026-11-22):模板发布时按 locale 发中文或英文通知;user_id 跟着 App 当前登录的账号,退出后为空;
+-- ip 只用来限制同一 IP 每小时新登记的令牌数;Expo 回执 DeviceNotRegistered 的令牌会被删除
+create table if not exists push_tokens (
+  token text primary key,
+  user_id text references users (id) on delete set null,
+  locale text not null default 'en',
+  ip text,
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now()
+);
+create index if not exists push_tokens_ip on push_tokens (ip, created_at);

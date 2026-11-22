@@ -1,6 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
+import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
 import { deleteItems, listItems, updateItems } from "@/lib/store";
 import { hasBilingualText, type ItemSummary } from "@/lib/types";
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   }
 
   if (action === "delete") return NextResponse.json({ count: await deleteItems(ids) });
-  // 这次真正从草稿变成已发布的模板,发布后通知 Discord
+  // 这次真正从草稿变成已发布的模板,发布后通知 Discord 和 App
   let newlyPublished: ItemSummary[] = [];
   if (action === "publish") {
     const items = await listItems({ includeDrafts: true });
@@ -39,6 +40,6 @@ export async function POST(req: Request) {
   const patch = typeof action === "string" ? ACTIONS[action] : undefined;
   if (!patch) return apiError("unknownAction", 400);
   const count = await updateItems(ids, patch);
-  if (newlyPublished.length) after(() => announcePublished(newlyPublished));
+  if (newlyPublished.length) after(() => Promise.all([announcePublished(newlyPublished), notifyPublished(newlyPublished)]));
   return NextResponse.json({ count });
 }

@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       publish:
-        description: "直接建成已发布(绕过后台,不发 Discord 通知)"
+        description: "直接建成已发布(绕过后台,不发 Discord 通知,iOS App 推送照发)"
         required: false
         type: boolean
         default: false
