@@ -1,7 +1,28 @@
 import { NextResponse } from "next/server";
 import { currentUser, endSession } from "@/lib/auth";
 import { apiError } from "@/lib/locale";
-import { AuthError, deleteUser, setMarketing, setPassword } from "@/lib/users";
+import { AuthError, deleteUser, inviteCount, memberSince, setMarketing, setPassword } from "@/lib/users";
+
+/** 当前账号(iOS App「我的」页用):未登录 401;按用户返回,不让任何缓存保存 */
+export async function GET() {
+  const user = await currentUser();
+  if (!user) return apiError("loginRequired", 401);
+  const [invited, createdAt] = await Promise.all([inviteCount(user.id), memberSince(user.id)]);
+  return NextResponse.json(
+    {
+      email: user.email,
+      inviteCode: user.inviteCode,
+      invited,
+      unlockedAll: user.unlockedAll,
+      freeItemId: user.freeItemId,
+      marketing: user.marketingOptIn,
+      hasPassword: user.hasPassword,
+      isAdmin: user.isAdmin,
+      createdAt,
+    },
+    { headers: { "cache-control": "private, no-store" } },
+  );
+}
 
 /** 修改账号设置:PATCH { marketing: boolean } 或 { password: string };站长的密码在环境变量里,不能在这里改 */
 export async function PATCH(req: Request) {

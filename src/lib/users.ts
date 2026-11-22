@@ -210,6 +210,12 @@ export async function inviteCount(userId: string) {
   return count;
 }
 
+/** 注册时间,App「我的」页的「加入于」用 */
+export async function memberSince(userId: string) {
+  const [row] = await sql<{ created_at: Date }[]>`select created_at from users where id = ${userId}`;
+  return row ? row.created_at.toISOString() : null;
+}
+
 export interface UserRow {
   id: string;
   email: string;
