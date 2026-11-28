@@ -1,0 +1,12 @@
+{
+  "title": "Zestwell · Citrus Season 3D Gallery Hero",
+  "titleZh": "Zestwell · 柑橘时节 3D 画廊首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["three.js", "WebGL", "3D gallery", "Scroll to walk", "Camera glide", "Giant condensed headline", "Art prints", "Bilingual EN/ZH"],
+  "tagsZh": ["three.js", "WebGL", "3D 画廊", "滚动漫步", "镜头滑行", "超大窄体标题", "艺术版画", "中英双语"],
+  "description": "Single-screen hero for an art-print shop: a first-person 3D gallery corridor built in three.js. Prints hang on both walls of a curved ring passage, and scrolling, dragging or the round arrow buttons walk you along it with a soft glide. Clicking a print glides the camera up to it with its label underneath; Esc or a click away steps back. A huge condensed CITRUS SEASON headline, a kicker and an Enter the collection link sit at the bottom. All nine prints are cropped from one artwork sheet. One HTML file, no build step.",
+  "descriptionZh": "艺术版画店的单屏首屏：用 three.js 做的第一人称 3D 画廊走廊。版画挂在环形弧形走廊的两侧墙上，滚动、拖动或点圆形箭头按钮，就会顺滑地沿走廊往前走。点一幅画，镜头滑到它面前，画下有作者和标题；按 Esc 或点空白处退回。底部是超大的窄体标题 CITRUS SEASON、一行小标签和「进入系列」链接。九幅画都从同一张拼图里裁出。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
