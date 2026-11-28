@@ -1,0 +1,12 @@
+{
+  "title": "Wild · Pill Reveal Travel Hero",
+  "titleZh": "Wild · 胶囊开窗旅行首屏",
+  "scope": "site",
+  "category": "旅行",
+  "tags": ["Pill reveal", "Video in type", "Web Animations API", "Giant wordmark", "Floating island video", "Drop cap", "Replay animation", "Bilingual EN/ZH"],
+  "tagsZh": ["胶囊开窗", "文字里的视频", "Web Animations API", "超大字标", "浮空岛视频", "首字下沉", "重播动画", "中英双语"],
+  "description": "One-screen hero for a fictional travel rental brand. The page opens on white with the word WILD and a hairline between the I and the L; the line opens into a slit, a circle, then a wide pill that pushes WI and LD apart and shows a looping video of a floating island with a waterfall over sunset clouds. As it opens, a paper background with flowing white lines fades in, the nav drops in and the footer rises with a drop-cap blurb, a drawn rule and a Let’s Get Wild button that collapses and replays the reveal. On phones the word stacks and the pill opens vertically. One HTML file, Web Animations API, no build step.",
+  "descriptionZh": "虚构旅行租赁品牌的单屏首屏。页面开场是白底上的 WILD，I 和 L 之间有一条细线；细线张开成一道缝、一个圆，再拉成宽宽的胶囊，把 WI 和 LD 推向两边，胶囊里循环播放浮空岛瀑布与日落云海的视频。打开的同时，带白色流线的纸色背景淡入，导航从上方落下，底栏升起：首字下沉的简介、从中间画开的细线，和一个「出发，去野」按钮，点它会收回再重新打开。手机上字母上下叠放，胶囊改为纵向打开。单个 HTML 文件，Web Animations API，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
