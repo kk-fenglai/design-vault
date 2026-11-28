@@ -1,0 +1,30 @@
+{
+  "title": "Aurora Weather · Live Storm Liquid-Glass Dashboard",
+  "titleZh": "Aurora Weather · 动态雷暴液态玻璃天气仪表盘",
+  "scope": "site",
+  "category": "其他",
+  "tags": [
+    "Weather dashboard",
+    "Liquid glass",
+    "WebGL shader",
+    "Rain and lightning",
+    "Self-drawing SVG chart",
+    "Entry choreography",
+    "Edge-anchored layout",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "天气仪表盘",
+    "液态玻璃",
+    "WebGL 着色器",
+    "雨和闪电",
+    "自绘 SVG 曲线",
+    "入场编排",
+    "满屏贴边布局",
+    "中英双语"
+  ],
+  "description": "Single-screen weather dashboard for Central Jakarta: liquid-glass panels over a live storm sky. A WebGL shader keeps the storm photo moving, with churning clouds, slanted rain and a lightning strike every 5–11 seconds. In front sit a glass sidebar, a welcome header, a giant two-line headline, a six-day temperature wave that draws its line and then wipes in its fill, and a rail of four frosted city cards with a final specular sheen. Everything is placed on a 1357 × 871 unit grid, so it fills any desktop screen edge to edge; on phones it reflows into a scrolling column with a bottom dock. One HTML file, no build step; with reduced motion or no WebGL the sky stays a still photo.",
+  "descriptionZh": "雅加达中区的单屏天气仪表盘：液态玻璃面板浮在动态雷暴天空上。WebGL 着色器让雷暴照片动起来：云层翻涌，斜雨不停，每隔 5–11 秒劈下一道闪电。前景有玻璃侧栏、欢迎栏、两行超大标题，六天气温曲线先画线、再从左到右铺开填充，右侧四张磨砂城市卡片，最后掠过一道高光。所有元素按 1357 × 871 的单位网格定位，任何桌面屏幕都能贴边铺满；手机上改成单列滚动，导航变为底部浮动栏。单个 HTML 文件，无需构建；开启「减少动态效果」或不支持 WebGL 时，天空就是一张静止照片。",
+  "sourceLang": "html",
+  "status": "draft"
+}
