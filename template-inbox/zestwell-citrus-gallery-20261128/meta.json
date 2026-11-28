@@ -1,0 +1,12 @@
+{
+  "title": "Zestwell · Citrus Season 3D Gallery Print Shop",
+  "titleZh": "Zestwell · 柑橘时节 3D 画廊版画店",
+  "scope": "site",
+  "category": "电商",
+  "tags": ["Art prints", "three.js", "WebGL", "3D gallery", "Camera glide", "Product page", "Bag drawer", "Image sheet crops", "Bilingual EN/ZH"],
+  "tagsZh": ["艺术版画", "three.js", "WebGL", "3D 画廊", "镜头滑行", "商品页", "购物袋抽屉", "整图裁切", "中英双语"],
+  "description": "Art-print shop for a fictional brand, built as a first-person 3D gallery. Prints hang on both walls of a curved ring corridor rendered in three.js, and scrolling or dragging walks you along it. Clicking a print glides the camera up to it, and a second click flies the image into a product page with option chips, quantity, accordions and a collection row. Add to bag slides in a drawer. A list view shows all nine prints. Every image is cropped from one artwork sheet. Cream, butter and blush with plum-ink Oswald, Newsreader and DM Mono. One HTML file, no build step.",
+  "descriptionZh": "虚构品牌的艺术版画店，做成第一人称的 3D 画廊。three.js 渲染一条环形弧形走廊，版画挂在两侧墙上，滚动或拖动就沿着走廊往前走。点一幅画，镜头滑到它面前；再点一次，画面飞进商品页，有纸张、尺寸、签名、画框选项，数量、折叠说明和同系列推荐。加入购物袋时右侧滑出抽屉。还有列出全部九幅画的列表页。所有图片都从同一张拼图里裁出。奶油、黄油和腮红粉配梅紫色文字，字体用 Oswald、Newsreader 和 DM Mono。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
