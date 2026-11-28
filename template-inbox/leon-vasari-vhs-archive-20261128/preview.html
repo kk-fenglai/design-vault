@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leon Vasari — Film Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&family=Noto+Sans+SC:wght@500;600&family=Noto+Serif+SC:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&text=%E6%98%A0%E7%94%BB%E3%81%AE%E8%A8%98%E6%86%B6&display=block">
+<style>
+:root{--paper:#ECE8E0;--sheet:#F3F0EA;--ink:#141414;--muted:#6D6A63;--cobalt:#1F3FB0;--rule:rgba(20,20,20,.9);--ease:cubic-bezier(.2,.8,.2,1);--H:min(47vh,33vw);--cy:41%;--ws:70px;--d:220px;--sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;color-scheme:light}
+html[lang="zh-CN"]{--sans:"Inter Tight","Noto Sans SC","Noto Sans JP",system-ui,sans-serif;--serif:"Newsreader","Noto Serif SC",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+[lang="ja"]{font-family:"Inter Tight","Noto Sans JP",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.lbl{font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule)}
+.grain{position:fixed;inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
+#probe{position:fixed;left:0;top:0;width:0;height:var(--H);visibility:hidden;pointer-events:none}
+
+.top{position:fixed;left:0;right:0;top:0;height:76px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;color:var(--cobalt);z-index:30}
+.brand{display:inline-flex;align-items:center;gap:16px}
+.brand i{display:block;width:40px;height:1px;background:currentColor}
+.nav{display:flex;align-items:center;gap:34px}
+.burger{position:relative;width:26px;height:12px}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+.burger i:first-child{top:0}.burger i:last-child{bottom:0}
+.lang{display:inline-flex;height:21px;border:1px solid currentColor}
+.lang button{padding:0 7px;font-weight:600;font-size:10px;letter-spacing:.1em;line-height:1;color:var(--cobalt)}
+.lang button[aria-pressed="true"]{background:var(--cobalt);color:var(--paper)}
+
+.kanji{position:fixed;z-index:1;writing-mode:vertical-rl;font-family:"Noto Sans JP",sans-serif;font-weight:800;font-size:min(19vh,12.5vw);line-height:1.02;letter-spacing:.02em;color:transparent;background-color:rgba(110,122,160,.26);background-image:radial-gradient(circle at 50% 50%,rgba(64,82,138,.55) 0 36%,transparent 40%);background-size:3px 3px;-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.k1{left:2.4vw;top:13vh}.k2{right:2.4vw;top:9vh}
+
+.floor{position:fixed;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.30),rgba(40,32,20,.10) 55%,transparent 72%);z-index:2;pointer-events:none}
+
+.shelf{position:fixed;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;perspective-origin:50% 50%;z-index:10;touch-action:pan-y}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;top:calc(var(--H)/-2);height:var(--H);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;background-repeat:no-repeat}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:var(--shade,0)}
+.sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2))}
+.cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 34px 60px -30px rgba(20,16,10,.6)}
+
+.play{position:fixed;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1px solid var(--cobalt);background:rgba(236,232,224,.8);display:grid;place-items:center;z-index:20;transform:scale(0)}
+.play svg{width:12px;height:12px;margin-left:2px}
+
+.cap{position:fixed;left:50%;top:calc(var(--cy) + var(--H)/2 + 4.2vh);transform:translateX(-50%);display:grid;justify-items:center;gap:10px;z-index:20;text-align:center;pointer-events:none}
+.mask{position:relative;overflow:hidden;width:min(80vw,640px);display:grid}
+.mask>span{grid-area:1/1;display:block;white-space:nowrap}
+.ctitle{font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.015em;color:var(--cobalt);padding-bottom:.04em}
+.csub{color:var(--cobalt);font-size:9.5px;letter-spacing:.24em}
+.crule{width:18px;height:1px;background:var(--cobalt)}
+.cyear{font-weight:500;font-size:10.5px;line-height:1.2;letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
+
+.arrow{position:fixed;top:calc(var(--cy) + var(--H)/2 + 4.2vh + clamp(28px,3.4vw,46px)*.56 - 22px);width:44px;height:44px;display:grid;place-items:center;color:var(--cobalt);z-index:21;transform:translateX(-50%)}
+.arrow svg{width:24px;height:12px;overflow:visible}
+.prev{left:calc(50% - min(19vw,250px))}.next{left:calc(50% + min(19vw,250px))}
+
+.tl{position:fixed;left:36px;right:36px;bottom:64px;height:40px;color:var(--cobalt);z-index:20}
+.tl .line{position:absolute;left:0;right:0;top:12px;height:1px;background:currentColor;opacity:.75}
+.tick{position:absolute;top:12px;width:1px;height:7px;background:currentColor;opacity:.4}
+.tick.mj{height:13px;opacity:.75}
+.yr{position:absolute;top:29px;font-weight:500;font-size:9.5px;line-height:1;letter-spacing:.04em;transform:translateX(-50%)}
+.yr.first{transform:none}.yr.last{transform:translateX(-100%)}
+.tdot{position:absolute;top:12.5px;left:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--cobalt)}
+.thit{position:absolute;left:-6px;right:-6px;top:-6px;bottom:0}
+
+.foot{position:fixed;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;color:var(--cobalt);z-index:20}
+
+.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none}
+.cur .ring{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s var(--ease),background-color .4s,border-color .4s}
+.cur .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease)}
+.cur .lab{position:absolute;inset:0;display:grid;place-content:center;gap:2px;text-align:center;color:#fff;font-weight:600;font-size:10px;line-height:1;letter-spacing:.12em;transform:scale(0);transition:transform .45s var(--ease)}
+.cur.open .ring{transform:scale(1.75);background:var(--cobalt);border-color:var(--cobalt)}
+.cur.open .dot{transform:scale(0)}
+.cur.open .lab{transform:scale(1)}
+.cur.spine .ring{transform:scale(.72)}
+.cur.btn .ring{transform:scale(.55)}
+.cur.btn .dot{transform:scale(0)}
+@media (pointer:fine){html.cursor,html.cursor *{cursor:none!important}html.cursor .cur{display:block}}
+
+.detail{position:fixed;inset:0;background:var(--sheet);z-index:60;display:none;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:4vw;padding:110px 6vw 56px 7vw}
+.detail.on{display:grid}
+.close{position:absolute;left:36px;top:28px;color:var(--ink)}
+.dbrand{position:absolute;right:36px;top:33px;color:var(--cobalt)}
+.dl{align-self:center;max-width:520px;display:grid;gap:18px;justify-items:start}
+.m{overflow:hidden;max-width:100%}
+.m>*{display:block}
+.dsub{color:var(--cobalt);font-size:9.5px;letter-spacing:.24em}
+.dtitle{font-weight:600;font-size:clamp(44px,5.2vw,80px);line-height:1.04;letter-spacing:-.03em;color:var(--cobalt);padding-bottom:.04em}
+.dmeta{color:var(--muted)}
+.dsyn{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.5;max-width:42ch}
+.dcred{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.4;color:var(--muted)}
+html[lang="zh-CN"] .dcred{font-style:normal}
+.watch{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--cobalt);color:var(--cobalt)}
+.watch svg{width:9px;height:10px}
+.dr{display:flex;align-items:center;justify-content:center;min-height:0}
+.poster{height:min(100%,78vh);aspect-ratio:474/900;max-width:100%;display:block}
+
+@media (max-width:767px){
+  :root{--H:min(68vw,40svh);--cy:43%}
+  .top{height:60px;padding:0 16px}
+  .brand{gap:10px}.brand i{width:22px}
+  .nav{gap:18px}.nav>a{display:none}
+  .kanji{font-size:22vw;opacity:.8}
+  .ctitle{font-size:27px}
+  .arrow{top:auto;bottom:118px;transform:none}
+  .prev{left:8px}.next{left:auto;right:8px}
+  .tl{left:16px;right:16px;bottom:54px}
+  .yr.alt{display:none}
+  .foot{left:16px;right:16px}
+  .detail{grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto;gap:28px;padding:76px 20px 40px}
+  .close{left:16px;top:22px}.dbrand{display:none}
+  .dr{order:-1}
+  .poster{height:46svh;width:auto}
+  .dl{align-self:start}
+  .dtitle{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div id="probe"></div>
+
+<header class="top">
+  <a class="brand lbl" href="#"><span>Leon Vasari</span><i></i><span data-t>Film archive</span></a>
+  <nav class="nav">
+    <div class="lang" role="group" data-ta="Language" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="zh" aria-pressed="false">中文</button></div>
+    <a class="lbl" href="#" data-t>Films</a>
+    <a class="lbl" href="#" data-t>About</a>
+    <a class="lbl" href="#" data-t>Journal</a>
+    <button class="burger" data-ta="Menu" aria-label="Menu"><i></i><i></i></button>
+  </nav>
+</header>
+
+<div class="kanji k1" lang="ja" aria-hidden="true">映画</div>
+<div class="kanji k2" lang="ja" aria-hidden="true">の記憶</div>
+<div class="floor"></div>
+
+<section class="shelf" id="shelf" data-ta="Film shelf" aria-label="Film shelf"><div class="stage" id="stage"></div></section>
+
+<button class="play" id="play" data-ta="Open film details" aria-label="Open film details"><svg viewBox="0 0 12 12"><path d="M1 0l11 6-11 6z" fill="#1F3FB0"/></svg></button>
+
+<div class="cap" id="cap" aria-live="polite">
+  <div class="mask ctitle" id="cTitle"></div>
+  <div class="mask lbl csub" id="cSub"></div>
+  <div class="crule"></div>
+  <div class="mask cyear" id="cYear"></div>
+</div>
+<button class="arrow prev" id="prev" data-ta="Previous film" aria-label="Previous film"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1L1 6l5 5M1 6h23"/></svg></button>
+<button class="arrow next" id="next" data-ta="Next film" aria-label="Next film"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 1l5 5-5 5M23 6H0"/></svg></button>
+
+<div class="tl" id="tl" data-ta="Timeline" aria-label="Timeline"><div class="line"></div><div class="tdot" id="tdot"></div><div class="thit" id="thit"></div></div>
+
+<footer class="foot"><span class="lbl" data-t>© Leon Vasari. All rights reserved.</span><span class="lbl"><a href="#">FB</a> / <a href="#">TW</a></span></footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true">
+  <button class="close box lbl" id="close"><span data-t>Close</span>&nbsp;/&nbsp;<span lang="ja">閉じる</span></button>
+  <div class="dbrand brand lbl"><span>Leon Vasari</span><i></i><span data-t>Film archive</span></div>
+  <div class="dl">
+    <div class="m"><span class="lbl dsub" id="dSub"></span></div>
+    <div class="m"><h2 class="dtitle" id="dTitle"></h2></div>
+    <div class="m"><span class="lbl dmeta" id="dMeta"></span></div>
+    <div class="m"><p class="dsyn" id="dSyn"></p></div>
+    <div class="m"><p class="dcred"><span data-t>Written and directed by Leon Vasari.</span> <span lang="ja">監督作品</span></p></div>
+    <div class="m"><a class="watch lbl" href="#"><svg viewBox="0 0 9 10"><path d="M0 0l9 5-9 5z" fill="currentColor"/></svg><span data-t>Watch the film</span>&nbsp;/&nbsp;<span lang="ja">映画を見る</span></a></div>
+  </div>
+  <div class="dr">
+    <svg class="poster" viewBox="0 0 474 900" aria-hidden="true">
+      <defs>
+        <clipPath id="pclip"><rect width="474" height="900"/></clipPath>
+        <filter id="ink" filterUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="pmask" maskUnits="userSpaceOnUse" x="0" y="0" width="474" height="900"><g filter="url(#ink)" fill="#fff" id="blots">
+          <circle cx="150" cy="330" r="0" data-d="0"/><circle cx="340" cy="600" r="0" data-d="120"/><circle cx="250" cy="120" r="0" data-d="220"/><circle cx="90" cy="760" r="0" data-d="300"/><circle cx="400" cy="250" r="0" data-d="360"/><circle cx="260" cy="860" r="0" data-d="420"/><circle cx="230" cy="470" r="0" data-d="180"/>
+        </g></mask>
+      </defs>
+      <g clip-path="url(#pclip)"><image id="pimg" preserveAspectRatio="none" mask="url(#pmask)"/></g>
+    </svg>
+  </div>
+</div>
+
+<div class="cur" id="cur"><div class="ring"></div><div class="dot"></div><div class="lab"><span data-t>Open</span><span lang="ja">開く</span></div></div>
+<div class="grain"></div>
+
+<script>
+const SHEET = {
+  covers: ["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010644_837e04ca-2418-45c1-b8e0-0233265c4cd5.png&w=1744&q=85", 1744, 2336],
+  spines: ["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010738_a3e47ead-18f2-4974-9468-06d16a25edc5.png&w=2688&q=85", 2688, 1152],
+  fix: ["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010831_3ebb874b-93dc-433e-87ed-6299aba720f0.png&w=1520&q=85", 1520, 2688],
+  fix2: ["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_092020_f96bc094-db7b-46de-9298-074a24e0a3b8.png&w=1520&q=85", 1520, 2688],
+};
+const FILMS = [
+  ["valley", "The Silent Valley", "寂静山谷", "SHIZUKANA TANI", "静かな谷", 1958, "Drama", 104, "A schoolteacher returns to the mountain village that exiled her father, and finds the valley has kept every one of its secrets.", "一位乡村教师回到当年放逐她父亲的山村，发现这座山谷把每一个秘密都留到了今天。", ["spines", 266, 31, 189, 1089], ["covers", 497, 72, 344, 659]],
+  ["bluehour", "The Blue Hour", "蓝色时分", "AO NO TOKI", "青の刻", 1962, "Romance", 97, "Over one long evening in a harbour town, a widow and a stranger trade small lies until the light runs out.", "港口小镇一个漫长的傍晚，一位寡妇和一个陌生人互相说着小谎，直到天光散尽。", ["spines", 492, 31, 189, 1089], ["covers", 914, 72, 342, 659]],
+  ["river", "River of Salt", "盐之河", "SHIO NO KAWA", "塩の川", 1964, "Drama", 121, "Two brothers drag a salt barge downriver to a city that no longer wants anything they carry.", "兄弟俩拖着一条运盐驳船顺流而下，驶向一座早已不需要他们任何货物的城市。", ["fix", 197, 54, 324, 2566], ["covers", 1332, 72, 344, 659]],
+  ["summer", "The Last Summer", "最后的夏天", "SAIGO NO NATSU", "最後の夏", 1966, "Drama", 109, "The summer before the dam floods their village, three friends set fire to everything they cannot take with them.", "水坝淹没村子前的最后一个夏天，三个朋友把带不走的东西统统点了火。", ["spines", 937, 31, 188, 1089], ["covers", 74, 813, 344, 676]],
+  ["green", "The Green Road", "绿色之路", "MIDORI NO MICHI", "緑の道", 1969, "Mystery", 101, "A surveyor mapping a forest road keeps finding the same footprints, always one day ahead of him.", "测量员在林间勘测道路，总能看到同一串脚印，永远比他早到一天。", ["spines", 1157, 31, 185, 1090], ["covers", 497, 815, 344, 674]],
+  ["noon", "Noon in Ashes", "灰烬正午", "HAI NO SHOGO", "灰の正午", 1971, "Western", 112, "A rider crosses a white desert to settle an old debt, and learns too late who sent him.", "一名骑手穿越白色沙漠去了结一笔旧债，等他明白是谁派他来时，已经太迟。", ["spines", 44, 32, 184, 1088], ["covers", 74, 72, 347, 659]],
+  ["observer", "The Observer", "观察者", "KANSATSUSHA", "観察者", 1973, "Thriller", 96, "A night watchman begins to suspect that the building he guards has started watching him back.", "一名夜班保安开始怀疑，他看守的这栋楼也在反过来看着他。", ["fix2", 371, 15, 349, 2655], ["covers", 915, 815, 342, 675]],
+  ["birds", "The Fallen Birds", "坠落的鸟", "OCHITA TORI", "落ちた鳥", 1975, "Drama", 118, "When the birds stop singing over a frontier town, the mayor’s daughter is the only one who goes looking for the reason.", "边境小镇上空的鸟忽然不再鸣叫，只有镇长的女儿出门去找原因。", ["spines", 1573, 31, 183, 1089], ["covers", 1331, 815, 345, 675]],
+  ["storm", "Light in the Storm", "风暴中的灯", "ARASHI NO HI", "嵐の灯", 1978, "Drama", 127, "A lighthouse keeper and his son wait out a three-day storm with a shipwrecked sailor who will not give his name.", "灯塔看守人和儿子熬过一场三天的风暴，身边是一个不肯说出名字的落难水手。", ["fix2", 808, 15, 347, 2656], ["covers", 74, 1571, 345, 681]],
+  ["tide", "The Long Tide", "漫长潮汐", "NAGAI SHIO", "長い潮", 1981, "Drama", 99, "A fisherman’s wife counts the tides on the harbour wall while her husband’s boat fails to come home.", "渔夫的妻子在港口堤墙上数着潮汐，丈夫的船却一直没有回来。", ["spines", 2012, 31, 188, 1089], ["covers", 496, 1577, 343, 678]],
+  ["war", "A Quiet War", "无声的战争", "SHIZUKANA SENSO", "静かな戦争", 1985, "Comedy", 103, "Two neighbours fight a silent war over a garden wall for thirty years, and neither will say how it began.", "两个邻居为一堵花园墙暗暗较劲了三十年，谁也不肯说当初是怎么开始的。", ["spines", 2236, 31, 189, 1089], ["covers", 913, 1579, 343, 676]],
+  ["door", "Red Door", "红门", "AKAI TOBIRA", "赤い扉", 1989, "Thriller", 114, "A projectionist follows a reel of unknown film through the corridors of a cinema on its final night.", "影院营业的最后一晚，一名放映员追着一卷来历不明的胶片，穿过一道道走廊。", ["spines", 2462, 31, 188, 1089], ["covers", 1331, 1579, 344, 677]],
+].map(([id, title, titleZh, romaji, kanji, year, genre, min, synopsis, synopsisZh, spine, cover]) => ({ id, title, titleZh, romaji, kanji, year, genre, min, synopsis, synopsisZh, spine, cover }));
+
+const ZH = {
+  "Film archive": "电影档案", "Films": "作品", "About": "关于", "Journal": "手记", "Language": "语言", "Menu": "菜单",
+  "Film shelf": "影片架", "Open film details": "查看影片详情", "Previous film": "上一部", "Next film": "下一部", "Timeline": "年表",
+  "© Leon Vasari. All rights reserved.": "© Leon Vasari 版权所有", "Close": "关闭", "Open": "打开",
+  "Written and directed by Leon Vasari.": "编剧、导演：Leon Vasari。", "Watch the film": "观看影片",
+  "Drama": "剧情片", "Romance": "爱情片", "Mystery": "悬疑片", "Western": "西部片", "Thriller": "惊悚片", "Comedy": "喜剧片",
+  "min": "分钟", "Leon Vasari — Film Archive": "Leon Vasari — 电影档案",
+};
+
+const N = 12, TOT = 36, P = 1400, START = 5;
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(pointer:fine)").matches;
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const stage = $("stage"), shelf = $("shelf"), play = $("play"), detail = $("detail"), cur = $("cur"), tdot = $("tdot");
+const mod = (a, n) => ((a % n) + n) % n;
+const ss = (x) => x * x * (3 - 2 * x);
+const ease = "cubic-bezier(.2,.8,.2,1)";
+
+let lang = "en";
+try { if (localStorage.getItem("lang") === "zh") lang = "zh"; } catch {}
+const tr = (s) => (lang === "zh" ? ZH[s] ?? s : s);
+const titleOf = (f) => (lang === "zh" ? f.titleZh : f.title);
+const yearLine = (f) => `${f.year} — ${tr(f.genre)}`;
+
+for (const [url] of Object.values(SHEET)) new Image().src = url;
+
+function faceBg(el, [sheet, x, y, w, h]) {
+  const [url, W, H] = SHEET[sheet];
+  el.style.backgroundImage = `url("${url}")`;
+  el.style.backgroundSize = `${(W / w) * 100}% ${(H / h) * 100}%`;
+  el.style.backgroundPosition = `${(x / (W - w)) * 100}% ${(y / (H - h)) * 100}%`;
+}
+
+const tapes = [];
+for (let v = 0; v < TOT; v++) {
+  const f = FILMS[v % N];
+  const el = document.createElement("div");
+  el.className = "tape";
+  el.innerHTML = '<div class="face sp"></div><div class="face cv"></div>';
+  const sp = el.firstChild, cv = el.lastChild;
+  faceBg(sp, f.spine);
+  faceBg(cv, f.cover);
+  el.addEventListener("pointerenter", () => (hoverV = v));
+  el.addEventListener("pointerleave", () => hoverV === v && (hoverV = -1));
+  el.addEventListener("click", () => {
+    if (wasDrag) return;
+    const r = rel(v, T);
+    if (Math.abs(r) < 0.5) openDetail();
+    else T = Math.round(T + r);
+  });
+  stage.appendChild(el);
+  tapes.push({ el, sp, cv, lift: 0, shown: true, key: "" });
+}
+
+let H, ws, d, gap, U, XS, shelfCY;
+function measure() {
+  H = $("probe").getBoundingClientRect().height;
+  ws = (H * 142) / 840;
+  d = (H * 474) / 900;
+  gap = H * 0.035;
+  U = H * (innerWidth < 768 ? 1.05 : 1.3);
+  root.style.setProperty("--ws", ws + "px");
+  root.style.setProperty("--d", d + "px");
+  XS = [0];
+  let acc = 0;
+  for (let u = 0; u <= 3 * U + 4; u += 2) XS.push((acc += 2 / (1 + Math.pow(u / U, 1.6))));
+  const r = shelf.getBoundingClientRect();
+  shelfCY = r.top + r.height / 2;
+}
+const rel = (v, s) => { const x = mod(v - s, TOT); return x >= TOT / 2 ? x - TOT : x; };
+const B = (r) => (Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * 0.5);
+const F = (r) => r * (ws + gap) + (d - ws + 1.4 * gap) * B(r);
+const scl = (u) => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+function xsc(u) {
+  const i = Math.min(Math.abs(u) / 2, XS.length - 2), i0 = Math.floor(i);
+  return Math.sign(u) * (XS[i0] + (XS[i0 + 1] - XS[i0]) * (i - i0));
+}
+
+let s = START + N, T = s, active = -1, open = false;
+let tiltX = 0, tiltY = 0, dotYear = FILMS[START].year;
+let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cyc = my, hoverV = -1, hoverEl = null, seenPointer = false;
+let down = false, wasDrag = false, dragging = false, downX = 0, T0 = 0, wheelTimer = 0;
+let inkStart = null, clipAnim = null;
+
+function setSpans(mask, html, dir, animate) {
+  const n = document.createElement("span");
+  n.innerHTML = html;
+  const olds = [...mask.children];
+  mask.appendChild(n);
+  if (!animate || RM) { olds.forEach((o) => o.remove()); return; }
+  n.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: "none" }], { duration: 650, easing: ease, fill: "both" });
+  for (const o of olds) {
+    const from = getComputedStyle(o).transform;
+    o.getAnimations().forEach((a) => a.cancel());
+    o.animate([{ transform: from === "none" ? "none" : from }, { transform: `translateY(${-dir * 105}%)` }], { duration: 650, easing: ease, fill: "both" }).onfinish = () => o.remove();
+  }
+}
+function caption(i, dir, animate) {
+  const f = FILMS[i];
+  setSpans($("cTitle"), esc(titleOf(f)), dir, animate);
+  setSpans($("cSub"), `${f.romaji} / <span lang="ja">${f.kanji}</span>`, dir, animate);
+  setSpans($("cYear"), esc(yearLine(f)), dir, animate);
+}
+const esc = (t) => t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+function applyLang() {
+  root.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-t]").forEach((el) => { el.dataset.en ??= el.textContent; el.textContent = tr(el.dataset.en); });
+  document.querySelectorAll("[data-ta]").forEach((el) => el.setAttribute("aria-label", tr(el.dataset.ta)));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.title = tr("Leon Vasari — Film Archive");
+  if (active >= 0) { caption(active, 1, false); fillDetail(FILMS[active]); }
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("lang", lang); } catch {}
+  applyLang();
+}));
+
+function fillDetail(f) {
+  $("dSub").innerHTML = `${f.romaji} / <span lang="ja">${f.kanji}</span>`;
+  $("dTitle").textContent = titleOf(f);
+  $("dMeta").textContent = `${f.year} / ${tr(f.genre)} / ${f.min} ${tr("min")}`;
+  $("dSyn").textContent = lang === "zh" ? f.synopsisZh : f.synopsis;
+}
+function aimPoster(f) {
+  const [sheet, x, y, w, h] = f.cover, [url, W, Hs] = SHEET[sheet], img = $("pimg");
+  img.setAttribute("href", url);
+  img.setAttribute("x", (-x * 474) / w);
+  img.setAttribute("y", (-y * 900) / h);
+  img.setAttribute("width", (W * 474) / w);
+  img.setAttribute("height", (Hs * 900) / h);
+}
+const activeTape = () => tapes[mod(Math.round(s), TOT)];
+function rectClip(r) {
+  return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+}
+function openDetail() {
+  if (open) return;
+  T = Math.round(T);
+  const f = FILMS[mod(T, N)];
+  open = true;
+  fillDetail(f);
+  aimPoster(f);
+  document.querySelectorAll("#blots circle").forEach((c) => c.setAttribute("r", 0));
+  const from = rectClip(activeTape().cv.getBoundingClientRect());
+  detail.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  detail.classList.add("on");
+  detail.scrollTop = 0;
+  clipAnim = detail.animate([{ clipPath: from }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: RM ? 1 : 1050, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" });
+  detail.querySelectorAll(".m > *").forEach((el, i) => el.animate([{ transform: "translateY(110%)" }, { transform: "none" }], { duration: RM ? 1 : 900, delay: RM ? 0 : 620 + i * 75, easing: ease, fill: "both" }));
+  inkStart = performance.now() + (RM ? -5000 : 520);
+  $("close").focus({ preventScroll: true });
+}
+function closeDetail() {
+  if (!open) return;
+  open = false;
+  const from = getComputedStyle(detail).clipPath;
+  const a = detail.animate([{ clipPath: from }, { clipPath: rectClip(activeTape().cv.getBoundingClientRect()) }], { duration: RM ? 1 : 850, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" });
+  clipAnim?.cancel();
+  a.onfinish = () => {
+    if (open) return;
+    detail.classList.remove("on");
+    detail.getAnimations({ subtree: true }).forEach((x) => x.cancel());
+    a.cancel();
+    inkStart = null;
+  };
+}
+$("close").addEventListener("click", closeDetail);
+play.addEventListener("click", openDetail);
+$("prev").addEventListener("click", () => !open && (T = Math.round(T) - 1));
+$("next").addEventListener("click", () => !open && (T = Math.round(T) + 1));
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return closeDetail();
+  if (open) return;
+  if (e.key === "ArrowLeft") T = Math.round(T) - 1;
+  else if (e.key === "ArrowRight") T = Math.round(T) + 1;
+  else if (e.key === "Enter" && !e.target.closest("button,a")) openDetail();
+});
+
+shelf.addEventListener("pointerdown", (e) => {
+  if (open || e.button > 0) return;
+  down = true; dragging = false; downX = e.clientX; T0 = T;
+});
+addEventListener("pointermove", (e) => {
+  mx = e.clientX; my = e.clientY; hoverEl = e.target;
+  if (e.pointerType === "mouse" && FINE && !seenPointer) { seenPointer = true; cx = mx; cyc = my; root.classList.add("cursor"); }
+  if (!down) return;
+  const dx = e.clientX - downX;
+  if (!dragging && Math.abs(dx) > 5) dragging = true;
+  if (dragging) T = T0 - dx / (ws + gap);
+});
+addEventListener("pointerup", () => {
+  if (!down) return;
+  down = false;
+  if (dragging) { T = Math.round(T); wasDrag = true; setTimeout(() => (wasDrag = false), 0); }
+  dragging = false;
+});
+addEventListener("pointercancel", () => { if (down) { down = false; dragging = false; T = Math.round(T); } });
+addEventListener("wheel", (e) => {
+  if (open) return;
+  const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  T += (delta / (ws + gap)) * 0.5;
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => (T = Math.round(T)), 160);
+}, { passive: true });
+
+const tl = $("tl");
+for (let y = 1955; y <= 1990; y++) {
+  const t = document.createElement("div"), left = ((y - 1955) / 35) * 100 + "%";
+  t.className = "tick" + (y % 5 === 0 ? " mj" : "");
+  t.style.left = left;
+  tl.insertBefore(t, tdot);
+  if (y % 5 === 0) {
+    const l = document.createElement("span"), k = (y - 1955) / 5;
+    l.className = "yr" + (y === 1955 ? " first" : y === 1990 ? " last" : "") + (k % 2 && y !== 1990 ? " alt" : "");
+    l.style.left = left;
+    l.textContent = y;
+    tl.insertBefore(l, tdot);
+  }
+}
+$("thit").addEventListener("click", (e) => {
+  if (open) return;
+  const r = tl.getBoundingClientRect(), year = 1955 + ((e.clientX - r.left) / r.width) * 35;
+  let best = 0;
+  FILMS.forEach((f, i) => Math.abs(f.year - year) < Math.abs(FILMS[best].year - year) && (best = i));
+  const base = Math.round(T), delta = mod(best - mod(base, N) + N / 2, N) - N / 2;
+  T = base + delta;
+});
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  const W = innerWidth;
+
+  if (RM) s = T;
+  else s += (T - s) * (1 - Math.exp(-(dragging ? 18 : 5.2) * dt));
+  const loops = Math.trunc((s - (START + N)) / (4 * N));
+  if (loops && !dragging) { s -= loops * 4 * N; T -= loops * 4 * N; T0 -= loops * 4 * N; }
+
+  const a = mod(Math.round(s), N);
+  if (a !== active) {
+    const first = active < 0;
+    caption(a, Math.sign(T - s) || 1, !first);
+    active = a;
+  }
+
+  const settled = Math.abs(T - s) < 0.3;
+  const onCover = settled && !open && Math.abs(mx - W / 2) < 0.55 * d && Math.abs(my - shelfCY) < 0.55 * H;
+  const tY = onCover ? ((mx - W / 2) / (0.55 * d)) * 8 : ((mx - W / 2) / W) * 4;
+  const tX = onCover ? (-(my - shelfCY) / (H / 2)) * 5 : 0;
+  const kt = RM ? 1 : 1 - Math.exp(-7 * dt);
+  tiltY += (tY - tiltY) * kt;
+  tiltX += (tX - tiltX) * kt;
+
+  const kl = RM ? 1 : 1 - Math.exp(-12 * dt);
+  for (let v = 0; v < TOT; v++) {
+    const t = tapes[v], r = rel(v, s);
+    const u = F(r);
+    if (Math.abs(u) > U * 1.95) {
+      if (t.shown) { t.el.style.display = "none"; t.shown = false; }
+      continue;
+    }
+    if (!t.shown) { t.el.style.display = ""; t.shown = true; }
+    t.lift += ((hoverV === v && Math.abs(r) > 0.5 ? 1 : 0) - t.lift) * kl;
+    const o = ss(Math.max(0, 1 - Math.abs(r)));
+    const sc = scl(u), k = 1 / sc;
+    const z = P * (1 - k) + o * H * 0.1;
+    const x = xsc(u) * k;
+    const y = (H * 0.5 * (1 - sc) * 0.42 + o * H * 0.012 - t.lift * H * 0.05) * k;
+    const ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o;
+    const rx = tiltX * o;
+    t.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+    t.el.style.zIndex = Math.round(3000 + z);
+    t.sp.style.setProperty("--shade", Math.min(0.6, o * 0.55 + (1 - sc) * 0.32).toFixed(3));
+    t.cv.style.setProperty("--shade", ((1 - o) * 0.82).toFixed(3));
+  }
+
+  const ps = open ? 0 : ss(Math.max(0, 1 - Math.abs(T - s) * 3));
+  play.style.left = W / 2 - d / 2 - 6 + "px";
+  play.style.top = shelfCY + 0.36 * H + "px";
+  play.style.transform = `scale(${ps.toFixed(3)})`;
+  play.style.visibility = ps < 0.01 ? "hidden" : "";
+
+  const f0 = Math.floor(s), fr = s - f0, y0 = FILMS[mod(f0, N)].year, y1 = FILMS[mod(f0 + 1, N)].year;
+  const target = y1 < y0 ? (fr < 0.5 ? y0 : y1) : y0 + (y1 - y0) * fr;
+  dotYear = Math.abs(target - dotYear) > 6 || RM ? target : dotYear + (target - dotYear) * (1 - Math.exp(-14 * dt));
+  tdot.style.left = ((dotYear - 1955) / 35) * 100 + "%";
+
+  if (inkStart !== null) {
+    document.querySelectorAll("#blots circle").forEach((c) => {
+      const p = Math.min(1, Math.max(0, (now - inkStart - +c.dataset.d) / 1250));
+      c.setAttribute("r", (720 * (1 - Math.pow(1 - p, 3))).toFixed(1));
+    });
+  }
+
+  if (seenPointer) {
+    const kc = 1 - Math.exp(-16 * dt);
+    cx += (mx - cx) * kc;
+    cyc += (my - cyc) * kc;
+    cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cyc.toFixed(1)}px,0)`;
+    const overBtn = hoverEl && hoverEl.closest && hoverEl.closest("button,a,.tl");
+    const state = onCover && !overBtn ? "open" : !open && hoverV >= 0 && !overBtn ? "spine" : overBtn ? "btn" : "";
+    if (cur.dataset.s !== state) { cur.dataset.s = state; cur.className = "cur " + state; }
+  }
+  requestAnimationFrame(frame);
+}
+
+measure();
+applyLang();
+addEventListener("resize", measure);
+document.fonts?.ready.then(measure);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

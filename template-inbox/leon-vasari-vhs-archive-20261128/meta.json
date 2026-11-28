@@ -1,0 +1,12 @@
+{
+  "title": "Leon Vasari · Curved VHS Film Archive",
+  "titleZh": "Leon Vasari · 弧形 VHS 录像带电影档案",
+  "scope": "site",
+  "category": "作品集",
+  "tags": ["CSS 3D", "VHS shelf", "Curved carousel", "Sprite sheets", "Clip-path reveal", "Ink bleed SVG mask", "Custom cursor", "Halftone kanji", "Bilingual EN/ZH"],
+  "tagsZh": ["CSS 3D", "录像带书架", "弧形轮播", "拼图裁切", "裁切展开", "墨迹晕开遮罩", "自定义光标", "网点汉字", "中英双语"],
+  "description": "Single-screen film archive for a fictional director. Worn VHS tapes stand on a curved CSS 3D shelf that recedes into depth on both sides; the centre tape turns 90° to show its screen-print cover, which tilts toward the pointer. Drag, scroll, use the arrows or click the 1955–1990 timeline to glide along the shelf while the title slides in through a mask. Clicking the cover grows a paper sheet out of it into a full-screen detail page, where the poster bleeds in like ink. Giant halftone kanji sit behind the shelf on warm paper with film grain. All 24 tape faces are cropped from four sprite sheets. One HTML file, vanilla JS, no build step.",
+  "descriptionZh": "虚构导演的单屏电影档案。磨旧的录像带立在一条弧形的 CSS 3D 书架上，向两侧退入纵深；正中那盘转过 90°，露出丝网印刷风格的封面，并随鼠标轻微倾斜。拖动、滚轮、点箭头或点击底部 1955–1990 年表，书架会顺滑滑动，片名从遮罩里滑入。点击封面，一张纸从封面里展开铺满全屏，进入详情页，海报像墨迹一样晕开。书架后面是巨大的网点汉字，底色是带颗粒的暖白纸。24 个录像带面都从四张拼图里裁出。单个 HTML 文件，原生 JS，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
