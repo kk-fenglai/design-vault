@@ -1,0 +1,12 @@
+{
+  "title": "Vocari · Talking Dot Equaliser Voice AI Hero",
+  "titleZh": "Vocari · 会说话的点阵均衡器语音 AI 首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Dot equaliser", "Live voice animation", "Navy to cyan glow", "Silhouette", "Floating UI cards", "Condensed serif", "Frame-recordable timing", "Bilingual EN/ZH"],
+  "tagsZh": ["点阵均衡器", "实时语音动画", "藏青到青色辉光", "人物剪影", "悬浮界面卡片", "窄体衬线", "可逐帧录制", "中英双语"],
+  "description": "One-screen hero for a fictional voice-AI platform. A navy night sky glows into cyan and white at the horizon, where about 2,000 square cyan dots stand in columns like an audio equaliser. In front rises the flat side-profile silhouette of a curly-haired man, with a pale glass Create Agent card and a dotted chat card floating over him. About a second after load the equaliser starts talking: columns grow and shrink by whole dots in syllable bursts, phrases of about two seconds with short pauses, rippling outward from the speaker's head, while the chat card's mic button glows with the same voice. All motion is a pure function of one Web Animation clock, so it can be paused or recorded frame by frame. One HTML file, no build step.",
+  "descriptionZh": "虚构语音 AI 平台的单屏首屏。藏青色夜空在地平线处亮成青色再到白色，约 2,000 个方形青色光点沿着这道光排成一列列，像音频均衡器。前方是一位卷发男子的扁平侧脸剪影，上面浮着一张淡青色玻璃质感的「创建智能体」卡片和一张点阵底纹的聊天卡片。打开约一秒后，均衡器开始「说话」：每一列按整颗点数随音节起伏，一句约两秒，句间短暂停顿，从说话人的头部向两侧扩散；聊天卡片的麦克风按钮也跟着同一个声音发光。所有动画都由同一个 Web Animation 时钟算出，可以暂停，也可以逐帧录制。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
