@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa Ellsworth</title>
+<meta name="description" content="A point cloud portrait of a botanist, built from 66,000 dots. Move the light.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--color-night:#0f110d;--color-paper:#f0e5c8;--color-dots:#c9d4b8;--color-tech:#7fa8a3;--color-muted:#7f8a6a;--color-surface:#fff;--color-ink:#111;--color-line:#1111111a;--font-sans:"Geist","Noto Sans SC",ui-sans-serif,system-ui,sans-serif;--font-mono:"Geist Mono","Noto Sans SC",ui-monospace,SFMono-Regular,Menlo,monospace;--font-serif:"Instrument Serif",Georgia,"Times New Roman",serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--color-night)}
+body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.page{position:fixed;inset:0;overflow:hidden;background:var(--color-night);color:var(--color-paper);cursor:crosshair;touch-action:none}
+.page[data-phase=ready]{cursor:none}
+.page[data-phase=ready] :is(a,button){cursor:pointer}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");filter:invert(1);opacity:.05}
+.stage{position:absolute;inset:0}
+.stage canvas{width:100%;height:100%;display:block}
+.loader{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s .15s}
+.page[data-phase=ready] .loader{opacity:0}
+.ring{position:absolute;top:50%;left:50%;width:220px;height:220px;translate:-50% -50%;overflow:visible}
+.ring circle{fill:color-mix(in srgb,var(--color-paper) 18%,transparent);transition:fill .25s,r .25s}
+.ring circle[data-on]{fill:var(--color-paper);r:2.2px}
+.count{position:absolute;top:50%;left:50%;translate:-50% -60%;font:34px var(--font-mono);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.label{position:absolute;top:50%;left:50%;translate:-50% 26px;font:11px var(--font-mono);text-transform:uppercase;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+.logo,.name,.tagline,.hint{position:absolute;margin:0;opacity:0;transition:opacity .9s,translate .9s cubic-bezier(.22,1,.36,1)}
+.name,.tagline{font-weight:400;font-size:clamp(17px,1.6vw,24px);letter-spacing:-.01em;top:50%;translate:0 calc(10px - 50%)}
+.name{left:clamp(20px,4vw,64px)}
+.tagline{right:clamp(20px,4vw,64px);color:var(--color-muted);transition-delay:.12s}
+.page[data-phase=ready] :is(.name,.tagline){opacity:1;translate:0 -50%}
+.logo{font:26px var(--font-serif);color:inherit;text-decoration:none;top:20px;left:clamp(20px,4vw,64px)}
+.page[data-phase=ready] .logo{opacity:.9}
+.page[data-phase=ready] .logo:is(:hover,:focus-visible){opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hint{font:11px var(--font-mono);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;bottom:22px;left:50%;translate:-50% 10px;transition-delay:.5s}
+.page[data-phase=ready] .hint{opacity:.45;translate:-50% 0}
+.lang{position:absolute;top:22px;right:clamp(20px,4vw,64px);z-index:7;display:flex;gap:2px;padding:2px;border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--color-paper) 16%,transparent)}
+.lang button{all:unset;font:11px var(--font-mono);letter-spacing:.08em;color:var(--color-paper);opacity:.5;padding:5px 8px;border-radius:4px;transition:opacity .3s,background-color .3s}
+.lang button[aria-pressed=true]{opacity:1;background:color-mix(in srgb,var(--color-paper) 12%,transparent)}
+.lang button:is(:hover,:focus-visible){opacity:1}
+.pill{position:fixed;bottom:20px;left:20px;z-index:7;background:var(--color-surface);color:var(--color-ink);font:12px var(--font-mono);letter-spacing:.04em;padding:8px 12px;border-radius:6px;text-decoration:none;box-shadow:0 0 0 1px var(--color-line),0 10px 24px -12px #0006;animation:pill-in .6s cubic-bezier(.22,1,.36,1) 4s both}
+@keyframes pill-in{0%{opacity:0;transform:translateY(8px)}}
+html[lang="zh-CN"] .tagline{letter-spacing:0;line-height:1.25}
+@media (max-width:700px){
+  .name,.tagline{font-size:16px;top:72px;translate:0 10px}
+  .page[data-phase=ready] :is(.name,.tagline){translate:0 0}
+  .hint{bottom:60px}
+}
+@media (max-width:600px){
+  .pill{padding:6px 9px;font-size:11px;bottom:12px;left:auto;right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .loader,.logo,.name,.tagline,.hint{transition:none}
+  .pill{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="page" data-phase="loading">
+  <div class="stage" aria-hidden="true"></div>
+  <div class="loader" role="progressbar" aria-label="Loading the dots" data-ta="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <svg class="ring" viewBox="-110 -110 220 220"></svg>
+    <span class="count">000</span>
+    <span class="label" data-t="66,000 dots">66,000 dots</span>
+  </div>
+  <a class="logo" href="./">Noa.</a>
+  <h1 class="name">Noa Ellsworth</h1>
+  <p class="tagline" data-t="Grows quiet things with AI">Grows quiet things with AI</p>
+  <p class="hint" data-t="Move the light">Move the light</p>
+  <div class="lang" role="group" aria-label="Language" data-ta="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+  <a class="pill" href="#" data-t="How this page was made →">How this page was made →</a>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+
+THREE.ColorManagement.enabled = false;
+
+const MODEL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261115_071021_742152ba-5554-4270-9dc5-286bcff36a1a.glb';
+const TOTAL = 66000;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ZH = {
+  "Loading the dots": "正在加载光点",
+  "66,000 dots": "66,000 个光点",
+  "Grows quiet things with AI": "用 AI 种出安静的东西",
+  "Move the light": "移动光点",
+  "How this page was made →": "这个页面是怎么做的 →",
+  "Could not load": "加载失败",
+  "Refresh to try again": "刷新页面再试一次",
+  "Language": "语言"
+};
+let lang = 'en';
+try { if (localStorage.getItem('lang') === 'zh') lang = 'zh'; } catch {}
+const t = s => (lang === 'zh' ? ZH[s] ?? s : s);
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll('[data-ta]')) el.setAttribute('aria-label', t(el.dataset.ta));
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+}
+for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem('lang', lang); } catch {}
+  applyLang();
+});
+applyLang();
+
+const page = document.querySelector('.page');
+const loader = page.querySelector('.loader');
+const count = page.querySelector('.count');
+const label = page.querySelector('.label');
+const ringSvg = page.querySelector('.ring');
+const ringDots = [];
+for (let i = 0; i < 96; i++) {
+  const a = (i / 96) * Math.PI * 2 - Math.PI / 2;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', +(92 * Math.cos(a)).toFixed(2));
+  c.setAttribute('cy', +(92 * Math.sin(a)).toFixed(2));
+  c.setAttribute('r', 1.6);
+  ringSvg.append(c);
+  ringDots.push(c);
+}
+function setProgress(p) {
+  p = Math.min(1, p);
+  ringDots.forEach((c, i) => c.toggleAttribute('data-on', i / 96 < p));
+  const pct = Math.round(p * 100);
+  count.textContent = String(pct).padStart(3, '0');
+  loader.setAttribute('aria-valuenow', pct);
+}
+
+async function download() {
+  const res = await fetch(MODEL);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const len = +res.headers.get('content-length') || 0;
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    got += value.length;
+    setProgress(len ? got / len : Math.min(0.95, got / 1.5e6));
+  }
+  const buf = new Uint8Array(got);
+  let o = 0;
+  for (const c of chunks) { buf.set(c, o); o += c.length; }
+  return buf.buffer;
+}
+
+const rnd = Math.random;
+const jit = s => (rnd() * 2 - 1) * s;
+
+function sampleCandidates(gltf) {
+  gltf.scene.updateMatrixWorld(true);
+  let mesh = null;
+  gltf.scene.traverse(o => { if (!mesh && o.isMesh) mesh = o; });
+  const geo = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+  if (!geo.attributes.normal) geo.computeVertexNormals();
+  const sampler = new MeshSurfaceSampler(new THREE.Mesh(geo)).build();
+  const n = TOTAL * 5, P = new Float32Array(n * 3), Nm = new Float32Array(n * 3);
+  const v = new THREE.Vector3(), nv = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    sampler.sample(v, nv);
+    nv.normalize();
+    P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+    Nm[i * 3] = nv.x; Nm[i * 3 + 1] = nv.y; Nm[i * 3 + 2] = nv.z;
+  }
+  return { n, P, Nm };
+}
+
+const isLeaf = (x, y, z) => x > 0.13 && y > 0.6 && (x - 0.02) ** 2 + (z + 0.06) ** 2 > 0.035;
+
+function buildVisor({ n, P, Nm }, out) {
+  const W = 0.215, CL = 0.028;
+  const top = x => 0.378 - 0.022 * (x / W) ** 2;
+  const low = x => 0.282 + 0.032 * Math.exp(-((x / 0.034) ** 2)) + 0.026 * (x / W) ** 4;
+  const cells = new Map();
+  const key = (ix, iy) => (ix + 500) * 1000 + iy + 500;
+  for (let i = 0; i < n; i++) {
+    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    if (Nm[i * 3 + 2] < 0.2 || x < -0.32 || x > 0.32 || y < 0.2 || y > 0.45) continue;
+    const k = key(Math.floor(x / 0.01), Math.floor(y / 0.01));
+    if (!(cells.get(k) >= z)) cells.set(k, z);
+  }
+  const face = (x, y) => {
+    const ix = Math.floor(x / 0.01), iy = Math.floor(y / 0.01);
+    let m = -Infinity;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const z = cells.get(key(ix + a, iy + b));
+      if (z > m) m = z;
+    }
+    return m;
+  };
+  let front = -Infinity;
+  for (let x = -0.06; x <= 0.0601; x += 0.01) for (let y = 0.30; y <= 0.3601; y += 0.01) front = Math.max(front, face(x, y));
+  front += CL;
+  let wrap = Infinity;
+  for (let x = -W; x <= W + 1e-9; x += 0.01) {
+    if (Math.abs(x) < 0.05) continue;
+    let need = -Infinity;
+    for (let y = low(x); y <= top(x) + 1e-9; y += 0.01) need = Math.max(need, face(x, y));
+    if (need > -Infinity) wrap = Math.min(wrap, (front - need - 0.7 * CL) / (x * x));
+  }
+  if (!Number.isFinite(wrap) || wrap <= 0) wrap = 2.4;
+  const zf = x => front - wrap * x * x;
+  const add = (x, y, z, part, nx, nz) => {
+    nx ??= 2 * wrap * x; nz ??= 1;
+    const l = Math.hypot(nx, nz);
+    out.push(x, y, z, nx / l, 0, nz / l, part);
+  };
+  const ux = () => (rnd() * 2 - 1) * W;
+  for (let i = 0; i < 950; i++) { const x = ux(); add(x + jit(0.0015), top(x) - rnd() ** 2 * 0.016 + jit(0.0015), zf(x) + 0.004 + jit(0.0015), 3); }
+  for (let i = 0; i < 380; i++) { const x = ux(); add(x + jit(0.0015), low(x) + jit(0.0015), zf(x) + 0.002 + jit(0.0015), 3); }
+  for (const s of [-1, 1]) for (let i = 0; i < 70; i++) {
+    const x = s * W, y = low(x) + rnd() * (top(x) - low(x));
+    add(x + jit(0.0015), y, zf(x) + jit(0.0015), 3);
+  }
+  for (let i = 0; i < 1500; i++) {
+    const x = ux(), y = low(x) + rnd() * (top(x) - low(x));
+    add(x + jit(0.001), y + jit(0.001), zf(x) + jit(0.001), 4);
+  }
+  for (const s of [-1, 1]) for (let i = 0; i < 70; i++) {
+    const k = rnd();
+    add(s * (W + 0.03 * k) + jit(0.0015), top(W) - 0.008 + jit(0.0015), zf(W) - 0.15 * k + jit(0.0015), 3, s, 0.3);
+  }
+}
+
+function buildDots(gltf) {
+  const C = sampleCandidates(gltf);
+  const { n, P, Nm } = C;
+  const rows = [];
+  buildVisor(C, rows);
+
+  const leaf = new Uint8Array(n);
+  const leafIdx = [];
+  for (let i = 0; i < n; i++) if (isLeaf(P[i * 3], P[i * 3 + 1], P[i * 3 + 2])) { leaf[i] = 1; leafIdx.push(i); }
+  const leafKeep = leafIdx.slice(0, Math.floor(leafIdx.length * 0.6));
+  for (const i of leafKeep) if (rows.length / 7 < TOTAL) rows.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], Nm[i * 3], Nm[i * 3 + 1], Nm[i * 3 + 2], 2);
+
+  const need = TOTAL - rows.length / 7;
+  const VS = 0.022;
+  let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { const v = P[i * 3 + a]; if (v < mn[a]) mn[a] = v; if (v > mx[a]) mx[a] = v; }
+  const dim = mx.map((v, a) => Math.floor((v - mn[a]) / VS) + 1);
+  const vox = new Int32Array(n), vc = new Int32Array(dim[0] * dim[1] * dim[2]);
+  for (let i = 0; i < n; i++) {
+    const v = Math.floor((P[i * 3] - mn[0]) / VS) + dim[0] * (Math.floor((P[i * 3 + 1] - mn[1]) / VS) + dim[1] * Math.floor((P[i * 3 + 2] - mn[2]) / VS));
+    vox[i] = v;
+    if (!leaf[i]) vc[v]++;
+  }
+  const filled = vc.filter(c => c > 0);
+  const total = c => filled.reduce((s, x) => s + Math.min(x, c), 0);
+  let lo = 1, hi = Math.max(...filled);
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (total(mid) >= 1.8 * need) hi = mid; else lo = mid + 1; }
+  const kept = new Int32Array(vc.length), pool = [];
+  for (let i = 0; i < n; i++) if (!leaf[i] && kept[vox[i]] < lo) { kept[vox[i]]++; pool.push(i); }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  for (let k = 0; k < need; k++) { const i = pool[k % pool.length]; rows.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], Nm[i * 3], Nm[i * 3 + 1], Nm[i * 3 + 2], 1); }
+
+  const R = 0.03, half = n >> 1;
+  const gd = mx.map((v, a) => Math.floor((v - mn[a]) / R) + 1);
+  const cellOf = (x, y, z) => [Math.floor((x - mn[0]) / R), Math.floor((y - mn[1]) / R), Math.floor((z - mn[2]) / R)];
+  const start = new Int32Array(gd[0] * gd[1] * gd[2] + 1), idx = new Int32Array(half), cellIdx = new Int32Array(half);
+  for (let i = 0; i < half; i++) {
+    const [a, b, c] = cellOf(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+    cellIdx[i] = a + gd[0] * (b + gd[1] * c);
+    start[cellIdx[i] + 1]++;
+  }
+  for (let i = 1; i < start.length; i++) start[i] += start[i - 1];
+  const fill = start.slice(0, -1);
+  for (let i = 0; i < half; i++) idx[fill[cellIdx[i]]++] = i;
+
+  const pos = new Float32Array(TOTAL * 3), nrm = new Float32Array(TOTAL * 3), part = new Float32Array(TOTAL);
+  const aRand = new Float32Array(TOTAL), shade = new Float32Array(TOTAL * 2);
+  const ridge = new Float32Array(TOTAL), cnt = new Float32Array(TOTAL);
+  let gx0 = Infinity, gx1 = -Infinity;
+  for (let d = 0; d < TOTAL; d++) {
+    const x = rows[d * 7], y = rows[d * 7 + 1], z = rows[d * 7 + 2];
+    const nx = rows[d * 7 + 3], ny = rows[d * 7 + 4], nz = rows[d * 7 + 5];
+    const [ca, cb, cc] = cellOf(x, y, z);
+    let sx = 0, sy = 0, sz = 0, k = 0;
+    for (let c = cc - 1; c <= cc + 1; c++) for (let b = cb - 1; b <= cb + 1; b++) for (let a = ca - 1; a <= ca + 1; a++) {
+      if (a < 0 || b < 0 || c < 0 || a >= gd[0] || b >= gd[1] || c >= gd[2]) continue;
+      const cell = a + gd[0] * (b + gd[1] * c);
+      for (let s = start[cell]; s < start[cell + 1]; s++) {
+        const q = idx[s];
+        const dx = P[q * 3] - x, dy = P[q * 3 + 1] - y, dz = P[q * 3 + 2] - z;
+        if (dx * dx + dy * dy + dz * dz > R * R) continue;
+        sx += dx; sy += dy; sz += dz; k++;
+      }
+    }
+    ridge[d] = k ? -((sx * nx + sy * ny + sz * nz) / k) / R : 0;
+    cnt[d] = k;
+    pos[d * 3] = x * 2.8; pos[d * 3 + 1] = y * 2.8 - 0.68; pos[d * 3 + 2] = z * 2.8;
+    nrm[d * 3] = nx; nrm[d * 3 + 1] = ny; nrm[d * 3 + 2] = nz;
+    part[d] = rows[d * 7 + 6];
+    aRand[d] = rnd();
+    if (part[d] > 1) { gx0 = Math.min(gx0, x * 2.8); gx1 = Math.max(gx1, x * 2.8); }
+  }
+  const sortedAbs = Float32Array.from(ridge, Math.abs).sort();
+  const p90 = sortedAbs[Math.floor(TOTAL * 0.9)] || 1;
+  const median = Float32Array.from(cnt).sort()[TOTAL >> 1] || 1;
+  for (let d = 0; d < TOTAL; d++) {
+    shade[d * 2] = Math.max(-1, Math.min(1, ridge[d] / p90));
+    shade[d * 2 + 1] = Math.max(0, Math.min(1, 1 - cnt[d] / (0.55 * median)));
+  }
+  return { pos, nrm, part, aRand, shade, gx0, gx1 };
+}
+
+const BUST_VS = `
+uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius;
+uniform vec2 uHead;
+uniform vec3 uLight, uRingCenter;
+attribute float aRand, aPart;
+attribute vec2 aShade;
+varying float vB, vA, vShine, vGlint, vLens;
+mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
+mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1., 0., 0., 0., c, s, 0., -s, c); }
+void main() {
+  float head = smoothstep(-1.3, -0.6, position.y);
+  mat3 R = rotY(uHead.x * (0.25 + 0.75 * head)) * rotX(uHead.y * head);
+  vec3 pivot = vec3(0., -1., 0.);
+  vec3 home = R * (position - pivot) + pivot;
+  vec3 n = normalize(R * normal);
+  vec3 p = home + n * sin(uTime * 1.4 + aRand * 60.) * 0.006;
+  float r2 = fract(sin(aRand * 91.7) * 43758.5453);
+  float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0., 1.);
+  float e = t < 0.5 ? 4. * t * t * t : 1. - pow(-2. * t + 2., 3.) / 2.;
+  float ang = aRand * 6.28318531;
+  vec3 start = uRingCenter + vec3(sin(ang), cos(ang), 0.) * uRingRadius * (1. + (r2 - 0.5) * 0.06);
+  p = mix(start, p, e) + vec3(sin(aRand * 40. + uTime * 0.3), cos(aRand * 31.), 0.9 + r2 * 1.4) * sin(e * 3.14159265) * 0.45;
+  vec3 toL = uLight - p;
+  float lit = max(dot(n, normalize(toL)), 0.) / (1. + dot(toL, toL) * 0.32);
+  float key = max(dot(n, normalize(vec3(-0.5, 0.6, 0.7))), 0.);
+  float facing = normalize(normalMatrix * n).z;
+  float rim = pow(1. - abs(facing), 3.);
+  float b = 0.3 + key * 0.22 + lit * 1.5 + rim * 0.14;
+  b *= mix(0.55, 1., smoothstep(-0.3, 0.25, facing));
+  float ridge = aShade.x;
+  b *= ridge > 0. ? 1. + ridge * 0.7 : 1. + ridge * 0.5;
+  b += aShade.y * (0.26 + key * 0.3);
+  float leaf = step(1.5, aPart) * step(aPart, 2.5);
+  float visor = step(2.5, aPart);
+  float lens = step(3.5, aPart);
+  b *= mix(1., 0.9, leaf) * mix(1., 0.78, visor) * mix(1., 0.7, lens);
+  b *= 0.7 + r2 * 0.5;
+  float glint = (leaf + visor) * (1. - smoothstep(0., 0.09, abs(home.x - uGlint)));
+  b += glint * 1.2;
+  float band = home.y - home.x * 0.5 - uShine;
+  float shine = exp(-band * band * 4.);
+  b += shine * 1.3;
+  vB = b; vA = mix(0.75, 1., e); vShine = shine; vGlint = glint; vLens = lens;
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1. + shine * 0.6) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const BUST_FS = `
+uniform vec3 uInk, uBlue, uCream;
+varying float vB, vA, vShine, vGlint, vLens;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float rr = dot(c, c);
+  if (rr > 0.25) discard;
+  float a = exp(-16. * rr) * vA;
+  vec3 ink = mix(uInk, uCream, vShine * 0.6);
+  ink = mix(ink, uBlue, 0.6 * vLens);
+  ink = mix(ink, uBlue, vGlint * 0.7);
+  gl_FragColor = vec4(ink * vB * a, 1.);
+}`;
+const LIGHT_VS = `
+uniform float uOn, uSize;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.);
+  gl_PointSize = uSize * uOn / -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+const LIGHT_FS = `
+void main() {
+  float r = length(gl_PointCoord - 0.5) * 2.;
+  if (r > 1.) discard;
+  float v = (1. - smoothstep(0.08, 0.14, r)) + exp(-4. * r) * 0.45 + exp(-12. * r) * 0.7;
+  gl_FragColor = vec4(vec3(v), 1.);
+}`;
+const DUST_VS = `
+uniform float uTime, uOn, uSize;
+attribute float aRand;
+varying float vB;
+void main() {
+  vec3 p = position;
+  p.y = mod(p.y + 6. + uTime * (0.03 + aRand * 0.05), 12.) - 6.;
+  p.x += sin(uTime * 0.2 + aRand * 40.) * 0.15;
+  vec4 mv = modelViewMatrix * vec4(p, 1.);
+  gl_PointSize = uSize * (0.5 + aRand) / -mv.z;
+  gl_Position = projectionMatrix * mv;
+  vB = (0.1 + aRand * 0.18) * uOn;
+}`;
+const DUST_FS = `
+uniform vec3 uInk;
+varying float vB;
+void main() {
+  vec2 c = gl_PointCoord - 0.5;
+  float rr = dot(c, c);
+  if (rr > 0.25) discard;
+  gl_FragColor = vec4(uInk * vB * exp(-16. * rr), 1.);
+}`;
+
+const dpr = Math.min(devicePixelRatio || 1, 2);
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.setPixelRatio(dpr);
+renderer.setClearColor('#0f110d');
+page.querySelector('.stage').append(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const TARGET = new THREE.Vector3(0, -0.15, 0);
+const TAN = Math.tan((15 * Math.PI) / 180);
+
+const pointsMaterial = (vertexShader, fragmentShader, uniforms) => new THREE.ShaderMaterial({
+  vertexShader, fragmentShader, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const BU = {
+  uTime: { value: 0 }, uAssemble: { value: 0 }, uSize: { value: 26 * dpr }, uGlint: { value: -9 }, uShine: { value: 99 },
+  uHead: { value: new THREE.Vector2() }, uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
+  uRingCenter: { value: TARGET.clone() }, uRingRadius: { value: 1 },
+  uInk: { value: new THREE.Color('#c9d4b8') }, uBlue: { value: new THREE.Color('#7fa8a3') }, uCream: { value: new THREE.Color('#f0e5c8') },
+};
+const LU = { uOn: { value: 0 }, uSize: { value: 240 * dpr } };
+const DU = { uTime: { value: 0 }, uOn: { value: 0 }, uSize: { value: 22 * dpr }, uInk: BU.uInk };
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const dist = Math.max(2.35 / TAN, 1.7 / (TAN * camera.aspect));
+  camera.position.set(0, -0.15, dist);
+  camera.lookAt(TARGET);
+  camera.updateProjectionMatrix();
+  BU.uRingRadius.value = 92 * ((2 * dist * TAN) / h);
+}
+addEventListener('resize', resize);
+resize();
+
+function addPoints(attrs, material) {
+  const g = new THREE.BufferGeometry();
+  for (const [name, arr, size] of attrs) g.setAttribute(name, new THREE.BufferAttribute(arr, size));
+  const pts = new THREE.Points(g, material);
+  pts.frustumCulled = false;
+  scene.add(pts);
+  return pts;
+}
+
+const pointer = { active: false, touch: false, last: 0, ndc: new THREE.Vector2() };
+function onPointer(e) {
+  pointer.active = true;
+  pointer.touch = e.pointerType === 'touch';
+  pointer.last = performance.now();
+  pointer.ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+}
+page.addEventListener('pointermove', onPointer);
+page.addEventListener('pointerdown', onPointer);
+page.addEventListener('pointerleave', () => { pointer.active = false; });
+
+function run({ pos, nrm, part, aRand, shade, gx0, gx1 }) {
+  addPoints([['position', pos, 3], ['normal', nrm, 3], ['aRand', aRand, 1], ['aShade', shade, 2], ['aPart', part, 1]], pointsMaterial(BUST_VS, BUST_FS, BU));
+  const light = addPoints([['position', new Float32Array(3), 3]], pointsMaterial(LIGHT_VS, LIGHT_FS, LU));
+  const dp = new Float32Array(900 * 3), dr = new Float32Array(900);
+  for (let i = 0; i < 900; i++) {
+    dp[i * 3] = rnd() * 18 - 9; dp[i * 3 + 1] = rnd() * 12 - 6; dp[i * 3 + 2] = rnd() * 8 - 6;
+    dr[i] = rnd();
+  }
+  addPoints([['position', dp, 3], ['aRand', dr, 1]], pointsMaterial(DUST_VS, DUST_FS, DU));
+
+  const lightPos = BU.uLight.value;
+  const head = new THREE.Vector2();
+  const target = new THREE.Vector3(), ray = new THREE.Vector3();
+  const ease = (dt, rate) => 1 - Math.exp(-dt * rate);
+  if (RM) { LU.uOn.value = 1; DU.uOn.value = 1; }
+  let t0 = null, last = 0, ready = false;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (t0 === null) { t0 = now; last = now; }
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const time = (now - t0) / 1000;
+    const assemble = RM ? 1 : Math.min(1, time / 2.6);
+    BU.uAssemble.value = assemble;
+    BU.uTime.value = DU.uTime.value = RM ? 0 : time;
+    if (!ready && (RM || assemble > 0.55)) { ready = true; page.dataset.phase = 'ready'; }
+    if (!RM) {
+      LU.uOn.value += (Math.min(1, 1.6 * assemble) - LU.uOn.value) * ease(dt, 4);
+      DU.uOn.value += (1 - DU.uOn.value) * ease(dt, 0.8);
+      const s = (time - 2.34) / 2.2;
+      BU.uShine.value = s >= 0 && s <= 1 ? 2.8 - (1 - (1 - s) ** 2) * 7.4 : 99;
+      const g = (time - 4.6) % 4.2;
+      BU.uGlint.value = time >= 4.6 && g < 0.9 ? gx0 - 0.15 + (g / 0.9) * (gx1 - gx0 + 0.3) : -9;
+    }
+    const active = pointer.active && (!pointer.touch || now - pointer.last < 1500);
+    if (active) {
+      ray.set(pointer.ndc.x, pointer.ndc.y, 0.5).unproject(camera).sub(camera.position).normalize();
+      target.copy(camera.position).addScaledVector(ray, (2.6 - camera.position.z) / ray.z);
+      if (RM) lightPos.copy(target);
+      else {
+        lightPos.lerp(target, ease(dt, 5));
+        head.x += (0.5 * pointer.ndc.x - head.x) * ease(dt, 3);
+        head.y += (0.18 * pointer.ndc.y - head.y) * ease(dt, 3);
+      }
+    } else if (!RM) {
+      target.set(1.9 * Math.sin(0.45 * time), 0.5 + 0.8 * Math.cos(0.33 * time), 2.6);
+      lightPos.lerp(target, ease(dt, 5));
+      head.x += (0.35 * Math.sin(0.45 * time) - head.x) * ease(dt, 1.5);
+      head.y += (0.12 * Math.cos(0.33 * time) - head.y) * ease(dt, 1.5);
+    }
+    light.position.copy(lightPos);
+    BU.uHead.value.set(head.x, -head.y);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+  window.__dots = pos.length / 3;
+}
+
+try {
+  const buf = await download();
+  const gltf = await new GLTFLoader().parseAsync(buf, '');
+  const dots = buildDots(gltf);
+  setProgress(1);
+  if (!RM) await new Promise(r => setTimeout(r, 380));
+  run(dots);
+} catch (err) {
+  console.warn(err);
+  count.dataset.t = 'Could not load';
+  label.dataset.t = 'Refresh to try again';
+  applyLang();
+}
+</script>
+</body>
+</html>

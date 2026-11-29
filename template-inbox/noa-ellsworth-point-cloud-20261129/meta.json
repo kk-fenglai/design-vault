@@ -1,0 +1,12 @@
+{
+  "title": "Noa Ellsworth · 66,000-Dot Point Cloud Portrait",
+  "titleZh": "Noa Ellsworth · 六万六千光点的点云肖像",
+  "scope": "site",
+  "category": "作品集",
+  "tags": ["Point cloud", "three.js", "WebGL shaders", "Cursor light", "Real download loader", "Film grain", "Dark moss palette", "Bilingual EN/ZH"],
+  "tagsZh": ["点云", "three.js", "WebGL 着色器", "光标光源", "真实下载进度", "胶片颗粒", "墨苔暗色", "中英双语"],
+  "description": "Full-screen portfolio hero for a fictional botanist. Her head-and-shoulders bust is drawn from exactly 66,000 soft glowing dots, sampled in the browser from a GLB model: a loose bun with a sprig of leaves, wavy strands, an open linen collar and a wraparound sage visor, with no facial features. A ring loader counts the real download, then every dot leaves the ring and arcs into place. One diagonal shine sweeps down the bust, a sage glint crosses the visor and leaves every 4.2 seconds, and the cursor becomes a small light that brightens what it nears while her head turns to follow it. Dust drifts upward under fine film grain. One HTML file with three.js from a CDN, no build step.",
+  "descriptionZh": "虚构植物学家的全屏作品集首屏。她的头肩像由正好 66,000 个柔光点组成，在浏览器里从 GLB 模型采样而来：松散的发髻上插着一小枝叶子，几缕卷发垂在脸侧，敞开的亚麻衬衫领，眼前是一副环绕式鼠尾草色面罩，脸上没有五官。开场的环形加载器按模型真实下载进度计数，到 100 时所有光点离开圆环，弧线飞回各自位置。随后一道斜光从头顶扫到肩膀，鼠尾草色的闪光每 4.2 秒掠过面罩和叶子；鼠标变成一个小光源，照亮靠近的部分，她的头也跟着转过来看。尘埃缓缓上升，画面盖着细腻的胶片颗粒。单个 HTML 文件，three.js 从 CDN 加载，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
