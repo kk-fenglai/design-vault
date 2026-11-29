@@ -1,6 +1,8 @@
 # 设计提示词规范(Design Prompt Spec)
 
-一份「设计提示词」的目标是:**任何 AI 建站工具(Claude、Bolt、v0、AI Studio)拿到它,都能一次性还原出同一个页面**。它不是描述"想要什么感觉",而是一张精确到类名的施工图纸。
+一份「设计提示词」的目标是:**任何 AI 建站工具(Claude、Cursor、v0、AI Studio)拿到它,不看截图,都能一次复刻出和原作看不出区别的页面**。它不描述"想要什么感觉",而是一份写满数值的施工规格:每个看得见的元素都有位置、尺寸、颜色、文案,每个动效都有触发条件、时长、缓动和顺序,最后附一份验收清单。
+
+写法参照 motionsites 的复刻提示词(Markdown 标题分节、尺度基准、数值化材质与动效、实现手法点名、验收清单)。2026-11-29 起所有新模板都按本规范写。旧模板里的编号段落格式(`Create a React frontend…` + `1. Global CSS & Fonts`…)不再新写,已有的不必改。
 
 本规范用于:
 - 为 Design Vault 里收藏的作品撰写「提示词」字段
@@ -13,149 +15,174 @@
 
 | # | 原则 | 说明 |
 |---|---|---|
-| 1 | **确定性优先** | 能写死的一律写死:颜色写 hex/rgba,间距写 Tailwind 类,动画写具体参数。不写「柔和的」「现代感」这类形容词 |
-| 2 | **代码胜过描述** | 视觉效果的核心(特殊边框、渐变、字体、关键帧)直接贴 CSS 原文,不要用文字描述 |
-| 3 | **素材给地址** | 视频、图片、字体给可直接访问的 URL;没有素材就明确写占位方式(如「同色系渐变色块」) |
-| 4 | **文案逐字给出** | 标题、按钮、导航、链接、版权行全部写出原文,AI 不需要编造任何内容 |
-| 5 | **一段只管一块** | 按区块编号拆分,每段只描述一个结构单元,避免描述交织 |
-| 6 | **用 "exact" 锁定** | 对必须原样执行的内容明确写 `exact` / `exactly`,抑制 AI 的「优化」冲动 |
-| 7 | **可独立运行** | 不依赖上下文、不引用「上面那个」「类似之前的」,一份提示词自成一体 |
+| 1 | **数值代替形容词** | 颜色写 hex/rgba,尺寸写 px / % / vw(或 Tailwind 任意值类),动效写时长、延迟、缓动、物理参数。不写「柔和的」「现代感」。一组参数写完,可以接一句 "The result: …" 说明看起来是什么样,方便 AI 自查,但这句话不能代替参数 |
+| 2 | **代码胜过描述** | 特殊效果(边框、渐变、滤镜、关键帧、shader 片段)直接贴可粘贴的 CSS / GLSL / 公式 |
+| 3 | **素材给地址** | 视频、图片、字体给可直接访问的 URL,写 "must be exactly this URL";没有素材就写清占位方式(如「从 #0f172a 到 #4c1d95 的渐变」)或写明 "no images: everything is drawn in code" |
+| 4 | **文案逐字给出** | 标题、按钮、导航、链接、版权行、按钮里的箭头全部写出原文,AI 不需要编任何内容 |
+| 5 | **一节只管一件事** | 按 Markdown 二级标题分节,每节只写一个区块或一个系统(舞台、材质、交互……),不交织 |
+| 6 | **先定尺度基准** | 写明参考视口和缩放方式(`S = containerWidth / 1440`、`k = W / 1918`、`clamp()`),后文尺寸一律写成参考值 × 基准,换屏幕不走样 |
+| 7 | **点名关键实现手法** | 有多种做法、做法不同效果就不同的地方,写死用哪种(`ExtrudeGeometry`、`onBeforeCompile`、`backdrop-filter`、`mask-image`、`position: sticky` 还是 JS 钉屏)。这是 AI 最容易自己挑、也最容易跑偏的地方 |
+| 8 | **验收写进提示词** | 末尾给出固定视口下肉眼可查的结果清单,等于这份提示词的测试用例 |
+| 9 | **可独立运行** | 不引用「上面那个」「类似之前的」「像 Apple 官网」,一份提示词自成一体 |
+
+**相似度从哪来。** 相似度不靠形容词,靠"没有一个值留给 AI 猜"。数值要来自采集(DOM 提取、截图测量、动效探针),不能凭感觉估。AI 猜的地方就是和原作不一样的地方,所以写完逐个元素问一遍:它的位置、尺寸、颜色、字体、文案、动效,哪一项还没写?
 
 ---
 
-## 二、动笔前先拆解:5 个区块 × 6 层
+## 二、动笔前先拆解:区块 × 层
 
-**纵向:页面由哪些区块组成**——决定提示词怎么**分段**。
+**纵向:页面由哪些区块组成**,决定提示词怎么**分节**。
 
 | # | 区块 | 作用 |
 |---|---|---|
 | 1 | 导航栏 Nav | 告诉用户「这是谁、能去哪」 |
 | 2 | 首屏 Hero | 3 秒内说清价值 |
-| 3 | 内容区 Content | 证明首屏的话(功能、作品、数据、流程),常拆成 2~4 小节 |
+| 3 | 内容区 Content | 证明首屏的话(功能、作品、数据、流程),常拆成 2~4 节 |
 | 4 | 信任与转化 Proof/CTA | 评价、logo 墙、价格表、FAQ、再一次的按钮(可选) |
 | 5 | 页脚 Footer | 兜底导航、法律信息 |
 
-**横向:每个区块由哪几层叠成**——决定每段要**写全哪些东西**。
+**横向:每个区块由哪几层叠成**,决定每节要**写全哪些东西**。
 
 | 层 | 提示词里要写的 |
 |---|---|
-| 结构 | 元素类型、嵌套关系、区块顺序 |
-| 布局 | 网格列数、间距、最大宽度、断点 |
-| 样式 | 颜色、字体、圆角、阴影、特效 CSS |
-| 内容 | 逐字文案、图标名、素材 URL |
-| 动效 | 入场、悬停、滚动触发的具体参数 |
-| 数据/逻辑 | 表单、筛选、状态(展示型页面通常没有) |
+| 结构 | 元素类型、嵌套和叠放关系、区块顺序 |
+| 布局 | 位置(px / 占容器的百分比)、网格列数、间距、最大宽度、断点 |
+| 样式 | 颜色、字体(字号、字重、字距、行高)、圆角、描边、阴影、特效 CSS / 材质参数 |
+| 内容 | 逐字文案、图标名和尺寸、素材 URL |
+| 动效 | 入场、悬停、滚动、指针、点击的触发条件和参数 |
+| 数据/逻辑 | 表单、筛选、状态切换(展示型页面通常没有) |
 
-在 Design Vault 中:**功能区模板 = 单个区块**写满前 5 层;**行业整站模板 = 整页**,按区块逐段写。效果差的提示词通常只写了结构和内容两层,样式和动效全靠 AI 猜。
+在 Design Vault 中:**功能区模板 = 单个区块**写满前 5 层;**行业整站模板 = 整页**,按区块逐节写。效果差的提示词通常只写了结构和内容两层,样式和动效全靠 AI 猜。
 
 ---
 
 ## 三、标准结构
 
-提示词按以下顺序组织,**编号段落用英文书写**(各建站工具对英文提示词的遵循度最高),本规范说明用中文。
+全文**用英文**写(各建站工具对英文提示词的遵循度最高),本规范说明用中文。按以下顺序组织,没有的节省略,但 **Scene and scale、各区块、Design constraints、Acceptance check 必须有**:
 
-```
-0. 开场:一句话目标 + 技术栈
-1. Global CSS & Fonts      全局样式、字体、CSS 变量
-2. Custom CSS Effects      特殊视觉效果的原始 CSS
-3. Main App Structure      根容器、背景层(视频/图片/渐变)
-4. Content Wrapper         内容容器、层级、整体布局走向
-5..N. Sections             每个区块一段(导航、Hero、内容区、页脚……)
-N+1. Animations            (可选)统一的动效规则,若各区块已写明则省略
-N+2. Responsive Notes      (可选)断点行为,若已写进类名则省略
-```
+```markdown
+# Prompt: {Brand} "{标题文案}" {页面类型}
 
-### 0. 开场
+{开场段}
 
-一句话说明「做什么 + 用什么」,必须列出全部依赖库。
-
-```
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for
-animations, and `lucide-react` for icons. I want to build a page with
-[一句话概括页面:主视觉 + 最显眼的特征].
-
-Please follow these exact specifications:
+## Scene and scale
+## Global styles
+## {区块 1}            ← 每个区块一节,如 Navigation、Hero、Feature grid、Footer
+## {区块 N}
+## Interaction         ← 跨区块的交互系统(指针、拖拽、点击切换视图)
+## Load               ← 入场时间线
+## Responsive
+## Reduced motion / fallback
+## Design constraints
+## Acceptance check ({W}×{H})
 ```
 
-- 技术栈固定写法:`React` + `Tailwind CSS v4`,动效用 `motion/react`,图标用 `lucide-react`;用到其他库(如 three.js、hls.js)必须在这里点名
-- 页面概括 ≤ 25 词,只写结构性特征(如 "an immersive video background and a liquid glass footer")
+### 开场段
 
-### 1. Global CSS & Fonts
+一段话,依次写:
 
-- 指明文件名(`index.css`)
-- `@font-face` 原文贴出,并说明设为哪个 Tailwind 变量(`--font-sans`)
-- 主题色若超过 3 个,用 CSS 变量列出:`--background: #121212;`
+1. **做什么**:`Build a one-screen / full-page **{页面类型} for a fictional {行业}, {Brand}**.` 品牌、人物一律虚构
+2. **第一眼看到什么**:1~3 句,主视觉 + 最显眼的特征 + 最主要的 2~3 个交互
+3. **技术栈,带版本号**:
+   - 常规页面:`Use React with Tailwind CSS v4, motion/react for animation and lucide-react for icons.`
+   - WebGL / Canvas / 单文件演示:`Use plain HTML, CSS and JS with three.js 0.169.0 from jsDelivr (import map). No build step.`
+   - 其他库(lenis、hls.js、gsap)在这里点名,写版本
+4. **素材政策**:`No images: all content is drawn in code.` 或 "Images are listed with exact URLs below."
+5. **字体**:字族、来源(Google Fonts 链接 / 自托管 woff2)、字重范围
+6. 有双语时写 `with an EN / 中文 switch (English by default).`
 
-### 2. Custom CSS Effects
+### Scene and scale
 
-每个特效一个小节,格式:
+- 背景色(hex)、背景层(视频 / 渐变 / 画布)
+- 参考视口(如 1440×900),内容容器的宽度和边距(px 或百分比)
+- 缩放基准:`Layout scale: S = blockWidth / 1440; every size below written as n·S.` 或说明用 `clamp()`
+- WebGL:相机 fov 和位置、`1 world unit = 1 CSS px at z = 0` 之类的换算、色调映射、DPR 上限、环境光和主光
 
-```
-2. The "[效果名]" CSS:
-Add this exact custom CSS for [用途]:
-.class-name { ... }
-.class-name::before { ... }
-```
+### Global styles
 
-- 必须是可直接粘贴的完整 CSS,含伪元素、`@keyframes`、`@property`
-- 类名语义化(`liquid-glass`、`glow-text`),后文区块直接引用这个类名
+- 颜色 tokens(3 个以上就列成 CSS 变量)
+- 字体:`@font-face` 原文或 Google Fonts 链接,设为哪个变量(React 栈写 `--font-sans`)
+- 每个特殊效果一小节,贴可直接粘贴的完整 CSS(含伪元素、`@keyframes`、`@property`),类名语义化(`liquid-glass`、`glow-text`),后文直接引用
 
-### 3. Main App Structure
+### 每个区块一节
 
-- 根元素标签 + **完整类名串**(用反引号包裹)
-- 背景层:元素类型、定位类名、播放属性(`autoPlay` `loop` `muted` `playsInline`)、素材 URL
-- 素材 URL 单独一句并写 "must be exactly this URL"
+每节按这四项写,没有的写 none:
 
-### 4. Content Wrapper
-
-- 层级(`z-10`)、最大宽度(`max-w-7xl`)、主轴方向
-- 说明区块之间的推挤关系(如「页脚被推到底部」)
-
-### 5..N. 各区块
-
-每个区块按这个模板写:
-
-```
-N. The [区块名] (`元素或组件`):
-- 容器:`完整类名`
-- 动画:`initial={{...}} animate={{...}} transition={{...}}`(没有就不写)
-- 布局:网格/弹性 + 列数 + 间距类名
-- 内容:
-  - 子元素 A:内容原文 + (`类名`)
-  - 子元素 B:……
+```markdown
+## Hero
+- **Layout:** 位置和尺寸(px / 百分比 / n·S)、网格或弹性布局、列数、间距、对齐;React 栈同时给完整类名串
+- **Style:** 背景、描边、圆角、阴影、特效类名
+- **Content:**
+  - Eyebrow "REAL-TIME STUDIO": 11px, tracking .2em, 38 % white, at 13.5 % of the height.
+  - Headline "Built / in light.": Inter 500, 96px (min(7.8vw, 20vh)), tracking −.045em, leading .97, #e4e4e7.
+  - Button "Start free": 120×40, radius 6, #fafafa on #09090b; hover: background #36d67e, 200ms ease-out.
+- **Motion:** 入场、滚动、悬停各写有或没有,有就给参数
 ```
 
 规则:
-- **类名写全**,包括响应式前缀(`md:`、`lg:`)和状态前缀(`hover:`)
-- **列表类内容用「标题: 项1, 项2, 项3」** 一行写完,并在后面统一给出标题和项的类名
-- **图标写 lucide 组件名 + 尺寸**:`Music2, Facebook, Twitter (sizes 16)`
-- **SVG logo 贴完整 `<svg>` 代码**,不要写「一个四瓣形 logo」
-- **交互写清触发条件**:「卡片 hover 时上移 4px」→ `hover:-translate-y-1 transition-transform duration-300`
+- **每个文字元素都写**:原文、字族字重、字号、字距、行高、颜色(含透明度)、位置
+- **列表类内容一行写完**:`Links "Studio · Materials · Pricing" (14px, 60 % white, brighten to 100 % on hover)`
+- **图标**写库名 + 组件名 + 尺寸:`lucide ArrowRight 16`
+- **logo** 贴完整 `<svg>` 代码,或写清几何构成(`a 14px square, radius 3, #fafafa`)
+- **几何图形 / 复杂形状**写坐标(归一化或 px)和连接方式,不写「不规则的碎片」
 
-### 动效参数写法
+### Interaction
 
-| 场景 | 写法 |
-|---|---|
-| 入场 | `initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}` |
-| 滚动出现 | `whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }}` |
-| 依次出现 | 父级 `staggerChildren: 0.08`,子级用相同 variants |
-| CSS 循环 | 贴 `@keyframes` 原文 + `animation` 简写 |
+每个交互按「触发 → 变化 → 参数 → 顺序」写:
+
+- 触发条件:hover 哪个元素、指针移动、滚动到哪里、点击哪个按钮
+- 变化:哪个属性从多少到多少
+- 参数:时长、延迟、缓动(`cubic-bezier(.2,.8,.2,1)` 或命名缓动)、弹簧 `k 170, c 19`、重力、速度范围、平滑系数(`0.3 s exponential`、`lerp 0.1 per frame`)
+- 顺序:谁先动、错开多少(`nav first, then 30 ms stagger`)
+- 公式能写就写公式:`rotateY = x·7° − 1.2°`、`glow = .16 · exp(−1.6·(d/300)²)`
+
+### Load
+
+入场时间线写到毫秒:每个元素从什么状态、在第几毫秒开始、持续多久、什么缓动。React 栈直接写 motion 参数:`initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}`。
+
+### Responsive
+
+参考手机视口(390×844)下:哪些元素换位置、字号变成多少、网格变几列、导航怎么折叠、竖屏时图形怎么转置。
+
+### Reduced motion / fallback
+
+`prefers-reduced-motion` 时去掉什么;WebGL 不可用时退回什么静态版本。
+
+### Design constraints
+
+至少三条禁令,来自原作刻意不做的事(克制项),不写「保持一致」这种空话:
+
+```markdown
+- Use only these colors: #050507, #17171b, #fafafa, #36d67e. No other accent.
+- No box-shadows; depth comes only from the 1px rims.
+- Only font weights 400 and 500.
+- Do not add sections, badges, icons or copy that are not listed above.
+```
+
+### Acceptance check
+
+给定视口(至少桌面 1440×900;有手机版就再写 390×844),列 4~8 条肉眼可查的结果:
+
+- 第一条写首屏整体:主视觉在哪、占多大、最大的标题在哪一行
+- 中间写最容易做错的几处:最难的效果、最关键的交互、时间线
+- 最后一条固定:`Content: no real brands, logos or domains.`
 
 ---
 
 ## 四、写作规则
 
 **要写的:**
-- 所有颜色:`#1a40ff`、`rgba(255,255,255,0.45)`、`text-white/70`
-- 所有尺寸:`h-14`、`text-[10px]`、`rounded-3xl`、`p-6 md:p-10`
+- 所有颜色:`#1a40ff`、`rgba(255,255,255,.45)`、`55 % white`
+- 所有尺寸:`96px`、`7.8 % of panel width`、`n·S`、`text-[10px]`、`rounded-3xl`
 - 所有文案:包括版权行、占位提示、按钮箭头符号
-- 层级关系:`z-[0]` 背景、`z-10` 内容、`z-40` 浮层
+- 层级关系:背景 / 内容 / 浮层分别在哪一层(`z-0` / `z-10` / `z-40`)
+- 关键实现手法:用哪个 API / 哪种 CSS 特性
 
 **不要写的:**
-- 形容词:「高级感」「干净」「有呼吸感」
+- 形容词:clean、modern、sleek、elegant、premium、minimal、高级感、干净、简约
 - 相对引用:「和上面一样的样式」「类似 Apple 官网」
-- 选择题:「可以用 A 或 B」—— 只给一个答案
-- 实现建议:「建议拆成组件」—— 结构由区块编号决定,不需要额外指导
+- 选择题:「可以用 A 或 B」,只给一个答案
+- 文件结构建议:「建议拆成组件」(除了点名 `App.tsx`、`index.css` 或单个 `index.html`)
 
 **占位的写法:**
 - 允许占位的地方显式声明:`an upper CTA (you can use a placeholder for the CTA)`
@@ -165,14 +192,18 @@ N. The [区块名] (`元素或组件`):
 
 ## 五、交付前检查清单
 
-- [ ] 开场列出了全部依赖库
-- [ ] 字体有 `@font-face` 原文或 Google Fonts 链接,并指定了 Tailwind 变量
-- [ ] 每个特殊视觉效果都有可直接粘贴的 CSS
+- [ ] 开场写清了做什么、第一眼看到什么、技术栈和版本号、素材政策、字体
+- [ ] Scene and scale 写了参考视口、容器边距和缩放基准
+- [ ] 字体有 `@font-face` 原文或 Google Fonts 链接,并指定了变量
+- [ ] 每个特殊视觉效果都有可直接粘贴的 CSS / 公式 / 材质参数
 - [ ] 每个外部素材都有完整 URL,或明确的占位说明
-- [ ] 每个区块都有容器类名、布局类名、内容原文
-- [ ] 所有动画都有具体参数(时长、延迟、缓动)
-- [ ] 所有图标都写了 lucide 组件名和尺寸
-- [ ] logo 是完整 SVG 代码
+- [ ] 每个文字元素都有原文、字族字重、字号、字距、行高、颜色、位置
+- [ ] 每个动效都有触发条件、时长、延迟、缓动,多个元素时写了顺序和错开
+- [ ] 所有图标都写了组件名和尺寸;logo 是完整 SVG 或几何构成
+- [ ] 有多种做法的地方都点名了实现手法
+- [ ] 写了 Responsive 和 Reduced motion / fallback
+- [ ] Design constraints 至少三条禁令
+- [ ] Acceptance check 给了视口,4~8 条,最后一条是没有真实品牌
 - [ ] 全文没有形容词式描述、没有相对引用、没有二选一
 - [ ] 不看任何截图,仅凭文字就能还原页面
 
@@ -180,51 +211,73 @@ N. The [区块名] (`元素或组件`):
 
 ## 六、示例骨架
 
-以 Lumina 液态玻璃页脚为例(完整版见 Design Vault 中的对应作品),展示各段落的写法密度:
+一个虚构品牌的常规 React Hero,展示各节的写法密度(WebGL 页面同结构,Scene and scale 多写相机和材质):
 
+````markdown
+# Prompt: Lumen "Ship in daylight" hero
+
+Build a one-screen **product hero for a fictional deploy tool, Lumen**. A near-black
+page with a 120px two-line headline on the left and a floating glass terminal card
+on the right that types out a deploy log; the card tilts toward the cursor. Use React
+with Tailwind CSS v4, motion/react for animation and lucide-react for icons. No
+images: everything is drawn in code. Font: Inter from Google Fonts, weights 400–600.
+With an EN / 中文 switch (English by default).
+
+## Scene and scale
+- Background #08090b with one radial glow: `radial-gradient(60% 50% at 70% 40%, rgba(80,120,255,.18), transparent)`.
+- Reference viewport 1440×900. Content container 1200px wide (max-w-[1200px]), 120px from the top.
+- Sizes below are at 1440px and scale with `clamp()` as noted.
+
+## Global styles
+```css
+@import "tailwindcss";
+@theme inline { --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+.glass-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(18px) saturate(140%); border-radius: 16px; }
 ```
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for
-animations, and `lucide-react` for icons. I want to build a page with an
-immersive video background and a highly stylized "liquid glass" footer.
 
-Please follow these exact specifications:
+## Navigation
+- **Layout:** 64px tall, `flex items-center justify-between`, full container width.
+- **Content:**
+  - Logo: a 14px square, radius 3, #fafafa, then "Lumen" (15px, 600, tracking −.01em).
+  - Links "Product · Docs · Pricing" (14px, 60 % white, 32px apart; hover → 100 %, 150ms).
+  - Button "Sign in" (14px, 500, 36px tall, 16px side padding, radius 8, 1px rgba(255,255,255,.14) border).
+- **Motion:** fades in from y −8px, 500ms ease-out, at 0ms.
 
-1. Global CSS & Fonts (`index.css`):
-Add the following exact `@font-face` to the CSS file and set it as the root
-Tailwind `--font-sans`:
-@font-face { font-family: "Helvetica Regular"; src: url("…") … }
+## Hero
+…(每个元素同样写满)
 
-2. The "Liquid Glass" CSS:
-Add this exact custom CSS for the liquid glass effect bordering:
-.liquid-glass { … }
-.liquid-glass::before { … }
+## Interaction
+- Terminal card tilt: rotateY = x·6°, rotateX = −y·4° (x, y ∈ [−1, 1] from the card center),
+  smoothed with lerp 0.12 per frame; eases back to 0 over 400ms when the pointer leaves.
 
-3. Main App Structure (`App.tsx`):
-- Wrap the page in a `<main>` with `relative w-full min-h-[115vh] …`.
-- Add a `<video>` fixed to the background (`fixed inset-0 w-full h-full
-  object-cover z-[0]`) that auto-plays, loops, and is muted.
-- The `src` for the video must be exactly this URL: `https://…mp4`
+## Load
+- 0ms nav; 120ms headline line 1, 200ms line 2 (opacity 0 → 1, y 24 → 0, 600ms easeOut);
+  420ms card (scale .96 → 1, 700ms cubic-bezier(.2,.8,.2,1)); 900ms the log starts typing at 28 ms per character.
 
-4. Content Wrapper:
-On top of the video (`z-10`), add a `max-w-7xl` container that holds an upper
-CTA (you can use a placeholder for the CTA) and pushes the footer to the bottom.
+## Responsive
+- Below 768px: card moves under the headline at 100 % width; headline 56px.
 
-5. The Footer (`motion.footer`):
-- Start it with these exact Framer Motion props: `initial={{ opacity: 0, y: 40 }}
-  animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4,
-  ease: "easeOut" }}`
-- Give it the classes: `liquid-glass w-full rounded-3xl p-6 md:p-10 …`.
+## Reduced motion / fallback
+- No tilt, no typing: the full log is shown at once.
 
-6. Footer Layout - Top Grid: …
-7. Footer Layout - Links Section: …
-8. Footer Layout - Bottom Bar: …
-```
+## Design constraints
+- Only #08090b, #fafafa, 60 % white and the blue glow. No other accent.
+- No drop shadows; the card's depth comes from blur and its 1px border.
+- Do not add sections, badges, icons or copy that are not listed above.
+
+## Acceptance check (1440×900)
+- The headline fills the left half in two lines; the card sits right of center, its top aligned with line 1.
+- Moving the mouse tilts the card at most 6°; leaving the window settles it back.
+- The log types in after the card lands.
+- Content: no real brands, logos or domains.
+````
 
 ---
 
 ## 七、在 Design Vault 中使用
 
 - **收藏作品时**:按本规范写好提示词,填进上传表单的「提示词」栏;卡片和详情页都能一键复制
-- **套用到本项目时**:粘贴的提示词视为**主题来源**——CSS、素材地址、文案、动画参数原样采用,结构适配到现有组件,不新建项目,不破坏上传/预览功能
-- **反推提示词时**:先采集(截图 + 读取 CSS 变量、字体、关键帧),再按「标准结构」逐段填写,最后过一遍检查清单
+- **套用到本项目时**:粘贴的提示词视为**主题来源**,CSS、素材地址、文案、动画参数原样采用,结构适配到现有组件,不新建项目,不破坏上传/预览功能
+- **反推提示词时**:先采集(截图 + 读取 CSS 变量、字体、关键帧、动效参数),再按「标准结构」逐节填写,最后过一遍检查清单
 - **版权边界**:只为自己的作品或公开免费的设计撰写提示词;付费提示词不复制、不反推

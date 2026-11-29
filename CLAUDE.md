@@ -63,7 +63,7 @@
 
 ## 设计提示词
 
-规范见 `docs/design-prompt-spec.md`。用户粘贴 motionsites 风格的设计提示词时,把它当作**主题来源**:CSS、素材地址、文案、动画参数原样采用,结构适配到现有组件,不新建项目,不破坏现有功能。用户要求「写提示词 / 反推提示词」时,按该规范的标准结构和检查清单输出。
+规范见 `docs/design-prompt-spec.md`。用户粘贴 motionsites 风格的设计提示词时,把它当作**主题来源**:CSS、素材地址、文案、动画参数原样采用,结构适配到现有组件,不新建项目,不破坏现有功能。用户要求「写提示词 / 反推提示词」时,按该规范的标准结构和检查清单输出:2026-11-29 起统一用复刻提示词格式(参照 motionsites:英文 Markdown 分节,开场 → Scene and scale → Global styles → 每个区块一节 → Interaction → Load → Responsive → Reduced motion → Design constraints → Acceptance check,每个元素写满数值),目标是只凭文字复刻出和原作一样的页面;旧的编号段落格式不再新写。
 
 批量找站用 `/site-scout`(`.claude/skills/site-scout/`):按仓库缺口去画廊找候选、初筛,再逐个起子代理跑 site-to-template,台账在 `template-inbox/_scout/ledger.json`;一批 3 个,不达标不停、最后汇总给用户定。「补功能区」走它的功能区模式:`scout.mjs --section` 从 navbar.gallery / footer.design / saaslandingpage 分类页找,`screen.mjs --sections` 逐块截图打分,每块一个功能区模板;导航栏模板的预览是舞台式(整页铺 Hero 底色、导航居中、下接填充区看吸顶)。
 

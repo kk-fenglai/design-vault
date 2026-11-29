@@ -112,9 +112,9 @@ touch "<scratchpad>/.s2t-run-{domain}"
 
 ### 第 3 步 · 写提示词
 
-读 `references/prompt-template.md`。严格按 spec 的标准结构写 `prompt.md`:编号段落用英文,开场 ≤ 25 词并列全依赖(React、Tailwind CSS v4、motion/react、lucide-react),每个区块一段,类名写全、文案逐字给出(是你写的占位文案)、动画给具体参数(入场、滚动揭示、悬停三种都要写明有或没有)、素材按 design-map 的 `assets[]` 写完整地址("must be exactly this URL")或占位方式。最后一段 **Design Constraints** 把 `principles[]` 里的克制项写成禁令。
+读 `references/prompt-template.md`。严格按 spec 的标准结构写 `prompt.md`(复刻提示词格式,2026-11-29 起):全文英文,Markdown 二级标题分节。开场一段写清做什么(虚构品牌)、第一眼看到什么、技术栈和版本(React、Tailwind CSS v4、motion/react、lucide-react,其他库点名)、素材政策、字体;然后 `Scene and scale`(参考视口、容器、缩放基准)、`Global styles`、每个区块一节(Layout / Style / Content / Motion 四项,每个文字元素写原文、字号、字重、字距、行高、颜色)、`Interaction`、`Load`(入场时间线写到毫秒)、`Responsive`、`Reduced motion / fallback`、`Design constraints`(把 `principles[]` 里的克制项写成禁令)、`Acceptance check`(1440×900 和 390×844 下肉眼可查的 4–8 条)。数值全部从 design-map 抄,没有的回去量,不要估;素材按 `assets[]` 写完整地址("must be exactly this URL")或占位方式。
 
-写完必须跑两道检查,不过就改到过为止:
+写完必须跑检查(prompt-template.md 末尾的完整自检还要查节数、必有的三节和没写数值的节),不过就改到过为止:
 
 ```bash
 # ① 形容词式描述计数必须为 0
