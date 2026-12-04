@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostra &amp; Lind · Team Contact CTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html, body { background: #0e1527; color: #fffefb; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .cta-head { line-height: 1.4; }
+  h2.cta-head { font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+  @media (min-width: 768px) { h2.cta-head { font-size: clamp(28px, 2.7778vw, 53.33px); letter-spacing: normal; } }
+  html[lang="zh-CN"] h2.cta-head { line-height: 1.4; letter-spacing: 0; }
+  .cta-accent { font-style: italic; }
+  html[lang="zh-CN"] .cta-accent { font-style: normal; }
+  .bar-field { position: fixed; inset: 0; z-index: 0; background: #0e1527; pointer-events: none; }
+  .bar-field::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0 18px, #0e1527 18px 21px),
+      repeating-linear-gradient(90deg, rgba(36, 62, 128, 0.34) 0 10px, transparent 10px 14px);
+    -webkit-mask-image: radial-gradient(ellipse 42% 62% at 46% 58%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 82%);
+            mask-image: radial-gradient(ellipse 42% 62% at 46% 58%, #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 82%);
+  }
+  .reveal { opacity: 0; transform: translateX(15px); transition: transform 0.25s cubic-bezier(0.39, 0.575, 0.565, 1), opacity 0.25s cubic-bezier(0.47, 0, 0.745, 0.715); }
+  .reveal.in { opacity: 1; transform: none; }
+  .cta-button { transition: color .25s, background-color .25s; }
+  .cta-button:hover { background-color: #fffefb; color: #1f2117; }
+  .topic-pill { transition: background-color .15s; }
+  .topic-pill:hover { background-color: #000000; }
+  .lang-btn { height: 24px; border: 1px solid rgba(255,254,251,.6); border-radius: 40px; padding: 0 10px; line-height: 1; color: rgba(255,254,251,.7); transition: color .15s, background-color .15s; }
+  .lang-btn:hover { color: #fffefb; }
+  .lang-btn[aria-pressed="true"] { background: #fffefb; color: #0e1527; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .reveal { opacity: 1; transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Instrument Serif,Noto Serif SC,ui-serif,Georgia,serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.mr-5{margin-right:1.25rem}.mt-1{margin-top:.25rem}.mt-2\.5{margin-top:.625rem}.mt-20{margin-top:5rem}.mt-5{margin-top:1.25rem}.mt-\[15px\]{margin-top:15px}.mt-\[18px\]{margin-top:18px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-10{height:2.5rem}.h-\[30px\]{height:30px}.h-full{height:100%}.w-\[calc\(50\%-10px\)\]{width:calc(50% - 10px)}.w-full{width:100%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-\[5px\]{gap:5px}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-10{row-gap:2.5rem}.overflow-hidden{overflow:hidden}.rounded-\[10px\]{border-radius:10px}.rounded-\[40px\]{border-radius:40px}.border{border-width:1px}.bg-butter{--tw-bg-opacity:1;background-color:rgb(245 227 163/var(--tw-bg-opacity,1))}.bg-navy{--tw-bg-opacity:1;background-color:rgb(24 48 109/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-\[13px\]{padding-left:13px;padding-right:13px}.px-\[16\.8px\]{padding-left:16.8px;padding-right:16.8px}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pt-\[30px\]{padding-top:30px}.font-mono{font-family:IBM Plex Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Instrument Serif,Noto Serif SC,ui-serif,Georgia,serif}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[16px\]{font-size:16px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.4\]{line-height:1.4}.leading-\[13\.8px\]{line-height:13.8px}.leading-\[18\.6px\]{line-height:18.6px}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[0\.3px\]{letter-spacing:.3px}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-cream{--tw-text-opacity:1;color:rgb(255 254 251/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_4px_20px_rgba\(69\2c 69\2c 61\2c 0\.04\)\]{--tw-shadow:0 4px 20px rgba(69,69,61,.04);--tw-shadow-colored:0 4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-colors{transition-duration:.15s}.duration-\[250ms\]{transition-duration:.25s}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-cream:hover{--tw-bg-opacity:1;background-color:rgb(255 254 251/var(--tw-bg-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(31 33 23/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:768px){.md\:mr-0{margin-right:0}.md\:mt-\[60px\]{margin-top:60px}.md\:block{display:block}.md\:w-\[calc\(66\.6667\%-7\.23px\)\]{width:calc(66.6667% - 7.23px)}.md\:w-auto{width:auto}.md\:flex-1{flex:1 1 0%}.md\:flex-row{flex-direction:row}.md\:flex-nowrap{flex-wrap:nowrap}.md\:gap-0{gap:0}.md\:gap-x-\[2\%\]{-moz-column-gap:2%;column-gap:2%}.md\:pl-\[140px\]{padding-left:140px}.md\:text-\[12px\]{font-size:12px}.md\:text-\[24px\]{font-size:24px}.md\:text-\[32px\]{font-size:32px}.md\:tracking-normal{letter-spacing:0}}</style>
+<style>.inner{max-width:1920px;margin-left:auto;margin-right:auto}@media (min-width:768px){.inner .cta-head{font-size:clamp(28px,2.7778vw,53.33px)}}</style>
+</head>
+<body>
+<div data-s2t-ignore aria-hidden="true" class="bar-field"></div>
+<main class="relative z-10 py-[10vh] font-sans text-cream">
+  <section class="relative">
+    <div class="inner px-5">
+      <div class="pt-[30px]">
+        <h2 class="cta-head reveal text-[24px] font-normal leading-[1.3] tracking-[-0.02em] md:text-[32px] md:tracking-normal">
+          <span class="block">Want to build a project with us?</span>
+          <span class="cta-accent block">Get in touch with Jonas, Ida or Selma.</span>
+        </h2>
+        <div class="reveal mt-[15px]" style="transition-delay:.05s">
+          <a href="mailto:hello@ostralind.studio" class="cta-button inline-flex h-10 items-center gap-2.5 rounded-[40px] bg-butter px-[16.8px] font-mono text-[11px] uppercase tracking-[0.3px] text-black shadow-[0_4px_20px_rgba(69,69,61,0.04)] transition-colors duration-[250ms] hover:bg-cream hover:text-ink md:text-[12px]"><span>Send us a message</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="mt-20 flex flex-col gap-10 md:mt-[60px] md:flex-row md:gap-0">
+        <div class="flex flex-wrap gap-x-5 gap-y-10 md:w-[calc(66.6667%-7.23px)] md:flex-nowrap md:gap-x-[2%]">
+          <div class="reveal w-[calc(50%-10px)] md:w-auto md:flex-1" style="transition-delay:0.10s">
+            <figure class="aspect-[4/5] overflow-hidden rounded-[10px]" style="background:rgba(8,135,194,0.067)">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&amp;h=750&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="Portrait of Jonas Ostra" loading="lazy" class="h-full w-full object-cover">
+            </figure>
+            <div class="mt-2.5 text-[20px] leading-[1.3] md:text-[24px]">Jonas Ostra</div>
+            <div class="mt-1 font-mono text-[11px] uppercase leading-[18.6px] tracking-[0.3px] md:text-[12px]">
+              <div class="caption">(Managing director)</div>
+              <a href="mailto:jonas@ostralind.studio" class="block hover:underline">jonas@ostralind.studio</a>
+              <a href="tel:+4740100101" class="block hover:underline">+47 401 00 101</a>
+            </div>
+          </div>
+          <div class="reveal w-[calc(50%-10px)] md:w-auto md:flex-1" style="transition-delay:0.15s">
+            <figure class="aspect-[4/5] overflow-hidden rounded-[10px]" style="background:rgba(53,127,195,0.067)">
+              <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&amp;h=750&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="Portrait of Ida Lind" loading="lazy" class="h-full w-full object-cover">
+            </figure>
+            <div class="mt-2.5 text-[20px] leading-[1.3] md:text-[24px]">Ida Lind</div>
+            <div class="mt-1 font-mono text-[11px] uppercase leading-[18.6px] tracking-[0.3px] md:text-[12px]">
+              <div class="caption">(Commercial lead)</div>
+              <a href="mailto:ida@ostralind.studio" class="block hover:underline">ida@ostralind.studio</a>
+              <a href="tel:+4740100102" class="block hover:underline">+47 401 00 102</a>
+            </div>
+          </div>
+          <div class="reveal w-[calc(50%-10px)] md:w-auto md:flex-1" style="transition-delay:0.20s">
+            <figure class="aspect-[4/5] overflow-hidden rounded-[10px]" style="background:rgba(5,101,204,0.067)">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&amp;h=750&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="Portrait of Selma Varga" loading="lazy" class="h-full w-full object-cover">
+            </figure>
+            <div class="mt-2.5 text-[20px] leading-[1.3] md:text-[24px]">Selma Varga</div>
+            <div class="mt-1 font-mono text-[11px] uppercase leading-[18.6px] tracking-[0.3px] md:text-[12px]">
+              <div class="caption">(Acting studio lead)</div>
+              <a href="mailto:selma@ostralind.studio" class="block hover:underline">selma@ostralind.studio</a>
+              <a href="tel:+4740100103" class="block hover:underline">+47 401 00 103</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between gap-10 md:flex-1 md:pl-[140px]">
+          <div class="reveal" style="transition-delay:.25s">
+            <h2 class="font-mono text-[11px] uppercase leading-[13.8px] tracking-[0.3px] md:text-[12px]">(Visit us)</h2>
+            <a href="#" class="mt-5 block text-[16px] leading-[1.4] hover:underline">Brinkvei 14<br>0461 Oslo ↗</a>
+            <ul class="mt-[18px] font-mono text-[11px] uppercase leading-[13.8px] tracking-[0.3px] md:text-[12px]">
+              <li class="mr-5 inline-block md:mr-0 md:block"><a href="#" class="hover:underline"><span>Instagram</span> ↗</a></li>
+              <li class="mr-5 inline-block md:mr-0 md:block"><a href="#" class="hover:underline"><span>LinkedIn</span> ↗</a></li>
+              <li class="mr-5 inline-block md:mr-0 md:block"><a href="#" class="hover:underline"><span>Careers</span> ↗</a></li>
+            </ul>
+          </div>
+          <div class="reveal" style="transition-delay:.3s">
+            <h2 class="font-mono text-[11px] uppercase leading-[13.8px] tracking-[0.3px] md:text-[12px]">Explore what we work on</h2>
+            <div class="mt-5 flex flex-wrap gap-[5px]">
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Public sector</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">E-commerce</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Technology</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Nordic design</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Venues</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Food &amp; drink</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]">Startups</a>
+              <a href="#" class="topic-pill inline-flex h-[30px] items-center gap-2 rounded-[40px] bg-navy px-[13px] font-mono text-[11px] uppercase tracking-[0.3px] text-cream transition-colors duration-150 hover:bg-black md:text-[12px]"><span>See all</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-s2t-ignore role="group" aria-label="Language" class="absolute right-5 top-0 flex items-center gap-1 font-mono text-[12px] uppercase">
+        <button type="button" data-lang="en" aria-pressed="true" class="lang-btn">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn">中文</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-40px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+<script>const I18N = { zh: {
+  "Ostra & Lind · Team Contact CTA": "Ostra & Lind · 团队联系 CTA",
+  "Language": "语言",
+  "Want to build a project with us?": "想和我们一起做个项目？",
+  "Get in touch with Jonas, Ida or Selma.": "找 Jonas、Ida 或 Selma 聊聊。",
+  "Send us a message": "给我们留言",
+  "Portrait of Jonas Ostra": "Jonas Ostra 的肖像",
+  "Portrait of Ida Lind": "Ida Lind 的肖像",
+  "Portrait of Selma Varga": "Selma Varga 的肖像",
+  "(Managing director)": "（总经理）",
+  "(Commercial lead)": "（商务负责人）",
+  "(Acting studio lead)": "（代理工作室负责人）",
+  "(Visit us)": "（欢迎来访）",
+  "Careers": "加入我们",
+  "Explore what we work on": "看看我们做什么",
+  "Public sector": "公共部门",
+  "E-commerce": "电商",
+  "Technology": "科技",
+  "Nordic design": "北欧设计",
+  "Venues": "场馆空间",
+  "Food & drink": "餐饮",
+  "Startups": "初创公司",
+  "See all": "查看全部",
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

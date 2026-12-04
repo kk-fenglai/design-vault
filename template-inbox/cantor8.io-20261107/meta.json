@@ -1,0 +1,12 @@
+{
+  "title": "Halyard · Cobalt Pixel-Seam Web3 Infrastructure Site",
+  "titleZh": "Halyard · 钴蓝像素过渡 Web3 基础设施官网",
+  "scope": "site",
+  "category": "Web3",
+  "tags": ["Cobalt blue", "Radial line orb", "Pixel-cube transitions", "Pinned horizontal cards", "Circuit line art", "Bilingual EN/ZH"],
+  "tagsZh": ["钴蓝", "放射线球", "像素方块过渡", "钉屏横向卡片", "电路线稿", "中英双语"],
+  "description": "Full-bleed cobalt site for a fictional institutional on-chain infrastructure company: a slowly rotating radial-line orb hero, double-line circuit flows, a staggered partner tile grid, pixel-cube seams between cobalt, ink and white sections, a pinned horizontal track of circuit-drawn product cards, use cases along a circuit path, news cards, a CTA and an ink footer.",
+  "descriptionZh": "虚构机构级链上基础设施公司的钴蓝满版官网：首屏是缓慢旋转的白色放射线球，配双线电路走线、错落的合作方方块网格；钴蓝、墨黑、纯白区块之间用像素方块过渡；产品区是钉屏横向滑动的电路线稿卡片，之后是沿电路排布的应用场景、新闻卡片、CTA 和墨黑页脚。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

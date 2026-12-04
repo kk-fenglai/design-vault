@@ -20,13 +20,13 @@
 
 由 site-to-template 放进它自己的产物:
 
-**1. prompt.md 里的 3D 段落**(英文,和其他区块段落同格式)。开场依赖列表加上 `three`。段落要写:
+**1. prompt.md 里的 3D 一节**(英文,如 `## Hero 3D scene`,和其他区块同格式)。开场技术栈加上 `three` 和版本号。这一节要写:
 
 - 画布位置和尺寸(`absolute inset-0` 还是右侧 60%)、DOM 内容叠在上面的层级
 - 风格卡的数值:背景、四个调色板颜色、材质 roughness/metalness/flatShading、三盏灯的颜色强度位置、相机 fov 和位置
 - 主体的构成:按部件列(「head: convex hull of 14 points, radius 0.22 × 0.2 × 0.2, at (0, 1.05, 0.05)」),这样只凭提示词也能重建
 - 动效:自转速度、浮动幅度、指针视差幅度、开场动画;没有的写 none
-- 克制项:写进 Design Constraints
+- 克制项:写进 Design constraints
 
 **2. App.tsx 的 Hero 组件** —— 把 hero.js 原样贴进来(import 合并到文件顶部),外面包一层:
 

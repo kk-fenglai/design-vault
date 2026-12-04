@@ -1,0 +1,120 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-08",
+    "scope": "section",
+    "sectionIndex": 0
+  },
+  "meta": {
+    "brand": "Pawlore",
+    "voice": "warm community pet-story platform; short, gentle, specific place + animal names"
+  },
+  "tokens": {
+    "colors": {
+      "page": "#ff4b00",
+      "ember": "#d63f00",
+      "cream": "#fff8f0",
+      "panel": "#ffffff",
+      "cardFill": "#000000",
+      "playDisc": "rgba(0,0,0,0.6)"
+    },
+    "fonts": {
+      "display": {
+        "original": "Catalpa Ultrablack (commercial, single ultra-black weight registered at 400)",
+        "replacement": "Rubik variable, font-weight 400 + font-variation-settings 'wght' 900"
+      },
+      "body": {
+        "original": "Inter",
+        "replacement": "Inter 400/600/700"
+      },
+      "zh": {
+        "heading": "ZCOOL KuaiLe 400",
+        "body": "Noto Sans SC 400/700",
+        "reason": "rounded, playful pet brand -> 儿童/玩趣/圆润 row"
+      }
+    },
+    "type": {
+      "heroH1": "52px/56.16px -1px (mobile 28px/30.24px)",
+      "sectionTitle": "62px/62px (mobile 28px/28px)",
+      "body": "18.4px/28.52px hero, 24px panel subline",
+      "eyebrow": "13.6px 600 uppercase 0.12em",
+      "button": "15.2px 700"
+    },
+    "radii": {
+      "heroCard": "24px (split: 24px 0 0 24px / 0 24px 24px 0; mobile 20px)",
+      "panel": "32px",
+      "videoCard": "30px",
+      "button": "25px",
+      "playDisc": "50%"
+    },
+    "container": "1184px with 16px side padding (content 1152px)"
+  },
+  "patterns": [
+    "One saturated orange (#ff4b00) is the page; content sits on rounded slabs (white panels or a deeper #d63f00 panel) inset 16px from the edges",
+    "All headlines use one chunky ultra-black display face; everything else is Inter",
+    "Text on orange is cream #fff8f0, often at 78% opacity; text on white is the brand orange",
+    "Cards are outlined with 1px #ff4b00 instead of shadows; no static shadows anywhere",
+    "Pills (25px radius) for buttons; large radii (24-32px) for slabs",
+    "Soft white cloud / marble texture only behind the first screen"
+  ],
+  "principles": [
+    {
+      "trigger": "Very loud base colour",
+      "decision": "only one accent family (orange + deeper orange + cream)",
+      "reason": "keeps the orange from turning into a rainbow",
+      "evidence": "palette is #ff4b00/#d63f00/#fff8f0/#ffffff/#000",
+      "restraint": true
+    },
+    {
+      "trigger": "Depth needed for cards",
+      "decision": "1px orange outline and hover-only glow",
+      "reason": "flat print-like feel",
+      "evidence": "tokens.shadows = []",
+      "restraint": true
+    },
+    {
+      "trigger": "Display font is very heavy",
+      "decision": "used only for headlines, never for body or buttons",
+      "reason": "contrast between shouty title and quiet body",
+      "evidence": "button/body are Inter",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "scrollReveals": 0,
+    "pointerParallax": "tiny (<4px) on other blocks only; not reproduced",
+    "smoothScroll": null,
+    "clipReveals": 0
+  },
+  "responsive": {
+    "below_md": "card stacks, photo 3:4 on top, panel below; h1 28px"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "category": "Hero 首屏",
+      "layout": "full-viewport, 16px orange margin, 2-column split card 1152 wide",
+      "elements": [
+        "photo (object-cover, left half)",
+        "eyebrow",
+        "h1 two lines",
+        "paragraph ~73 chars",
+        "date",
+        "cream pill button"
+      ],
+      "motion": {
+        "entrance": "photo fade+scale 1.2s; copy rise 24px 0.6s stagger 0.08",
+        "hover": "button translateY(-2px) + shadow 0 6px 20px rgba(0,0,0,.2), 0.2s"
+      },
+      "background": "marble-sky: radial white glows + feTurbulence noise drifting 60s"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero-photo",
+      "ratio": "3:4",
+      "url": "https://images.unsplash.com/photo-1782022491533-267c13b410bf?w=1152&h=1536&fit=crop&q=75&auto=format",
+      "credit": "Unsplash, https://unsplash.com/photos/gWNnnzho1ds"
+    }
+  ]
+}

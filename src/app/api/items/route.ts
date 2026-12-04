@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { deletePrefix, itemPrefix } from "@/lib/blob";
 import { announcePublished } from "@/lib/discord";
 import { parseLang, parseTags } from "@/lib/form";
+import { notifyPublished } from "@/lib/push";
 import { apiError, uploadError } from "@/lib/locale";
 import { addItem, applyUploads, getItem, listItems } from "@/lib/store";
 import { hasBilingualText, normalizeCategory, summarize, type VaultItem } from "@/lib/types";
@@ -76,7 +77,7 @@ export async function POST(req: Request) {
     await applyUploads(item, plan, { htmlCode });
     inserted = await addItem(item);
     if (!inserted) return apiError("uploadFailed", 400);
-    if (item.status === "published") after(() => announcePublished([item]));
+    if (item.status === "published") after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
     // 只有没建成时才清理这次上传的文件

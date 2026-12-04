@@ -1,0 +1,12 @@
+{
+  "title": "Lithos · Cursor Spotlight Rock Layers Hero",
+  "titleZh": "Lithos · 光标探照灯岩层首屏",
+  "scope": "site",
+  "category": "教育",
+  "tags": ["Cursor spotlight", "Image reveal mask", "Dark hero", "Playfair italic", "Glass nav pill", "Blur-rise entrance", "Ken Burns zoom", "Bilingual EN/ZH"],
+  "tagsZh": ["光标探照灯", "遮罩揭示图片", "暗色首屏", "Playfair 斜体", "玻璃导航胶囊", "模糊上浮入场", "缓慢推拉缩放", "中英双语"],
+  "description": "Full-screen hero for a geology learning brand. Bare volcanic rock layers with glowing orange seams fill the dark screen, and a soft 260px spotlight trails the cursor with eased motion, revealing the same layers overgrown with moss and wildflowers through a radial mask. A two-line headline mixes Playfair italic with tight Inter, short copy sits in the bottom corners beside an orange Start Digging button, and a glass pill nav floats on top. The base image slowly zooms out while the headline blur-rises on load. On phones a hamburger opens a glass menu and a tap moves the spotlight. One HTML file, no build step.",
+  "descriptionZh": "地质学习品牌的全屏首屏。暗色画面里是裸露的火山岩层，缝隙透出橙色光，一个 260px 的柔光探照灯缓缓跟着鼠标走，透过径向遮罩露出同一片岩层长满苔藓和野花的样子。两行大标题混排 Playfair 斜体和紧凑的 Inter，左右下角各有一段短文，右侧配橙色「开始挖掘」按钮，顶部浮着玻璃质感的导航胶囊。打开时底图慢慢缩小，标题从模糊中上浮。手机上用汉堡按钮打开玻璃菜单，点一下屏幕就能移动探照灯。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}

@@ -3,3 +3,5 @@ storage
 .env*
 .superpowers
 template-inbox
+# iPhone 应用(Expo)和网站部署无关:不上传到 Vercel,Tailwind v4 的自动扫描也就碰不到 mobile/ 的源码
+mobile

@@ -67,3 +67,8 @@
 - App.tsx:仓库没装 node_modules,用 react / motion / lucide 的类型 shim 跑 `tsc --strict`,只剩 shim 自身的泛型 / key / jsx-runtime 报错,语法和 JSX 无错
 - 封面:make-cover.mjs 按 1440×900 → 1200×750 webp 截首屏(顶栏 + 大标题 + 副标题 + 几何形),首屏没有照片,忠于设计
 - 临时文件清理:cleanup-temp.py 删除整个 site-capture/menudurable.ca 目录(原站截图、区块截图、预览截图、探针 JSON),约 3.9 MB;输出目录里没有任何原站截图
+
+## 上传记录
+
+- 2026-11-14:用户审核预览后要求发布(几何色块和自绘 SVG 保留)。Chrome 里已登录的线上后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `af21392982cd`;上传前按品牌名查重,线上没有 Cook Forward
+- 验证(不登录):中英详情页、预览、封面都是 200,线上预览 52522 字节、封面 27256 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和 7 个中文标签都在;线上共 119 个条目

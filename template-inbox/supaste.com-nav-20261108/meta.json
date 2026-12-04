@@ -1,0 +1,12 @@
+{
+  "title": "Clipnest · Hanging Tab Navbar",
+  "titleZh": "Clipnest · 悬挂标签式导航栏",
+  "scope": "section",
+  "category": "导航栏",
+  "tags": ["Navbar", "Hanging tab", "Black capsule", "Mac app", "Fixed nav", "Bilingual EN/ZH"],
+  "tagsZh": ["导航栏", "悬挂标签", "黑色胶囊", "Mac 应用", "固定导航", "中英双语"],
+  "description": "A black 710px tab that hangs from the top edge of a blue gradient page: square top with inverse 20px curves, 18px rounded bottom, a gradient app icon and bold wordmark, six 60%-white links that dim on hover, and one small white download button. Fixed at the top; on phones it expands in place into a large-type menu, with an EN / 中文 switch.",
+  "descriptionZh": "从蓝色渐变页面顶边垂下来的 710px 黑色标签：顶边平直、两侧用 20px 反向圆弧过渡，底部 18px 圆角；左边渐变 App 图标加粗体字标，中间六个 60% 白的链接，悬停时更暗，右边一颗白色下载小按钮。固定在页顶；手机端原地展开成大字号菜单，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

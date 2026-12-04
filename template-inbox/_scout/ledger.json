@@ -12,7 +12,7 @@
     "titleZh": "Keel · 暗色企业银行账户落地页",
     "score": 94,
     "mode": "--map(首屏换真实视频后重打)",
-    "status": "未达标",
+    "status": "已上传",
     "warns": [
       "区块 #4(四步讲解)卡片数 0 vs 4:原站是产品演示 video,本模板按要求用 CSS 仿制界面,里面的卡片被脚本计成卡片(判定假象,未改结构凑分)",
       "区块 #5(wherever)卡片数 0 vs 2:同上,手机框 + Balance 子面板被计成卡片",
@@ -25,7 +25,7 @@
       "客户 logo 墙 → 5 个虚构 wordmark;App Store 徽章 → 黑色 Get the iOS app 按钮",
       "原站汉堡 div → 可访问的 button;dock 固定底部、手机端隐藏改右下角胶囊"
     ],
-    "notes": "76/79 项通过,3 条脚本假象 WARN;i18n 全通过;2026-11-03 首屏仿制界面 → Mixkit 9035 真实视频,重打 94(--map),i18n 全过",
+    "notes": "76/79 项通过,3 条脚本假象 WARN;i18n 全通过;2026-11-03 首屏仿制界面 → Mixkit 9035 真实视频,重打 94(--map),i18n 全过;2026-11-14 核对线上已发布,补记台账",
     "taste": {
       "total": 57,
       "scores": {
@@ -36,7 +36,8 @@
         "E": 12
       },
       "note": "标准深色 SaaS,靠产品视频"
-    }
+    },
+    "id": "9dbd850dfafe"
   },
   {
     "date": "2026-11-03",
@@ -51,7 +52,7 @@
     "titleZh": "Cook Forward · 几何色块教育指南落地页",
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "字体 Basier Circle → Plus Jakarta Sans 400/500/700 + 中文 Noto Sans SC 400/500/700",
@@ -60,7 +61,8 @@
       "语言链接 Fr → EN / 中文 切换",
       "文案全部重写为虚构校园餐饮低浪费指南(Cook Forward / Acre Lab),未用任何图片或视频"
     ],
-    "notes": "100/100(58/58,无 WARN),i18n 全通过,人工检查已做",
+    "notes": "100/100(58/58,无 WARN),i18n 全通过,人工检查已做;2026-11-14 用户审核通过后上传",
+    "id": "af21392982cd",
     "taste": {
       "total": 68,
       "scores": {
@@ -97,7 +99,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "字体 Chalet → Plus Jakarta Sans 700(中文 Noto Sans SC);Instrument Sans、Chivo Mono 保留;像素字 logo → 自绘 SVG 标记",
@@ -105,7 +107,8 @@
       "技术栈品牌 logo 墙 → lucide 图标 + 虚构名称",
       "文案重写为虚构产品 Lanternloop(品牌名从 Keel 改来,避免和 capital.xyz 模板重名)"
     ],
-    "notes": "初筛报的钉屏在正式采集里不存在,按普通区块做;100/100(86/86),i18n 全过"
+    "notes": "初筛报的钉屏在正式采集里不存在,按普通区块做;100/100(86/86),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "1f75aac4648f"
   },
   {
     "date": "2026-11-03",
@@ -131,7 +134,7 @@
     },
     "score": 85,
     "mode": "按序号",
-    "status": "未达标",
+    "status": "已上传",
     "warns": [
       "导航高度 / 定位 / 区块 #0 高度:原站 <header> 把整页包在里面(5374px absolute),模板是 80px sticky 顶栏(判定假象)",
       "secondary 按钮圆角 8px vs 100%:原站第二组按钮页面上找不到,模板用截图里的椭圆描边",
@@ -145,7 +148,8 @@
       "照片 → Picsum ×10(README 署名)",
       "年龄弹窗 → role=dialog 组件"
     ],
-    "notes": "不是钉屏站(只有 80px sticky 顶栏);连续三轮停在 85;i18n 全过;用 --mobile-map 核对为 94"
+    "notes": "不是钉屏站(只有 80px sticky 顶栏);连续三轮停在 85;i18n 全过;用 --mobile-map 核对为 94;2026-11-14 核对线上已发布,补记台账",
+    "id": "de11e9846322"
   },
   {
     "date": "2026-11-03",
@@ -207,7 +211,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Anton + Inter 同款;中文 Noto Sans SC 900/400/700",
@@ -217,7 +221,8 @@
       "照片 → Picsum 1060 / 835 / 823",
       "评论组件 → 自写横向滑轨;订阅弹窗、无障碍浮标不做"
     ],
-    "notes": "100/100(100 项无 WARN),i18n 全过"
+    "notes": "100/100(100 项无 WARN),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "40ed7dfbd462"
   },
   {
     "date": "2026-11-03",
@@ -243,7 +248,7 @@
     },
     "score": 100,
     "mode": "钉屏模式",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Europa Grotesk → Inter;中文 Noto Sans SC",
@@ -253,7 +258,8 @@
       "Splide 走马灯 → 原生横向滚动 + IO 淡入",
       "地区弹窗、cookie 条、mega menu 不做;logo → 文字字标 + 小房子 SVG"
     ],
-    "notes": "pinned 8 幕,compare --pinned 100/100(83/83),i18n 全过"
+    "notes": "pinned 8 幕,compare --pinned 100/100(83/83),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "3868a75e3360"
   },
   {
     "date": "2026-11-04",
@@ -279,7 +285,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Hammer → Bowlby One;Plinc Cooper Nouveau → Lobster;Relative → Work Sans;Relative Pitch → JetBrains Mono;中文 Noto Sans SC 900 / LXGW WenKai",
@@ -288,7 +294,8 @@
       "零售商 / 媒体 logo → 虚构字标",
       "大标题 12.5vw 随宽度缩放"
     ],
-    "notes": "100/100(88/88),i18n 全过;原站色板实为天蓝 + 桃粉 + 浅绿 + 黑"
+    "notes": "100/100(88/88),i18n 全过;原站色板实为天蓝 + 桃粉 + 浅绿 + 黑;2026-11-14 核对线上已发布,补记台账",
+    "id": "f6936d9e4ab2"
   },
   {
     "date": "2026-11-04",
@@ -314,7 +321,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "GT Alpina Condensed → Instrument Serif;Atlas Typewriter → IBM Plex Mono;Barlow Condensed 同名;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
@@ -323,7 +330,8 @@
       "Solana / Ethereum → 虚构链 Velara / Meridian(自绘 SVG);网络名 Perigee",
       "投资方 → 虚构名单;条款弹窗、cookie 条不做"
     ],
-    "notes": "Fable 额度中断后由 Opus 子代理接着完成;100/100(88/88),i18n 全过"
+    "notes": "Fable 额度中断后由 Opus 子代理接着完成;100/100(88/88),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "d4bf47453bc2"
   },
   {
     "date": "2026-11-04",
@@ -349,7 +357,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "die-grotesk → Inter Tight;中文 Noto Sans SC",
@@ -357,7 +365,8 @@
       "轮播视频 + 建筑摄影 → Picsum ×17",
       "开场层不做;Swiper → 点击 / 箭头切换"
     ],
-    "notes": "100/100(82/82),i18n 全过"
+    "notes": "100/100(82/82),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "3df60c2a3367"
   },
   {
     "date": "2026-11-04",
@@ -383,7 +392,7 @@
     },
     "score": 97,
     "mode": "按序号",
-    "status": "未达标",
+    "status": "已上传",
     "warns": [
       "#1 角色 other→hero:字标放进 <h1>(原站是无标题标签的 SVG),保留语义",
       "#3 角色 other→content:项目卡片标题用 h2(原站 div),保留语义"
@@ -395,7 +404,8 @@
       "照片 → Picsum ×28;建筑渲染图 → 自绘等轴测线稿 SVG",
       "GSAP 揭示 → 同参数 CSS/motion"
     ],
-    "notes": "97/100(59/61),剩余 2 条都是语义标签造成的角色猜测;i18n 全过"
+    "notes": "97/100(59/61),剩余 2 条都是语义标签造成的角色猜测;i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "065aa4c5e759"
   },
   {
     "date": "2026-11-04",
@@ -421,7 +431,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Saans → Inter 400 / 560;中文 Noto Sans SC",
@@ -430,7 +440,8 @@
       "装饰物 → 自绘 SVG;客户名 → 虚构",
       "宽屏 9 列 → 1280 以上固定 7 列"
     ],
-    "notes": "100/100(49/49),i18n 全过"
+    "notes": "100/100(49/49),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "cbd2f0089c35"
   },
   {
     "date": "2026-11-04",
@@ -456,7 +467,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Sidetrack → Martian Mono;Söhne → Inter;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
@@ -465,7 +476,8 @@
       "分类格插画 → lucide 图标",
       "品牌和地名 → 虚构 Ember Reach + 5 个小镇"
     ],
-    "notes": "100/100,无 WARN"
+    "notes": "100/100,无 WARN;2026-11-14 核对线上已发布,补记台账",
+    "id": "6606ff58e948"
   },
   {
     "date": "2026-11-04",
@@ -491,7 +503,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Obviously → Anton;Vulf Sans → Archivo;logo 环形字 → Titan One SVG textPath;中文 ZCOOL QingKe HuangYou / Noto Sans SC",
@@ -501,7 +513,8 @@
       "食材插画 → lucide 图标 + 自绘 SVG",
       "加载页缩短到 1.4s + 0.6s 淡出"
     ],
-    "notes": "98/100(61/62),14 个区块全部 PASS,无外部图片;2026-11-04 修 extract.js 的视觉隐藏元素 bug 后重打 100/100(61/61)"
+    "notes": "98/100(61/62),14 个区块全部 PASS,无外部图片;2026-11-04 修 extract.js 的视觉隐藏元素 bug 后重打 100/100(61/61);2026-11-14 核对线上已发布,补记台账",
+    "id": "b10d09e5ad02"
   },
   {
     "date": "2026-11-04",
@@ -527,7 +540,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "界面字 Davidoff → Inter Tight;商业字样 → Courier Prime / Archivo 可变 / Inter Tight / Fraunces / Space Mono / Space Grotesk / Nunito / Outfit(共 9 款 Google Fonts,含中文 Noto Sans SC)",
@@ -535,7 +548,8 @@
       "字样图片 → 实时文字;图标 → 自绘 SVG + lucide Pointer",
       "slick 轮播 → 2 秒硬切轮换重建"
     ],
-    "notes": "100/100(81/81),i18n 全过"
+    "notes": "100/100(81/81),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "e5aad6b164a2"
   },
   {
     "date": "2026-11-04",
@@ -561,7 +575,7 @@
     },
     "score": 98,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已删除",
     "warns": [
       "手机 #0 列数 5 vs 4:原站手机首屏大写行是 5 个字母,虚构姓氏只有 4 个,不为凑分改名"
     ],
@@ -572,7 +586,8 @@
       "canvas 悬停预览 → 跟随指针的灰度预览图",
       "奖杯徽章 → 自绘 SVG;项目 / 客户 / 奖项全部虚构"
     ],
-    "notes": "98/100(63/64),i18n 全过"
+    "notes": "98/100(63/64),i18n 全过",
+    "deleted": "2026-11-04 用户看过觉得不好看,要求删除(2026-11-14 补记台账)"
   },
   {
     "date": "2026-11-04",
@@ -598,7 +613,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "DIN 风格商业字 → Barlow;Spectral 同款;中文 Noto Sans SC",
@@ -608,7 +623,8 @@
       "视频 → Picsum 静帧;照片 → Picsum ×4",
       "logo 墙 → 虚构字标"
     ],
-    "notes": "100/100(78/78),i18n 全过"
+    "notes": "100/100(78/78),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "73ac1e1ebc5c"
   },
   {
     "date": "2026-11-04",
@@ -634,7 +650,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "字标 → Rammetto One + Pinyon Script;Noe Text → Libre Caslon Text;Neue Haas Grotesk → Inter;中文 Noto Serif SC / Noto Sans SC",
@@ -643,7 +659,8 @@
       "小图标 → 自绘拱门 + 圆环 SVG",
       "跟随光标、微视差不做"
     ],
-    "notes": "100/100(75/75),i18n 全过"
+    "notes": "100/100(75/75),i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "3928a87d0697"
   },
   {
     "date": "2026-11-04",
@@ -669,7 +686,7 @@
     },
     "score": 100,
     "mode": "钉屏模式",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "PP Mondwest → Jacquarda Bastarda 9;Inter Display → Inter;PP Neue Montreal → Work Sans;Geist Mono 同名;中文 Noto Sans SC / ZCOOL QingKe HuangYou",
@@ -677,7 +694,8 @@
       "像素字标 → 虚构 Popkern(自绘 5×5 SVG 字形)",
       "作品照片 → Picsum ×4;色带图片 → 自绘像素图标"
     ],
-    "notes": "钉屏 4 幕,compare --pinned 46/46,i18n 全过"
+    "notes": "钉屏 4 幕,compare --pinned 46/46,i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "c66a5b62ceba"
   },
   {
     "date": "2026-11-04",
@@ -703,7 +721,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [],
     "substitutions": [
       "Logo → 虚构 Veilcast 自绘 SVG + Instrument Serif 字标",
@@ -712,7 +730,8 @@
       "编辑器录屏视频 → HTML/CSS 重建编辑器界面",
       "嵌入区实时 WebGL → CSS 渐变 + 模糊黑球 + 颗粒"
     ],
-    "notes": "按序号 100/100,i18n 全过"
+    "notes": "按序号 100/100,i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "bed1b7974302"
   },
   {
     "date": "2026-11-04",
@@ -738,7 +757,7 @@
     },
     "score": 99,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [
       "#10 角色 other→content:插画与联系 h2 同容器,脚本判定假象"
     ],
@@ -748,7 +767,8 @@
       "插画、logo、锯齿圆章、波浪评价卡 → CSS/SVG 自绘",
       "倒计时加载层不做"
     ],
-    "notes": "11 区块逐块对齐,99 分,i18n 全过"
+    "notes": "11 区块逐块对齐,99 分,i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "25b9b7f9a6a3"
   },
   {
     "date": "2026-11-05",
@@ -775,7 +795,7 @@
     },
     "score": 100,
     "mode": "按序号",
-    "status": "达标",
+    "status": "已上传",
     "warns": [
       "原站导航是 fixed,预览用 fixed + translateY 从舞台中央移到顶部(sticky 会让定位项失分)",
       "打分时导航在吸顶态(脚本只认靠顶的导航)",
@@ -788,193 +808,8 @@
       "右上角画布缩略图 → 静态方块按钮,切换舞台明暗",
       "随页面区块移动的高亮 → 按填充区滚动进度 6 步模拟"
     ],
-    "notes": "功能区模式试跑:舞台式预览,桌面 / 手机都居中,滚动吸顶;i18n 全过"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://tactileui.dev/",
-    "domain": "tactileui.dev",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "价格表",
-    "sectionIndex": 7,
-    "dir": "template-inbox/tactileui.dev-pricing-20261105",
-    "title": "Ohmfield · Rate Dial Pricing",
-    "titleZh": "Ohmfield · 旋钮报价价格表",
-    "taste": {
-      "total": 92,
-      "scores": {
-        "A": 18,
-        "B": 19,
-        "C": 18,
-        "D": 19,
-        "E": 18
-      },
-      "note": "拟物铝面板 + 拨盘估算时薪 + $99 一次性卡"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "id": "37ae08bfd811",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Ohmfield; 详见 README 验收记录"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://tactileui.dev/",
-    "domain": "tactileui.dev",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "页脚",
-    "sectionIndex": 9,
-    "dir": "template-inbox/tactileui.dev-footer-20261105",
-    "title": "Ohmfield · Hardware Deck Footer",
-    "titleZh": "Ohmfield · 硬件面板页脚",
-    "taste": {
-      "total": 92,
-      "scores": {
-        "A": 18,
-        "B": 18,
-        "C": 19,
-        "D": 19,
-        "E": 18
-      },
-      "note": "硬件按键式链接格 + LCD 名额计数"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "id": "00f6606fc359",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Ohmfield; 详见 README 验收记录"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://tactileui.dev/",
-    "domain": "tactileui.dev",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "CTA 横幅",
-    "sectionIndex": 5,
-    "dir": "template-inbox/tactileui.dev-cta-20261105",
-    "title": "Ohmfield · Split Finish CTA",
-    "titleZh": "Ohmfield · 双质感对比 CTA",
-    "taste": {
-      "total": 90,
-      "scores": {
-        "A": 18,
-        "B": 19,
-        "C": 18,
-        "D": 18,
-        "E": 17
-      },
-      "note": "LCD 计时器 + 拖动分割线对比 Tactile/Quiet"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "id": "7d0020a9821e",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Ohmfield; 详见 README 验收记录"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://chaosmos.studio/",
-    "domain": "chaosmos.studio",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "Hero 首屏",
-    "sectionIndex": 0,
-    "dir": "template-inbox/chaosmos.studio-hero-20261105",
-    "title": "Tumbolo · Dot Wordmark Hero",
-    "titleZh": "Tumbolo · 彩色点阵字标首屏",
-    "taste": {
-      "total": 91,
-      "scores": {
-        "A": 18,
-        "B": 19,
-        "C": 18,
-        "D": 18,
-        "E": 18
-      },
-      "note": "彩色点阵粒子字标"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录",
-    "id": "9d09570c5ac0"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://chaosmos.studio/",
-    "domain": "chaosmos.studio",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "产品/作品网格",
-    "sectionIndex": 1,
-    "dir": "template-inbox/chaosmos.studio-grid-20261105",
-    "title": "Tumbolo · Dot-Title Game Showcase",
-    "titleZh": "Tumbolo · 点阵标题游戏展示",
-    "taste": {
-      "total": 90,
-      "scores": {
-        "A": 18,
-        "B": 18,
-        "C": 18,
-        "D": 18,
-        "E": 18
-      },
-      "note": "扇形三张手机卡 + 粒子乱码文字"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录",
-    "id": "521bf62be59c"
-  },
-  {
-    "date": "2026-11-05",
-    "batch": 8,
-    "url": "https://chaosmos.studio/",
-    "domain": "chaosmos.studio",
-    "source": "footer.design",
-    "scope": "section",
-    "category": "页脚",
-    "sectionIndex": 12,
-    "dir": "template-inbox/chaosmos.studio-footer-20261105",
-    "title": "Tumbolo · Marble Toybox Footer",
-    "titleZh": "Tumbolo · 弹珠玩具箱页脚",
-    "taste": {
-      "total": 90,
-      "scores": {
-        "A": 18,
-        "B": 18,
-        "C": 18,
-        "D": 18,
-        "E": 18
-      },
-      "note": "黄底 + 彩球 o 字标 + 漂浮气泡 + 在线人数"
-    },
-    "score": 100,
-    "mode": "按序号",
-    "status": "已上传",
-    "warns": [],
-    "substitutions": [],
-    "notes": "brand Tumbolo; 详见 README 验收记录",
-    "id": "e43156cf05a2"
+    "notes": "功能区模式试跑:舞台式预览,桌面 / 手机都居中,滚动吸顶;i18n 全过;2026-11-14 核对线上已发布,补记台账",
+    "id": "28de3ccf4cef"
   },
   {
     "date": "2026-11-05",
@@ -1623,5 +1458,2596 @@
     ],
     "notes": "按序号 100,i18n 全过",
     "id": "ec65dcb34448"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://nogood.studio/",
+    "domain": "nogood.studio",
+    "dir": "template-inbox/nogood.studio-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Offkey · Neon Editorial Illustrator Studio Site",
+    "titleZh": "Offkey · 荧光绿编辑网格插画工作室官网",
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 14
+      },
+      "note": "荧光绿编辑网格 + 复古科技插画;插画依赖"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [
+      "Untitled Sans → Inter;Offbit 像素字 → Pixelify Sans;PP Supply Mono → JetBrains Mono;中文 Noto Sans SC + 站酷庆科黄油体",
+      "复古科技插画 → 4 张自绘几何 SVG 海报 + Picsum 单色叠印;Patreon / 电台 / 书 / 周边图全部自绘或 Picsum",
+      "比特币主题 → 咖啡打赏 / 印刷队列",
+      "2026-11-14 用户要求:自绘几何插画和挂掉的 Picsum → 20 张 Unsplash 真实照片,统一荧光绿 / 橙双色调"
+    ],
+    "notes": "按序号 100(70/70),i18n 全过,tsc --strict 0 错;2026-11-14 换素材后上传,compare.js 未重跑(原站探针数据已删,分数为换前)",
+    "id": "78292d05eeb6"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://plombtype.com/savate/",
+    "domain": "plombtype.com",
+    "dir": "template-inbox/plombtype.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Pogo · Toy-Color Font Specimen Page",
+    "titleZh": "Pogo · 玩具色块单款字体样张页",
+    "taste": {
+      "total": 84,
+      "scores": {
+        "A": 19,
+        "B": 16,
+        "C": 19,
+        "D": 16,
+        "E": 14
+      },
+      "note": "彩色字样块轮换(蓝/黄/绿/红)+ 巨型字号展示;字体厂牌,但风格和 Halbfett 不同"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [
+      "Savate → Rubik 300–900(带真斜体);Baudricourt → Inter;中文站酷快乐体 / Noto Sans SC",
+      "3D 玩具 / 拳击手套 → 扁平几何 SVG 玩具;5 个视频 → CSS 弹簧动画",
+      "文案全部改写成虚构字体 Pogo(游乐场主题)",
+      "2026-11-14 用户要求:自绘几何玩具插画、in use 海报和 logo 图标 → 12 张 Unsplash 真实照片"
+    ],
+    "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过;2026-11-14 换素材后上传,compare.js 未重跑(原站探针数据已删,分数为换前)",
+    "id": "7d8cd0b3aa41"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "minimal.gallery",
+    "url": "https://www.deepjudge.ai/",
+    "domain": "deepjudge.ai",
+    "dir": "template-inbox/deepjudge.ai-20261107",
+    "scope": "site",
+    "category": "AI",
+    "title": "Clearfold · Barcode-Line Serif AI Platform Site",
+    "titleZh": "Clearfold · 条码竖线衬线字 AI 平台官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 17,
+        "D": 17,
+        "E": 13
+      },
+      "note": "米白 + 淡紫条码竖线 + 衬线标题;AI 法务,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [],
+    "substitutions": [
+      "Suisse Works → Fraunces;Suisse Intl → Inter;Mono → JetBrains Mono;中文 Noto Serif SC / Noto Sans SC",
+      "业务从法务搜索改成会计 / 审计 AI 知识平台,品牌 Clearfold",
+      "条码竖线和条纹搜索带用 CSS 公式画;文档缩略图 / 连线自绘 SVG;logo 墙 → 虚构文字字标",
+      "滚动故事 → 文档芯片随滚动向中心漂移"
+    ],
+    "notes": "按序号 100,无 WARN,i18n 全过,tsc --strict 通过,无照片",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F1",
+    "source": "dark.design",
+    "url": "https://www.angellist.com/2023",
+    "domain": "angellist.com",
+    "dir": "template-inbox/angellist.com-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Cairnfield · Ink-Green Annual Review Long Page",
+    "titleZh": "Cairnfield · 墨绿底年度回顾长页",
+    "taste": {
+      "total": 82,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 14
+      },
+      "note": "深绿底 + 鲑鱼橙大字 + 等轴测插画 + 数据卡;年度回顾式金融站,插画要自绘"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [],
+    "substitutions": [
+      "品牌 grotesk → Inter;mono → JetBrains Mono;中文 Noto Sans SC",
+      "等轴测插画 → 自绘线框立方体 / 拱 / 柱 SVG;点阵纹理 → CSS radial-gradient",
+      "JS 翻牌数字 → CSS @property 计数 + 数字滚条",
+      "整页随滚动换强调色 → 每段固定强调色,导航跟随"
+    ],
+    "notes": "按序号 100(77/77),无 WARN,i18n 全过,tsc --strict 通过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://kyivcc.de/",
+    "domain": "kyivcc.de",
+    "dir": "template-inbox/kyivcc.de-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Crankside Cycle Club · Green Poster Membership Club Page",
+    "titleZh": "Crankside Cycle Club · 满版绿色海报风会员俱乐部官网",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 15,
+        "C": 19,
+        "D": 17,
+        "E": 16
+      },
+      "note": "绿色海报式大字 + 剪纸贴纸 + 倾斜白条 + FAQ 列表 + 表单;纯 CSS 可画(主题换成社区俱乐部)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [
+      "主题从大麻俱乐部改成城市骑行俱乐部,文案 / 权益 / 表单 / FAQ 全部重写",
+      "KTF Concrete → Archivo 800 / Archivo Black;中文 Noto Sans SC 900 / 700",
+      "黑色剪纸贴纸 → 自绘自行车 / 树 / 太阳 / 心形 SVG",
+      "倾斜白条按钮和歪斜输入框用 clip-path + rotate"
+    ],
+    "notes": "按序号 100(51/51),i18n 全过;2026-11-14 用户审核通过后上传(保留自绘剪纸 SVG)",
+    "id": "c08382160241"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://www.milamend.com/",
+    "domain": "milamend.com",
+    "dir": "template-inbox/milamend.com-20261107",
+    "scope": "site",
+    "category": "医疗健康",
+    "title": "Ovelle · Colour-Block Women’s Wellness Drink Site",
+    "titleZh": "Ovelle · 大圆角色块女性营养冲饮官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 17,
+        "D": 17,
+        "E": 14
+      },
+      "note": "蓝 / 米 / 橙圆角色块 + 大圆角卡 + 数据圆环;照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "33b44616b798",
+    "warns": [],
+    "substitutions": [
+      "Hooj → Outfit;F37 Zagma Mono → DM Mono;字标 → Fraunces;中文 Noto Sans SC",
+      "8 段视频 → Picsum 静态照片;产品袋 → 自绘 SVG;3D 数据图 → CSS conic-gradient 圆环",
+      "GSAP 跨区块包装袋 → 首屏随滚动位移"
+    ],
+    "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F2",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "dir": "template-inbox/labs.chaingpt.org-20261107",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Nodewell Labs · Serif Hairline-Grid Web3 Accelerator Site",
+    "titleZh": "Nodewell Labs · 衬线细线网格 Web3 加速器官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 16,
+        "E": 13
+      },
+      "note": "像素 / 终端风大字 + 白底网格 + 橙色点缀;机器人渲染要换几何 SVG"
+    },
+    "score": 99,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [
+      "手机端 #8 列数:原站 Swiper 轨道 22 张,模板 3 篇文章"
+    ],
+    "substitutions": [
+      "LabsAmiga → Silkscreen;RobotoMono → Roboto Mono;中文站酷庆科黄油体 / Noto Sans SC",
+      "机器人 3D / 橙色装置 / 视频 → 自绘几何 SVG + CSS 循环动画",
+      "logo 墙 → 虚构文字字标;头像 / 团队照 → Picsum 灰度",
+      "GSAP 标题动画 → clip-path 擦入",
+      "2026-11-13 用户要求:自绘装置 / 气泡 / 插画 → 2 段 Mixkit 视频 + 24 张 Unsplash 黑白照片;展示字 Silkscreen → Fraunces 600,中文标题 → Noto Serif SC"
+    ],
+    "notes": "按序号 99,i18n 全过,tsc --strict 通过;2026-11-13 换素材和字体后上传,compare.js 未重跑(原站探针数据已删,分数为换前)",
+    "id": "aab7acce8509"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F3",
+    "source": "minimal.gallery",
+    "url": "https://www.temporal.xyz/",
+    "domain": "temporal.xyz",
+    "dir": "template-inbox/temporal.xyz-20261107",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Epochline · Dark Dot-Field Web3 Research Lab Site",
+    "titleZh": "Epochline · 暗色点阵风 Web3 研究实验室官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 13
+      },
+      "note": "黑底 + 薄荷绿强调 + 点阵球体 + 代码块;链上交易研发公司,CSS 可画"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "已上传",
+    "warns": [
+      "桌面按序号 6/6 全过;手机端用 --mobile-map(原站手机首屏里多两块 nav 容器),不用 map 是 94"
+    ],
+    "substitutions": [
+      "Rand → Inter;JetBrains Mono 原样;中文 Noto Sans SC",
+      "点阵球 / 点阵波浪自写 canvas(斐波那契球 + 透视网格正弦波)",
+      "代码块 → 自写伪 CLI;logo 自绘;文章卡色块"
+    ],
+    "notes": "桌面 100,手机 --mobile-map 100,i18n 全过",
+    "id": "4b8d25784a13"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F3",
+    "source": "minimal.gallery",
+    "url": "https://wearewoodid.com/",
+    "domain": "wearewoodid.com",
+    "dir": "template-inbox/wearewoodid.com-20261107",
+    "scope": "site",
+    "category": "电商",
+    "title": "Burlwood · Cream & Orange Engraved Trophy Shop",
+    "titleZh": "Burlwood · 米白橙色木质奖杯定制网店",
+    "taste": {
+      "total": 76,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "米白 + 橙 + 深棕色块,奖牌 / 木牌商品卡;产品图可自绘 SVG"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "195bc9f927cf",
+    "warns": [],
+    "substitutions": [
+      "General Sans → Manrope;Melun High → Plus Jakarta Sans 800;中文 Noto Sans SC 900",
+      "开箱照 → Unsplash 山脊徒步者 + 深棕遮罩 + 自绘爆炸贴;木牌商品图 → 10 张对应赛事场景的 Unsplash 照片;四步动图 → 4 张 Unsplash 照片(2026-11-13 全部重换,共 32 张)",
+      "法语文案 / 赛事 / 价格全部虚构重写"
+    ],
+    "notes": "按序号 100(101/101),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F4",
+    "source": "minimal.gallery",
+    "url": "https://www.clicktherapeutics.com",
+    "domain": "clicktherapeutics.com",
+    "dir": "template-inbox/clicktherapeutics.com-20261107",
+    "scope": "site",
+    "category": "医疗健康",
+    "title": "Lumenroot · Sunlit Editorial Digital Therapeutics Site",
+    "titleZh": "Lumenroot · 阳光摄影风数字疗法官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 13
+      },
+      "note": "白底 + 青绿莫尔条纹同心圆 + 粗 grotesk + 浅蓝色块卡;数字医疗,CSS 可画"
+    },
+    "score": 97.6,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "da1270952479",
+    "exception": "严格分 97.6,用户 2026-11-13 看过换素材后的预览同意例外上传",
+    "warns": [
+      "#0 角色 other→hero:原站首屏区块只有 canvas 层,h1 不在里面;模板首屏带 h1,不为凑分移出",
+      "#8 角色 other→faq:模板手风琴带 aria-expanded(无障碍),脚本判成 faq;原站没有,不删"
+    ],
+    "substitutions": [
+      "Suisse Intl → Inter Tight;中文 Noto Sans SC",
+      "canvas 莫尔动画 → 自绘 SVG 径向辐条 + 同心圆",
+      "手机截图 → HTML/CSS 界面;logo 墙 → 虚构字标;配图 → CSS 线条色块",
+      "品牌 Lumenroot,不写疗效承诺"
+    ],
+    "notes": "97.6,两条 WARN 都是语义标记差异(色板 / 字号 / 区块数无 WARN),等用户定例外"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F4",
+    "source": "minimal.gallery",
+    "url": "https://www.dropdeadgenerous.org",
+    "domain": "dropdeadgenerous.org",
+    "dir": "template-inbox/dropdeadgenerous.org-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Passalong · Highlighter-Yellow Micro-Grant Experiment Site",
+    "titleZh": "Passalong · 荧光黄小额资助公益实验官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 15,
+        "E": 15
+      },
+      "note": "荧光黄 + 荧光笔高亮词 + 毛刺字形 + 散落拍立得;公益实验,照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [],
+    "substitutions": [
+      "Inter 原样;替换字形 Silkscreen + Jacquard 12,毛刺用 CSS 换字形 + 伪元素错位;中文 Noto Sans SC",
+      "剧照 GIF / 受助人照片 → Picsum 拍立得 + 自绘贴纸;媒体 logo → 虚构字标",
+      "荧光笔高亮 CSS 擦入"
+    ],
+    "notes": "按序号 100(85/85),i18n 全过,tsc --strict 通过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F5",
+    "source": "minimal.gallery",
+    "url": "https://findyourbeacon.app/",
+    "domain": "findyourbeacon.app",
+    "dir": "template-inbox/findyourbeacon.app-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Farlight · Navy Serif Freedom-Date Planner Landing Page",
+    "titleZh": "Farlight · 海军蓝衬线风财务自由日期规划落地页",
+    "taste": {
+      "total": 82,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 17,
+        "E": 16
+      },
+      "note": "海军蓝 + 衬线斜体标题 + 仿制图表卡 + 浅底交替;金融独立计算器,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "a71c6e6b437c",
+    "warns": [],
+    "substitutions": [
+      "Playfair Display / Inter 同名;JetBrains Mono;中文 Noto Serif SC / Noto Sans SC",
+      "产品截图 → HTML/CSS 仿制界面 + SVG 曲线;计算器自写复利推算,滑块实时重算",
+      "logo 自绘;同心光晕 CSS"
+    ],
+    "notes": "按序号 100(75/75),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F5",
+    "source": "minimal.gallery",
+    "url": "https://itprenewables.com/",
+    "domain": "itprenewables.com",
+    "dir": "template-inbox/itprenewables.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Ventmere · Gear-Tile Renewable Energy Consultancy",
+    "titleZh": "Ventmere · 彩色齿轮拼块可再生能源咨询官网",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "彩色齿轮拼块首屏 + 黄色条 + 橙色侧栏项目列表;能源咨询,拼块 CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [],
+    "substitutions": [
+      "taurusGrotesk → Inter;中文 Noto Sans SC",
+      "齿轮拼块 → 自绘 6 色 SVG,mix-blend multiply,固定 13×5 排列,加弹入 + 悬停旋转",
+      "项目照片 → Picsum;logo 自绘",
+      "筛选弹窗 → 行内可用筛选胶囊"
+    ],
+    "notes": "按序号 100(72/72),i18n 全过",
+    "deleted": "2026-11-14 用户看过预览后要求删除,不要再复刻这个站"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F6",
+    "source": "httpster",
+    "url": "https://www.campaignmonitor.com/company/annual-report/2016/",
+    "domain": "campaignmonitor.com",
+    "dir": "template-inbox/campaignmonitor.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Brightwire · Flat Blue Five-Chapter Annual Report",
+    "titleZh": "Brightwire · 满版蓝五章年度报告长页",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 19,
+        "D": 17,
+        "E": 17
+      },
+      "note": "2016 年报长页:纯蓝 / 绿 / 紫色块 + 巨型章节数字 + 白色线条图标 + 大数据数字;纯 CSS / SVG"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "已删除",
+    "warns": [
+      "25 块压缩成 20 块(首屏 + 5 章 + 致谢),--map 对齐 100,按序号 78",
+      "原站区块随视口高度放大,模板固定 740px"
+    ],
+    "substitutions": [
+      "Graphik → Plus Jakarta Sans;章节数字 Archivo 800 + background-clip 分色填充;中文 Noto Sans SC",
+      "手机 / 邮件 / 团队照 → HTML/CSS 手机、卡片、色带缩略图,无照片",
+      "白色线条图标自绘 SVG"
+    ],
+    "notes": "--map 100(55/55),i18n 全过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F7",
+    "source": "minimal.gallery",
+    "url": "https://www.greenlock.io",
+    "domain": "greenlock.io",
+    "dir": "template-inbox/greenlock.io-20261107",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Plumbline · Lilac Fan Serif Wealth Oversight Site",
+    "titleZh": "Plumbline · 淡紫扇叶衬线风财富监督官网",
+    "taste": {
+      "total": 80,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 15
+      },
+      "note": "淡紫 + 深绿扇形几何首屏 + 衬线标题 + 浅灰卡 + 产品列表;财富管理,几何 CSS 可画"
+    },
+    "score": 99,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "b828d4b69de8",
+    "warns": [
+      "#12 角色 other→footer:原站页脚是 <section>,模板用语义 <footer>"
+    ],
+    "substitutions": [
+      "Reckless Neue → Newsreader;Manrope 同名;中文 Noto Serif SC / Noto Sans SC",
+      "扇形位图 → 自绘 9 片 SVG 扇叶,依次展开 + 摆动",
+      "几何体 / 图标 / 月桂徽章自绘;银行 logo → 虚构字标走马灯;视频去掉"
+    ],
+    "notes": "按序号 99(70/71),i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F6",
+    "source": "minimal.gallery",
+    "url": "https://www.cantor8.io/",
+    "domain": "cantor8.io",
+    "dir": "template-inbox/cantor8.io-20261107",
+    "scope": "site",
+    "category": "Web3",
+    "title": "Halyard · Cobalt Pixel-Seam Web3 Infrastructure Site",
+    "titleZh": "Halyard · 钴蓝像素过渡 Web3 基础设施官网",
+    "taste": {
+      "total": 77,
+      "scores": {
+        "A": 16,
+        "B": 14,
+        "C": 16,
+        "D": 16,
+        "E": 15
+      },
+      "note": "钴蓝满版 + 白色放射线球 + 线路图纹理 + 黑色产品区;Web3 基础设施"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "e99fb857f715",
+    "warns": [],
+    "substitutions": [
+      "PP Neue Montreal → Work Sans;Fragment Mono 原样;中文 Noto Sans SC",
+      "放射线 canvas → 代码生成 SVG 球(220 辐条 + 120 点);线路纹理自绘,随滚动描画;像素过渡 → 固定种子 25 列网格",
+      "logo 墙 → 8 个虚构字标;芯片 / 新闻图 → 自绘线条 SVG"
+    ],
+    "notes": "按序号 100(99/99),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F8",
+    "source": "minimal.gallery",
+    "url": "https://www.cassettemusic.com/",
+    "domain": "cassettemusic.com",
+    "dir": "template-inbox/cassettemusic.com-20261107",
+    "scope": "site",
+    "category": "其他",
+    "title": "Spindle · Black & Neon-Yellow Music Curation Studio Site",
+    "titleZh": "Spindle · 黑底荧光黄音乐策划工作室官网",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 16,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "黑底 + 荧光黄巨型字标 + 拼贴照片 + 五条彩色色带服务列表;音乐品牌机构,色带 CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "1920/2560 原站拼贴随宽度放大,模板不变"
+    ],
+    "substitutions": [
+      "Apercu → DM Sans / DM Mono;字标 Archivo 900 宽体 SVG text;中文 Noto Sans SC",
+      "拼贴 → Picsum 灰度 + multiply 色块 + 自绘磁带 / 撕纸 / 笔刷 SVG",
+      "16 个客户 logo → 虚构字标;视频去掉;放射纹 CSS"
+    ],
+    "notes": "按序号 100(65/65),i18n 全过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F9",
+    "source": "minimal.gallery",
+    "url": "https://drasa.uk/",
+    "domain": "drasa.uk",
+    "dir": "template-inbox/drasa.uk-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "Tondo · Magenta Geometric-Wordmark Studio & Collective Site",
+    "titleZh": "Tondo · 品红几何字标设计工作室与创意集体官网",
+    "taste": {
+      "total": 84,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 16
+      },
+      "note": "品红首屏几何字标 + 浅紫 / 米白色块段 + 彩色头像网格 + 橙色作品卡;studio,CSS 可画"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "0f4e4e2dfbf8",
+    "warns": [],
+    "substitutions": [
+      "几何字标 → 自绘 TONDO SVG;成员头像 / 字母图标 → 15 个自绘几何字母 SVG;作品缩略图 → 色块 + 几何",
+      "Geist / Geist Mono 原样;中文 Noto Sans SC",
+      "创始人照 → Picsum;奖项徽章去掉"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F10",
+    "source": "minimal.gallery",
+    "url": "https://www.hex.inc/",
+    "domain": "hex.inc",
+    "dir": "template-inbox/hex.inc-20261107",
+    "scope": "site",
+    "category": "作品集",
+    "title": "QUAD · Mint-on-Ink Creative Studio Case Index",
+    "titleZh": "QUAD · 墨绿底薄荷绿创意工作室案例长列表",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 15,
+        "C": 16,
+        "D": 16,
+        "E": 14
+      },
+      "note": "深绿黑底 + 薄荷绿几何字标 + 彩色案例卡;studio,案例图可用色块"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "案例 23 条 → 15 条,页面总高保持 ±30% 内"
+    ],
+    "substitutions": [
+      "Lausanne → Inter Tight;中文 Noto Sans SC",
+      "首屏几何 / 像素字标自绘 SVG;24 个视频 → 彩色外框 + 自绘抽象图形 + 虚构客户字标",
+      "客户 logo → 17 个虚构字标"
+    ],
+    "notes": "按序号 100(78/78),i18n 全过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F10",
+    "source": "httpster",
+    "url": "https://sometimesalways.com.au/",
+    "domain": "sometimesalways.com.au",
+    "dir": "template-inbox/sometimesalways.com.au-20261107",
+    "scope": "site",
+    "category": "电商",
+    "title": "Now & Often · Retro Poster Wine Shop",
+    "titleZh": "Now & Often · 复古海报风葡萄酒网店",
+    "taste": {
+      "total": 79,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 17,
+        "D": 16,
+        "E": 14
+      },
+      "note": "橙红 + 奶黄 + 绿色复古海报风酒铺,爆炸贴标签 + 商品网格;酒瓶照片可换"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "e5b1a62e4852",
+    "warns": [
+      "商品网格实测 4×9(初筛估 4×4)"
+    ],
+    "substitutions": [
+      "Founders Grotesk → Schibsted Grotesk;Sunset Serial → Young Serif;手写海报字 → Bowlby One + 描边 + 叠影,草书 Leckerli One;中文 Noto Sans SC",
+      "酒瓶 → Unsplash 实拍 49 张(2026-11-13 用户要求从自绘 SVG 换成真实酒瓶);灯芯绒沙发 → 纯 CSS;爆炸贴自绘 20 角星",
+      "Black Friday 文案 → 虚构品牌春季发布 + 任选六瓶 75 折;36 个酒名自写"
+    ],
+    "notes": "按序号 100(69/69),i18n 全过,tsc --strict 通过"
+  },
+  {
+    "date": "2026-11-07",
+    "batch": "F11",
+    "source": "httpster",
+    "url": "https://howmanyplants.com/",
+    "domain": "howmanyplants.com",
+    "dir": "template-inbox/howmanyplants.com-20261107",
+    "scope": "site",
+    "category": "教育",
+    "title": "Sill & Sprout · Bookshelf Wordmark Plant Care Guide",
+    "titleZh": "Sill & Sprout · 书架字标植物养护指南",
+    "taste": {
+      "total": 78,
+      "scores": {
+        "A": 17,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 13
+      },
+      "note": "米白 + 橄榄绿线描植物架 + 巨型字标 + 插画卡;教育(植物指南);插画要自绘"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "中文打字机字用 LXGW WenKai(jsDelivr),artifact 查看器里会被拦"
+    ],
+    "substitutions": [
+      "Hellenic Typewriter → Courier Prime;Chromatica → Outfit;中文 LXGW WenKai / Noto Sans SC",
+      "手绘植物插画 → 自绘几何 SVG;书架字标 → 巨型 Outfit 字母 + 橄榄绿架线",
+      "h1 改为视觉隐藏的页面标题"
+    ],
+    "notes": "按序号 100(62/62),i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S13",
+    "source": "dark.design",
+    "url": "https://madebyarticle.com/",
+    "domain": "madebyarticle.com",
+    "dir": "template-inbox/madebyarticle.com-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Mettle · Giant Wordmark Contact Footer",
+    "titleZh": "Mettle · 巨型字标联系页脚",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 浅灰蓝巨型字标占满 + 顶部一行联系语 + 底部小链接;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "原站页脚无 max-width,宽屏字标跟着放大"
+    ],
+    "substitutions": [
+      "Suisse Intl → Inter Tight 400;Rhymes Display → Instrument Serif;中文 Noto Serif SC / Noto Sans SC",
+      "SVG 字标 → 文字 Mettle,字号 = 容器宽 × 0.39;颗粒 feTurbulence"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S13",
+    "source": "dark.design",
+    "url": "https://13g.fr/",
+    "domain": "13g.fr",
+    "dir": "template-inbox/13g.fr-features-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "功能介绍",
+    "title": "Plover · Tilted Capsule Sector Features",
+    "titleZh": "Plover · 倾斜彩色胶囊行业介绍",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 17,
+        "D": 16,
+        "E": 19
+      },
+      "note": "深绿黑底 + 四个彩色胶囊竖条(绿/黄/紫/粉)各带黑色圆箭头按钮 + 左侧标题段落 + 标签胶囊;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "b628a99e6151",
+    "warns": [
+      "原站宽屏随视口放大,模板固定 px"
+    ],
+    "substitutions": [
+      "正文 Spline Sans 同名(Google Fonts)、中文 Noto Sans SC;标题和胶囊标签 2026-11-13 按用户要求换成 Instrument Serif / Noto Serif SC(有意偏离原站)",
+      "客户 logo 圆片 → 自绘几何 SVG;胶囊加顶部高光 + 内发光",
+      "原站交互是点击(箭头滑开、logo 升起、标签切换),照做;手机端两行两列"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S14",
+    "source": "minimal.gallery",
+    "url": "https://interise.co/",
+    "domain": "interise.co",
+    "dir": "template-inbox/interise.co-features-20261108",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "功能介绍",
+    "title": "Kilnhouse · Numbered Services Accordion",
+    "titleZh": "Kilnhouse · 编号服务手风琴",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 17
+      },
+      "note": "白底 + 被裁切的巨型字 Solutions + 01/02/03 编号手风琴(展开一行是两栏说明 + 链接列);纯排版"
+    },
+    "score": 94,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "#0 角色 stats→faq:原站因 01/02/03 数字被猜成 stats,预览因 3 个 aria-expanded 被猜成 faq;同一块,不删无障碍属性凑分",
+      "宽屏原站巨字随视口放大,预览固定"
+    ],
+    "substitutions": [
+      "Inter Tight 同名;中文 Noto Sans SC",
+      "巨字实测完整显示(初筛截图从块顶开始所以像被裁),按实测做",
+      "行头 div → h3 + button aria-expanded;一次只开一行"
+    ],
+    "notes": "94,唯一 WARN 是角色猜测假象,等用户定例外",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S14",
+    "source": "dark.design",
+    "url": "https://capetowndamlevels.co.za/",
+    "domain": "capetowndamlevels.co.za",
+    "dir": "template-inbox/capetowndamlevels.co.za-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "数据展示",
+    "title": "Brimwater · Serif Reservoir Ledger Stats",
+    "titleZh": "Brimwater · 衬线水库数据台账",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 衬线标题 + 六个水库数据条目(名称 + 等宽小字百分比 + 说明)+ 右下订阅卡;编辑式数据块"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "2ca8b52408c5",
+    "warns": [
+      "订阅卡原站是全站 fixed 层,模板做成块右下角的绝对定位层;手机端隐藏(照原站)",
+      "手机端单独重跑 extract.js,块切成 3 段,预览同样 3 段"
+    ],
+    "substitutions": [
+      "Playfair Display / Barlow / IBM Plex Mono 同名;中文 Noto Serif SC / Noto Sans SC",
+      "城市和六座水库全部虚构(Fennmoor / Tarnby Basin),数字全部虚构",
+      "加了百分比计数动效(原站无,README 已写)"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S15",
+    "source": "dark.design",
+    "url": "https://www.stellar.work/",
+    "domain": "stellar.work",
+    "dir": "",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "CTA 横幅",
+    "title": "",
+    "titleZh": "",
+    "taste": {
+      "total": 0,
+      "scores": {},
+      "note": "拼图标签看错站,德语衬线 CTA 不是这个站的"
+    },
+    "score": 0,
+    "mode": "",
+    "status": "失败",
+    "warns": [
+      "子代理采集后 #10 是三栏页脚,整页没有描述的块;未生成目录"
+    ],
+    "substitutions": [],
+    "notes": "主流程选块时没有单独核对截图(违反了 11-06 加的规则)"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S15",
+    "source": "minimal.gallery",
+    "url": "https://www.futuresnoops.com/en",
+    "domain": "futuresnoops.com",
+    "dir": "template-inbox/futuresnoops.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "功能介绍",
+    "title": "Tidewise · Photo Backdrop Principle Cards",
+    "titleZh": "Tidewise · 照片底五张原则卡",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 14,
+        "C": 18,
+        "D": 16,
+        "E": 19
+      },
+      "note": "全幅照片底 + 居中标题 + 五张橙红色竖卡(原则列表);照片可换 Picsum"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "手机端 #0 列数 1→5:brief 要求手机端横向滑动一排,extract.js 算成 5 列,属有意替代"
+    ],
+    "substitutions": [
+      "Graphik → Be Vietnam Pro;中文 Noto Sans SC",
+      "背景照片 → Picsum 1011 + 深色渐变遮罩;卡片色实测 #ff4e00",
+      "五条原则文案自写"
+    ],
+    "notes": "95,唯一 WARN 是手机端横滑设计差异,等用户定例外",
+    "deleted": "2026-11-13 用户看过后要求删除(删除前状态:未达标)"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S16",
+    "source": "minimal.gallery",
+    "url": "https://www.gulled.se/",
+    "domain": "gulled.se",
+    "dir": "template-inbox/gulled.se-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Brygga · Giant Wordmark Showroom Footer",
+    "titleZh": "Brygga · 巨型字标展厅页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "深灰底 + 四列小字(订阅 / 联系 / 社交 / 探索)+ 底部出血巨型小写字标;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "字标实测完整显示在左下(初筛以为被裁切),按实测做"
+    ],
+    "substitutions": [
+      "FT Aktual → Hanken Grotesk;字标 Bricolage Grotesque 700 窄体;中文 Noto Sans SC",
+      "品牌 Brygga(虚构丹麦家具展厅),城市 / 地区重写;Newsletter 弹窗不做"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S16",
+    "source": "minimal.gallery",
+    "url": "https://cultholdings.co/",
+    "domain": "cultholdings.co",
+    "dir": "template-inbox/cultholdings.co-features-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "功能介绍",
+    "title": "Larkspur Holdings · Four Outlined Glyph Principles",
+    "titleZh": "Larkspur Holdings · 四格细线图形原则",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 15,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 四个描边方格各一个白色线条几何图 + 等宽大写小标;纯 SVG"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "桌面端 #4 含上方的子品牌 logo 行,模板只做四格;原站内容区无宽度上限,模板封顶 1124px"
+    ],
+    "substitutions": [
+      "PragmaticaCondensed → Roboto Condensed;中文 Noto Sans SC",
+      "四个 SVG 图 → 自绘内联 SVG,加描画 + 闪点动效(原站静态)",
+      "文案全部重写(Larkspur Holdings)"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S17",
+    "source": "httpster",
+    "url": "https://byborre.com/",
+    "domain": "byborre.com",
+    "dir": "template-inbox/byborre.com-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 9,
+    "category": "页脚",
+    "title": "Purlhaus · Knit-Texture Slogan Footer",
+    "titleZh": "Purlhaus · 针织纹理标语页脚",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 19,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底 + 巨型「Vision, knitted」(第二个词带针织像素纹理)+ 字标 + 四列链接;纹理可用 CSS mask"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "初筛 #10 → 采集 #9;标语原站是 SVG 图,标题字号未计分,手工量 160 vs 157px"
+    ],
+    "substitutions": [
+      "Helvetica Neue → Inter;中文 Noto Sans SC",
+      "SVG 标语 + 针织图 mask → 文字 + 纯 CSS mask(两层 repeating-linear-gradient 小孔,缓慢下移)",
+      "字标自绘双 V 针脚 SVG;标语「Ideas, looped」自写"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S17",
+    "source": "minimal.gallery",
+    "url": "https://www.folkkombucha.dk/",
+    "domain": "folkkombucha.dk",
+    "dir": "template-inbox/folkkombucha.dk-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 13,
+    "category": "页脚",
+    "title": "Tove · Cobalt Wordmark Footer",
+    "titleZh": "Tove · 钴蓝巨型字标页脚",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 18,
+        "B": 13,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "钴蓝满版 + 白色衬线巨型字标左下 + 等宽大写三栏链接 + 描边胶囊;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "原站字标是固定尺寸图片,本模板用 vw 缩放,宽屏页脚更高",
+      "手机端整页采集里没有页脚,单独重跑 extract.js 后原站页脚被拆成 2 块,预览也是 2 块",
+      "页脚比首屏矮,封面下半约一半是白色背景",
+      "原站页脚下方的版权/支付图标条和悬浮会员按钮不属于这一块,未做"
+    ],
+    "substitutions": [
+      "ABC Diatype → Inter 400",
+      "ABC Diatype Semi Mono → DM Mono 400",
+      "衬线字标图片 → Libre Caslon Display 文字「Tove」+ Inter 大写副标",
+      "中文 → Noto Sans SC 400",
+      "文案、地址、导航名称全部自写(虚构活菌茶酿造坊 Tove)"
+    ],
+    "notes": "按序号 100(21/21),i18n 1440/390 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S18",
+    "source": "minimal.gallery",
+    "url": "https://www.gonefishing.studio/",
+    "domain": "gonefishing.studio",
+    "dir": "template-inbox/gonefishing.studio-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 5,
+    "category": "CTA 横幅",
+    "title": "Slackwater · Giant Pill Contact CTA",
+    "titleZh": "Slackwater · 巨型胶囊联系 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 14,
+        "C": 18,
+        "D": 17,
+        "E": 19
+      },
+      "note": "黑底 + 两行白标题 + 一个占满整宽的米白巨型胶囊按钮「GET IN TOUCH」+ 底部小链接;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "原站 DOM 是 <footer>,按 CTA 横幅做;手机端序号 #10"
+    ],
+    "substitutions": [
+      "Gerstner Programm → Instrument Sans 400/500",
+      "中文 → Noto Sans SC",
+      "文案、邮箱、社交平台全部自写(虚构品牌 Slackwater)"
+    ],
+    "notes": "按序号 100(单块基准),i18n 全过;仓库首个 CTA 横幅",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S18",
+    "source": "minimal.gallery",
+    "url": "https://kitskinkind.com.au/",
+    "domain": "kitskinkind.com.au",
+    "dir": "template-inbox/kitskinkind.com.au-footer-20261108",
+    "scope": "section",
+    "sectionIndex": 4,
+    "category": "页脚",
+    "title": "Lilt · Giant Slab Wordmark Footer",
+    "titleZh": "Lilt · 巨型粗衬线字标页脚",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 19,
+        "B": 14,
+        "C": 18,
+        "D": 18,
+        "E": 19
+      },
+      "note": "米白底 + 深红等宽小字(订阅框、链接)+ 巨型深红粗衬线字标出血;纯 CSS"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "只裁 sections+nav、保留整页 tokens 时 68 分,WARN 全来自其他块;按单块重跑 extract.js 基准为 100",
+      "封面 1440×900 首屏截掉字标下半",
+      "h1–h3、small、按钮原页脚没有,未计分,手工量过尺寸与位置"
+    ],
+    "substitutions": [
+      "自定义打字机衬线 → Courier Prime 400 + 0.077em 字距",
+      "手绘 SVG 字标 → Alfa Slab One 文字「lilt:」,按容器宽度缩放",
+      "SVG 点线 → repeating-linear-gradient",
+      "中文 Noto Serif SC;文案自写(虚构护肤品牌 Lilt),邮箱框带校验与订阅成功态"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "dark.design",
+    "url": "https://trionn.com/",
+    "domain": "trionn.com",
+    "dir": "template-inbox/trionn.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "数据展示",
+    "title": "Morrowfield · Flip-up Key Figure Cards",
+    "titleZh": "Morrowfield · 翻起式数据卡片",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "三张卡(照片/数字圆/深色)+ 合作伙伴行,灰渐变底"
+    },
+    "score": 92,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "f1ed5d51901c",
+    "warns": [
+      "列数 原站 5 / 预览 3、卡片数 原站 0 / 预览 3:原站在 scrollY 0 采集时三张卡还没翻起(opacity 0),extract.js 跳过,只数到合作方一行;滚进视口后复核原站也是 3 卡,属测量假象",
+      "83→92→92 连续不涨停止;未用 --map,未改原站数据"
+    ],
+    "substitutions": [
+      "familjen → Instrument Serif;neueHaas → DM Sans;中文 Noto Serif SC / Noto Sans SC(2026-11-13 用户要求换英语字体)",
+      "卡片循环视频 → Unsplash 静态人像;2026-11-13 另加标题胶囊小图、卡 2 照片圆环、卡 3 头像组",
+      "奖项 logo 轮换 → 5 个自绘几何 SVG",
+      "合作方 logo → 虚构文字字标",
+      "手机端钉住横移 → 原生横向 scroll-snap + 合作方走马灯",
+      "底色按实测 #d2d2d2→#ffffff"
+    ],
+    "notes": "严格分 92,两项差分是原站采集状态造成的假象;待用户定例外",
+    "exception": "2026-11-13 用户看过预览后同意按例外发布(compare 分 92,未达标)"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://kyivcc.de/",
+    "domain": "kyivcc.de",
+    "dir": "template-inbox/kyivcc.de-faq-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "FAQ",
+    "title": "Furrow Commons · Green Poster Plus-Sign FAQ",
+    "titleZh": "Furrow Commons · 绿底海报风加号 FAQ",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "绿底黑字超粗压缩大写问题列表 + 右侧粗 + 号,无边框海报式手风琴"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "原站实测底色 #347e3d、桌面侧边距 40px(初筛描述有偏差,按实测做);问题/答案字号 extract.js 读不到,1440/1920/2560 手工量过一致",
+      "仓库没有 node_modules,App.tsx 只做了部分类型检查"
+    ],
+    "substitutions": [
+      "KTF Concrete 700 → Archivo 900 + font-stretch 80% 大写",
+      "答案 Arial Black → Archivo 900 font-stretch 112%",
+      "中文 Noto Sans SC 900/700",
+      "jQuery slideDown → CSS grid-rows 0fr→1fr",
+      "题材改为虚构社区花园 Furrow Commons,文案全部重写"
+    ],
+    "notes": "按序号 100,i18n 全过;仓库首个 FAQ",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "httpster",
+    "url": "https://designedbywomen.org/",
+    "domain": "designedbywomen.org",
+    "scope": "section",
+    "dir": "template-inbox/designedbywomen.org-grid-20261108",
+    "sectionIndex": 2,
+    "category": "产品/作品网格",
+    "title": "Ardent Archive · Draggable Exhibition Gallery",
+    "titleZh": "Ardent Archive · 可拖拽展览画廊",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 16,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑底大衬线标题 + 橙色胶囊 + 高低错落的 4 图横向画廊"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [
+      "宽屏:原站标题按 6.25vw 缩放,预览固定 90px",
+      "手机端每屏改为 2 列错落 4 图(原站一屏一图)"
+    ],
+    "substitutions": [
+      "DBW → DM Serif Display;Lelo → Figtree;中文 Noto Serif SC / Noto Sans SC",
+      "Swiper → 原生横向 scroll-snap + 拖拽 + 箭头",
+      "展品图 Picsum 157/225/942/39/954/488/949/26;后来换成 Unsplash 照片",
+      "文案自写(虚构展览机构 Ardent Archive)"
+    ],
+    "notes": "按序号 100,i18n 全过;仓库首个产品/作品网格;2026-11-14 用户审核通过后上传",
+    "id": "7b2abfb062ca"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S19",
+    "source": "httpster",
+    "url": "https://designedbywomen.org/",
+    "domain": "designedbywomen.org",
+    "scope": "section",
+    "dir": "template-inbox/designedbywomen.org-cta-20261108",
+    "sectionIndex": 4,
+    "category": "CTA 横幅",
+    "title": "Ardent Archive · Maker of the Month Split Banner",
+    "titleZh": "Ardent Archive · 本月创作者分屏横幅",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "左黑右照片分屏,跑马灯衬线姓名,描边胶囊按钮"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "已上传",
+    "warns": [
+      "按序号 96:原站手机端被 extract.js 拆成 3 块(肖像 / 跑马灯 / 作品+按钮),预览是 1 块,--mobile-map 1:0 后 100;桌面端未用 map 全过",
+      "宽屏:原站姓名按 6.25vw 缩放,预览固定 90px / 877px"
+    ],
+    "substitutions": [
+      "DBW → DM Serif Display;Lelo → Figtree;中文 Noto Sans SC",
+      "JS 跑马灯 → CSS 无限位移",
+      "肖像 Picsum 1027 + grayscale,作品 Picsum 951;2026-11-13 换成 Unsplash 照片",
+      "设计师改为虚构人物 Isolde Varenne,文案自写"
+    ],
+    "notes": "--map 100,i18n 全过;2026-11-14 用户审核通过后上传",
+    "id": "aba51fd08528"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "scope": "section",
+    "dir": "template-inbox/labs.chaingpt.org-grid-20261108",
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "title": "Cogwright Labs · Pixel-Type Portfolio Card Slider",
+    "titleZh": "Cogwright Labs · 像素标题项目卡片滑动网格",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "格纸底,像素显示字 PORT FOLIO 标题卡 + 横向滚动的项目卡(字标 + 2×2 数据格)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "宽屏:原站随视口放大,预览固定 1320px",
+      "封面从页面下移 84px 处截,整块入首屏"
+    ],
+    "substitutions": [
+      "LabsAmiga → Pixelify Sans 500;中文 ZCOOL QingKe HuangYou",
+      "RobotoMono → Roboto Mono;中文 Noto Sans SC",
+      "3D 管道机器人渲染 → 手绘 SVG 管线 / 节点 / 橙色枢纽",
+      "真实项目 logo → 14 个虚构项目名 + 4 个自绘几何标",
+      "Swiper → 自写 translateX 滑块",
+      "题材改为硬件 / 机器人孵化器,数字全部虚构"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S20",
+    "source": "minimal.gallery",
+    "url": "https://labs.chaingpt.org/",
+    "domain": "labs.chaingpt.org",
+    "scope": "section",
+    "dir": "template-inbox/labs.chaingpt.org-faq-20261108",
+    "sectionIndex": 9,
+    "category": "FAQ",
+    "title": "Cogwright Labs · Hairline Grid FAQ with Notched Toggles",
+    "titleZh": "Cogwright Labs · 细线网格 FAQ 与切角按钮",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "格纸网格头部(FAQ 字标卡 / 3D 小物 / 标题)+ 等宽字问题行,橙色切角 + 号"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "按实测而非 brief:橙色 #ff7120,切角在左上 + 右下,加号深色,分割线 #9e9e9e",
+      "宽屏:预览固定 1320px"
+    ],
+    "substitutions": [
+      "LabsAmiga → Pixelify Sans 500;中文 ZCOOL QingKe HuangYou",
+      "RobotoMono → Roboto Mono;中文 Noto Sans SC",
+      "3D 接头渲染 → CSS 三根交叉空心管",
+      "加减号图片 → lucide Plus/Minus",
+      "7 组问答自写(硬件孵化器)"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S21",
+    "source": "minimal.gallery",
+    "url": "https://www.cassettemusic.com/",
+    "domain": "cassettemusic.com",
+    "dir": "template-inbox/cassettemusic.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Midrange · Grain Wordmark VU-Meter Hero",
+    "titleZh": "Midrange · 颗粒字标电平表首屏",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "黑色颗粒底,通栏超大黄色字标,胶囊标签导航 + 右侧标语,底部黄色均衡器条"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "6c4143a1797f",
+    "warns": [
+      "初筛写均衡器两列 5 条,采集是 8×8 动态电平表,按采集做",
+      "手机端按原站:胶囊折进 MENU,右侧 6 列电平",
+      "语言开关放城市行下方右侧(字标顶满页顶)"
+    ],
+    "substitutions": [
+      "字标图片 → Archivo 900 wdth 125 + JS scaleX 撑满 + SVG 噪点 background-clip",
+      "Apercu Pro → DM Sans;Apercu Mono → JetBrains Mono;中文 Noto Sans SC",
+      "Lottie 均衡器 → 8×8 div 正弦驱动(减少动态时静止)",
+      "位图颗粒 → 3 层 SVG feTurbulence",
+      "星形 Logo → 自绘 6 臂齿轮 SVG 慢转"
+    ],
+    "notes": "按序号 100(第一轮 93,胶囊圆角修正后 100),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S22",
+    "source": "navbar.gallery",
+    "url": "https://www.supaste.com/",
+    "domain": "supaste.com",
+    "dir": "template-inbox/supaste.com-nav-20261108",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Clipnest · Hanging Tab Navbar",
+    "titleZh": "Clipnest · 悬挂标签式导航栏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "亮蓝底上悬挂的黑色下圆角胶囊导航,左图标字标、中 6 链接、右白色 Download"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "d31015c3f045",
+    "warns": [
+      "舞台渐变按截图取样 #1a33b8→#a2dffc(上深下浅,和 brief 相反);图标 30px、下圆角 18px 按实测",
+      "原站汉堡是 div,预览改为 button,compare 数据 hasMenuButton:true(实测菜单存在)"
+    ],
+    "substitutions": [
+      "Inter Display → Inter;中文 Noto Sans SC",
+      "App 图标图片 → CSS 渐变方块 + 自绘剪贴板 SVG;苹果 logo → lucide Download",
+      "SVG 反圆角 → ::before/::after + radial-gradient",
+      "外层 fixed、内层 relative:舞台居中 translateY,滚动后吸顶"
+    ],
+    "notes": "按序号 100(20/20),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S22",
+    "source": "navbar.gallery",
+    "url": "https://consensys.io/",
+    "domain": "consensys.io",
+    "dir": "template-inbox/consensys.io-nav-20261108",
+    "scope": "section",
+    "sectionIndex": "nav",
+    "category": "导航栏",
+    "title": "Gridmoor · Split Pill Nav",
+    "titleZh": "Gridmoor · 双胶囊导航",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 16,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "近黑底,荧光绿圆形 Logo 嵌进深灰胶囊链接组,右侧 Contact us 胶囊 + 圆形箭头"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "按实测:荧光绿 #cefd54、Logo 48px、胶囊 #1d1d1d、链接 14px、4 项是下拉按钮",
+      "裁剪数据的 pageHeight 取预览舞台 + 填充高度、container 设 null(README 写明)",
+      "宽屏用 zoom = min(width,1920)/1440 模拟原站流式缩放"
+    ],
+    "substitutions": [
+      "Atyp → Manrope;中文 Noto Sans SC",
+      "WebGL 首屏 → #121212 舞台 + 两处 9% 荧光绿光斑",
+      "Logo → 自绘 L 形 + 点 SVG 于荧光绿圆盘",
+      "通栏 Lottie 下拉 → 圆角面板 clip-path 展开",
+      "手机菜单 Lottie 图形条 → 5 个 CSS 几何色块",
+      "文案改为虚构开发者基础设施品牌"
+    ],
+    "notes": "按序号 100;下滑隐藏左胶囊、上滑恢复、白底区变浅色主题;i18n 四种组合全过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S23",
+    "source": "httpster",
+    "url": "https://www.brinkerhoffpoetry.org/",
+    "domain": "brinkerhoffpoetry.org",
+    "dir": "template-inbox/brinkerhoffpoetry.org-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Wrenmoor · Serif Headline Over Inset Photo Hero",
+    "titleZh": "Wrenmoor · 衬线标题压图首屏",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "深茄紫底,右侧大幅风景照偏置,衬线大标题压在照片左缘,左下小号大写下划线链接"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "436f4e2e2ba1",
+    "warns": [
+      "第一轮 94:照片层铺满整块被 extract.js 当成区块;修正后 100",
+      "标题整块上浮(逐字拆分会破坏中英切换)",
+      "原站数据裁剪用隐藏其他块重跑 extract.js,pageBackground 取 #231b1d"
+    ],
+    "substitutions": [
+      "AdrianFine / AdrianText → Newsreader 400;中文 Noto Serif SC",
+      "照片 → Unsplash 暮色礁石海岸(Jean Vella;2026-11-13 换,原 Picsum 图打不开)",
+      "文案自写(虚构文学基金会 Wrenmoor)"
+    ],
+    "notes": "按序号 100,1920/2560 按原站实测复刻,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S25",
+    "source": "minimal.gallery",
+    "url": "https://rig.ai/",
+    "domain": "rig.ai",
+    "dir": "template-inbox/rig.ai-features-20261108",
+    "scope": "section",
+    "sectionIndex": 1,
+    "category": "功能介绍",
+    "title": "Vettrail · Scanline Problem Grid with Wireframe Flow",
+    "titleZh": "Vettrail · 扫描线问题网格与线框流程图",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "近黑扫描线底,等宽字标签 + 大标题,左 1/3 蓝色线框流程图,右 2×2 细线分格功能条目"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "手机端原站被拆成 #1–#6,裁剪数据保留六块",
+      "第一轮 96:裁剪 pageHeight 只有块高,改为块高 + 上下 10vh 后 100",
+      "实测底色 #151e1d、正文 12.8px;REWORK 回路是红色 #ed462d"
+    ],
+    "substitutions": [
+      "Chalet → Inter Tight 700;Instrument Sans / Chivo Mono 保留;中文 Noto Sans SC",
+      "12s 队列动画 → 自绘 SVG + CSS 循环队列 / 虚线流",
+      "纸纹未复现,扫描线用 repeating-linear-gradient",
+      "文案全部自写(代码审查主题)"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S24",
+    "source": "httpster",
+    "url": "https://bielkeyang.com/",
+    "domain": "bielkeyang.com",
+    "dir": "template-inbox/bielkeyang.com-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 10,
+    "category": "CTA 横幅",
+    "title": "Ostra & Lind · Team Portrait Contact CTA",
+    "titleZh": "Ostra & Lind · 团队肖像联系 CTA",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "深海军蓝底带淡网格纹,两行衬线邀请语 + 淡黄胶囊按钮,三张团队肖像 + 等宽字联系方式,右栏地址 / 社交 / 标签胶囊"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "4a146dc08c2b",
+    "warns": [
+      "标题字体实为几何无衬线 Deckard,非 brief 猜的衬线;实测底色 #0e1527、按钮 #f5e3a3、肖像圆角 10px",
+      "原站 body 色在块周围看不到,pageBackground 取 #0e1527",
+      "IBM Plex Mono 略宽,1440 标签胶囊折行 2/3/3"
+    ],
+    "substitutions": [
+      "Deckard → Instrument Serif 400(用户 2026-11-13 要求换成艺术感衬线字,有意偏离原站;原为 Figtree);ABC Rom Mono → IBM Plex Mono;中文标题 Noto Serif SC、小字 Noto Sans SC",
+      "指针响应 canvas 条纹 → 静态 CSS 双层渐变 + 径向遮罩",
+      "肖像 Unsplash 三张正面纯色布景照(原 Picsum,用户网络打不开)",
+      "人名、职位、地址、标签全部虚构(设计工作室 Ostra & Lind)"
+    ],
+    "notes": "按序号 100(单块基准,换字体和照片之前测的,之后未重跑),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S25",
+    "source": "minimal.gallery",
+    "url": "https://neuemontreal.com/",
+    "domain": "neuemontreal.com",
+    "dir": "template-inbox/neuemontreal.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Port Velmora · Red Poster Type Hero",
+    "titleZh": "Port Velmora · 红色海报字标首屏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "正红海报底,左上两行白色粗无衬线,细黑分隔线,右上锯齿圆环印章,下半超大黑色字标 + 右下复古街景照"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "手机端按 brief(照片在字标下方),原站照片在上方",
+      "裁剪数据:页面底色 #1a1a1a → #d82f2f,去掉只来自导航的颜色 / 按钮 / 圆角,补实测标题色 #ebebeb"
+    ],
+    "substitutions": [
+      "PP Neue Montreal → Inter Tight;中文 Noto Sans SC",
+      "SVG 字标图片 → 文字「Port / Velmora」14.9vw",
+      "Lottie 字母环印章 → 自绘 14 段锯齿 SVG 环 24s 旋转",
+      "纸纹图片 → SVG feTurbulence",
+      "复古街景视频 → Picsum 164 + 暖色滤镜"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S26",
+    "source": "minimal.gallery",
+    "url": "https://www.aspensearch.com/",
+    "domain": "aspensearch.com",
+    "dir": "template-inbox/aspensearch.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 5,
+    "category": "数据展示",
+    "title": "Talbrook Search · Offset Stats Wall",
+    "titleZh": "Talbrook Search · 错落色块数据墙",
+    "taste": {
+      "total": 87,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 18
+      },
+      "note": "薄荷绿 / 近黑 / 浅灰三块色板错落拼接,1px 黑线分格,180px 超大数字贴左上、说明贴底,大量留白"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "实测颜色 #a1ffcb / #232323、数字 132/80/115px(brief 估值偏大)",
+      "role 两边都判为 pricing($ 数字所致);1px 顶线使薄荷面板 799 而非 800px;块高 1000 > 900 首屏,封面裁掉底部",
+      "无 h1–h3 / small / 按钮,未计分项手工量过 1024–2560 与 390"
+    ],
+    "substitutions": [
+      "Suisse Intl 450 → Inter Tight 450 / -0.04em;中文 Noto Sans SC",
+      "滚动数字条:40% 入视触发,1.4s 缓动,逐位 0.08s 错开",
+      "侧面板 sticky 保留(top 0)",
+      "文案改为虚构猎头公司 Talbrook Search"
+    ],
+    "notes": "按序号 100(20/20,三轮不变),i18n 过(溢出提示来自屏幕阅读器隐藏文本)",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S26",
+    "source": "minimal.gallery",
+    "url": "https://com.manychat.com/",
+    "domain": "com.manychat.com",
+    "dir": "template-inbox/com.manychat.com-testimonials-20261108",
+    "scope": "section",
+    "sectionIndex": 2,
+    "category": "用户评价",
+    "title": "Ostinato · Monospace Quote Carousel",
+    "titleZh": "Ostinato · 等宽大字引语轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 16,
+        "E": 18
+      },
+      "note": "纯黑底,通栏超大白色等宽大写引语四行,引号悬挂,底部一个小等宽字胶囊署名链接"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "实测居中对齐、8vw(1440 时 115px),非初筛写的左对齐 96px",
+      "2560 宽屏原站胶囊固定 295×29,预览随屏宽放大"
+    ],
+    "substitutions": [
+      "CoFo Sans Mono → JetBrains Mono;中文 Noto Sans SC",
+      "逐词浮现 → 逐行浮现(便于中英整行替换)",
+      "单条引语 → 三条轮播(点胶囊或 9 秒切换)",
+      "胶囊黑底 + 1px 深灰描边"
+    ],
+    "notes": "按序号 100(12/12),i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S27",
+    "source": "minimal.gallery",
+    "url": "https://www.diabrowser.com/",
+    "domain": "diabrowser.com",
+    "dir": "template-inbox/diabrowser.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 8,
+    "category": "功能介绍",
+    "title": "Hushwell · Dotted Privacy Panel with Toggle Marquee",
+    "titleZh": "Hushwell · 虚线隐私面板与开关走马灯",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米白底虚线边框,衬线大标题被一条横向走马灯的设置开关胶囊从中穿过,正文居中 + 浅灰胶囊按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "587d72865887",
+    "warns": [
+      "手机端序号 #11",
+      "i18n「h2 超出」是读屏器隐藏 h2,非真溢出",
+      "App.tsx 未跑 tsc(无 node_modules),esbuild 转译通过"
+    ],
+    "substitutions": [
+      "Exposure VAR → Newsreader 400;中文 Noto Serif SC",
+      "ABC Oracle → Inter;开关名 → Geist Mono",
+      "把手图标 → lucide Shield + 自绘穹顶 SVG",
+      "文案全部自写(虚构浏览器 Hushwell)"
+    ],
+    "notes": "按序号 100(32/32),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S28",
+    "source": "dark.design",
+    "url": "https://modal.com/",
+    "domain": "modal.com",
+    "dir": "template-inbox/modal.com-features-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "功能介绍",
+    "title": "Ferrite · Isometric Wireframe Platform Features",
+    "titleZh": "Ferrite · 等轴线框图平台功能区",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "近黑底,绿色眉题 + 三行标题 + 浅色胶囊,三列细线分格各一张线框等轴几何图(彩色节点),下方标题 + 说明"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "标题按 brief 用 400,原站 500",
+      "手机端按 brief 竖线改横线,原站手机端仍是左侧竖线",
+      "页面背景 #131412(截图实测,body 为 #181818)",
+      "封面用 1600×1000 视口截整块再缩放"
+    ],
+    "substitutions": [
+      "ABC Diatype → Inter;序号 DM Mono;中文 Noto Sans SC",
+      "三张线框插图全部自绘 SVG + 虚线流动 / 节点呼吸动画",
+      "眉题图标自绘六边形",
+      "文案改为虚构云计算平台 Ferrite"
+    ],
+    "notes": "按序号 100(31/31),i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S28",
+    "source": "typewolf",
+    "url": "https://www.speakeasy.com",
+    "domain": "speakeasy.com",
+    "dir": "template-inbox/speakeasy.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "数据展示",
+    "title": "Sablegate · Blueprint-framed Stats Ledger",
+    "titleZh": "Sablegate · 图纸框数据台账",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "深棕黑底,左侧衬线大标题 + 正文 + 等宽下划线链接,右侧三行衬线大数字 + 等宽大写说明,细线分格带角点标记"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "7bda8dc0d9bf",
+    "warns": [
+      "底色实测纯色 #0f0a07、分隔线 rgba(250,250,250,.25),非 brief 猜的渐变 / #2a2420",
+      "#12 超出 extract.js 14 块上限,手机端单独重跑"
+    ],
+    "substitutions": [
+      "Tobias 100 → Cormorant Garamond 300(用户 2026-11-13 要求换成艺术感字体,原为 Newsreader 200);ABC Diatype → Inter 300;Mono → IBM Plex Mono 300;中文 Noto Serif SC / Noto Sans SC 300",
+      "3 个客户 logo → 虚构文字 / SVG 字标",
+      "文案与数字全部重写(数据治理主题)"
+    ],
+    "notes": "按序号 100(16/16),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S29",
+    "source": "minimal.gallery",
+    "url": "https://2025.driftime.com",
+    "domain": "2025.driftime.com",
+    "dir": "template-inbox/2025.driftime.com-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Solvane · Year-in-Review Gradient Wordmark Hero",
+    "titleZh": "Solvane · 年度回顾渐变字标首屏",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "黑→深蓝→粉→米白竖向颗粒渐变,两行超大压缩无衬线「IMPACT / REPORT」,中间双椭圆年份徽记,左上两个胶囊按钮,右上分节圆点"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "362705f2aea0",
+    "warns": [
+      "原站字标由画布绘制、文字透明,字号按截图可见大写高 265px 定",
+      "静音按钮只切换图标;未加 Lenis"
+    ],
+    "substitutions": [
+      "WebGL 着色器渐变 → 17 段 CSS 线性渐变 + 18s 漂移 + SVG feTurbulence 颗粒",
+      "字标 Koulen 保留;Helvetica Neue → Inter",
+      "Logo SVG → 文字字标 SOLVANE®;双椭圆徽记自绘",
+      "中文字标 ZCOOL QingKe HuangYou,小字 Noto Sans SC"
+    ],
+    "notes": "按序号 100(25/25),i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S30",
+    "source": "minimal.gallery",
+    "url": "https://layer.com",
+    "domain": "layer.com",
+    "dir": "template-inbox/layer.com-cta-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "CTA 横幅",
+    "title": "Umbra House · Dark Salon Patron CTA",
+    "titleZh": "Umbra House · 暗调沙龙赞助人 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "暗调沙龙影像满铺的矮横幅,左侧衬线白字六行邀请语贴左边,左下一颗白底小方块按钮 REQUEST"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "Mixkit 搜索 429,背景改用 Picsum 546 暗调拱廊照 + 24s 慢漂移代替视频",
+      "宽屏原站随视口放大(40px),模板固定 868px / 34px",
+      "预览舞台 100vh 居中,pageHeight 900 vs 原站裁剪 1125"
+    ],
+    "substitutions": [
+      "Signifier → Newsreader 400;AtHaussMono → DM Mono;中文 Noto Serif SC",
+      "文案自写(虚构数字艺术画廊 Umbra House)"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S31",
+    "source": "minimal.gallery",
+    "url": "https://furrend.xyz/",
+    "domain": "furrend.xyz",
+    "scope": "section",
+    "dir": "template-inbox/furrend.xyz-hero-20261108",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Pawlore · Orange Split-Card Story Hero",
+    "titleZh": "Pawlore · 橙色分屏故事卡首屏",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "橙色纹理底上一张圆角分屏卡:左半大照片、右半橙底白字精选故事 + 白色胶囊按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "fa526a4921ca",
+    "warns": [
+      "Rubik 可变字体用 font-weight 400 + font-variation-settings wght 900,与原站单字重字体注册为 400 的做法一致;若直接 font-weight 900 约 96.4(README 已说明)",
+      "右面板实测 #d63f00",
+      "原站导航与右下角音效按钮不属于这块"
+    ],
+    "substitutions": [
+      "Catalpa Ultrablack → Rubik wght 900;中文 ZCOOL KuaiLe / Noto Sans SC",
+      "云纹图片 → CSS 径向光斑 + SVG feTurbulence 60s 漂移",
+      "照片 → Unsplash 两只小狗(2026-11-13 从 Picsum 1062 换掉,原图在用户这边加载不出来)",
+      "文案自写(虚构宠物故事平台 Pawlore)"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S31",
+    "source": "minimal.gallery",
+    "url": "https://furrend.xyz/",
+    "domain": "furrend.xyz",
+    "scope": "section",
+    "dir": "template-inbox/furrend.xyz-grid-20261108",
+    "sectionIndex": 3,
+    "category": "产品/作品网格",
+    "title": "Pawlore · Orange-Outlined Video Card Row",
+    "titleZh": "Pawlore · 橙色描边竖版视频卡片排",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "白色圆角面板带橙色四角括号,超粗橙色标题 + 副标,三张竖版圆角视频卡带播放钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "22da57678b4c",
+    "warns": [
+      "实测:1px 描边、卡片圆角 30px、面板圆角 32px、标题 62px(brief 估值有偏差)",
+      "四个橙色角括号按 brief 加,截图里原站不明显",
+      "第一轮 95:播放圆盘 rounded-full → rounded-[50%] 后 100"
+    ],
+    "substitutions": [
+      "Catalpa Ultrablack → Rubik wght 900;中文 ZCOOL KuaiLe / Noto Sans SC",
+      "10 个创作者视频 → 10 段 Mixkit 宠物短片(悬停 / 点击播放,2026-11-13 用户要求加视频;原为 Picsum 竖图)+ 播放圆盘",
+      "加鼠标拖拽滚动"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-features-20261108",
+    "sectionIndex": 2,
+    "category": "功能介绍",
+    "title": "Peony & Plume · Studio Manifesto with Giant Script Wordmark",
+    "titleZh": "Peony & Plume · 超大手写品牌字工作室宣言",
+    "taste": {
+      "total": 88,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 17,
+        "D": 18,
+        "E": 17
+      },
+      "note": "巧克力底,米色大写衬线三行工作室宣言,背后一行超大粉色手写体品牌名横穿溢出,底部一句大写标语"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "24aa9c1b8cb9",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "Lenis / 自定义光标未做"
+    ],
+    "substitutions": [
+      "Noe Text → Newsreader;Neue Haas → Inter;Canora 手写 → Pinyon Script 537px #fc72c4",
+      "JS 跑马灯 → CSS 双副本循环 112s",
+      "中文 Noto Serif SC / Noto Sans SC"
+    ],
+    "notes": "按序号 100,i18n 全过"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-grid-20261108",
+    "sectionIndex": 5,
+    "category": "产品/作品网格",
+    "title": "Peony & Plume · Blush Three-Column Project Grid",
+    "titleZh": "Peony & Plume · 裸粉三列作品网格",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "3 列满宽项目照片,裸粉色间距与底条,大写项目名 + 经纬度小字"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "原站无可读悬停,自加 1.04 缩放"
+    ],
+    "substitutions": [
+      "Neue Haas → Inter;中文 Noto Sans SC",
+      "项目照 Picsum 508/311/546/947/691/949",
+      "项目名、坐标虚构(中文写成北纬 / 西经)"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S33",
+    "source": "minimal.gallery",
+    "url": "https://www.houseofhoney.com/",
+    "domain": "houseofhoney.com",
+    "scope": "section",
+    "dir": "template-inbox/houseofhoney.com-cta-20261108",
+    "sectionIndex": 8,
+    "category": "CTA 横幅",
+    "title": "Peony & Plume · Floating Card Contact Banner",
+    "titleZh": "Peony & Plume · 浮卡式联系横幅",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "室内照片底上浮一张裸粉色大卡:左下两行大写衬线邀请语 + 细线 + Get in Touch 箭头,右上一张小缩略图"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "1920/2560 宽屏未检查(README 标 未检查)",
+      "背景照色调比原站偏冷,未压暗",
+      "链接文案改为 Say Hello 以保持手机端两列"
+    ],
+    "substitutions": [
+      "Noe Text → Newsreader;Neue Haas → Inter",
+      "背景 Picsum 954 + ±80px 视差;缩略图 Picsum 1081"
+    ],
+    "notes": "按序号 100,i18n 全过",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S34",
+    "source": "typewolf",
+    "url": "https://dirtyvine.com",
+    "domain": "dirtyvine.com",
+    "scope": "section",
+    "dir": "template-inbox/dirtyvine.com-faq-20261108",
+    "sectionIndex": 6,
+    "category": "FAQ",
+    "title": "Bramblecup · Hairline Accordion FAQ with Photo",
+    "titleZh": "Bramblecup · 细线手风琴 FAQ 配满高照片",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米白底左栏:等宽小眉题 + 两行绿色衬线标题 + 四条细线分隔的衬线问题带圆形加号 + 椭圆描边按钮;右半满高美食照片"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "dcdae74633ae",
+    "warns": [
+      "实测底色 #f9f5ee;原站手机端隐藏照片,预览照做",
+      "采集时用 display:none 隐藏年龄确认弹层以便测量(非人机验证)"
+    ],
+    "substitutions": [
+      "Swear → Fraunces 400;DM Mono 保留;中文 Noto Serif SC",
+      "照片 Picsum 674(手捧葡萄)",
+      "文案自写(虚构饮品订阅 Bramblecup)"
+    ],
+    "notes": "按序号 100,i18n 全过,1920/2560 已对照"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S34",
+    "source": "typewolf",
+    "url": "https://dirtyvine.com",
+    "domain": "dirtyvine.com",
+    "scope": "section",
+    "dir": "template-inbox/dirtyvine.com-cta-20261108",
+    "sectionIndex": 4,
+    "category": "CTA 横幅",
+    "title": "Bramblecup · Sand Panel CTA with Arched Photo Trio",
+    "titleZh": "Bramblecup · 米色面板拱形照片 CTA",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米色大圆角面板,居中等宽眉题 + 绿色衬线两行标题 + 三枚绿色剪影插画(植物 / 酒瓶 / 鸟)+ 衬线正文 + 绿色椭圆按钮"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [
+      "实测面板圆角 20px(手机 8px),非 brief 估的 32px",
+      "语言开关圆角 9999 → 20 以消除「最常见圆角」WARN(96 → 100),开关本应 data-s2t-ignore"
+    ],
+    "substitutions": [
+      "Swear → Fraunces 400;DM Mono 保留",
+      "三枚剪影 PNG → 三张 Unsplash 拱形实拍(葡萄 / 酒瓶 / 白葡萄酒杯;2026-11-13 用户要求把自绘 SVG 换掉)"
+    ],
+    "notes": "按序号 100,i18n 全过;2026-11-14 用户审核通过后上传",
+    "id": "6847bc2828c0"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S35",
+    "source": "commerce.design",
+    "url": "https://molekule.com/",
+    "domain": "molekule.com",
+    "dir": "template-inbox/molekule.com-stats-20261108",
+    "scope": "section",
+    "sectionIndex": 6,
+    "category": "数据展示",
+    "title": "Stillair · Particle Size Accordion Panel",
+    "titleZh": "Stillair · 颗粒尺寸手风琴面板",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "黑底圆角大面板:左半微距照片 + 绿色眉题 + 衬线斜体标题,右半 7 行颗粒尺寸手风琴,展开项带「相对宽度」比例线"
+    },
+    "score": 100,
+    "mode": "--map",
+    "status": "已删除",
+    "warns": [
+      "按序号 96:手机端预览面板约 1600px 被 extract.js 拆成 3 块,原站 868px 为 1 块;--mobile-map 0:1 后 100;桌面无 map",
+      "手机端按 brief 单列堆叠,原站手机端是白底标题 + 轮播卡",
+      "封面 1440×900 首屏截掉最后一行"
+    ],
+    "substitutions": [
+      "Plantin → Newsreader;Akkurat → Inter;中文 Noto Serif SC / Noto Sans SC",
+      "背景视频 → Picsum 239 蒲公英静帧(仅左下半、向上渐隐)",
+      "实测色 #a4f4c9 / #d4d5d4",
+      "7 行数据与文案全部重写"
+    ],
+    "notes": "--map 100,i18n 四组合全过",
+    "deleted": "2026-11-13 用户看过预览后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S37",
+    "source": "httpster",
+    "url": "https://seedlipdrinks.com/",
+    "domain": "seedlipdrinks.com",
+    "dir": "template-inbox/seedlipdrinks.com-pricing-20261108",
+    "scope": "section",
+    "sectionIndex": 3,
+    "category": "价格表",
+    "title": "Thistledown · Arched Botanical Price Cards",
+    "titleZh": "Thistledown · 拱门草本价卡",
+    "taste": {
+      "total": 86,
+      "scores": {
+        "A": 18,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "米色底四张产品价卡:拱门形彩色渐变底 + 瓶子,衬线名 + 斜体容量,细线分隔,衬线说明、价格、深绿方块 BUY NOW"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "effa95df67bf",
+    "warns": [
+      "实测:墨绿 #154734、底 #fff1e4、名 26px、说明 18px、按钮 16px 圆角 3px",
+      "1920/2560 卡片 flex-1 以匹配原站 404px 卡"
+    ],
+    "substitutions": [
+      "fsNeruda → Libre Caslon Text;brCandor → Montserrat 600;中文 Noto Serif SC / Noto Sans SC",
+      "瓶身与悬停生活照 → 四张 Unsplash 真实瓶子照片(2026-11-13 用户要求换成真实图片;之前是 Picsum 植物照 + CSS 瓶形)",
+      "产品名、说明、价格全部重写(虚构 Thistledown)"
+    ],
+    "notes": "按序号 100,i18n 全过;仓库第二个价格表"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S37",
+    "source": "httpster",
+    "url": "https://www.petfinn.com/",
+    "domain": "petfinn.com",
+    "dir": "template-inbox/petfinn.com-testimonials-20261108",
+    "scope": "section",
+    "sectionIndex": 12,
+    "category": "用户评价",
+    "title": "Thistlepaw · Navy Vet Endorsement Slider",
+    "titleZh": "Thistlepaw · 海军蓝兽医推荐评价轮播",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "海军蓝底,两行超大圆润无衬线标题,左大圆形肖像、右引语 + 等宽字署名 + 三个小圆头像切换"
+    },
+    "score": 95,
+    "mode": "按序号",
+    "status": "已删除",
+    "warns": [
+      "手机 #0 列数 原站 2 / 预览 1:原站手机端隐藏大肖像但 grid 仍留两条列轨(一列塌成 0 高),模板是真正单列;为分数改结构不合理,95→95→95 停止",
+      "手机端块为 #14,超出 extract.js 默认 14 块,用上限 30 的临时副本采集",
+      "实测标题 133px、引语 36px;原站肖像无描边,按 brief 加 1px"
+    ],
+    "substitutions": [
+      "Athletics → Outfit 300;Monosten → DM Mono;中文 Noto Sans SC 300",
+      "照片 Picsum 1027 / 1012 / 64",
+      "Swiper → CSS transform 滑动 + 淡出",
+      "封面改 1680×1050 截取后缩放"
+    ],
+    "notes": "严格分 95,差分为原站隐藏列轨造成的测量假象",
+    "deleted": "2026-11-13 用户看过后要求删除"
+  },
+  {
+    "date": "2026-11-08",
+    "batch": "S38",
+    "source": "httpster",
+    "url": "https://menudurable.ca/",
+    "domain": "menudurable.ca",
+    "dir": "template-inbox/menudurable.ca-hero-20261108",
+    "scope": "section",
+    "sectionIndex": 0,
+    "category": "Hero 首屏",
+    "title": "Ripplefare · Peach Hero with Multiply Shapes",
+    "titleZh": "Ripplefare · 桃色叠印几何 Hero",
+    "taste": {
+      "total": 85,
+      "scores": {
+        "A": 17,
+        "B": 17,
+        "C": 17,
+        "D": 17,
+        "E": 17
+      },
+      "note": "桃色底,居中白色超大圆润无衬线标题 + 黑色副标,下半一组半透明叠印几何色块(橙圆 / 绿斜条 / 黄矩形 / 红方 / 紫椭圆 / 绿平行四边形)"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "b36cfd38066b",
+    "warns": [
+      "手机标题按实测 48px",
+      "橙色加载屏与固定导航未做"
+    ],
+    "substitutions": [
+      "Basier Circle → Figtree 500/700;中文 Noto Sans SC",
+      "canvas 物理掉落色块 → 7 个 CSS 色块(2 个 clip-path)multiply 叠印,错开掉落回弹 + 8px 漂浮"
+    ],
+    "notes": "按序号 100(22/22),i18n 全过,1920/2560 目检"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "价格表",
+    "sectionIndex": 7,
+    "dir": "template-inbox/tactileui.dev-pricing-20261105",
+    "title": "Ohmfield · Rate Dial Pricing",
+    "titleZh": "Ohmfield · 旋钮报价价格表",
+    "taste": {
+      "total": 92,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 19,
+        "E": 18
+      },
+      "note": "拟物铝面板 + 拨盘估算时薪 + $99 一次性卡"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "37ae08bfd811",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "页脚",
+    "sectionIndex": 9,
+    "dir": "template-inbox/tactileui.dev-footer-20261105",
+    "title": "Ohmfield · Hardware Deck Footer",
+    "titleZh": "Ohmfield · 硬件面板页脚",
+    "taste": {
+      "total": 92,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 19,
+        "D": 19,
+        "E": 18
+      },
+      "note": "硬件按键式链接格 + LCD 名额计数"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "00f6606fc359",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://tactileui.dev/",
+    "domain": "tactileui.dev",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "CTA 横幅",
+    "sectionIndex": 5,
+    "dir": "template-inbox/tactileui.dev-cta-20261105",
+    "title": "Ohmfield · Split Finish CTA",
+    "titleZh": "Ohmfield · 双质感对比 CTA",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 18,
+        "E": 17
+      },
+      "note": "LCD 计时器 + 拖动分割线对比 Tactile/Quiet"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "id": "7d0020a9821e",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Ohmfield; 详见 README 验收记录"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "Hero 首屏",
+    "sectionIndex": 0,
+    "dir": "template-inbox/chaosmos.studio-hero-20261105",
+    "title": "Tumbolo · Dot Wordmark Hero",
+    "titleZh": "Tumbolo · 彩色点阵字标首屏",
+    "taste": {
+      "total": 91,
+      "scores": {
+        "A": 18,
+        "B": 19,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "彩色点阵粒子字标"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "9d09570c5ac0"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "产品/作品网格",
+    "sectionIndex": 1,
+    "dir": "template-inbox/chaosmos.studio-grid-20261105",
+    "title": "Tumbolo · Dot-Title Game Showcase",
+    "titleZh": "Tumbolo · 点阵标题游戏展示",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "扇形三张手机卡 + 粒子乱码文字"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "521bf62be59c"
+  },
+  {
+    "date": "2026-11-05",
+    "batch": 8,
+    "url": "https://chaosmos.studio/",
+    "domain": "chaosmos.studio",
+    "source": "footer.design",
+    "scope": "section",
+    "category": "页脚",
+    "sectionIndex": 12,
+    "dir": "template-inbox/chaosmos.studio-footer-20261105",
+    "title": "Tumbolo · Marble Toybox Footer",
+    "titleZh": "Tumbolo · 弹珠玩具箱页脚",
+    "taste": {
+      "total": 90,
+      "scores": {
+        "A": 18,
+        "B": 18,
+        "C": 18,
+        "D": 18,
+        "E": 18
+      },
+      "note": "黄底 + 彩球 o 字标 + 漂浮气泡 + 在线人数"
+    },
+    "score": 100,
+    "mode": "按序号",
+    "status": "已上传",
+    "warns": [],
+    "substitutions": [],
+    "notes": "brand Tumbolo; 详见 README 验收记录",
+    "id": "e43156cf05a2"
   }
 ]

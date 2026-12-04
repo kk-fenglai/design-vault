@@ -1,0 +1,26 @@
+{
+  "title": "Pawlore · Orange Split-Card Story Hero",
+  "titleZh": "Pawlore · 橙色分屏故事卡首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": [
+    "Orange",
+    "Split card",
+    "Chunky display type",
+    "Cloud texture",
+    "Pet stories",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "橙色",
+    "分屏卡片",
+    "粗圆展示字",
+    "云雾纹理",
+    "宠物故事",
+    "中英双语"
+  ],
+  "description": "Full-screen orange hero with a rounded split card: a cozy pet photo on the left, a deeper-orange story panel on the right with an eyebrow, a two-line ultra-black headline, a short dek, a date and a cream pill button, over a drifting cloud-marble texture; stacks on phones; EN / 中文 switch.",
+  "descriptionZh": "一屏橙色首屏，中间是一张大圆角分屏卡片：左边是温馨的宠物照片，右边是更深一档的橙色故事栏，依次放眉题、两行超粗标题、一句导语、日期和奶油色胶囊按钮；底下铺缓慢漂移的云雾纹理。手机端上下堆叠，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

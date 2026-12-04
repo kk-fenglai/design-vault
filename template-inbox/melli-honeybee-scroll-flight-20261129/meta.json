@@ -1,0 +1,12 @@
+{
+  "title": "Melli · 3D Honeybee Scroll Flight Landing",
+  "titleZh": "Melli · 随滚动飞行的 3D 蜜蜂落地页",
+  "scope": "site",
+  "category": "教育",
+  "tags": ["three.js", "Scroll-driven 3D", "GLB model", "Procedural wings", "Parallax flowers", "Lavender palette", "Poppins", "Bilingual EN/ZH"],
+  "tagsZh": ["three.js", "滚动驱动 3D", "GLB 模型", "程序生成翅膀", "花朵视差", "薰衣草紫配色", "Poppins", "中英双语"],
+  "description": "Five-screen scroll story for a fictional 3D motion academy. A photoreal 3D bumblebee loaded from a GLB hovers on a fixed canvas above the page, with wings built in code from a single wing photo and two faint copies for motion blur. As you scroll it dips and glides to a new spot in each screen, banks into turns and leans toward the cursor. Dewy cosmos, iris and passion flower cutouts drift at different speeds and rotate slightly, a giant Poppins 800 headline rises in, numbered sections fade up, and the nav turns white over the deep-violet invite screen. One HTML file with three.js from a CDN, no build step.",
+  "descriptionZh": "虚构 3D 动画学院的五屏滚动落地页。一只从 GLB 模型加载的写实 3D 熊蜂悬停在整页之上的固定画布里，翅膀用一张翅膀照片在代码里拼出，另加两层淡影模拟动态模糊。往下滚动时，它先下沉再滑翔到每一屏的新位置，转弯时会侧倾，还会微微转向鼠标。带露水的波斯菊、鸢尾花瓣和西番莲以不同速度漂移并轻轻旋转，Poppins 800 超大标题从下方升起，编号段落依次淡入，滚到深紫色的邀请屏时导航变白。单个 HTML 文件，three.js 从 CDN 加载，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}

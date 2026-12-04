@@ -1,0 +1,28 @@
+{
+  "title": "Epochline · Dark Dot-Field Web3 Research Lab Site",
+  "titleZh": "Epochline · 暗色点阵风 Web3 研究实验室官网",
+  "scope": "site",
+  "category": "Web3",
+  "tags": [
+    "Dark",
+    "Mint accent",
+    "Dot-matrix canvas",
+    "Italic highlight word",
+    "Hairline grid",
+    "Code window",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "暗色",
+    "薄荷绿强调色",
+    "Canvas 点阵",
+    "斜体高亮词",
+    "发丝线网格",
+    "代码窗口",
+    "中英双语"
+  ],
+  "description": "Dark site for a fictional on-chain infrastructure lab: a 130px headline with one italic mint word beside a slowly rotating canvas dot sphere, a hairline-split product card with a code window, a notes section with a dot-wave featured article and three cards, and a footer with a giant mint wordmark.",
+  "descriptionZh": "虚构链上基础设施实验室的暗色官网：130px 大标题配一个薄荷绿斜体词，旁边是缓慢旋转的 Canvas 点阵球；发丝线分隔的产品卡片带代码窗口；文章区有点阵波浪的精选文章和三张文章卡；页脚是巨型薄荷绿字标。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

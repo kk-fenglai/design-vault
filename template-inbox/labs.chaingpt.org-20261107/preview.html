@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodewell Labs — Funding the Frontier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Roboto+Mono:wght@400;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #e4e4e4; color: #0e0e0e; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+  /* 4-column hairline grid (lines at 25 / 50 / 75 %) */
+  .gridlines { background-image: linear-gradient(90deg, transparent calc(25% - 1px), #9e9e9e calc(25% - 1px), #9e9e9e 25%, transparent 25%, transparent calc(50% - 1px), #9e9e9e calc(50% - 1px), #9e9e9e 50%, transparent 50%, transparent calc(75% - 1px), #9e9e9e calc(75% - 1px), #9e9e9e 75%, transparent 75%); }
+  @media (max-width: 767px) { .gridlines { background-image: linear-gradient(90deg, transparent calc(50% - 1px), #9e9e9e calc(50% - 1px), #9e9e9e 50%, transparent 50%); } }
+
+  /* corner brackets */
+  .brackets { background:
+    linear-gradient(#848484 0 0) 12px 12px / 8px 1px no-repeat, linear-gradient(#848484 0 0) 12px 12px / 1px 8px no-repeat,
+    linear-gradient(#848484 0 0) right 12px top 12px / 8px 1px no-repeat, linear-gradient(#848484 0 0) right 12px top 12px / 1px 8px no-repeat,
+    linear-gradient(#848484 0 0) left 12px bottom 12px / 8px 1px no-repeat, linear-gradient(#848484 0 0) left 12px bottom 12px / 1px 8px no-repeat,
+    linear-gradient(#848484 0 0) right 12px bottom 12px / 8px 1px no-repeat, linear-gradient(#848484 0 0) right 12px bottom 12px / 1px 8px no-repeat; }
+
+  /* angled orange button */
+  .btn-orange { position: relative; isolation: isolate; transition: color .3s ease, opacity .3s ease; }
+  .btn-orange > .btn-bg { position: absolute; inset: 0; z-index: -1; background: #ff7120; transition: background-color .3s ease, transform .3s ease;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+  .btn-orange:hover { color: #f6f6f6; }
+  .btn-orange:hover > .btn-bg { background: #0e0e0e; }
+  .notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+  .notch-tl { clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+
+
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-50 { animation: marquee 50s linear infinite; }
+  .marquee-40 { animation: marquee 40s linear infinite; }
+  .ph { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .ph-hero { height: auto; aspect-ratio: 400 / 520; }
+  @media (min-width: 768px) { .hero-media { top: 0 !important; bottom: 0; width: 400px !important; } .hero-media .ph-hero { height: 100%; aspect-ratio: auto; } }
+  .ph-tile { position: absolute; top: 24px; left: 24px; width: calc(100% - 48px); height: calc(100% - 48px); }
+  .ph-tube { width: 300px; height: 620px; margin: 40px auto 0; }
+  .ph-fill { position: absolute; top: 37px; left: 30px; width: calc(100% - 60px); height: calc(100% - 74px); }
+  .ph-post { height: auto; aspect-ratio: 446 / 250; }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .25; } }
+  .blink { animation: blink 1.2s steps(1) infinite; }
+  @keyframes flicker { 0%, 100% { opacity: 1; } 92% { opacity: 1; } 94% { opacity: .4; } 96% { opacity: 1; } }
+  .flicker { animation: flicker 5s linear infinite; }
+
+  /* scroll reveal (opacity only) + heading wipe */
+  .reveal { opacity: 0; transition: opacity .6s ease; }
+  .reveal.in { opacity: 1; }
+  .wipe { clip-path: inset(0 100% 0 0); transition: clip-path .6s steps(10); }
+  .wipe.in { clip-path: inset(0 0 0 0); }
+
+  /* language switch */
+  .lang-btn { height: 26px; min-width: 34px; padding: 0 6px; font-size: 14px; line-height: 26px; color: #0e0e0e; transition: color .3s ease, background-color .3s ease; }
+  .lang-btn[aria-pressed="true"] { background: #0e0e0e; color: #f6f6f6; }
+  .lang-btn:hover { color: #ff7120; }
+  .lang-btn[aria-pressed="true"]:hover { color: #f6f6f6; }
+
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  .font-pixel { font-weight: 600; font-optical-sizing: auto; }
+  h2.font-pixel { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+  .font-pixel.tracking-\[-0\.06em\] { letter-spacing: -0.03em; }
+  html[lang="zh-CN"] .font-pixel { line-height: 1.3; letter-spacing: 0 !important; }
+  html:not([lang="zh-CN"]) .hero-title { transform: translateY(-0.15em); }
+  html[lang="zh-CN"] .hero-title { font-size: 72px; line-height: 1; }
+  @media (min-width: 768px) { html[lang="zh-CN"] .hero-title { font-size: 156px; } }
+  html[lang="zh-CN"] .keep { word-break: keep-all; }
+
+  .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+  .faq-a > div { overflow: hidden; }
+  [aria-expanded="true"] + .faq-a { grid-template-rows: 1fr; }
+  [aria-expanded="true"] .faq-plus { transform: rotate(45deg); }
+
+  /* wide screens: scale the whole 1440px layout up in steps */
+  @media (min-width: 1600px) { .page-zoom { zoom: 1.1; } }
+  @media (min-width: 1800px) { .page-zoom { zoom: 1.22; } }
+  @media (min-width: 1920px) { .page-zoom { zoom: 1.3; } }
+  @media (min-width: 2200px) { .page-zoom { zoom: 1.45; } }
+  @media (min-width: 2560px) { .page-zoom { zoom: 1.6; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; } .wipe { clip-path: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Roboto Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-\[18\%\]{inset:18%}.inset-\[22\%\]{inset:22%}.inset-\[30px\]{inset:30px}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-\[14px\]{bottom:14px}.bottom-\[16px\]{bottom:16px}.bottom-\[18px\]{bottom:18px}.bottom-\[20px\]{bottom:20px}.left-0{left:0}.left-1\/2{left:50%}.left-\[-41px\]{left:-41px}.left-\[14px\]{left:14px}.left-\[16px\]{left:16px}.left-\[17px\]{left:17px}.left-\[2\%\]{left:2%}.left-\[22\%\]{left:22%}.left-\[24\%\]{left:24%}.left-\[40\%\]{left:40%}.left-\[42\%\]{left:42%}.left-\[44\%\]{left:44%}.left-\[46\%\]{left:46%}.left-\[50px\]{left:50px}.right-0{right:0}.right-\[14px\]{right:14px}.right-\[16px\]{right:16px}.right-\[18px\]{right:18px}.top-0{top:0}.top-1\/2{top:50%}.top-\[-10px\]{top:-10px}.top-\[128px\]{top:128px}.top-\[14px\]{top:14px}.top-\[16px\]{top:16px}.top-\[18px\]{top:18px}.top-\[20\%\]{top:20%}.top-\[208px\]{top:208px}.top-\[22\%\]{top:22%}.top-\[22px\]{top:22px}.top-\[264px\]{top:264px}.top-\[30\%\]{top:30%}.top-\[34\%\]{top:34%}.top-\[42\%\]{top:42%}.top-\[46\%\]{top:46%}.top-\[48\%\]{top:48%}.top-\[80px\]{top:80px}.top-full{top:100%}.isolate{isolation:isolate}.z-10{z-index:10}.z-30{z-index:30}.order-1{order:1}.order-2{order:2}.order-3{order:3}.col-span-2{grid-column:span 2/span 2}.mx-\[29px\]{margin-left:29px;margin-right:29px}.mx-auto{margin-left:auto;margin-right:auto}.-mt-\[8px\]{margin-top:-8px}.ml-\[18px\]{margin-left:18px}.ml-\[44px\]{margin-left:44px}.mr-\[100px\]{margin-right:100px}.mt-5{margin-top:1.25rem}.mt-\[0px\]{margin-top:0}.mt-\[10px\]{margin-top:10px}.mt-\[11px\]{margin-top:11px}.mt-\[12px\]{margin-top:12px}.mt-\[14px\]{margin-top:14px}.mt-\[18px\]{margin-top:18px}.mt-\[20px\]{margin-top:20px}.mt-\[24px\]{margin-top:24px}.mt-\[26px\]{margin-top:26px}.mt-\[30px\]{margin-top:30px}.mt-\[34px\]{margin-top:34px}.mt-\[40px\]{margin-top:40px}.mt-\[52px\]{margin-top:52px}.mt-\[60px\]{margin-top:60px}.mt-\[62px\]{margin-top:62px}.mt-\[6px\]{margin-top:6px}.mt-\[8px\]{margin-top:8px}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[1\.1\]{aspect-ratio:1.1}.h-\[100px\]{height:100px}.h-\[110px\]{height:110px}.h-\[12px\]{height:12px}.h-\[132px\]{height:132px}.h-\[14px\]{height:14px}.h-\[150px\]{height:150px}.h-\[180px\]{height:180px}.h-\[183px\]{height:183px}.h-\[24px\]{height:24px}.h-\[260px\]{height:260px}.h-\[30\%\]{height:30%}.h-\[300px\]{height:300px}.h-\[32\%\]{height:32%}.h-\[34\%\]{height:34%}.h-\[34px\]{height:34px}.h-\[36px\]{height:36px}.h-\[40px\]{height:40px}.h-\[42px\]{height:42px}.h-\[44px\]{height:44px}.h-\[45px\]{height:45px}.h-\[53px\]{height:53px}.h-\[54px\]{height:54px}.h-\[55px\]{height:55px}.h-\[60px\]{height:60px}.h-\[61px\]{height:61px}.h-\[62px\]{height:62px}.h-\[6px\]{height:6px}.h-\[70px\]{height:70px}.h-\[72px\]{height:72px}.h-\[74px\]{height:74px}.h-\[75px\]{height:75px}.h-\[80px\]{height:80px}.h-\[88px\]{height:88px}.h-\[8px\]{height:8px}.h-auto{height:auto}.h-full{height:100%}.h-px{height:1px}.w-1\/2{width:50%}.w-\[110px\]{width:110px}.w-\[12px\]{width:12px}.w-\[138px\]{width:138px}.w-\[14px\]{width:14px}.w-\[180px\]{width:180px}.w-\[220px\]{width:220px}.w-\[240px\]{width:240px}.w-\[29px\]{width:29px}.w-\[30\%\]{width:30%}.w-\[300px\]{width:300px}.w-\[32\%\]{width:32%}.w-\[330px\]{width:330px}.w-\[34\%\]{width:34%}.w-\[34px\]{width:34px}.w-\[360px\]{width:360px}.w-\[36px\]{width:36px}.w-\[40px\]{width:40px}.w-\[42px\]{width:42px}.w-\[44px\]{width:44px}.w-\[6px\]{width:6px}.w-\[70px\]{width:70px}.w-\[84px\]{width:84px}.w-\[86\%\]{width:86%}.w-\[8px\]{width:8px}.w-\[90px\]{width:90px}.w-\[96\%\]{width:96%}.w-\[96px\]{width:96px}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.max-w-\[1320px\]{max-width:1320px}.max-w-\[220px\]{max-width:220px}.max-w-\[250px\]{max-width:250px}.max-w-\[256px\]{max-width:256px}.max-w-\[260px\]{max-width:260px}.max-w-\[278px\]{max-width:278px}.max-w-\[282px\]{max-width:282px}.max-w-\[300px\]{max-width:300px}.max-w-\[60\%\]{max-width:60%}.max-w-\[820px\]{max-width:820px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[1fr_1fr_88px\]{grid-template-columns:1fr 1fr 88px}.grid-cols-\[1fr_90px\]{grid-template-columns:1fr 90px}.grid-cols-\[1fr_96px\]{grid-template-columns:1fr 96px}.grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}.grid-cols-\[96px_1fr\]{grid-template-columns:96px 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-\[10px\]{gap:10px}.gap-\[12px\]{gap:12px}.gap-\[16px\]{gap:16px}.gap-\[22px\]{gap:22px}.gap-\[26px\]{gap:26px}.gap-\[33px\]{gap:33px}.gap-\[6px\]{gap:6px}.gap-\[8px\]{gap:8px}.gap-y-3{row-gap:.75rem}.space-y-\[10px\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(10px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(10px*var(--tw-space-y-reverse))}.space-y-\[12px\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(12px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(12px*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[8px\]{border-radius:8px}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(14 14 14/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(158 158 158/var(--tw-border-opacity,1))}.border-panel{--tw-border-opacity:1;border-color:rgb(246 246 246/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-\[\#e9e9e9\]{--tw-bg-opacity:1;background-color:rgb(233 233 233/var(--tw-bg-opacity,1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(255 113 32/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(14 14 14/var(--tw-bg-opacity,1))}.bg-ink2{--tw-bg-opacity:1;background-color:rgb(27 27 27/var(--tw-bg-opacity,1))}.bg-ink2\/95{background-color:rgba(27,27,27,.95)}.bg-line{--tw-bg-opacity:1;background-color:rgb(158 158 158/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(228 228 228/var(--tw-bg-opacity,1))}.bg-panel{--tw-bg-opacity:1;background-color:rgb(246 246 246/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.object-cover{-o-object-fit:cover;object-fit:cover}.p-\[15px\]{padding:15px}.p-\[16px\]{padding:16px}.px-4{padding-left:1rem;padding-right:1rem}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[16px\]{padding-left:16px;padding-right:16px}.px-\[20px\]{padding-left:20px;padding-right:20px}.px-\[24px\]{padding-left:24px;padding-right:24px}.px-\[34px\]{padding-left:34px;padding-right:34px}.px-\[48px\]{padding-left:48px;padding-right:48px}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-\[10px\]{padding-top:10px;padding-bottom:10px}.py-\[16px\]{padding-top:16px;padding-bottom:16px}.py-\[18px\]{padding-top:18px;padding-bottom:18px}.py-\[6px\]{padding-top:6px;padding-bottom:6px}.pb-6{padding-bottom:1.5rem}.pb-\[12px\]{padding-bottom:12px}.pb-\[16px\]{padding-bottom:16px}.pb-\[24px\]{padding-bottom:24px}.pr-\[0\.4em\]{padding-right:.4em}.pr-\[30px\]{padding-right:30px}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-\[16px\]{padding-top:16px}.pt-\[26px\]{padding-top:26px}.pt-\[40px\]{padding-top:40px}.pt-\[47px\]{padding-top:47px}.pt-\[60px\]{padding-top:60px}.pt-\[66px\]{padding-top:66px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:Roboto Mono,Noto Sans SC,ui-monospace,monospace}.font-pixel{font-family:Fraunces,Noto Serif SC,Georgia,serif}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[34px\]{font-size:34px}.text-\[40px\]{font-size:40px}.text-\[44px\]{font-size:44px}.text-\[46px\]{font-size:46px}.text-\[48px\]{font-size:48px}.text-\[64px\]{font-size:64px}.text-\[90px\]{font-size:90px}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-\[0\.89\]{line-height:.89}.leading-\[0\.91\]{line-height:.91}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.4\]{line-height:1.4}.leading-\[1\.5\]{line-height:1.5}.leading-\[1\.6\]{line-height:1.6}.leading-\[1\.75\]{line-height:1.75}.leading-\[1\.7\]{line-height:1.7}.leading-\[1\]{line-height:1}.leading-\[22px\]{line-height:22px}.leading-\[30\.8px\]{line-height:30.8px}.leading-none{line-height:1}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[-0\.06em\]{letter-spacing:-.06em}.tracking-\[0\.02em\]{letter-spacing:.02em}.text-accent{--tw-text-opacity:1;color:rgb(255 113 32/var(--tw-text-opacity,1))}.text-grey{--tw-text-opacity:1;color:rgb(132 132 132/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(14 14 14/var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity:1;color:rgb(27 27 27/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(99 99 99/var(--tw-text-opacity,1))}.text-panel{--tw-text-opacity:1;color:rgb(246 246 246/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#ff7120\]{accent-color:#ff7120}.outline-none{outline:2px solid transparent;outline-offset:2px}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[background-color\2c color\2c opacity\]{transition-property:background-color,color,opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-grey::-moz-placeholder{--tw-text-opacity:1;color:rgb(132 132 132/var(--tw-text-opacity,1))}.placeholder\:text-grey::placeholder{--tw-text-opacity:1;color:rgb(132 132 132/var(--tw-text-opacity,1))}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(14 14 14/var(--tw-bg-opacity,1))}.hover\:bg-panel:hover{--tw-bg-opacity:1;background-color:rgb(246 246 246/var(--tw-bg-opacity,1))}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(255 113 32/var(--tw-text-opacity,1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(14 14 14/var(--tw-text-opacity,1))}.hover\:text-panel:hover{--tw-text-opacity:1;color:rgb(246 246 246/var(--tw-text-opacity,1))}.focus\:border-ink:focus{--tw-border-opacity:1;border-color:rgb(14 14 14/var(--tw-border-opacity,1))}.group:hover .group-hover\:-translate-y-\[2px\]{--tw-translate-y:-2px}.group:hover .group-hover\:-translate-y-\[2px\],.group:hover .group-hover\:translate-x-\[2px\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-\[2px\]{--tw-translate-x:2px}.group:hover .group-hover\:bg-ink{--tw-bg-opacity:1;background-color:rgb(14 14 14/var(--tw-bg-opacity,1))}.group:hover .group-hover\:text-panel{--tw-text-opacity:1;color:rgb(246 246 246/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:inline-flex{display:inline-flex}}@media (min-width:768px){.md\:left-\[90px\]{left:90px}.md\:right-\[44px\]{right:44px}.md\:top-\[-100px\]{top:-100px}.md\:top-\[-210px\]{top:-210px}.md\:top-\[42px\]{top:42px}.md\:order-none{order:0}.md\:col-span-1{grid-column:span 1/span 1}.md\:ml-\[148px\]{margin-left:148px}.md\:ml-\[150px\]{margin-left:150px}.md\:ml-\[calc\(50\%-660px\)\]{margin-left:calc(50% - 660px)}.md\:mt-0{margin-top:0}.md\:mt-\[110px\]{margin-top:110px}.md\:mt-\[22px\]{margin-top:22px}.md\:mt-\[26px\]{margin-top:26px}.md\:mt-\[34px\]{margin-top:34px}.md\:mt-\[72px\]{margin-top:72px}.md\:mt-\[73px\]{margin-top:73px}.md\:block{display:block}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:h-\[107px\]{height:107px}.md\:h-\[125px\]{height:125px}.md\:h-\[164px\]{height:164px}.md\:h-\[168px\]{height:168px}.md\:h-\[178px\]{height:178px}.md\:h-\[182px\]{height:182px}.md\:h-\[184px\]{height:184px}.md\:h-\[206px\]{height:206px}.md\:h-\[258px\]{height:258px}.md\:h-\[285px\]{height:285px}.md\:h-\[297px\]{height:297px}.md\:h-\[309px\]{height:309px}.md\:h-\[392px\]{height:392px}.md\:h-\[50px\]{height:50px}.md\:h-\[520px\]{height:520px}.md\:h-\[60px\]{height:60px}.md\:h-\[656px\]{height:656px}.md\:h-\[700px\]{height:700px}.md\:h-\[71px\]{height:71px}.md\:h-\[81px\]{height:81px}.md\:h-\[88px\]{height:88px}.md\:h-auto{height:auto}.md\:min-h-\[620px\]{min-height:620px}.md\:w-1\/4{width:25%}.md\:w-\[138px\]{width:138px}.md\:w-\[174px\]{width:174px}.md\:w-\[180px\]{width:180px}.md\:w-\[273px\]{width:273px}.md\:w-\[330px\]{width:330px}.md\:w-\[356px\]{width:356px}.md\:w-\[382px\]{width:382px}.md\:w-\[400px\]{width:400px}.md\:w-\[446px\]{width:446px}.md\:w-\[50px\]{width:50px}.md\:w-\[528px\]{width:528px}.md\:w-\[610px\]{width:610px}.md\:w-\[640px\]{width:640px}.md\:w-\[88px\]{width:88px}.md\:w-auto{width:auto}.md\:flex-1{flex:1 1 0%}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-\[1fr_2fr_1fr\]{grid-template-columns:1fr 2fr 1fr}.md\:grid-cols-\[2fr_1fr_1fr\]{grid-template-columns:2fr 1fr 1fr}.md\:grid-cols-\[330px_1fr_330px\]{grid-template-columns:330px 1fr 330px}.md\:grid-cols-\[330px_1fr_auto\]{grid-template-columns:330px 1fr auto}.md\:grid-cols-\[330px_330px_1fr\]{grid-template-columns:330px 330px 1fr}.md\:grid-cols-\[660px_1fr_138px\]{grid-template-columns:660px 1fr 138px}.md\:grid-cols-\[660px_1fr_180px\]{grid-template-columns:660px 1fr 180px}.md\:grid-cols-\[660px_330px_1fr\]{grid-template-columns:660px 330px 1fr}.md\:flex-row{flex-direction:row}.md\:flex-nowrap{flex-wrap:nowrap}.md\:items-start{align-items:flex-start}.md\:items-end{align-items:flex-end}.md\:justify-center{justify-content:center}.md\:gap-0{gap:0}.md\:gap-5{gap:1.25rem}.md\:gap-\[214px\]{gap:214px}.md\:gap-\[27px\]{gap:27px}.md\:gap-\[57px\]{gap:57px}.md\:space-y-\[14px\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(14px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(14px*var(--tw-space-y-reverse))}.md\:space-y-\[18px\]>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(18px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(18px*var(--tw-space-y-reverse))}.md\:overflow-visible{overflow:visible}.md\:border-x{border-left-width:1px;border-right-width:1px}.md\:border-l{border-left-width:1px}.md\:border-l-0{border-left-width:0}.md\:border-r{border-right-width:1px}.md\:border-t{border-top-width:1px}.md\:border-t-0{border-top-width:0}.md\:border-line{--tw-border-opacity:1;border-color:rgb(158 158 158/var(--tw-border-opacity,1))}.md\:px-0{padding-left:0;padding-right:0}.md\:px-\[134px\]{padding-left:134px;padding-right:134px}.md\:px-\[24px\]{padding-left:24px;padding-right:24px}.md\:px-\[25px\]{padding-left:25px;padding-right:25px}.md\:px-\[27px\]{padding-left:27px;padding-right:27px}.md\:px-\[30px\]{padding-left:30px;padding-right:30px}.md\:px-\[32px\]{padding-left:32px;padding-right:32px}.md\:px-\[36px\]{padding-left:36px;padding-right:36px}.md\:px-\[37px\]{padding-left:37px;padding-right:37px}.md\:px-\[42px\]{padding-left:42px;padding-right:42px}.md\:px-\[44px\]{padding-left:44px;padding-right:44px}.md\:px-\[45px\]{padding-left:45px;padding-right:45px}.md\:px-\[48px\]{padding-left:48px;padding-right:48px}.md\:px-\[92px\]{padding-left:92px;padding-right:92px}.md\:py-0{padding-top:0;padding-bottom:0}.md\:py-\[20px\]{padding-top:20px;padding-bottom:20px}.md\:py-\[38px\]{padding-top:38px;padding-bottom:38px}.md\:pl-\[108px\]{padding-left:108px}.md\:pl-\[66px\]{padding-left:66px}.md\:pt-\[120px\]{padding-top:120px}.md\:pt-\[30px\]{padding-top:30px}.md\:pt-\[36px\]{padding-top:36px}.md\:pt-\[37px\]{padding-top:37px}.md\:pt-\[38px\]{padding-top:38px}.md\:pt-\[52px\]{padding-top:52px}.md\:pt-\[56px\]{padding-top:56px}.md\:pt-\[60px\]{padding-top:60px}.md\:pt-\[66px\]{padding-top:66px}.md\:pt-\[70px\]{padding-top:70px}.md\:pt-\[74px\]{padding-top:74px}.md\:pt-\[96px\]{padding-top:96px}.md\:text-left{text-align:left}.md\:text-\[120px\]{font-size:120px}.md\:text-\[150px\]{font-size:150px}.md\:text-\[16px\]{font-size:16px}.md\:text-\[18px\]{font-size:18px}.md\:text-\[198px\]{font-size:198px}.md\:text-\[22px\]{font-size:22px}.md\:text-\[64px\]{font-size:64px}.md\:text-\[72px\]{font-size:72px}.md\:leading-\[25\.2px\]{line-height:25.2px}.md\:leading-\[30\.8px\]{line-height:30.8px}}@media (min-width:1024px){.lg\:flex{display:flex}}@media (min-width:1280px){.xl\:flex{display:flex}.xl\:grid{display:grid}}</style>
+</head>
+<body class="bg-page font-mono text-ink">
+<div id="page" class="page-zoom relative">
+
+<!-- ============ NAV ============ -->
+<header class="relative z-30 h-[74px] border-b border-line bg-page md:h-[81px]">
+  <div class="grid h-full grid-cols-[1fr_auto] items-center px-4 md:grid-cols-[330px_1fr_auto] md:px-[30px]">
+    <a href="#top" class="flex items-center gap-[10px]" aria-label="Nodewell Labs home">
+      <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#ff7120"/><rect x="9" y="9" width="26" height="26" rx="6" fill="#f6f6f6"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/><path d="M21 17.5h5.5V23" stroke="#0e0e0e" stroke-width="2" fill="none"/></svg>
+      <span class="flex flex-col leading-none"><span class="text-[14px]">Nodewell</span><span class="font-pixel text-[22px] leading-[22px] tracking-[0.02em]">LABS</span></span>
+    </a>
+    <nav class="hidden items-center justify-end gap-[33px] pr-[30px] text-[14px] md:flex" aria-label="Primary">
+      <a href="#programs" class="transition-colors duration-300 hover:text-accent">Programs</a>
+      <a href="#portfolio" class="transition-colors duration-300 hover:text-accent">Portfolio</a>
+      <a href="#press" class="transition-colors duration-300 hover:text-accent">Press</a>
+      <a href="#founders" class="transition-colors duration-300 hover:text-accent">Founders</a>
+      <a href="#crew" class="transition-colors duration-300 hover:text-accent">Crew</a>
+      <a href="#faq" class="transition-colors duration-300 hover:text-accent">FAQ</a>
+      <a href="#programs" class="transition-colors duration-300 hover:text-accent">Residency</a>
+      <a href="#journal" class="transition-colors duration-300 hover:text-accent">Journal</a>
+    </nav>
+    <div class="flex items-center gap-3 md:gap-5">
+      <a href="#press" class="hidden items-center gap-[10px] text-[14px] transition-colors duration-300 hover:text-accent lg:flex"><svg class="blink" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect width="5" height="5" fill="#ff7120"/><rect x="9" width="5" height="5" fill="#ff7120"/><rect y="9" width="5" height="5" fill="#ff7120"/><rect x="9" y="9" width="5" height="5" fill="#ff7120"/></svg>Network</a>
+      <div role="group" aria-label="Language" class="flex border border-ink">
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn">中文</button>
+      </div>
+      <a href="#apply" class="btn-orange hidden h-[42px] items-center px-[24px] text-[14px] uppercase sm:inline-flex"><span class="btn-bg"></span>Apply now</a>
+      <button type="button" id="sheetBtn" aria-label="Site links" aria-expanded="false" class="grid h-[36px] w-[36px] place-items-center md:hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="sheet" class="absolute inset-x-0 top-full hidden border-b border-line bg-panel px-4 py-4 md:hidden">
+    <div class="grid grid-cols-2 gap-y-3 text-[14px]">
+      <a href="#programs">Programs</a><a href="#portfolio">Portfolio</a><a href="#press">Press</a><a href="#founders">Founders</a><a href="#crew">Crew</a><a href="#faq">FAQ</a><a href="#journal">Journal</a><a href="#apply" class="text-accent">Apply now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative">
+  <div class="pointer-events-none absolute left-[17px] top-[18px] hidden h-[42px] w-[42px] place-items-center border border-line bg-panel xl:grid" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 26 26"><path d="M1 1l24 24M25 1L1 25" stroke="#636363" stroke-width="1"/><rect x="10" y="10" width="6" height="6" fill="#636363"/></svg>
+  </div>
+  <div class="absolute right-[18px] top-[18px] z-10 hidden w-[42px] flex-col border border-line bg-panel xl:flex">
+    <span class="grid h-[42px] place-items-center border-b border-line" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="#636363"/></svg></span>
+    <a href="#" aria-label="X / Twitter" class="grid h-[42px] place-items-center transition-colors duration-300 hover:text-accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+    <a href="#" aria-label="Telegram" class="grid h-[42px] place-items-center transition-colors duration-300 hover:text-accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></a>
+    <a href="#" aria-label="Journal" class="grid h-[42px] place-items-center transition-colors duration-300 hover:text-accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></a>
+    <a href="#" aria-label="LinkedIn" class="grid h-[42px] place-items-center transition-colors duration-300 hover:text-accent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+  </div>
+
+  <div class="relative mx-auto max-w-[1320px] border-x border-line">
+    <div class="gridlines hidden h-[62px] border-b border-line md:block"></div>
+    <!-- marquee headline -->
+    <div class="gridlines relative h-[150px] overflow-hidden border-b border-line md:h-[258px]">
+      <span class="absolute left-[16px] top-[16px] h-[12px] w-[12px] bg-accent"></span>
+      <span class="absolute right-[16px] top-[16px] h-[12px] w-[12px] bg-accent"></span>
+      <div class="absolute inset-x-0 top-[22px] md:top-[42px]">
+        <div class="marquee-50 flex w-max">
+          <h1 class="hero-title whitespace-nowrap pr-[0.4em] font-pixel text-[90px] leading-[0.89] text-ink2 md:text-[198px]">Funding the frontier</h1>
+          <h1 aria-hidden="true" class="hero-title whitespace-nowrap pr-[0.4em] font-pixel text-[90px] leading-[0.89] text-ink2 md:text-[198px]">Funding the frontier</h1>
+        </div>
+      </div>
+      <span class="absolute bottom-[20px] left-[16px] h-[12px] w-[12px] bg-accent"></span>
+      <div class="absolute bottom-[16px] left-[50px] flex gap-[26px] text-[14px] uppercase"><span>Funding</span><span>Frontier</span></div>
+      <span class="absolute bottom-[20px] right-[16px] h-[12px] w-[12px] bg-accent"></span>
+    </div>
+    <!-- intro row -->
+    <div class="relative grid border-b border-line md:h-[285px] md:grid-cols-[330px_1fr_330px]">
+      <div class="order-2 px-4 pb-6 pt-5 md:order-none md:border-r md:border-line md:px-[25px] md:pt-[38px]">
+        <p class="max-w-[300px] text-[15px] leading-[1.45] md:text-[18px] md:leading-[25.2px] keep">Backing the sharpest onchain builders — turning early ideas into networks people use every day.</p>
+        <a href="#apply" class="btn-orange mt-[34px] inline-flex h-[42px] w-full max-w-[278px] items-center justify-center text-[14px] uppercase"><span class="btn-bg"></span>Apply to the residency</a>
+      </div>
+      <div class="relative order-1 h-[300px] overflow-hidden md:order-none md:h-auto md:overflow-visible">
+        <div class="absolute left-1/2 top-[-10px] w-[300px] -translate-x-1/2 md:top-[-210px] md:w-[400px] hero-media"><video src="https://assets.mixkit.co/videos/47051/47051-720.mp4" autoplay muted loop playsinline aria-label="Close-up of a glowing circuit board" class="ph ph-hero notch"></video></div>
+      </div>
+      <div class="order-3 hidden md:order-none md:block">
+        <div class="relative h-[180px] w-[180px] border border-line bg-ink2">
+          <span class="absolute left-[14px] top-[14px] h-[8px] w-[8px] border-l border-t border-panel"></span><span class="absolute right-[14px] top-[14px] h-[8px] w-[8px] border-r border-t border-panel"></span><span class="absolute bottom-[14px] left-[14px] h-[8px] w-[8px] border-b border-l border-panel"></span><span class="absolute bottom-[14px] right-[14px] h-[8px] w-[8px] border-b border-r border-panel"></span>
+          <img src="https://images.unsplash.com/photo-1494083306499-e22e4a457632?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Processor held in tweezers" width="132" height="132" loading="lazy" class="ph ph-tile">
+        </div>
+        <div class="absolute bottom-0 right-0 flex h-[44px] w-[330px] border-l border-t border-line bg-panel">
+          <span class="flex flex-1 items-center justify-center text-[14px] uppercase">Our partners:</span>
+          <button type="button" class="grid w-[44px] place-items-center border-l border-line transition-colors duration-300 hover:text-accent" aria-label="Previous partners" data-pp="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="grid w-[44px] place-items-center transition-colors duration-300 hover:text-accent" aria-label="Next partners" data-pp="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- partners strip -->
+  <div class="relative overflow-hidden border-b border-line bg-panel md:ml-[calc(50%-660px)]">
+    <div id="partners" class="marquee-40 flex w-max"></div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER FUEL ============ -->
+<section id="programs" class="relative pt-[66px]">
+  <div class="mx-auto max-w-[1320px] border-x border-line">
+    <div class="grid grid-cols-[1fr_96px] border-y border-line md:h-[182px] md:grid-cols-[2fr_1fr_1fr]">
+      <div class="flex items-center border-r border-line bg-panel px-4 py-6 md:px-[48px]"><h2 class="wipe font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">Founder fuel</h2></div>
+      <div class="hidden md:block"></div>
+      <div class="relative flex md:border-l md:border-line">
+        <div class="brackets relative h-full w-full bg-panel md:w-[180px]">
+          <img src="https://images.unsplash.com/photo-1587845323226-bad89242c735?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Silicon wafer under studio light" width="132" height="132" loading="lazy" class="ph ph-tile">
+        </div>
+      </div>
+    </div>
+    <div class="grid md:h-[700px] md:grid-cols-[1fr_2fr_1fr]">
+      <div class="border-line md:border-r">
+        <div class="flex h-[100px] items-start border-b border-line px-4 pt-6 md:h-[168px] md:px-[30px] md:pt-[52px]"><h3 class="flex gap-[10px] text-[18px] leading-[1.4] md:text-[22px] md:leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Fuel for onchain teams</h3></div>
+        <div class="grid grid-cols-2 md:block">
+          <div class="brackets flex h-[60px] items-center justify-center gap-[10px] border-b border-line text-[16px] md:h-[71px]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7120" stroke-width="3.5" stroke-linecap="square"><path d="M20 6 9 17l-5-5"/></svg>Onchain AI</div>
+          <div class="brackets flex h-[60px] items-center justify-center gap-[10px] border-b border-l border-line text-[16px] md:h-[71px] md:border-l-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7120" stroke-width="3.5" stroke-linecap="square"><path d="M20 6 9 17l-5-5"/></svg>Payments</div>
+          <div class="brackets flex h-[60px] items-center justify-center gap-[10px] border-b border-line text-[16px] md:h-[71px]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7120" stroke-width="3.5" stroke-linecap="square"><path d="M20 6 9 17l-5-5"/></svg>Infrastructure</div>
+          <div class="brackets flex h-[60px] items-center justify-center gap-[10px] border-b border-l border-line text-[16px] md:h-[71px] md:border-l-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7120" stroke-width="3.5" stroke-linecap="square"><path d="M20 6 9 17l-5-5"/></svg>Gaming</div>
+        </div>
+        <div class="px-4 py-6 md:px-[36px] md:pt-[37px]"><a href="#apply" class="btn-orange inline-flex h-[42px] w-full max-w-[256px] items-center justify-center text-[14px] uppercase"><span class="btn-bg"></span>Pitch your project</a></div>
+      </div>
+      <div class="relative hidden md:block">
+        <div class="sticky top-[80px]">
+          <video src="https://assets.mixkit.co/videos/23282/23282-720.mp4" autoplay muted loop playsinline aria-label="Walking through a data centre aisle" class="ph ph-tube notch"></video>
+        </div>
+      </div>
+      <div class="border-line md:border-l">
+        <div class="h-auto border-b border-line px-4 py-6 md:h-[168px] md:px-[32px] md:pt-[52px]"><h3 class="flex gap-[10px] text-[18px] leading-[1.4] md:text-[22px] md:leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Patient capital</h3><p class="ml-[18px] mt-[6px] text-[14px] text-muted">Support across our network</p></div>
+        <div class="grid grid-cols-2">
+          <div class="flex h-[260px] flex-col border-b border-r border-line bg-panel p-[15px] md:h-[297px]"><div class="flex justify-between text-[12px]"><span class="h-[6px] w-[6px] bg-ink"></span>01</div>
+            <div class="notch mt-[26px] grid aspect-[1.1] place-items-center bg-[#e9e9e9]"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#0e0e0e" stroke-width="1.2"><path d="M8 38l22-12 22 12-22 12z"/><path d="M8 38v8l22 12 22-12v-8"/><path d="M30 50v8"/><path d="M26 14l14-7 14 7-14 7z"/><path d="M26 14v12l14 7 14-7V14"/></svg></div>
+            <p class="mt-auto text-[15px] leading-[1.45]">Residency &amp; Launch Track</p></div>
+          <div class="flex h-[260px] flex-col border-b border-line bg-panel p-[15px] md:h-[297px]"><div class="flex justify-between text-[12px]"><span class="h-[6px] w-[6px] bg-ink"></span>02</div>
+            <div class="notch mt-[26px] grid aspect-[1.1] place-items-center bg-[#e9e9e9]"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#0e0e0e" stroke-width="1.2"><path d="M10 52h12V40h12V28h12V16h14"/><path d="M10 52l8 6h12V46h12V34h12V22h8"/><path d="M60 16v8"/><path d="M22 40v6M34 28v6M46 16v6"/></svg></div>
+            <p class="mt-auto text-[15px] leading-[1.45]">Pre-seed &amp; Seed Checks</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM TITLE ============ -->
+<section class="relative">
+  <div class="mx-auto grid h-[72px] max-w-[1320px] grid-cols-[96px_1fr] border border-line md:h-[182px] md:grid-cols-2">
+    <div class="relative flex border-r border-line">
+      <div class="brackets relative h-full w-full bg-panel md:w-[180px]"><img src="https://images.unsplash.com/photo-1597265936344-ab3da42c24fe?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Laptop keyboard in low light" width="132" height="132" loading="lazy" class="ph ph-tile"></div>
+      <span class="hidden h-[42px] w-[42px] place-items-center border-b border-r border-line bg-panel md:grid" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="#636363"/></svg></span>
+    </div>
+    <div class="flex items-center justify-center bg-panel"><h2 class="wipe font-pixel text-[34px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">The program</h2></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAM DETAIL ============ -->
+<section class="relative">
+  <div class="mx-auto max-w-[1320px] border-x border-line">
+    <div class="grid grid-cols-1 border-b border-line md:h-[164px] md:grid-cols-[1fr_2fr_1fr]">
+      <div class="px-4 py-6 md:px-[37px] md:pt-[52px]"><h3 class="flex gap-[10px] text-[18px] leading-[1.4] md:text-[22px] md:leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Zero to mainnet</h3><p class="ml-[18px] mt-[6px] text-[14px] text-muted">From whiteboard to listing</p></div>
+      <div class="hidden md:block"></div>
+      <div class="hidden md:block md:px-[37px] md:pt-[52px]"><h3 class="flex gap-[10px] text-[22px] leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Hands-on model</h3><p class="ml-[18px] mt-[6px] text-[14px] text-muted">We stay past the wire</p></div>
+    </div>
+    <div class="grid md:h-[656px] md:grid-cols-[1fr_2fr_1fr]">
+      <div class="min-w-0 md:border-r md:border-line">
+        <div class="overflow-hidden border-b border-line" data-slider>
+          <div class="flex transition-transform duration-500 ease-out" data-track id="services"></div>
+        </div>
+        <div class="flex h-[45px] w-[90px] border-b border-r border-line">
+          <button type="button" data-dir="-1" aria-label="Previous" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-dir="1" aria-label="Next" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="relative hidden overflow-hidden md:block">
+        <img src="https://images.unsplash.com/photo-1642957325322-10f21662f462?w=600&amp;h=1040&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="Founder sketching a plan on a whiteboard" width="300" height="520" loading="lazy" class="ph ph-fill notch">
+      </div>
+      <div class="min-w-0 md:border-l md:border-line">
+        <div class="border-b border-line px-4 py-6 md:h-[297px] md:px-[37px] md:pt-[52px]"><p class="max-w-[260px] text-[15px] leading-[1.5] md:text-[16px]">Shipping in web3 takes more than a wire transfer. We join your standups, open our network and stay through the hard quarters — so your launch lands with real users and a team that can carry it.</p></div>
+        <div class="flex flex-col items-start gap-4 px-4 py-6 md:px-[24px] md:pt-[36px]">
+          <a href="#apply" class="btn-orange inline-flex h-[42px] w-full max-w-[282px] items-center justify-center text-[14px] uppercase"><span class="btn-bg"></span>Join the next cohort</a>
+          <a href="#journal" class="btn-line inline-flex h-[61px] w-full max-w-[282px] items-center justify-between border border-line px-[20px] text-[14px] transition-colors duration-300 hover:bg-panel hover:text-accent">Read the playbook<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section id="portfolio" class="relative pt-[40px] md:pt-[120px]">
+  <div class="relative mx-auto max-w-[1320px]">
+    <div class="flex flex-col md:flex-row">
+      <div class="relative z-10 border border-line bg-panel px-4 py-6 md:w-[528px] md:px-[42px] md:py-[38px]">
+        <p class="flex items-center gap-[10px] text-[18px] md:text-[22px]"><span class="h-[8px] w-[8px] bg-ink"></span>Teams we've backed</p>
+        <h2 class="wipe mt-[24px] font-pixel text-[64px] leading-[0.91] tracking-[-0.06em] md:mt-[34px] md:text-[120px]">Port<br>folio</h2>
+      </div>
+      <div class="relative h-[260px] flex-1 md:h-auto">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1280&amp;h=1040&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Network cables in a server rack" width="640" height="520" loading="lazy" class="ph notch absolute left-[2%] top-0 h-[260px] w-[96%] md:left-[90px] md:top-[-100px] md:h-[520px] md:w-[640px]">
+        <a href="#portfolio" class="absolute right-0 top-0 z-10 flex border border-line bg-panel md:right-[44px]">
+          <span class="flex flex-col px-[20px] py-[16px]"><span class="text-[15px]">All projects</span><span class="font-pixel text-[44px] leading-[1]">14</span></span>
+          <span class="grid h-[44px] w-[44px] place-items-center bg-ink2 text-panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="relative mt-[60px] md:mt-[72px] md:pl-[66px]">
+      <div class="absolute left-[-41px] top-[128px] z-10 hidden h-[88px] w-[84px] border border-line bg-page md:flex">
+        <button type="button" data-dir="-1" data-for="projects" aria-label="Previous projects" class="grid flex-1 place-items-center border-r border-line transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" data-dir="1" data-for="projects" aria-label="Next projects" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="overflow-hidden px-4 md:px-0" data-slider>
+        <div class="flex gap-[16px] transition-transform duration-500 ease-out md:gap-[27px]" data-track id="projects"></div>
+      </div>
+      <div class="mt-[20px] flex justify-end px-4 md:px-[44px]">
+        <a href="#portfolio" class="inline-flex h-[53px] items-center gap-3 bg-panel px-[24px] text-[16px] transition-colors duration-300 hover:bg-ink hover:text-panel">View all projects<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section id="press" class="relative pt-[47px] md:pt-[60px]">
+  <div class="mx-auto max-w-[1320px]">
+    <div class="flex border border-line md:grid md:h-[182px] md:grid-cols-[660px_330px_1fr]">
+      <div class="flex flex-1 items-center bg-panel px-4 py-6 md:px-[36px]"><h2 class="wipe font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">In the press</h2></div>
+      <div class="relative w-[96px] border-l border-line md:w-auto md:border-r">
+        <div class="brackets relative h-full w-full bg-panel md:ml-[148px] md:w-[180px] md:border-x md:border-line">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Patch panel full of network cables" width="132" height="132" loading="lazy" class="ph ph-tile">
+        </div>
+      </div>
+      <div class="hidden items-end justify-end md:flex">
+        <div class="flex h-[54px] w-[138px] border-l border-t border-line">
+          <button type="button" data-dir="-1" data-for="media" aria-label="Previous articles" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-dir="1" data-for="media" aria-label="Next articles" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="overflow-hidden border-b border-line" data-slider>
+      <div class="flex transition-transform duration-500 ease-out" data-track id="media"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER NOTES ============ -->
+<section id="founders" class="relative pt-[60px] md:pt-[74px]">
+  <div class="mx-auto max-w-[1320px]">
+    <div class="flex border border-line md:grid md:h-[182px] md:grid-cols-[660px_1fr_180px]">
+      <div class="flex flex-1 items-center bg-panel px-4 py-6 md:justify-center md:px-[36px]"><h2 class="wipe font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[64px]">Founder notes</h2></div>
+      <div class="relative hidden md:block md:border-l md:border-line"><h3 class="ml-[44px] mt-[62px] flex max-w-[220px] gap-[10px] text-[22px] leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Hear it from the teams</h3>
+        <span class="absolute right-0 top-0 grid h-[42px] w-[42px] place-items-center border-b border-l border-line bg-panel" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="#636363"/></svg></span></div>
+      <div class="relative w-[96px] bg-ink2 md:w-auto">
+        <img src="https://images.unsplash.com/photo-1765256931300-ceeaed648d21?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Close-up of a circuit board" width="132" height="132" loading="lazy" class="ph ph-tile">
+      </div>
+    </div>
+    <div class="relative mt-[40px] md:mt-[73px] md:pl-[66px]">
+      <div class="absolute left-[-41px] top-[264px] z-10 hidden h-[88px] w-[84px] border border-line bg-page md:flex">
+        <button type="button" data-dir="-1" data-for="notes" aria-label="Previous notes" class="grid flex-1 place-items-center border-r border-line transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" data-dir="1" data-for="notes" aria-label="Next notes" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="overflow-hidden px-4 md:px-0" data-slider>
+        <div class="flex gap-[16px] transition-transform duration-500 ease-out md:gap-[27px]" data-track id="notes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREW ============ -->
+<section id="crew" class="relative pt-[60px] md:pt-[74px]">
+  <div class="mx-auto max-w-[1320px]">
+    <div class="flex border border-line md:grid md:h-[206px] md:grid-cols-[660px_1fr_138px]">
+      <div class="flex flex-1 items-center bg-panel px-4 py-6 md:justify-center md:px-[36px]"><h2 class="wipe font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[72px]">Our crew</h2></div>
+      <div class="hidden md:block md:border-l md:border-line"><h3 class="ml-[44px] mt-[60px] flex max-w-[260px] gap-[10px] text-[22px] leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Operators backing operators</h3></div>
+      <div class="flex items-end">
+        <div class="flex h-[54px] w-[110px] border-l border-line md:w-[138px] md:border-t">
+          <button type="button" data-dir="-1" data-for="crewTrack" aria-label="Previous people" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" data-dir="1" data-for="crewTrack" aria-label="Next people" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-[40px] overflow-hidden px-4 md:mt-[72px] md:px-[27px]" data-slider>
+      <div class="flex gap-[16px] transition-transform duration-500 ease-out md:gap-[57px]" data-track id="crewTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="relative pt-[60px] md:pt-[96px]">
+  <div class="relative mx-auto max-w-[1320px]">
+    <span class="pointer-events-none absolute left-[-41px] top-0 hidden h-[42px] w-[42px] place-items-center border border-line bg-panel xl:grid" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M1 1l24 24M25 1L1 25" stroke="#636363"/><rect x="10" y="10" width="6" height="6" fill="#636363"/></svg></span>
+    <div class="grid grid-cols-[1fr_96px] border border-line md:h-[182px] md:grid-cols-[330px_330px_1fr]">
+      <div class="flex items-center justify-center bg-panel px-4 py-6"><h2 class="wipe font-pixel text-[48px] leading-[0.91] tracking-[-0.06em] md:text-[72px]">FAQ</h2></div>
+      <div class="relative border-l border-line">
+        <div class="brackets relative h-full w-full bg-panel md:ml-[150px] md:w-[180px] md:border-x md:border-line">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=264&amp;h=264&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=entropy" alt="Code on a laptop screen" width="132" height="132" loading="lazy" class="ph ph-tile">
+        </div>
+      </div>
+      <div class="col-span-2 border-t border-line px-4 py-5 md:col-span-1 md:border-t-0 md:px-[134px] md:pt-[60px]">
+        <h3 class="flex gap-[10px] text-[18px] leading-[1.4] md:text-[22px] md:leading-[30.8px]"><span class="mt-[11px] h-[8px] w-[8px] shrink-0 bg-ink"></span>Common questions</h3>
+        <p class="ml-[18px] mt-[6px] text-[14px] text-muted">Short answers to what founders ask us first</p>
+      </div>
+    </div>
+    <div class="h-px bg-line"></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section id="journal" class="relative pt-[60px] md:pt-[70px]">
+  <div class="mx-auto max-w-[1320px]">
+    <div class="grid border border-line md:h-[184px] md:grid-cols-[660px_330px_1fr]">
+      <div class="flex items-center justify-center bg-panel px-4 py-6"><h2 class="wipe font-pixel text-[40px] leading-[0.91] tracking-[-0.06em] md:text-[72px]">Field notes</h2></div>
+      <div class="brackets flex flex-col items-start justify-center gap-0 border-t border-line px-4 py-5 md:border-l md:border-t-0 md:px-[92px]">
+        <a href="#journal" class="inline-flex h-[53px] items-center whitespace-nowrap bg-panel px-[24px] text-[16px] transition-colors duration-300 hover:bg-ink hover:text-panel">Read the journal</a>
+        <span class="grid h-[42px] w-[42px] place-items-center bg-ink2 text-panel" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </div>
+      <div class="relative hidden md:block"><span class="absolute right-0 top-0 grid h-[42px] w-[42px] place-items-center border-b border-l border-line bg-panel" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#636363" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="#636363"/></svg></span></div>
+    </div>
+    <div class="relative mt-[40px] md:mt-[72px] md:pl-[108px]">
+      <div class="absolute left-[-41px] top-[208px] z-10 hidden h-[88px] w-[84px] border border-line bg-page md:flex">
+        <button type="button" data-dir="-1" data-for="posts" aria-label="Previous posts" class="grid flex-1 place-items-center border-r border-line transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" data-dir="1" data-for="posts" aria-label="Next posts" class="grid flex-1 place-items-center transition-colors duration-300 hover:text-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="overflow-hidden px-4 md:px-0" data-slider>
+        <div class="flex gap-[16px] transition-transform duration-500 ease-out md:gap-[214px]" data-track id="posts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="apply" class="relative mt-[60px] md:mt-[110px]">
+  <form class="mx-auto flex max-w-[1320px] flex-col gap-3 border-y border-line px-4 py-4 md:h-[178px] md:flex-row md:items-start md:gap-0 md:px-[24px] md:pt-[30px]" onsubmit="event.preventDefault()">
+    <div class="md:w-[330px]">
+      <svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="none" stroke="#0e0e0e" stroke-width="4"/><rect x="14" y="14" width="7" height="7" fill="#0e0e0e"/><rect x="23" y="23" width="7" height="7" fill="#0e0e0e"/></svg>
+    </div>
+    <div class="md:w-[610px]">
+      <h3 class="text-[16px] md:text-[18px]">Get the founder memo*</h3>
+      <input type="email" required placeholder="Your e-mail" aria-label="Your e-mail" class="mt-[18px] block w-full border-b border-line bg-transparent pb-[16px] text-[16px] outline-none placeholder:text-grey focus:border-ink">
+      <label class="mt-[12px] flex items-center gap-[8px] text-[12px] text-muted"><input type="checkbox" class="h-[14px] w-[14px] accent-[#ff7120]">Send me one email a month</label>
+    </div>
+    <div class="flex flex-col items-start md:flex-1 md:items-end">
+      <span class="hidden text-[11px] uppercase text-grey md:block">*No spam, ever</span>
+      <input type="submit" value="Subscribe" class="mt-[0px] h-[42px] w-full cursor-pointer bg-accent px-[48px] text-[14px] uppercase text-ink transition-[background-color,color,opacity] duration-300 hover:bg-ink hover:text-panel md:mt-[26px] md:w-[174px] md:px-0 notch-tl">
+    </div>
+  </form>
+  <div class="mx-auto flex max-w-[1320px] flex-wrap border-b border-line px-4 py-5 md:h-[309px] md:flex-nowrap md:px-[24px] md:py-0 md:pt-[66px]">
+    <div class="w-1/2 md:w-1/4"><p class="text-[14px] uppercase text-muted">Network</p><ul class="mt-[14px] space-y-[12px] text-[14px] md:mt-[22px] md:space-y-[18px]"><li><a href="#" class="transition-colors duration-300 hover:text-accent">Nodewell Grants</a></li><li><a href="#" class="transition-colors duration-300 hover:text-accent">Nodewell Launchpad</a></li></ul></div>
+    <div class="w-1/2 text-right md:w-1/4 md:text-left"><p class="text-[14px] uppercase text-muted">Explore</p><ul class="mt-[14px] space-y-[12px] text-[14px] md:mt-[22px] md:space-y-[18px]"><li><a href="#top" class="transition-colors duration-300 hover:text-accent">Home</a></li><li><a href="#programs" class="transition-colors duration-300 hover:text-accent">Residency</a></li><li><a href="#apply" class="transition-colors duration-300 hover:text-accent">Apply now</a></li><li><a href="#faq" class="transition-colors duration-300 hover:text-accent">Help desk</a></li></ul></div>
+    <div class="mt-5 w-1/2 md:mt-0 md:w-1/4"><p class="text-[14px] uppercase text-muted">Legal</p><ul class="mt-[14px] space-y-[12px] md:mt-[22px] md:space-y-[18px] text-[14px]"><li><a href="#" class="transition-colors duration-300 hover:text-accent">Privacy policy</a></li><li><a href="#" class="transition-colors duration-300 hover:text-accent">Cookie policy</a></li><li><a href="#" class="transition-colors duration-300 hover:text-accent">Terms of service</a></li></ul></div>
+    <div class="mt-5 w-1/2 md:mt-0 md:w-1/4"><ul class="flex flex-col items-end space-y-[10px] md:space-y-[14px] text-[14px] uppercase text-muted">
+      <li><a href="#" class="flex items-center gap-[8px] transition-colors duration-300 hover:text-ink">Telegram<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
+      <li><a href="#" class="flex items-center gap-[8px] transition-colors duration-300 hover:text-ink">X / Twitter<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
+      <li><a href="#" class="flex items-center gap-[8px] transition-colors duration-300 hover:text-ink">LinkedIn<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
+      <li><a href="#" class="flex items-center gap-[8px] transition-colors duration-300 hover:text-ink">Discord<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></li>
+    </ul></div>
+  </div>
+  <div class="mx-auto max-w-[1320px] border-b border-line px-4 py-4 text-[12px] uppercase text-muted md:h-[125px] md:px-[24px] md:py-0 md:pt-[56px]">
+    <span class="mr-[100px]">© 2026</span><span>All rights reserved · Nodewell Labs</span>
+  </div>
+  <div class="gridlines relative mx-auto h-[110px] max-w-[1320px] overflow-hidden border-b border-line md:h-[392px]">
+    <span class="absolute left-[16px] top-[18px] h-[12px] w-[12px] bg-accent"></span><span class="absolute right-[16px] top-[18px] h-[12px] w-[12px] bg-accent"></span>
+    <span class="absolute bottom-[18px] left-[16px] h-[12px] w-[12px] bg-accent"></span><span class="absolute bottom-[18px] right-[16px] h-[12px] w-[12px] bg-accent"></span>
+    <p class="flicker absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-pixel text-[46px] leading-none tracking-[-0.06em] text-ink2 md:text-[150px]" aria-hidden="true">Nodewell</p>
+  </div>
+  <div class="h-[24px] md:h-[60px]"></div>
+</footer>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const ICON = {
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  upright: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>', plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  twitter: '<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>'
+};
+const svgI = (k, s = 18, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" aria-hidden="true">${ICON[k]}</svg>`;
+// small geometric marks (self-drawn) used for partner / outlet / project wordmarks
+const MARK = [
+  '<path d="M12 2l9 5v10l-9 5-9-5V7z" fill="currentColor"/><path d="M12 8l4 2v4l-4 2-4-2v-4z" fill="#f6f6f6"/>',
+  '<rect x="3" y="3" width="8" height="8" fill="currentColor"/><rect x="13" y="13" width="8" height="8" fill="currentColor"/><rect x="13" y="3" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/>',
+  '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3"/><rect x="9" y="9" width="6" height="6" fill="currentColor"/>',
+  '<path d="M3 20L12 4l9 16z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 20l4-7 4 7" fill="currentColor"/>',
+  '<rect x="2" y="6" width="20" height="12" rx="6" fill="currentColor"/><circle cx="16" cy="12" r="3" fill="#f6f6f6"/>',
+  '<path d="M4 4h7v7H4zM13 13h7v7h-7z" fill="currentColor"/><path d="M11 11l2 2" stroke="currentColor" stroke-width="2"/>',
+  '<path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+  '<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2.5"/>'
+];
+const mark = (i, s = 30) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${MARK[i % MARK.length]}</svg>`;
+
+const partners = ["Hexmint", "Arcvault", "Trellisnode", "Quantabridge", "Sablechain", "Moirai", "Kelpwave", "Zinc Protocol"];
+const services = ["Token design review", "Security audit intros", "Community launch", "Creator network", "Exchange readiness", "Legal structuring", "Hiring pipeline", "Grant applications", "Liquidity partners", "Demo day", "Follow-on rounds"];
+const serviceArt = [
+  '<path d="M8 38l22-12 22 12-22 12z"/><path d="M8 38v8l22 12 22-12v-8"/><path d="M30 26V12"/><rect x="25" y="6" width="10" height="8"/>',
+  '<path d="M35 8l20 8v14c0 14-9 24-20 30-11-6-20-16-20-30V16z"/><path d="M27 34l6 6 12-14"/>',
+  '<circle cx="35" cy="20" r="8"/><circle cx="17" cy="44" r="8"/><circle cx="53" cy="44" r="8"/><path d="M30 26l-8 11M40 26l8 11M25 44h20"/>',
+  '<ellipse cx="35" cy="35" rx="26" ry="12" transform="rotate(-30 35 35)"/><path d="M20 26l2 2M48 44l2 2" stroke-width="2"/>',
+  '<circle cx="28" cy="35" r="16"/><circle cx="42" cy="35" r="16"/><path d="M14 22a18 18 0 0 1 6-6M56 48a18 18 0 0 1-6 6"/>',
+  '<rect x="16" y="10" width="38" height="50"/><path d="M24 22h22M24 30h22M24 38h14"/><rect x="38" y="44" width="10" height="10"/>',
+  '<rect x="10" y="20" width="16" height="16"/><rect x="44" y="20" width="16" height="16"/><rect x="27" y="44" width="16" height="16"/><path d="M26 28h18M18 36l14 8M52 36l-14 8"/>',
+  '<path d="M18 56V14h24l10 10v32z"/><path d="M42 14v10h10"/><path d="M26 36h18M26 44h18"/>',
+  '<path d="M10 46c8-16 14-16 20 0s14 16 20 0 8-12 10-12"/><path d="M10 30c8-16 14-16 20 0s14 16 20 0"/>',
+  '<rect x="12" y="16" width="46" height="30"/><path d="M26 56h18M35 46v10"/><rect x="31" y="27" width="8" height="8"/>',
+  '<path d="M12 56h46"/><rect x="16" y="40" width="9" height="16"/><rect x="31" y="30" width="9" height="26"/><rect x="46" y="16" width="9" height="40"/>'
+];
+const projects = [
+  ["Driftnet", "Incubation", "$3.2M", "640%", "22x", "48"], ["Lumapay", "Incubation", "$4.8M", "1,200%", "31x", "72"],
+  ["Quarrystone", "Investment", "TBA", "TBA", "TBA", "TBA"], ["Saltglass", "Incubation", "$2.6M", "910%", "18x", "65"],
+  ["Tidepool", "Incubation", "$1.9M", "520%", "12x", "40"], ["Brightvault", "Investment", "$5.4M", "TBA", "9x", "33"],
+  ["Cinder Protocol", "Incubation", "$2.2M", "780%", "26x", "58"], ["Mossgrid", "Incubation", "$1.4M", "430%", "8x", "27"],
+  ["Parcel Pay", "Investment", "TBA", "TBA", "TBA", "TBA"], ["Runeforge", "Incubation", "$3.7M", "1,050%", "19x", "61"],
+  ["Shoalfi", "Incubation", "$2.9M", "690%", "15x", "44"], ["Vellum ID", "Investment", "$6.1M", "TBA", "TBA", "52"],
+  ["Wickbridge", "Incubation", "$1.6M", "350%", "7x", "29"], ["Yarrow DAO", "Investment", "TBA", "TBA", "TBA", "TBA"]
+];
+const media = [
+  ["Hashline", "Nodewell Labs leads a $6M round for an onchain payroll startup."],
+  ["Mempool Times", "Inside the residency that ships ten mainnet launches a year."],
+  ["Relay Report", "Nodewell opens a $12M fund for wallet and identity tooling."],
+  ["Forkcast", "Why founders pick hands-on accelerators over bigger checks."],
+  ["Blockfeed", "Demo Day recap: six teams, one stage and a packed room in Lisbon."],
+  ["Tokenwire", "How Nodewell prepares teams for their first exchange listing."],
+  ["Merkle Post", "From hackathon prototype to 80,000 users in under a year."],
+  ["Coinlit", "Nodewell Labs adds three operators to its venture team."],
+  ["Blocktalk", "Five lessons from a year of backing onchain games."]
+];
+const notes = [
+  ["Mara Lindqvist", "Founder of Driftnet", "1699899657680-421c2c2d5064", "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped."],
+  ["Tomas Achebe", "CEO of Lumapay", "1605980776566-0486c3ac7617", "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day."],
+  ["Ines Varga", "Co-Founder of Saltglass", "1589729132389-8f0e0b55b91e", "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room."],
+  ["Leah Okafor", "COO of Tidepool", "1632765854612-9b02b6ec2b15", "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth."],
+  ["Jonah Reyes", "Founder of Mossgrid", "1596075780750-81249df16d19", "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today."],
+  ["Priya Raman", "Head of Growth, Runeforge", "1609436132311-e4b0c9370469", "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper."],
+  ["Daniel Kowal", "Founder of Wickbridge", "1558730234-d8b2281b0d00", "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us."]
+];
+const crew = [
+  ["Sana Ortiz", "Residency director", "1573497019940-1c28c88b4f3e", "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews."],
+  ["Mei Tanaka", "Platform lead", "1600481176431-47ad2ab2745d", "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on."],
+  ["Clara Voss", "Investment partner", "1685760259914-ee8d2c92d2e0", "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years."],
+  ["Owen Fairley", "Program manager", "1661859425965-0dc4dd6fb907", "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal."],
+  ["Hanna Berg", "Community lead", "1701096374092-bb70915fdc5c", "Designs launch campaigns and the creator program that brings real early users to new products."],
+  ["Rafael Duarte", "Venture network", "1522529599102-193c0d76b5b6", "Connects founders with follow-on investors and runs our quarterly investor days."]
+];
+const faqs = [
+  ["What is the residency program?", "A twelve-week, hands-on program for early teams. You get funding, weekly reviews with our partners and a launch plan built around your product, ending with a Demo Day in front of our investor network."],
+  ["What is the launch track?", "The launch track is for teams that already have a product and users. We focus on exchange readiness, security reviews, liquidity partners and a coordinated go-to-market."],
+  ["Which sectors do you back?", "Onchain AI, payments, infrastructure and games. We also look at anything that makes wallets, identity and onboarding simpler for everyday users."],
+  ["What is your investment approach?", "We write early checks into small teams we can work closely with, and we reserve capital for follow-on rounds so we can keep supporting the companies that grow."],
+  ["Which stages do you invest in?", "Mostly pre-seed and seed. We occasionally lead or join a Series A when we already know the team well."],
+  ["Who should apply to the residency or the launch track?", "Founders who are building full-time, have a working prototype or a clear technical plan, and want a partner that will be involved week to week."],
+  ["How is Nodewell Labs different from other funds?", "We combine capital with an operating team. Our people have shipped protocols, run communities and taken products to market, and they work inside your roadmap instead of next to it."]
+];
+const posts = [
+  ["Residency to Mainnet", "From Residency to Mainnet: How Saltglass Built Trust Before Launch", "Announcements", "October 21, 2026", 0],
+  ["Planning Airdrops", "The Real Cost of Airdrops (and How to Plan for It Early)", "Playbooks", "September 2, 2026", 1],
+  ["Pre-Seed Decks", "What We Look For in a Pre-Seed Deck, Slide by Slide", "Playbooks", "August 12, 2026", 2]
+];
+const postPhotos = [
+  ["1563461660947-507ef49e9c47", "Founders working in a shared studio"],
+  ["1457364887197-9150188c107b", "Rocket trail arcing across the evening sky"],
+  ["1580842455689-d11052308c25", "Two founders mapping a plan on a whiteboard"]
+];
+const photo = (id, w, h, crop = "entropy") => `https://images.unsplash.com/photo-${id}?w=${w * 2}&h=${h * 2}&q=80&auto=format&fit=crop&crop=${crop}`;
+const pic = (id, w = 120, h = 120) => photo(id, w, h, "faces");
+
+/* ---------- render ---------- */
+const $ = (id) => document.getElementById(id);
+const partnerCell = (n, i) => `<div class="flex h-[80px] w-[220px] shrink-0 items-center justify-center gap-[12px] border-r border-line md:h-[107px] md:w-[356px]">${mark(i, 34)}<span class="${i % 2 ? "font-pixel text-[24px]" : "text-[24px] font-bold tracking-[-0.04em]"}">${n}</span></div>`;
+$("partners").innerHTML = [...partners, ...partners].map(partnerCell).join("");
+
+$("services").innerHTML = services.map((s, i) => `<div class="flex h-[300px] w-1/2 shrink-0 flex-col border-r border-line bg-panel p-[15px] md:h-[297px]"><div class="flex justify-between text-[12px]"><span class="h-[6px] w-[6px] bg-ink"></span>${String(i + 1).padStart(2, "0")}</div><div class="notch mt-[26px] grid aspect-[1.1] place-items-center bg-[#e9e9e9]"><svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#0e0e0e" stroke-width="1.2">${serviceArt[i]}</svg></div><p class="mt-auto text-[15px] leading-[1.45]">${s}</p></div>`).join("");
+
+const stat = (v, l) => `<div class="border-b border-r border-line px-[16px] pb-[12px] pt-[16px]"><p class="text-[20px] leading-none">${v}</p><p class="mt-[10px] text-[12px] text-muted">${l}</p></div>`;
+$("projects").innerHTML = projects.map(([n, t, a, b, c, d], i) => `<a href="#portfolio" class="group flex w-[300px] shrink-0 flex-col border border-line bg-panel md:w-[382px]"><span class="self-start border-b border-r border-line px-[10px] py-[6px] text-[12px]">${t}</span><span class="flex h-[132px] items-center justify-center gap-[10px] border-b border-line">${mark(i, 30)}<span class="${i % 3 === 1 ? "font-pixel text-[22px]" : "text-[22px] font-bold tracking-[-0.03em]"}">${n}</span></span><span class="grid grid-cols-[1fr_1fr_88px]"><span class="col-span-2 grid grid-cols-2">${stat(a, "Funds raised")}${stat(b, "Community growth")}${stat(c, "Peak ROI")}${stat(d, "Partners")}</span><span class="grid place-items-center border-b border-line transition-colors duration-300 group-hover:bg-ink group-hover:text-panel">${svgI("arrow", 18, 2.5)}</span></span></a>`).join("");
+
+$("media").innerHTML = media.map(([o, h], i) => `<a href="#press" class="reveal brackets group flex h-[300px] w-[86%] shrink-0 flex-col px-[34px] pt-[40px] md:h-[392px] md:w-1/4" style="transition-delay:${(i % 4) * 0.08}s"><span class="flex items-start gap-[10px]">${mark(i + 2, 28)}<span class="text-[18px] font-bold tracking-[-0.03em]">${o}</span><span class="-mt-[8px] transition-transform duration-300 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]">${svgI("upright", 16, 2.5)}</span></span><p class="mt-[30px] max-w-[250px] text-[14px] leading-[1.6] text-muted">${h}</p></a>`).join("");
+
+$("notes").innerHTML = notes.map(([n, r, id, q], i) => `<article class="reveal flex w-[300px] shrink-0 flex-col border border-line bg-panel md:min-h-[620px] md:w-[382px]" style="transition-delay:${(i % 3) * 0.08}s"><div class="flex items-center gap-[22px] px-[24px] pt-[26px]"><img src="${pic(id)}" alt="Portrait of ${n}" width="88" height="88" class="notch h-[70px] w-[70px] object-cover grayscale md:h-[88px] md:w-[88px]" loading="lazy"><div><h3 class="text-[20px] leading-[1.3] md:text-[22px]">${n}</h3><p class="mt-[8px] text-[14px] text-muted">${r}</p></div></div><div class="mt-[52px] grid flex-1 grid-cols-[1fr_90px] border-t border-transparent"><p class="px-[24px] pb-[24px] text-[13px] leading-[1.75]">${q}</p><span class="grid place-items-center border-l border-t border-line">${svgI("twitter", 18, 2)}</span></div></article>`).join("");
+
+$("crewTrack").innerHTML = crew.map(([n, r, id, b], i) => `<div class="reveal relative w-[240px] shrink-0 border border-line bg-panel md:w-[273px]" style="transition-delay:${(i % 4) * 0.08}s"><div class="h-[75px] border-b border-line pt-[16px] text-center"><h3 class="text-[16px]">${n}</h3><p class="mt-[8px] text-[12px] uppercase text-muted">${r}</p></div><div class="relative mx-[29px] border-x border-line"><img src="${pic(id, 215, 183)}" alt="Portrait of ${n}" width="215" height="183" class="notch h-[183px] w-full object-cover grayscale" loading="lazy"><div class="bio absolute inset-0 hidden bg-ink2/95 p-[16px] text-[12px] leading-[1.6] text-panel">${b}</div></div><div class="flex h-[55px] items-center justify-between border-t border-line"><span class="h-full w-[29px] border-r border-line"></span><button type="button" class="bio-btn flex items-center gap-[6px] text-[12px] uppercase transition-colors duration-300 hover:text-accent" aria-pressed="false">Bio<span class="text-accent">${svgI("plus", 14, 2)}</span></button><span class="h-full w-[29px] border-l border-line"></span></div></div>`).join("");
+
+$("faqList").innerHTML = faqs.map(([q, a], i) => `<div class="reveal border-b border-line" style="transition-delay:${i * 0.05}s"><button type="button" class="flex w-full items-center justify-between gap-4 px-4 py-[18px] text-left md:px-[45px] md:py-[20px]" aria-expanded="false"><h3 class="text-[14px] leading-[1.5] md:text-[16px]">${q}</h3><span class="faq-plus notch grid h-[40px] w-[40px] shrink-0 place-items-center bg-accent transition-transform duration-300 md:h-[50px] md:w-[50px]">${svgI("plus", 26, 1.6)}</span></button><div class="faq-a"><div><p class="max-w-[820px] px-4 pb-[24px] text-[14px] leading-[1.7] text-muted md:px-[45px]">${a}</p></div></div></div>`).join("");
+
+$("posts").innerHTML = posts.map(([lab, t, c, d, k], i) => `<article class="reveal w-[300px] shrink-0 rounded-[8px] md:w-[446px]" style="transition-delay:${i * 0.08}s"><div class="relative overflow-hidden rounded-[8px] border border-line"><img src="${photo(postPhotos[k][0], 446, 250)}" alt="${postPhotos[k][1]}" width="446" height="250" loading="lazy" class="ph ph-post"><span class="absolute bottom-0 left-0 max-w-[60%] bg-panel px-[16px] py-[10px] text-[15px] leading-[1.3]">${lab}</span></div><h3 class="mt-[24px] text-[18px] leading-[1.45] md:text-[22px]">${t}</h3><div class="mt-[30px] flex items-center gap-[10px] text-[14px]"><img src="${pic("1685760259914-ee8d2c92d2e0", 120, 120)}" alt="Clara Voss" width="34" height="34" class="h-[34px] w-[34px] object-cover grayscale" loading="lazy"><span class="text-muted">by</span><span>Clara Voss</span></div><div class="mt-[18px] flex justify-between border-y border-line py-[16px] text-[13px]"><span>${c}</span><span>${d}</span></div></article>`).join("");
+
+/* ---------- behaviour ---------- */
+document.querySelectorAll("[data-slider]").forEach((box) => {
+  const track = box.querySelector("[data-track]");
+  let i = 0;
+  const step = (dir) => {
+    const kids = track.children; if (!kids.length) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const w = kids[0].getBoundingClientRect().width + gap;
+    const visible = Math.max(1, Math.floor((box.clientWidth + gap) / w));
+    i = Math.min(Math.max(0, i + dir), Math.max(0, kids.length - visible));
+    track.style.transform = `translateX(${-i * w}px)`;
+  };
+  box._step = step;
+  const sec = box.closest("section");
+  sec.querySelectorAll(`[data-dir]${track.id ? `:is([data-for="${track.id}"],:not([data-for]))` : ""}`).forEach((b) => b.addEventListener("click", () => step(+b.dataset.dir)));
+});
+document.querySelectorAll(".bio-btn").forEach((b) => b.addEventListener("click", () => {
+  const card = b.closest(".relative"); const bio = card.querySelector(".bio"); const open = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", String(open)); bio.classList.toggle("hidden", !open);
+}));
+document.querySelectorAll("#faqList button").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true"))));
+const sheetBtn = $("sheetBtn");
+sheetBtn.addEventListener("click", () => { const open = sheetBtn.getAttribute("aria-expanded") !== "true"; sheetBtn.setAttribute("aria-expanded", String(open)); $("sheet").classList.toggle("hidden", !open); });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".reveal, .wipe").forEach((el) => io.observe(el));
+</script>
+<script>
+const I18N = { zh: {
+  "Nodewell Labs — Funding the Frontier": "Nodewell Labs — 资助前沿",
+  "Programs": "项目计划",
+  "Portfolio": "投资组合",
+  "Press": "媒体",
+  "Founders": "创始人",
+  "Crew": "团队",
+  "FAQ": "常见问题",
+  "Residency": "驻留计划",
+  "Journal": "博客",
+  "Network": "生态",
+  "Apply now": "立即申请",
+  "Funding the frontier": "资助前沿，押注明天",
+  "Funding": "资助",
+  "Frontier": "前沿",
+  "Backing the sharpest onchain builders — turning early ideas into networks people use every day.": "支持最敏锐的链上建设者，把早期想法变成人们每天都在用的网络。",
+  "Apply to the residency": "申请驻留计划",
+  "Our partners:": "合作伙伴：",
+  "Founder fuel": "创始人燃料",
+  "Fuel for onchain teams": "为链上团队加满油",
+  "Onchain AI": "链上 AI",
+  "Payments": "支付",
+  "Infrastructure": "基础设施",
+  "Gaming": "游戏",
+  "Pitch your project": "提交你的项目",
+  "Patient capital": "耐心资本",
+  "Support across our network": "整个生态都会支持你",
+  "Residency & Launch Track": "驻留与上线通道",
+  "Pre-seed & Seed Checks": "种子前与种子轮投资",
+  "The program": "孵化计划",
+  "Zero to mainnet": "从零到主网",
+  "From whiteboard to listing": "从白板草图到上线交易",
+  "Hands-on model": "深度陪跑",
+  "We stay past the wire": "打款之后，我们还在",
+  "Token design review": "代币模型评审",
+  "Security audit intros": "安全审计对接",
+  "Community launch": "社区冷启动",
+  "Creator network": "创作者网络",
+  "Exchange readiness": "上所准备",
+  "Legal structuring": "法律架构",
+  "Hiring pipeline": "招聘通道",
+  "Grant applications": "资助申请",
+  "Liquidity partners": "流动性伙伴",
+  "Demo day": "路演日",
+  "Follow-on rounds": "后续融资",
+  "Shipping in web3 takes more than a wire transfer. We join your standups, open our network and stay through the hard quarters — so your launch lands with real users and a team that can carry it.": "在 web3 做出产品，光有一笔打款远远不够。我们参加你的站会、开放我们的人脉，陪你熬过最难的几个季度，让产品上线时就有真实用户，也有扛得住的团队。",
+  "Join the next cohort": "加入下一期",
+  "Read the playbook": "阅读方法手册",
+  "Teams we've backed": "我们支持过的团队",
+  "Port": "投资",
+  "folio": "组合",
+  "All projects": "全部项目",
+  "Incubation": "孵化",
+  "Investment": "投资",
+  "Funds raised": "融资额",
+  "Community growth": "社区增长",
+  "Peak ROI": "最高回报",
+  "Partners": "合作方",
+  "TBA": "待公布",
+  "$3.2M": "$320万",
+  "$4.8M": "$480万",
+  "$2.6M": "$260万",
+  "$1.9M": "$190万",
+  "$5.4M": "$540万",
+  "$2.2M": "$220万",
+  "$1.4M": "$140万",
+  "$3.7M": "$370万",
+  "$2.9M": "$290万",
+  "$6.1M": "$610万",
+  "$1.6M": "$160万",
+  "22x": "22 倍",
+  "31x": "31 倍",
+  "18x": "18 倍",
+  "12x": "12 倍",
+  "9x": "9 倍",
+  "26x": "26 倍",
+  "8x": "8 倍",
+  "19x": "19 倍",
+  "15x": "15 倍",
+  "7x": "7 倍",
+  "View all projects": "查看全部项目",
+  "In the press": "媒体报道",
+  "Nodewell Labs leads a $6M round for an onchain payroll startup.": "Nodewell Labs 领投一家链上薪酬初创公司 600 万美元融资。",
+  "Inside the residency that ships ten mainnet launches a year.": "走进一年送出十个主网上线的驻留计划。",
+  "Nodewell opens a $12M fund for wallet and identity tooling.": "Nodewell 设立 1200 万美元基金，专投钱包与身份工具。",
+  "Why founders pick hands-on accelerators over bigger checks.": "为什么创始人宁选陪跑型加速器，也不要更大的支票。",
+  "Demo Day recap: six teams, one stage and a packed room in Lisbon.": "路演日回顾：里斯本的一个舞台，六支团队，座无虚席。",
+  "How Nodewell prepares teams for their first exchange listing.": "Nodewell 如何帮团队准备第一次上所。",
+  "From hackathon prototype to 80,000 users in under a year.": "从黑客松原型到 8 万用户，用了不到一年。",
+  "Nodewell Labs adds three operators to its venture team.": "Nodewell Labs 投资团队新加入三位实战派。",
+  "Five lessons from a year of backing onchain games.": "投了一年链上游戏，我们学到的五件事。",
+  "Founder notes": "创始人说",
+  "Hear it from the teams": "听听团队怎么说",
+  "Founder of Driftnet": "Driftnet 创始人",
+  "CEO of Lumapay": "Lumapay CEO",
+  "Co-Founder of Saltglass": "Saltglass 联合创始人",
+  "COO of Tidepool": "Tidepool COO",
+  "Founder of Mossgrid": "Mossgrid 创始人",
+  "Head of Growth, Runeforge": "Runeforge 增长负责人",
+  "Founder of Wickbridge": "Wickbridge 创始人",
+  "We joined Nodewell with a prototype and a hunch. Within a month the team had pressure-tested our token model, introduced us to two auditors and sat in on every launch call. They treated our deadlines like their own, and it showed in how calmly we shipped.": "我们带着一个原型和一点直觉加入 Nodewell。一个月内，他们帮我们压测了代币模型，介绍了两家审计机构，每一次上线会议都在场。他们把我们的截止日期当成自己的，所以我们上线时格外从容。",
+  "The residency gave us structure without slowing us down. Weekly reviews kept us honest, the partner intros were warm instead of cold, and the feedback on our pitch changed how we talked about the product. We closed our seed round two weeks after Demo Day.": "驻留计划给了我们节奏，却没有拖慢我们。每周复盘让我们保持清醒，合作方引荐都是熟人介绍，路演反馈也改变了我们讲产品的方式。路演日两周后，我们就完成了种子轮。",
+  "What stood out was how hands-on everyone was. Nodewell helped us hire our first protocol engineer, rewrote our listing plan with us and stayed on the line during launch night. It felt like having a second founding team in the room.": "最难得的是每个人都亲自下场。Nodewell 帮我们招到第一位协议工程师，和我们一起重写上所方案，上线当晚一直在线。感觉就像屋里多了一支创始团队。",
+  "We had offers from bigger funds, but Nodewell was the only one that showed up with a plan. Their community playbook took us from a quiet Discord to an active group of early users, and their legal partners saved us months of back-and-forth.": "更大的基金也给过我们条件，但只有 Nodewell 是带着计划来的。他们的社区打法让我们冷清的 Discord 变成活跃的早期用户群，法律伙伴也帮我们省下了几个月的来回沟通。",
+  "Nodewell understood the infrastructure side better than anyone we spoke to. They connected us with node operators, helped us price our network fees and kept pushing us to ship smaller releases more often. That rhythm is still how we work today.": "在我们聊过的人里，Nodewell 最懂基础设施。他们帮我们对接节点运营方、给网络费用定价，还一直督促我们小步快发。这个节奏我们沿用至今。",
+  "The creator network alone was worth it. We launched with a group of streamers who actually played the game, not just posted about it. Nodewell's growth team helped us measure what mattered and drop the campaigns that only looked good on paper.": "光是创作者网络就值回票价。我们上线时有一群真正在玩游戏的主播，而不只是发帖宣传。Nodewell 的增长团队帮我们盯住真正重要的指标，砍掉了只是纸面好看的活动。",
+  "Honest feedback, fast intros and no ego. When our first launch date slipped, the team helped us reset expectations with partners instead of rushing it. We came out of the program with a product we were proud of and investors who trusted us.": "反馈坦诚、引荐迅速、没有架子。第一次上线延期时，他们没有催我们赶工，而是帮我们和合作方重新对齐预期。结业时，我们有了引以为傲的产品，也有了信任我们的投资人。",
+  "Our crew": "我们的团队",
+  "Operators backing operators": "实战派支持实战派",
+  "Residency director": "驻留计划总监",
+  "Platform lead": "平台负责人",
+  "Investment partner": "投资合伙人",
+  "Program manager": "项目经理",
+  "Community lead": "社区负责人",
+  "Venture network": "投资人网络",
+  "Ran two hardware startups before leading the residency. Owns cohort selection and weekly reviews.": "带领驻留计划前做过两家硬件创业公司，负责每期选拔和每周复盘。",
+  "Builds the partner network: auditors, legal teams and infrastructure providers our founders lean on.": "搭建合作网络：创始人依赖的审计、法律和基础设施伙伴都由她对接。",
+  "Leads pre-seed and seed checks. Previously an engineer on payment rails for six years.": "负责种子前和种子轮投资，此前做了六年支付通道工程师。",
+  "Keeps every cohort on schedule, from kickoff workshops to the final Demo Day rehearsal.": "从开营工作坊到路演日彩排，确保每一期都按计划推进。",
+  "Designs launch campaigns and the creator program that brings real early users to new products.": "策划上线活动和创作者计划，为新产品带来真实的早期用户。",
+  "Connects founders with follow-on investors and runs our quarterly investor days.": "为创始人对接后续投资人，主持每季度的投资人日。",
+  "Bio": "简介",
+  "Common questions": "常见问题",
+  "Short answers to what founders ask us first": "创始人最先问的问题，简短作答",
+  "What is the residency program?": "什么是驻留计划？",
+  "A twelve-week, hands-on program for early teams. You get funding, weekly reviews with our partners and a launch plan built around your product, ending with a Demo Day in front of our investor network.": "面向早期团队的 12 周陪跑计划。你会获得资金、与合伙人的每周复盘，以及围绕产品定制的上线方案，最后在我们的投资人网络面前参加路演日。",
+  "What is the launch track?": "什么是上线通道？",
+  "The launch track is for teams that already have a product and users. We focus on exchange readiness, security reviews, liquidity partners and a coordinated go-to-market.": "上线通道面向已有产品和用户的团队，重点是上所准备、安全评审、流动性伙伴和协同的市场推广。",
+  "Which sectors do you back?": "你们投哪些赛道？",
+  "Onchain AI, payments, infrastructure and games. We also look at anything that makes wallets, identity and onboarding simpler for everyday users.": "链上 AI、支付、基础设施和游戏。凡是能让普通用户更轻松地使用钱包、身份和新手引导的项目，我们也会看。",
+  "What is your investment approach?": "你们的投资思路是什么？",
+  "We write early checks into small teams we can work closely with, and we reserve capital for follow-on rounds so we can keep supporting the companies that grow.": "我们投早期、投能紧密合作的小团队，并为后续轮次预留资金，持续支持成长起来的公司。",
+  "Which stages do you invest in?": "你们投哪些阶段？",
+  "Mostly pre-seed and seed. We occasionally lead or join a Series A when we already know the team well.": "以种子前和种子轮为主。对很熟悉的团队，偶尔也会领投或跟投 A 轮。",
+  "Who should apply to the residency or the launch track?": "谁适合申请驻留计划或上线通道？",
+  "Founders who are building full-time, have a working prototype or a clear technical plan, and want a partner that will be involved week to week.": "全职创业、已有可用原型或清晰技术方案，并且希望有伙伴每周深度参与的创始人。",
+  "How is Nodewell Labs different from other funds?": "Nodewell Labs 和其他基金有什么不同？",
+  "We combine capital with an operating team. Our people have shipped protocols, run communities and taken products to market, and they work inside your roadmap instead of next to it.": "我们把资本和运营团队结合在一起。我们的人做过协议、带过社区、把产品推向过市场，他们在你的路线图里干活，而不是站在一旁看。",
+  "Field notes": "实战笔记",
+  "Read the journal": "阅读博客",
+  "Residency to Mainnet": "从驻留到主网",
+  "From Residency to Mainnet: How Saltglass Built Trust Before Launch": "从驻留到主网：Saltglass 如何在上线前建立信任",
+  "Planning Airdrops": "规划空投",
+  "The Real Cost of Airdrops (and How to Plan for It Early)": "空投的真实成本（以及如何提早规划）",
+  "Pre-Seed Decks": "种子前路演稿",
+  "What We Look For in a Pre-Seed Deck, Slide by Slide": "逐页拆解：我们在种子前路演稿里看什么",
+  "by": "作者",
+  "Announcements": "公告",
+  "Playbooks": "方法手册",
+  "October 21, 2026": "2026 年 10 月 21 日",
+  "September 2, 2026": "2026 年 9 月 2 日",
+  "August 12, 2026": "2026 年 8 月 12 日",
+  "Get the founder memo*": "订阅创始人月报*",
+  "Send me one email a month": "每月只发一封邮件给我",
+  "*No spam, ever": "*绝不发垃圾邮件",
+  "Explore": "浏览",
+  "Home": "首页",
+  "Help desk": "帮助中心",
+  "Legal": "法律",
+  "Privacy policy": "隐私政策",
+  "Cookie policy": "Cookie 政策",
+  "Terms of service": "服务条款",
+  "X / Twitter": "X / 推特",
+  "All rights reserved · Nodewell Labs": "版权所有 · Nodewell Labs",
+  "Nodewell Labs home": "Nodewell Labs 首页",
+  "Primary": "主导航",
+  "Language": "语言",
+  "Site links": "站内链接",
+  "Previous partners": "上一组合作伙伴",
+  "Next partners": "下一组合作伙伴",
+  "Previous": "上一个",
+  "Next": "下一个",
+  "Previous projects": "上一组项目",
+  "Next projects": "下一组项目",
+  "Previous articles": "上一组报道",
+  "Next articles": "下一组报道",
+  "Previous notes": "上一组评价",
+  "Next notes": "下一组评价",
+  "Previous people": "上一组成员",
+  "Next people": "下一组成员",
+  "Previous posts": "上一组文章",
+  "Next posts": "下一组文章",
+  "Portrait of Mara Lindqvist": "Mara Lindqvist 的照片",
+  "Portrait of Tomas Achebe": "Tomas Achebe 的照片",
+  "Portrait of Ines Varga": "Ines Varga 的照片",
+  "Portrait of Leah Okafor": "Leah Okafor 的照片",
+  "Portrait of Jonah Reyes": "Jonah Reyes 的照片",
+  "Portrait of Priya Raman": "Priya Raman 的照片",
+  "Portrait of Daniel Kowal": "Daniel Kowal 的照片",
+  "Portrait of Sana Ortiz": "Sana Ortiz 的照片",
+  "Portrait of Mei Tanaka": "Mei Tanaka 的照片",
+  "Portrait of Clara Voss": "Clara Voss 的照片",
+  "Portrait of Owen Fairley": "Owen Fairley 的照片",
+  "Portrait of Hanna Berg": "Hanna Berg 的照片",
+  "Portrait of Rafael Duarte": "Rafael Duarte 的照片",
+  "Close-up of a glowing circuit board": "发光电路板特写",
+  "Processor held in tweezers": "镊子夹着的处理器",
+  "Silicon wafer under studio light": "灯光下的硅晶圆",
+  "Walking through a data centre aisle": "走过数据中心的机柜通道",
+  "Laptop keyboard in low light": "暗光下的笔记本键盘",
+  "Founder sketching a plan on a whiteboard": "在白板上画方案的创始人",
+  "Network cables in a server rack": "机柜里的网线",
+  "Patch panel full of network cables": "插满网线的配线架",
+  "Close-up of a circuit board": "电路板特写",
+  "Code on a laptop screen": "笔记本屏幕上的代码",
+  "Founders working in a shared studio": "在共享工作室里忙碌的创始团队",
+  "Rocket trail arcing across the evening sky": "划过傍晚天空的火箭尾迹",
+  "Two founders mapping a plan on a whiteboard": "两位创始人在白板上梳理方案",
+  "Your e-mail": "你的邮箱",
+  "Subscribe": "订阅"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+<script>
+(function () { const s = document.querySelector('input[type="submit"]'); const sync = () => { s.value = document.documentElement.lang === "zh-CN" ? "订阅" : "Subscribe"; }; window.addEventListener("resize", sync); sync(); })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+try { if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const lenis = new Lenis({ lerp: 0.1 }); const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } } catch (e) {}
+</script>
+</body>
+</html>

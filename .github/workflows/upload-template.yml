@@ -1,0 +1,49 @@
+name: Upload template
+
+on:
+  workflow_dispatch:
+    inputs:
+      dir:
+        description: "template-inbox 下的目录名,例如 machi-coffee.framer.website-20261121"
+        required: true
+        type: string
+      publish:
+        description: "直接建成已发布(绕过后台,不发 Discord 通知,iOS App 推送照发)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-template
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    environment: Vercel Production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Upload
+        env:
+          DIR: ${{ inputs.dir }}
+          PUBLISH: ${{ inputs.publish && '--publish' || '' }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          NODE_NO_WARNINGS: "1"
+        run: node scripts/upload-template.mjs "template-inbox/$DIR" $PUBLISH

@@ -25,11 +25,11 @@ const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb"
 export default async function ExplorePage() {
   const [items, locale] = await Promise.all([listItems(), getLocale()]);
   const { explore: t, scope: scopeLabel, faq, nav, community } = messages[locale];
-  // 下方只放最新的行业整站模板(先在上面两张卡片里选功能区还是行业)
+  // 下方只放最新的 30 套行业整站模板(先在上面两张卡片里选功能区还是行业)
   const latestSites = items
     .filter((i) => i.scope === "site")
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, 8)
+    .slice(0, 30)
     .map(summarize);
 
   return (

@@ -1,0 +1,79 @@
+{
+  "source": { "url": "(see README)", "capturedAt": "2026-11-08", "scope": "section", "sectionIndex": 12 },
+  "meta": {
+    "title": "Sablegate · Blueprint-framed Stats Ledger",
+    "scope": "section",
+    "category": "数据展示",
+    "language": "en"
+  },
+  "brand": { "name": "Sablegate", "domain": "data governance / catalog platform (fictional)", "clients": ["HALCYNE", "Brisa", "Kelpie"] },
+  "tokens": {
+    "colors": {
+      "ink": "#0f0a07",
+      "bone": "#fafafa",
+      "boneSoft": "rgba(250,250,250,0.7)",
+      "boneFaint": "rgba(250,250,250,0.5)",
+      "rule": "rgba(250,250,250,0.25)",
+      "nodeMidBorder": "#242424",
+      "nodeMidFill": "#000000"
+    },
+    "fonts": {
+      "display": { "original": "Tobias (commercial serif, weight 100)", "replacement": "Cormorant Garamond 300(用户 2026-11-13 要求换成艺术感字体,原为 Cormorant Garamond 200) (opsz 6..72)" },
+      "sans": { "original": "ABC Diatype 300", "replacement": "Inter 300" },
+      "mono": { "original": "ABC Diatype Mono 300", "replacement": "IBM Plex Mono 300" },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;600&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+SC:wght@300&family=Noto+Sans+SC:wght@300;400&display=swap",
+      "zh": { "heading": "Noto Serif SC 300", "body": "Noto Sans SC 300", "reason": "衬线、编辑感标题 + 无衬线正文 → 表里第一行;英文标题 ≤200 字重,中文用 300" }
+    },
+    "type": {
+      "h2": { "size": "clamp(2.25rem, 4.6vw, 4.5rem) (66.24px @1440, 36px @390)", "weight": 100, "lineHeight": 1.05, "letterSpacing": "-0.035em" },
+      "number": { "size": "clamp(3rem, 4vw, 4.25rem) (57.6px @1440, 48px @390)", "weight": 100, "lineHeight": 1, "letterSpacing": "-0.035em" },
+      "body": { "size": "20px", "weight": 300, "lineHeight": 1.35, "color": "boneSoft", "maxWidth": "560px" },
+      "eyebrow": { "size": "14px", "weight": 300, "lineHeight": 1.2, "letterSpacing": "0.08em", "transform": "uppercase", "family": "mono" },
+      "note": { "size": "16px", "weight": 300, "lineHeight": "24px", "color": "boneSoft" }
+    },
+    "layout": {
+      "section": "py 96 / px 48 (mobile py 64 / px 24), grid 2 cols gap 96 at lg",
+      "rightColumn": "pl 30 at lg; frame 594px wide at 1440; rows 190px; row padding 32px top/bottom, 32px left (mobile 24)",
+      "mobileGap": "link → frame 48px"
+    },
+    "radius": "none (0 everywhere)",
+    "shadow": "none"
+  },
+  "patterns": [
+    { "rule": "大字(标题、数字)全用极细衬线(100 字重)+ 收紧字距,从不加粗", "evidence": ["h2 66px/100", "数字 57.6px/100"] },
+    { "rule": "所有小标签和链接用等宽字大写 + 0.08em 字距", "evidence": ["READ THE … STORY", "三行说明"] },
+    { "rule": "唯一的线条语言是 1px 25% 白的发丝线 + 7px 方块角点,像工程图纸", "evidence": ["frame 横线", "8 个角点", "淡出的刻度线"] },
+    { "rule": "全块只有深棕黑和三档透明度的骨白(100 / 70 / 50%),没有任何彩色", "evidence": ["整块"] },
+    { "rule": "客户 logo 一律 24px 高、90% 透明度,跟一句 16px 说明排成一行", "evidence": ["三行数据"] }
+  ],
+  "principles": [
+    { "trigger": "数据要显眼", "decision": "数字放大但保持 100 字重衬线,不上色、不加粗", "reason": "编辑感的克制,让数字像排版而不是仪表盘", "evidence": "数字与标题同一字重", "restraint": true },
+    { "trigger": "三行数据需要分隔", "decision": "只用 1px 发丝线 + 角点方块,不用卡片、底色、圆角或阴影", "reason": "图纸框的线条本身就是装饰", "evidence": "块内 0 个圆角、0 个阴影", "restraint": true },
+    { "trigger": "进入视口", "decision": "数字从 0 计数到终值(1.6s easeOutQuart),其他元素不做淡入位移", "reason": "动的只有数据本身", "evidence": "实测 0% → 63% → 91% → 99% → 100%;scroll-probe 本块无 reveal", "restraint": true },
+    { "trigger": "链接", "decision": "等宽大写 + 下划线,没有按钮", "reason": "块内没有任何按钮形态", "evidence": "buttons 0、links 1", "restraint": true }
+  ],
+  "motion": {
+    "enter": null,
+    "reveals": [],
+    "countUp": { "trigger": "number enters viewport (once)", "from": 0, "duration": 1.6, "ease": "easeOutQuart cubic-bezier(0.25,1,0.5,1)", "format": "integer + suffix (% / K)" },
+    "hover": { "link": "underline offset stays; opacity 1 → 0.7, 0.2s", "langButton": "text bone/60 → bone, 0.2s" },
+    "pointer": [], "clipReveals": [], "smoothScroll": null
+  },
+  "sections": [
+    {
+      "role": "stats", "name": "Blueprint stats ledger",
+      "layout": "lg: 2 columns (copy left, framed ledger right); mobile: stacked",
+      "elements": [
+        { "kind": "h2", "copy": ["When data is trusted,", "usage compounds"] },
+        { "kind": "p", "copy": "Figures from teams on the catalog every day: company-wide access in weeks, pipelines audited by default, and queries that climb once approvals stop queueing." },
+        { "kind": "link", "copy": "Read the Brisa story" },
+        { "kind": "rows", "items": [
+          { "value": 100, "suffix": "%", "label": "Analysts with self-serve access", "client": "HALCYNE", "note": "opened the warehouse to every analyst." },
+          { "value": 48, "suffix": "K", "label": "Queries audited per day", "client": "Brisa", "note": "traces every query back to an owner." },
+          { "value": 300, "suffix": "%", "label": "Pipeline growth year over year", "client": "Kelpie", "note": "now ships pipelines without a review queue." }
+        ] }
+      ]
+    }
+  ],
+  "assets": []
+}

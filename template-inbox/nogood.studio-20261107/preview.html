@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offkey — Illustration Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Pixelify+Sans:wght@400&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #d0fa66; color: #1c1c1c; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] h1, html[lang="zh-CN"] h2 { line-height: 1.3 !important; }
+  html[lang="zh-CN"] .keep { word-break: keep-all; }
+
+  .marquee-track { display: flex; width: max-content; animation: marquee var(--dur, 45s) linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge-spin { animation: spin 24s linear infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes soundbar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+  .soundbar { transform-origin: bottom; animation: soundbar 1.6s ease-in-out infinite; }
+  @keyframes slide-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes slide-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+  .slide-a { animation: slide-a 8s steps(1) infinite; }
+  .slide-b { animation: slide-b 8s steps(1) infinite; }
+  .lang-btn { font-family: "Pixelify Sans", "Noto Sans SC", monospace; font-size: 16px; line-height: 16px; padding: 3px 6px; border-radius: 2px; color: #1c1c1c; transition: background-color 0.2s ease, color 0.2s ease; }
+  .lang-btn[aria-pressed="true"] { background: #1c1c1c; color: #d0fa66; }
+  .lang-btn:hover { color: #677483; }
+  .lang-btn[aria-pressed="true"]:hover { color: #d0fa66; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .badge-spin, .blink, .soundbar, .slide-a, .slide-b { animation: none; }
+    .slide-b { opacity: 0; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-\[12px\]{bottom:12px}.bottom-\[30\%\]{bottom:30%}.left-\[12px\]{left:12px}.right-\[12px\]{right:12px}.right-\[9\%\]{right:9%}.top-\[12px\]{top:12px}.mx-auto{margin-left:auto;margin-right:auto}.mb-\[10px\]{margin-bottom:10px}.mb-\[2px\]{margin-bottom:2px}.ml-auto{margin-left:auto}.mt-\[10px\]{margin-top:10px}.mt-\[16px\]{margin-top:16px}.mt-\[18px\]{margin-top:18px}.mt-\[20px\]{margin-top:20px}.mt-\[24px\]{margin-top:24px}.mt-\[32px\]{margin-top:32px}.mt-\[40px\]{margin-top:40px}.mt-\[4px\]{margin-top:4px}.mt-\[64px\]{margin-top:64px}.mt-\[6px\]{margin-top:6px}.mt-\[8px\]{margin-top:8px}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[0\.67\]{aspect-ratio:.67}.aspect-\[0\.68\]{aspect-ratio:.68}.aspect-\[0\.73\]{aspect-ratio:.73}.aspect-\[0\.84\]{aspect-ratio:.84}.aspect-\[0\.8\]{aspect-ratio:.8}.aspect-\[0\.9\]{aspect-ratio:.9}.aspect-\[1\.67\]{aspect-ratio:1.67}.aspect-square{aspect-ratio:1/1}.size-\[48px\]{width:48px;height:48px}.size-\[5px\]{width:5px;height:5px}.size-\[6px\]{width:6px;height:6px}.size-\[8px\]{width:8px;height:8px}.h-\[11px\]{height:11px}.h-\[16px\]{height:16px}.h-\[18px\]{height:18px}.h-\[22px\]{height:22px}.h-\[26px\]{height:26px}.h-\[30px\]{height:30px}.h-\[31px\]{height:31px}.h-\[32px\]{height:32px}.h-\[34px\]{height:34px}.h-\[40\%\]{height:40%}.h-\[44px\]{height:44px}.h-\[57px\]{height:57px}.h-\[66px\]{height:66px}.h-\[6px\]{height:6px}.h-\[77px\]{height:77px}.h-\[9px\]{height:9px}.h-auto{height:auto}.h-full{height:100%}.min-h-\[37px\]{min-height:37px}.w-\[17\%\]{width:17%}.w-\[2px\]{width:2px}.w-\[38\%\]{width:38%}.w-\[calc\(100\%-24px\)\]{width:calc(100% - 24px)}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.max-w-\[1728px\]{max-width:1728px}.max-w-\[400px\]{max-width:400px}.max-w-\[460px\]{max-width:460px}.max-w-\[560px\]{max-width:560px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[96px_1fr\]{grid-template-columns:96px 1fr}.grid-cols-\[auto_auto\]{grid-template-columns:auto auto}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.content-center{align-content:center}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-\[10px\]{gap:10px}.gap-\[12px\]{gap:12px}.gap-\[15px\]{gap:15px}.gap-\[16px\]{gap:16px}.gap-\[2px\]{gap:2px}.gap-\[48px\]{gap:48px}.gap-\[56px\]{gap:56px}.gap-\[6px\]{gap:6px}.gap-\[8px\]{gap:8px}.gap-x-\[14px\]{-moz-column-gap:14px;column-gap:14px}.gap-y-\[1px\]{row-gap:1px}.gap-y-\[24px\]{row-gap:24px}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-\[2px\]{border-radius:2px}.rounded-\[50\%\]{border-radius:50%}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-cream{--tw-border-opacity:1;border-color:rgb(251 250 243/var(--tw-border-opacity,1))}.border-ink{--tw-border-opacity:1;border-color:rgb(28 28 28/var(--tw-border-opacity,1))}.border-ink2{--tw-border-opacity:1;border-color:rgb(44 44 44/var(--tw-border-opacity,1))}.bg-cream{--tw-bg-opacity:1;background-color:rgb(251 250 243/var(--tw-bg-opacity,1))}.bg-current{background-color:currentColor}.bg-ember{--tw-bg-opacity:1;background-color:rgb(242 118 46/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(28 28 28/var(--tw-bg-opacity,1))}.bg-ink2{--tw-bg-opacity:1;background-color:rgb(44 44 44/var(--tw-bg-opacity,1))}.bg-lime{--tw-bg-opacity:1;background-color:rgb(208 250 102/var(--tw-bg-opacity,1))}.bg-moss{--tw-bg-opacity:1;background-color:rgb(76 175 80/var(--tw-bg-opacity,1))}.bg-sand{--tw-bg-opacity:1;background-color:rgb(233 229 219/var(--tw-bg-opacity,1))}.bg-signal{--tw-bg-opacity:1;background-color:rgb(233 71 54/var(--tw-bg-opacity,1))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-\[\#1c1c1c\]\/70{--tw-gradient-from:rgba(28,28,28,.7) var(--tw-gradient-from-position);--tw-gradient-to:rgba(28,28,28,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-\[10px\]{padding:10px}.px-\[10px\]{padding-left:10px;padding-right:10px}.px-\[12px\]{padding-left:12px;padding-right:12px}.px-\[14px\]{padding-left:14px;padding-right:14px}.px-\[16px\]{padding-left:16px;padding-right:16px}.px-\[20px\]{padding-left:20px;padding-right:20px}.px-\[6px\]{padding-left:6px;padding-right:6px}.px-\[8px\]{padding-left:8px;padding-right:8px}.py-\[12px\]{padding-top:12px;padding-bottom:12px}.py-\[6px\]{padding-top:6px;padding-bottom:6px}.py-\[8px\]{padding-top:8px;padding-bottom:8px}.pb-\[10px\]{padding-bottom:10px}.pb-\[14px\]{padding-bottom:14px}.pb-\[24px\]{padding-bottom:24px}.pb-\[28px\]{padding-bottom:28px}.pr-\[48px\]{padding-right:48px}.pr-\[56px\]{padding-right:56px}.pt-\[10px\]{padding-top:10px}.pt-\[24px\]{padding-top:24px}.text-right{text-align:right}.font-display{font-family:Pixelify Sans,ZCOOL QingKe HuangYou,Noto Sans SC,monospace}.font-mono{font-family:JetBrains Mono,Noto Sans SC,ui-monospace,monospace}.font-pixel{font-family:Pixelify Sans,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[10px\]{font-size:10px}.text-\[12\.8px\]{font-size:12.8px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28\.8px\]{font-size:28.8px}.text-\[28px\]{font-size:28px}.text-\[32px\]{font-size:32px}.text-\[52px\]{font-size:52px}.text-\[56px\]{font-size:56px}.text-\[72px\]{font-size:72px}.uppercase{text-transform:uppercase}.normal-case{text-transform:none}.leading-\[14px\]{line-height:14px}.leading-\[18px\]{line-height:18px}.leading-\[24px\]{line-height:24px}.leading-\[26px\]{line-height:26px}.leading-\[28\.8px\]{line-height:28.8px}.leading-\[28px\]{line-height:28px}.leading-\[32px\]{line-height:32px}.leading-\[50\.4px\]{line-height:50.4px}.leading-\[64\.8px\]{line-height:64.8px}.leading-none{line-height:1}.tracking-\[-0\.16px\]{letter-spacing:-.16px}.tracking-\[-0\.32px\]{letter-spacing:-.32px}.tracking-\[-0\.48px\]{letter-spacing:-.48px}.tracking-\[0\.5px\]{letter-spacing:.5px}.tracking-\[0\.8px\]{letter-spacing:.8px}.tracking-normal{letter-spacing:0}.text-cream{--tw-text-opacity:1;color:rgb(251 250 243/var(--tw-text-opacity,1))}.text-ink{--tw-text-opacity:1;color:rgb(28 28 28/var(--tw-text-opacity,1))}.text-lime{--tw-text-opacity:1;color:rgb(208 250 102/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.underline-offset-\[3px\]{text-underline-offset:3px}.underline-offset-\[4px\]{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.mix-blend-multiply{mix-blend-mode:multiply}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.contrast-125{--tw-contrast:contrast(1.25)}.contrast-125,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-\[400ms\]{transition-duration:.4s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-ink:hover{--tw-bg-opacity:1;background-color:rgb(28 28 28/var(--tw-bg-opacity,1))}.hover\:bg-lime:hover{--tw-bg-opacity:1;background-color:rgb(208 250 102/var(--tw-bg-opacity,1))}.hover\:bg-slate:hover{--tw-bg-opacity:1;background-color:rgb(103 116 131/var(--tw-bg-opacity,1))}.hover\:text-cream:hover{--tw-text-opacity:1;color:rgb(251 250 243/var(--tw-text-opacity,1))}.hover\:text-lime:hover{--tw-text-opacity:1;color:rgb(208 250 102/var(--tw-text-opacity,1))}.hover\:text-slate:hover{--tw-text-opacity:1;color:rgb(103 116 131/var(--tw-text-opacity,1))}.group:hover .group-hover\:scale-\[1\.03\]{--tw-scale-x:1.03;--tw-scale-y:1.03;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:sticky{position:sticky}.md\:bottom-\[24px\]{bottom:24px}.md\:left-\[24px\]{left:24px}.md\:right-auto{right:auto}.md\:top-\[10px\]{top:10px}.md\:top-\[24px\]{top:24px}.md\:mt-auto{margin-top:auto}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:aspect-\[1\.78\]{aspect-ratio:1.78}.md\:min-h-\[227px\]{min-height:227px}.md\:min-h-\[247px\]{min-height:247px}.md\:w-\[160px\]{width:160px}.md\:w-\[30\%\]{width:30%}.md\:w-\[340px\]{width:340px}.md\:w-\[39\.5\%\]{width:39.5%}.md\:flex-none{flex:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-\[1fr_200px_288px\]{grid-template-columns:1fr 200px 288px}.md\:grid-cols-\[30\%_45\%_1fr\]{grid-template-columns:30% 45% 1fr}.md\:grid-cols-\[40\%_35\%_1fr\]{grid-template-columns:40% 35% 1fr}.md\:grid-cols-\[55\%_1fr\]{grid-template-columns:55% 1fr}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:border-r{border-right-width:1px}.md\:pb-\[10px\]{padding-bottom:10px}.md\:text-\[20\.8px\]{font-size:20.8px}.md\:text-\[32px\]{font-size:32px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[88px\]{font-size:88px}.md\:leading-\[30\.4px\]{line-height:30.4px}.md\:leading-\[35\.2px\]{line-height:35.2px}.md\:leading-\[48px\]{line-height:48px}.md\:leading-\[79\.2px\]{line-height:79.2px}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:grid{display:grid}.lg\:grid-cols-\[50\%_1fr_20\%\]{grid-template-columns:50% 1fr 20%}.lg\:border-r{border-right-width:1px}}@media (min-width:1729px){.min-\[1729px\]\:border-x{border-left-width:1px;border-right-width:1px}}</style>
+</head>
+<body class="mx-auto max-w-[1728px] min-[1729px]:border-x border-ink bg-cream text-ink font-sans">
+
+<!-- Announcement marquee -->
+<div class="h-[34px] overflow-hidden bg-ink text-cream flex items-center">
+  <div class="marquee-track" style="--dur:45s">
+    <ul class="flex shrink-0 items-center gap-[48px] pr-[48px] font-pixel text-[13px] uppercase tracking-[0.8px] whitespace-nowrap">
+      <li>A 240-page art book — numbered run of 300</li>
+      <li><span>Volume one is shipping now —</span> <a href="#book" class="text-lime underline underline-offset-2 hover:text-cream transition-colors">Get your copy</a></li>
+      <li>A 240-page art book — numbered run of 300</li>
+      <li><span>Volume one is shipping now —</span> <a href="#book" class="text-lime underline underline-offset-2 hover:text-cream transition-colors">Get your copy</a></li>
+    </ul>
+    <ul class="flex shrink-0 items-center gap-[48px] pr-[48px] font-pixel text-[13px] uppercase tracking-[0.8px] whitespace-nowrap" aria-hidden="true">
+      <li>A 240-page art book — numbered run of 300</li>
+      <li><span>Volume one is shipping now —</span> <a href="#book" tabindex="-1" class="text-lime underline underline-offset-2 hover:text-cream transition-colors">Get your copy</a></li>
+      <li>A 240-page art book — numbered run of 300</li>
+      <li><span>Volume one is shipping now —</span> <a href="#book" tabindex="-1" class="text-lime underline underline-offset-2 hover:text-cream transition-colors">Get your copy</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="h-[57px] bg-lime border-b border-ink flex items-stretch">
+  <a href="#" aria-label="Offkey home" class="flex items-center px-[10px] border-r border-ink">
+    <svg viewBox="0 0 80 32" width="80" height="32" aria-hidden="true"><g transform="rotate(-5 40 16)"><rect x="3" y="5" width="74" height="22" fill="#1c1c1c"/><rect x="7" y="9" width="66" height="14" fill="none" stroke="#d0fa66" stroke-width="1"/><text x="40" y="21" text-anchor="middle" font-family="Pixelify Sans, monospace" font-size="13" letter-spacing="1.5" fill="#d0fa66">OFFKEY</text></g></svg>
+  </a>
+  <div class="hidden md:flex items-center gap-[15px] px-[20px] text-[16px]">
+    <a href="#work" class="underline underline-offset-[3px] hover:text-slate transition-colors">Work</a>
+    <a href="#work" class="underline underline-offset-[3px] hover:text-slate transition-colors">Sketches</a>
+    <a href="#shop" class="underline underline-offset-[3px] hover:text-slate transition-colors">Shop</a>
+    <a href="#patreon" class="underline underline-offset-[3px] hover:text-slate transition-colors">About</a>
+    <a href="#radio" class="underline underline-offset-[3px] hover:text-slate transition-colors">Now</a>
+  </div>
+  <div class="ml-auto flex items-stretch">
+    <div class="hidden md:flex items-center px-[20px]">
+      <a href="#radio" class="inline-flex items-center gap-[8px] h-[22px] px-[14px] rounded-full border border-ink font-pixel text-[12px] uppercase tracking-[0.8px] hover:bg-ink hover:text-lime transition-colors">
+        <span class="flex items-end gap-[2px] h-[9px]" aria-hidden="true"><i class="soundbar block w-[2px] h-full bg-current"></i><i class="soundbar block w-[2px] h-full bg-current" style="animation-delay:-0.4s"></i><i class="soundbar block w-[2px] h-full bg-current" style="animation-delay:-0.8s"></i></span>
+        <span>Offkey radio</span>
+      </a>
+    </div>
+    <div role="group" aria-label="Language" class="flex items-center gap-[2px] px-[10px] border-l border-ink">
+      <button type="button" data-lang="en" class="lang-btn" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn" aria-pressed="false">中文</button>
+    </div>
+    <div class="hidden lg:grid grid-cols-[auto_auto] content-center gap-x-[14px] gap-y-[1px] px-[12px] border-l border-ink font-mono text-[10px] leading-[14px] uppercase">
+      <span class="flex items-center gap-[6px]"><i class="block size-[5px] rounded-[50%] bg-signal"></i>Print queue</span><span class="normal-case text-right">idle</span>
+      <span class="flex items-center gap-[6px]"><i class="block size-[5px] rounded-[50%] bg-signal"></i>Mail orders</span><span class="normal-case text-right">paused</span>
+      <span class="flex items-center gap-[6px]"><i class="block size-[5px] rounded-[50%] bg-moss"></i>Offkey radio</span><span class="normal-case text-right">online</span>
+    </div>
+    <a href="#shop" class="hidden md:flex items-center px-[20px] border-l border-ink font-pixel text-[16px] uppercase tracking-[0.8px] hover:text-slate transition-colors">Cart €0.00</a>
+    <button type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden flex items-center px-[16px] border-l border-ink">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+  <div id="menu-panel" class="hidden md:hidden bg-lime border-b border-ink flex-col">
+    <a href="#work" class="px-[10px] py-[12px] border-t border-ink text-[20px] underline underline-offset-[3px]">Work</a>
+    <a href="#work" class="px-[10px] py-[12px] border-t border-ink text-[20px] underline underline-offset-[3px]">Sketches</a>
+    <a href="#shop" class="px-[10px] py-[12px] border-t border-ink text-[20px] underline underline-offset-[3px]">Shop</a>
+    <a href="#patreon" class="px-[10px] py-[12px] border-t border-ink text-[20px] underline underline-offset-[3px]">About</a>
+    <a href="#radio" class="px-[10px] py-[12px] border-t border-ink text-[20px] underline underline-offset-[3px]">Now</a>
+    <a href="#shop" class="px-[10px] py-[12px] border-t border-ink font-pixel text-[16px] uppercase">Cart €0.00</a>
+  </div>
+
+<main>
+  <!-- Hero -->
+  <section class="grid md:grid-cols-[55%_1fr] lg:grid-cols-[50%_1fr_20%] bg-lime border-b border-ink">
+    <div class="p-[10px] md:border-r border-ink">
+      <div class="relative aspect-[0.73] overflow-hidden bg-sand">
+        <img src="https://images.unsplash.com/photo-1635183783375-98e857771351?w=800&amp;h=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand sketching with a pencil" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        <svg viewBox="0 0 120 120" class="badge-spin absolute right-[9%] bottom-[30%] w-[17%] h-auto" aria-hidden="true">
+          <defs><path id="ring" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+          <circle cx="60" cy="60" r="58" fill="#1c1c1c"/>
+          <text font-family="Pixelify Sans, monospace" font-size="13" letter-spacing="2.2" fill="#fbfaf3"><textPath href="#ring">OFFKEY ✶ OFFKEY ✶ OFFKEY ✶</textPath></text>
+          <rect x="42" y="42" width="36" height="36" fill="#d0fa66"/>
+          <rect x="49" y="50" width="6" height="6" fill="#1c1c1c"/><rect x="65" y="50" width="6" height="6" fill="#1c1c1c"/>
+          <rect x="49" y="64" width="4" height="4" fill="#1c1c1c"/><rect x="53" y="67" width="14" height="4" fill="#1c1c1c"/><rect x="67" y="64" width="4" height="4" fill="#1c1c1c"/>
+        </svg>
+      </div>
+    </div>
+    <div class="flex flex-col lg:border-r border-ink">
+      <div class="p-[10px]">
+        <h1 class="text-[28.8px] leading-[28.8px] md:text-[48px] md:leading-[48px] tracking-[-0.48px] max-w-[400px]">Drawings built from old machines, night radio and the open internet.</h1>
+      </div>
+      <p class="mt-[40px] md:mt-auto p-[10px] text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]">I'm Ines, drawing as Offkey from a small studio in Lisbon. The alias started in 2020 as a place to try things out and make work that actually felt like mine.</p>
+      <div class="border-t border-ink">
+        <div class="px-[10px] pt-[10px] pb-[28px] font-pixel text-[16px] uppercase tracking-[0.8px]"><span>System log</span><span class="blink" aria-hidden="true">_</span></div>
+        <div class="grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink"><span class="font-pixel text-[12.8px] uppercase tracking-[0.8px]">Project</span><a href="#work" class="text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate">Signal Fair Poster</a></div>
+        <div class="grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink"><span class="font-pixel text-[12.8px] uppercase tracking-[0.8px]">Product</span><a href="#book" class="text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate">The Offkey Book</a></div>
+        <div class="grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink"><span class="font-pixel text-[12.8px] uppercase tracking-[0.8px]">Extra</span><a href="#book" class="text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate">Book press pack</a></div>
+        <div class="grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink"><span class="font-pixel text-[12.8px] uppercase tracking-[0.8px]">Status</span><a href="#shop" class="text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate">Packed, signed, posted</a></div>
+        <div class="grid grid-cols-[96px_1fr] items-center gap-[10px] h-[32px] px-[10px] border-t border-ink"><span class="font-pixel text-[12.8px] uppercase tracking-[0.8px]">Patreon</span><a href="#patreon" class="text-right text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors truncate">Phone Wallpaper / Nov '26</a></div>
+      </div>
+    </div>
+    <div class="hidden lg:flex flex-col">
+      <div class="p-[10px] border-b border-ink">
+        <div class="font-pixel text-[16px] uppercase tracking-[0.8px]">Now</div>
+        <p class="mt-[4px] text-[16px] leading-[24px]"><span>I opened a Patreon and, as usual, it became my newest fixation. Commissions are slow, so I'm spending the month on</span> <a href="#book" class="underline underline-offset-[3px] hover:text-slate transition-colors">The Offkey Book</a><span>.</span></p>
+        <a href="#patreon" class="inline-block mt-[24px] text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors">Read more</a>
+      </div>
+      <div class="p-[10px] border-b border-ink">
+        <div class="font-pixel text-[16px] uppercase tracking-[0.8px]"><a href="#shop" class="underline underline-offset-[3px] hover:text-slate transition-colors">Shop</a> <span>&gt; Latest</span></div>
+        <a href="#shop" class="relative block mt-[10px] aspect-square bg-ember overflow-hidden" aria-label="The Offkey Book — €65">
+          <img src="https://images.unsplash.com/photo-1693513190160-53065d2b982c?w=600&amp;h=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="An old writing desk under framed sketches" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </a>
+        <a href="#shop" class="inline-block mt-[8px] text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors">The Offkey Book — €65</a>
+      </div>
+      <div class="mt-auto p-[10px]">
+        <div class="font-pixel text-[16px] uppercase tracking-[0.8px] mb-[10px]">Recent supporters</div>
+        <ul class="flex flex-col gap-[6px]">
+          <li class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Juno Park</span><span class="font-pixel text-[12px] uppercase">3 coffees</span></li>
+          <li class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">teo_draws</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></li>
+          <li class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Bas</span><span class="font-pixel text-[12px] uppercase">5 coffees</span></li>
+          <li class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Paper Moth Club</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></li>
+          <li class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">rr91</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured strip -->
+  <section class="grid md:grid-cols-2 bg-ink text-cream border-b border-ink2">
+    <div class="p-[10px]">
+      <h3 class="font-pixel text-[24px] leading-[24px] uppercase tracking-[0.8px]"><span>Featured work</span> / <a href="#work" class="underline underline-offset-[3px] hover:text-lime transition-colors">All work</a></h3>
+    </div>
+    <div class="flex flex-col p-[10px] md:min-h-[227px]">
+      <h2 class="text-[22px] leading-[26px] md:text-[32px] md:leading-[35.2px] tracking-[-0.32px]">My drawings, through the patched-up gadgets and hand-wired machines they show, keep asking who gets to own, fix and share our tools.</h2>
+      <div class="mt-auto pt-[24px] grid grid-cols-2 gap-[16px] items-center md:flex">
+        <span class="inline-flex w-fit items-center h-[22px] px-[8px] border border-cream rounded-[2px] font-pixel text-[12.8px] uppercase tracking-[0.8px]">Open for commissions</span>
+        <a href="#" class="text-[16px] underline underline-offset-[3px] hover:text-lime transition-colors truncate">hello@offkey.example</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project names marquee -->
+  <div class="h-[66px] overflow-hidden bg-ink text-cream border-b border-ink2 flex items-center" aria-hidden="true">
+    <div class="marquee-track" style="--dur:30s">
+      <ul class="flex shrink-0 items-center gap-[56px] pr-[56px] font-display text-[52px] leading-none uppercase whitespace-nowrap">
+        <li>Low Battery</li><li>Night Shift</li><li>Signal Fair</li><li>Copper Mine</li><li>Repair Shop</li><li>Solder Sunday</li>
+      </ul>
+      <ul class="flex shrink-0 items-center gap-[56px] pr-[56px] font-display text-[52px] leading-none uppercase whitespace-nowrap">
+        <li>Low Battery</li><li>Night Shift</li><li>Signal Fair</li><li>Copper Mine</li><li>Repair Shop</li><li>Solder Sunday</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Work grid -->
+  <section id="work" class="grid md:grid-cols-3 bg-ink text-cream">
+    <div class="flex flex-col md:border-r border-ink2">
+      <article class="reveal p-[10px] border-b border-ink2">
+        <div class="relative aspect-[0.8] overflow-hidden bg-ember">
+          <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=920&amp;h=1150&amp;q=80&amp;auto=format&amp;fit=crop" alt="Vintage headphones on a desk" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Low Battery</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Halcyon Audio</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Ad campaign</a></div>
+      </article>
+      <article class="reveal p-[10px] border-b border-ink2" style="transition-delay:0.1s">
+        <div class="relative aspect-[0.67] overflow-hidden bg-lime">
+          <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?w=920&amp;h=1373&amp;q=80&amp;auto=format&amp;fit=crop" alt="An old television on a stool against a brick wall" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Copper Mine</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Ferrous Radio</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Event poster</a></div>
+      </article>
+    </div>
+    <div class="flex flex-col md:border-r border-ink2">
+      <article class="reveal p-[10px] border-b border-ink2" style="transition-delay:0.1s">
+        <div class="relative aspect-[0.84] overflow-hidden bg-lime">
+          <img src="https://images.unsplash.com/photo-1688039763740-9036cb5d566e?w=920&amp;h=1095&amp;q=80&amp;auto=format&amp;fit=crop" alt="A studio microphone lit up at night" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Night Shift</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Grainline</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Editorial</a></div>
+      </article>
+      <article class="reveal p-[10px] border-b border-ink2" style="transition-delay:0.2s">
+        <div class="relative aspect-[0.67] overflow-hidden bg-ember">
+          <img src="https://images.unsplash.com/photo-1676630444903-163fe485c5d1?w=920&amp;h=1373&amp;q=80&amp;auto=format&amp;fit=crop" alt="A repairer soldering a circuit board under a magnifier" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Repair Shop</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Openbench</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Illustration</a></div>
+      </article>
+    </div>
+    <div class="flex flex-col">
+      <article class="reveal p-[10px] border-b border-ink2" style="transition-delay:0.2s">
+        <div class="relative aspect-[0.67] overflow-hidden bg-ember">
+          <img src="https://images.unsplash.com/photo-1764151825324-4be510cd1e0f?w=920&amp;h=1373&amp;q=80&amp;auto=format&amp;fit=crop" alt="A radio mast rising out of the haze" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Signal Fair 5</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Fairground Co.</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Event poster</a></div>
+      </article>
+      <article class="reveal p-[10px] border-b border-ink2" style="transition-delay:0.3s">
+        <div class="relative aspect-[0.84] overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1581090465980-58ea88b43443?w=920&amp;h=1095&amp;q=80&amp;auto=format&amp;fit=crop" alt="A soldering iron tip with a wisp of smoke" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+        </div>
+        <div class="flex items-center gap-[10px] pt-[10px]"><span class="flex-1 font-pixel text-[13px] uppercase tracking-[0.5px]"><span>Solder Sunday</span> / <span class="font-sans normal-case tracking-normal text-[14px]">Wirehouse</span></span><a href="#work" class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-cream text-ink font-pixel text-[10px] uppercase tracking-[0.5px] hover:bg-lime transition-colors">Illustration</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Book -->
+  <div id="book" class="flex flex-col md:flex-row bg-ink text-cream">
+    <div class="md:w-[39.5%] flex flex-col p-[10px] pb-[24px] md:pb-[10px] md:border-r border-ink2">
+      <h1 class="keep font-display text-[72px] leading-[64.8px] md:text-[88px] md:leading-[79.2px] uppercase text-lime">The Offkey Book</h1>
+      <p class="mt-[64px] md:mt-auto text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]">A self-published art book collecting five years of commissions and personal work, with notes on the ideas and machines behind each piece.</p>
+      <div class="mt-[24px] grid grid-cols-2 gap-[10px] py-[8px] border-t border-ink2 font-pixel text-[16px] uppercase tracking-[0.8px]"><span>Collector's edition</span><span class="text-right">Sold out</span></div>
+      <div class="grid grid-cols-2 gap-[10px] py-[8px] border-t border-ink2"><span class="text-[16px]">The Offkey Book</span><span class="text-right font-pixel text-[16px]">€65</span></div>
+      <div class="grid grid-cols-2 gap-[10px] pb-[10px] font-mono text-[12px]"><span>Signed &amp; numbered — 61 / 300 left</span><span class="text-right">+ shipping</span></div>
+      <a href="#shop" class="flex items-center justify-center h-[30px] rounded-[2px] bg-cream text-ink font-pixel text-[16px] uppercase tracking-[0.8px] hover:bg-lime transition-colors">Reserve a copy</a>
+    </div>
+    <div class="flex-1 p-[10px]">
+      <div class="relative aspect-square overflow-hidden bg-ink2">
+        <div class="slide-a absolute inset-0 bg-lime"><img src="https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=1200&amp;h=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pulling a screen print by hand" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply"></div>
+        <div class="slide-b absolute inset-0 bg-ember"><img src="https://images.unsplash.com/photo-1670830977838-d56c4af8e97e?w=1200&amp;h=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A desk under a wall of animal sketches" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patreon -->
+  <section id="patreon" class="grid md:grid-cols-[40%_35%_1fr] border-y border-ink">
+    <div class="flex flex-col p-[10px] md:border-r border-ink">
+      <h1 class="text-[28.8px] leading-[28.8px] md:text-[48px] md:leading-[48px] tracking-[-0.48px]"><span>Back Offkey on</span> <a href="#patreon" class="underline underline-offset-[4px] hover:text-slate transition-colors">Patreon</a> <span>and help me draw more of my own work.</span></h1>
+      <p class="mt-[32px] md:mt-auto text-[16px] leading-[24px] md:text-[20.8px] md:leading-[30.4px] tracking-[-0.16px]"><a href="#patreon" class="underline underline-offset-[3px] hover:text-slate transition-colors">Patreon</a> <span>is where I post sketches, process notes and the long story behind each piece, plus the odd rant about the gadgets I can't stop drawing.</span></p>
+      <a href="#patreon" class="mt-[16px] flex items-center justify-center h-[30px] rounded-[2px] bg-ink text-cream font-pixel text-[16px] uppercase tracking-[0.8px] hover:bg-slate transition-colors">Join on Patreon</a>
+    </div>
+    <div class="p-[10px] md:border-r border-ink">
+      <div class="relative aspect-[0.68] bg-sand overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1593472807861-5bb884af28f6?w=900&amp;h=1324&amp;q=80&amp;auto=format&amp;fit=crop" alt="A pencil portrait drawing in a sketchbook" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+      </div>
+    </div>
+    <div class="hidden md:flex flex-col gap-[10px] p-[10px]">
+      <div class="font-pixel text-[16px] uppercase tracking-[0.8px]">Latest on Patreon</div>
+      <a href="#patreon" class="group block border border-ink rounded-[2px] p-[10px]">
+        <div class="relative aspect-[1.67] overflow-hidden bg-lime">
+          <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=680&amp;h=408&amp;q=80&amp;auto=format&amp;fit=crop" alt="A cassette tape with loose ribbon on orange" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]">
+        </div>
+        <span class="block mt-[18px] text-[16px] underline underline-offset-[3px]">Phone Wallpaper / November '26</span>
+        <span class="block mt-[18px] text-[15px] leading-[24px]">One of the last pieces from The Offkey Book, reworked as a bright phone wallpaper and a dark desktop version.</span>
+        <span class="block mt-[18px] font-mono text-[12px]">02/11/2026</span>
+      </a>
+      <a href="#patreon" class="flex items-center gap-[12px] border border-ink rounded-[2px] p-[10px]">
+        <img src="https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=96&amp;h=96&amp;q=80&amp;auto=format&amp;fit=crop" alt="" loading="lazy" class="size-[48px] shrink-0 object-cover grayscale contrast-125">
+        <span><span class="block text-[16px] underline underline-offset-[3px]">The Monthly Notes / October '26</span><span class="block font-mono text-[12px] mt-[4px]">30/10/2026</span></span>
+      </a>
+      <a href="#patreon" class="flex items-center gap-[12px] border border-ink rounded-[2px] p-[10px]">
+        <img src="https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=96&amp;h=96&amp;q=80&amp;auto=format&amp;fit=crop" alt="" loading="lazy" class="size-[48px] shrink-0 object-cover grayscale contrast-125">
+        <span><span class="block text-[16px] underline underline-offset-[3px]">Hello from Offkey Patreon</span><span class="block font-mono text-[12px] mt-[4px]">27/10/2026</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Radio header -->
+  <section id="radio" class="grid md:grid-cols-[30%_45%_1fr] bg-lime border-b border-ink">
+    <div class="flex flex-col p-[10px] md:border-r border-ink md:min-h-[247px]">
+      <h1 class="keep font-display text-[56px] leading-[50.4px] md:text-[88px] md:leading-[79.2px] uppercase">Offkey Radio</h1>
+      <div class="mt-[16px] md:mt-auto flex w-fit gap-[8px]">
+        <span class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] bg-ink text-lime font-pixel text-[10px] uppercase tracking-[0.5px]">12 listening</span>
+        <span class="inline-flex items-center h-[18px] px-[6px] rounded-[2px] border border-ink font-pixel text-[10px] uppercase tracking-[0.5px]">Up 6 days</span>
+      </div>
+    </div>
+    <div class="flex flex-col p-[10px] md:border-r border-ink">
+      <h2 class="text-[22px] leading-[26px] md:text-[32px] md:leading-[35.2px] tracking-[-0.32px] max-w-[560px]">A round-the-clock pirate station built from spare parts, broadcasting from a cellar nobody can find.</h2>
+      <div class="mt-[20px] md:mt-auto flex items-center gap-[8px]">
+        <span class="flex items-end gap-[2px] h-[11px]" aria-hidden="true"><i class="soundbar block w-[2px] h-full bg-ink"></i><i class="soundbar block w-[2px] h-full bg-ink" style="animation-delay:-0.4s"></i><i class="soundbar block w-[2px] h-full bg-ink" style="animation-delay:-0.8s"></i></span>
+        <a href="#radio" class="text-[16px] underline underline-offset-[3px] hover:text-slate transition-colors">Low Tide Club — Slow Static</a>
+      </div>
+    </div>
+    <div class="hidden md:flex flex-col gap-[6px] p-[10px]">
+      <div class="font-pixel text-[16px] uppercase tracking-[0.8px] mb-[2px]">Latest radio tips</div>
+      <div class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Mo Okafor</span><span class="font-pixel text-[12px] uppercase">2 coffees</span></div>
+      <div class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">lena.k</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></div>
+      <div class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Pixel Pantry</span><span class="font-pixel text-[12px] uppercase">5 coffees</span></div>
+      <div class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">Dario</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></div>
+      <div class="flex items-center justify-between h-[31px] px-[10px] border border-ink rounded-[2px]"><span class="text-[16px]">nightowl_7</span><span class="font-pixel text-[12px] uppercase">1 coffee</span></div>
+    </div>
+  </section>
+
+  <!-- Radio visual -->
+  <div class="bg-lime p-[10px] border-b border-ink">
+    <div class="relative aspect-[0.9] md:aspect-[1.78] overflow-hidden bg-lime">
+      <img src="https://images.unsplash.com/photo-1633294666093-ab54f43a947a?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.8" alt="A wall stacked with vintage radios" loading="lazy" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 mix-blend-multiply">
+      <div class="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[#1c1c1c]/70 to-transparent"></div>
+      <div class="absolute left-[12px] top-[12px] md:left-[24px] md:top-[24px] w-[calc(100%-24px)] md:w-[340px] bg-ink text-cream border border-cream">
+        <div class="flex items-center justify-between h-[26px] px-[10px] border-b border-cream font-pixel text-[12.8px] uppercase tracking-[0.8px]"><span class="flex-1">Offkey radio</span><span class="flex items-center gap-[6px]"><i class="blink block size-[6px] rounded-[50%] bg-signal"></i><span>On air</span></span></div>
+        <div class="p-[10px] font-mono text-[12px] leading-[18px]">
+          <div class="uppercase">Now playing</div>
+          <div class="text-lime">Low Tide Club — Slow Static</div>
+          <div class="mt-[10px] h-[6px] bg-ink2"><div class="h-full w-[38%] bg-lime"></div></div>
+          <div class="mt-[6px]">01:42 / 04:31</div>
+        </div>
+      </div>
+      <div class="absolute left-[12px] right-[12px] bottom-[12px] md:left-[24px] md:right-auto md:bottom-[24px] flex gap-[2px]">
+        <button type="button" class="hidden md:grid md:w-[160px] h-[44px] place-items-center bg-ink text-cream font-pixel text-[13px] uppercase tracking-[0.8px] hover:text-lime transition-colors"><span class="inline-flex items-center gap-[8px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg><span>Prev</span></span></button>
+        <button type="button" class="flex-1 md:flex-none md:w-[160px] h-[44px] grid place-items-center bg-ink text-cream font-pixel text-[13px] uppercase tracking-[0.8px] hover:text-lime transition-colors"><span class="inline-flex items-center gap-[8px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Play</span></span></button>
+        <button type="button" class="hidden md:grid md:w-[160px] h-[44px] place-items-center bg-ink text-cream font-pixel text-[13px] uppercase tracking-[0.8px] hover:text-lime transition-colors"><span class="inline-flex items-center gap-[8px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg><span>Next</span></span></button>
+        <span class="hidden md:grid md:w-[160px] h-[44px] place-items-center bg-ink text-lime font-pixel text-[13px] uppercase tracking-[0.8px]"><span class="inline-flex items-center gap-[8px]"><i class="blink block size-[8px] rounded-[50%] bg-signal"></i><span>Live</span></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop marquee -->
+  <div class="h-[77px] overflow-hidden bg-cream border-b border-ink flex items-center" aria-hidden="true">
+    <div class="marquee-track" style="--dur:20s">
+      <ul class="flex shrink-0 items-center gap-[56px] pr-[56px] font-display text-[56px] leading-none uppercase whitespace-nowrap">
+        <li>Shop Offkey goods</li><li>Shop Offkey goods</li><li>Shop Offkey goods</li>
+      </ul>
+      <ul class="flex shrink-0 items-center gap-[56px] pr-[56px] font-display text-[56px] leading-none uppercase whitespace-nowrap">
+        <li>Shop Offkey goods</li><li>Shop Offkey goods</li><li>Shop Offkey goods</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Shop -->
+  <div id="shop" class="flex flex-col md:flex-row border-b border-ink">
+    <div class="md:w-[30%] p-[10px] md:border-r border-ink">
+      <p class="md:sticky md:top-[10px] text-[28px] leading-[32px] md:text-[32px] md:leading-[35.2px] tracking-[-0.32px]">Small batches, printed nearby. Packed by hand and posted from the Lisbon studio.</p>
+    </div>
+    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-[10px] p-[10px]">
+      <a href="#shop" class="group block">
+        <div class="aspect-square overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?w=1000&amp;h=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="A sketchbook and pencil on a wooden table" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]">
+        </div>
+        <span class="block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]">The Offkey Book — €65</span>
+      </a>
+      <a href="#shop" class="group block">
+        <div class="aspect-square overflow-hidden bg-lime">
+          <img src="https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?w=1000&amp;h=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two framed prints on a white wall" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]">
+        </div>
+        <span class="block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]">Night Market Print — 50x70cm — €110</span>
+      </a>
+      <a href="#shop" class="group block">
+        <div class="aspect-square overflow-hidden bg-ember">
+          <img src="https://images.unsplash.com/photo-1558882224-dda166733046?w=1000&amp;h=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="A framed grid of yellow artworks" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]">
+        </div>
+        <span class="block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]">Gold Line Print — 50x70cm — Sold out</span>
+      </a>
+      <a href="#shop" class="group block">
+        <div class="aspect-square overflow-hidden bg-sand">
+          <img src="https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=1000&amp;h=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="A plain black T-shirt" loading="lazy" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply transition-transform duration-[400ms] ease-in-out group-hover:scale-[1.03]">
+        </div>
+        <span class="block mt-[8px] font-pixel text-[16px] uppercase tracking-[0.8px] underline underline-offset-[3px]">Repair Club Tee — Black — €32</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-lime">
+  <div class="p-[10px]">
+    <img src="https://images.unsplash.com/photo-1436918898788-ebce04d38e46?w=2840&amp;h=946&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden letterpress type spread across a table" width="1420" height="473" loading="lazy" class="block w-full h-auto grayscale contrast-125 mix-blend-multiply">
+  </div>
+  <div class="grid md:grid-cols-[1fr_200px_288px] gap-y-[24px] px-[10px] pb-[14px]">
+    <div class="flex flex-col">
+      <h1 class="font-display text-[32px] leading-[32px] md:text-[48px] md:leading-[48px] uppercase max-w-[460px]">Freelance drawings built from old machines, night radio and the open internet.</h1>
+      <p class="mt-[40px] text-[16px]"><span>Say hello —</span> <a href="#" class="underline underline-offset-[3px] hover:text-slate transition-colors">hello@offkey.example</a></p>
+    </div>
+    <ul class="flex flex-col justify-end md:items-end gap-[2px] font-pixel text-[20px] leading-[28px] uppercase tracking-[0.8px]">
+      <li><a href="#work" class="underline underline-offset-[3px] hover:text-slate transition-colors">Work</a></li>
+      <li><a href="#shop" class="underline underline-offset-[3px] hover:text-slate transition-colors">Shop</a></li>
+      <li><a href="#patreon" class="underline underline-offset-[3px] hover:text-slate transition-colors">About</a></li>
+      <li><a href="#radio" class="underline underline-offset-[3px] hover:text-slate transition-colors">Now</a></li>
+      <li><a href="#radio" class="underline underline-offset-[3px] hover:text-slate transition-colors">Radio</a></li>
+    </ul>
+    <ul class="flex flex-col justify-end md:items-end gap-[2px] font-pixel text-[20px] leading-[28px] uppercase tracking-[0.8px]">
+      <li><a href="#" class="underline underline-offset-[3px] hover:text-slate transition-colors">Mastodon</a></li>
+      <li><a href="#" class="underline underline-offset-[3px] hover:text-slate transition-colors">Bluesky</a></li>
+      <li><a href="#patreon" class="underline underline-offset-[3px] hover:text-slate transition-colors">Patreon</a></li>
+      <li><a href="#" class="underline underline-offset-[3px] hover:text-slate transition-colors">X</a></li>
+      <li><a href="#" class="underline underline-offset-[3px] hover:text-slate transition-colors">Instagram</a></li>
+    </ul>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-[8px] min-h-[37px] px-[10px] py-[6px] border-t border-ink text-[12.8px]">
+    <span class="inline-flex items-center h-[16px] px-[6px] border border-ink rounded-[2px] font-pixel uppercase tracking-[0.5px]">Studio node offline</span>
+    <span><a href="#" class="underline hover:text-slate transition-colors">Terms</a> — <a href="#" class="underline hover:text-slate transition-colors">Privacy</a> — <a href="#" class="underline hover:text-slate transition-colors">Stats</a> — Offkey © 2026</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "-80px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const mb = document.getElementById("menu-btn"), mp = document.getElementById("menu-panel");
+  mb.addEventListener("click", () => { const open = mp.classList.toggle("hidden") === false; mp.classList.toggle("flex", open); mb.setAttribute("aria-expanded", String(open)); });
+  mp.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { mp.classList.add("hidden"); mp.classList.remove("flex"); mb.setAttribute("aria-expanded", "false"); }));
+</script>
+<script>
+const I18N = { zh: {
+  "Offkey — Illustration Studio": "Offkey — 插画工作室",
+  "A 240-page art book — numbered run of 300": "240 页画集——限量编号 300 册",
+  "Volume one is shipping now —": "第一卷现已发货——",
+  "Get your copy": "立即入手",
+  "Work": "作品",
+  "Sketches": "速写",
+  "Shop": "商店",
+  "About": "关于",
+  "Now": "近况",
+  "Offkey radio": "Offkey 电台",
+  "Print queue": "打印队列",
+  "idle": "空闲",
+  "Mail orders": "邮购订单",
+  "paused": "暂停",
+  "online": "在线",
+  "Cart €0.00": "购物车 €0.00",
+  "Drawings built from old machines, night radio and the open internet.": "用旧机器、深夜电台和开放互联网拼出来的画。",
+  "I'm Ines, drawing as Offkey from a small studio in Lisbon. The alias started in 2020 as a place to try things out and make work that actually felt like mine.": "我是 Ines，在里斯本的小工作室里以 Offkey 之名画画。这个化名始于 2020 年，起初只是试验的地方，后来成了真正属于我自己的创作。",
+  "System log": "系统日志",
+  "Project": "项目",
+  "Signal Fair Poster": "信号集市海报",
+  "Product": "产品",
+  "The Offkey Book": "Offkey 画集",
+  "Extra": "附加",
+  "Book press pack": "画集媒体包",
+  "Status": "状态",
+  "Packed, signed, posted": "已打包、签名、寄出",
+  "Phone Wallpaper / Nov '26": "手机壁纸 / 26 年 11 月",
+  "Phone Wallpaper / November '26": "手机壁纸 / 26 年 11 月",
+  "I opened a Patreon and, as usual, it became my newest fixation. Commissions are slow, so I'm spending the month on": "我开了 Patreon，果然又成了新的执念。最近委托不多，这个月就专心推",
+  ".": "。",
+  "Read more": "阅读更多",
+  "> Latest": "> 最新",
+  "The Offkey Book — €65": "Offkey 画集 — €65",
+  "Recent supporters": "最近的支持者",
+  "3 coffees": "3 杯咖啡",
+  "1 coffee": "1 杯咖啡",
+  "5 coffees": "5 杯咖啡",
+  "2 coffees": "2 杯咖啡",
+  "Paper Moth Club": "纸蛾俱乐部",
+  "Featured work": "精选作品",
+  "All work": "全部作品",
+  "My drawings, through the patched-up gadgets and hand-wired machines they show, keep asking who gets to own, fix and share our tools.": "我画里那些修修补补的小玩意和手工接线的机器，一直在追问：工具该归谁所有、由谁修理、又该怎样分享。",
+  "Open for commissions": "接受委托",
+  "Low Battery": "低电量",
+  "Night Shift": "夜班",
+  "Signal Fair": "信号集市",
+  "Signal Fair 5": "信号集市 5",
+  "Copper Mine": "铜矿",
+  "Repair Shop": "修理铺",
+  "Solder Sunday": "焊锡星期天",
+  "Ad campaign": "广告企划",
+  "Event poster": "活动海报",
+  "Editorial": "杂志插画",
+  "Illustration": "插画",
+  "A self-published art book collecting five years of commissions and personal work, with notes on the ideas and machines behind each piece.": "一本自费出版的画集，收录五年来的委托与个人创作，并附上每幅画背后的想法和机器。",
+  "Collector's edition": "收藏版",
+  "Sold out": "已售罄",
+  "Signed & numbered — 61 / 300 left": "签名编号——剩 61 / 300 册",
+  "+ shipping": "+ 运费",
+  "Reserve a copy": "预订一本",
+  "Back Offkey on": "在",
+  "and help me draw more of my own work.": "支持 Offkey，让我画更多自己想画的东西。",
+  "is where I post sketches, process notes and the long story behind each piece, plus the odd rant about the gadgets I can't stop drawing.": "是我发草图、过程笔记和每幅画背后长故事的地方，偶尔也吐槽那些让我停不下笔的小玩意。",
+  "Join on Patreon": "去 Patreon 加入",
+  "Latest on Patreon": "Patreon 最新",
+  "One of the last pieces from The Offkey Book, reworked as a bright phone wallpaper and a dark desktop version.": "Offkey 画集里最后几幅之一，改成了明亮的手机壁纸和深色的桌面版。",
+  "The Monthly Notes / October '26": "月度笔记 / 26 年 10 月",
+  "Hello from Offkey Patreon": "来自 Offkey Patreon 的问候",
+  "Offkey Radio": "Offkey 电台",
+  "12 listening": "12 人在听",
+  "Up 6 days": "已运行 6 天",
+  "A round-the-clock pirate station built from spare parts, broadcasting from a cellar nobody can find.": "一座用零件拼起来的全天候海盗电台，从一个谁也找不到的地下室向外广播。",
+  "Low Tide Club — Slow Static": "低潮俱乐部 — 慢静电",
+  "Latest radio tips": "最新电台打赏",
+  "On air": "直播中",
+  "Now playing": "正在播放",
+  "Prev": "上一首",
+  "Play": "播放",
+  "Next": "下一首",
+  "Live": "直播",
+  "Shop Offkey goods": "逛逛 Offkey 周边",
+  "Small batches, printed nearby. Packed by hand and posted from the Lisbon studio.": "小批量，就近印制。在里斯本工作室手工打包、亲自寄出。",
+  "Night Market Print — 50x70cm — €110": "夜市版画 — 50x70cm — €110",
+  "Gold Line Print — 50x70cm — Sold out": "金线版画 — 50x70cm — 已售罄",
+  "Repair Club Tee — Black — €32": "修理俱乐部 T 恤 — 黑色 — €32",
+  "Freelance drawings built from old machines, night radio and the open internet.": "自由接案插画：用旧机器、深夜电台和开放互联网拼出来的画。",
+  "Say hello —": "打个招呼 —",
+  "Radio": "电台",
+  "Studio node offline": "工作室节点离线",
+  "Terms": "条款",
+  "Privacy": "隐私",
+  "Stats": "统计",
+  "Offkey home": "Offkey 首页",
+  "Language": "语言",
+  "Open menu": "打开菜单",
+  "A hand sketching with a pencil": "握着铅笔画速写的手",
+  "An old writing desk under framed sketches": "挂满装框速写的老式书桌",
+  "Vintage headphones on a desk": "桌上的复古耳机",
+  "An old television on a stool against a brick wall": "砖墙前小凳上的老电视",
+  "A studio microphone lit up at night": "夜里亮着灯的录音棚话筒",
+  "A repairer soldering a circuit board under a magnifier": "戴着放大镜焊电路板的维修师",
+  "A radio mast rising out of the haze": "从薄雾里升起的广播塔",
+  "A soldering iron tip with a wisp of smoke": "冒着细烟的电烙铁头",
+  "Pulling a screen print by hand": "手工刷丝网印刷",
+  "A desk under a wall of animal sketches": "贴满动物速写的墙下的工作台",
+  "A pencil portrait drawing in a sketchbook": "速写本里的铅笔肖像",
+  "A cassette tape with loose ribbon on orange": "橙色背景上散开磁带的卡带",
+  "A wall stacked with vintage radios": "堆满一整面墙的老收音机",
+  "A sketchbook and pencil on a wooden table": "木桌上的速写本和铅笔",
+  "Two framed prints on a white wall": "白墙上的两幅装框画",
+  "A framed grid of yellow artworks": "装框的黄色格子装饰画",
+  "A plain black T-shirt": "一件黑色 T 恤",
+  "Wooden letterpress type spread across a table": "摊满桌面的木活字"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawlore · Clips from the pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rubik:wght@300..900&family=Noto+Sans+SC:wght@400;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #ff4b00; color: #ff4b00; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+
+  .display-black {
+    font-family: "Rubik", "ZCOOL KuaiLe", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    font-variation-settings: "wght" 900;
+  }
+  html[lang="zh-CN"] .display-black { line-height: 1.3; }
+
+  .clip-scroller { scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
+  .clip-scroller::-webkit-scrollbar { display: none; }
+  .clip-scroller.is-dragging { cursor: grabbing; }
+  .clip-scroller.is-dragging a { pointer-events: none; }
+  .play-disc { transition: opacity 0.3s ease; }
+  .is-playing .play-disc { opacity: 0; }
+  .clip-row video { pointer-events: none; }
+
+  .corner-tick { position: absolute; width: 24px; height: 24px; border-color: #ff4b00; border-style: solid; border-width: 0; pointer-events: none; }
+  .corner-tick.tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
+  .corner-tick.tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
+  .corner-tick.bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-tick.br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .lang-btn[aria-pressed="true"] { background: #ff4b00; color: #ffffff; }
+  .lang-btn[aria-pressed="false"]:hover { background: rgba(255, 75, 0, 0.1); }
+
+  @media (prefers-reduced-motion: reduce) { .clip-row > a:hover { transform: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1\/2{left:50%}.right-6{right:1.5rem}.top-1\/2{top:50%}.top-6{top:1.5rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.ml-0\.5{margin-left:.125rem}.ml-3{margin-left:.75rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.size-16{width:4rem;height:4rem}.h-6{height:1.5rem}.h-\[533px\]{height:533px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-\[300px\]{width:300px}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.max-w-\[1184px\]{max-width:1184px}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.place-items-center{place-items:center}.gap-10{gap:2.5rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[30px\]{border-radius:30px}.rounded-\[32px\]{border-radius:32px}.rounded-\[50\%\]{border-radius:50%}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-brand{--tw-border-opacity:1;border-color:rgb(255 75 0/var(--tw-border-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-brand{--tw-bg-opacity:1;background-color:rgb(255 75 0/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-4{padding-left:1rem;padding-right:1rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-\[22px\]{padding-bottom:22px}.pl-5{padding-left:1.25rem}.pr-24{padding-right:6rem}.pt-4{padding-top:1rem}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[16px\]{font-size:16px}.text-\[19\.2px\]{font-size:19.2px}.text-\[28px\]{font-size:28px}.font-bold{font-weight:700}.font-semibold{font-weight:600}.leading-\[28px\]{line-height:28px}.text-brand{--tw-text-opacity:1;color:rgb(255 75 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition-\[transform\2c box-shadow\]{transition-property:transform,box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:translate-x-1:hover{--tw-translate-x:0.25rem}.hover\:scale-\[1\.02\]:hover,.hover\:translate-x-1:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02}.hover\:shadow-\[3px_2px_9px_rgba\(255\2c 75\2c 0\2c 0\.2\)\2c -1px_0_10px_rgba\(255\2c 77\2c 0\2c 0\.1\)\]:hover{--tw-shadow:3px 2px 9px rgba(255,75,0,.2),-1px 0 10px rgba(255,77,0,.1);--tw-shadow-colored:3px 2px 9px var(--tw-shadow-color),-1px 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}@media (min-width:768px){.md\:mx-\[60px\]{margin-left:60px;margin-right:60px}.md\:mt-4{margin-top:1rem}.md\:h-\[576px\]{height:576px}.md\:w-\[324px\]{width:324px}.md\:gap-6{gap:1.5rem}.md\:px-16{padding-left:4rem;padding-right:4rem}.md\:pb-\[70px\]{padding-bottom:70px}.md\:pt-14{padding-top:3.5rem}.md\:text-\[24px\]{font-size:24px}.md\:text-\[62px\]{font-size:62px}.md\:leading-\[62px\]{line-height:62px}}</style>
+</head>
+<body class="min-h-screen bg-brand font-sans text-brand">
+<main class="relative min-h-screen bg-brand font-sans text-brand">
+  <div aria-hidden="true" data-s2t-ignore class="fixed inset-0 z-0 bg-brand"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1184px] px-4 py-[10vh]">
+    <section class="relative overflow-hidden rounded-[32px] bg-white pb-[22px] text-brand md:pb-[70px]">
+      <span aria-hidden="true" class="corner-tick tl"></span>
+      <span aria-hidden="true" class="corner-tick tr"></span>
+      <span aria-hidden="true" class="corner-tick bl"></span>
+      <span aria-hidden="true" class="corner-tick br"></span>
+
+      <div class="pl-5 pr-24 pt-4 md:px-16 md:pt-14">
+        <h2 class="display-black text-[28px] leading-[28px] md:text-[62px] md:leading-[62px]">Clips from the pack</h2>
+        <p class="mt-2 text-[16px] md:mt-4 md:text-[24px]">Short films our members shot at home this month.<a href="#clips" aria-label="See all clips" class="ml-3 inline-block text-[19.2px] font-bold transition-transform duration-200 hover:translate-x-1">&gt;</a></p>
+      </div>
+
+      <div class="clip-scroller mx-4 overflow-x-auto px-1 pt-4 md:mx-[60px] md:pt-14">
+        <div class="clip-row flex w-max gap-10 md:gap-6">
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/45864/45864-720.mp4#t=1" aria-label="Corgi sitting on the grass with its tongue out"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/49058/49058-720.mp4#t=1" aria-label="Grey cat wearing round sunglasses"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/1548/1548-720.mp4#t=1" aria-label="Brown and white border collie panting outdoors"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/45843/45843-720.mp4#t=1" aria-label="Pug trotting across a grassy park"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/4103/4103-720.mp4#t=1" aria-label="Siamese cat curled up inside a straw hat"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/50669/50669-720.mp4#t=1" aria-label="Pit bull panting with a wide grin"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/1778/1778-720.mp4#t=1" aria-label="Tabby and white cat getting a chin scratch"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/50686/50686-720.mp4#t=1" aria-label="Black and white border collie on a white backdrop"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/33017/33017-720.mp4#t=1" aria-label="Puppies eating together from one bowl"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+          <a href="#clips" class="relative block h-[533px] w-[300px] shrink-0 overflow-hidden rounded-[30px] border border-brand bg-black md:h-[576px] md:w-[324px] transition-[transform,box-shadow] duration-500 ease-in-out hover:scale-[1.02] hover:shadow-[3px_2px_9px_rgba(255,75,0,0.2),-1px_0_10px_rgba(255,77,0,0.1)]">
+            <video muted loop playsinline preload="metadata" class="h-full w-full object-cover" src="https://assets.mixkit.co/videos/1552/1552-720.mp4#t=1" aria-label="Border collie looking straight into the camera"></video>
+            <span class="play-disc absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[50%] bg-black/60" aria-label="Play clip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="ml-0.5 text-white" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div role="group" aria-label="Language" data-s2t-ignore class="absolute right-6 top-6 z-20 flex overflow-hidden rounded-full border border-brand bg-white text-[12px] font-semibold text-brand">
+        <button type="button" data-lang="en" class="lang-btn h-6 px-2.5 transition-colors duration-200" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" class="lang-btn h-6 px-2.5 transition-colors duration-200" aria-pressed="false">中文</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+  // mouse drag-to-scroll on the card row (touch / trackpad keep native scrolling)
+  (function () {
+    const el = document.querySelector(".clip-scroller");
+    let down = false, moved = false, startX = 0, startScroll = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startScroll = el.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; el.classList.add("is-dragging"); }
+      if (moved) el.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      setTimeout(() => el.classList.remove("is-dragging"), 0);
+    });
+  })();
+</script>
+<script>
+  // clip cards: mouse hover plays the muted clip, click / tap toggles play and pause
+  (function () {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".clip-row > a").forEach((card) => {
+      const v = card.querySelector("video");
+      const play = () => { v.play().catch(() => {}); };
+      v.addEventListener("play", () => card.classList.add("is-playing"));
+      v.addEventListener("pause", () => card.classList.remove("is-playing"));
+      card.addEventListener("click", (e) => { e.preventDefault(); if (v.paused) play(); else v.pause(); });
+      card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && !reduce) play(); });
+      card.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") v.pause(); });
+    });
+  })();
+</script>
+<script>
+const I18N = { zh: {
+  "Pawlore · Clips from the pack": "Pawlore · 毛孩圈的小短片",
+  "Clips from the pack": "毛孩圈的小短片",
+  "Short films our members shot at home this month.": "看看成员们这个月在家拍的小短片。",
+  "See all clips": "查看全部短片",
+  "Play clip": "播放短片",
+  "Corgi sitting on the grass with its tongue out": "坐在草地上吐着舌头的柯基",
+  "Grey cat wearing round sunglasses": "戴着圆框墨镜的灰猫",
+  "Brown and white border collie panting outdoors": "在户外喘着气的棕白边牧",
+  "Pug trotting across a grassy park": "在草地公园里小跑的巴哥犬",
+  "Siamese cat curled up inside a straw hat": "蜷在草帽里的暹罗猫",
+  "Pit bull panting with a wide grin": "咧着嘴喘气的比特犬",
+  "Tabby and white cat getting a chin scratch": "被挠着下巴的花白猫",
+  "Black and white border collie on a white backdrop": "白色背景前的黑白边牧",
+  "Puppies eating together from one bowl": "挤在一个碗边吃饭的小狗",
+  "Border collie looking straight into the camera": "直直盯着镜头的边牧",
+  "Language": "语言"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

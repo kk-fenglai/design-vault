@@ -78,18 +78,20 @@
 
 | 原站字体 | 用这个 | 备注 |
 |---|---|---|
-| Inter、Inter Display、Geist、SF Pro、-apple-system、Söhne、Suisse、Helvetica Now | Inter | 中性无衬线首选 |
-| GT America、Aeonik、Neue Montreal、Satoshi、General Sans | Work Sans 或 Manrope | 几何感更强选 Manrope |
+| Inter、Inter Display、SF Pro、-apple-system | Inter(大标题可用 Inter Tight) | 原站就是 Inter 时照用 |
+| Geist | Geist | 本身就在 Google Fonts |
+| Söhne、Suisse、Helvetica Now、Haas、GT America、Aeonik、Neue Montreal | Geist | 中性 grotesk 首选;备选 Schibsted Grotesk、Hanken Grotesk、Instrument Sans。**不要用 Work Sans**(用户 2026-11-13 嫌廉价) |
+| Satoshi、General Sans | Manrope | 几何感 |
 | Graphik、Circular、Gilroy、Proxima Nova、Avenir | Plus Jakarta Sans | 圆润几何 |
 | Roboto、Open Sans、Segoe UI | Roboto / Open Sans | 本身就在 Google Fonts |
 | Space Grotesk、Space Mono、JetBrains Mono、IBM Plex | 同名 | 本身就在 Google Fonts |
-| Tiempos、Canela、GT Super、Editorial New、Reckless | Fraunces 或 Playfair Display | 编辑感衬线 |
+| Tiempos、Canela、GT Super、Editorial New、Reckless、PP Editorial | Instrument Serif、Fraunces 或 Playfair Display | 编辑感衬线 |
 | Playfair、Cormorant、Libre Baskerville、Newsreader | 同名 | 本身就在 Google Fonts |
-| Clash Display、Cabinet Grotesk、Monument Extended | Syne 或 Unbounded | 宽体展示字 |
+| Clash Display、Cabinet Grotesk、Monument Extended、PP Mori | Bricolage Grotesque、Syne 或 Unbounded | 宽体展示字 |
 | 思源黑体、PingFang、苹方、微软雅黑 | Noto Sans SC | 中文站 |
-| 等宽(SF Mono、Menlo、Berkeley Mono) | JetBrains Mono | |
+| 等宽(SF Mono、Menlo、Berkeley Mono、Söhne Mono) | Geist Mono 或 JetBrains Mono | |
 
-表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 里都记 `{"original": "Söhne", "replacement": "Inter", "reason": "商业字体"}`,README 里也要写。
+禁用字体、排版规则和拿不准时怎么比,见 `taste.md` 第 1 节。表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 里都记 `{"original": "Söhne", "replacement": "Inter", "reason": "商业字体"}`,README 里也要写。
 
 ## 占位文案怎么写
 

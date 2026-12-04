@@ -1,0 +1,12 @@
+{
+  "title": "Meadowbell · Plucky Sprout Squad Anime Hillside Hero",
+  "titleZh": "Meadowbell · 勇敢小芽队动画山坡首屏",
+  "scope": "site",
+  "category": "教育",
+  "tags": ["Kids animated series", "Hand-painted anime", "Looping video plate", "Rounded display type", "Glass pills", "Chapter cards", "Web Animations entrance", "Bilingual EN/ZH"],
+  "tagsZh": ["儿童动画", "手绘动画风", "循环视频背景", "圆润展示字", "玻璃胶囊", "章节卡片", "入场动画", "中英双语"],
+  "description": "Landing hero for a fictional kids' animated farming series. A hand-painted anime hillside fills one 9:8 frame: a boy and his beagle lie in the grass under a big cumulus sky, and a looping video of the same plate, aligned pixel-exact over the still, makes the grass ripple, hair and ears flutter and clouds drift. Rounded white display type sits in the sky with a kicker, two-line headline, subline, a white Join us pill and a glass Watch preview pill; three chapter cards sit on the grass and lift on hover. Everything is placed in frame units and scales with the viewport; on phones the copy stacks and the cards swipe. One HTML file, no build step.",
+  "descriptionZh": "虚构儿童农场动画片的落地首屏。一张 9:8 的手绘动画山坡画面铺满整个画框：男孩和小猎犬躺在草地上，头顶是大朵积云。同一画面的循环视频逐像素对齐叠在静图上，草地起伏，头发和狗耳朵随风动，云慢慢飘。天空里是圆润的白色展示字：小标题、两行大标题、简介、白色「加入我们」胶囊和玻璃质感的「观看预告」胶囊；草地上排着三张章节卡片，悬停时浮起。所有元素按画框单位定位，随屏幕宽度等比缩放；手机上文案竖排，卡片可左右滑动。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}

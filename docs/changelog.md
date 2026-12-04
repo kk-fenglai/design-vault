@@ -1,5 +1,498 @@
 # 更改记录
 
+## 2026-11-14 · 核对线上,修正过时的台账和 meta
+
+- 对照线上 `GET /api/items`(119 个,全部已发布;后台草稿筛选为 0)逐条核对 `template-inbox/` 和台账,确认没有待审 / 待发布的模板
+- 台账 19 条「达标 / 未达标」其实早已上线(Keel、Lanternloop、Fernglass、Noon Ritual、Galeward、Grillfolk、Perigee、Helm North、Orsa、Office of Fine Signals、Ember Reach、Hotta Lotta、Halbfett、Afternow、Rooms of Rouge、Popkern、Veilcast、Bloomtack、Quillstack),按标题唯一匹配补成「已上传」并写入线上 id
+- Saga Ivenholm(angelamilosevic.com)2026-11-04 已删除目录,台账补成「已删除」
+- Tagfall(e23c01d0e53b)、Fieldnote(21cf9e3c4344)的 meta.json 由 draft 改为 published,与线上一致
+
+## 2026-11-14 · 上传发布 Cook Forward · 几何色块教育指南落地页(menudurable.ca 整站)
+
+- 用户审核预览后要求发布,几何色块和自绘 SVG 保留。同前几条的流程,id `af21392982cd`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 52522 字节、封面 27256 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 119 个条目
+- `template-inbox/menudurable.ca-20261103/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。至此待审草稿全部处理完。改动尚未提交
+
+## 2026-11-14 · 上传发布 Crankside Cycle Club · 满版绿色海报风会员俱乐部官网(kyivcc.de 整站)
+
+- 用户审核预览后要求发布,自绘剪纸 SVG 保留、没换照片。同前几条的流程,id `c08382160241`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 46020 字节、封面 39988 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 118 个条目
+- `template-inbox/kyivcc.de-20261107/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。改动尚未提交
+
+## 2026-11-14 · 删除 Ventmere 彩色齿轮拼块可再生能源咨询官网(itprenewables.com 整站)
+
+- 用户看过预览后要求删除。main 上 `git rm` 掉 `template-inbox/itprenewables.com-20261107/` 整个目录(7 个文件,已暂存未提交);它一直是草稿,没上过线
+- 台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+
+## 2026-11-14 · 上传发布 Bramblecup · 米色面板拱形照片 CTA(dirtyvine.com 功能区 CTA)
+
+- 用户审核预览后要求发布。同前两条的流程,id `6847bc2828c0`;线上的 Bramblecup FAQ(dcdae74633ae)是同站另一块,不算重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 17184 字节、封面 27442 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 117 个条目
+- `template-inbox/dirtyvine.com-cta-20261108/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。改动尚未提交
+
+## 2026-11-14 · 上传发布 Ardent Archive · 可拖拽展览画廊(designedbywomen.org 功能区 作品网格)
+
+- 用户审核预览后要求发布。同上一条的流程,id `7b2abfb062ca`;上传前查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 24490 字节、封面 27110 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 116 个条目
+- `template-inbox/designedbywomen.org-grid-20261108/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。改动尚未提交
+
+## 2026-11-14 · 上传发布 Ardent Archive · 本月创作者分屏横幅(designedbywomen.org 功能区 CTA)
+
+- 用户审核预览后要求发布。Chrome 已登录后台,`POST /api/uploads` → 浏览器 PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `aba51fd08528`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 18415 字节、封面 55552 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 115 个条目
+- `template-inbox/designedbywomen.org-cta-20261108/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新
+- 另外核对线上发现 Tagfall(e23c01d0e53b)和 Fieldnote(21cf9e3c4344)早已发布,只是本地 meta.json 还写着 draft,未改。改动尚未提交
+
+## 2026-11-14 · 上传发布 Pogo(plombtype.com 整站)
+
+- 换完真实照片后用户要求发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `7d8cd0b3aa41`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 80913 字节、封面 34596 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 114 个条目
+- `template-inbox/plombtype.com-20261107/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。compare.js 没在换素材后重跑(原站探针数据已删)。改动尚未提交
+
+## 2026-11-14 · Pogo(plombtype.com 整站)素材、logo、图片换成真实照片
+
+- 用户要求把素材、logo、图片换成网上找的真实素材。`template-inbox/plombtype.com-20261107/`:8 处自绘几何插画(首屏发条小人、挂饰、BOING 弹簧、吸顶弹簧盒、两张广告图、CTA 小人)、4 张 in use 海报和顶栏 logo 图标全部换成 12 张 Unsplash 照片:黑底红色铁皮机器人(首屏,黄色 POGO 大字对比清楚)、毛毡小羊挂饰、彩虹弹簧圈、木头小丑、跳起来的男孩、彩色木陀螺、蓝色铁皮机器人(CTA 圆图)、木头小丑头像(logo 圆形裁切),in use 为印刷色卡、叠叠圈、摄影小册子、风筝
+- 照片放进圆角相框(新增 `.toy-photo` / `.band-photo` / `.jack-photo` / `.ad-photo` / `.cta-photo` / `.use-photo` / `.logo-photo`,预编译 Tailwind 里没有 object-cover,所以写成自定义 CSS);吸顶的小丑照片缩到 70% 宽靠右,不挡字样行;删掉随 SVG 失效的 `squish` 弹簧动画。Somersault 行内的两个小图标保留 SVG
+- 弃用了印着真实餐馆名 KONOBA ANDREJA 的菜单牌和带手写字的卡片;12 张都确认免费授权(下载跳转 302)。App.tsx、preview.html、prompt.md、README 素材来源表、design-map assets、meta(标签「Geometric toy illustrations / 几何玩具插画」改为「Vintage toy photos / 复古玩具照片」,中英简介同步)都改了,封面重新生成
+- 验证:`tsc --strict` 通过;1440 / 390 截图看过,16 张图全部加载,无脚本报错、无横向溢出;i18n-check 列出的 11 条是已翻译句子里夹的人名 / 厂牌名。compare.js 没重跑(原站探针数据已删)。模板还是草稿,没上传;改动尚未提交
+
+## 2026-11-14 · 上传发布 Epochline(temporal.xyz 整站)
+
+- 用户看过预览后要求发布。台账 100 分「达标」(桌面按序号 6/6,手机端用了 --mobile-map,不用是 94)。发布前品味检查:无外链图片、无空色块,字体 Inter / JetBrains Mono 不在禁用名单;1440 截图无脚本报错、无横向溢出
+- Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `4b8d25784a13`;上传前按品牌名查重,没有重复。验证(不登录):中英详情页、预览、封面都是 200,预览 43232 字节、封面 68344 字节,与本地一致;线上共 113 个条目
+- `template-inbox/temporal.xyz-20261107/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。改动尚未提交
+
+## 2026-11-14 · 上传发布 Offkey(nogood.studio 整站)
+
+- 换完真实照片后用户同意发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `78292d05eeb6`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 69342 字节、封面 77764 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 112 个条目
+- `template-inbox/nogood.studio-20261107/` 的 meta(status published)、README(上传记录)、台账(已上传 + id)已更新。compare.js 没在换素材后重跑(原站探针数据已删)。改动尚未提交
+
+## 2026-11-14 · Offkey(nogood.studio 整站)首屏和全部素材换成真实照片
+
+- 用户嫌首屏和其他素材难看。`template-inbox/nogood.studio-20261107/`:6 张已经打不开的 Picsum 照片和 14 处自绘几何插画(4 张作品海报、首屏书堆、画集书堆、Patreon 线稿、2 个缩略图、4 张商品图、页脚贴纸拼贴)全部换成 20 张 Unsplash 真实照片,内容和插画工作室的业务对得上:画速写的手、复古耳机、老电视、录音棚话筒、焊电路板、广播塔、电烙铁、丝网印刷、铅笔肖像、收音机墙、木活字等
+- 沿用模板原有的照片处理:`grayscale contrast-125 mix-blend-multiply` 叠在荧光绿 / 橙 / 沙色底上成为品牌色双色调;原来黑底的几处(Shop › Latest、画集第一帧、Patreon 大图、金线版画商品)改成橙、绿、沙色底。字标和旋转贴纸徽章保留
+- 每张按约 600px 看过:弃用了印着品牌字样的 Pigma 针管笔、Komet 收音机、robotron 电脑、National Panasonic 卡带机、Zenith 收音机和正文能读出来的翻开的书;收音机墙裁切焦点下移避开品牌。20 张都确认是免费授权(下载跳转 302)
+- App.tsx 删掉 14 个不再用的插画组件和 `ComponentType` 导入,preview.html、prompt.md(第 19 段只保留字标和贴纸)、README 素材来源表(按作者重写)、design-map assets、meta 中英文简介和标签(加「Duotone photos / 双色调照片」)同步改,封面重新生成
+- 验证:`tsc --strict` 通过;1440 / 390 截图看过,全部图片加载成功,无脚本报错、无横向溢出;i18n-check 没翻的只有人名、客户名、用户名和邮箱。compare.js 没重跑(原站探针数据已删)。模板还是草稿,没上传;改动尚未提交
+
+## 2026-11-13 · 上传发布 Nodewell Labs(labs.chaingpt.org 整站)
+
+- 换完真实照片 / 视频和 Fraunces 艺术字体后,用户要求上传发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `aab7acce8509`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 107696 字节、封面 32874 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 111 个条目
+- `template-inbox/labs.chaingpt.org-20261107/` 的 meta(status published)、README(上传记录)、台账(已上传 + id,标题改成新的衬线版)已更新。compare.js 没在换素材和字体后重跑(原站探针数据已删),台账 99 分是换前的。改动尚未提交
+
+## 2026-11-13 · Nodewell Labs(labs.chaingpt.org 整站)换成英文艺术字体
+
+- 用户要求把字体换成英文艺术字体。并排比过 Syne、Fraunces、Instrument Serif、Bricolage Grotesque、Unbounded、Bodoni Moda,展示字从 Silkscreen 像素字换成 Fraunces 600(笔画够重,撑得住 198px 大标题,又有书法感);中文标题从 ZCOOL QingKe HuangYou 换成 Noto Serif SC 600;正文 Roboto Mono 不变。`font-pixel` 类名沿用,只改字体栈和 Google Fonts 地址
+- 衬线字有下伸部分:区块标题加 `padding-bottom / margin-bottom ±0.16em`,擦入动画不再裁掉 g、p;英文首屏大标题上提 0.15em,滚过左下角 FUNDING / FRONTIER 小标签时不再相压;字距 -0.06em 的标题放宽到 -0.03em
+- App.tsx、preview.html、prompt.md 同步改;meta 标题改为「Nodewell Labs · Serif Hairline-Grid Web3 Accelerator Site / 衬线细线网格 Web3 加速器官网」,标签「Pixel display type / 像素展示字」改为「Serif display type / 衬线展示字」;README、design-map 记录了换字原因,封面重新生成
+- 验证:1440 / 390、中英文截图看过,Fraunces 加载成功,无横向溢出、无脚本报错;i18n-check 没翻的仍只有人名、项目名和媒体名;`tsc --strict` 只剩本机没装 `lenis` 的老报错。模板还是草稿,没上传;改动尚未提交
+
+## 2026-11-13 · Nodewell Labs(labs.chaingpt.org 整站)换成真实照片和视频
+
+- 用户嫌素材太假,要求换成真实图片和视频。`template-inbox/labs.chaingpt.org-20261107/`:首屏自绘金属装置换成 Mixkit 电路板特写视频(47051),Founder Fuel 吸顶玻璃管换成 Mixkit 机房通道视频(23282);The Program 玻璃管换成白板前的创始人照片,投资组合网络图换成机柜网线照片;4 处玻璃气泡和 2 处黑底风车图标换成带角标小格里的真实小照片(处理器、晶圆、键盘、配线架、电路板、屏幕代码);3 张文章插画换成照片;13 个头像从已经挂掉的 Lorem Picsum 换成 Unsplash 真人照片。全部用新的 `.ph` 类黑白显示,配合原来的灰橙配色
+- 首屏视频是深色的,压在大标题上会挡字,所以从 `md` 起用 `.hero-media` 把它收进自己那一格;删掉了随之不用的 `.bubble` / `move` / `floaty` / `spin-slow` / `pulse-core` 样式、Bubbles 组件和 5 段装置 SVG
+- 24 张照片都确认是免费授权(下载跳转 302),按约 600px 逐张看过;原定一张会议演示照片里笔记本上有苹果标志,换成了白板讨论照片。README 素材来源表按作者重写,design-map 的 assets、meta 的中英文简介和标签(加「Black-and-white photos / 黑白照片」)同步改,封面重新生成
+- 验证:App.tsx `tsc --strict` 只剩本机没装 `lenis` 的老报错;1440 / 390 截图看过,两段视频都能播放,无脚本报错、无横向溢出;i18n-check 没翻的只有人名、项目名和媒体名,新加的替代文字都有中文。compare.js 没重跑(原站探针数据早已删除)。模板还是草稿,没上传;改动尚未提交
+
+## 2026-11-13 · 第二批模板验收结果提交并合并进 main
+
+- 用户测完第二批全部模板后要求提交到 GitHub main。分支 `claude/upbeat-rubin-95dh1x` 上把各会话留下的未提交改动(已发布模板的 meta / README / 台账,被删模板的目录,换图换字体的改动)一次提交为 c0446c8,然后把整个分支合并进 main 并推送
+- 第二批里还有 9 套仍是草稿、目录还在:Ardent Archive CTA 与作品网格、Bramblecup CTA、Ventmere、Crankside Cycle Club、Nodewell Labs、Offkey、Pogo、Epochline
+
+## 2026-11-13 · 上传发布 Morrowfield 数据卡片(trionn.com 功能区,按例外)
+
+- 用户看过预览后同意发布。台账里这块是「未达标」(compare 分 92),所以记为例外发布。上传的是当时工作区里的文件(7 个文件都有别的会话留下的未提交改动,最后修改在 22:55–22:58;上传前核对过暂存副本与目录里的文件一致)。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `f1ed5d51901c`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 32814 字节、封面 25600 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 110 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id + 例外说明)已更新,尚未提交
+
+## 2026-11-13 · Morrowfield 数据卡片(trionn.com 功能区)换英语字体、加图片元素
+
+- 用户要求换英语字体并增加一些图片元素。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/trionn.com-stats-20261108/`:标题和三个数字从 Familjen Grotesk 换成衬线展示字 Instrument Serif(标题末词斜体,桌面 104px),正文、标签、按钮从 Inter 换成 DM Sans,中文标题配 Noto Serif SC;合作方字标里 quorra 改衬线斜体,HALDEN、OAKVALE 改用 DM Sans
+- 图片:两张加载不出来的 Picsum 照片换成 Unsplash;新增标题里的胶囊小图、卡 2 白色圆盘外的一圈建筑照片、卡 3 左上角三个黑白头像,全页共 7 张图
+- 新样式都是 `.kf-*` 自定义 CSS,没有新增 Tailwind 类,preview.html 没重新编译;App.tsx、prompt.md、README、meta.json(简介和标签中英文)、design-map.json、台账同步改;封面用「卡片翻完」的状态重新生成(标题变高后首屏会停在翻转中途)
+- 验证:1440 / 390、中英文都截图看过,7 张图和字体都加载成功,无脚本报错、无横向溢出;App.tsx `tsc --noEmit --strict` 通过。compare.js 没重跑(原站探针数据已删),这个模板本来就是「未达标」(92 分)
+- 模板还是草稿、没上传;改动尚未提交
+
+## 2026-11-13 · 删除三个页脚功能区模板(Brygga、Lilt、Mettle)
+
+- 用户看过预览后一次要求删除三套:Brygga 巨型字标展厅页脚(`template-inbox/gulled.se-footer-20261108/`,gulled.se);Lilt 巨型粗衬线字标页脚(`template-inbox/kitskinkind.com.au-footer-20261108/`,kitskinkind.com.au);Mettle 巨型字标联系页脚(`template-inbox/madebyarticle.com-footer-20261108/`,madebyarticle.com)。分支 `claude/upbeat-rubin-95dh1x` 上三个目录整个删掉(各 7 个文件,共 21 个);台账三条都改为「已删除」并记了日期,保留记录是为了以后找站时不再选它们
+- 三套都只做到「达标」,没有上传过;用公开接口按品牌名和域名查过,线上 109 个条目里没有它们,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 上传发布 Sablegate 数据台账(speakeasy.com 功能区)
+
+- 换字体后用户验收通过,同意发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `7bda8dc0d9bf`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 21657 字节、封面 28262 字节,与本地一致;线上预览用的是 Cormorant Garamond;`GET /api/items` 里 status=published,中文标题和标签都在
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 删除 Tove 钴蓝字标页脚(folkkombucha.dk 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/folkkombucha.dk-footer-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这套只做到「达标」,没有上传过;用公开接口按品牌名和域名查过,线上 108 个条目里没有它,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 删除 Purlhaus 针织纹理标语页脚（byborre.com 页脚区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/byborre.com-footer-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · Sablegate 数据台账(speakeasy.com 功能区)英文字体换成 Cormorant Garamond
+
+- 用户要求换一个有艺术感的英文字体。分支 `claude/upbeat-rubin-95dh1x` 上把展示字(标题、三个大数字、HALCYNE 字标)从 Newsreader 200 换成带书法感的细衬线 Cormorant Garamond 300,标题第二行 "usage compounds" 用它的 Light Italic(中文不倾斜);正文 Inter、等宽小字 IBM Plex Mono、中文字体都没动。这一项从此有意偏离原站
+- 这款字的 x 高度小,所以放大:1440 下标题 66px → 约 78px、数字 57.6px → 66px;手机标题 36px → 40px、数字 48px → 52px;字距 -0.035em → -0.02em
+- 改了 `preview.html`、`App.tsx`、`prompt.md`、`design-map.json`、`meta.json`(简介中英文)、README、台账,重新生成 `cover.webp`
+- 验证:中英 × 1440 / 390 四种情况截图看过,正体和斜体都已加载、没有横向溢出。没有重跑 compare.js(README 里的分数是换字体之前的);仍是草稿,未上传,尚未提交
+
+## 2026-11-13 · 删除 Thistlepaw 兽医评价轮播(petfinn.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/petfinn.com-testimonials-20261108/` 整个目录(7 个文件);台账该条由「未达标(严格分 95,待用户定例外)」改为「已删除」并记了日期,不再需要定例外;保留记录是为了以后找站时不再选它
+- 没有上传过;用公开接口按品牌名和域名查过,线上 108 个条目里没有它,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 删除 Ostinato 等宽字引语轮播（com.manychat.com 用户评价区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/com.manychat.com-testimonials-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · 上传发布 Clipnest 悬挂标签导航栏(supaste.com 功能区)
+
+- 用户看过预览后要求发布,内容未改(无外链图片,中英文齐全)。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `d31015c3f045`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 19936 字节、封面 10278 字节,与本地一致;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 108 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 上传发布 Brimwater（capetowndamlevels.co.za 数据展示区）
+
+- 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `2ca8b52408c5`；上传前按品牌名查重，没有重复
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 108 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
+## 2026-11-13 · 删除 Stillair 颗粒尺寸手风琴面板草稿(molekule.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/molekule.com-stats-20261108/` 整个文件夹(7 个文件,`git rm`,已暂存未提交);台账里这一条的状态从「达标」改成「已删除」并记下原因
+- 这个模板是本地草稿,没上传过线上,线上不用处理;文件在 git 历史里,需要时可以找回。删掉后「数据展示」分类在这一批里又少了一个候选
+
+## 2026-11-13 · 删除 Talbrook Search 数据墙(aspensearch.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/aspensearch.com-stats-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这块只做到「达标」,没有上传过(线上 `GET /api/items` 里查不到 Talbrook),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · 删除 Gridmoor 分段胶囊导航草稿(consensys.io 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/consensys.io-nav-20261108/` 整个文件夹(7 个文件,`git rm`,已暂存未提交);台账里这一条的状态从「达标」改成「已删除」并记下原因
+- 这个模板是本地草稿,没上传过线上,线上不用处理;文件在 git 历史里,需要时可以找回
+
+## 2026-11-13 · 上传发布 Peony & Plume 工作室宣言（houseofhoney.com 功能介绍区）
+
+- 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `24aa9c1b8cb9`；上传前按品牌名查重，线上没有 Peony & Plume 的条目
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 106 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
+## 2026-11-13 · 删除 Vettrail 功能介绍(rig.ai 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/rig.ai-features-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期。同一个站的整站模板 `rig.ai-20261103`(Lanternloop)没有动
+- 这块只做到「达标」,没有上传过(线上 `GET /api/items` 里查不到 Vettrail),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · 删除 Ferrite 功能介绍(modal.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/modal.com-features-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这套只做到「达标」,没有上传过;用公开接口按品牌名和域名查过,线上 105 个条目里没有它,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 删除 Kilnhouse 服务手风琴草稿(interise.co 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/interise.co-features-20261108/` 整个文件夹(7 个文件,`git rm`,已暂存未提交);台账里这一条的状态从「未达标」改成「已删除」并记下原因
+- 这个模板是本地草稿,没上传过线上,线上不用处理;文件在 git 历史里,需要时可以找回
+
+## 2026-11-13 · 上传发布 Plover 胶囊功能介绍(13g.fr 功能区)
+
+- 换成衬线标题后用户验收通过,要求发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `b628a99e6151`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 30437 字节、封面 31354 字节,与本地一致;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 104 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id,字体说明更新)已更新,尚未提交
+
+## 2026-11-13 · 上传发布 Hushwell（diabrowser.com 功能介绍区）
+
+- 用户看过预览后同意发布，模板文件没有改动（不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `587d72865887`；上传前按品牌名查重，没有重复
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 104 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
+## 2026-11-13 · 删除 Tidewise 功能介绍(futuresnoops.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/futuresnoops.com-features-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期(删除前状态是「未达标」)
+- 没有上传过(线上 `GET /api/items` 里查不到 Tidewise),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · Thistledown 拱门价卡(seedlipdrinks.com 功能区)换成真实瓶子照片
+
+- 用户要求把 `template-inbox/seedlipdrinks.com-pricing-20261108/` 预览里的图换成真实的图片。原来每个拱门是「渐变 + 30% 的 Picsum 草本照片 + CSS 画的瓶子」,picsum.photos 在用户这边加载不出来,只剩假瓶子。现在四个拱门各铺一张 Unsplash 真实瓶子照片,按口味配色:桃粉墙前手举小瓶、绿叶丛里的软木塞瓶、手握橙色饮料、蓝色草本玻璃瓶
+- 分支 `claude/upbeat-rubin-95dh1x` 上删掉 `.bottle*` 的 CSS 和标记,`.arch-photo` 不再做 luminosity 混合,入场改为照片上移 8% 到位、悬停上移 5% 保留;preview.html、App.tsx、prompt.md、README、meta.json(标签「柔和渐变」→「实拍瓶子」,简介中英文)、design-map.json、台账同步改,封面重新生成
+- 验证:四张图加载正常,App.tsx `tsc --noEmit --strict` 通过;compare.js 没重跑(原站探针数据已删),卡片结构和尺寸没变
+- 用户看过换图后的预览要求发布:Chrome 已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `effa95df67bf`;上传前查重无同名条目。不登录验证:中英详情页、预览、封面都是 200,预览 24182 字节、封面 71904 字节,与本地一致;线上共 105 个条目。meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · Plover 胶囊功能介绍(13g.fr 功能区)标题换成衬线展示字
+
+- 用户觉得字体不够有艺术感。分支 `claude/upbeat-rubin-95dh1x` 上把标题和四个胶囊标签换成 Instrument Serif:标题前半句常规体、后半句斜体,胶囊标签 20px → 24px;中文用 Noto Serif SC(标题 600 / 400,不用斜体)。正文、行业标签、小号大写字仍是 Spline Sans。这一项从此有意偏离原站(原站全是无衬线)
+- 样式写在共用 CSS(`.t-head` / `.t-label` / `.t-em`),preview.html、App.tsx、prompt.md 同步;meta.json 的标签「描边标签」换成「衬线标题」、简介同步(中英文都改);README、design-map 更新,封面重新生成
+- 验证:1440 / 390 下字体加载、标题仍是两行、无横向溢出,中文切换正常。尚未提交
+
+## 2026-11-13 · 删除 Larkspur Holdings 功能介绍(cultholdings.co 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/cultholdings.co-features-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这块只做到「达标」,没有上传过(线上 `GET /api/items` 里查不到 Larkspur),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · 删除 Cogwright Labs 作品卡片轮播（labs.chaingpt.org 功能区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/labs.chaingpt.org-grid-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。这个站的两个功能区（FAQ、卡片轮播）现在都删了，只剩整站模板 `labs.chaingpt.org-20261107`
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · 上传发布 Pawlore 视频卡片排(furrend.xyz 功能区)
+
+- 换成视频后用户验收通过,同意发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `22da57678b4c`;上传前按品牌名查重,线上只有同品牌的 Hero 模板(`fa526a4921ca`),不是重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 29685 字节、封面 55652 字节,与本地一致;线上预览里 10 个 Mixkit 视频地址都在,预览文件的 CSP 只有 sandbox(允许脚本),不拦外部视频;`GET /api/items` 里 status=published,中文标题和标签都在;线上共 102 个条目。没有在线上详情页里实际点播放测试
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · Pawlore 视频卡片排(furrend.xyz 功能区)换成真实视频
+
+- 用户要求给预览加视频。原来 10 张「视频卡」只是 Lorem Picsum 静态图加播放圆钮(picsum.photos 在用户网络下还打不开,卡片是黑的)。分支 `claude/upbeat-rubin-95dh1x` 上换成 10 段 Mixkit 宠物短片(柯基、戴墨镜的猫、边牧、巴哥、草帽里的暹罗猫等,720p,静音循环,`object-cover` 居中裁成 9:16),和之前模板一样直接引用 assets.mixkit.co
+- 播放方式:不自动播放(10 段共约 45 MB,`preload="metadata"` 只取开头,用 `#t=1` 显示第 1 秒的画面);鼠标悬停播放、移开暂停,点击 / 点按切换;播放时圆钮淡出;「减少动态效果」时悬停不播放
+- 改了 `preview.html`、`App.tsx`(新增 `ClipCard` 组件)、`prompt.md`、`design-map.json`、`meta.json`(简介中英文补上可播放)、README、台账,重新生成 `cover.webp`
+- 验证(Chrome,1440 和 390):10 段都显示首帧;悬停播放、点击暂停 / 继续、移开暂停、拖拽横滑不误触发、中文说明、手机点按都正常,无横向溢出,控制台无报错。没有重跑 compare.js(README 里的 100 分是换视频之前的),App.tsx 没有单独跑 tsc;仍是草稿,未上传,尚未提交
+
+## 2026-11-13 · 删除 Peony & Plume 作品网格（houseofhoney.com 功能区）
+
+- 用户看过预览后要求直接删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/houseofhoney.com-grid-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `houseofhoney.com-20261104` 和功能介绍 `houseofhoney.com-features-20261108` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · Ardent Archive 展览画廊(designedbywomen.org 功能区)补上 8 张图
+
+- 用户看预览后要求加图:作品墙的 8 张照片用的是 Lorem Picsum 地址,在用户网络下打不开,两屏都是空的。分支 `claude/upbeat-rubin-95dh1x` 上全部换成 Unsplash 直链:第 1 屏红色曲木椅、手捏陶瓶、混凝土方块、小台灯;第 2 屏螺旋楼梯、环形花瓶、竖纹玻璃杯、橙色圆罩灯。高低错落的比例和版式不动
+- 每张按页面上的实际裁切放到 600px 宽看过,无品牌标志、无可读文字;8 条 alt 和中文翻译跟着画面改,App.tsx、preview.html、prompt.md 三处同步;README 素材表、design-map 换成新地址和出处,封面重新生成
+- 验证:1440 / 390 下 8 张图全部加载、无横向溢出、无控制台错误;点箭头切到第 2 屏正常;中文下 alt 无残留英文。尚未提交、未上传
+
+## 2026-11-13 · 上传发布 Ripplefare（menudurable.ca Hero 功能区）
+
+- 用户看过预览后同意发布，模板文件没有改动（全部 CSS 绘制，不依赖外部图片，只用 Google Fonts）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `b36cfd38066b`；上传前按品牌名查重，没有重复
+- 这次文件是通过后台页面里临时加的文件选择框送进浏览器的（页面直接读本机 127.0.0.1 会被 Chrome 的本地网络权限拦住，一直等到超时）；用完已移除
+- 验证（不登录）：中英详情页、封面、预览都是 200，线上预览和封面的 SHA-256 与本地一致；线上共 100 个条目。分支上 meta / README / 台账（已上传 + id）已更新
+
+## 2026-11-13 · Pawlore 故事卡 Hero(furrend.xyz 功能区)配上照片
+
+- 用户看 `template-inbox/furrend.xyz-hero-20261108/` 预览时左半边没有图,要求配一张。原因是原图走 picsum.photos,在用户的网络下加载超时。换成 images.unsplash.com 上的照片:两只开心的小狗坐在黄花前,对应文案里的 Biscuit 和 Juno
+- 分支 `claude/upbeat-rubin-95dh1x` 上 preview.html、App.tsx、prompt.md(图片地址、alt、中文字典)、design-map.json、README、台账同步改,封面重新生成;版式和动效没动
+- 用户看过换图后的预览要求发布:Chrome 已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `fa526a4921ca`;上传前查重无同名条目。不登录验证:中英详情页、预览、封面都是 200,预览 17798 字节、封面 67598 字节,与本地一致;线上共 101 个条目。meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+- 备注:template-inbox 里还有不少模板的照片走 Picsum(台账里能查到),在这台机器上同样加载不出来,之后看预览或上传前需要逐个换成 Unsplash 直连
+
+## 2026-11-13 · 删除 Port Velmora 首屏(neuemontreal.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/neuemontreal.com-hero-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这套只做到「达标」,没有上传过;用公开接口按品牌名和域名查过,线上 99 个条目里没有它,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 上传发布 Wrenmoor 首屏(brinkerhoffpoetry.org 功能区)
+
+- 补上照片后用户验收通过,要求发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `436f4e2e2ba1`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 15656 字节、封面 39720 字节,与本地一致;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 99 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id,照片说明更新)已更新,尚未提交
+
+## 2026-11-13 · Wrenmoor 首屏(brinkerhoffpoetry.org 功能区)补上照片
+
+- 用户看预览后要求加图:这个首屏唯一的照片用的是 Lorem Picsum 地址,在用户网络下打不开,右侧照片位是空的。分支 `claude/upbeat-rubin-95dh1x` 上换成 Unsplash 直链(Jean Vella 拍的暮色礁石海岸,长曝光海面),版式不动
+- alt 和中文翻译跟着画面改,App.tsx、preview.html、prompt.md、design-map 四处同步;README 素材来源和替代说明更新,封面重新生成
+- 验证:1440 / 390 下照片加载、无横向溢出、无控制台错误,切到中文 alt 正常。尚未提交
+
+## 2026-11-13 · 上传发布 Midrange Hero(cassettemusic.com 功能区)
+
+- 用户看过预览后同意发布,模板文件没有改动(预览不依赖外部图片,只用 Google Fonts)。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `6c4143a1797f`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 27787 字节、封面 82194 字节,与本地一致;`GET /api/items` 里 status=published,中文标题和标签都在
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 上传发布 Solvane 年度回顾 Hero(2025.driftime.com 功能区)
+
+- 用户看过预览后要求发布 `template-inbox/2025.driftime.com-hero-20261108/`,文件没有改动(页面没有外部图片,只请求 Google Fonts)
+- Chrome 已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `362705f2aea0`;上传前查重无同名条目
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 20569 字节、封面 23370 字节,与本地一致;线上共 98 个条目。分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 删除 Cogwright Labs FAQ（labs.chaingpt.org 功能区）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/labs.chaingpt.org-faq-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `labs.chaingpt.org-20261107` 和网格功能区 `labs.chaingpt.org-grid-20261108` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · 上传发布 Bramblecup FAQ(dirtyvine.com 功能区)
+
+- 用户看过预览后要求上传 `template-inbox/dirtyvine.com-faq-20261108/`。上传前发现右栏葡萄照片走 picsum.photos,在本机和用户的 Chrome 里都加载超时,换成 images.unsplash.com 上的同一张照片(Maja Petric),preview.html、App.tsx、prompt.md、design-map.json、README 同步改,封面重新生成
+- Chrome 已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `dcdae74633ae`;上传前查重无同名条目
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 22048 字节、封面 43834 字节,与本地一致;线上共 96 个条目。分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 删除 Furrow Commons FAQ（kyivcc.de 功能区）
+
+- 用户看过预览后说可以删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/kyivcc.de-faq-20261108/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期。同一个站的整站模板 `kyivcc.de-20261107` 没有动
+- 这块只做到「达标」，没有上传过，线上没有要清理的条目。它是仓库里第一个 FAQ 模板，删掉后 FAQ 这类的本地候选又少了一个
+
+## 2026-11-13 · 删除 Umbra House CTA(layer.com 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/layer.com-cta-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这套只做到「达标」,没有上传过;用公开接口按品牌名和域名查过,线上 95 个条目里没有它,没有要清理的条目。删除尚未提交
+
+## 2026-11-13 · 删除 Peony & Plume 联系横幅(houseofhoney.com CTA 功能区)
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/houseofhoney.com-cta-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期。同一个站的另外三套(整站 `houseofhoney.com-20261104`、功能介绍、作品网格)没有动
+- 这块只做到「达标」,没有上传过(线上 `GET /api/items` 里查不到这个标题),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · Bramblecup CTA(dirtyvine.com 功能区)插画换成三张实拍照片
+
+- 用户要求把预览里的图片换掉。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/dirtyvine.com-cta-20261108/` 标题下那排三枚自绘绿色剪影(一个内联 SVG:植物、酒瓶、飞鸟)换成三张拱形 Unsplash 照片:藤上的葡萄、绿色酒瓶、一杯白葡萄酒;占位仍是 384×179(手机 224 宽),淡入参数不变
+- 同步改了 App.tsx(删掉 `Silhouettes` 和不再使用的 `--color-leaf`)、prompt.md、README(素材来源和换图记录)、design-map.json、台账、封面;标题和标签里的「剪纸插画」改成「拱形照片」(`Sand Panel CTA with Arched Photo Trio` / `米色面板拱形照片 CTA`),meta.json 中英文都改
+- 验证:1440 下面板 812 高、手机 571 高,和换图前一致;三张图加载正常、无脚本报错、无横向溢出;中文切换后 aria-label 变中文;App.tsx `tsc --noEmit --strict` 通过。compare.js 没重跑(原站探针数据已删)
+- 模板还是草稿、没上传;改动尚未提交
+
+## 2026-11-13 · Ardent Archive CTA 横幅（designedbywomen.org 功能区）补上图片
+
+- 用户反馈预览里没有图片。原因同 Ovelle：picsum.photos 打不开，三处图片全是空白。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/designedbywomen.org-cta-20261108/`：换成 2 张 Unsplash 免费照片的直链——右侧人像用「工作室里的卷发创作者」（背后是装框画，贴合「本月创作者」；手机端横向裁切加 `crop=faces` 保住脸），方形作品用「编织壁挂特写」
+- 作品图 alt 改成 "Woven wall hanging by Isolde Varenne" / 「Isolde Varenne 的编织壁挂」，App.tsx、preview.html、prompt.md 三处字典同步；README 素材表和 design-map 换成新地址和出处，封面重新生成
+- 验证：1440 / 390 下 3 张图全部加载，截图看过；i18n-check 全部通过。App.tsx 只改了字符串常量，没有重跑 tsc
+
+## 2026-11-13 · 删除 Slackwater CTA(gonefishing.studio 功能区)
+
+- 用户看过预览后要求直接删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/gonefishing.studio-cta-20261108/` 整个目录(7 个文件);台账该条改为「已删除」并记了日期,保留记录是为了以后找站时不再选它
+- 这块只做到「达标」,没有上传过(线上 `GET /api/items` 里查不到 Slackwater),线上没有要清理的条目。尚未提交
+
+## 2026-11-13 · 上传发布 Burlwood(wearewoodid.com 整站)
+
+- 换完素材后用户验收通过,要求发布。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `195bc9f927cf`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 144056 字节、封面 45634 字节,与本地一致,线上预览里没有 picsum 地址;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 95 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id,替代说明改成新照片)已更新,尚未提交
+
+## 2026-11-13 · Burlwood(wearewoodid.com 整站)素材全部重换
+
+- 用户看 `template-inbox/wearewoodid.com-20261107/preview.html` 后认为素材不过关:19 张 Lorem Picsum 照片在用户网络下全部打不开(首屏、照片卡、照片轮播、品牌故事都是灰块),10 款商品是同一个自绘木块换底色,四步流程也是自绘插画
+- 32 个图片位置全部换成 Unsplash 直链:首屏 1(橙色晨光里的山脊徒步者)、商品 10(每款赛事配对应场景:海滨步道、山脊、河岸、林荫大道马拉松、峡谷、水边、火山坡、老城夜巷……)、步骤 4(茶园弯路、看运动手表、铅笔在木板上画线、三抹颜料)、为什么定制 3、照片轮播 13、品牌故事 1。商品没有用奖杯照片:免费图库里找不到成套、不带文字和品牌的木质奖杯商品照
+- 每张按 600px 宽逐张看过;弃用了带赞助商横幅 / 号码布 / 奖牌文字的终点线照片、衣服上有可读品牌字的两张、人物被裁到边缘的两张、罐身有残字的油漆罐
+- 代码:商品图框加 `overflow-hidden`、照片铺满;步骤图加圆角;删掉 `svgUri()`、`trophy()`、`BASES`、`STEP_SVGS`,新增 `U(id, w, h)`;28 条 alt 和中文翻译在 App.tsx、preview.html、prompt.md 三处同步;README 素材表、design-map、meta.json 简介(「手绘木质奖杯」→「赛事照片」)更新,封面重新生成
+- 验证:1440 / 390 下 32 张图全部加载,外部请求只有 Google Fonts 和 images.unsplash.com,无控制台错误、无横向溢出;中文下 alt 无残留英文;App.tsx `tsc --strict --noUnusedLocals` 0 错误。compare.js 没重跑(原站采集数据已清理,这次没动颜色、字号、间距和区块结构)
+- 改动在工作树 `claude/upbeat-rubin-95dh1x` 里,还没提交
+
+## 2026-11-13 · Now & Often(sometimesalways.com.au)酒瓶全部换成实拍照片
+
+- 用户要求把预览里的酒瓶全部换成真实的酒瓶,并且要好看。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/sometimesalways.com.au-20261107/` 的 49 个自绘 SVG 酒瓶 / 易拉罐全部换成 Unsplash 实拍:36 款商品每款一张不重复的 3:4 圆角黑框照片卡,4 张分类卡整幅铺照片(去掉木板照片和黄色桌面色块),4 张沙发大卡改成沙发上的拱形黑框相框(8px 硬投影),购物车 5 个推荐改成缩略图;订阅区的 Picsum 咖啡杯也换成酒瓶静物,页面不再请求 picsum
+- 选图:约 670 张候选里初选 93 张放大看,最后用 49 张,偏亮色、暖色、彩色背景;实拍酒瓶带真实酒庄的酒标,避开了大牌,README 里写了提醒
+- 同步改了 App.tsx(删掉 `Bottle` / `Label` / `SHAPES`,数据改存照片 id)、prompt.md(第 3、4、9、10、13、14、17、20 节)、README、meta.json(标签「手绘酒瓶」→「实拍酒瓶」,简介)、design-map.json、台账替代说明,封面重新生成
+- 顺带修:preview.html 的 `.fade.in` 带 `transform: none`,把大卡酒瓶的水平居中冲掉了,现在只改透明度
+- 验证:1440 宽 50 张图全部加载、无酒瓶 SVG 残留、无脚本报错、无横向溢出;390 宽 2 列正常;购物车抽屉、中文切换正常;App.tsx `tsc --noEmit --strict` 通过。compare.js 没重跑(原站探针数据已删),结构没变
+- 用户看过预览后要求发布:Chrome 已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `e5b1a62e4852`;上传前查重无同名条目
+- 上传后验证(不登录):中英详情页、预览、封面都是 200,预览 161508 字节、封面 61140 字节,与本地一致;线上共 94 个条目。分支上 meta(status published)、README(上传记录)、台账(已上传 + id)已更新,尚未提交
+
+## 2026-11-13 · 上传发布 Ostra & Lind CTA(bielkeyang.com 功能区)
+
+- 补照片、换字体后用户验收通过,要求发布。上传前把 `meta.json` 的简介和标签补上衬线标题的说法(中英文都改)。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `4a146dc08c2b`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、预览、封面都是 200,预览 24105 字节、封面 54158 字节,与本地一致;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 93 个条目
+- 分支 `claude/upbeat-rubin-95dh1x` 上 meta(status published)、README(上传记录)、台账(已上传 + id,替代说明改成新字体和新照片)已更新,尚未提交
+
+## 2026-11-13 · Ostra & Lind CTA 英文字体换成 Instrument Serif
+
+- 用户觉得原来的英文字体(Figtree,无衬线)不好看,要求换成有艺术感的字体。分支 `claude/upbeat-rubin-95dh1x` 上把邀请语、人名、地址换成衬线展示字 Instrument Serif,邀请语第二行用斜体;小号大写字仍是 IBM Plex Mono。这一项从此有意偏离原站(原站是无衬线)
+- 这款字的 x 高度小,标题放大:1440 下 32px → 40px,手机 24px → 28px,行高 1.3 → 1.15。中文标题、人名、地址配 Noto Serif SC,第二行不倾斜,小字仍是 Noto Sans SC
+- 改了 `preview.html`、`App.tsx`、`prompt.md`、`design-map.json`、README,重新生成 `cover.webp`
+- 验证:中英 × 1440 / 390 四种情况截图看过,两款衬线字都已加载、没有横向溢出;1440 标题实测 40px。没有重跑 compare.js,README 里的 100 分是换字体之前的;仍是草稿,未上传
+
+## 2026-11-13 · Ostra & Lind CTA(bielkeyang.com 功能区)补上三张肖像
+
+- 现象:用户打开 `template-inbox/bielkeyang.com-cta-20261108/preview.html`,三张团队肖像是空的。原因:图片用的是 picsum.photos,在用户网络下超时(curl 20 秒 0 字节),images.unsplash.com 正常
+- 分支 `claude/upbeat-rubin-95dh1x` 上把三张换成 Unsplash 直链(600×750,`crop=faces`):男性正面灰蓝布景、女性正面浅粉布景、女性正面蓝紫布景,比原来的背影 / 户外照更接近原站的正面彩色布景照。改了 `preview.html`、`App.tsx`、`prompt.md`、`design-map.json`、README 的素材来源,并重新生成 `cover.webp`
+- 验证:三个地址都返回 200、尺寸 600×750;重新截的封面里三张肖像都显示;目录里已没有 picsum 地址(README 只在说明换图原因处提到)。未重跑 compare.js(只换了图片地址,版式没动);仍是草稿,未上传
+
+## 2026-11-13 · 删除 Sill & Sprout（howmanyplants.com 整站）
+
+- 用户看过预览后要求删除。分支 `claude/upbeat-rubin-95dh1x` 上删掉 `template-inbox/howmanyplants.com-20261107/` 整个目录（7 个文件）；台账该条改为「已删除」并记了日期，保留记录是为了以后找站时不再选它
+- 这套只做到「达标」，没有上传过，线上没有要清理的条目
+
+## 2026-11-13 · 上传发布 Ovelle（milamend.com 整站）
+
+- 用户验收通过（compare.js 100 分，达标）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `33b44616b798`
+- 验证（不登录）：中英详情页、封面、预览都是 200，预览和封面字节数与本地一致；线上共 92 个条目。分支上 meta / README / 台账已更新
+
+## 2026-11-13 · Ovelle（milamend.com 整站）去掉包装袋，换成早餐和花草茶
+
+- 用户不要空白包装袋，要健康早餐 / 健康茶的照片。三处包装袋照片换成 Unsplash：首屏「铺满莓果的粉色奶昔碗」（贴合洛神花莓果冲饮），产品卡「点缀鲜花的草莓奶昔碗」，成分区装饰「玻璃壶里正在泡的花草茶」；首屏照片仍随滚动漂移
+- 组件 `Pouch` 改名 `RitualPhoto`，每张图有自己的 alt 和中文；标签「实拍包装袋」→「早餐与花草茶照片」，简介同步；prompt.md、README、design-map 同步，封面重新生成
+- 验证：1440 / 390 下 22 张图全部加载；tsc --strict 通过；i18n-check 全部通过。另：用户截图里图片显示为描述文字，核对后图片地址正常、在用户 Chrome 里也能加载，应是当时网络没连上 Unsplash
+
+## 2026-11-13 · Ovelle（milamend.com 整站）补齐全部照片
+
+- 用户要求其他位置也补上素材，而且要多样化。原来 19 处 Lorem Picsum 图（picsum.photos 打不开，全部空白）换成 17 张 Unsplash 直链：首屏人像气泡、走马灯（覆盆子、木槿花）、三张翻转照片卡（玻璃壶倒花草茶、窗边端杯的女人、冰镇洛神花饮）、会员轮播（端红色饮品、捧杯、海边粉色冰饮、夕阳戴墨镜、看海）、信任卡（阅读、洛神花茶）、CTA 田野背景、页脚三张小图
+- 跟着画面改了 10 条 alt 和对应中文翻译（App.tsx、preview.html、prompt.md 三处字典同步）；README 素材表和 design-map 换成新地址和出处，封面重新生成
+- 验证：1440 / 390 下 22 张图全部加载；tsc --strict 通过；i18n-check 全部通过
+
+## 2026-11-13 · Ovelle（milamend.com 整站）包装袋换成实拍照片
+
+- 用户觉得模板里的包装袋太假。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/milamend.com-20261107/`：三处自绘 SVG 包装袋换成 Unsplash 实拍的空白袋——首屏和产品卡用「粉白花丛上的白色铝箔袋」（呼应洛神花口味，`crop=focalpoint` 让袋子居中），成分区装饰用「手拿青绿色自封袋」；`.pouch-photo` 保持 300:520 比例、28px 圆角，首屏仍随滚动漂移
+- `Pouch` 组件改成 `<img>`；去掉袋面文字用的两条翻译；prompt.md、README、design-map、meta（标签「自绘包装袋」→「实拍包装袋」）同步，封面重新生成
+- 验证：tsc --strict 通过；i18n-check 全部通过；1440 / 390 截图看过。**本模板另外 19 张图还是 Lorem Picsum，picsum.photos 目前打不开，这些位置（含封面右下的人像气泡）是空白**，还没处理
+
+## 2026-11-13 · 上传发布 Lumenroot(clicktherapeutics.com 整站)
+
+- 换完素材后用户验收通过，同意按例外发布（严格分 97.6，差在两条语义标记 WARN）。同前几套的流程：Chrome 已登录后台，`POST /api/uploads` → PUT R2 → `POST /api/items`（status published，会发 Discord 通知），id `da1270952479`
+- 验证（不登录）：中英详情页、封面、预览都是 200，预览和封面字节数与本地一致；线上共 91 个条目。分支上 meta / README / 台账（已上传 + exception 说明）已更新
+
+## 2026-11-13 · Lumenroot(clicktherapeutics.com 整站)换掉全部素材
+
+- 用户要求把素材全部换掉，包括 Hero。分支 `claude/upbeat-rubin-95dh1x` 上 `template-inbox/clicktherapeutics.com-20261107/`：首屏莫尔 SVG、Companion 色块的莫尔、平台色块的斜线条纹、4 张新闻卡的 CSS 线条封面、手机界面的 2 张小图、3 张 Picsum 作者头像，全部换成 12 张 Unsplash 免费照片（直链 images.unsplash.com，README 和 design-map 记了出处）
+- Companion 照片 30s 缓慢放大，左下暂停键改为控制它；首屏 h1 的横线缩到 233px，停在照片左边缘，不再戳到人物身上；顺手修了 Calder & Wynn 字标一直裂图的问题（data URI 里 `&amp;` 没转义）
+- 标题改成 Lumenroot · Sunlit Editorial Digital Therapeutics Site / 阳光摄影风数字疗法官网，标签「线条莫尔图形」→「真实摄影」；prompt.md、App.tsx、README、design-map、meta 同步，封面重新生成
+- 验证：1440 / 390 下 16 张外链图全部加载；i18n-check 全部通过；tsc --strict 通过。compare.js 没重跑（原站采集数据已不在），仍是换素材前的 97.6，状态仍为「未达标」
+
+## 2026-11-13 · 流水线加「品味关」:英文字体 + 照片素材
+
+- 用户看了这批改造的模板,觉得英文字体和照片素材太丑,要求写进流水线 skill。新增 `.claude/skills/site-to-template/references/taste.md`:
+  - 英文字体:Work Sans、Open Sans、Roboto、Lato、Montserrat、Poppins 等默认模板感的字不当主字体;按气质换 Geist / Manrope / Instrument Serif / Bricolage Grotesque / Geist Mono 等,拿不准时并排截图比
+  - 照片:图片位置默认放真实照片,头像 / 团队也放真人(风格不一时用双色调统一),不用自画几何色块、字母图标、空色块顶替;用 Unsplash 直链(`/photos/<id>/download` 跳转,403 是付费图),新模板不再用 picsum.photos
+  - 交接前的品味检查 4 条,没过不算达标
+- 接线:`SKILL.md` 第 2 步(字体、素材)和第 5 步(验收)引用 taste.md;`abstract-rules.md` 字体映射表里 Neue Montreal / Söhne / GT America 等改成 Geist,不再给 Work Sans;`assets.md` 头像改为放真人照片、渐变占位标「不推荐」、补无 key 取 Unsplash 直链的方法;`verify.md` 第 7 节加第 8 条品味检查;site-scout `references/brief.md` 的素材说明改成 Unsplash 优先 + 读 taste.md
+- 只改了仓库里的 skill;`~/.claude/skills/site-to-template` 是上游 kk-fenglai/site-to-template 的旧版本(和仓库版已分叉),没动
+
+## 2026-11-13 · 删除 5 个整站草稿
+
+- 用户看过预览后要求把这批 10 个整站里没发布的全部删掉:分支 `claude/upbeat-rubin-95dh1x` 上移除 Brightwire(campaignmonitor.com)、Spindle(cassettemusic.com 整站)、Clearfold(deepjudge.ai)、Passalong(dropdeadgenerous.org)、QUAD(hex.inc)五个文件夹(都没上传过,线上没有),`_scout/ledger.json` 五条 status 改为「已删除」并记 `deleted`。cassettemusic.com 的 Hero 功能区模板(Midrange)是另一套,保留
+- 这批 10 个整站的结果:发布 Plumbline、Halyard、Tondo、Farlight;删除 Cairnfield 和上面 5 个
+
+## 2026-11-13 · 上传发布 Farlight(findyourbeacon.app 整站)
+
+- 首屏加元素后用户验收通过。同前几套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `a71c6e6b437c`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致,线上预览里有新首屏;线上共 90 个条目。分支上 meta / README / 台账已更新
+
+## 2026-11-13 · Farlight(findyourbeacon.app 整站)首屏加元素
+
+- 用户觉得首屏太空,要元素多一些。原来只有左侧一列文字,现在 ≥1100px 改成两栏:左侧文字下加三栏数据行(2 min / 2 paths / 0 figures),右侧是仿制产品界面——慢转的虚线星环 + 同心圆 + 四角星,上面叠三张玻璃卡:自由日期主卡(进度正常标签、SEP 2042、1.8s 画出的增长曲线到「目标 192 万美元」虚线、末端脉冲点、16% 进度条)、右上浮动的两条路线对比卡、左下浮动的提取率柱状卡。数字沿用页面里已有的虚构数据
+- 新样式都写成 `.hv-*` 自定义 CSS(预览的 Tailwind 是预编译的,不用重编);手机端主卡下移、提取率卡挂到下方,不互相遮挡。preview.html、App.tsx、prompt.md(第 2 节 CSS + 首屏说明 + 完整标记)、README、design-map.json、meta.json 简介同步,封面重做
+- 验证:`tsc --strict --noUnusedLocals` 通过;1440 / 1280 / 390 英文和 1440 中文下无横向溢出、无 JS 报错,标题和右侧视觉不重叠。还没上传(分支提交 `c39e337`)
+
+## 2026-11-13 · 上传发布 Tondo(drasa.uk 整站)
+
+- 换图后用户验收通过。上传前把 meta.json 的简介和标签改成实拍 / 双色调头像的说法(原来写的是几何图标、色块卡片)。同前两套的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `0f4e4e2dfbf8`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致;线上共 89 个条目。分支上 meta / README / 台账已更新(提交 `d1879c6`)
+
+## 2026-11-13 · Tondo 成员字母图标换成真人头像
+
+- 用户要求成员区的素材也全换。15 个自绘几何字母图标换成 15 张 Unsplash 圆形头像(8 女 7 男,大致对应名字),默认黑白照正片叠底到成员色(双色调),悬停淡入彩色原图,卡片底色照旧换成成员色;没用到的 `memberIcon` / `svgUri` 一并删掉
+- preview.html、App.tsx、prompt.md(成员表改成照片地址)、README(新增「成员头像」表)、design-map.json 同步。验证:`tsc --strict --noUnusedLocals` 通过;1440 / 390 下 15 张头像都加载、无横向溢出、无 JS 报错,悬停变彩色正常。封面只截首屏,不用重做。还没上传(分支提交 `f9dec3a`)
+
+## 2026-11-13 · Tondo(drasa.uk 整站)换首屏和下方图片
+
+- 用户要求换掉首屏素材和下面的图片。首屏字标下原来是空的品红区,现在加一张满宽圆角工作室实拍(`.hero-photo`,在标语后 0.24s 淡入上移);创始人人像从 Picsum 1027 换成明亮工作室人像;5 张作品图从几何色块 SVG 换成实拍(画廊、渡轮、电台话筒、书堆、美术课),悬停改为照片放大 1.04 + 卡片色正片叠底 55%。15 个成员字母图标不动
+- 全部直接用 `images.unsplash.com` 地址(Unsplash License,作者和页面写在 README),没有再用 picsum.photos:当时 picsum.photos 和 fastly.picsum.photos 都打不开(522 / 503 / 超时),库里大多数模板都用它,线上模板的图可能也暂时显示不出来
+- preview.html、App.tsx、prompt.md、README、design-map.json 同步更新,封面重新生成。验证:App.tsx `tsc --strict` 通过;1440 / 390 下 7 张图都加载成功、无横向溢出、无 JS 报错。还没上传(分支提交 `0d9e517`)
+
+## 2026-11-13 · 上传发布 Halyard(cantor8.io 整站)
+
+- 英文字体换成 Geist 后用户验收通过。同 Plumbline 的流程:Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `e99fb857f715`;上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致,线上预览加载 Geist;线上共 88 个条目。分支上 meta / README / 台账已更新(提交 `82eee9e`)
+
+## 2026-11-13 · Halyard(cantor8.io 整站)英文字体换成 Geist
+
+- 用户觉得英文字体不够高级。原站是商业字体 PP Neue Montreal,之前用 Work Sans 代替;现在 preview.html、App.tsx、prompt.md 的无衬线字体全部改成 Geist 400 / 500(Google Fonts),等宽 Fragment Mono 是原站字体,不改;README、design-map.json 的替代说明同步更新,封面重新生成
+- 验证:1440 / 390 下 Geist 已加载、无横向溢出、无 JS 报错。还没上传(分支提交 `491e76a`)
+
+## 2026-11-13 · 删除 Cairnfield(angellist.com 整站)
+
+- 用户看过预览后要求删除:分支 `claude/upbeat-rubin-95dh1x` 上移除 `template-inbox/angellist.com-20261107/`(从没上传过,线上没有这个条目);`_scout/ledger.json` 该条 status 改为「已删除」并记 `deleted`(提交 `97af484`)
+
+## 2026-11-13 · 上传发布 Plumbline(greenlock.io 整站)
+
+- 分支 `claude/upbeat-rubin-95dh1x` 有 64 个未上传模板(21 整站 + 43 功能区,其中 5 个未达标)。先在本地浏览器打开 10 个整站预览给用户验收,用户只批准了 Plumbline · Lilac Fan Serif Wealth Oversight Site / Plumbline · 淡紫扇叶衬线风财富监督官网(金融科技)
+- 走 Chrome 里已登录的线上后台:页面加临时文件框塞入 preview.html / cover.webp / prompt.md / App.tsx / meta.json,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `b828d4b69de8`;提示词和源码 CRLF→LF 并去首尾空白。上传前按品牌名查重,没有重复
+- 验证(不登录):中英详情页、封面、预览都是 200,预览和封面字节数与本地一致;线上共 87 个条目
+- 分支上的 meta.json 改为 published、README 加上传记录、`_scout/ledger.json` 该条改为「已上传」并记 id(提交 `90e7fd5`,还没合并进 main)
 ## 2026-11-13 · 加 Docker 支持(分支 `docker`)
 
 - 新增 `Dockerfile`(三段构建,Next.js standalone 输出,`node:24-alpine`,以 `node` 用户运行)、`.dockerignore`、`compose.yaml`(读 `.env.local`,端口只绑 `127.0.0.1:3000`,带健康检查)和 `docs/deploy-docker.md`

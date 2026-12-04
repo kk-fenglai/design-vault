@@ -13,3 +13,5 @@ docs
 Dockerfile
 compose.yaml
 *.tsbuildinfo
+# iPhone 应用(Expo):不进网站镜像;mobile/node_modules 有 600MB,根目录的 node_modules 规则匹配不到它
+mobile

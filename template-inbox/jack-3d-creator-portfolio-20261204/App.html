@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack — 3D Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;500;900&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:#0C0C0C}
+body{font-family:'Kanit','Noto Sans SC',sans-serif;color:#D7E2EA;-webkit-font-smoothing:antialiased}
+main{background:#0C0C0C;overflow-x:clip}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:root{--ease:cubic-bezier(.25,.1,.25,1)}
+
+.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.big{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.025em;text-align:center;font-size:clamp(3rem,12vw,160px)}
+
+/* FadeIn */
+.fade{opacity:0;transform:translate3d(var(--x,0px),var(--y,30px),0);transition:opacity var(--d,.7s) var(--ease) var(--delay,0s),transform var(--d,.7s) var(--ease) var(--delay,0s)}
+.fade.in{opacity:1;transform:none}
+
+/* Buttons */
+.contact{display:inline-block;border-radius:9999px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;
+  background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);
+  box-shadow:0 4px 4px rgba(181,1,167,.25),4px 4px 12px #7721B1 inset;outline:2px solid #fff;outline-offset:-3px;
+  padding:.75rem 2rem;font-size:.75rem;line-height:1rem;transition:filter .2s}
+.contact:hover{filter:brightness(1.12)}
+.live{display:inline-block;border-radius:9999px;border:2px solid #D7E2EA;color:#D7E2EA;font-weight:500;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;
+  padding:.75rem 2rem;font-size:.875rem;line-height:1.25rem;transition:background-color .2s}
+.live:hover{background:rgba(215,226,234,.1)}
+
+/* Hero */
+.hero{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 1.5rem 0}
+.nav a{color:#D7E2EA;font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:.875rem;line-height:1.25rem;transition:opacity .2s}
+.nav a:hover{opacity:.7}
+.lang{display:flex;gap:2px;padding:3px;border-radius:9999px;box-shadow:inset 0 0 0 1px rgba(215,226,234,.28)}
+.lang button{padding:5px 9px;border-radius:9999px;font-size:11px;font-weight:500;line-height:1;letter-spacing:.06em;color:#D7E2EA;opacity:.6;transition:opacity .2s,background-color .2s,color .2s}
+.lang button:hover,.lang button:focus-visible{opacity:1}
+.lang button:focus-visible{outline:2px solid #B600A8;outline-offset:2px}
+.lang button[aria-pressed="true"]{opacity:1;background:#D7E2EA;color:#0C0C0C}
+.hwrap{overflow:hidden;margin-top:1.5rem}
+.hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:1;white-space:nowrap;width:100%;text-align:center;font-size:14vw}
+.hbar{position:relative;z-index:20;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding:0 1.5rem 1.75rem;gap:1rem}
+.hbar p{color:#D7E2EA;font-weight:300;text-transform:uppercase;letter-spacing:.025em;line-height:1.375;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:160px}
+.portrait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;width:280px}
+.magnet{will-change:transform}
+.portrait img{width:100%;height:auto}
+
+/* Marquee */
+.marquee{background:#0C0C0C;padding:6rem 0 2.5rem;display:flex;flex-direction:column;gap:.75rem;overflow:hidden}
+.row{display:flex;gap:.75rem;width:max-content;will-change:transform}
+.row img{width:420px;height:270px;border-radius:1rem;object-fit:cover;flex:none;background:#16181b}
+
+/* About */
+.about{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4rem;padding:5rem 1.25rem}
+.about .copy{display:flex;flex-direction:column;align-items:center;gap:2.5rem}
+.deco{position:absolute;height:auto;pointer-events:none}
+.deco--moon{width:120px;top:4%;left:1%}
+.deco--obj{width:100px;bottom:8%;left:3%}
+.deco--lego{width:120px;top:4%;right:1%}
+.deco--group{width:130px;bottom:8%;right:3%}
+.reveal{color:#D7E2EA;font-weight:500;text-align:center;line-height:1.625;max-width:560px;font-size:clamp(1rem,2vw,1.35rem);position:relative;z-index:1}
+.reveal .w{display:inline-block;white-space:nowrap}
+.reveal .c{position:relative;display:inline-block}
+.reveal .c i{font-style:normal;visibility:hidden}
+.reveal .c b{position:absolute;left:0;top:0;font-weight:inherit;opacity:.2}
+
+/* Services */
+.services{background:#fff;color:#0C0C0C;border-radius:40px 40px 0 0;padding:5rem 1.25rem}
+.services h2{color:#0C0C0C;margin-bottom:4rem}
+.list{max-width:64rem;margin:0 auto}
+.item{display:flex;align-items:center;gap:1.5rem;padding:2rem 0;border-top:1px solid rgba(12,12,12,.15)}
+.item:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+.num{font-weight:900;line-height:1;font-size:clamp(3rem,10vw,140px);flex:none;font-variant-numeric:tabular-nums}
+.item .num{color:#0C0C0C}
+.item h3{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem);line-height:1.2}
+.item p{font-weight:300;line-height:1.625;max-width:42rem;font-size:clamp(.85rem,1.6vw,1.25rem);opacity:.6;margin-top:.5rem}
+
+/* Projects */
+.projects{position:relative;z-index:10;background:#0C0C0C;border-radius:40px 40px 0 0;margin-top:-2.5rem;padding:5rem 1.25rem 6rem}
+.projects h2{margin-bottom:3rem}
+.stack{max-width:80rem;margin:0 auto}
+.slot{height:85vh;display:flex;justify-content:center}
+.sticky{position:sticky;top:6rem;width:100%;height:max-content}
+.card{position:relative;transform-origin:top center;border:2px solid #D7E2EA;background:#0C0C0C;border-radius:40px;padding:1rem;will-change:transform}
+.ctop{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;padding:0 .5rem 1rem}
+.ctitle{display:flex;align-items:flex-end;gap:1rem;min-width:0}
+.card .num{color:#D7E2EA}
+.cat{display:block;font-weight:300;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(.7rem,1vw,.95rem);opacity:.6;margin-bottom:.35rem}
+.card h3{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem);line-height:1.1}
+.grid{display:flex;gap:.75rem}
+.col1{width:40%;display:flex;flex-direction:column;gap:.75rem}
+.col2{width:60%}
+.grid img{width:100%;object-fit:cover;border-radius:40px;background:#16181b}
+.col1 img:first-child{height:clamp(130px,16vw,230px)}
+.col1 img:last-child{height:clamp(160px,22vw,340px)}
+.col2 img{height:100%}
+
+/* Chinese */
+html[lang="zh-CN"] .nav a,html[lang="zh-CN"] .hbar p,html[lang="zh-CN"] .contact,html[lang="zh-CN"] .live,html[lang="zh-CN"] .cat{letter-spacing:.04em}
+html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .big{letter-spacing:0}
+html[lang="zh-CN"] .hero h1{font-size:12.5vw!important}
+html[lang="zh-CN"] .hwrap{margin-top:1rem}
+html[lang="zh-CN"] .hbar p{line-height:1.6}
+html[lang="zh-CN"] .reveal{line-height:1.9}
+html[lang="zh-CN"] .item p{line-height:1.8}
+
+@media (min-width:640px){
+  .hero h1{font-size:15vw}
+  .hwrap{margin-top:1rem}
+  .hbar{padding-bottom:2rem}
+  .hbar p{max-width:220px}
+  .portrait{width:360px;top:auto;bottom:0;transform:translateX(-50%)}
+  .contact{padding:.875rem 2.5rem;font-size:.875rem;line-height:1.25rem}
+  .live{padding:.875rem 2.5rem;font-size:1rem;line-height:1.5rem}
+  .marquee{padding-top:8rem}
+  .about{padding:5rem 2rem;gap:5rem}
+  .about .copy{gap:3.5rem}
+  .deco--moon{width:160px;left:2%}
+  .deco--obj{width:140px;left:6%}
+  .deco--lego{width:160px;right:2%}
+  .deco--group{width:170px;right:6%}
+  .services{border-radius:50px 50px 0 0;padding:6rem 2rem}
+  .services h2{margin-bottom:5rem}
+  .item{padding:2.5rem 0;gap:2.5rem}
+  .projects{border-radius:50px 50px 0 0;margin-top:-3rem;padding-left:2rem;padding-right:2rem}
+  .card{border-radius:50px;padding:1.5rem}
+  .grid{gap:1rem}.col1{gap:1rem}
+  .grid img{border-radius:50px}
+}
+@media (min-width:768px){
+  .nav{padding:2rem 2.5rem 0}
+  .nav a{font-size:1.125rem;line-height:1.75rem}
+  .hero h1{font-size:16vw}
+  .hwrap{margin-top:-1.25rem}
+  .hbar{padding:0 2.5rem 2.5rem}
+  .hbar p{max-width:260px}
+  .portrait{width:440px}
+  .contact{padding:1rem 3rem;font-size:1rem;line-height:1.5rem}
+  .marquee{padding-top:10rem}
+  .about{padding:5rem 2.5rem;gap:6rem}
+  .about .copy{gap:4rem}
+  .deco--moon{width:210px;left:4%}
+  .deco--obj{width:180px;left:10%}
+  .deco--lego{width:210px;right:4%}
+  .deco--group{width:220px;right:10%}
+  .services{border-radius:60px 60px 0 0;padding:8rem 2.5rem}
+  .services h2{margin-bottom:7rem}
+  .item{padding:3rem 0;gap:3.5rem}
+  .projects{border-radius:60px 60px 0 0;margin-top:-3.5rem;padding:8rem 2.5rem}
+  .projects h2{margin-bottom:4rem}
+  .sticky{top:8rem}
+  .card{border-radius:60px;padding:2rem}
+  .grid img{border-radius:60px}
+  .ctop{padding:0 1rem 1.5rem}
+  .ctitle{gap:1.5rem}
+}
+@media (min-width:1024px){
+  .nav a{font-size:1.4rem;line-height:1.75rem}
+  .hero h1{font-size:17.5vw}
+  .portrait{width:520px}
+}
+@media (max-width:639px){
+  .ctop .live{order:3}
+}
+@media (prefers-reduced-motion:reduce){
+  .fade{opacity:1;transform:none;transition:none}
+  .reveal .c b{opacity:1!important}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="top">
+  <nav class="nav fade" style="--y:-20px;--delay:0s">
+    <a href="#about" data-t>About</a>
+    <a href="#services" data-t>Price</a>
+    <a href="#projects" data-t>Projects</a>
+    <a href="#contact" data-t>Contact</a>
+    <div class="lang" role="group" aria-label="Language" data-ta="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </nav>
+  <div class="hwrap">
+    <h1 class="hero-heading fade" style="--y:40px;--delay:.15s" data-t>Hi, i&apos;m jack</h1>
+  </div>
+  <div class="hbar">
+    <p class="fade" style="--y:20px;--delay:.35s" data-t>a 3d creator driven by crafting striking and unforgettable projects</p>
+    <div class="fade" style="--y:20px;--delay:.5s"><a class="contact" href="#contact" data-t>Contact Me</a></div>
+  </div>
+  <div class="portrait">
+    <div class="fade" style="--y:30px;--delay:.6s">
+      <div class="magnet" data-padding="150" data-strength="3">
+        <img src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png" alt="Jack, 3D portrait" data-ta="Jack, 3D portrait" width="1450" height="1570" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="Recent work" data-ta="Recent work">
+  <div class="row" id="row1"></div>
+  <div class="row" id="row2"></div>
+</section>
+
+<section class="about" id="about">
+  <img class="deco deco--moon fade" style="--x:-80px;--y:0px;--delay:.1s;--d:.9s" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" alt="" width="714" height="714">
+  <img class="deco deco--obj fade" style="--x:-80px;--y:0px;--delay:.25s;--d:.9s" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" alt="" width="420" height="446">
+  <img class="deco deco--lego fade" style="--x:80px;--y:0px;--delay:.15s;--d:.9s" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" alt="" width="708" height="862">
+  <img class="deco deco--group fade" style="--x:80px;--y:0px;--delay:.3s;--d:.9s" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" alt="" width="688" height="676">
+  <div class="copy">
+    <h2 class="big hero-heading fade" style="--y:40px" data-t>About me</h2>
+    <p class="reveal" id="reveal" data-t>With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!</p>
+  </div>
+  <div class="fade" id="contact"><a class="contact" href="#contact" data-t>Contact Me</a></div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="big fade" style="--y:40px" data-t>Services</h2>
+  <div class="list" id="list"></div>
+</section>
+
+<section class="projects" id="projects">
+  <h2 class="big hero-heading fade" style="--y:40px" data-t>Project</h2>
+  <div class="stack" id="stack"></div>
+</section>
+
+</main>
+
+<script>
+const ZH = {
+  "Jack — 3D Creator": "Jack · 3D 创作者",
+  "Language": "语言",
+  "About": "关于",
+  "Price": "价格",
+  "Projects": "项目",
+  "Contact": "联系",
+  "Hi, i'm jack": "嗨，我是 Jack",
+  "a 3d creator driven by crafting striking and unforgettable projects": "一名 3D 创作者，专注打造醒目又让人过目不忘的作品",
+  "Contact Me": "联系我",
+  "Jack, 3D portrait": "Jack 的 3D 形象",
+  "Recent work": "近期作品",
+  "About me": "关于我",
+  "With more than five years of experience in design, i focus on branding, web design, and user experience, i truly enjoy working with businesses that aim to stand out and present their best image. Let's build something incredible together!": "我做设计已经五年多，专注品牌、网页设计和用户体验。我很喜欢和想要脱颖而出、展现最好一面的企业合作。一起做点了不起的东西吧！",
+  "Services": "服务",
+  "3D Modeling": "3D 建模",
+  "Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.": "按客户需求制作精细的物体、角色或场景，适合游戏、产品展示和可视化。",
+  "Rendering": "渲染",
+  "High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.": "高品质的写实渲染，用定制的灯光、纹理和材质展示设计，让概念变得真实可感。",
+  "Motion Design": "动态设计",
+  "Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.": "富有节奏的动画和动态图形，为品牌、产品和数字体验注入活力与故事感。",
+  "Branding": "品牌设计",
+  "Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence.": "打造统一的视觉形象，从标志到完整的品牌体系，传达清晰又令人难忘的气质。",
+  "Web Design": "网页设计",
+  "Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.": "设计简洁、现代、注重转化的网站，在版式、字体和用户体验上精雕细琢。",
+  "Project": "项目",
+  "Client": "客户项目",
+  "Personal": "个人项目",
+  "Live Project": "查看项目"
+};
+
+const GIFS = [
+  "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
+  "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
+  "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
+  "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
+  "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
+  "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
+  "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
+  "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
+  "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
+  "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
+  "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
+  "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
+  "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
+  "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
+  "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
+  "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
+  "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
+  "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
+  "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
+  "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif"
+];
+
+const SERVICES = [
+  ["3D Modeling", "Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations."],
+  ["Rendering", "High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life."],
+  ["Motion Design", "Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences."],
+  ["Branding", "Crafting cohesive visual identities — from logos to full brand systems — that communicate a clear and memorable presence."],
+  ["Web Design", "Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience."]
+];
+
+const IMG = id => `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_${id}.png&w=1280&q=85`;
+const PROJECTS = [
+  { name: "Nextlevel Studio", cat: "Client", imgs: [IMG("055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db"), IMG("055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8"), IMG("055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327")] },
+  { name: "Aura Brand Identity", cat: "Personal", imgs: [IMG("055654_911201c5-36d9-4bc6-bac7-331adfce159f"), IMG("055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1"), IMG("055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea")] },
+  { name: "Solaris Digital", cat: "Client", imgs: [IMG("055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f"), IMG("060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b"), IMG("055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee")] }
+];
+
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad = i => String(i + 1).padStart(2, "0");
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+function buildRow(el, list) {
+  el.innerHTML = [...list, ...list, ...list].map(src => `<img src="${src}" alt="" loading="lazy" decoding="async" width="420" height="270">`).join("");
+}
+buildRow(document.getElementById("row1"), GIFS.slice(0, 11));
+buildRow(document.getElementById("row2"), GIFS.slice(11));
+
+document.getElementById("list").innerHTML = SERVICES.map(([name, text], i) => `
+  <div class="item fade" style="--delay:${(i * 0.1).toFixed(1)}s">
+    <span class="num">${pad(i)}</span>
+    <div><h3 data-t>${esc(name)}</h3><p data-t>${esc(text)}</p></div>
+  </div>`).join("");
+
+document.getElementById("stack").innerHTML = PROJECTS.map((p, i) => `
+  <div class="slot">
+    <div class="sticky">
+      <article class="card" style="top:${i * 28}px">
+        <div class="ctop">
+          <div class="ctitle">
+            <span class="num">${pad(i)}</span>
+            <div><span class="cat" data-t>${p.cat}</span><h3>${esc(p.name)}</h3></div>
+          </div>
+          <a class="live" href="#projects" data-t>Live Project</a>
+        </div>
+        <div class="grid">
+          <div class="col1"><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy" decoding="async"><img src="${p.imgs[1]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+          <div class="col2"><img src="${p.imgs[2]}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+    </div>
+  </div>`).join("");
+
+const reveal = document.getElementById("reveal");
+let chars = [];
+function splitReveal(text) {
+  const parts = text.match(/\s+|[\u3400-\u9fff][\u3000-\u303f\uff00-\uffef]*|[^\s\u3400-\u9fff]+/g);
+  reveal.innerHTML = parts.map(part => /^\s+$/.test(part) ? " " :
+    `<span class="w">${[...part].map(ch => `<span class="c"><i>${esc(ch)}</i><b aria-hidden="true">${esc(ch)}</b></span>`).join("")}</span>`).join("");
+  reveal.setAttribute("aria-label", text);
+  chars = [...reveal.querySelectorAll(".c b")];
+}
+
+(() => {
+  const TITLE = "Jack — 3D Creator";
+  const nodes = [...document.querySelectorAll("[data-t]")].map(el => [el, el.textContent]);
+  const attrs = [...document.querySelectorAll("[data-ta]")];
+  const btns = document.querySelectorAll(".lang button");
+  function setLang(lang) {
+    const zh = lang === "zh";
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = zh ? ZH[TITLE] : TITLE;
+    for (const [el, en] of nodes) {
+      const text = zh ? ZH[en] ?? en : en;
+      if (el === reveal) splitReveal(text); else el.textContent = text;
+    }
+    for (const el of attrs) { const en = el.dataset.ta; el.setAttribute(el.tagName === "IMG" ? "alt" : "aria-label", zh ? ZH[en] ?? en : en); }
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch {}
+    onScroll();
+  }
+  btns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch {}
+  window.__setLang = setLang;
+  window.__initialLang = saved;
+})();
+
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}, { rootMargin: "50px", threshold: 0 });
+document.querySelectorAll(".fade").forEach(el => io.observe(el));
+
+const marquee = document.querySelector(".marquee");
+const row1 = document.getElementById("row1"), row2 = document.getElementById("row2");
+const cards = [...document.querySelectorAll(".card")];
+const stack = document.getElementById("stack");
+const clamp01 = v => Math.min(1, Math.max(0, v));
+
+function onScroll() {
+  const vh = innerHeight;
+  const top = marquee.getBoundingClientRect().top + scrollY;
+  const offset = (scrollY - top + vh) * 0.3;
+  row1.style.transform = `translate3d(calc(-33.3333% + ${offset - 200}px),0,0)`;
+  row2.style.transform = `translate3d(calc(-33.3333% - ${offset - 200}px),0,0)`;
+
+  if (!REDUCED && chars.length) {
+    const r = reveal.getBoundingClientRect();
+    const p = clamp01((vh * 0.8 - r.top) / (r.height + vh * 0.6));
+    const n = chars.length;
+    for (let i = 0; i < n; i++) chars[i].style.opacity = (0.2 + 0.8 * clamp01((p - i / n) * n)).toFixed(3);
+  }
+
+  const s = stack.getBoundingClientRect();
+  const sp = clamp01(-s.top / Math.max(1, s.height - vh));
+  cards.forEach((card, i) => {
+    const target = 1 - (cards.length - 1 - i) * 0.03;
+    const start = i / cards.length;
+    const t = clamp01((sp - start) / (1 - start));
+    card.style.transform = `scale(${(1 + (target - 1) * t).toFixed(4)})`;
+  });
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+
+if (!REDUCED) {
+  document.querySelectorAll(".magnet").forEach(el => {
+    const padding = +el.dataset.padding, strength = +el.dataset.strength;
+    let active = false;
+    addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const inside = Math.abs(e.clientX - cx) < r.width / 2 + padding && Math.abs(e.clientY - cy) < r.height / 2 + padding;
+      if (inside) {
+        active = true;
+        el.style.transition = "transform 0.3s ease-out";
+        el.style.transform = `translate3d(${(e.clientX - cx) / strength}px,${(e.clientY - cy) / strength}px,0)`;
+      } else if (active) {
+        active = false;
+        el.style.transition = "transform 0.6s ease-in-out";
+        el.style.transform = "translate3d(0,0,0)";
+      }
+    }, { passive: true });
+  });
+}
+
+window.__setLang(window.__initialLang);
+</script>
+</body>
+</html>

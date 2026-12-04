@@ -1,0 +1,12 @@
+{
+  "title": "Sablegate · Blueprint-framed Stats Ledger",
+  "titleZh": "Sablegate · 图纸框数据台账",
+  "scope": "section",
+  "category": "数据展示",
+  "tags": ["Stats", "Dark brown-black", "Thin serif numbers", "Hairline frame", "Corner nodes", "Count-up", "Client wordmarks", "Bilingual EN/ZH"],
+  "tagsZh": ["数据展示", "深棕黑底", "细衬线数字", "发丝线框", "方块角点", "计数动画", "客户字标", "中英双语"],
+  "description": "Dark brown-black two-column stats block: a light 78px calligraphic serif headline with an italic second line, a short gray paragraph and a mono uppercase underlined story link on the left; on the right a blueprint-style ledger of three rows split by 1px hairlines with square corner nodes and fading ticks, each row a large thin-serif number that counts up as it scrolls into view, a mono caption and a client wordmark with one line of proof; stacks on mobile, with an EN / 中文 switch.",
+  "descriptionZh": "深棕黑底的两栏数据展示区：左边是 78px 带书法感的细衬线大标题（第二行斜体）、一段灰白正文和等宽大写下划线链接；右边是图纸式的三行数据台账，1px 发丝线分隔，线端有方块角点和渐隐刻度，每行一个细衬线大数字（滚进视口时从 0 计数）、一行等宽小说明，再加客户字标和一句话；手机端上下排列，带中英切换。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

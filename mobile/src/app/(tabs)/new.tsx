@@ -1,0 +1,109 @@
+import { Image } from 'expo-image';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+
+import { Button, LinkButton } from '@/components/form';
+import { useItems } from '@/components/items';
+import { useT } from '@/components/locale';
+import { PageHead } from '@/components/page-head';
+import { pushPref, pushSupported, turnOffPush, turnOnPush } from '@/components/push';
+import { ErrorState, OfflineBanner } from '@/components/states';
+import { Text } from '@/components/text';
+import { toast } from '@/components/toast';
+import { coverUrl } from '@/lib/api';
+import { newestDate } from '@/lib/browse';
+import { categoryLabel, formatDate, itemText } from '@/lib/i18n';
+import { color, radius } from '@/theme';
+
+export default function NewScreen() {
+  const { t, locale } = useT();
+  const { feed, refreshing, refresh, lastSeen, markSeen } = useItems();
+  const items = feed.status === 'ready' ? [...feed.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 30) : [];
+  // Dots compare against the last-seen date from before this visit, so they stay visible while the list is open.
+  const [seenBefore, setSeenBefore] = useState<string | null | undefined>(undefined);
+  const newest = newestDate(items);
+  const askPush = pushPref.useValue() === null && pushSupported;
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!newest) return;
+      setSeenBefore(lastSeen);
+      if (newest !== lastSeen) markSeen(newest);
+      // Re-running when lastSeen changes would overwrite seenBefore with the value just written and hide the dots.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [newest]),
+  );
+
+  if (feed.status === 'error') return <ErrorState onRetry={refresh} busy={refreshing} />;
+
+  const isNew = (createdAt: string, index: number) => (seenBefore === undefined ? false : seenBefore ? createdAt > seenBefore : index < 5);
+
+  return (
+    <View style={styles.screen}>
+      <PageHead title={t('new')} subtitle={t('newSubtitle')} />
+      {feed.status === 'ready' && feed.offline ? <OfflineBanner /> : null}
+      {feed.status === 'loading' ? (
+        <ActivityIndicator color={color.accent} style={{ marginTop: 40 }} />
+      ) : (
+        <FlatList
+          data={items}
+          keyExtractor={(i) => i.id}
+          contentContainerStyle={{ paddingTop: 8, paddingBottom: 140 }}
+          ListHeaderComponent={askPush ? <PushCard /> : undefined}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.accent} />}
+          renderItem={({ item, index }) => {
+            const uri = coverUrl(item);
+            return (
+              <Link href={`/t/${item.id}`} asChild>
+                <Pressable style={styles.row}>
+                  <View style={styles.thumb}>{uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <Text weight="semibold" style={styles.title} numberOfLines={2}>
+                      {itemText(item, locale).title}
+                    </Text>
+                    <Text style={styles.sub}>
+                      {categoryLabel(item.category, locale)} · {formatDate(item.createdAt, locale)}
+                    </Text>
+                  </View>
+                  {isNew(item.createdAt, index) ? <View style={styles.dot} accessibilityLabel={t('newDot')} /> : null}
+                </Pressable>
+              </Link>
+            );
+          }}
+        />
+      )}
+    </View>
+  );
+}
+
+/** Asked here rather than at launch: this tab is the list the notifications feed, so the value is on screen when the prompt appears. */
+function PushCard() {
+  const { t } = useT();
+  const turnOn = async () => toast(t(await turnOnPush()));
+  return (
+    <View style={styles.card} testID="push-card">
+      <Text weight="semibold" style={styles.cardTitle}>
+        {t('pushCardTitle')}
+      </Text>
+      <Text style={styles.cardBody}>{t('pushCardBody')}</Text>
+      <View style={styles.cardActions}>
+        <Button label={t('pushTurnOn')} onPress={turnOn} icon="bell" style={{ flex: 1, height: 44 }} testID="push-on" />
+        <LinkButton label={t('pushNotNow')} onPress={turnOffPush} tint={color.sub} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { marginHorizontal: 20, marginBottom: 8, padding: 16, gap: 6, borderRadius: radius.mini, borderWidth: 1, borderColor: color.line, backgroundColor: '#f6f3ff' },
+  cardTitle: { fontSize: 15.5 },
+  cardBody: { fontSize: 13.5, lineHeight: 19.5, color: color.sub },
+  cardActions: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 8 },
+  screen: { flex: 1, backgroundColor: color.bg },
+  row: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingVertical: 12, paddingHorizontal: 20 },
+  thumb: { width: 96, aspectRatio: 16 / 10, borderRadius: 14, overflow: 'hidden', backgroundColor: color.coverBg },
+  title: { fontSize: 15, lineHeight: 19.5 },
+  sub: { fontSize: 13, color: color.sub, marginTop: 3 },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: color.accent },
+});

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrowfield · Flip-up Key Figure Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,400;0,600;1,800&family=Noto+Sans+SC:wght@400&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html { background-color: #d2d2d2; color: #434343; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; margin: 0; }
+  body { background-color: #d2d2d2; }
+  html[lang="zh-CN"] [class*="tracking-"]:not(.kf-mark) { letter-spacing: 0; }
+  html[lang="zh-CN"] .kf-title { line-height: 1.3; }
+html[lang="zh-CN"] .kf-sub { max-width: none; }
+  .kf-num { font-family: "Instrument Serif", "Noto Serif SC", serif; font-weight: 400; font-size: 46px; line-height: 45px; letter-spacing: -0.02em; display: inline-flex; align-items: flex-start; white-space: nowrap; }
+  @media (min-width: 1024px) { .kf-num { font-size: 52px; } }
+  h2.kf-title { font-size: 40px; line-height: 0.95; letter-spacing: -0.035em; }
+  @media (min-width: 1024px) { h2.kf-title { font-size: 104px; line-height: 92px; } }
+  .kf-it { font-style: italic; }
+  .kf-pill { display: inline-block; width: 1.15em; height: 0.6em; margin: 0 0.14em 0 0.04em; border-radius: 999px; overflow: hidden; vertical-align: 0.02em; background: #bdbdbd; opacity: 0; transition: opacity .6s ease .3s; }
+  .kf-pill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kf-title.in .kf-pill { opacity: 1; }
+  .kf-ring { position: absolute; left: 50%; top: 50%; width: 184px; height: 184px; transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover; }
+  .kf-card .kf-disc { width: 124px; height: 124px; }
+  @media (min-width: 1024px) { .kf-ring { width: 216px; height: 216px; } .kf-card .kf-disc { width: 150px; height: 150px; } }
+  .kf-avatars { position: absolute; left: 24px; top: 17px; display: flex; }
+  .kf-avatars img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #2f3135; object-fit: cover; }
+  .kf-avatars img + img { margin-left: -8px; }
+  @media (min-width: 1024px) { .kf-avatars { left: 36px; top: 29px; } }
+  .kf-mark.kf-serif { font-size: 29px; font-weight: 400; }
+  .kf-plus { font-size: 27px; line-height: 27px; letter-spacing: -0.06em; margin-left: 1px; }
+  .kf-digit { display: inline-block; height: 45px; overflow: hidden; }
+  .kf-col { display: flex; flex-direction: column; transition: transform 1.6s cubic-bezier(.22,1,.36,1); }
+  .kf-col > span { height: 45px; line-height: 45px; }
+  .kf-card { transform-origin: 50% 0%; backface-visibility: hidden; will-change: transform, opacity; transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .6s cubic-bezier(.22,1,.36,1); }
+  .kf-badge { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+  .kf-badge.is-on { opacity: 1; }
+  @keyframes kf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .kf-track { animation: kf-marquee 24s linear infinite; }
+  @media (min-width: 1024px) { .kf-track { animation: none; } }
+  .kf-scroller { scrollbar-width: none; }
+  .kf-scroller::-webkit-scrollbar { display: none; }
+  .lang-btn { background: transparent; color: #272727; cursor: pointer; }
+  .lang-btn:hover { background: rgba(39,39,39,0.8); color: #d8d8d8; }
+  .lang-btn[aria-pressed="true"] { background: #272727; color: #d8d8d8; }
+  .lang-btn[aria-pressed="true"]:hover { background: rgba(39,39,39,0.8); }
+  .kf-ch { display: inline-block; opacity: 0; transition: opacity .5s cubic-bezier(.22,1,.36,1); }
+  .kf-title.in .kf-ch { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .kf-track { animation: none; }
+    .kf-card, .kf-col, .kf-badge, .kf-ch, .kf-pill { transition: none; }
+    .kf-pill { opacity: 1; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-1\/2{left:50%}.right-4{right:1rem}.top-1\/2{top:50%}.top-4{top:1rem}.isolate{isolation:isolate}.-z-10{z-index:-10}.mx-auto{margin-left:auto;margin-right:auto}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:.5rem}.mt-9{margin-top:2.25rem}.mt-\[108px\]{margin-top:108px}.mt-\[22px\]{margin-top:22px}.mt-\[72px\]{margin-top:72px}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.hidden{display:none}.aspect-\[296\/219\]{aspect-ratio:296/219}.h-\[150px\]{height:150px}.h-\[30px\]{height:30px}.h-\[340px\]{height:340px}.h-\[34px\]{height:34px}.h-\[40px\]{height:40px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-\[150px\]{width:150px}.w-\[40px\]{width:40px}.w-\[78vw\]{width:78vw}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.max-w-\[110px\]{max-width:110px}.max-w-\[175px\]{max-width:175px}.max-w-\[200px\]{max-width:200px}.max-w-\[240px\]{max-width:240px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-mandatory{--tw-scroll-snap-strictness:mandatory}.snap-center{scroll-snap-align:center}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-4{gap:1rem}.gap-\[18px\]{gap:18px}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[3\.6px\]{border-radius:3.6px}.rounded-\[6px\]{border-radius:6px}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-l{border-left-width:1px}.border-l-0{border-left-width:0}.border-ink2{--tw-border-opacity:1;border-color:rgb(39 39 39/var(--tw-border-opacity,1))}.border-mist{--tw-border-opacity:1;border-color:rgb(216 216 216/var(--tw-border-opacity,1))}.bg-graphite{--tw-bg-opacity:1;background-color:rgb(47 49 53/var(--tw-bg-opacity,1))}.bg-ink2{--tw-bg-opacity:1;background-color:rgb(39 39 39/var(--tw-bg-opacity,1))}.bg-sand{--tw-bg-opacity:1;background-color:rgb(230 228 226/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-\[linear-gradient\(180deg\2c \#d2d2d2_0\%\2c \#ffffff_100\%\)\]{background-image:linear-gradient(180deg,#d2d2d2,#fff)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-6{padding:1.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-9{padding-left:2.25rem;padding-right:2.25rem}.px-\[14\.4px\]{padding-left:14.4px;padding-right:14.4px}.px-\[8\.66vw\]{padding-left:8.66vw;padding-right:8.66vw}.py-4{padding-top:1rem;padding-bottom:1rem}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-\[80px\]{padding-bottom:80px}.pt-\[90px\]{padding-top:90px}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-display{font-family:Instrument Serif,Noto Serif SC,ui-serif,Georgia,serif}.font-sans{font-family:DM Sans,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14\.4px\]{font-size:14.4px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.text-\[30\.5px\]{font-size:30.5px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.lowercase{text-transform:lowercase}.italic{font-style:italic}.leading-\[0\.88\]{line-height:.88}.leading-\[1\.15\]{line-height:1.15}.leading-\[1\.2\]{line-height:1.2}.leading-none{line-height:1}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.tracking-\[-0\.06em\]{letter-spacing:-.06em}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-ink{--tw-text-opacity:1;color:rgb(67 67 67/var(--tw-text-opacity,1))}.text-ink2{--tw-text-opacity:1;color:rgb(39 39 39/var(--tw-text-opacity,1))}.text-mist{--tw-text-opacity:1;color:rgb(216 216 216/var(--tw-text-opacity,1))}.text-mist\/60{color:hsla(0,0%,85%,.6)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-\[cubic-bezier\(0\.4\2c 0\2c 0\.2\2c 1\)\]{transition-timing-function:cubic-bezier(.4,0,.2,1)}.\[perspective\:1400px\]{perspective:1400px}@media (min-width:1024px){.lg\:right-9{right:2.25rem}.lg\:top-9{top:2.25rem}.lg\:mx-auto{margin-left:auto;margin-right:auto}.lg\:hidden{display:none}.lg\:h-\[180px\]{height:180px}.lg\:h-\[439px\]{height:439px}.lg\:w-\[180px\]{width:180px}.lg\:w-full{width:100%}.lg\:max-w-\[356px\]{max-width:356px}.lg\:justify-center{justify-content:center}.lg\:gap-\[22px\]{gap:22px}.lg\:overflow-visible{overflow:visible}.lg\:rounded-\[7\.2px\]{border-radius:7.2px}.lg\:p-9{padding:2.25rem}.lg\:px-0{padding-left:0;padding-right:0}.lg\:py-\[30px\]{padding-top:30px;padding-bottom:30px}.lg\:pb-\[144px\]{padding-bottom:144px}.lg\:text-\[15\.3px\]{font-size:15.3px}.lg\:text-\[16\.2px\]{font-size:16.2px}.lg\:text-\[85\.5px\]{font-size:85.5px}.lg\:leading-\[81px\]{line-height:81px}}</style>
+</head>
+<body>
+<main class="relative isolate min-h-screen py-[10vh] font-sans text-ink">
+  <div aria-hidden="true" data-s2t-ignore class="absolute inset-0 -z-10" style="background: linear-gradient(180deg, #d2d2d2 0%, #d2d2d2 50%, #ffffff 50%, #ffffff 100%);"></div>
+  <section class="relative bg-[linear-gradient(180deg,#d2d2d2_0%,#ffffff_100%)] pt-[90px] pb-[80px] text-center lg:pb-[144px]">
+    <div>
+    <div class="px-6">
+      <h2 class="kf-title font-display text-[30.5px] font-normal leading-[0.88] tracking-[-0.06em] text-ink lg:text-[85.5px] lg:leading-[81px]"><span class="sr-only" id="kf-title-text">At a glance</span><span aria-hidden="true" id="kf-title-letters"></span></h2>
+      <p class="kf-sub mx-auto mt-[22px] max-w-[175px] text-[15px] leading-[1.2] text-ink lg:text-[16.2px]">A short look at our record and reach.</p>
+    </div>
+
+    <div id="kf-cards" class="kf-scroller mt-[72px] flex snap-x snap-mandatory gap-[18px] overflow-x-auto px-[8.66vw] [perspective:1400px] lg:justify-center lg:gap-[22px] lg:overflow-visible lg:px-0">
+      <div class="kf-card relative flex h-[340px] w-[78vw] shrink-0 snap-center flex-col overflow-hidden rounded-[6px] p-6 text-left lg:h-[439px] lg:w-full lg:max-w-[356px] lg:rounded-[7.2px] lg:p-9 bg-ink2 text-mist">
+        <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1650055679692-204bc4a243d7?w=720&h=880&fit=crop&q=75&auto=format" alt="Person in a hooded coat looking out to sea">
+        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(39,39,39,0.6) 0%, rgba(39,39,39,0) 32%, rgba(39,39,39,0) 50%, rgba(39,39,39,0.9) 100%);"></div>
+        <span class="relative font-sans text-[13px] uppercase leading-none tracking-[-0.02em] lg:text-[15.3px]">Press &amp; honours</span>
+        <div class="relative mt-auto">
+          <div class="relative mb-5 h-[40px] w-[40px] text-white" id="kf-badges"><svg class="kf-badge is-on" width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="4"/></svg><svg class="kf-badge" width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 5 L36 34 H4 Z"/></svg><svg class="kf-badge" width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z"/></svg><svg class="kf-badge" width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="10" height="28"/><rect x="24" y="6" width="10" height="28" rx="5"/></svg><svg class="kf-badge" width="40" height="40" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M4 28 A16 16 0 0 1 36 28 Z"/><rect x="4" y="31" width="32" height="4"/></svg></div>
+          <div class="flex items-end justify-between gap-4">
+            <p class="text-[15px] leading-[1.2] lg:text-[16.2px] max-w-[200px]">Recognised by design juries on four continents.</p>
+            <span class="kf-num" aria-label="60+"><span class="kf-digit" data-d="6"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="kf-digit" data-d="0"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="kf-plus">+</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="kf-card relative flex h-[340px] w-[78vw] shrink-0 snap-center flex-col overflow-hidden rounded-[6px] p-6 text-left lg:h-[439px] lg:w-full lg:max-w-[356px] lg:rounded-[7.2px] lg:p-9 items-center bg-sand text-center text-ink">
+        <span class="relative font-sans text-[13px] uppercase leading-none tracking-[-0.02em] lg:text-[15.3px]">Launches shipped</span>
+        <img class="kf-ring" src="https://images.unsplash.com/photo-1565371557106-c2abcc6fb36a?w=440&h=440&fit=crop&q=75&auto=format" alt="" loading="lazy">
+        <div class="kf-disc absolute left-1/2 top-1/2 flex h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white lg:h-[180px] lg:w-[180px]">
+          <span class="kf-num" aria-label="1.2K+"><span class="kf-digit" data-d="1"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span>.</span><span class="kf-digit" data-d="2"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span>K</span><span class="kf-plus">+</span></span>
+        </div>
+        <p class="text-[15px] leading-[1.2] lg:text-[16.2px] relative mt-auto max-w-[240px]">8 in 10 partners return for their next launch.</p>
+      </div>
+      <div class="kf-card relative flex h-[340px] w-[78vw] shrink-0 snap-center flex-col overflow-hidden rounded-[6px] p-6 text-left lg:h-[439px] lg:w-full lg:max-w-[356px] lg:rounded-[7.2px] lg:p-9 bg-graphite text-mist">
+        <span class="relative font-sans text-[13px] uppercase leading-none tracking-[-0.02em] lg:text-[15.3px] text-right">People in the studio</span>
+        <div class="kf-avatars" aria-hidden="true"><img src="https://images.unsplash.com/photo-1612928414075-bc722ade44f1?w=96&h=96&fit=crop&q=75&auto=format" alt=""><img src="https://images.unsplash.com/photo-1653914900849-beb53df7f5ea?w=96&h=96&fit=crop&q=75&auto=format" alt=""><img src="https://images.unsplash.com/photo-1598897516650-e4dc73d8e417?w=96&h=96&fit=crop&q=75&auto=format" alt=""></div>
+        <div class="flex flex-1 items-center py-4 lg:py-[30px]">
+          <img class="aspect-[296/219] w-full rounded-[3.6px] object-cover" src="https://images.unsplash.com/photo-1637325262485-5cf1abb98c05?w=600&h=450&fit=crop&q=75&auto=format" alt="Portrait in soft window light">
+        </div>
+        <div class="flex items-end justify-between gap-4">
+          <p class="text-[15px] leading-[1.2] lg:text-[16.2px] max-w-[110px] text-mist/60"><span class="block">Many crafts.</span><span class="block">One bar.</span></p>
+          <span class="kf-num" aria-label="24+"><span class="kf-digit" data-d="2"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="kf-digit" data-d="4"><span class="kf-col"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="kf-plus">+</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-[108px]">
+      <p class="font-sans text-[13px] uppercase leading-none tracking-[-0.02em] text-ink2 lg:text-[15.3px]">Teams we partner with</p>
+      <div class="mt-9 overflow-hidden lg:overflow-visible">
+        <div class="kf-track flex w-max items-center lg:mx-auto">
+          <div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink border-l-0"><span class="kf-mark kf-serif font-display italic lowercase tracking-[-0.04em]">quorra</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><span class="kf-mark font-sans text-[17px] font-semibold tracking-[0.2em]">HALDEN</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><svg width="14" height="32" viewBox="0 0 14 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1 V31"/><circle cx="7" cy="9" r="5"/></svg><span class="kf-mark ml-2 text-left text-[12px] leading-[1.15] tracking-[0.18em]"><span class="block">TESSEL</span><span class="block">ATELIER</span></span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><span class="kf-mark text-[20px] font-extrabold italic tracking-[-0.03em]">nimbusrow</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="kf-mark ml-2 font-sans text-[15px] font-semibold tracking-[0.08em]">OAKVALE</span></div>
+          <div class="flex lg:hidden" aria-hidden="true"><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><span class="kf-mark kf-serif font-display italic lowercase tracking-[-0.04em]">quorra</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><span class="kf-mark font-sans text-[17px] font-semibold tracking-[0.2em]">HALDEN</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><svg width="14" height="32" viewBox="0 0 14 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1 V31"/><circle cx="7" cy="9" r="5"/></svg><span class="kf-mark ml-2 text-left text-[12px] leading-[1.15] tracking-[0.18em]"><span class="block">TESSEL</span><span class="block">ATELIER</span></span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><span class="kf-mark text-[20px] font-extrabold italic tracking-[-0.03em]">nimbusrow</span></div><div class="flex h-[34px] shrink-0 items-center border-l border-mist px-9 text-ink"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="kf-mark ml-2 font-sans text-[15px] font-semibold tracking-[0.08em]">OAKVALE</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <div role="group" aria-label="Language" data-s2t-ignore class="absolute right-4 top-4 flex gap-1.5 lg:right-9 lg:top-9">
+      <button type="button" data-lang="en" class="lang-btn h-[30px] rounded-full border border-ink2 px-[14.4px] font-sans text-[14.4px] leading-none transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">EN</button>
+      <button type="button" data-lang="zh" class="lang-btn h-[30px] rounded-full border border-ink2 px-[14.4px] font-sans text-[14.4px] leading-none transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]">中文</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Title letters
+  const title = document.querySelector(".kf-title");
+  const src = document.getElementById("kf-title-text");
+  const holder = document.getElementById("kf-title-letters");
+  let revealed = false;
+  function build() {
+    holder.textContent = "";
+    const chars = Array.from(src.textContent);
+    const cut = chars.lastIndexOf(" ");
+    // the photo pill sits before the last word (mid-title when there is no space, e.g. Chinese)
+    const pillAt = cut >= 0 ? cut : Math.floor(chars.length / 2) - 1;
+    chars.forEach((ch, i) => {
+      const s = document.createElement("span");
+      s.className = cut >= 0 && i > cut ? "kf-ch kf-it" : "kf-ch";
+      s.textContent = ch === " " ? "\u00a0" : ch;
+      s.style.transitionDelay = revealed ? "0s" : (i * 0.04) + "s";
+      holder.appendChild(s);
+      if (i === pillAt) {
+        const p = document.createElement("span");
+        p.className = "kf-pill";
+        p.innerHTML = '<img src="https://images.unsplash.com/photo-1695712551704-685891ef2c5c?w=240&h=128&fit=crop&q=75&auto=format" alt="">';
+        holder.appendChild(p);
+      }
+    });
+  }
+  build();
+  if (reduce) { revealed = true; title.classList.add("in"); }
+  else new IntersectionObserver((es, io) => es.forEach((e) => { if (e.isIntersecting) { title.classList.add("in"); revealed = true; io.disconnect(); } }), { threshold: 0.2 }).observe(title);
+  new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  // Cards flip (scroll-scrubbed) + rolling digits
+  const cards = Array.from(document.querySelectorAll(".kf-card"));
+  const START = [0.87, 0.78, 0.65], END = [0.40, 0.22, 0.02];
+  const rolled = cards.map(() => false);
+  function roll(i) {
+    rolled[i] = true;
+    cards[i].querySelectorAll(".kf-digit").forEach((d, k) => {
+      const col = d.firstElementChild;
+      col.style.transitionDelay = (k * 0.08) + "s";
+      col.style.transform = "translateY(-" + (Number(d.dataset.d) * 45) + "px)";
+    });
+  }
+  function update() {
+    const vh = innerHeight;
+    const top = cards[0].getBoundingClientRect().top;
+    const topAtMax = top + scrollY - (document.documentElement.scrollHeight - vh);
+    cards.forEach((c, i) => {
+      let p = 1;
+      if (!reduce) {
+        const start = START[i] * vh, end = Math.max(END[i] * vh, topAtMax);
+        p = start <= end ? (top <= end ? 1 : 0) : Math.min(1, Math.max(0, (start - top) / (start - end)));
+      }
+      c.style.transform = "rotateX(" + (-92 * (1 - p)) + "deg)";
+      c.style.opacity = String(p);
+      if (p >= 0.6 && !rolled[i]) roll(i);
+    });
+  }
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+
+  // Badge cycle
+  const badges = Array.from(document.querySelectorAll("#kf-badges .kf-badge"));
+  let bi = 0;
+  if (!reduce) setInterval(() => { badges[bi].classList.remove("is-on"); bi = (bi + 1) % badges.length; badges[bi].classList.add("is-on"); }, 2400);
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "At a glance": "一眼看懂",
+  "A short look at our record and reach.": "我们的履历与影响力，一页看完。",
+  "Press & honours": "媒体与奖项",
+  "Recognised by design juries on four continents.": "获四大洲设计评审认可。",
+  "Launches shipped": "已上线项目",
+  "8 in 10 partners return for their next launch.": "八成合作方都会回头再合作。",
+  "People in the studio": "工作室成员",
+  "Many crafts.": "手艺各异，",
+  "One bar.": "标准如一。",
+  "Teams we partner with": "合作伙伴",
+  "Person in a hooded coat looking out to sea": "穿连帽外套望向海面的人",
+  "Portrait in soft window light": "窗光下的人像特写",
+  "Language": "语言",
+  "Morrowfield · Flip-up Key Figure Cards": "Morrowfield · 翻起式数据卡片"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

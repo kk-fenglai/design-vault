@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocari — Reliable AI Assistants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,300..400&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #09131f; --navy-mid: #091523; --ink: #0a0f15; --cyan: #46dcec; --pale: #bff3f8;
+  --mist: #9fb1c4; --cream: #f3ead8; --bw: max(100vw, 1180px);
+  --serif: "Roboto Serif", "Noto Serif SC", Georgia, serif;
+  --sans: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow-x: clip; }
+body { background: var(--navy); color: #fff; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: var(--navy-mid); isolation: isolate; }
+.sky-top, .glow { position: absolute; left: 50%; width: var(--bw); transform: translateX(-50%); pointer-events: none; background-image: url(https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/35281788-af1d-4637-b2bf-24ebe55f11bb.png); background-repeat: no-repeat; background-size: var(--bw) auto; }
+.sky-top { top: 0; height: calc(var(--bw) * 50 / 745); background-position: center top; }
+.glow { bottom: 0; height: calc(var(--bw) * 144 / 745); background-position: center bottom; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40px); mask-image: linear-gradient(to bottom, transparent 0, #000 40px); }
+
+#eq { position: absolute; left: 50%; bottom: 0; width: var(--bw); height: auto; transform: translateX(-50%); display: block; z-index: 1; pointer-events: none; }
+
+.man { position: absolute; bottom: 0; left: calc(50% - 150px); height: min(52vh, 520px); width: auto; z-index: 2; pointer-events: none; user-select: none; }
+
+.copy { position: relative; z-index: 3; text-align: center; padding: clamp(96px, 14vh, 140px) 20px 0; }
+h1 { font-family: var(--serif); font-weight: 330; font-stretch: 78%; font-variation-settings: "wdth" 78, "opsz" 96; font-size: clamp(40px, 5.7vw, 82px); line-height: 1.06; letter-spacing: -.02em; color: #fff; }
+h1 .dk { display: inline; }
+.sub { margin: 22px auto 0; max-width: 560px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.55; color: var(--mist); }
+.ctas { display: flex; gap: 12px; justify-content: center; margin-top: 30px; }
+.btn { height: 46px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; transition: transform .25s var(--ease), background-color .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.btn--cream { background: var(--cream); color: #12161c; box-shadow: 0 8px 24px -10px rgba(243,234,216,.45); }
+.btn--cream:hover { background: #fbf4e6; }
+.btn--glass { background: rgba(255,255,255,.06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.btn--glass:hover { background: rgba(255,255,255,.11); }
+
+.lang { position: absolute; z-index: 6; top: 22px; right: clamp(16px, 3vw, 40px); display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lang button { padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; line-height: 1; opacity: .6; transition: opacity .25s, background-color .25s, color .25s; }
+.lang button:hover, .lang button:focus-visible { opacity: 1; }
+.lang button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.lang button[aria-pressed="true"] { opacity: 1; background: #fff; color: var(--navy); }
+
+.logo { width: 22px; height: 22px; border-radius: 6px; background: var(--cyan); display: grid; place-items: center; flex: none; }
+.logo svg { width: 14px; height: 14px; }
+
+.card { position: absolute; z-index: 4; color: #0b1a26; }
+.agent { left: calc(50% - 250px); bottom: 96px; width: 224px; padding: 14px; border-radius: 16px; background: rgba(214,246,250,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), 0 20px 40px -18px rgba(9,19,31,.45); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.agent__head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.field { margin-top: 12px; height: 34px; padding: 0 10px; border-radius: 10px; background: rgba(255,255,255,.72); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #4b5b68; }
+.field svg { width: 14px; height: 14px; }
+.deploy { margin-top: 8px; width: 100%; height: 34px; border-radius: 10px; background: #0d3b45; color: var(--cyan); font-size: 12.5px; font-weight: 600; }
+.deploy:focus-visible { outline: 2px solid #0d3b45; outline-offset: 2px; }
+
+.chat { left: calc(50% + 190px); bottom: 110px; width: 300px; padding: 12px; border-radius: 18px; background: #eef1f4 radial-gradient(#cfd6dd 1px, transparent 1.3px) 0 0 / 10px 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 24px 48px -20px rgba(9,19,31,.5); }
+.tools { display: flex; gap: 6px; }
+.tools span { width: 26px; height: 26px; border-radius: 8px; background: #fff; display: grid; place-items: center; color: #4b5b68; box-shadow: 0 1px 2px rgba(9,19,31,.08); }
+.tools svg { width: 14px; height: 14px; }
+.bubble { margin-top: 10px; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: #0c1724; color: #fff; font-size: 12.5px; line-height: 1.45; }
+.input { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+.input__box { flex: 1; min-width: 0; height: 38px; padding: 0 6px 0 12px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #7b8894; box-shadow: 0 1px 2px rgba(9,19,31,.08); }
+.input__box span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.send { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #0c1724; flex: none; }
+.send svg, .mic svg { width: 15px; height: 15px; }
+.mic { width: 38px; height: 38px; border-radius: 50%; background: #0c1724; color: var(--cyan); display: grid; place-items: center; flex: none; --v: 0; box-shadow: 0 0 0 calc(2px + var(--v) * 6px) rgba(70,220,236,calc(.12 + var(--v) * .3)), 0 0 calc(6px + var(--v) * 26px) rgba(70,220,236,calc(var(--v) * .6)); }
+.send:focus-visible, .mic:focus-visible { outline: 2px solid #0c1724; outline-offset: 2px; }
+
+@keyframes settle { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fromL { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes fromR { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.lang { animation: fadein .6s .1s both; }
+h1 { animation: settle .9s .1s var(--ease) both; }
+.sub { animation: settle .9s .25s var(--ease) both; }
+.ctas { animation: settle .9s .4s var(--ease) both; }
+#eq { animation: fadein 1.2s .3s ease both; }
+.man { animation: rise 1.2s .2s var(--ease) both; }
+.agent { animation: fromL .8s .8s var(--ease) both; }
+.chat { animation: fromR .8s .9s var(--ease) both; }
+
+html[lang="zh-CN"] h1 { font-weight: 300; letter-spacing: .02em; line-height: 1.25; font-size: clamp(36px, 5vw, 72px); }
+html[lang="zh-CN"] .sub { line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .copy { padding-top: 88px; }
+  h1 .l { display: block; }
+  h1 .dk { display: none; }
+  .ctas .btn { height: 44px; padding: 0 18px; }
+  .man { height: 48vh; left: calc(50% - 128px); }
+  .agent { left: 12px; bottom: 18px; width: calc(44vw - 6px); padding: 11px; }
+  .agent__head { font-size: 12px; }
+  .chat { left: auto; right: 12px; bottom: 18px; width: calc(56vw - 30px); padding: 10px; }
+  .tools span { width: 22px; height: 22px; }
+  .tools span:nth-child(n+3) { display: none; }
+  .bubble { font-size: 11.5px; padding: 8px 10px; }
+  .input__box { height: 34px; font-size: 11.5px; }
+  .send { display: none; }
+  .mic { width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang, h1, .sub, .ctas, #eq, .man, .agent, .chat { animation: none; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="sky-top" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <svg id="eq" viewBox="0 0 1440 498" aria-hidden="true"></svg>
+  <img class="man" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b5703dce-12a2-4177-8b07-8c158121d986.png" alt="">
+
+  <div class="lang" role="group" aria-label="Language" data-ta="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+
+  <div class="copy">
+    <h1><span class="l" data-t>Create reliable</span> <span class="l" data-t>AI assistants</span><br class="dk"><span class="l" data-t>for daily challenges</span></h1>
+    <p class="sub" data-t>Vocari improves LLMs with business logic for reliable AI conversations.</p>
+    <div class="ctas">
+      <a class="btn btn--cream" href="#" data-t>Book a Demo</a>
+      <a class="btn btn--glass" href="#" data-t>Try Now</a>
+    </div>
+  </div>
+
+  <div class="card agent">
+    <div class="agent__head"><span class="logo"><svg viewBox="0 0 14 14" fill="#0a0f15" aria-hidden="true"><rect x="2" y="4" width="2.2" height="6" rx="1.1"/><rect x="5.9" y="2" width="2.2" height="10" rx="1.1"/><rect x="9.8" y="5" width="2.2" height="4" rx="1.1"/></svg></span><span data-t>Create Agent</span></div>
+    <div class="field"><span data-t>Select model</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    <button type="button" class="deploy" data-t>Deploy</button>
+  </div>
+
+  <div class="card chat">
+    <div class="tools" aria-hidden="true">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
+    </div>
+    <p class="bubble" data-t>Metro Suites Phase II is under construction, completion by Q4 2025.</p>
+    <div class="input">
+      <div class="input__box"><span data-t>What is most ROI…</span><button type="button" class="send" aria-label="Send" data-ta="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+      <button type="button" class="mic" aria-label="Voice input" data-ta="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<script>
+const ZH = {
+  "Vocari — Reliable AI Assistants": "Vocari · 可靠的 AI 助手",
+  "Language": "语言",
+  "Create reliable": "打造可靠的",
+  "AI assistants": "AI 助手",
+  "for daily challenges": "从容应对日常挑战",
+  "Vocari improves LLMs with business logic for reliable AI conversations.": "Vocari 用业务逻辑增强大模型，让每一次 AI 对话都稳定可靠。",
+  "Book a Demo": "预约演示",
+  "Try Now": "立即试用",
+  "Create Agent": "创建智能体",
+  "Select model": "选择模型",
+  "Deploy": "部署",
+  "Metro Suites Phase II is under construction, completion by Q4 2025.": "Metro Suites 二期正在施工，预计 2025 年第四季度完工。",
+  "What is most ROI…": "哪个项目回报率最高…",
+  "Send": "发送",
+  "Voice input": "语音输入"
+};
+(() => {
+  const TITLE = "Vocari — Reliable AI Assistants";
+  const nodes = [...document.querySelectorAll("[data-t]")].map(el => [el, el.textContent]);
+  const attrs = [...document.querySelectorAll("[data-ta]")];
+  const btns = document.querySelectorAll(".lang button");
+  function setLang(lang) {
+    const zh = lang === "zh";
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = zh ? ZH[TITLE] : TITLE;
+    for (const [el, en] of nodes) el.textContent = zh ? ZH[en] ?? en : en;
+    for (const el of attrs) { const en = el.dataset.ta; el.setAttribute("aria-label", zh ? ZH[en] ?? en : en); }
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  btns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch {}
+  setLang(saved);
+})();
+
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 1440, PITCH = 9, DOT = 6, TOP = 220, SCALE = 1440 / 745;
+  const CX = 760, EXTRA = 4, START = 1.1;
+  const svg = document.getElementById("eq");
+  const mic = document.querySelector(".mic");
+
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6d2b79f5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+  const ROWS = ["#e9fbfd", "#d3f6fa", "#bff3f8", "#a5eef6", "#8be9f3", "#72e4f0", "#5be0ee", "#46dcec"];
+  const rowColor = r => ROWS[Math.min(ROWS.length - 1, r)];
+  const rowOpacity = r => r === 0 ? .35 : r === 1 ? .6 : r === 2 ? .85 : 1;
+
+  const rand = rng(20261129);
+  const cols = [];
+  const n = Math.floor(W / PITCH);
+  for (let i = 0; i < n; i++) {
+    const x = i * PITCH + (W - n * PITCH) / 2 + 1.5;
+    const row = 113 + 13 * Math.exp(-((((x + DOT / 2) - CX) / 260) ** 2));
+    const base = TOP + (row - 50) * SCALE;
+    const near = Math.exp(-(((x - CX) / 430) ** 2));
+    const rest = Math.max(2, Math.round(3 + 12 * near + 4 * rand() + 3 * Math.sin(x * .013) ** 2 + 2 * (rand() < .12)));
+    const g = document.createElementNS(NS, "g");
+    const rects = [];
+    for (let r = 0; r < rest + EXTRA; r++) {
+      const el = document.createElementNS(NS, "rect");
+      el.setAttribute("x", x.toFixed(1));
+      el.setAttribute("y", (base - (r + 1) * PITCH).toFixed(1));
+      el.setAttribute("width", DOT);
+      el.setAttribute("height", DOT);
+      el.setAttribute("fill", rowColor(r));
+      el.setAttribute("fill-opacity", rowOpacity(r));
+      if (r >= rest) el.setAttribute("visibility", "hidden");
+      g.appendChild(el);
+      rects.push(el);
+    }
+    svg.appendChild(g);
+    cols.push({ x: x + DOT / 2, rest, rects, shown: rest, delay: Math.abs(x + DOT / 2 - CX) / 720 * .28 });
+  }
+
+  const phrases = [];
+  const pr = rng(7);
+  let cursor = 0;
+  for (let k = 0; k < 64; k++) {
+    const dur = 1.6 + 1.2 * pr();
+    phrases.push({ start: cursor, dur, k });
+    cursor += dur + .2 + .3 * pr();
+  }
+  const LOOP = cursor;
+  const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  function voice(t) {
+    if (t <= 0) return 0;
+    const tt = t % LOOP;
+    let lo = 0, hi = phrases.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (phrases[mid].start <= tt) lo = mid; else hi = mid - 1; }
+    const p = phrases[lo], u = tt - p.start;
+    if (u > p.dur) return 0;
+    const env = smooth(0, .12, u) * smooth(0, .18, p.dur - u);
+    const s = u * 6 * (1 + .15 * Math.sin(u * 1.7 + p.k));
+    const idx = Math.floor(s), frac = s - idx;
+    const burst = Math.pow(Math.sin(Math.PI * frac), 1.5);
+    const strength = .45 + .55 * hash(p.k * 97 + idx);
+    return env * burst * strength;
+  }
+  const band = (x, t) => .55 + .45 * Math.sin(x * .021 + t * 1.1 + 1.7 * Math.sin(x * .006 - t * .43));
+
+  function draw(t) {
+    const v = t - START;
+    for (const c of cols) {
+      const level = voice(v - c.delay) * band(c.x, t);
+      const shown = c.rest + Math.min(EXTRA, Math.round(EXTRA * level));
+      if (shown === c.shown) continue;
+      for (let r = Math.min(shown, c.shown); r < Math.max(shown, c.shown); r++) c.rects[r].setAttribute("visibility", r < shown ? "visible" : "hidden");
+      c.shown = shown;
+    }
+    mic.style.setProperty("--v", voice(v).toFixed(3));
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const clock = document.body.animate([], { duration: 864e5, id: "vocari-clock" });
+  function frame() {
+    draw((clock.currentTime ?? 0) / 1000);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

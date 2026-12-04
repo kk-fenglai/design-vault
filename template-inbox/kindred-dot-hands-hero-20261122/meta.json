@@ -1,0 +1,12 @@
+{
+  "title": "Kindred · Dot-Matrix Hands Hero",
+  "titleZh": "Kindred · 点阵双手首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Canvas halftone", "Dot-matrix", "Glitch dissolve", "Creation of Adam", "Rainbow glow CTA", "Off-white", "Bilingual EN/ZH"],
+  "tagsZh": ["Canvas 半调", "LED 点阵", "故障溶解", "创造亚当", "彩虹光晕按钮", "米白底", "中英双语"],
+  "description": "Off-white hero for a creative community: two hands reach toward each other behind the headline, drawn live on a canvas as a black LED dot-matrix in scanline rows. They drift, breathe and roll on a 20-second loop, and each hand glitch-dissolves dot by dot into an open pose and back, with rows that jump sideways. Black pill CTA with a soft rainbow underglow and a row of six partner logos. Plain HTML, CSS and JS.",
+  "descriptionZh": "创意社区的米白色首屏：标题后面，两只手在画布上实时画成一排排黑色 LED 点阵，相互伸向对方。它们按 20 秒循环缓慢漂移、呼吸、转动，每只手会一个点一个点地故障溶解成张开的手势再变回来，偶尔有整行点阵横向错位。黑色胶囊按钮下透出柔和的彩虹光晕，底部一排六个合作伙伴标志。纯 HTML、CSS、JS。",
+  "sourceLang": "html",
+  "status": "draft"
+}

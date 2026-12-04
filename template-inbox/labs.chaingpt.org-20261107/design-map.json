@@ -1,0 +1,481 @@
+{
+  "source": {
+    "url": "(see README)",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Nodewell Labs · Pixel-Grid Web3 Accelerator Site",
+    "scope": "site",
+    "category": "Web3",
+    "tags": [
+      "Light grey hairline grid",
+      "Pixel display type",
+      "Orange notched buttons",
+      "Card sliders",
+      "Monospace body",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Web3 accelerator site on a pale-grey hairline grid",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "background": "#e4e4e4",
+      "surface": "#f6f6f6",
+      "text": "#0e0e0e",
+      "textAlt": "#1b1b1b",
+      "muted": "#636363",
+      "border": "#9e9e9e",
+      "grey": "#848484",
+      "accent": "#ff7120",
+      "iconBox": "#e9e9e9"
+    },
+    "fonts": {
+      "display": {
+        "original": "LabsAmiga (custom pixel/stencil face)",
+        "replacement": "Fraunces 600 (opsz 9..144)",
+        "reason": "2026-11-13 用户要求把像素字换成英文艺术字体;并排比过 Syne、Instrument Serif、Bricolage Grotesque、Unbounded、Bodoni Moda,Fraunces 笔画够重,撑得住原来像素大字的分量,又有书法感"
+      },
+      "body": {
+        "original": "RobotoMono",
+        "replacement": "Roboto Mono 400/700",
+        "reason": "Google Fonts 同名"
+      },
+      "zh": {
+        "display": "Noto Serif SC 600",
+        "body": "Noto Sans SC 400/700",
+        "reason": "英文展示字换成衬线后,中文标题配思源宋体,正文仍用 Noto Sans SC"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Roboto+Mono:wght@400;700&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@400;700&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "198px",
+        "weight": "400",
+        "lineHeight": "0.89",
+        "family": "pixel",
+        "mobile": "90px"
+      },
+      "h2": {
+        "size": "64px (72px team/faq/journal, 120px portfolio)",
+        "weight": "400",
+        "lineHeight": "0.91",
+        "letterSpacing": "-0.06em",
+        "mobile": "40px"
+      },
+      "h3": {
+        "size": "22px",
+        "weight": "400",
+        "lineHeight": "30.8px",
+        "family": "mono"
+      },
+      "body": {
+        "size": "18px",
+        "lineHeight": "25.2px"
+      },
+      "button": {
+        "size": "14px",
+        "transform": "uppercase"
+      },
+      "small": {
+        "size": "12–14px",
+        "color": "#636363"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "1320px",
+      "columns": "4 × 330px hairline grid",
+      "navHeight": "81px (74px mobile)"
+    },
+    "radius": {
+      "panels": "0",
+      "buttons": "0 + clip-path notch 10–12px",
+      "bubbles": "51% 49% 48% 52% / 62% 44% 56% 38%",
+      "journalPosts": "8px"
+    },
+    "shadow": "none",
+    "buttons": {
+      "primaryOrange": "h-[42px] uppercase 14px, #ff7120 notched (top-left + bottom-right 10px), hover → #0e0e0e bg / #f6f6f6 text 300ms",
+      "panelLink": "h-[53px] bg #f6f6f6 px-24 16px, hover → bg #0e0e0e text #f6f6f6",
+      "outline": "h-[61px] 1px #9e9e9e border, transparent, hover → bg #f6f6f6"
+    }
+  },
+  "effects": [
+    {
+      "name": "gridlines",
+      "usedIn": [
+        "hero",
+        "program-title",
+        "footer word block"
+      ]
+    },
+    {
+      "name": "brackets",
+      "usedIn": [
+        "checklist",
+        "media cards",
+        "bubble boxes",
+        "journal link"
+      ]
+    },
+    {
+      "name": "bubble",
+      "usedIn": [
+        "founder fuel",
+        "program title",
+        "press",
+        "faq"
+      ]
+    },
+    {
+      "name": "btn-orange",
+      "usedIn": [
+        "nav",
+        "hero",
+        "founder fuel",
+        "program detail"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "所有结构都是 1px #9e9e9e 细线 + 4×330px 列网格,面板 #f6f6f6 嵌在 #e4e4e4 上",
+      "evidence": [
+        "hero",
+        "founder fuel",
+        "program",
+        "press",
+        "faq",
+        "footer"
+      ]
+    },
+    {
+      "rule": "每个区块标题都是放在 #f6f6f6 细线框里的黑色衬线大字(Fraunces 600,64/72/120px,字距 -0.03em)",
+      "evidence": [
+        "founder fuel",
+        "program",
+        "portfolio",
+        "press",
+        "testimonials",
+        "team",
+        "faq",
+        "journal"
+      ]
+    },
+    {
+      "rule": "标题框旁边固定有一个 180px 装饰小格:玻璃气泡 / 黑底十字件 / 靶心图标",
+      "evidence": [
+        "s2",
+        "s3",
+        "s6",
+        "s7",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "rule": "唯一强调色 #ff7120 只出现在按钮、12px 角落小方块、勾、加号块",
+      "evidence": [
+        "nav",
+        "hero",
+        "checklist",
+        "faq"
+      ]
+    },
+    {
+      "rule": "正文全部等宽 Roboto Mono 400,小标签 12–14px #636363",
+      "evidence": [
+        "all"
+      ]
+    },
+    {
+      "rule": "内容区大多是横向滑动卡片 + 左侧/右上角 44px 箭头格",
+      "evidence": [
+        "program",
+        "portfolio",
+        "press",
+        "testimonials",
+        "team",
+        "journal"
+      ]
+    },
+    {
+      "rule": "零圆角零阴影,按钮靠 clip-path 切角",
+      "evidence": [
+        "全站 0 处 box-shadow"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "需要层次",
+      "decision": "只用细线和两种灰的面板,不用阴影",
+      "reason": "浅灰底上阴影会脏,细线网格本身就是视觉母题",
+      "evidence": "原站 shadows: []",
+      "restraint": true
+    },
+    {
+      "trigger": "品牌色",
+      "decision": "只留一个橙色,其他全黑白灰",
+      "reason": "让按钮和角落小方块成为唯一的视觉终点",
+      "evidence": "accent 只在按钮和小方块",
+      "restraint": true
+    },
+    {
+      "trigger": "标题要有记忆点",
+      "decision": "衬线展示字只给标题,正文统一等宽字",
+      "reason": "艺术感集中在衬线大字上,等宽正文保留科技感和可读性",
+      "evidence": "h1/h2 LabsAmiga,其余 RobotoMono",
+      "restraint": false
+    },
+    {
+      "trigger": "动效",
+      "decision": "只有走马灯、气泡漂浮、淡入和标题擦入,没有视差和弹跳",
+      "reason": "网格版面靠秩序感,动效不打断它",
+      "evidence": "interaction-probe 只有走马灯位移,无视差",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": {
+      "nav": "opacity 0→1 0.5s"
+    },
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0
+      },
+      "transition": {
+        "duration": 0.6,
+        "ease": "easeOut"
+      },
+      "once": true,
+      "stagger": 0.08,
+      "appliesTo": [
+        "press",
+        "testimonials",
+        "team",
+        "faq",
+        "journal"
+      ]
+    },
+    "headingWipe": {
+      "from": "inset(0 100% 0 0)",
+      "to": "inset(0 0 0 0)",
+      "duration": 0.6,
+      "ease": "steps(10)",
+      "appliesTo": "every h2 (原站 GSAP ScrollTrigger start top 92% 作用于 h2)"
+    },
+    "hover": {
+      "orangeButton": "bg → #0e0e0e, text → #f6f6f6, 300ms",
+      "panelLink": "bg → #0e0e0e, text → #f6f6f6, 300ms",
+      "outline": "bg → #f6f6f6",
+      "navLink": "color → #ff7120 300ms",
+      "projectCardArrow": "bg → #0e0e0e"
+    },
+    "loops": [
+      "hero marquee 50s linear",
+      "partner marquee 40s",
+      "bubbles move 5–13s",
+      "device floaty 6s",
+      "jack spin 18–24s",
+      "nav dots blink 1.2s steps",
+      "footer word flicker 5s"
+    ],
+    "sticky": [
+      "founder-fuel tube top 80px"
+    ],
+    "smoothScroll": {
+      "lib": "lenis",
+      "options": {
+        "lerp": 0.1
+      },
+      "note": "原站读不到参数,用 Lenis 默认 lerp 0.1"
+    },
+    "pointer": [],
+    "clipReveals": [],
+    "marquee": true,
+    "parallax": false
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "height": 81,
+      "layout": "grid 330px / 1fr / auto"
+    },
+    {
+      "role": "hero",
+      "height": 792,
+      "layout": "62px band + 258px marquee headline + 285px row (text / device / black box + partners bar) + 107px partner marquee"
+    },
+    {
+      "role": "content",
+      "name": "Founder fuel",
+      "height": 954,
+      "layout": "header 2fr/1fr/1fr, body 1fr/2fr/1fr: checklist + sticky tube + 2 track cards"
+    },
+    {
+      "role": "content",
+      "name": "Program title",
+      "height": 182,
+      "layout": "2 cols: bubble box / title panel"
+    },
+    {
+      "role": "features",
+      "name": "Program detail",
+      "height": 820,
+      "layout": "1fr/2fr/1fr: 11-card slider / tube token / text + buttons"
+    },
+    {
+      "role": "grid",
+      "name": "Portfolio",
+      "height": 926,
+      "layout": "title panel + network illustration + counter; 14 project cards with 2×2 stats"
+    },
+    {
+      "role": "grid",
+      "name": "Press",
+      "height": 577,
+      "layout": "header 660/330/1fr; 9 outlet cards, 4 visible"
+    },
+    {
+      "role": "testimonials",
+      "name": "Founder notes",
+      "height": 874,
+      "layout": "header 660/1fr/180; 7 quote cards"
+    },
+    {
+      "role": "team",
+      "name": "Crew",
+      "height": 616,
+      "layout": "header 660/1fr/138; 6 people cards"
+    },
+    {
+      "role": "faq",
+      "height": 819,
+      "layout": "header 330/330/1fr; 7 accordion rows"
+    },
+    {
+      "role": "grid",
+      "name": "Journal",
+      "height": 762,
+      "layout": "header 660/330/1fr; 3 posts"
+    },
+    {
+      "role": "footer",
+      "height": 1100,
+      "layout": "subscribe form / 4 link columns / legal bar / big word block"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero video",
+      "source": "mixkit",
+      "ids": [
+        47051
+      ],
+      "url": "https://assets.mixkit.co/videos/47051/47051-720.mp4"
+    },
+    {
+      "slot": "founder-fuel sticky video",
+      "source": "mixkit",
+      "ids": [
+        23282
+      ],
+      "url": "https://assets.mixkit.co/videos/23282/23282-720.mp4"
+    },
+    {
+      "slot": "testimonial avatars",
+      "source": "unsplash",
+      "ids": [
+        "1699899657680-421c2c2d5064",
+        "1605980776566-0486c3ac7617",
+        "1589729132389-8f0e0b55b91e",
+        "1632765854612-9b02b6ec2b15",
+        "1596075780750-81249df16d19",
+        "1609436132311-e4b0c9370469",
+        "1558730234-d8b2281b0d00"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
+    },
+    {
+      "slot": "crew photos (Clara Voss also journal author)",
+      "source": "unsplash",
+      "ids": [
+        "1573497019940-1c28c88b4f3e",
+        "1600481176431-47ad2ab2745d",
+        "1685760259914-ee8d2c92d2e0",
+        "1661859425965-0dc4dd6fb907",
+        "1701096374092-bb70915fdc5c",
+        "1522529599102-193c0d76b5b6"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
+    },
+    {
+      "slot": "photo tiles (hero, founder fuel, program, press, founder notes, faq)",
+      "source": "unsplash",
+      "ids": [
+        "1494083306499-e22e4a457632",
+        "1587845323226-bad89242c735",
+        "1597265936344-ab3da42c24fe",
+        "1544197150-b99a580bb7a8",
+        "1765256931300-ceeaed648d21",
+        "1555066931-4365d14bab8c"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
+    },
+    {
+      "slot": "program column photo",
+      "source": "unsplash",
+      "ids": [
+        "1642957325322-10f21662f462"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=faces"
+    },
+    {
+      "slot": "portfolio photo",
+      "source": "unsplash",
+      "ids": [
+        "1558494949-ef010cbdcc31"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
+    },
+    {
+      "slot": "journal covers",
+      "source": "unsplash",
+      "ids": [
+        "1563461660947-507ef49e9c47",
+        "1457364887197-9150188c107b",
+        "1580842455689-d11052308c25"
+      ],
+      "url": "https://images.unsplash.com/photo-<id>?w=<2w>&h=<2h>&q=80&auto=format&fit=crop&crop=entropy"
+    },
+    {
+      "slot": "logos, partner marks, line icons",
+      "source": "placeholder",
+      "placeholder": "self-drawn geometric inline SVG"
+    }
+  ],
+  "responsive": {
+    "nav": "links collapse to a Site links button below md; Apply now hides below sm",
+    "grids": "three-column headers → title + 96px decor cell",
+    "h1": "198px → 90px",
+    "h2": "64/72px → 40px"
+  },
+  "substitutions": [
+    {
+      "what": "display font",
+      "original": "LabsAmiga",
+      "replacement": "Fraunces 600"
+    },
+    {
+      "what": "3 videos + 3D renders",
+      "replacement": "real Mixkit footage + Unsplash photos, shown black and white (.ph grayscale)"
+    },
+    {
+      "what": "cookie banner",
+      "replacement": "omitted"
+    }
+  ]
+}

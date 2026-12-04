@@ -27,7 +27,7 @@ claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --isolated
 
 ```
 <domain>-<date>/
-├── prompt.md          设计提示词(英文编号段落,末尾有 Design Constraints 禁令)
+├── prompt.md          设计提示词(英文复刻提示词:Markdown 分节、写满数值,末尾有 Design constraints 禁令和 Acceptance check)
 ├── App.tsx            React + Tailwind v4 + motion/react + lucide-react
 ├── preview.html       单文件预览(Tailwind Play CDN,无外部图片)
 ├── design-map.json    中间产物

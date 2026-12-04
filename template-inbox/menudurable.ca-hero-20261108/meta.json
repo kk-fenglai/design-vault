@@ -1,0 +1,12 @@
+{
+  "title": "Ripplefare · Peach Hero with Multiply Shapes",
+  "titleZh": "Ripplefare · 桃色叠印几何 Hero",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Peach", "Geometric shapes", "Multiply blend", "Oversized type", "Full-screen", "Bilingual EN/ZH"],
+  "tagsZh": ["桃色", "几何色块", "正片叠底", "超大标题", "整屏", "中英双语"],
+  "description": "One-screen peach hero: an oversized white rounded title, a tracked dark subtitle, and seven translucent geometric shapes along the bottom edge that multiply where they overlap, drop in one by one and float slowly. Drawn entirely in CSS, no images.",
+  "descriptionZh": "一屏高的桃色 Hero：超大白色圆润标题、加宽字距的深色副标，底边铺着七块半透明几何色块，交叠处正片叠底出深色，依次落下后缓慢漂浮。全部 CSS 绘制，不用图片。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

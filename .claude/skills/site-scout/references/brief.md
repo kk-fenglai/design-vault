@@ -9,7 +9,7 @@
 范围:{整站 → 行业整站模板 | 只做 Hero 首屏 → 功能区模板「Hero 首屏」,不带导航}
 分类:{行业 或 功能区分类;写上理由一句}
 输出目录:{repo}/template-inbox/{domain}-{yyyymmdd}/(功能区:{domain}-hero-{yyyymmdd}/)
-素材:图片用 Lorem Picsum(`https://picsum.photos/id/<N>/<w>/<h>`,目录 `https://picsum.photos/v2/list?page=N&limit=100`,README 里按 Unsplash 作者署名);视频用 Mixkit 的 `assets.mixkit.co` 直链(720p 以内);Unsplash / Pexels / Pixabay 在这个环境打不开,Coverr 不许外链。素材先放一张 600px 宽的看一眼,不要有可读文字和品牌标志
+素材与字体:先读 site-to-template 的 `references/taste.md`(用户 2026-11-13 定)。图片位置一律放真实照片,头像 / 团队也放真人照片,不用自画几何色块、字母图标或空色块顶替;图片用 Unsplash 直链(`https://unsplash.com/photos/<id>/download` 跳转拿 `images.unsplash.com/photo-…`,README 按作者署名)。这个环境确实连不上 Unsplash 时才退回 Lorem Picsum(`https://picsum.photos/id/<N>/<w>/<h>`),并在 README 写明「上传前换成 Unsplash 直链」。视频用 Mixkit 的 `assets.mixkit.co` 直链(720p 以内),Coverr 不许外链。素材按约 500px 宽逐张看,不要有可读文字和品牌标志。英文字体不用 Work Sans / Open Sans / Montserrat 这类默认模板感的字,按 taste.md 的表换。交接前做 taste.md 第 3 节的品味检查,没过不报「达标」
 初筛结果:{screen.json 里这条的 reasons,例如「7 个区块 / 钉屏 5 幕 / 首屏有视频」}
 
 环境说明(这个会话没有 Playwright MCP):

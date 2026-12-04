@@ -1,0 +1,12 @@
+{
+  "title": "Novu® London · Scroll-Orbit Fashion Landing",
+  "titleZh": "Novu® London · 滚动环绕时装落地页",
+  "scope": "site",
+  "category": "电商",
+  "tags": ["Fashion", "Scroll-scrubbed video", "WebCodecs", "Giant wordmark", "Pinned story", "Partner carousel", "Film grain", "Bilingual EN/ZH"],
+  "tagsZh": ["时装", "滚动控制视频", "WebCodecs", "超大字标", "钉屏叙事", "合作伙伴轮播", "胶片颗粒", "中英双语"],
+  "description": "Three-section landing page for a fictional digital-fashion label. A 3D fennec fox in orange shield sunglasses walks in place while scrolling orbits the camera around it, from a front close-up under a giant Novu® LONDON wordmark to a full-body walk. The video is decoded frame by frame with WebCodecs and blended on a canvas. Pinned story panels, a draggable partner carousel cropped from one image sheet, a NOVUBAR key that steps through the page, film grain and Lenis smooth scroll. One HTML file, no framework.",
+  "descriptionZh": "虚构数字时装品牌的三段式落地页。戴橙色护目墨镜的 3D 耳廓狐在原地走路，往下滚动时镜头绕着它转一圈：从巨大的 Novu® LONDON 字标下的正面近景，一直拉到全身走路。视频用 WebCodecs 逐帧解码，在画布上平滑混合播放。还有钉屏的叙事面板、可拖动的合作伙伴轮播（六张卡片从同一张图里裁出）、能逐段跳转的 NOVUBAR 按键、胶片颗粒和 Lenis 平滑滚动。单个 HTML 文件，不用框架。",
+  "sourceLang": "html",
+  "status": "draft"
+}

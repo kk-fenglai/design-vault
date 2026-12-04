@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ardent Archive · Maker of the Month</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400&family=Noto+Sans+SC:wght@400&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #ffffff; color: #231f20; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  @keyframes name-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee { display: flex; width: max-content; animation: name-drift 20s linear infinite; }
+  @media (min-width: 768px) { .marquee { animation-duration: 28s; } }
+  .mq-item { position: relative; white-space: nowrap; padding-right: 60px; }
+  .mq-item::after { content: ""; position: absolute; right: 26px; top: 55%; width: 8px; height: 8px; border-radius: 50%; background: #ff5000; transform: translateY(-50%); }
+  @media (min-width: 768px) { .mq-item { padding-right: 100px; } .mq-item::after { right: 44px; width: 12px; height: 12px; } }
+  .ring-pill { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ffffff; border-radius: 70px; padding: 16px 30px; font-size: 17px; line-height: 19px; color: #ffffff; transition: color 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
+  @media (min-width: 768px) { .ring-pill { border-radius: 110px; padding: 24px 42px; font-size: 19px; line-height: 21px; } }
+  .pill-fill { position: absolute; left: -25%; top: 0; z-index: -1; width: 150%; height: 200%; border-radius: 50%; background: #ffffff; transform: translateY(-105%); transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+  .ring-pill:hover { color: #231f20; }
+  .ring-pill:hover .pill-fill { transform: translateY(-25%); }
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 1s cubic-bezier(0.19, 1, 0.22, 1), transform 1s cubic-bezier(0.19, 1, 0.22, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .img-in { opacity: 0; transform: scale(1.08); transition: opacity 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s, transform 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s; }
+  .img-in.in { opacity: 1; transform: none; }
+  .portrait { transform: translateY(var(--py, 0px)) scale(1.1); }
+  .lang-btn[aria-pressed="true"] { background: #ffffff; color: #231f20; }
+  .lang-btn[aria-pressed="false"] { background: #231f20; color: #ffffff; }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } .reveal, .img-in { opacity: 1; transform: none; transition: none; } }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Figtree,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-5{right:1.25rem}.top-5{top:1.25rem}.isolate{isolation:isolate}.-z-10{z-index:-10}.z-20{z-index:20}.mt-6{margin-top:1.5rem}.mt-\[44px\]{margin-top:44px}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.size-\[296px\]{width:296px;height:296px}.h-8{height:2rem}.h-\[280px\]{height:280px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-full{width:100%}.min-w-0{min-width:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.gap-1{gap:.25rem}.overflow-hidden{overflow:hidden}.rounded-\[110px\]{border-radius:110px}.border{border-width:1px}.border-paper{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(35 31 32/var(--tw-bg-opacity,1))}.bg-paper{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.py-\[10vh\]{padding-top:10vh;padding-bottom:10vh}.pb-\[30px\]{padding-bottom:30px}.pb-\[65px\]{padding-bottom:65px}.pt-\[48px\]{padding-top:48px}.pt-\[62px\]{padding-top:62px}.text-center{text-align:center}.font-display{font-family:DM Serif Display,Georgia,serif}.font-sans{font-family:Figtree,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[50px\]{font-size:50px}.uppercase{text-transform:uppercase}.leading-\[20px\]{line-height:20px}.leading-\[50px\]{line-height:50px}.leading-none{line-height:1}.text-ink{--tw-text-opacity:1;color:rgb(35 31 32/var(--tw-text-opacity,1))}.text-paper{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}@media (min-width:768px){.md\:right-\[30px\]{right:30px}.md\:top-6{top:1.5rem}.md\:mt-\[48px\]{margin-top:48px}.md\:mt-\[70px\]{margin-top:70px}.md\:block{display:block}.md\:hidden{display:none}.md\:size-\[316px\]{width:316px;height:316px}.md\:h-\[877px\]{height:877px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:pb-\[40px\]{padding-bottom:40px}.md\:pb-\[90px\]{padding-bottom:90px}.md\:pt-\[30px\]{padding-top:30px}.md\:pt-\[96px\]{padding-top:96px}.md\:text-\[90px\]{font-size:90px}.md\:leading-\[89px\]{line-height:89px}}</style>
+</head>
+<body class="bg-paper">
+<div data-s2t-ignore aria-hidden="true" class="fixed inset-0 -z-10 bg-paper"></div>
+<main class="relative min-h-screen bg-paper py-[10vh] font-sans text-ink">
+  <section data-banner class="relative grid overflow-hidden bg-ink text-paper md:h-[877px] md:grid-cols-2">
+    <div data-s2t-ignore role="group" aria-label="Language" class="absolute right-5 top-5 z-20 flex gap-1 md:right-[30px] md:top-6">
+      <button type="button" data-lang="en" aria-pressed="true" class="lang-btn h-8 w-11 rounded-[110px] border border-paper text-[13px] leading-none transition-colors duration-300">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false" class="lang-btn h-8 w-11 rounded-[110px] border border-paper text-[13px] leading-none transition-colors duration-300">中文</button>
+    </div>
+    <div class="flex min-w-0 flex-col items-center overflow-hidden pt-[62px] pb-[65px] text-center md:pt-[96px] md:pb-[90px]">
+      <h2 class="reveal text-[15px] uppercase leading-[20px] text-paper">Maker of the Month</h2>
+      <img src="https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&amp;fit=crop&amp;crop=faces&amp;w=780&amp;h=560&amp;q=80" alt="Portrait of Isolde Varenne" class="img-in mt-[44px] block h-[280px] w-full object-cover grayscale md:hidden">
+      <h3 class="w-full overflow-hidden pt-[48px] pb-[30px] text-[16px] md:pt-[30px] md:pb-[40px]"><div class="marquee"><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span><span class="mq-item font-display text-[50px] leading-[50px] md:text-[90px] md:leading-[89px]">Isolde Varenne</span></div></h3>
+      <img src="https://images.unsplash.com/photo-1580661485007-c7d629416f73?auto=format&amp;fit=crop&amp;w=632&amp;h=632&amp;q=80" alt="Woven wall hanging by Isolde Varenne" class="img-in block size-[296px] object-cover md:mt-[48px] md:size-[316px]">
+      <div class="reveal mt-6 md:mt-[70px]" style="transition-delay:.15s"><a href="#" class="ring-pill"><span class="pill-fill" aria-hidden="true"></span>Explore her studio</a></div>
+    </div>
+    <div class="relative hidden overflow-hidden md:block">
+      <img data-portrait src="https://images.unsplash.com/photo-1775567991644-977acbc641fc?auto=format&amp;fit=crop&amp;w=1440&amp;h=1754&amp;q=80" alt="Portrait of Isolde Varenne" class="portrait absolute inset-0 h-full w-full object-cover grayscale">
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "-40px" });
+  document.querySelectorAll(".reveal, .img-in").forEach(function (el) { io.observe(el); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sec = document.querySelector("[data-banner]"), img = document.querySelector("[data-portrait]"), ticking = false;
+  function update() { ticking = false; var r = sec.getBoundingClientRect(), vh = window.innerHeight; var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); img.style.setProperty("--py", ((0.5 - p) * 112).toFixed(1) + "px"); }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Maker of the Month": "本月创作者",
+  "Explore her studio": "走进她的工作室",
+  "Portrait of Isolde Varenne": "Isolde Varenne 的肖像",
+  "Woven wall hanging by Isolde Varenne": "Isolde Varenne 的编织壁挂",
+  "Language": "语言",
+  "Ardent Archive · Maker of the Month": "Ardent Archive · 本月创作者"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>

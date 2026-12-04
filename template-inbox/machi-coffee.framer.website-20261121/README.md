@@ -3,7 +3,11 @@
 来源:https://machi-coffee.framer.website/(仅记录出处;本模板为按其视觉语言重建的原创实现,不含对方的代码、文案或素材)
 生成:2026-11-21,site-to-template(本机没有 Playwright MCP,用 playwright-core 直跑探针脚本;i18n-check / make-cover / compile-preview 用改了启动参数的临时副本跑在自带 Chromium 上)
 
-## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
+## 上传
+
+用 GitHub Actions 的「Upload template」工作流,输入 `machi-coffee.framer.website-20261121`,建出草稿 `eb0afc7c2317`(id 由目录名算出,重复运行会跳过),到 /admin/templates/eb0afc7c2317 检查后再发布。
+
+### 手动上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
 1. 第 1 步「网站来源」选 **HTML 文件**,选 `preview.html`
 2. 第 2 步「基本信息」按 `meta.json` 填:类型 **行业整站模板**,分类 **餐饮**,标题 `Kumo · Sky-Blue Cold Brew Café Site` / `Kumo · 蓝天冷萃咖啡馆官网`,标签和简介见 meta.json(中英两套);封面选 `cover.webp`
@@ -76,4 +80,5 @@
 - 禁用词计数:0;域名命中:仅本文件
 - App.tsx:仓库没装 node_modules,借用本机 Docker 镜像层里 design-vault 的 node_modules(只读)跑 `tsc --strict --jsx react-jsx`,0 错误
 - 封面:make-cover.mjs 截 1440×900 首屏 → 1200×750 webp(导航 + 走马灯 + 碰杯照片 + 标题 + 按钮)
-- 临时文件:因为未达 98,原站采集数据暂留在会话 scratchpad 里,方便用户要求修改后重新打分;用户决定后再跑 cleanup-temp.py。输出目录里没有任何原站截图
+- 例外:严格分 93 未达 98,2026-11-21 用户要求直接上传,按例外处理
+- 临时文件:用户同意例外后跑了 cleanup-temp.py,清理图片 157 张 + site-capture 目录,约 10.4 MB。输出目录里没有任何原站截图

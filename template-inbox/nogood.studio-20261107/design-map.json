@@ -1,0 +1,487 @@
+{
+  "source": {
+    "url": "见 README 来源行",
+    "capturedAt": "2026-11-07",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Offkey · Neon Editorial Illustrator Studio Site",
+    "scope": "site",
+    "category": "作品集",
+    "tags": [
+      "Neon green & black",
+      "Editorial line grid",
+      "Pixel display type",
+      "Masonry work grid",
+      "Marquee strips",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Illustrator studio site on a full-bleed neon-green and black line grid.",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "lime": "#d0fa66",
+      "ink": "#1c1c1c",
+      "ink2": "#2c2c2c",
+      "cream": "#fbfaf3 (page background)",
+      "sand": "#e9e5db",
+      "signal": "#e94736 (status dots)",
+      "ember": "#f2762e (poster orange, decorative)",
+      "slate": "#677483 (link hover)",
+      "moss": "#4caf50 (online dot)",
+      "gold": "#c9a45c (one product artwork)"
+    },
+    "fonts": {
+      "sans": {
+        "original": "UntitledSans-Regular",
+        "replacement": "Inter 400",
+        "reason": "商业字体,中性 grotesk → 映射表第 1 行"
+      },
+      "pixel": {
+        "original": "Offbit (Bold / Regular)",
+        "replacement": "Pixelify Sans 400",
+        "reason": "商业像素展示字;表里没有,按『展示字』挑 Google Fonts 里最接近的像素字"
+      },
+      "mono": {
+        "original": "PP Supply Mono",
+        "replacement": "JetBrains Mono 400",
+        "reason": "商业等宽字 → 映射表等宽行"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 400(h1/h2 陈述句)+ ZCOOL QingKe HuangYou(只用于像素大标题:书名、电台名、页脚大字、走马灯)",
+        "body": "Noto Sans SC 400",
+        "reason": "版面是中性无衬线 + 海报感像素展示字 → 气质表『粗体展示、潮流、海报』行;窄长的 ZCOOL QingKe HuangYou 对应像素字,小号像素标签退回 Noto Sans SC"
+      }
+    },
+    "type": {
+      "h1": {
+        "size": "48px",
+        "weight": "400",
+        "lineHeight": "48px",
+        "letterSpacing": "-0.48px",
+        "tw": "text-[48px] leading-[48px] tracking-[-0.48px]"
+      },
+      "h2": {
+        "size": "32px",
+        "weight": "400",
+        "lineHeight": "35.2px",
+        "letterSpacing": "-0.32px"
+      },
+      "h3": {
+        "size": "24px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "0.8px",
+        "family": "pixel, uppercase"
+      },
+      "display": {
+        "size": "88px",
+        "family": "pixel",
+        "lineHeight": "0.9"
+      },
+      "body": {
+        "size": "20.8px",
+        "weight": "400",
+        "lineHeight": "30.4px",
+        "letterSpacing": "-0.16px"
+      },
+      "small": {
+        "size": "12.8px",
+        "weight": "400"
+      },
+      "button": {
+        "size": "16px",
+        "weight": "400",
+        "letterSpacing": "0.8px",
+        "family": "pixel, uppercase"
+      }
+    },
+    "layout": {
+      "containerMaxWidth": "none at ≤1728px (body capped at 1728px on wider screens)",
+      "paddingX": "10px",
+      "gutter": "10px",
+      "dividers": "1px #1c1c1c"
+    },
+    "radius": {
+      "tag": "2px",
+      "row": "2px",
+      "button": "2px",
+      "pill": "9999px",
+      "dot": "50%"
+    },
+    "shadow": {
+      "card": "none"
+    },
+    "buttons": {
+      "primary": {
+        "tw": "h-[30px] rounded-[2px] bg-ink text-cream font-pixel text-[16px] uppercase hover:bg-slate"
+      },
+      "secondary": {
+        "tw": "h-[30px] rounded-[2px] bg-cream text-ink font-pixel text-[16px] uppercase hover:bg-lime"
+      }
+    }
+  },
+  "effects": [
+    {
+      "name": "marquee",
+      "css": ".marquee-track{display:flex;width:max-content;animation:marquee var(--dur) linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}",
+      "usedIn": [
+        "announcement 45s",
+        "project names 30s",
+        "shop 20s"
+      ]
+    },
+    {
+      "name": "overprint",
+      "css": "photo box solid bg + img grayscale contrast-125 mix-blend-multiply",
+      "usedIn": [
+        "hero",
+        "work",
+        "book",
+        "patreon",
+        "radio"
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "rule": "整页无容器、满宽,所有区块用 1px #1c1c1c 线分隔,内边距一律 10px",
+      "evidence": [
+        "hero",
+        "strip",
+        "patreon",
+        "radio",
+        "shop",
+        "footer"
+      ]
+    },
+    {
+      "rule": "只有三种底:荧光绿 #d0fa66、近黑 #1c1c1c、米白 #fbfaf3;橙色只在插画里",
+      "evidence": [
+        "hero/radio/footer 绿",
+        "strip/work/book 黑",
+        "patreon/shop 米白"
+      ]
+    },
+    {
+      "rule": "标签、按钮、列表行:2px 小圆角 + 1px 描边或实底,全大写像素字",
+      "evidence": [
+        "supporters",
+        "work tags",
+        "book buttons",
+        "radio badges"
+      ]
+    },
+    {
+      "rule": "大陈述句用 48px / 32px 常规字重 Inter,大标题用 88px 像素字",
+      "evidence": [
+        "hero h1",
+        "strip h2",
+        "book",
+        "radio"
+      ]
+    },
+    {
+      "rule": "三条走马灯分隔内容区",
+      "evidence": [
+        "顶部公告",
+        "项目名",
+        "商店"
+      ]
+    },
+    {
+      "rule": "系统日志 / 状态面板 / 打赏行这类等宽小字界面元素",
+      "evidence": [
+        "nav status",
+        "hero log",
+        "radio tips"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "区块需要分隔",
+      "decision": "只用 1px 黑线和实色底块",
+      "reason": "编辑感网格,像排版稿",
+      "evidence": "全站 0 处 box-shadow",
+      "restraint": true
+    },
+    {
+      "trigger": "想要层次",
+      "decision": "不加容器、不留侧边距,满宽 10px 间距",
+      "reason": "让网格线贯穿整页",
+      "evidence": "containerMaxWidth none",
+      "restraint": true
+    },
+    {
+      "trigger": "字重",
+      "decision": "全站只用 400",
+      "reason": "层级靠字号和字体切换(无衬线 / 像素),不靠加粗",
+      "evidence": "h1–button 全是 400",
+      "restraint": true
+    },
+    {
+      "trigger": "动效",
+      "decision": "只有走马灯、作品格滚动淡入(0.6s, y16)、少量循环小动画",
+      "reason": "信息站,不抢插画",
+      "evidence": "scroll-probe 3 组 reveal,其中 2 组在作品网格",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": {
+      "initial": {
+        "opacity": 0,
+        "y": 16
+      },
+      "transition": {
+        "duration": 0.6,
+        "ease": "ease"
+      },
+      "once": true,
+      "appliesTo": [
+        "work grid tiles"
+      ]
+    },
+    "loops": [
+      "marquee 45/30/20s linear",
+      "badge spin 24s",
+      "blink 1s steps(1)",
+      "soundbar 1.6s",
+      "book slideshow 8s steps(1)"
+    ],
+    "hover": {
+      "navLink": "color → #677483",
+      "tag": "bg → #d0fa66",
+      "productArt": "scale 1.03, 400ms",
+      "primaryButton": "bg → #677483"
+    }
+  },
+  "sections": [
+    {
+      "role": "announcement marquee",
+      "height": 34
+    },
+    {
+      "role": "nav",
+      "height": 57,
+      "position": "static"
+    },
+    {
+      "role": "hero",
+      "layout": "grid 50% / 1fr / 20%",
+      "height": 979
+    },
+    {
+      "role": "content (featured strip)",
+      "layout": "grid 2",
+      "height": 228
+    },
+    {
+      "role": "marquee (project names)",
+      "height": 66
+    },
+    {
+      "role": "grid (work, masonry 3 col)",
+      "height": 1366
+    },
+    {
+      "role": "content (book sale, flex 39.5% / 1fr)",
+      "height": 871
+    },
+    {
+      "role": "content (Patreon 3 col)",
+      "height": 732
+    },
+    {
+      "role": "content (radio header 3 col)",
+      "height": 248
+    },
+    {
+      "role": "showcase (radio visual + player)",
+      "height": 818
+    },
+    {
+      "role": "marquee (shop)",
+      "height": 77
+    },
+    {
+      "role": "pricing (shop 2×2)",
+      "height": 1072
+    },
+    {
+      "role": "footer (collage + 3 col)",
+      "height": 848
+    }
+  ],
+  "assets": [
+    {
+      "slot": "hero",
+      "kind": "image",
+      "ratio": "0.73",
+      "url": "https://images.unsplash.com/photo-1635183783375-98e857771351?w=800&h=1100&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Lesia and Serhii Artymovych — https://unsplash.com/photos/gx3CR7UabgM"
+    },
+    {
+      "slot": "latest",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1693513190160-53065d2b982c?w=600&h=600&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Marjan Sadeghi — https://unsplash.com/photos/97s1DGbdb_M"
+    },
+    {
+      "slot": "lowbattery",
+      "kind": "image",
+      "ratio": "0.8",
+      "url": "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=920&h=1150&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Lee Campbell — https://unsplash.com/photos/GI6L2pkiZgQ"
+    },
+    {
+      "slot": "copper",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://images.unsplash.com/photo-1509281373149-e957c6296406?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Ajeet Mestry — https://unsplash.com/photos/UBhpOIHnazM"
+    },
+    {
+      "slot": "night",
+      "kind": "image",
+      "ratio": "0.84",
+      "url": "https://images.unsplash.com/photo-1688039763740-9036cb5d566e?w=920&h=1095&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Koen Sweers — https://unsplash.com/photos/O6B3_2ylHLo"
+    },
+    {
+      "slot": "repair",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://images.unsplash.com/photo-1676630444903-163fe485c5d1?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Bermix Studio — https://unsplash.com/photos/y9RGeKyVpM8"
+    },
+    {
+      "slot": "signal",
+      "kind": "image",
+      "ratio": "0.67",
+      "url": "https://images.unsplash.com/photo-1764151825324-4be510cd1e0f?w=920&h=1373&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Oskar Kadaksoo — https://unsplash.com/photos/0JBIm-D_N80"
+    },
+    {
+      "slot": "solder",
+      "kind": "image",
+      "ratio": "0.84",
+      "url": "https://images.unsplash.com/photo-1581090465980-58ea88b43443?w=920&h=1095&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "ThisisEngineering — https://unsplash.com/photos/RfYU06eTL0s"
+    },
+    {
+      "slot": "bookA",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=1200&h=1200&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "emarts emarts — https://unsplash.com/photos/ZCTh4f4mv18"
+    },
+    {
+      "slot": "bookB",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1670830977838-d56c4af8e97e?w=1200&h=1200&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Myznik Egor — https://unsplash.com/photos/FS-BO7SAXg4"
+    },
+    {
+      "slot": "drawing",
+      "kind": "image",
+      "ratio": "0.68",
+      "url": "https://images.unsplash.com/photo-1593472807861-5bb884af28f6?w=900&h=1324&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Andrés Gómez — https://unsplash.com/photos/RP7cgKNW2-g"
+    },
+    {
+      "slot": "phone",
+      "kind": "image",
+      "ratio": "1.67",
+      "url": "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=680&h=408&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Daniel Schludi — https://unsplash.com/photos/mbGxz7pt0jM"
+    },
+    {
+      "slot": "thumbNotes",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1501618669935-18b6ecb13d6d?w=96&h=96&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125",
+      "credit": "Mike Tinnion — https://unsplash.com/photos/3ym6i13Y9LU"
+    },
+    {
+      "slot": "thumbHello",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=96&h=96&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125",
+      "credit": "Sebastian Banasiewcz — https://unsplash.com/photos/oXXc-s5nNy8"
+    },
+    {
+      "slot": "radio",
+      "kind": "image",
+      "ratio": "1.78",
+      "url": "https://images.unsplash.com/photo-1633294666093-ab54f43a947a?w=1600&h=900&q=80&auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.8",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Andrea De Santis — https://unsplash.com/photos/i2BcaGXomv0"
+    },
+    {
+      "slot": "pBook",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Jan Kahánek — https://unsplash.com/photos/g3O5ZtRk2E4"
+    },
+    {
+      "slot": "pPrint",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Crew — https://unsplash.com/photos/9u2GMRE8MdE"
+    },
+    {
+      "slot": "pGold",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1558882224-dda166733046?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Vinicius \"amnx\" Amano — https://unsplash.com/photos/17NCG_wOkMY"
+    },
+    {
+      "slot": "pTee",
+      "kind": "image",
+      "ratio": "1.0",
+      "url": "https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=1000&h=1000&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Luis Quintero — https://unsplash.com/photos/3qqiMT2LdR8"
+    },
+    {
+      "slot": "collage",
+      "kind": "image",
+      "ratio": "3.0",
+      "url": "https://images.unsplash.com/photo-1436918898788-ebce04d38e46?w=2840&h=946&q=80&auto=format&fit=crop",
+      "treatment": "grayscale contrast-125 mix-blend-multiply",
+      "credit": "Bruno Martins — https://unsplash.com/photos/OhJmwB4XWLE"
+    },
+    {
+      "slot": "logo + sticker",
+      "kind": "svg",
+      "credit": "self-drawn inline SVG"
+    }
+  ]
+}

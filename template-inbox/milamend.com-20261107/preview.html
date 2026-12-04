@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovelle · Daily hormone-balance drink for women</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500&family=Noto+Sans+SC:wght@400;500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  html { background: #fffbea; color: #00403a; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: #fffbea; font-family: "Outfit", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
+  h1, h2, h3 { font-weight: 500; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+  html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] .display { line-height: 1.3 !important; }
+  html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] .display { text-wrap: balance; }
+  html[lang="zh-CN"] p { text-wrap: pretty; }
+  .essential-wash { background-image: linear-gradient(to left top, rgba(255,106,25,.2) 15%, rgba(236,255,201,.2) 80%, #fffbea 100%); }
+  .peach-card { background-image: linear-gradient(135deg, #ffd3b0 0%, #fbe3b8 100%); }
+  .lime-fade { background-color: #ecffc9; background-image: linear-gradient(#fffbea, #ecffc9 22%); }
+  .card-shade { background-image: linear-gradient(rgba(0,0,0,0) 10%, rgba(0,0,0,.4) 65%); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 50s linear infinite; }
+  @keyframes pill-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .pill-dot { animation: pill-pulse 3s ease-in-out infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise .7s cubic-bezier(0,0,.2,1) both; }
+  .reveal { opacity: 0; transition: opacity .8s cubic-bezier(0,0,.2,1); }
+  .reveal.in { opacity: 1; }
+  @property --fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+  .stat-ring { --fill: 0; border-radius: 9999px; background: conic-gradient(#a8e06c calc(var(--fill) * 1turn), rgba(168,224,108,.3) 0); transition: --fill 1.4s cubic-bezier(.22,1,.36,1); }
+  .stat-ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%); }
+  .stat-hole { -webkit-mask: radial-gradient(circle, transparent 52%, #000 53%); mask: radial-gradient(circle, transparent 52%, #000 53%); }
+  .in .stat-ring { --fill: var(--to); }
+  .bar-fill { transform-origin: left center; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.22,1,.36,1); }
+  .in .bar-fill { transform: scaleX(var(--to)); }
+  .lang-btn { height: 28px; padding: 0 9px; border-radius: 9999px; font-family: "DM Mono", "Noto Sans SC", monospace; font-size: 12px; font-weight: 500; color: rgba(255,255,255,.75); transition: background-color .3s, color .3s; }
+  .lang-btn[aria-pressed="true"] { background: #fff4ca; color: #00403a; }
+  /* preview-only state classes (App.tsx swaps Tailwind classes instead) */
+  .menu-panel { display: none; }
+  .menu-panel.is-open { display: block; }
+  @media (min-width: 768px) { .menu-panel.is-open { display: none; } }
+  .face-back { opacity: 0; pointer-events: none; }
+  .why-card.open .face-back { opacity: 1; pointer-events: auto; }
+  .slide { width: 180px; height: 300px; opacity: .9; }
+  .slide.is-active { width: 280px; height: 380px; opacity: 1; }
+  @media (min-width: 768px) { .slide { width: 330px; height: 470px; } .slide.is-active { width: 422px; height: 562px; } }
+  .slide-name { display: none; }
+  .slide-name.is-active { display: block; }
+  .ritual-photo { display: block; aspect-ratio: 300 / 520; height: auto; object-fit: cover; border-radius: 28px; }
+  .pouch-move { will-change: transform; transform: rotate(4deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .pill-dot, .rise { animation: none !important; }
+    .reveal { opacity: 1; transition: none; }
+    .stat-ring, .bar-fill { transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Outfit,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:DM Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-3{left:.75rem;right:.75rem}.inset-x-4{left:1rem;right:1rem}.inset-x-8{left:2rem;right:2rem}.bottom-24{bottom:6rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.bottom-6{bottom:1.5rem}.bottom-8{bottom:2rem}.left-1\/2{left:50%}.left-5{left:1.25rem}.left-8{left:2rem}.right-4{right:1rem}.right-6{right:1.5rem}.right-8{right:2rem}.right-\[max\(180px\2c calc\(\(100\%_-_1080px\)\/2\)\)\]{right:max(180px,calc(50% - 540px))}.top-0{top:0}.top-1\/2{top:50%}.top-6{top:1.5rem}.top-8{top:2rem}.top-\[40px\]{top:40px}.top-\[70px\]{top:70px}.z-10{z-index:10}.z-50{z-index:50}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.-mb-\[66px\]{margin-bottom:-66px}.-mt-10{margin-top:-2.5rem}.-mt-6{margin-top:-1.5rem}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.inline-grid{display:inline-grid}.hidden{display:none}.aspect-\[3\/2\]{aspect-ratio:3/2}.size-1{width:.25rem;height:.25rem}.size-1\.5{width:.375rem;height:.375rem}.size-11{width:2.75rem;height:2.75rem}.size-6{width:1.5rem;height:1.5rem}.size-7{width:1.75rem;height:1.75rem}.size-\[110px\]{width:110px;height:110px}.size-\[150px\]{width:150px;height:150px}.size-\[72px\]{width:72px;height:72px}.size-full{width:100%;height:100%}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-7{height:1.75rem}.h-\[140px\]{height:140px}.h-\[200px\]{height:200px}.h-\[320px\]{height:320px}.h-\[380px\]{height:380px}.h-\[420px\]{height:420px}.h-\[46px\]{height:46px}.h-\[480px\]{height:480px}.h-\[52px\]{height:52px}.h-\[53px\]{height:53px}.h-\[54px\]{height:54px}.h-\[68px\]{height:68px}.h-\[74px\]{height:74px}.h-\[84px\]{height:84px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-\[112px\]{width:112px}.w-\[180px\]{width:180px}.w-\[200px\]{width:200px}.w-\[290px\]{width:290px}.w-\[300px\]{width:300px}.w-\[85\%\]{width:85%}.w-\[min\(422px\2c calc\(100\%-40px\)\)\]{width:min(422px,calc(100% - 40px))}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.min-w-\[168px\]{min-width:168px}.max-w-\[240px\]{max-width:240px}.max-w-\[440px\]{max-width:440px}.max-w-\[460px\]{max-width:460px}.max-w-\[500px\]{max-width:500px}.max-w-\[520px\]{max-width:520px}.max-w-\[600px\]{max-width:600px}.max-w-\[640px\]{max-width:640px}.max-w-\[680px\]{max-width:680px}.max-w-\[984px\]{max-width:984px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.-rotate-\[8deg\]{--tw-rotate:-8deg}.-rotate-\[8deg\],.rotate-\[-3deg\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-\[-3deg\]{--tw-rotate:-3deg}.-scale-x-100{--tw-scale-x:-1}.-scale-x-100,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.content-center{align-content:center}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded-2xl{border-radius:1rem}.rounded-\[12px\]{border-radius:12px}.rounded-\[20px\]{border-radius:20px}.rounded-\[24px\]{border-radius:24px}.rounded-\[50\%\]{border-radius:50%}.rounded-\[8px\]{border-radius:8px}.rounded-full{border-radius:9999px}.rounded-t-\[24px\]{border-top-left-radius:24px;border-top-right-radius:24px}.border{border-width:1px}.border-t{border-top-width:1px}.border-forest{--tw-border-opacity:1;border-color:rgb(0 64 58/var(--tw-border-opacity,1))}.border-rust{--tw-border-opacity:1;border-color:rgb(190 67 0/var(--tw-border-opacity,1))}.border-rust\/20{border-color:rgba(190,67,0,.2)}.border-rust\/40{border-color:rgba(190,67,0,.4)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.bg-\[\#003b17\]{--tw-bg-opacity:1;background-color:rgb(0 59 23/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-butter{--tw-bg-opacity:1;background-color:rgb(255 244 202/var(--tw-bg-opacity,1))}.bg-cream{--tw-bg-opacity:1;background-color:rgb(255 251 234/var(--tw-bg-opacity,1))}.bg-cream\/10{background-color:rgba(255,251,234,.1)}.bg-forest{--tw-bg-opacity:1;background-color:rgb(0 64 58/var(--tw-bg-opacity,1))}.bg-leaf{--tw-bg-opacity:1;background-color:rgb(168 224 108/var(--tw-bg-opacity,1))}.bg-leaf\/30{background-color:hsla(89,65%,65%,.3)}.bg-lime{--tw-bg-opacity:1;background-color:rgb(236 255 201/var(--tw-bg-opacity,1))}.bg-lime\/10{background-color:rgba(236,255,201,.1)}.bg-ocean{--tw-bg-opacity:1;background-color:rgb(62 104 163/var(--tw-bg-opacity,1))}.bg-rust{--tw-bg-opacity:1;background-color:rgb(190 67 0/var(--tw-bg-opacity,1))}.bg-rust\/70{background-color:rgba(190,67,0,.7)}.bg-sprout{--tw-bg-opacity:1;background-color:rgb(222 247 176/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.bg-white\/\[0\.04\]{background-color:hsla(0,0%,100%,.04)}.bg-white\/\[0\.07\]{background-color:hsla(0,0%,100%,.07)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-3{padding:.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0{padding-left:0;padding-right:0}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-10{padding-bottom:2.5rem}.pb-14{padding-bottom:3.5rem}.pb-16{padding-bottom:4rem}.pb-8{padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pr-1{padding-right:.25rem}.pr-1\.5{padding-right:.375rem}.pr-2{padding-right:.5rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-16{padding-top:4rem}.pt-24{padding-top:6rem}.pt-\[104px\]{padding-top:104px}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:DM Mono,Noto Sans SC,ui-monospace,monospace}.font-sans{font-family:Outfit,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.font-serif{font-family:Fraunces,Noto Sans SC,ui-serif,Georgia,serif}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[21px\]{font-size:21px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[32px\]{font-size:32px}.text-\[36px\]{font-size:36px}.text-\[44px\]{font-size:44px}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.08\]{line-height:1.08}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.375\]{line-height:1.375}.leading-\[1\.45\]{line-height:1.45}.leading-\[1\.55\]{line-height:1.55}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.06em\]{letter-spacing:.06em}.text-\[\#003b17\]{--tw-text-opacity:1;color:rgb(0 59 23/var(--tw-text-opacity,1))}.text-black\/60{color:rgba(0,0,0,.6)}.text-butter{--tw-text-opacity:1;color:rgb(255 244 202/var(--tw-text-opacity,1))}.text-butter\/80{color:rgba(255,244,202,.8)}.text-forest{--tw-text-opacity:1;color:rgb(0 64 58/var(--tw-text-opacity,1))}.text-forest\/80{color:rgba(0,64,58,.8)}.text-lime{--tw-text-opacity:1;color:rgb(236 255 201/var(--tw-text-opacity,1))}.text-lime\/60{color:rgba(236,255,201,.6)}.text-lime\/70{color:rgba(236,255,201,.7)}.text-lime\/80{color:rgba(236,255,201,.8)}.text-rust{--tw-text-opacity:1;color:rgb(190 67 0/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/80{color:hsla(0,0%,100%,.8)}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-90{opacity:.9}.shadow-\[0_8px_20px_rgba\(190\2c 67\2c 0\2c 0\.2\)\]{--tw-shadow:0 8px 20px rgba(190,67,0,.2);--tw-shadow-colored:0 8px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.brightness-\[0\.7\]{--tw-brightness:brightness(0.7)}.brightness-\[0\.7\],.drop-shadow-none{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-none{--tw-drop-shadow:drop-shadow(0 0 #0000)}.backdrop-blur-\[12px\]{--tw-backdrop-blur:blur(12px)}.backdrop-blur-\[12px\],.backdrop-blur-\[16px\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[16px\]{--tw-backdrop-blur:blur(16px)}.backdrop-blur-\[24px\]{--tw-backdrop-blur:blur(24px)}.backdrop-blur-\[24px\],.backdrop-blur-\[8px\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[8px\]{--tw-backdrop-blur:blur(8px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-\[width\2c height\2c opacity\]{transition-property:width,height,opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-opacity{transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-lime\/50::-moz-placeholder{color:rgba(236,255,201,.5)}.placeholder\:text-lime\/50::placeholder{color:rgba(236,255,201,.5)}.hover\:bg-\[\#002b27\]:hover{--tw-bg-opacity:1;background-color:rgb(0 43 39/var(--tw-bg-opacity,1))}.hover\:bg-rust:hover{--tw-bg-opacity:1;background-color:rgb(190 67 0/var(--tw-bg-opacity,1))}.hover\:bg-rust-dark:hover{--tw-bg-opacity:1;background-color:rgb(134 61 20/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-lime:hover{--tw-text-opacity:1;color:rgb(236 255 201/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-90:hover{opacity:.9}@media (min-width:768px){.md\:absolute{position:absolute}.md\:bottom-6{bottom:1.5rem}.md\:left-6{left:1.5rem}.md\:right-\[max\(200px\2c calc\(\(100\%_-_1040px\)\/2\)\)\]{right:max(200px,calc(50% - 520px))}.md\:top-8{top:2rem}.md\:top-\[150px\]{top:150px}.md\:col-span-2{grid-column:span 2/span 2}.md\:mx-\[max\(120px\2c calc\(\(100\%_-_1200px\)\/2\)\)\]{margin-left:max(120px,calc(50% - 600px));margin-right:max(120px,calc(50% - 600px))}.md\:-mb-\[88px\]{margin-bottom:-88px}.md\:-mt-10{margin-top:-2.5rem}.md\:mt-0{margin-top:0}.md\:mt-12{margin-top:3rem}.md\:mt-14{margin-top:3.5rem}.md\:mt-16{margin-top:4rem}.md\:mt-20{margin-top:5rem}.md\:mt-6{margin-top:1.5rem}.md\:mt-\[60px\]{margin-top:60px}.md\:block{display:block}.md\:inline{display:inline}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:size-\[220px\]{width:220px;height:220px}.md\:size-\[86px\]{width:86px;height:86px}.md\:h-14{height:3.5rem}.md\:h-16{height:4rem}.md\:h-24{height:6rem}.md\:h-\[120px\]{height:120px}.md\:h-\[260px\]{height:260px}.md\:h-\[420px\]{height:420px}.md\:h-\[480px\]{height:480px}.md\:h-\[560px\]{height:560px}.md\:h-\[562px\]{height:562px}.md\:h-\[700px\]{height:700px}.md\:h-\[844px\]{height:844px}.md\:h-\[92px\]{height:92px}.md\:min-h-\[765px\]{min-height:765px}.md\:w-\[160px\]{width:160px}.md\:w-\[240px\]{width:240px}.md\:w-\[300px\]{width:300px}.md\:w-\[320px\]{width:320px}.md\:w-\[375px\]{width:375px}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-end{justify-content:flex-end}.md\:gap-2{gap:.5rem}.md\:overflow-visible{overflow:visible}.md\:rounded-\[40px\]{border-radius:40px}.md\:rounded-t-\[40px\]{border-top-left-radius:40px;border-top-right-radius:40px}.md\:border-r{border-right-width:1px}.md\:border-white\/15{border-color:hsla(0,0%,100%,.15)}.md\:p-6{padding:1.5rem}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:px-16{padding-left:4rem;padding-right:4rem}.md\:px-5{padding-left:1.25rem;padding-right:1.25rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:px-\[30px\]{padding-left:30px;padding-right:30px}.md\:px-\[62px\]{padding-left:62px;padding-right:62px}.md\:px-\[max\(120px\2c calc\(\(100\%_-_1200px\)\/2\)\)\]{padding-left:max(120px,calc(50% - 600px));padding-right:max(120px,calc(50% - 600px))}.md\:py-0{padding-top:0;padding-bottom:0}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:py-4{padding-top:1rem;padding-bottom:1rem}.md\:py-\[112px\]{padding-top:112px;padding-bottom:112px}.md\:pb-\[120px\]{padding-bottom:120px}.md\:pb-\[88px\]{padding-bottom:88px}.md\:pl-6{padding-left:1.5rem}.md\:pr-1{padding-right:.25rem}.md\:pt-14{padding-top:3.5rem}.md\:pt-16{padding-top:4rem}.md\:pt-\[128px\]{padding-top:128px}.md\:pt-\[140px\]{padding-top:140px}.md\:text-\[14px\]{font-size:14px}.md\:text-\[21px\]{font-size:21px}.md\:text-\[24px\]{font-size:24px}.md\:text-\[30px\]{font-size:30px}.md\:text-\[32px\]{font-size:32px}.md\:text-\[34px\]{font-size:34px}.md\:text-\[48px\]{font-size:48px}.md\:text-\[54px\]{font-size:54px}}</style>
+</head>
+<body class="min-h-screen bg-cream font-sans font-medium text-forest">
+<main class="relative min-h-screen bg-cream font-sans font-medium text-forest">
+
+  <div class="flex h-10 items-center justify-center gap-3 bg-lime px-4 text-[15px] text-forest">
+    <span>Free shipping + a free tasting kit</span>
+    <a href="#shop" class="inline-flex h-7 items-center gap-1.5 rounded-full border border-rust/20 bg-butter px-3.5 text-[#003b17] transition-opacity duration-150 hover:opacity-90"><span class="size-1.5 rounded-full bg-[#003b17]"></span><small class="font-mono text-[12px] font-medium">Claim offer</small></a>
+  </div>
+
+  <header class="sticky top-0 z-50 -mb-[66px] h-[74px] md:-mb-[88px] md:h-24">
+    <nav class="relative mx-auto flex h-full max-w-[984px] items-center px-3 py-2.5 md:px-8 md:py-4">
+      <div class="rise flex h-full w-full items-center justify-between rounded-full border border-white/15 bg-black/40 pl-5 pr-1.5 text-white backdrop-blur-[12px] md:pl-6 md:pr-1">
+        <a href="#top" aria-label="Ovelle home" class="flex items-center gap-2"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="hidden size-7 md:block"><circle cx="16" cy="18" r="10" stroke="currentColor" stroke-width="2.4"/><path d="M16 8c0-3.6 2.8-6 6.6-6-.3 3.8-3 6-6.6 6z" fill="currentColor"/></svg><span class="font-serif text-[22px] tracking-[0.06em] md:text-[30px]">OVELLE</span></a>
+        <div class="hidden items-center gap-6 font-mono text-[16px] md:flex">
+          <a href="#shop" class="transition-colors duration-300 hover:text-lime">Shop</a>
+          <a href="#ingredients" class="transition-colors duration-300 hover:text-lime">Ingredients</a>
+          <a href="#journal" class="transition-colors duration-300 hover:text-lime">Journal</a>
+          <a href="#story" class="transition-colors duration-300 hover:text-lime">Our story</a>
+        </div>
+        <div class="flex items-center gap-1.5 md:gap-2">
+          <button type="button" aria-label="Account" class="hidden size-11 place-items-center rounded-full text-[18px] font-medium transition-colors duration-300 hover:text-lime md:grid"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></button>
+          <div role="group" aria-label="Language" class="flex items-center rounded-full border border-white/15 p-0.5">
+            <button type="button" data-lang="en" class="lang-btn">EN</button>
+            <button type="button" data-lang="zh" class="lang-btn">中文</button>
+          </div>
+          <a href="#shop" class="inline-flex h-12 items-center gap-2 rounded-full bg-rust px-4 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:h-14 md:px-5"><span class="hidden md:inline">Cart (0)</span><span class="md:hidden">(0)</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg></a>
+          <button type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" class="grid size-11 place-items-center rounded-full bg-white/10 md:hidden"><span class="icon-open"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg></span><span class="icon-close hidden"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button>
+        </div>
+      </div>
+      <div id="menu-panel" class="menu-panel absolute inset-x-3 top-[70px] rounded-[24px] bg-forest p-5 text-lime md:hidden">
+        <a href="#shop" class="block py-2.5 font-mono text-[16px]">Shop</a>
+        <a href="#ingredients" class="block py-2.5 font-mono text-[16px]">Ingredients</a>
+        <a href="#journal" class="block py-2.5 font-mono text-[16px]">Journal</a>
+        <a href="#story" class="block py-2.5 font-mono text-[16px]">Our story</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="top" class="relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:h-[844px] md:flex-row md:items-center md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-0">
+    <div class="relative z-10 max-w-[600px]">
+      <h1 class="display rise text-[28px] leading-[1.08] md:text-[54px]" style="animation-delay:.1s">Your daily ritual for feeling at home in yourself.</h1>
+      <p class="rise mt-5 max-w-[440px] text-[18px] leading-[1.375] text-white/80 md:mt-6 md:text-[21px]" style="animation-delay:.2s">A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women.</p>
+      <a href="#shop" class="rise mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:mt-12" style="animation-delay:.3s">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+    <div class="mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]">
+      <div id="hero-pouch" class="pouch-move"><img class="ritual-photo w-full drop-shadow-none" src="https://images.unsplash.com/photo-1621797350488-fb28c9217e3b?w=640&h=1110&q=80&auto=format&fit=crop" alt="Pink smoothie bowls topped with berries"></div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1536914629078-6fda32a00cd2?w=400&h=280&q=80&auto=format&fit=crop&crop=faces" alt="Portrait of a woman" class="absolute bottom-4 right-4 hidden h-[140px] w-[200px] rounded-full object-cover md:block">
+  </section>
+
+  <section id="ingredients" class="essential-wash relative overflow-hidden py-16 md:py-[112px]">
+    <div class="reveal relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]">
+      <h2 class="display max-w-[640px] text-[36px] leading-[1.08] text-rust md:text-[54px]">One simple, research-led formula for every stage of life</h2>
+      <p class="mt-6 max-w-[440px] text-[18px] leading-[1.375] text-black/60 md:text-[21px]">Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.</p>
+    </div>
+    <img class="ritual-photo pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" src="https://images.unsplash.com/photo-1758221052535-8119e3a816b7?w=640&h=1110&q=80&auto=format&fit=crop" alt="Herbal tea steeping in a glass pot">
+    <div class="relative z-10 mt-12 overflow-hidden md:mt-16">
+      <div class="marquee-track flex w-max"><div class="flex shrink-0 items-center gap-2 pr-2"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Hibiscus flower</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Myo-inositol</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Magnesium glycinate</span></div><img src="https://images.unsplash.com/photo-1530983820165-35b7aa38a105?w=320&h=240&q=80&auto=format&fit=crop" alt="Fresh raspberries" class="h-[84px] w-[112px] shrink-0 rounded-full object-cover shadow-[0_8px_20px_rgba(190,67,0,0.2)] md:h-[120px] md:w-[160px]"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Vitamin B6</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Chromium</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Cinnamon bark</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Spearmint leaf</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Vitamin D3</span></div><img src="https://images.unsplash.com/photo-1775807554280-c56902eda335?w=320&h=240&q=80&auto=format&fit=crop" alt="Hibiscus flower in bloom" class="h-[84px] w-[112px] shrink-0 rounded-full object-cover shadow-[0_8px_20px_rgba(190,67,0,0.2)] md:h-[120px] md:w-[160px]"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Zinc</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Folate</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Tart cherry</span></div></div><div class="flex shrink-0 items-center gap-2 pr-2" aria-hidden="true"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Hibiscus flower</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Myo-inositol</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Magnesium glycinate</span></div><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1530983820165-35b7aa38a105?w=320&h=240&q=80&auto=format&fit=crop" alt="Fresh raspberries" class="h-[84px] w-[112px] shrink-0 rounded-full object-cover shadow-[0_8px_20px_rgba(190,67,0,0.2)] md:h-[120px] md:w-[160px]"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Vitamin B6</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Chromium</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Cinnamon bark</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Spearmint leaf</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Vitamin D3</span></div><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1775807554280-c56902eda335?w=320&h=240&q=80&auto=format&fit=crop" alt="Hibiscus flower in bloom" class="h-[84px] w-[112px] shrink-0 rounded-full object-cover shadow-[0_8px_20px_rgba(190,67,0,0.2)] md:h-[120px] md:w-[160px]"><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Zinc</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Folate</span></div><div class="flex h-16 min-w-[168px] shrink-0 items-center justify-center gap-3 rounded-full border border-rust/40 bg-cream/10 px-6 text-[18px] text-rust backdrop-blur-[24px] md:h-[92px] md:px-[30px] md:text-[21px]"><span class="pill-dot h-2.5 w-1.5 rounded-full bg-rust"></span><span>Tart cherry</span></div></div></div>
+    </div>
+  </section>
+
+  <div id="shop" class="peach-card reveal relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-[max(120px,calc((100%_-_1200px)/2))] md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0">
+    <div>
+      <p role="heading" aria-level="2" class="display text-[36px] leading-[1.08] text-rust md:text-[54px]">Hormone care, made simple</p>
+      <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase text-rust">
+        <span class="flex" role="img" aria-label="Rated 4.8 out of 5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+        <a href="#reviews" class="underline underline-offset-2">4.8</a>
+        <span class="size-1 rounded-full bg-rust"></span>
+        <a href="#reviews" class="underline underline-offset-2">Loved by 60,000+ members</a>
+      </div>
+      <a href="#shop" class="mt-9 inline-flex h-[52px] items-center gap-2 rounded-full bg-rust px-5 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+    <img class="ritual-photo mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" src="https://images.unsplash.com/photo-1504855328839-2f4baf9e0fd7?w=640&h=1110&q=80&auto=format&fit=crop" alt="Strawberry smoothie bowl with fresh flowers">
+  </div>
+
+  <section class="relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16">
+    <div class="reveal px-2">
+      <h2 class="display text-[36px] leading-[1.08] text-butter md:text-[54px]">Why women stay with Ovelle</h2>
+      <p class="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.375] text-butter/80 md:text-[21px]">One glass a day, a short list of things to like. We test every batch with independent labs and print exactly what goes into each scoop, so nothing about your routine is a guess.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-1 gap-2 md:mt-12 md:grid-cols-3">
+      <div class="why-card reveal relative h-[480px] text-left md:h-[560px]" style="transition-delay:0.00s">
+        <div class="absolute inset-0 overflow-hidden rounded-[24px] bg-lime/10">
+          <img src="https://images.unsplash.com/photo-1728320807529-ec4a80b5f33f?w=800&h=1200&q=80&auto=format&fit=crop" alt="Herbal tea in a glass pot" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <div class="card-shade absolute inset-0"></div>
+          <span class="absolute left-8 top-8 grid size-6 place-items-center rounded-full border border-white font-mono text-[12px] text-white">1</span>
+          <h3 class="absolute inset-x-8 bottom-24 text-center text-[28px] leading-[1.08] text-white md:text-[34px]">Tested, then tested again</h3>
+          <button type="button" aria-label="Show details" class="card-open absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </div>
+        <div class="face-back absolute inset-0 rounded-[24px] bg-forest p-8 transition-opacity duration-500">
+          <h3 class="text-[28px] leading-[1.08] text-lime md:text-[34px]">Tested, then tested again</h3>
+          <p class="mt-5 text-[18px] leading-[1.375] text-lime/80">Every batch is checked by an independent lab for purity and heavy metals before it ships. Results for each lot are published, and you can look yours up with the code on the pouch.</p>
+          <button type="button" aria-label="Hide details" class="card-close absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="why-card reveal relative h-[480px] text-left md:h-[560px]" style="transition-delay:0.08s">
+        <div class="absolute inset-0 overflow-hidden rounded-[24px] bg-lime/10">
+          <img src="https://images.unsplash.com/photo-1545386673-7723f55e5490?w=800&h=1200&q=80&auto=format&fit=crop" alt="Woman with a mug by the window" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <div class="card-shade absolute inset-0"></div>
+          <span class="absolute left-8 top-8 grid size-6 place-items-center rounded-full border border-white font-mono text-[12px] text-white">2</span>
+          <h3 class="absolute inset-x-8 bottom-24 text-center text-[28px] leading-[1.08] text-white md:text-[34px]">Built for real routines</h3>
+          <button type="button" aria-label="Show details" class="card-open absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </div>
+        <div class="face-back absolute inset-0 rounded-[24px] bg-forest p-8 transition-opacity duration-500">
+          <h3 class="text-[28px] leading-[1.08] text-lime md:text-[34px]">Built for real routines</h3>
+          <p class="mt-5 text-[18px] leading-[1.375] text-lime/80">Ovelle was designed with dietitians to fit a normal morning: stir into cold water, sip it on the way out, done. No pills to count and no extra steps on the busy days.</p>
+          <button type="button" aria-label="Hide details" class="card-close absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="why-card reveal relative h-[480px] text-left md:h-[560px]" style="transition-delay:0.16s">
+        <div class="absolute inset-0 overflow-hidden rounded-[24px] bg-lime/10">
+          <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=800&h=1200&q=80&auto=format&fit=crop" alt="Iced hibiscus drinks with mint" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <div class="card-shade absolute inset-0"></div>
+          <span class="absolute left-8 top-8 grid size-6 place-items-center rounded-full border border-white font-mono text-[12px] text-white">3</span>
+          <h3 class="absolute inset-x-8 bottom-24 text-center text-[28px] leading-[1.08] text-white md:text-[34px]">One scoop, many ways</h3>
+          <button type="button" aria-label="Show details" class="card-open absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </div>
+        <div class="face-back absolute inset-0 rounded-[24px] bg-forest p-8 transition-opacity duration-500">
+          <h3 class="text-[28px] leading-[1.08] text-lime md:text-[34px]">One scoop, many ways</h3>
+          <p class="mt-5 text-[18px] leading-[1.375] text-lime/80">Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings.</p>
+          <button type="button" aria-label="Hide details" class="card-close absolute bottom-8 right-8 grid h-11 w-14 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white backdrop-blur-[8px] transition-colors duration-300 hover:bg-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="science" class="-mt-10 bg-lime px-5 pt-24 pb-16 text-center md:px-[max(120px,calc((100%_-_1200px)/2))] md:pt-[128px] md:pb-[88px]">
+    <div class="reveal">
+      <h2 class="display text-[36px] leading-[1.08] text-forest md:text-[54px]">The numbers behind the ritual</h2>
+      <p class="mx-auto mt-5 max-w-[640px] text-[18px] leading-[1.375] text-forest/80 md:text-[21px]">From a twelve-week survey of 412 Ovelle members aged 21 to 48. Self-reported answers, not a clinical study.</p>
+    </div>
+    <div id="stat-row" class="reveal mt-10 flex gap-2 overflow-x-auto md:mt-14 md:grid md:grid-cols-3 md:overflow-visible">
+        <div class="relative h-[320px] w-[85%] shrink-0 overflow-hidden rounded-[20px] bg-sprout p-6 text-left md:h-[420px] md:w-auto">
+          <p class="text-[44px] leading-none text-forest md:text-[54px]">91%</p>
+          <p class="mt-2 max-w-[240px] text-[18px] leading-[1.375] text-forest/80">said the ritual was easy to keep up every day</p>
+          <div class="absolute bottom-6 right-6"><div class="stat-ring relative size-[150px] md:size-[220px]" style="--to:0.91"></div></div>
+        </div>
+        <div class="relative h-[320px] w-[85%] shrink-0 overflow-hidden rounded-[20px] bg-sprout p-6 text-left md:h-[420px] md:w-auto">
+          <p class="text-[44px] leading-none text-forest md:text-[54px]">84%</p>
+          <p class="mt-2 max-w-[240px] text-[18px] leading-[1.375] text-forest/80">enjoyed the taste with no added sugar</p>
+          <div class="absolute bottom-6 right-6"><div class="w-[200px] space-y-3 md:w-[240px]"><div class="h-12 overflow-hidden rounded-2xl bg-leaf/30 md:h-16"><div class="bar-fill h-full rounded-2xl bg-leaf" style="--to:0.84"></div></div><div class="h-12 overflow-hidden rounded-2xl bg-leaf/30 md:h-16"><div class="bar-fill h-full rounded-2xl bg-leaf" style="--to:0.62"></div></div></div></div>
+        </div>
+        <div class="relative h-[320px] w-[85%] shrink-0 overflow-hidden rounded-[20px] bg-sprout p-6 text-left md:h-[420px] md:w-auto">
+          <p class="text-[44px] leading-none text-forest md:text-[54px]">79%</p>
+          <p class="mt-2 max-w-[240px] text-[18px] leading-[1.375] text-forest/80">reordered after finishing their first pouch</p>
+          <div class="absolute bottom-6 right-6"><div class="stat-ring stat-hole relative size-[150px] md:size-[220px]" style="--to:0.79"></div></div>
+        </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="bg-cream px-0 pt-16 pb-14 md:pt-[140px] md:pb-[120px]">
+    <h2 class="display reveal mx-auto max-w-[984px] px-5 text-center text-[36px] leading-[1.08] text-rust md:text-[54px]">None of this would exist without the women who shaped it</h2>
+    <div id="slides" class="reveal mt-8 flex h-[380px] items-center justify-center gap-2 overflow-hidden md:mt-[60px] md:h-[562px]">
+      <div class="slide relative shrink-0 overflow-hidden rounded-[24px] transition-[width,height,opacity] duration-500 ease-out" data-i="0">
+          <img src="https://images.unsplash.com/photo-1604082196743-b651e6c3c83e?w=844&h=1124&q=80&auto=format&fit=crop" alt="Woman holding a glass of red drink" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <p class="absolute inset-x-4 top-6 text-center text-[18px] leading-tight text-white md:top-8 md:text-[24px]">Week 6 of my morning glass</p>
+        </div><div class="slide relative shrink-0 overflow-hidden rounded-[24px] bg-butter p-5 transition-[width,height,opacity] duration-500 ease-out md:p-6" data-i="1">
+          <img src="https://images.unsplash.com/photo-1461468611824-46457c0e11fd?w=1120&h=744&q=80&auto=format&fit=crop" alt="Person looking out over the sea" loading="lazy" class="aspect-[3/2] w-full rounded-[12px] object-cover">
+          <div class="mt-4 space-y-3 text-[13px] leading-snug text-rust md:text-[14px]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+            <p>We started Ovelle with a few hundred women who were tired of choosing between being brushed off and taking something they could not stand.</p>
+            <p>We wanted the in-between option to finally exist.</p>
+          </div>
+          <p class="absolute bottom-5 left-5 text-[13px] text-rust md:bottom-6 md:left-6">— Ines, founder</p>
+        </div><div class="slide relative shrink-0 overflow-hidden rounded-[24px] transition-[width,height,opacity] duration-500 ease-out" data-i="2">
+          <img src="https://images.unsplash.com/photo-1512767549576-fec05bcc5305?w=844&h=1124&q=80&auto=format&fit=crop" alt="Woman sipping from a mug" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <p class="absolute inset-x-4 top-6 text-center text-[18px] leading-tight text-white md:top-8 md:text-[24px]">My desk-drawer staple</p>
+        </div><div class="slide relative shrink-0 overflow-hidden rounded-[24px] transition-[width,height,opacity] duration-500 ease-out" data-i="3">
+          <img src="https://images.unsplash.com/photo-1613279060105-b851f33ca66b?w=844&h=1124&q=80&auto=format&fit=crop" alt="Hand holding an iced pink drink by the sea" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <p class="absolute inset-x-4 top-6 text-center text-[18px] leading-tight text-white md:top-8 md:text-[24px]">Iced, with lots of mint</p>
+        </div><div class="slide relative shrink-0 overflow-hidden rounded-[24px] transition-[width,height,opacity] duration-500 ease-out" data-i="4">
+          <img src="https://images.unsplash.com/photo-1762222378422-f0e3a236bc4a?w=844&h=1124&q=80&auto=format&fit=crop" alt="Woman in sunglasses at golden hour" loading="lazy" class="absolute inset-0 size-full object-cover">
+          <p class="absolute inset-x-4 top-6 text-center text-[18px] leading-tight text-white md:top-8 md:text-[24px]">The one pouch I always reorder</p>
+        </div>
+    </div>
+    <div class="mx-auto mt-4 flex w-[min(422px,calc(100%-40px))] items-center justify-between md:mt-6">
+      <button type="button" id="prev" aria-label="Previous" class="grid h-[68px] w-11 place-items-center rounded-full border border-rust text-rust transition-colors duration-300 hover:bg-rust hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="text-center"><div class="slide-name" data-i="0"><p class="text-[24px] text-rust md:text-[30px]">Maya R.</p><p class="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified Ovelle member</span></p></div><div class="slide-name" data-i="1"><p class="text-[24px] text-rust md:text-[30px]">Ines</p><p class="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Founder</span></p></div><div class="slide-name" data-i="2"><p class="text-[24px] text-rust md:text-[30px]">Priya N.</p><p class="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified Ovelle member</span></p></div><div class="slide-name" data-i="3"><p class="text-[24px] text-rust md:text-[30px]">Jo L.</p><p class="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified Ovelle member</span></p></div><div class="slide-name" data-i="4"><p class="text-[24px] text-rust md:text-[30px]">Camille D.</p><p class="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified Ovelle member</span></p></div></div>
+      <button type="button" id="next" aria-label="Next" class="grid h-[68px] w-11 place-items-center rounded-full border border-rust text-rust transition-colors duration-300 hover:bg-rust hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </section>
+
+  <section class="lime-fade px-2 py-10 md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-[112px]">
+    <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
+      <div class="reveal flex flex-col items-center rounded-[24px] bg-forest px-5 py-10 text-center text-lime md:min-h-[765px] md:px-16">
+        <h2 class="display text-[32px] leading-[1.08] md:text-[48px]">Reviewed by registered dietitians</h2>
+        <img src="https://images.unsplash.com/photo-1582079768381-0e81b88db423?w=750&h=520&q=80&auto=format&fit=crop" alt="Woman reading at a table" loading="lazy" class="mt-9 h-[200px] w-[290px] rounded-[50%] object-cover md:h-[260px] md:w-[375px]">
+        <p class="mt-9 max-w-[460px] text-[18px] leading-[1.55]">“Ovelle is one of the few blends I have seen that thinks about the whole day, not a single ingredient.”</p>
+        <p class="mt-6 font-mono text-[12px]">Dana Whitcombe, RD</p>
+        <p class="mt-1 font-mono text-[12px] text-lime/60">Nutrition advisor</p>
+        <div class="mt-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="-scale-x-100"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><span class="font-serif text-[20px] leading-none">Dietitian pick</span><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+        <p class="mt-2 flex items-center gap-1.5 text-[15px] text-lime/80"><span>Chosen by 800+ practitioners</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></p>
+      </div>
+      <div class="reveal flex flex-col items-center rounded-[24px] border border-forest px-5 py-10 text-center text-forest md:min-h-[765px] md:px-16">
+        <h2 class="display text-[32px] leading-[1.08] md:text-[48px]">Made with care at every step</h2>
+        <div class="relative mt-9 h-[200px] w-[290px] overflow-hidden rounded-[50%] md:h-[260px] md:w-[375px]">
+          <img src="https://images.unsplash.com/photo-1757399905602-2ba223fffdba?w=750&h=520&q=80&auto=format&fit=crop" alt="A cup of hibiscus tea with a flower" loading="lazy" class="size-full object-cover">
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white/30 px-4 py-2 text-[14px] text-white backdrop-blur-[16px]">Third-party tested</span>
+        </div>
+        <p class="mt-9 max-w-[500px] text-[18px] leading-[1.375] md:text-[21px]">From choosing suppliers who share their test results to checking every finished batch in an independent lab, we look closely at each stage so you never have to wonder what is in the pouch.</p>
+        <a href="#science" class="mt-9 inline-flex h-[53px] items-center gap-2 rounded-full bg-forest px-5 font-mono text-[16px] text-lime transition-colors duration-300 hover:bg-[#002b27]">How we test <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative grid h-[420px] place-items-center overflow-hidden rounded-t-[24px] bg-forest px-5 text-center md:h-[480px] md:rounded-t-[40px]">
+    <img src="https://images.unsplash.com/photo-1780298481643-bbab539236aa?w=1920&h=640&q=80&auto=format&fit=crop" alt="Woman gathering plants in a sunny field" loading="lazy" class="absolute inset-0 size-full object-cover brightness-[0.7]">
+    <div class="reveal relative z-10 max-w-[440px]">
+      <h2 class="display text-[24px] leading-[1.25] text-white md:text-[32px]">Start your own morning ritual</h2>
+      <p class="mt-4 text-[18px] leading-[1.55] text-white/80">Join thousands of women who made one small habit part of their day.</p>
+      <a href="#shop" class="btn-glass mt-8 inline-flex h-[53px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-5 font-mono text-[16px] text-white backdrop-blur-[12px] transition-colors duration-300 hover:bg-white/20">Shop now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+  </section>
+
+  <footer class="relative -mt-6 grid grid-cols-1 rounded-t-[24px] bg-forest text-lime md:-mt-10 md:grid-cols-2 md:rounded-t-[40px]">
+    <div class="reveal flex flex-col justify-between gap-10 px-6 pt-12 pb-8 md:border-r md:border-white/15 md:px-[62px] md:pt-16">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="size-[110px] text-lime"><circle cx="16" cy="18" r="10" stroke="currentColor" stroke-width="2.4"/><path d="M16 8c0-3.6 2.8-6 6.6-6-.3 3.8-3 6-6.6 6z" fill="currentColor"/></svg>
+      <div class="flex flex-wrap items-center gap-6">
+        <div class="whitespace-nowrap">
+          <span class="mr-2 inline-block size-[72px] overflow-hidden rounded-[8px] align-middle md:size-[86px]"><img src="https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?w=344&h=344&q=80&auto=format&fit=crop" alt="Fresh raspberries up close" loading="lazy" class="size-full object-cover"></span><span class="mr-2 inline-block size-[72px] overflow-hidden rounded-[8px] align-middle md:size-[86px]"><img src="https://images.unsplash.com/photo-1563636680-28d36aeb83a4?w=344&h=344&q=80&auto=format&fit=crop" alt="A cup of red tea" loading="lazy" class="size-full object-cover"></span><span class="mr-2 inline-block size-[72px] overflow-hidden rounded-[8px] align-middle md:size-[86px]"><img src="https://images.unsplash.com/photo-1523909693274-b57f4aea34cc?w=344&h=344&q=80&auto=format&fit=crop" alt="Coral flowers in bloom" loading="lazy" class="size-full object-cover"></span><span class="inline-grid size-[72px] place-items-center content-center gap-1 rounded-[8px] bg-rust/70 align-middle md:size-[86px]"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span class="text-[20px] leading-none">+99</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="#" aria-label="Instagram" class="transition-colors duration-300 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" aria-label="YouTube" class="transition-colors duration-300 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+          <a href="#" aria-label="Facebook" class="transition-colors duration-300 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal px-6 pb-10 md:px-10 md:pt-14">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-3">
+        <div><p class="font-mono text-[12px] uppercase tracking-[0.06em] text-lime/60">Shop</p><ul class="mt-6 space-y-4 text-[15px]"><li><a href="#" class="transition-colors duration-300 hover:text-white">Daily Balance</a></li></ul></div>
+        <div><p class="font-mono text-[12px] uppercase tracking-[0.06em] text-lime/60">Learn</p><ul class="mt-6 space-y-4 text-[15px]"><li><a href="#" class="transition-colors duration-300 hover:text-white">Ingredients</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">Our story</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">Journal</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">FAQ</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">Wholesale</a></li></ul></div>
+        <div><p class="font-mono text-[12px] uppercase tracking-[0.06em] text-lime/60">Account</p><ul class="mt-6 space-y-4 text-[15px]"><li><a href="#" class="transition-colors duration-300 hover:text-white">Log in</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">Help center</a></li><li><a href="#" class="transition-colors duration-300 hover:text-white">Contact</a></li></ul></div>
+      </div>
+      <p class="mt-8 rounded-[8px] bg-white/[0.04] p-3 text-[14px] leading-[1.45] text-lime/70">*Ovelle is a food supplement. It is not intended to diagnose, treat, cure or prevent any condition. Talk to your clinician before starting a new supplement.</p>
+      <div class="mt-10 border-t border-white/15 pt-10">
+        <h3 class="text-[21px]">Get the Ovelle letter</h3>
+        <p class="mt-4 max-w-[520px] text-[14px] leading-[1.45] text-lime/60">Recipes, ingredient deep-dives and early access to new flavours. Unsubscribe whenever you like.</p>
+        <form id="news" class="mt-6 flex h-[54px] max-w-[500px] items-center rounded-full border border-white/15 bg-white/[0.04] pl-5 pr-1">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" class="min-w-0 flex-1 bg-transparent text-[15px] text-lime placeholder:text-lime/50 outline-none">
+          <button type="submit" class="inline-flex h-[46px] items-center gap-1.5 rounded-full border border-white/15 px-4 font-mono text-[14px] transition-colors duration-300 hover:bg-white/10">Subscribe <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <div class="grid gap-3 border-t border-white/15 px-6 py-6 text-[15px] md:col-span-2 md:grid-cols-2 md:px-[62px]">
+      <a href="#affiliate" class="inline-flex items-center gap-1 transition-colors duration-300 hover:text-white">Affiliate program <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
+        <a href="#" class="transition-colors duration-300 hover:text-white">Privacy</a>
+        <a href="#" class="transition-colors duration-300 hover:text-white">Terms</a>
+        <span class="text-lime/70">© 2026 Ovelle Inc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // reveal
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  // hero pouch follows scroll: y 0 -> 180px, rotate 4 -> -6deg over 600px
+  var pouch = document.getElementById("hero-pouch");
+  function onScroll() {
+    if (reduce) return;
+    var p = Math.min(1, Math.max(0, window.scrollY / 600));
+    pouch.style.transform = "translateY(" + (p * 180).toFixed(1) + "px) rotate(" + (4 - p * 10).toFixed(2) + "deg)";
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // mobile menu
+  var mb = document.getElementById("menu-btn"), mp = document.getElementById("menu-panel");
+  function setMenu(open) {
+    mp.classList.toggle("is-open", open);
+    mb.setAttribute("aria-expanded", String(open));
+    mb.querySelector(".icon-open").classList.toggle("hidden", open);
+    mb.querySelector(".icon-close").classList.toggle("hidden", !open);
+    var zh = document.documentElement.lang === "zh-CN";
+    mb.setAttribute("aria-label", open ? (zh ? "关闭菜单" : "Close menu") : (zh ? "打开菜单" : "Open menu"));
+  }
+  mb.addEventListener("click", function () { setMenu(!mp.classList.contains("is-open")); });
+  mp.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  // why cards flip
+  document.querySelectorAll(".why-card").forEach(function (c) {
+    c.querySelector(".card-open").addEventListener("click", function () { c.classList.add("open"); });
+    c.querySelector(".card-close").addEventListener("click", function () { c.classList.remove("open"); });
+  });
+  // community slides: active one in the middle
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var names = Array.prototype.slice.call(document.querySelectorAll(".slide-name"));
+  var n = slides.length, cur = 2;
+  function render() {
+    for (var k = -2; k <= 2; k++) {
+      var idx = ((cur + k) % n + n) % n;
+      slides[idx].style.order = String(k + 2);
+      slides[idx].classList.toggle("is-active", k === 0);
+    }
+    names.forEach(function (el, i) { el.classList.toggle("is-active", i === cur); });
+  }
+  document.getElementById("prev").addEventListener("click", function () { cur = (cur - 1 + n) % n; render(); });
+  document.getElementById("next").addEventListener("click", function () { cur = (cur + 1) % n; render(); });
+  render();
+  // newsletter
+  document.getElementById("news").addEventListener("submit", function (e) { e.preventDefault(); e.target.reset(); });
+})();
+</script>
+<script>
+const I18N = { zh: {
+ "Ovelle · Daily hormone-balance drink for women": "Ovelle · 女性每日平衡饮",
+ "Free shipping + a free tasting kit": "免运费，再送一份试饮装",
+ "Claim offer": "领取优惠",
+ "Ovelle home": "Ovelle 首页",
+ "Shop": "选购",
+ "Ingredients": "成分",
+ "Journal": "专栏",
+ "Our story": "品牌故事",
+ "Account": "账户",
+ "Language": "语言",
+ "Cart (0)": "购物车 (0)",
+ "Open menu": "打开菜单",
+ "Close menu": "关闭菜单",
+ "Your daily ritual for feeling at home in yourself.": "每天一杯，找回自在的自己。",
+ "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women.": "洛神花莓果风味冲饮，含十一种有研究依据的成分，轻松放进忙碌女性的每个早晨。",
+ "Shop now": "立即选购",
+ "Portrait of a woman": "女性肖像",
+ "Pink smoothie bowls topped with berries": "铺满莓果的粉色奶昔碗",
+ "Strawberry smoothie bowl with fresh flowers": "点缀鲜花的草莓奶昔碗",
+ "Herbal tea steeping in a glass pot": "玻璃壶里正在泡的花草茶",
+ "One simple, research-led formula for every stage of life": "一份简单、有研究依据的配方，陪你走过每个阶段",
+ "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.": "无论处在人生哪个阶段，Ovelle 都给你一套简单的日常习惯，陪你度过激素让人不好过的日子。",
+ "Hibiscus flower": "洛神花",
+ "Myo-inositol": "肌醇",
+ "Magnesium glycinate": "甘氨酸镁",
+ "Vitamin B6": "维生素 B6",
+ "Chromium": "铬",
+ "Cinnamon bark": "肉桂皮",
+ "Spearmint leaf": "留兰香叶",
+ "Vitamin D3": "维生素 D3",
+ "Zinc": "锌",
+ "Folate": "叶酸",
+ "Tart cherry": "酸樱桃",
+ "Fresh raspberries": "新鲜覆盆子",
+ "Hibiscus flower in bloom": "盛开的木槿花",
+ "Hormone care, made simple": "激素养护，其实很简单",
+ "Rated 4.8 out of 5": "评分 4.8 / 5",
+ "Loved by 60,000+ members": "60,000+ 位会员的选择",
+ "Why women stay with Ovelle": "她们为什么留在 Ovelle",
+ "One glass a day, a short list of things to like. We test every batch with independent labs and print exactly what goes into each scoop, so nothing about your routine is a guess.": "每天一杯，喜欢的理由却不少。每一批都送独立实验室检测，每一勺放了什么都印得清清楚楚，你的日常不用靠猜。",
+ "Show details": "查看详情",
+ "Hide details": "收起详情",
+ "Herbal tea in a glass pot": "玻璃壶里的花草茶",
+ "Tested, then tested again": "检测，再检测",
+ "Every batch is checked by an independent lab for purity and heavy metals before it ships. Results for each lot are published, and you can look yours up with the code on the pouch.": "每一批出厂前都由独立实验室检测纯度和重金属。各批次结果全部公开，用袋子上的批号就能查到你手里这一袋。",
+ "Woman with a mug by the window": "窗边端着杯子的女人",
+ "Built for real routines": "为真实的日常而设计",
+ "Ovelle was designed with dietitians to fit a normal morning: stir into cold water, sip it on the way out, done. No pills to count and no extra steps on the busy days.": "Ovelle 和营养师一起设计，刚好放进普通的早晨：倒进凉水搅一搅，出门路上喝完就好。不用数药片，忙的日子也不多一道步骤。",
+ "Iced hibiscus drinks with mint": "加了薄荷的冰镇洛神花饮",
+ "One scoop, many ways": "一勺，多种喝法",
+ "Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings.": "兑气泡水、打进奶昔或者直接加冰都行。洛神花和莓果的味道三种喝法都站得住，每袋三十份。",
+ "The numbers behind the ritual": "这份习惯背后的数字",
+ "From a twelve-week survey of 412 Ovelle members aged 21 to 48. Self-reported answers, not a clinical study.": "数据来自 412 位 21–48 岁会员为期十二周的问卷，均为自我报告，并非临床研究。",
+ "said the ritual was easy to keep up every day": "表示这个习惯每天都能轻松坚持",
+ "enjoyed the taste with no added sugar": "喜欢它不加糖的味道",
+ "reordered after finishing their first pouch": "喝完第一袋后选择回购",
+ "None of this would exist without the women who shaped it": "没有一路参与的她们，就没有今天的 Ovelle",
+ "Woman holding a glass of red drink": "端着一杯红色饮品的女人",
+ "Week 6 of my morning glass": "早晨一杯，第 6 周",
+ "Person looking out over the sea": "眺望大海的人",
+ "We started Ovelle with a few hundred women who were tired of choosing between being brushed off and taking something they could not stand.": "我们和几百位女性一起创办了 Ovelle。她们受够了只有两条路：要么被一句“没事”打发，要么吃自己根本受不了的东西。",
+ "We wanted the in-between option to finally exist.": "我们想让中间那条路终于出现。",
+ "— Ines, founder": "— Ines，创始人",
+ "Woman sipping from a mug": "捧着杯子小口喝的女人",
+ "My desk-drawer staple": "办公桌抽屉常备",
+ "Hand holding an iced pink drink by the sea": "海边手里的一杯冰粉色饮品",
+ "Iced, with lots of mint": "加冰，多放薄荷",
+ "Woman in sunglasses at golden hour": "夕阳下戴墨镜的女人",
+ "The one pouch I always reorder": "唯一一直回购的那一袋",
+ "Previous": "上一位",
+ "Next": "下一位",
+ "Verified Ovelle member": "Ovelle 认证会员",
+ "Founder": "创始人",
+ "Reviewed by registered dietitians": "由注册营养师把关",
+ "Woman reading at a table": "伏案阅读的女性",
+ "“Ovelle is one of the few blends I have seen that thinks about the whole day, not a single ingredient.”": "“在我见过的配方里，Ovelle 是少数考虑一整天、而不只盯着某一种成分的。”",
+ "Nutrition advisor": "营养顾问",
+ "Dietitian pick": "营养师之选",
+ "Chosen by 800+ practitioners": "800+ 位从业者推荐",
+ "Made with care at every step": "每一步都用心",
+ "A cup of hibiscus tea with a flower": "一杯点缀着小花的洛神花茶",
+ "Third-party tested": "第三方检测",
+ "From choosing suppliers who share their test results to checking every finished batch in an independent lab, we look closely at each stage so you never have to wonder what is in the pouch.": "从挑选愿意公开检测结果的供应商，到把每一批成品送进独立实验室，每个环节我们都盯得很紧，你永远不必猜袋子里装了什么。",
+ "How we test": "检测流程",
+ "Woman gathering plants in a sunny field": "在阳光田野里采草的女人",
+ "Start your own morning ritual": "开始属于你的早晨习惯",
+ "Join thousands of women who made one small habit part of their day.": "加入成千上万位女性，把一个小习惯放进每一天。",
+ "Fresh raspberries up close": "新鲜覆盆子特写",
+ "A cup of red tea": "一杯红色花草茶",
+ "Coral flowers in bloom": "盛开的珊瑚色花朵",
+ "Learn": "了解",
+ "FAQ": "常见问题",
+ "Wholesale": "批发合作",
+ "Log in": "登录",
+ "Help center": "帮助中心",
+ "Contact": "联系我们",
+ "*Ovelle is a food supplement. It is not intended to diagnose, treat, cure or prevent any condition. Talk to your clinician before starting a new supplement.": "*Ovelle 是膳食补充剂，不用于诊断、治疗、治愈或预防任何疾病。开始服用新的补充剂前，请先咨询你的医生。",
+ "Get the Ovelle letter": "订阅 Ovelle 来信",
+ "Recipes, ingredient deep-dives and early access to new flavours. Unsubscribe whenever you like.": "食谱、成分深度解读，新口味抢先尝。随时可以退订。",
+ "Enter your email": "输入你的邮箱",
+ "Email address": "邮箱地址",
+ "Subscribe": "订阅",
+ "Affiliate program": "推广合作",
+ "Privacy": "隐私政策",
+ "Terms": "服务条款",
+ "© 2026 Ovelle Inc. All rights reserved.": "© 2026 Ovelle Inc. 保留所有权利。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+
+</script>
+</body>
+</html>
