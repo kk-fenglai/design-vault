@@ -2,6 +2,7 @@
 
 来源：用户粘贴的设计提示词「Jack — 3D Creator」（原文是 React + TypeScript + Tailwind + Framer Motion）。不是 site-to-template 抽取，没有原站可对照，所以没有 compare.js 分数。
 生成：2026-12-04
+线上：已发布，id `9fae0ef9619d`（2026-12-04，用 `publish=true` 直接发布，没有 Discord 通知）
 
 ## 上传
 
