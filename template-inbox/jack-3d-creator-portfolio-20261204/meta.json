@@ -1,0 +1,12 @@
+{
+  "title": "Jack · Dark 3D Creator Portfolio",
+  "titleZh": "Jack · 暗色 3D 创作者作品集",
+  "scope": "site",
+  "category": "作品集",
+  "tags": ["3D portfolio", "Magnetic hover", "Scroll-linked marquee", "Character scroll reveal", "Sticky stacking cards", "Gradient text", "Kanit", "Bilingual EN/ZH"],
+  "tagsZh": ["3D 作品集", "磁吸悬停", "滚动联动跑马灯", "逐字滚动显现", "吸顶叠卡", "渐变文字", "Kanit", "中英双语"],
+  "description": "Five-section portfolio for a fictional 3D creator on a near-black page set in Kanit. A giant steel-gradient \"HI, I'M JACK\" fills the first screen behind a 3D cartoon portrait that drifts toward the cursor. Two rows of animated website previews slide in opposite directions as you scroll, the About paragraph lights up letter by letter between 3D moon, lego and cursor icons, a white Services sheet lists five numbered services, and three project cards pin and stack, each shrinking a little as the next arrives. A purple-to-orange gradient pill is the only accent. One HTML file, no build step.",
+  "descriptionZh": "虚构 3D 创作者的五段式作品集，近黑底色，全页 Kanit 字体。首屏是铺满整屏宽的钢灰渐变大字「HI, I'M JACK」，前面站着一个会被鼠标吸过去的 3D 卡通头像。往下滚动，两排动态网站预览图朝相反方向滑动；「关于我」一段文字随滚动逐字亮起，四角点缀 3D 月亮、积木和光标图标；白色的服务区列出五项编号服务；三张项目卡片依次吸顶叠放，后一张到来时前一张微微缩小。全页唯一的强调色是紫到橙的渐变胶囊按钮。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}
