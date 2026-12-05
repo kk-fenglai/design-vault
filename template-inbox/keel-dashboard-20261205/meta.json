@@ -1,0 +1,12 @@
+{
+  "title": "Keel · Dark Business Banking Dashboard",
+  "titleZh": "Keel · 暗色企业银行仪表盘",
+  "scope": "inner",
+  "category": "仪表盘",
+  "tags": ["Dark", "Cream panels", "Light-weight type", "SVG bar chart", "Skeleton loading", "Bilingual EN/ZH"],
+  "tagsZh": ["暗色", "米白面板", "细字重标题", "SVG 柱状图", "骨架屏加载", "中英双语"],
+  "description": "Logged-in business banking dashboard: a black sidebar, four account cards, a cream cash-flow panel with an up-and-down SVG bar chart and hover tooltip, quick actions, account details and a searchable transactions list. Every number comes from fake data in the file: switching account or range shows a skeleton then new figures, with empty, error-and-retry and export-saving states.",
+  "descriptionZh": "登录后的企业银行仪表盘：黑色侧栏、四张账户卡片、米白现金流面板（代码绘制的上下双向柱状图，悬停出提示框）、快捷操作、账户信息和可搜索的交易列表。所有数字都来自文件里的假数据：切换账户或时间范围先显示骨架屏再换新数字，另有空结果、出错重试、导出中等状态。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

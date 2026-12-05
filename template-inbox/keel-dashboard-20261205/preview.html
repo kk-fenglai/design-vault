@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keel · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { background: "#040503", surface: "#efece6", "surface-deep": "#e4e1da", foreground: "#efece6", body: "#bfbcb7", muted: "#8e8c87", subtle: "#5c5a56", ink: "#1a1a1a", "ink-2": "#2a2a2a", "ink-3": "#3a3a3a", mint: "#a5efd9", "mint-deep": "#1f6f58", line: "#302f2f", rule: "#d6d3cc", "rule-soft": "#e0ddd6", skeleton: "#dcd9d2" },
+  fontFamily: {
+    sans: ["Inter", "Noto Sans SC", "ui-sans-serif", "system-ui", "sans-serif"],
+    mono: ["JetBrains Mono", "Noto Sans SC", "ui-monospace", "monospace"],
+  },
+} } };
+</script>
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  html { background: #040503; color: #efece6; -webkit-font-smoothing: antialiased; }
+  html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
+  html[lang="zh-CN"] .display { line-height: 1.3; }
+  .panel-shadow { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #302f2f transparent; }
+  @keyframes skeleton-pulse { 50% { opacity: 0.45; } }
+  .skeleton { background: #dcd9d2; animation: skeleton-pulse 1.2s ease-in-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 0.9s linear infinite; }
+
+  /* motion equivalents */
+  @keyframes rise16 { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .enter { animation: rise16 0.5s cubic-bezier(0.33, 1, 0.68, 1) both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .fade { animation: fade 0.3s cubic-bezier(0, 0, 0.2, 1) both; }
+  #tip { transition: opacity 0.15s linear; }
+  #drawer { transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1); }
+  #scrim { transition: opacity 0.2s linear; }
+  #toast { transition: opacity 0.25s cubic-bezier(0.33, 1, 0.68, 1), transform 0.25s cubic-bezier(0.33, 1, 0.68, 1); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="bg-background font-sans text-foreground">
+<div class="flex h-dvh overflow-hidden bg-background font-sans text-foreground">
+  <aside class="sidebar hidden h-full w-[240px] shrink-0 flex-col border-r border-line bg-black md:flex"></aside>
+
+  <div id="scrim" class="pointer-events-none fixed inset-0 z-40 bg-black/60 opacity-0 md:hidden"></div>
+  <aside id="drawer" class="sidebar fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col bg-black md:hidden" style="transform: translateX(-280px)" data-drawer="1"></aside>
+
+  <main id="main" class="scroll-thin min-w-0 flex-1 overflow-y-auto">
+    <div class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-background px-4 md:hidden">
+      <span class="flex items-center gap-2.5">
+        <span class="size-8 rounded-lg bg-foreground p-[7px] text-ink"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-full"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span>
+        <span class="text-[17px] font-medium tracking-[-0.01em]">Keel</span>
+      </span>
+      <span class="flex items-center gap-2">
+        <div role="group" aria-label="Language" class="lang flex h-10 items-center rounded-lg bg-ink p-1"></div>
+        <button type="button" id="open-menu" data-a="Open menu" aria-label="Open menu" class="flex size-10 items-center justify-center rounded-lg bg-ink"><i data-icon="menu" data-size="18"></i></button>
+      </span>
+    </div>
+
+    <div class="mx-auto w-full max-w-[1152px] px-10 pb-12 pt-8 max-md:px-4 max-md:pb-8 max-md:pt-5">
+      <header class="enter flex items-end justify-between gap-6 max-md:flex-col max-md:items-stretch max-md:gap-4">
+        <div>
+          <div class="font-mono text-[12px] uppercase tracking-[0.08em] text-muted" data-t="Saturday, December 5"></div>
+          <h1 class="display mt-2 text-[40px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[30px]" data-t="Good morning, Mara"></h1>
+        </div>
+        <div class="flex items-center gap-3 max-md:hidden">
+          <div role="group" aria-label="Language" class="lang flex h-10 items-center rounded-lg bg-ink p-1"></div>
+          <button type="button" data-toast class="flex h-10 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-[14px] font-medium text-ink transition-opacity duration-300 hover:opacity-85"><i data-icon="send" data-size="14"></i><span data-t="Send a payment"></span></button>
+        </div>
+        <button type="button" data-toast class="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-[14px] font-medium text-ink transition-opacity duration-300 hover:opacity-85 md:hidden"><i data-icon="send" data-size="14"></i><span data-t="Send a payment"></span></button>
+      </header>
+
+      <section class="enter" style="animation-delay: 0.06s">
+        <div class="mt-8 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+          <span data-t="Accounts"></span>
+          <span class="tabular"><span data-t="Total"></span> USD <span id="total"></span></span>
+        </div>
+        <div id="accounts" class="mt-3 grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:px-4 max-md:pb-1"></div>
+      </section>
+
+      <div class="enter mt-4 grid grid-cols-[minmax(0,1fr)_320px] gap-4 max-lg:grid-cols-1" style="animation-delay: 0.12s">
+        <section class="rounded-2xl bg-surface p-7 text-ink max-md:p-5">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="display whitespace-nowrap text-[24px] font-light leading-[1.15]" data-t="Cash flow"></h2>
+            <div id="ranges" class="flex rounded-lg bg-surface-deep p-1"></div>
+          </div>
+          <div id="cf-body"></div>
+        </section>
+
+        <div class="flex flex-col gap-4">
+          <section class="rounded-2xl bg-ink p-5">
+            <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted" data-t="Quick actions"></div>
+            <div class="mt-4 grid grid-cols-2 gap-2 max-lg:grid-cols-4 max-md:grid-cols-2">
+              <button type="button" data-toast class="flex h-[88px] flex-col justify-between rounded-lg bg-ink-2 p-3.5 text-left text-[14px] text-foreground transition-colors duration-300 hover:bg-ink-3"><i data-icon="send" data-size="18"></i><span data-t="Send"></span></button>
+              <button type="button" data-toast class="flex h-[88px] flex-col justify-between rounded-lg bg-ink-2 p-3.5 text-left text-[14px] text-foreground transition-colors duration-300 hover:bg-ink-3"><i data-icon="arrow-down-left" data-size="18"></i><span data-t="Request"></span></button>
+              <button type="button" data-toast class="flex h-[88px] flex-col justify-between rounded-lg bg-ink-2 p-3.5 text-left text-[14px] text-foreground transition-colors duration-300 hover:bg-ink-3"><i data-icon="arrow-left-right" data-size="18"></i><span data-t="Move"></span></button>
+              <button type="button" id="export" class="flex h-[88px] flex-col justify-between rounded-lg bg-ink-2 p-3.5 text-left text-[14px] text-foreground transition-colors duration-300 hover:bg-ink-3"></button>
+            </div>
+          </section>
+          <section class="rounded-2xl bg-surface p-5 text-ink">
+            <div class="flex items-center gap-2 text-[16px]"><i data-icon="landmark" data-size="16"></i><span data-t="Account details"></span></div>
+            <div id="details" class="mt-2"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="enter mt-4 rounded-2xl bg-surface p-7 text-ink max-md:p-5" style="animation-delay: 0.18s">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-baseline gap-3 max-md:flex-col max-md:gap-1">
+            <h2 class="display text-[24px] font-light leading-[1.15]" data-t="Transactions"></h2>
+            <span id="scope" class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 max-md:w-full">
+            <div class="relative max-md:w-full">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted"><i data-icon="search" data-size="14"></i></span>
+              <input id="search" placeholder="Search transactions" class="h-9 w-[240px] rounded-lg border border-rule bg-transparent pl-9 pr-3 text-[14px] text-ink outline-none transition-colors duration-200 placeholder:text-muted focus:border-ink max-md:w-full">
+            </div>
+            <span id="filters" class="contents"></span>
+          </div>
+        </div>
+        <div class="mt-5 grid grid-cols-[96px_minmax(0,1fr)_120px_160px] gap-4 border-b border-rule pb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted max-md:hidden">
+          <span data-t="Date"></span><span data-t="Counterparty"></span><span data-t="Method"></span><span class="text-right" data-t="Amount"></span>
+        </div>
+        <div id="txn-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-0 right-0 z-50 flex justify-center opacity-0" style="transform: translateY(12px)">
+    <div class="flex h-11 items-center gap-2 rounded-lg bg-foreground px-4 text-[14px] text-ink panel-shadow"><i data-icon="info" data-size="16"></i><span data-t="Payments are off in this preview."></span></div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  "chevrons-up-down": "<path d=\"m7 15 5 5 5-5\"/><path d=\"m7 9 5-5 5 5\"/>",
+  "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>",
+  "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"/><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"/><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"/><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"/><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"/><polygon points=\"12 2 20 7 4 7\"/>",
+  "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>",
+  "credit-card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>",
+  "rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/>",
+  "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>",
+  "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>",
+  "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/><line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/><line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>",
+  "arrow-down-left": "<path d=\"M17 7 7 17\"/><path d=\"M17 17H7V7\"/>",
+  "arrow-left-right": "<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>",
+  "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>",
+  "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>",
+  "check": "<path d=\"M20 6 9 17l-5-5\"/>",
+  "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>",
+  "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>",
+  "search-x": "<path d=\"m13.5 8.5-5 5\"/><path d=\"m8.5 8.5 5 5\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>",
+  "calendar-x": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m14 14-4 4\"/><path d=\"m10 14 4 4\"/>",
+  "cloud-off": "<path d=\"m2 2 20 20\"/><path d=\"M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193\"/><path d=\"M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07\"/>",
+  "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>"
+};
+const ZH = {
+  "Keel": "Keel",
+  "Northbeam Labs": "Northbeam Labs",
+  "Home": "首页",
+  "Accounts": "账户",
+  "Payments": "付款",
+  "Cards": "卡片",
+  "Raise": "融资",
+  "Settings": "设置",
+  "Admin": "管理员",
+  "Open menu": "打开菜单",
+  "Close menu": "关闭菜单",
+  "Saturday, December 5": "12月5日 星期六",
+  "Good morning, Mara": "早上好，Mara",
+  "Send a payment": "发起付款",
+  "Total": "合计",
+  "Operating": "运营",
+  "Reserve": "储备",
+  "Payroll": "工资",
+  "Treasury": "国债",
+  "APY": "年化",
+  "Cash flow": "现金流",
+  "7D": "7天",
+  "30D": "30天",
+  "90D": "90天",
+  "12M": "12个月",
+  "Money in": "收入",
+  "Money out": "支出",
+  "Net change": "净变化",
+  "In": "收入",
+  "Out": "支出",
+  "Net": "净额",
+  "Quick actions": "快捷操作",
+  "Send": "付款",
+  "Request": "收款",
+  "Move": "转账",
+  "Export": "导出",
+  "Preparing…": "正在准备……",
+  "Exported": "已导出",
+  "Account details": "账户信息",
+  "Account": "账户",
+  "Routing number": "路由号",
+  "Account number": "账号",
+  "Interest": "利息",
+  "Transactions": "交易记录",
+  "Last 7 days": "近 7 天",
+  "Last 30 days": "近 30 天",
+  "Last 90 days": "近 90 天",
+  "Last 12 months": "近 12 个月",
+  "Search transactions": "搜索交易",
+  "All": "全部",
+  "Date": "日期",
+  "Counterparty": "交易方",
+  "Method": "方式",
+  "Amount": "金额",
+  "Today": "今天",
+  "Yesterday": "昨天",
+  "Show {k} more": "再显示 {k} 条",
+  "No transactions match these filters": "没有符合筛选条件的交易",
+  "Try another search or show all transactions.": "换个关键词，或者显示全部交易。",
+  "Clear filters": "清除筛选",
+  "No transactions in this period": "这段时间没有交易",
+  "Pick a longer range to see older activity.": "选更长的时间范围，可以看到更早的记录。",
+  "Couldn't load Treasury activity": "国债账户的记录没有加载出来",
+  "The custodian didn't respond in time. The balance above is from 09:41.": "托管方没有及时响应。上方余额更新于 09:41。",
+  "Try again": "重试",
+  "Activity is unavailable until Treasury reconnects.": "国债账户重新连上之前，暂时看不到交易记录。",
+  "Payments are off in this preview.": "预览里不能真的付款。",
+  "Investment": "投资",
+  "Design": "设计",
+  "Contractor": "外包",
+  "Infrastructure": "基础设施",
+  "Rent": "房租",
+  "Customer payment": "客户付款",
+  "Legal": "法务",
+  "Software": "软件",
+  "Travel": "差旅",
+  "Equipment": "设备",
+  "Yield": "收益",
+  "Transfer": "转账",
+  "Benefits": "福利",
+  "Wire": "电汇",
+  "Card": "刷卡",
+  "ACH": "ACH",
+  "Transfer from Operating": "从运营账户转入",
+  "December payroll": "12 月工资",
+  "November payroll": "11 月工资",
+  "T-bill coupon": "短期国债付息",
+  "Treasury purchase": "买入短期国债",
+};
+
+const ACCOUNTS = [
+  { id: "operating", name: "Operating", last4: "3844", balance: 1284920.40, dayIn: 18400, dayOut: 15200, seed: 0.4 },
+  { id: "reserve", name: "Reserve", last4: "7120", balance: 2650000.00, apy: "4.1%", dayIn: 2100, dayOut: 600, seed: 1.1 },
+  { id: "payroll", name: "Payroll", last4: "5561", balance: 186430.75, dayIn: 9800, dayOut: 9500, seed: 2.3 },
+  { id: "treasury", name: "Treasury", last4: "0094", balance: 4100000.00, apy: "4.6%", dayIn: 4200, dayOut: 1200, seed: 3.0, failsFirst: true },
+];
+const RANGES = {
+  "7D": { n: 7, d: 1, span: 7, period: "Last 7 days", step: 1 },
+  "30D": { n: 30, d: 1, span: 30, period: "Last 30 days", step: 5 },
+  "90D": { n: 13, d: 7, span: 90, period: "Last 90 days", step: 2 },
+  "12M": { n: 12, d: 30, span: 365, period: "Last 12 months", step: 1 },
+};
+const TXNS = [
+  ["t1", "operating", 0, "Harbor Ventures", "Investment", "Wire", 250000.00],
+  ["t2", "operating", 0, "Lumen Studio", "Design", "ACH", -4200.00],
+  ["t3", "operating", 1, "Arlo Benítez", "Contractor", "ACH", -8750.00],
+  ["t4", "operating", 1, "Cloudmesh", "Infrastructure", "Card", -2318.42],
+  ["t5", "operating", 3, "Pinecrest Realty", "Rent", "ACH", -18500.00],
+  ["t6", "operating", 4, "Northwind Retail", "Customer payment", "ACH", 42600.00],
+  ["t7", "operating", 6, "Fieldnote Legal", "Legal", "Wire", -6400.00],
+  ["t8", "operating", 9, "Orbit Analytics", "Customer payment", "Wire", 31250.00],
+  ["t9", "operating", 12, "Tessellate", "Software", "Card", -1188.00],
+  ["t10", "operating", 15, "Kitebird Travel", "Travel", "Card", -3412.67],
+  ["t11", "operating", 21, "Northwind Retail", "Customer payment", "ACH", 38900.00],
+  ["t12", "operating", 27, "Pinecrest Realty", "Rent", "ACH", -18500.00],
+  ["t13", "operating", 45, "Orbit Analytics", "Customer payment", "Wire", 29800.00],
+  ["t14", "operating", 70, "Ferrous Hardware", "Equipment", "Card", -12940.00],
+  ["t15", "operating", 160, "Juniper Seed Fund", "Investment", "Wire", 500000.00],
+  ["r1", "reserve", 2, "Interest", "Yield", "Transfer", 8922.31],
+  ["r2", "reserve", 18, "Transfer from Operating", "Transfer", "Transfer", 100000.00],
+  ["r3", "reserve", 33, "Interest", "Yield", "Transfer", 8640.12],
+  ["p1", "payroll", 1, "December payroll", "Payroll", "ACH", -142380.55],
+  ["p2", "payroll", 2, "Transfer from Operating", "Transfer", "Transfer", 150000.00],
+  ["p3", "payroll", 16, "Cobalt Benefits", "Benefits", "ACH", -11240.00],
+  ["p4", "payroll", 31, "November payroll", "Payroll", "ACH", -139870.10],
+  ["q1", "treasury", 9, "T-bill coupon", "Yield", "Transfer", 15720.00],
+  ["q2", "treasury", 40, "Treasury purchase", "Investment", "Transfer", -1000000.00],
+].map(([id, account, daysAgo, name, category, method, amount]) => ({ id, account, daysAgo, name, category, method, amount }));
+
+const NAV = [["Home", "house"], ["Accounts", "landmark"], ["Payments", "send"], ["Cards", "credit-card"], ["Raise", "rocket"]];
+const FILTERS = ["All", "Money in", "Money out"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const LOAD_MS = 650, FAIL_LOAD_MS = 900, PAGE = 8;
+const GRID = "grid grid-cols-[96px_minmax(0,1fr)_120px_160px] gap-4";
+
+const state = { lang: "en", accountId: "operating", range: "30D", status: "ready", loaded: new Set(["operating"]), query: "", filter: "All", visible: PAGE, exportPhase: "idle", hover: null, drawer: false, loadToken: 0, fadeNext: false, toastTimer: 0 };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const t = (s) => (state.lang === "zh" && ZH[s] != null ? ZH[s] : s);
+const icon = (name, size, cls = "") => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name]}</svg>`;
+const round2 = (x) => Math.round(x * 100) / 100;
+const money = (v) => Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const signed = (v) => (v >= 0 ? "+" : "−") + " " + money(v);
+const compact = (v) => (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? Math.round(v / 1e3) + "K" : String(Math.round(v)));
+const dayBefore = (k) => new Date(2026, 11, 5 - k);
+const fmtDay = (d) => (state.lang === "zh" ? `${d.getMonth() + 1}月${d.getDate()}日` : `${MONTHS[d.getMonth()]} ${d.getDate()}`);
+const initials = (name) => name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const account = () => ACCOUNTS.find((a) => a.id === state.accountId);
+const apyText = (apy) => (state.lang === "zh" ? `${t("APY")} ${apy}` : `${apy} APY`);
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function series() {
+  const a = account(), { n, d } = RANGES[state.range];
+  return Array.from({ length: n }, (_, i) => {
+    const v = { in: round2(a.dayIn * d * (1 + 0.32 * Math.sin(1.9 * i + a.seed))), out: round2(a.dayOut * d * (1 + 0.28 * Math.cos(1.3 * i + 2 * a.seed))) };
+    if (state.range === "12M") return { ...v, label: state.lang === "zh" ? `${i + 1}月` : MONTHS[i], title: state.lang === "zh" ? `2026年${i + 1}月` : `${MONTHS[i]} 2026` };
+    const day = fmtDay(dayBefore((n - 1 - i) * d));
+    return { ...v, label: day, title: d === 7 ? (state.lang === "zh" ? `截至${day}的一周` : `Week to ${day}`) : day };
+  });
+}
+
+function txnDate(k) { return k === 0 ? t("Today") : k === 1 ? t("Yesterday") : fmtDay(dayBefore(k)); }
+
+function sidebarHtml(drawer) {
+  const link = "flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors duration-300";
+  return `<div class="flex h-16 items-center gap-3 px-5">
+      <span class="size-9 rounded-lg bg-foreground p-2 text-ink"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-full"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg></span>
+      <span class="flex-1 text-[18px] font-medium tracking-[-0.01em]">Keel</span>
+      ${drawer ? `<button type="button" data-close-menu aria-label="${esc(t("Close menu"))}" class="flex size-10 items-center justify-center rounded-lg bg-ink">${icon("x", 18)}</button>` : ""}
+    </div>
+    <div role="presentation" class="mx-3 mt-2 flex h-12 items-center gap-3 rounded-lg bg-ink px-3">
+      <span class="flex size-7 items-center justify-center rounded-md bg-ink-2 font-mono text-[11px]">NL</span>
+      <span class="min-w-0 flex-1 truncate text-[14px]">Northbeam Labs</span>
+      ${icon("chevrons-up-down", 14, "text-muted")}
+    </div>
+    <nav class="mt-6 flex flex-col gap-1 px-3">
+      ${NAV.map(([label, ic], i) => `<a href="#" data-nav class="${link} ${i === 0 ? "bg-ink text-foreground" : "text-body hover:bg-ink hover:text-foreground"}">${icon(ic, 18)}${esc(t(label))}</a>`).join("")}
+    </nav>
+    <div class="mt-auto px-3 pb-4">
+      <a href="#" data-nav class="${link} text-body hover:bg-ink hover:text-foreground">${icon("settings", 18)}${esc(t("Settings"))}</a>
+      <div class="mt-3 flex items-center gap-3 border-t border-line px-2 pt-4">
+        <span class="flex size-9 items-center justify-center rounded-full bg-ink-2 font-mono text-[12px]">ML</span>
+        <span class="flex flex-col"><span class="text-[14px]">Mara Lindqvist</span><span class="text-[12px] text-muted">${esc(t("Admin"))}</span></span>
+      </div>
+    </div>`;
+}
+
+function renderChrome() {
+  document.querySelectorAll(".sidebar").forEach((el) => (el.innerHTML = sidebarHtml(!!el.dataset.drawer)));
+  document.querySelectorAll(".lang").forEach((el) => {
+    el.innerHTML = ["en", "zh"].map((l) => `<button type="button" data-lang="${l}" aria-pressed="${state.lang === l}" class="h-8 rounded-md px-3 text-[13px] text-body transition-colors duration-200 aria-pressed:bg-ink-2 aria-pressed:text-foreground">${l === "en" ? "EN" : "中文"}</button>`).join("");
+  });
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll("[data-icon]").forEach((el) => (el.outerHTML = icon(el.dataset.icon, el.dataset.size)));
+  $("open-menu").setAttribute("aria-label", t("Open menu"));
+  $("search").placeholder = t("Search transactions");
+  $("total").textContent = money(ACCOUNTS.reduce((s, a) => s + a.balance, 0));
+  document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  document.title = state.lang === "zh" ? "Keel · 仪表盘" : "Keel · Dashboard";
+}
+
+function renderAccounts() {
+  $("accounts").innerHTML = ACCOUNTS.map((a) => {
+    const sel = a.id === state.accountId;
+    return `<button type="button" data-account="${a.id}" aria-pressed="${sel}" class="flex h-[120px] flex-col justify-between rounded-2xl p-5 text-left transition-colors duration-300 max-md:w-[240px] max-md:shrink-0 max-md:snap-start ${sel ? "bg-surface text-ink" : "bg-ink text-foreground hover:bg-ink-2"}">
+      <span class="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
+        <span class="flex items-center gap-2"><span class="${sel ? "text-subtle" : "text-body"}">${esc(t(a.name))}</span>${a.apy ? `<span class="rounded border px-1.5 py-0.5 text-[10px] ${sel ? "border-mint-deep/40 text-mint-deep" : "border-mint/40 text-mint"}">${esc(apyText(a.apy))}</span>` : ""}</span>
+        <span class="text-muted">•• ${a.last4}</span>
+      </span>
+      <span class="text-[26px] font-medium leading-none tracking-[-0.01em] tabular"><span class="mr-1.5 font-mono text-[11px] font-normal text-muted">USD</span>${money(a.balance)}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderRanges() {
+  $("ranges").innerHTML = Object.keys(RANGES).map((r) => `<button type="button" data-range="${r}" aria-pressed="${r === state.range}" class="h-8 min-w-[52px] rounded-md px-3 max-md:min-w-0 max-md:px-2.5 font-mono text-[12px] uppercase transition-colors duration-200 ${r === state.range ? "bg-ink text-foreground" : "text-subtle hover:text-ink"}">${esc(t(r))}</button>`).join("");
+}
+
+function renderCashflow(fade) {
+  if (state.status === "error") {
+    $("cf-body").innerHTML = `<div class="flex h-[330px] flex-col items-center justify-center text-center">
+      ${icon("cloud-off", 22, "text-muted")}
+      <div class="mt-3 text-[18px] font-light">${esc(t("Couldn't load Treasury activity"))}</div>
+      <div class="mt-1 max-w-[340px] text-[14px] text-subtle">${esc(t("The custodian didn't respond in time. The balance above is from 09:41."))}</div>
+      <button type="button" data-retry class="mt-5 flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-[14px] text-foreground panel-shadow transition-opacity duration-300 hover:opacity-85">${icon("rotate-ccw", 14)}${esc(t("Try again"))}</button>
+    </div>`;
+    return;
+  }
+  const pts = series();
+  const inSum = round2(pts.reduce((s, p) => s + p.in, 0)), outSum = round2(pts.reduce((s, p) => s + p.out, 0)), net = round2(inSum - outSum);
+  const stats = [["Money in", signed(inSum), ""], ["Money out", signed(-outSum), ""], ["Net change", signed(net), net > 0 ? "text-mint-deep" : "text-ink"]];
+  const loading = state.status === "loading";
+  $("cf-body").innerHTML = `<div class="mt-6 grid grid-cols-3 gap-6 border-b border-rule pb-6 max-md:grid-cols-1 max-md:gap-3">
+      ${stats.map(([l, v, c]) => `<div class="max-md:flex max-md:items-baseline max-md:justify-between"><div class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">${esc(t(l))}</div>${loading ? '<div class="skeleton mt-2 h-6 w-28 rounded-md"></div>' : `<div class="mt-2 text-[24px] font-medium leading-none tabular max-md:mt-0 max-md:text-[17px] ${c}">${v}</div>`}</div>`).join("")}
+    </div>
+    <div class="mt-5 flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+      <span class="flex items-center gap-2"><span class="size-2 rounded-sm bg-ink"></span>${esc(t("Money in"))}</span>
+      <span class="flex items-center gap-2"><span class="size-2 rounded-sm bg-body"></span>${esc(t("Money out"))}</span>
+    </div>
+    ${loading ? '<div class="mt-4 h-[240px] max-md:h-[200px]"><div class="skeleton h-full w-full rounded-xl"></div></div>'
+      : `<div class="${fade && !reduce ? "fade" : ""}"><div id="chart" class="relative mt-4 h-[240px] max-md:h-[200px]"><svg id="chart-svg" class="block"></svg><div id="tip" class="pointer-events-none absolute top-0 z-10 w-[188px] rounded-lg bg-ink px-3 py-2.5 text-foreground panel-shadow" style="opacity:0"></div></div></div>`}`;
+  if (!loading) drawChart();
+}
+
+function chartGeom() {
+  const box = $("chart");
+  const W = box.clientWidth, H = box.clientHeight, pts = series(), n = pts.length;
+  const plotW = Math.max(W - 52, 0), plotH = H - 40, mid = 12 + plotH / 2;
+  const M = 1.1 * Math.max(...pts.map((p) => Math.max(p.in, p.out)));
+  const slot = plotW / n;
+  return { W, H, pts, n, plotW, plotH, mid, M, slot, bw: Math.min(0.56 * slot, 24), step: RANGES[state.range].step };
+}
+
+function drawChart() {
+  if (!$("chart")) return;
+  const g = chartGeom();
+  const sc = (v) => (v / g.M) * (g.plotH / 2);
+  const font = 'font-family="JetBrains Mono" font-size="10" fill="#8e8c87"';
+  let s = "";
+  if (state.hover != null) s += `<rect x="${state.hover * g.slot}" y="12" width="${g.slot}" height="${g.plotH}" fill="#e4e1da"/>`;
+  s += `<line x1="0" x2="${g.plotW}" y1="12" y2="12" stroke="#d6d3cc" stroke-dasharray="3 4"/><line x1="0" x2="${g.plotW}" y1="${12 + g.plotH}" y2="${12 + g.plotH}" stroke="#d6d3cc" stroke-dasharray="3 4"/><line x1="0" x2="${g.plotW}" y1="${g.mid}" y2="${g.mid}" stroke="#bfbcb7"/>`;
+  g.pts.forEach((p, i) => {
+    const x = i * g.slot + (g.slot - g.bw) / 2;
+    s += `<rect x="${x}" y="${g.mid - sc(p.in)}" width="${g.bw}" height="${sc(p.in)}" rx="2" fill="#1a1a1a"/><rect x="${x}" y="${g.mid}" width="${g.bw}" height="${sc(p.out)}" rx="2" fill="#bfbcb7"/>`;
+    if ((g.n - 1 - i) % g.step === 0) s += `<text x="${i * g.slot + g.slot / 2}" y="${g.H - 8}" text-anchor="middle" ${font}>${esc(p.label)}</text>`;
+  });
+  [[12, "+" + compact(g.M)], [g.mid, "0"], [12 + g.plotH, "−" + compact(g.M)]].forEach(([y, l]) => (s += `<text x="${g.plotW + 10}" y="${y}" dominant-baseline="middle" ${font}>${l}</text>`));
+  const svg = $("chart-svg");
+  svg.setAttribute("width", g.W); svg.setAttribute("height", g.H);
+  svg.innerHTML = s;
+  const tip = $("tip");
+  if (state.hover == null) { tip.style.opacity = "0"; return; }
+  const p = g.pts[state.hover], net = p.in - p.out;
+  tip.style.left = Math.min(Math.max(state.hover * g.slot + g.slot / 2 - 94, 0), g.W - 188) + "px";
+  tip.innerHTML = `<div class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">${esc(p.title)}</div>
+    <div class="mt-1.5 flex justify-between text-[13px] tabular"><span>${esc(t("In"))}</span><span>${signed(p.in)}</span></div>
+    <div class="mt-1.5 flex justify-between text-[13px] tabular"><span>${esc(t("Out"))}</span><span>${signed(-p.out)}</span></div>
+    <div class="mt-1.5 flex justify-between text-[13px] font-medium tabular"><span>${esc(t("Net"))}</span><span class="${net > 0 ? "text-mint" : ""}">${signed(net)}</span></div>`;
+  tip.style.opacity = "1";
+}
+
+function renderDetails() {
+  const a = account();
+  const rows = [["Account", esc(t(a.name))], ["Routing number", '<span class="font-mono">•••• 2210</span>'], ["Account number", `<span class="font-mono">•••• •••• ${a.last4}</span>`], ["Interest", a.apy ? esc(apyText(a.apy)) : "—"]];
+  $("details").innerHTML = rows.map(([l, v]) => `<div class="flex items-center justify-between border-b border-rule-soft py-2.5 text-[13px] last:border-b-0"><span class="text-subtle">${esc(t(l))}</span><span>${v}</span></div>`).join("");
+}
+
+function renderExport() {
+  const p = state.exportPhase;
+  const ic = p === "preparing" ? icon("loader-circle", 18, "spin") : p === "done" ? icon("check", 18, "text-mint") : icon("download", 18);
+  $("export").innerHTML = ic + `<span>${esc(t(p === "preparing" ? "Preparing…" : p === "done" ? "Exported" : "Export"))}</span>`;
+  $("export").disabled = p !== "idle";
+}
+
+function emptyHtml(ic, title, text, action) {
+  return `<div class="flex flex-col items-center py-14 text-center">${icon(ic, 22, "text-muted")}<div class="mt-3 text-[18px] font-light">${esc(t(title))}</div><div class="mt-1 text-[14px] text-subtle">${esc(t(text))}</div>${action || ""}</div>`;
+}
+
+function renderTxns(fade) {
+  const a = account();
+  $("scope").textContent = t(a.name) + " · " + t(RANGES[state.range].period);
+  $("filters").innerHTML = FILTERS.map((f) => `<button type="button" data-filter="${f}" aria-pressed="${f === state.filter}" class="h-9 rounded-full border px-4 text-[13px] transition-colors duration-200 ${f === state.filter ? "border-ink bg-ink text-foreground" : "border-rule text-subtle hover:border-muted"}">${esc(t(f))}</button>`).join("");
+  const body = $("txn-body");
+  if (state.status === "loading") {
+    body.innerHTML = Array.from({ length: 6 }, () => '<div class="flex items-center gap-3 border-b border-rule-soft py-3"><div class="skeleton size-8 rounded-full"></div><div class="skeleton h-3 w-40 rounded"></div><div class="skeleton ml-auto h-3 w-20 rounded"></div></div>').join("");
+    return;
+  }
+  if (state.status === "error") { body.innerHTML = `<div class="py-14 text-center text-[14px] text-subtle">${esc(t("Activity is unavailable until Treasury reconnects."))}</div>`; return; }
+  const inRange = TXNS.filter((x) => x.account === a.id && x.daysAgo < RANGES[state.range].span);
+  const q = state.query.trim().toLowerCase();
+  const rows = inRange.filter((x) => (state.filter === "All" || (state.filter === "Money in" ? x.amount > 0 : x.amount < 0)) &&
+    (!q || [x.name, x.category, t(x.name), t(x.category)].some((s) => s.toLowerCase().includes(q))));
+  if (!inRange.length) { body.innerHTML = emptyHtml("calendar-x", "No transactions in this period", "Pick a longer range to see older activity."); return; }
+  if (!rows.length) {
+    body.innerHTML = emptyHtml("search-x", "No transactions match these filters", "Try another search or show all transactions.",
+      `<button type="button" data-clear class="mt-5 h-9 rounded-full border border-ink px-4 text-[13px] transition-colors duration-200 hover:bg-ink hover:text-foreground">${esc(t("Clear filters"))}</button>`);
+    return;
+  }
+  const more = rows.length - state.visible;
+  body.innerHTML = `<div class="${fade && !reduce ? "fade" : ""}">` + rows.slice(0, state.visible).map((x) => {
+    const date = txnDate(x.daysAgo);
+    return `<div class="-mx-3 ${GRID} items-center rounded-lg border-b border-rule-soft px-3 py-3 text-[14px] transition-colors duration-200 hover:bg-[#e9e6e0] max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-3">
+      <span class="font-mono text-[12px] text-subtle max-md:hidden">${esc(date)}</span>
+      <span class="flex min-w-0 items-center gap-3">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[10px] text-foreground">${esc(initials(x.name))}</span>
+        <span class="flex min-w-0 flex-col"><span class="truncate">${esc(t(x.name))}</span><span class="text-[12px] text-muted"><span class="md:hidden">${esc(date)} · </span>${esc(t(x.category))}</span></span>
+      </span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-subtle max-md:hidden">${esc(t(x.method))}</span>
+      <span class="text-right font-mono text-[14px] tabular ${x.amount > 0 ? "text-mint-deep" : "text-ink"}">${signed(x.amount)}</span>
+    </div>`;
+  }).join("") + (more > 0 ? `<div class="mt-4 flex justify-center"><button type="button" data-more class="h-9 rounded-full border border-rule px-4 text-[13px] transition-colors duration-200 hover:border-ink">${esc(t("Show {k} more").replace("{k}", Math.min(PAGE, more)))}</button></div>` : "") + "</div>";
+}
+
+function renderData(fade) { renderAccounts(); renderRanges(); renderCashflow(fade); renderDetails(); renderTxns(fade); }
+
+function load(retry) {
+  const token = ++state.loadToken;
+  const a = account();
+  const fails = !!a.failsFirst && !state.loaded.has(a.id) && !retry;
+  state.status = "loading";
+  state.visible = PAGE;
+  state.hover = null;
+  renderData(false);
+  setTimeout(() => {
+    if (token !== state.loadToken) return;
+    if (fails) state.status = "error";
+    else { state.loaded.add(a.id); state.status = "ready"; }
+    renderData(true);
+  }, fails ? FAIL_LOAD_MS : LOAD_MS);
+}
+
+function showToast() {
+  const el = $("toast");
+  el.style.opacity = "1"; el.style.transform = "translateY(0)";
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(12px)"; }, 2400);
+}
+
+function setDrawer(open) {
+  state.drawer = open;
+  $("drawer").style.transform = open ? "translateX(0)" : "translateX(-280px)";
+  $("scrim").style.opacity = open ? "1" : "0";
+  $("scrim").style.pointerEvents = open ? "auto" : "none";
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("button, a, #scrim");
+  if (!el) return;
+  if (el.matches("a[data-nav]")) { e.preventDefault(); return; }
+  if (el.id === "scrim" || el.hasAttribute("data-close-menu")) return setDrawer(false);
+  if (el.id === "open-menu") return setDrawer(true);
+  if (el.dataset.lang) {
+    state.lang = el.dataset.lang;
+    try { localStorage.setItem("lang", state.lang); } catch (err) {}
+    renderChrome(); renderData(false); renderExport();
+    if (state.drawer) setDrawer(true);
+    return;
+  }
+  if (el.dataset.account) { if (el.dataset.account !== state.accountId) { state.accountId = el.dataset.account; load(false); } return; }
+  if (el.dataset.range) { if (el.dataset.range !== state.range) { state.range = el.dataset.range; load(false); } return; }
+  if (el.hasAttribute("data-retry")) return load(true);
+  if (el.dataset.filter) { state.filter = el.dataset.filter; state.visible = PAGE; return renderTxns(false); }
+  if (el.hasAttribute("data-clear")) { state.query = ""; state.filter = "All"; state.visible = PAGE; $("search").value = ""; return renderTxns(false); }
+  if (el.hasAttribute("data-more")) { state.visible += PAGE; return renderTxns(false); }
+  if (el.hasAttribute("data-toast")) return showToast();
+  if (el.id === "export" && state.exportPhase === "idle") {
+    state.exportPhase = "preparing"; renderExport();
+    setTimeout(() => { state.exportPhase = "done"; renderExport(); setTimeout(() => { state.exportPhase = "idle"; renderExport(); }, 1800); }, 1200);
+  }
+});
+
+$("search").addEventListener("input", (e) => { state.query = e.target.value; state.visible = PAGE; renderTxns(false); });
+document.addEventListener("pointermove", (e) => {
+  const svg = e.target.closest && e.target.closest("#chart-svg");
+  if (!svg) { if (state.hover != null) { state.hover = null; drawChart(); } return; }
+  const g = chartGeom();
+  const i = Math.min(Math.max(Math.floor((e.clientX - svg.getBoundingClientRect().left) / g.slot), 0), g.n - 1);
+  if (i !== state.hover) { state.hover = i; drawChart(); }
+});
+document.addEventListener("pointerleave", () => { if (state.hover != null) { state.hover = null; drawChart(); } });
+new ResizeObserver(() => drawChart()).observe($("main"));
+
+try { if (localStorage.getItem("lang") === "zh") state.lang = "zh"; } catch (e) {}
+renderChrome();
+renderData(false);
+renderExport();
+</script>
+</body>
+</html>
