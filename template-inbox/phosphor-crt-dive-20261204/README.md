@@ -2,6 +2,7 @@
 
 来源：用户粘贴的复刻提示词「PHOSPHOR: "Compiling Culture" CRT-dive landing page」。不是 site-to-template 抽取，没有原站可对照，所以没有 compare.js 分数。
 生成：2026-12-04
+线上：已发布，id `63388d4b5fa9`（2026-12-05，用 `publish=true` 直接发布，没有 Discord 通知）
 
 ## 上传
 

@@ -8,5 +8,5 @@
   "description": "Three-part landing page for a fictional retro creative community, set in Sometype Mono on graphite black with ember orange. A loader counts to 100 on 25 skewed segments, then a looping video of a night workshop types a boot log onto its CRT. Click, scroll or wait and the camera dives into the screen; the orange phosphor glass becomes the background of a statement that decodes from 0s and 1s. Next comes a sticky split: a real 3D beige computer on the left takes a floppy, swaps its live screen and swallows a gold coin as four panels rise on the right. Scroll back up at the top and the camera pulls back out to the workshop. The page ends with a direction-flipping marquee and a 3D Flickity poster carousel. Every text reveal is a binary scramble. One HTML file with GSAP, Lenis, Flickity and three.js from a CDN.",
   "descriptionZh": "虚构复古创作社区的三段式落地页，石墨黑底配余烬橙，全页使用 Sometype Mono 等宽字体。加载层在 25 格斜切进度条上数到 100，随后是深夜工作台的循环视频，开机日志一行行打在画面里的 CRT 屏幕上。点击、滚动或稍等片刻，镜头就会钻进屏幕，橙色荧光玻璃变成下一段的背景，一句宣言从 0 和 1 中解码出来。接着是吸顶的左右分屏：左边一台真实的 3D 米色电脑插入软盘、切换屏幕画面、吞下一枚金币，右边四块面板依次升起。在页面顶部往上滚，镜头会从屏幕里退回工作台。最后是随滚动方向反转的跑马灯和 3D Flickity 海报轮播。所有文字都以 0/1 乱码解码的方式出现。单个 HTML 文件，GSAP、Lenis、Flickity 和 three.js 从 CDN 加载。",
   "sourceLang": "html",
-  "status": "draft"
+  "status": "published"
 }
