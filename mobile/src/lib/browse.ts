@@ -1,4 +1,5 @@
-import type { ItemSummary, Scope } from '@site/types';
+// Relative with the extension (not @site/) so node --test can load it too; Metro and tsc resolve it the same way.
+import { SCOPES, type ItemSummary, type Scope } from '../../../src/lib/types.ts';
 
 export type TypeFilter = 'all' | Scope | 'featured';
 /** A category tab is either a whole scope (shown under All / Featured) or one category name. */
@@ -12,12 +13,15 @@ export type Browse = {
   query: string;
 };
 
-export const TYPE_FILTERS: TypeFilter[] = ['all', 'section', 'site', 'featured'];
+export const TYPE_FILTERS: TypeFilter[] = ['all', 'section', 'site', 'inner', 'featured'];
 export const SORTS: Sort[] = ['featured', 'newest', 'popular'];
 
 export function isScope(tab: CategoryTab): tab is Scope {
-  return tab === 'section' || tab === 'site';
+  return SCOPES.some((s) => s === tab);
 }
+
+/** Scopes in chip order, for the scope tabs under All / Featured and the onboarding groups. */
+export const SCOPE_ORDER: Scope[] = TYPE_FILTERS.filter(isScope);
 
 type Searchable = Pick<ItemSummary, 'title' | 'titleZh' | 'tags' | 'tagsZh' | 'category'>;
 
@@ -56,10 +60,10 @@ export function pickTemplates(items: ItemSummary[], interests: ReadonlySet<strin
 }
 
 /** Category tabs for a type chip: scopes under All / Featured, otherwise that scope's categories that have templates. */
-export function categoryTabs(items: ItemSummary[], type: TypeFilter, categoriesOf: (s: Scope) => readonly string[]): CategoryTab[] {
-  if (!isScope(type)) return ['section', 'site'];
-  const present = new Set(items.map((i) => i.category));
-  return categoriesOf(type).filter((c) => present.has(c));
+export function categoryTabs(items: ItemSummary[], type: TypeFilter, categories: Record<Scope, readonly string[]>): CategoryTab[] {
+  if (!isScope(type)) return SCOPE_ORDER;
+  const present = new Set(items.filter((i) => i.scope === type).map((i) => i.category));
+  return categories[type].filter((c) => present.has(c));
 }
 
 /** Before the New tab is ever opened, the five latest count as unseen, as in the approved prototype. */

@@ -3,7 +3,7 @@ export type Locale = 'en' | 'zh';
 /**
  * English labels for the Chinese category keys. Mirrors CATEGORY_EN in src/lib/i18n.ts of the website,
  * which is not exported and sits in a 1,100-line client dictionary the app should not pull in.
- * Keep the two in sync when a category is added to SECTION_TYPES or INDUSTRIES in src/lib/types.ts.
+ * Keep the two in sync when a category is added to SCOPE_CATEGORIES in src/lib/types.ts.
  */
 export const CATEGORY_EN: Record<string, string> = {
   导航栏: 'Navbar',
@@ -29,6 +29,16 @@ export const CATEGORY_EN: Record<string, string> = {
   房地产: 'Real estate',
   游戏: 'Gaming',
   Web3: 'Web3',
+  'AI 对话': 'AI chat',
+  仪表盘: 'Dashboard',
+  '数据表格/列表': 'Tables & lists',
+  详情页: 'Detail page',
+  '编辑器/画布': 'Editor & canvas',
+  设置与账号: 'Settings & account',
+  '消息/收件箱': 'Messages & inbox',
+  个人主页: 'Profile',
+  '购物车/结账': 'Cart & checkout',
+  '文档/阅读': 'Docs & reading',
   其他: 'Other',
 };
 
@@ -64,6 +74,7 @@ const en = {
   type_all: 'All',
   type_section: 'Sections',
   type_site: 'Industries',
+  type_inner: 'Inner Pages',
   type_featured: 'Featured',
   all: 'All',
   surprise: 'Surprise me',
@@ -219,6 +230,7 @@ const zh: Record<MessageKey, string> = {
   type_all: '全部',
   type_section: '功能区',
   type_site: '行业',
+  type_inner: '内页',
   type_featured: '精选',
   all: '全部',
   surprise: '随便看看',
