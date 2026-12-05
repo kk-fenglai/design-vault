@@ -5,7 +5,7 @@ import { after, before, test } from "node:test";
 import type postgres from "postgres";
 import { isExpoPushToken, notifyPublished, pushMessages, sendPush, type PushMessage } from "./push.ts";
 
-const item = { id: "abc123def456", title: "Aurora Hero", titleZh: "极光首屏", description: "Gradient hero", descriptionZh: "渐变首屏" };
+const item = { id: "abc123def456", scope: "section" as const, title: "Aurora Hero", titleZh: "极光首屏", description: "Gradient hero", descriptionZh: "渐变首屏" };
 const token = (n: number) => `ExponentPushToken[t${n}]`;
 
 /** Fake Expo endpoint: records each batch; tokens listed in `dead` get a DeviceNotRegistered ticket; /hang never answers. */
@@ -97,6 +97,15 @@ test("notifyPublished sends to every stored device and deletes the unregistered 
   await notifyPublished([item], db.sql);
   assert.deepEqual(batches.flat().map((m) => m.title), ["New template · Aurora Hero", "新模板 · 极光首屏"]);
   assert.deepEqual(db.deleted, [[token(2)]]);
+});
+
+test("notifyPublished leaves inner pages out, so old app builds never open one", async () => {
+  reset();
+  const db = fakeSql([{ token: token(1), locale: "en" }]);
+  await notifyPublished([{ ...item, id: "inner0000001", scope: "inner" }], db.sql);
+  assert.equal(batches.length, 0);
+  await notifyPublished([{ ...item, id: "inner0000001", scope: "inner" }, item], db.sql);
+  assert.deepEqual(batches.flat().map((m) => m.data.id), [item.id]);
 });
 
 test("notifyPublished skips quietly before the table exists", async () => {

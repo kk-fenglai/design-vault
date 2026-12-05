@@ -66,9 +66,11 @@ let warnedMissing = false;
 
 /**
  * 模板从草稿变成已发布时给装了 App 的人推送(和 Discord 通知同一时机,调用方放在 after() 里)。
- * 生产库还没跑 db-init 时没有 push_tokens 表:跳过,同一进程只记一次日志
+ * 生产库还没跑 db-init 时没有 push_tokens 表:跳过,同一进程只记一次日志。
+ * 内页模板先不推:令牌没记 App 版本,旧版 App 点开会看到不认识的类型,新版普及后再放开
  */
-export async function notifyPublished(items: Published[], sql: postgres.Sql = defaultSql) {
+export async function notifyPublished(all: (Published & Pick<ItemSummary, "scope">)[], sql: postgres.Sql = defaultSql) {
+  const items = all.filter((i) => i.scope !== "inner");
   if (!items.length) return;
   try {
     const tokens = await sql<PushToken[]>`select token, locale from push_tokens`;
