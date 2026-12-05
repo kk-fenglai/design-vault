@@ -7,11 +7,17 @@ import { parseLang, parseTags } from "@/lib/form";
 import { notifyPublished } from "@/lib/push";
 import { apiError, uploadError } from "@/lib/locale";
 import { addItem, applyUploads, getItem, listItems } from "@/lib/store";
-import { hasBilingualText, normalizeCategory, summarize, type VaultItem } from "@/lib/types";
+import { hasBilingualText, normalizeCategory, parseScope, summarize, type VaultItem } from "@/lib/types";
 import type { UploadPlan } from "@/lib/upload-plan";
 
-export async function GET() {
-  return NextResponse.json((await listItems()).map(summarize));
+/**
+ * 公开列表,只有 iOS App 在用(网站服务端直接 listItems())。
+ * 旧版 App 不认识内页类型,所以默认不返回内页;新版带 ?scopes=inner(逗号分隔)才返回
+ */
+export async function GET(req: Request) {
+  const optIn = new Set((new URL(req.url).searchParams.get("scopes") ?? "").split(",").map(parseScope));
+  const items = (await listItems()).filter((i) => i.scope !== "inner" || optIn.has("inner"));
+  return NextResponse.json(items.map(summarize));
 }
 
 /** 取文本字段;textarea 的换行可能是 CRLF,统一成 LF */
@@ -50,7 +56,7 @@ export async function POST(req: Request) {
   }
 
   const id = itemId ?? randomUUID().replace(/-/g, "").slice(0, 12);
-  const scope = text(body, "scope") === "section" ? "section" : "site";
+  const scope = parseScope(text(body, "scope")) ?? "site";
   const item: VaultItem = {
     id,
     title,

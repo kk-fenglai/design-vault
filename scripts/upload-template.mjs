@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { hasBilingualText, INDUSTRIES, SECTION_TYPES, SOURCE_LANGS } from "../src/lib/types.ts";
+import { hasBilingualText, parseScope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS } from "../src/lib/types.ts";
 import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
 import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
 
@@ -29,8 +29,9 @@ const exists = (file) => stat(file).then((s) => s.isFile(), () => false);
 const readText = async (name) => ((await exists(path.join(dir, name))) ? (await readFile(path.join(dir, name), "utf8")).replace(/\r\n/g, "\n").trim() : "");
 
 const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8"));
-const scope = meta.scope === "section" ? "section" : "site";
-const categories = scope === "section" ? SECTION_TYPES : INDUSTRIES;
+const scope = meta.scope === undefined ? "site" : parseScope(meta.scope);
+if (!scope) throw new Error(`meta.json:scope「${meta.scope}」不在 ${SCOPES.join(" / ")} 里`);
+const categories = SCOPE_CATEGORIES[scope];
 const text = {
   title: String(meta.title ?? "").trim(),
   titleZh: String(meta.titleZh ?? "").trim(),

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { formatBytes } from "@/lib/format";
 import { categoryLabel } from "@/lib/i18n";
 import { extOf, mediaTypeOf } from "@/lib/mime";
-import { categoriesOf, hasBilingualText, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { hasBilingualText, type Scope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
 import { useT } from "../locale";
 import { DropZone } from "./drop-zone";
 import { type PreviewInput, SourcePicker } from "./source-picker";
@@ -77,7 +77,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
   const [step, setStep] = useState(0);
   const [preview, setPreview] = useState<PreviewInput>({ kind: "none" });
   const [scope, setScope] = useState<Scope>("site");
-  const [category, setCategory] = useState<string>(categoriesOf("site")[0]);
+  const [category, setCategory] = useState<string>(SCOPE_CATEGORIES.site[0]);
   const [title, setTitle] = useState("");
   const [titleTouched, setTitleTouched] = useState(false);
   const [titleZh, setTitleZh] = useState("");
@@ -108,7 +108,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
 
   function pickScope(next: Scope) {
     setScope(next);
-    setCategory(categoriesOf(next)[0]);
+    setCategory(SCOPE_CATEGORIES[next][0]);
   }
 
   async function submit(status: Status) {
@@ -203,7 +203,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
             <div>
               <Label>{f.scope}</Label>
               <Segmented
-                options={(["section", "site"] as const).map((s) => ({ value: s, label: m.scope[s] }))}
+                options={SCOPES.map((s) => ({ value: s, label: m.scope[s] }))}
                 value={scope}
                 onChange={pickScope}
               />
@@ -224,7 +224,7 @@ function SingleUpload({ onReset }: { onReset: () => void }) {
               <div>
                 <Label>{f.category}</Label>
                 <select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-                  {categoriesOf(scope).map((c) => (
+                  {SCOPE_CATEGORIES[scope].map((c) => (
                     <option key={c} value={c} className="bg-[#181818]">
                       {categoryLabel(c, locale)}
                     </option>
@@ -366,7 +366,7 @@ function BatchUpload() {
   const t = m.admin.upload;
   const [rows, setRows] = useState<BatchRow[]>([]);
   const [scope, setScope] = useState<Scope>("site");
-  const [category, setCategory] = useState<string>(categoriesOf("site")[0]);
+  const [category, setCategory] = useState<string>(SCOPE_CATEGORIES.site[0]);
   const [running, setRunning] = useState(false);
   const [skipped, setSkipped] = useState(0);
 
@@ -381,7 +381,7 @@ function BatchUpload() {
 
   function pickScope(next: Scope) {
     setScope(next);
-    setCategory(categoriesOf(next)[0]);
+    setCategory(SCOPE_CATEGORIES[next][0]);
   }
 
   function patch(i: number, p: Partial<BatchRow>) {
@@ -431,7 +431,7 @@ function BatchUpload() {
           <div>
             <Label>{m.admin.form.scope}</Label>
             <Segmented
-              options={(["section", "site"] as const).map((s) => ({ value: s, label: m.scope[s] }))}
+              options={SCOPES.map((s) => ({ value: s, label: m.scope[s] }))}
               value={scope}
               onChange={pickScope}
             />
@@ -439,7 +439,7 @@ function BatchUpload() {
           <div className="w-48">
             <Label>{t.batchCategory}</Label>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-              {categoriesOf(scope).map((c) => (
+              {SCOPE_CATEGORIES[scope].map((c) => (
                 <option key={c} value={c} className="bg-[#181818]">
                   {categoryLabel(c, locale)}
                 </option>

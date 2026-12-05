@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { formatCount, formatDate } from "@/lib/format";
 import { categoryLabel, itemText } from "@/lib/i18n";
-import { categoriesOf, type ItemSummary, type Scope, type Status } from "@/lib/types";
+import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPES, type Status } from "@/lib/types";
 import { useT } from "../locale";
 import { compactField, field, ghostButton, requestJson, StatusBadge, Thumb } from "./ui";
 
@@ -29,7 +29,8 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState("");
 
-  const categories = scope === "all" ? [...categoriesOf("section"), ...categoriesOf("site")] : categoriesOf(scope);
+  // 「其他」在多个类型里都有,合并时去重
+  const categories = scope === "all" ? [...new Set(SCOPES.flatMap((s) => SCOPE_CATEGORIES[s]))] : SCOPE_CATEGORIES[scope];
 
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -106,8 +107,9 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
           className={select}
         >
           <option value="all" className="bg-[#181818]">{t.allScopes}</option>
-          <option value="section" className="bg-[#181818]">{m.scope.section}</option>
-          <option value="site" className="bg-[#181818]">{m.scope.site}</option>
+          {SCOPES.map((s) => (
+            <option key={s} value={s} className="bg-[#181818]">{m.scope[s]}</option>
+          ))}
         </select>
         <select value={category} onChange={(e) => setCategory(e.target.value)} className={select}>
           <option value="all" className="bg-[#181818]">{t.allCategories}</option>

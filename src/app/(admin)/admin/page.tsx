@@ -1,14 +1,15 @@
-import { AlertCircle, Clock, Eye, FileEdit, HardDrive, LayoutList, LayoutTemplate, PanelsTopLeft, Plus, TrendingUp } from "lucide-react";
+import { AlertCircle, Clock, Eye, FileEdit, HardDrive, LayoutList, Plus, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { StatCard } from "@/components/admin/stat-card";
+import { SCOPE_ICON } from "@/components/scope-icon";
 import { PageHeader, Panel, StatusBadge, Thumb } from "@/components/admin/ui";
 import { formatBytes, formatCount, formatDate } from "@/lib/format";
 import { categoryLabel, itemText, type Locale, type Messages, messages } from "@/lib/i18n";
 import { getLocale, getMessages } from "@/lib/locale";
 import { listItems, storageUsage } from "@/lib/store";
-import type { ItemSummary } from "@/lib/types";
+import { type ItemSummary, SCOPES } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   await requireAdmin();
@@ -29,7 +30,6 @@ export default async function AdminOverview() {
   const [items, bytes, locale] = await Promise.all([listItems({ includeDrafts: true }), storageUsage(), getLocale()]);
   const m = messages[locale];
   const t = m.admin.overview;
-  const sections = items.filter((i) => i.scope === "section").length;
   const drafts = items.filter((i) => i.status === "draft").length;
   const views = items.reduce((n, i) => n + i.views, 0);
   const todo = items.map((i) => ({ item: i, missing: missingOf(i, m.admin.parts) })).filter((t) => t.missing.length > 0);
@@ -48,10 +48,11 @@ export default async function AdminOverview() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t.total} value={items.length} hint={t.publishedCount(items.length - drafts)} icon={LayoutList} />
-        <StatCard label={m.scope.section} value={sections} icon={PanelsTopLeft} />
-        <StatCard label={m.scope.site} value={items.length - sections} icon={LayoutTemplate} />
+        {SCOPES.map((s) => (
+          <StatCard key={s} label={m.scope[s]} value={items.filter((i) => i.scope === s).length} icon={SCOPE_ICON[s]} />
+        ))}
         <StatCard label={m.admin.status.draft} value={drafts} hint={t.draftsHint} icon={FileEdit} />
         <StatCard label={t.views} value={formatCount(views, locale)} icon={Eye} />
         <StatCard label={t.storage} value={formatBytes(bytes)} hint={t.storageHint} icon={HardDrive} />

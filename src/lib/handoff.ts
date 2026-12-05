@@ -1,6 +1,6 @@
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
 import { codeWithLicense, licenseMarkdown } from "./license";
-import { fileUrl, type VaultItem } from "./types";
+import { fileUrl, type Scope, type VaultItem } from "./types";
 
 export type Target = "claude" | "cursor" | "chatgpt" | "deepseek";
 
@@ -15,11 +15,13 @@ interface TargetInfo {
   home: string;
 }
 
+const FALLBACK_NAME: Record<Scope, string> = { section: "Section", site: "Page", inner: "Screen" };
+
 function componentName(item: VaultItem) {
   const ascii = item.title.replace(/[^a-zA-Z0-9]+/g, " ").trim();
   const base = ascii
     ? ascii.split(/\s+/).map((w) => w[0].toUpperCase() + w.slice(1)).join("")
-    : item.scope === "section" ? "Section" : "Page";
+    : FALLBACK_NAME[item.scope];
   return /^[A-Z]/.test(base) ? base : `T${base}`;
 }
 

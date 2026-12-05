@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { categoryLabel, itemText } from "@/lib/i18n";
-import { categoriesOf, hasBilingualText, type Scope, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
+import { hasBilingualText, type Scope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS, type SourceLang, type Status, type VaultItem } from "@/lib/types";
 import { useT } from "../locale";
 import { TemplatePreview } from "../template-preview";
 import { DropZone } from "./drop-zone";
@@ -58,7 +58,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
 
   function pickScope(next: Scope) {
     setScope(next);
-    setCategory(categoriesOf(next)[0]);
+    setCategory(SCOPE_CATEGORIES[next][0]);
   }
 
   async function save() {
@@ -181,7 +181,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
                 <div>
                   <Label>{f.scope}</Label>
                   <Segmented
-                    options={(["section", "site"] as const).map((s) => ({ value: s, label: m.scope[s] }))}
+                    options={SCOPES.map((s) => ({ value: s, label: m.scope[s] }))}
                     value={scope}
                     onChange={pickScope}
                   />
@@ -195,7 +195,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
                 <div>
                   <Label>{f.category}</Label>
                   <select value={category} onChange={(e) => setCategory(e.target.value)} className={field}>
-                    {categoriesOf(scope).map((c) => (
+                    {SCOPE_CATEGORIES[scope].map((c) => (
                       <option key={c} value={c} className="bg-[#181818]">
                         {categoryLabel(c, locale)}
                       </option>

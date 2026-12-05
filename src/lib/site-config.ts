@@ -35,6 +35,7 @@ export const siteConfig = {
         { label: { zh: "全部模板", en: "All templates" }, href: "/explore" },
         { label: { zh: "功能区模板", en: "Section templates" }, href: "/sections" },
         { label: { zh: "行业整站模板", en: "Industry sites" }, href: "/sites" },
+        { label: { zh: "内页模板", en: "Inner pages" }, href: "/inner" },
       ],
     },
     {
