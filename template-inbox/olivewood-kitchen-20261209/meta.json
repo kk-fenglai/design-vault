@@ -1,0 +1,26 @@
+{
+  "title": "Olivewood Kitchen · Wood-fired Restaurant Homepage",
+  "titleZh": "Olivewood Kitchen · 柴火餐厅官网首页",
+  "scope": "site",
+  "category": "餐饮",
+  "tags": [
+    "Restaurant",
+    "Serif headings",
+    "Food photography",
+    "Testimonial carousel",
+    "Scroll reveal",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "餐厅",
+    "衬线标题",
+    "美食摄影",
+    "评价轮播",
+    "滚动入场",
+    "中英双语"
+  ],
+  "description": "Homepage for a fictional wood-fired neighborhood restaurant, in olive green and burnt orange on white. An olive top bar and a sticky white header with an italic serif wordmark sit over a full-width photo of plated food, with a large centered Playfair Display headline and two pill buttons. Below come four bordered menu cards with round icons, an about block where an olive contact card overlaps a photo, four event photos, a delivery block with a three-photo collage, an auto-playing testimonial carousel with dots, a journal grid of shadowed cards and a dark olive footer with an Instagram grid. Headings and cards rise in on scroll and photos grow into place. One HTML file, no libraries, photos from Pexels.",
+  "descriptionZh": "虚构的柴火街坊餐厅官网首页，白底配橄榄绿和焦橙色。橄榄绿顶栏和吸顶白色导航栏，导航用斜体衬线字标。下面是满宽的美食照片首屏，正中是 Playfair Display 大标题和两个胶囊按钮。往下依次是四张带圆形图标的描边菜单卡、橄榄绿联系卡片压在照片上的「关于我们」、四张活动照片、三图拼贴的外送区、带圆点的自动轮播评价、带阴影卡片的手记网格，以及带 Instagram 图格的深橄榄色页脚。标题和卡片随滚动上浮出现，照片由小放大到位。单个 HTML 文件，不依赖任何库，照片来自 Pexels。",
+  "sourceLang": "html",
+  "status": "draft"
+}
