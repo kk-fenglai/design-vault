@@ -2,6 +2,7 @@
 
 来源：https://covix.framer.website/ （Framer 上的设计工作室模板演示站）。2026-12-10 用 site-to-template 采集视觉语言后原创重建，只借颜色、字体、尺寸、布局骨架和动效参数，文案、品牌、图片、视频和 logo 全部换掉。
 生成：2026-12-10
+线上：已发布，id `b31f3918dbe1`（2026-12-10，用 `publish=true` 直接发布，没有 Discord 通知，iOS App 推送照发）
 
 ## 上传
 
@@ -85,5 +86,5 @@
 |---|---|
 | preview.html / App.html | 同一个单文件页面 |
 | prompt.md | 英文复刻提示词，含完整中文字典 |
-| meta.json | 中英标题、简介、标签，整站 · 作品集，状态 draft |
+| meta.json | 中英标题、简介、标签，整站 · 作品集，状态 published |
 | cover.webp | 1200×750 封面 |
