@@ -1,0 +1,28 @@
+{
+  "title": "Velto Studio · Smoke-Hero Web Design Studio Homepage",
+  "titleZh": "Velto Studio · 烟雾首屏网页设计工作室官网",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Design studio",
+    "Black & light gray",
+    "Video hero",
+    "Sticky card stack",
+    "Typed headings",
+    "Pinned scroll",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "设计工作室",
+    "黑白灰",
+    "视频首屏",
+    "叠放卡片",
+    "逐字标题",
+    "钉屏滚动",
+    "中英双语"
+  ],
+  "description": "Homepage for a fictional web design studio in black, light gray and one red accent, set in Inter. A sticky black hero plays white smoke behind a glass pill nav and a 162px lowercase wordmark, with a drifting strip of photo tiles. The sections then slide over it: an about block in a thin crosshair frame with chamfered cards, five sticky project photos that stack and shrink, a black services accordion with huge faint numbers, a pinned process block whose four cards straighten from a fan, a why-us block with a rotating stat card, two pricing cards that fly in, a drifting testimonial track, a sticky black FAQ, a scroll-linked wordmark marquee and a white footer with a giant wordmark. Headings type in letter by letter. One HTML file, no libraries, photos and video from Pexels.",
+  "descriptionZh": "虚构的网页设计工作室官网，黑色、浅灰配一个红色点缀，字体用 Inter。黑色首屏吸顶，白色烟雾视频上叠着玻璃胶囊导航和 162px 的小写字标，右下角一排照片缓缓左移。后面的区块依次滑上来盖住首屏：细线十字框里的「关于我们」和切角卡片，五张作品照片吸顶叠放、越压越小，黑底服务手风琴配超大浅色编号，钉住的流程区里四张卡片从扇形摆正，带轮播数据卡的「为什么选我们」，从两侧飞入的两张价格卡，缓缓移动的评价轨道，吸顶的黑色常见问题，随滚动平移的字标走马灯，最后是带巨型字标的白色页脚。标题逐字打出。单个 HTML 文件，不依赖任何库，照片和视频来自 Pexels。",
+  "sourceLang": "html",
+  "status": "draft"
+}

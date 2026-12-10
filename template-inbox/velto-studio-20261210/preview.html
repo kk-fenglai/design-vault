@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velto Studio · Web Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f2f2f2;
+  --ink: #000000;
+  --white: #ffffff;
+  --red: #ff1a05;
+  --soft: #e7e7e7;
+  --muted: rgba(0, 0, 0, .8);
+  --gray: #bababa;
+  --chip: #f5f5f5;
+  --glass: rgba(255, 255, 255, .08);
+  --tile: rgba(255, 255, 255, .1);
+  --sans: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* section label: red star + uppercase word */
+.label { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; text-transform: uppercase; }
+.label::before { content: "✦"; color: var(--red); font-size: 14px; line-height: 1.7; }
+.h2 { font-size: 56px; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.center { text-align: center; }
+.head { display: flex; flex-direction: column; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 0 auto 64px; }
+.on-dark { color: var(--white); }
+
+/* typed headings: one span per line, chars animate in */
+.tl { display: block; position: relative; }
+.src { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.w { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; opacity: 0; transform: translateY(3px); transition: opacity .3s ease, transform .3s ease; white-space: pre; }
+.typed.on .ch { opacity: 1; transform: none; }
+
+/* buttons */
+.pill { display: inline-flex; align-items: center; gap: 14px; height: 44px; border-radius: 47px; font-size: 16px; line-height: 24px; white-space: nowrap; transition: background-color .3s, color .3s, border-color .3s; }
+.pill-ghost { padding: 0 22px 0 16px; color: var(--white); background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: box-shadow .3s; }
+.pill-ghost .dot { width: 4px; height: 4px; border-radius: 47px; background: currentColor; transition: background-color .3s, transform .3s; }
+.pill-ghost:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
+.pill-ghost:hover .dot { background: var(--red); transform: scale(1.6); }
+.pill-arrow { padding: 0 2px 0 16px; }
+.pill-arrow .ico { width: 40px; height: 40px; border-radius: 47px; display: grid; place-items: center; transition: background-color .3s, color .3s; }
+.pill-arrow svg { width: 18px; height: 18px; transition: transform .3s; }
+.pill-light { background: var(--white); color: var(--ink); }
+.pill-light .ico { background: var(--ink); color: var(--white); }
+.pill-dark { background: var(--ink); color: var(--white); }
+.pill-dark .ico { background: var(--white); color: var(--ink); }
+.pill-arrow:hover .ico { background: var(--red); color: var(--white); }
+.pill-arrow:hover svg { transform: rotate(45deg); }
+.btn-square { display: inline-flex; align-items: stretch; height: 44px; }
+.btn-square span { display: flex; align-items: center; padding: 0 24px; background: var(--ink); color: var(--white); border-radius: 8px; font-size: 16px; }
+.btn-square i { width: 16px; background: var(--red); transition: width .3s var(--ease); }
+.btn-square:hover i { width: 28px; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(200px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.rv.s { transform: translateY(100px); }
+.rv.from-l { transform: translate(-200px, 200px) scale(.6); }
+.rv.from-r { transform: translate(200px, 200px) scale(.6); }
+.rv.in { opacity: 1; transform: none; }
+
+/* chamfered corners */
+.cut-tr { clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+.cut-tl-br { clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px); }
+
+/* ---------- hero ---------- */
+.hero { position: sticky; top: 0; z-index: 0; height: 900px; background: #000; color: var(--white); overflow: hidden; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }
+.nav { position: absolute; z-index: 5; top: 20px; left: 0; right: 0; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.logo { display: inline-flex; align-items: flex-start; font-size: 30px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+.logo sup { font-size: .55em; font-weight: 500; margin-left: 1px; line-height: 1; }
+.nav-links { display: flex; gap: 48px; align-items: center; height: 48px; padding: 0 24px; border-radius: 60px; background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); position: absolute; left: 50%; transform: translateX(-50%); }
+.nav-links a { font-size: 16px; line-height: 24px; opacity: .9; transition: opacity .3s; }
+.nav-links a:hover { opacity: .55; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; height: 44px; padding: 4px; border-radius: 47px; background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.lang button { min-width: 44px; padding: 0 12px; border-radius: 40px; font-size: 14px; color: rgba(255, 255, 255, .7); transition: background-color .3s, color .3s; }
+.lang button[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+.burger { display: none; width: 44px; height: 44px; place-items: center; }
+.burger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; box-shadow: 0 7px 0 currentColor; transform: translateY(-3.5px); }
+.drawer { position: fixed; z-index: 40; inset: 76px 0 auto 0; background: #000; color: var(--white); padding: 12px 20px 28px; display: none; }
+.drawer.open { display: block; }
+.drawer a { display: block; padding: 14px 0; font-size: 22px; font-weight: 500; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.hero-body { position: relative; z-index: 2; height: 100%; }
+.hero .tag { position: absolute; top: 233px; font-size: 14px; line-height: 23.8px; font-weight: 500; display: flex; gap: 12px; }
+.hero .tag::before { content: "✦"; color: var(--red); }
+.hero h1 { position: absolute; top: 265px; font-size: 162px; line-height: .8; font-weight: 700; letter-spacing: -.058em; white-space: nowrap; padding-top: .06em; }
+.hero h1 sup { font-size: .55em; vertical-align: .62em; font-weight: 500; letter-spacing: 0; }
+.hero-low { position: absolute; left: 20px; right: 20px; top: 580px; display: flex; justify-content: space-between; align-items: flex-end; }
+.hero-copy p { width: 430px; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--soft); }
+.hero-btns { display: flex; gap: 12px; margin-top: 32px; }
+.ticker { width: 488px; overflow: hidden; }
+.ticker-track { display: flex; gap: 10px; width: max-content; animation: tick 42s linear infinite; }
+.tgroup { width: 492px; }
+.ttiles { display: flex; gap: 16px; }
+.ttile { position: relative; width: 238px; height: 155px; overflow: hidden; border-radius: 12px 0; }
+.ttile:nth-child(odd) { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.ttile img { width: 100%; height: 100%; object-fit: cover; }
+.ttile::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+.ttile b { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font-size: 24px; line-height: 31.2px; font-weight: 500; letter-spacing: -.03em; }
+.tprog { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 16px; line-height: 24px; }
+.tline { flex: 1; height: 2px; background: rgba(255, 255, 255, .2); position: relative; overflow: hidden; }
+.tline::after { content: ""; position: absolute; inset: 0; background: var(--white); transform-origin: left; animation: fill 6s linear infinite; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* sections slide over the sticky hero */
+main { position: relative; z-index: 1; }
+section { position: relative; }
+
+/* ---------- about ---------- */
+.about { background: var(--paper); padding: 0; }
+.frame { position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 20px 68px; }
+.frame::before { content: ""; position: absolute; top: 55px; bottom: 0; left: 20px; right: 20px; border-left: 1px solid #e2e2e2; border-right: 1px solid #e2e2e2; pointer-events: none; }
+.hline { position: absolute; left: 0; right: 0; height: 1px; background: #e2e2e2; }
+.hline.t { top: 55px; } .hline.b { bottom: 0; }
+.plus { position: absolute; width: 11px; height: 11px; }
+.plus::before, .plus::after { content: ""; position: absolute; background: #b9b9b9; }
+.plus::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.plus::after { top: 5px; left: 0; height: 1px; width: 11px; }
+.tick { position: absolute; background: var(--red); }
+.about-grid { display: flex; align-items: flex-start; padding: 0 0 0 35px; }
+.about-grid > .label { width: 346px; flex: none; }
+.about-grid > div { flex: 1; min-width: 0; }
+.about-copy { font-size: 36px; line-height: 39.6px; font-weight: 500; letter-spacing: -.02em; max-width: 704px; }
+.about-copy .tl { display: inline; }
+.about-copy .typed { display: block; }
+.about-act { margin-top: 23px; }
+.about-cards { display: flex; gap: 16px; margin-top: 52px; }
+.qcard { width: 271px; height: 254px; background: var(--white); padding: 20px; display: flex; flex-direction: column; }
+.stars { display: inline-flex; align-self: flex-start; gap: 1px; color: var(--red); }
+.stars svg { width: 20px; height: 20px; }
+.qcard p { margin-top: 28px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.av { width: 41px; height: 41px; border-radius: 999px; flex: none; display: grid; place-items: center; font-size: 14px; font-weight: 600; color: var(--white); }
+.who b { display: block; font-size: 16px; line-height: 22.4px; font-weight: 700; }
+.who span { display: block; font-size: 14px; line-height: 19.6px; color: var(--muted); }
+.scard { position: relative; width: 417px; height: 255px; background: var(--white); padding: 20px 20px 20px 20px; display: flex; flex-direction: column; }
+.scard .num { display: block; padding-left: 15px; }
+.scard .num strong { font-size: 36px; line-height: 39.6px; font-weight: 500; letter-spacing: -.02em; }
+.scard .num span { font-size: 16px; color: var(--muted); margin-left: 14px; }
+.scard img { position: absolute; top: 20px; right: 20px; width: 124px; height: 124px; border-radius: 10px; object-fit: cover; }
+.scard .who { padding-left: 0; }
+
+/* ---------- work ---------- */
+.work { background: var(--paper); padding: 60px 0 120px; }
+.stack { position: relative; }
+.wcard { position: sticky; height: 463px; border-radius: 16px; overflow: hidden; color: var(--white); transform-origin: 50% 50%; will-change: transform; }
+.wm { position: absolute; inset: 0; }
+.wm img { width: 100%; height: 100%; object-fit: cover; }
+.wm::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
+.wb { position: absolute; inset: 0; z-index: 1; }
+.wcard .n { position: absolute; z-index: 1; left: 24px; top: 24px; font-size: 52px; line-height: 62.4px; font-weight: 700; letter-spacing: -.025em; color: rgba(255, 255, 255, .5); }
+.wcard .txt { position: absolute; z-index: 1; left: 367px; bottom: 24px; width: 386px; }
+.wcard h3 { font-size: 36px; line-height: 39.6px; font-weight: 500; letter-spacing: -.02em; }
+.wcard p { margin-top: 11px; font-size: 18px; line-height: 27px; font-weight: 500; color: var(--soft); }
+
+/* ---------- services ---------- */
+.services { background: #000; color: var(--white); padding: 120px 0; }
+.acc { display: flex; flex-direction: column; gap: 16px; }
+.sitem { background: var(--tile); border-radius: 20px; padding: 24px; display: grid; grid-template-columns: 307px 1fr 30px; cursor: pointer; }
+.sitem .big { font-size: 100px; line-height: 100px; font-weight: 700; letter-spacing: -.07em; color: rgba(255, 255, 255, .12); }
+.sitem h4 { font-size: 32px; line-height: 35.2px; font-weight: 500; letter-spacing: -.02em; }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+.tags span { font-size: 14px; line-height: 19.6px; padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .2); }
+.pm { position: relative; width: 18px; height: 18px; justify-self: end; margin-top: 8px; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 0; top: 8px; width: 18px; height: 2px; border-radius: 5px; background: var(--white); transition: transform .35s var(--ease); }
+.pm::after { transform: rotate(90deg); }
+.sitem.open .pm::after { transform: rotate(0); }
+.sbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.sitem.open .sbody { grid-template-rows: 1fr; }
+.sbody > div { overflow: hidden; }
+.sinner { display: flex; gap: 32px; padding-top: 33px; }
+.sinner img { width: 339px; height: 200px; border-radius: 16px; object-fit: cover; flex: none; }
+.sinner .side { width: 339px; display: flex; flex-direction: column; justify-content: space-between; }
+.sinner h5 { font-size: 24px; line-height: 31.2px; font-weight: 500; letter-spacing: -.03em; color: rgba(255, 255, 255, .5); }
+.sinner .pill { align-self: flex-start; }
+
+/* ---------- process ---------- */
+.process { background: var(--paper); height: 1383px; padding-top: 130px; overflow: clip; display: flex; flex-direction: column; }
+.ghost-band { position: relative; height: 90px; margin-top: auto; flex: none; }
+.pin { position: sticky; top: 140px; z-index: 1; }
+.ghost { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(1200px, 94vw); height: auto; overflow: visible; pointer-events: none; user-select: none; }
+.ghost text { font-family: var(--sans); font-size: 410px; font-weight: 700; letter-spacing: -24px; fill: rgba(255, 255, 255, .75); }
+.proc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.proc-head .h2 { max-width: 780px; text-wrap: initial; }
+.steps { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+.step { height: 285px; padding: 16px; display: flex; flex-direction: column; background: var(--white); will-change: transform; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.step:nth-child(odd) { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+.step.dark { background: #000; color: var(--white); }
+.step .ic { width: 48px; height: 48px; border: 1.5px solid var(--red); border-radius: 8px; display: grid; place-items: center; color: var(--red); }
+.step .ic svg { width: 24px; height: 24px; }
+.step h5 { margin-top: auto; font-size: 24px; line-height: 31.2px; font-weight: 500; letter-spacing: -.03em; }
+.step p { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--muted); min-height: 72px; }
+.step.dark p { color: var(--soft); }
+
+/* ---------- why ---------- */
+.why { background: var(--paper); padding: 60px 0 60px; }
+.why-grid { display: grid; grid-template-columns: 482px 598px; gap: 40px; }
+.why-photo { width: 100%; height: 612px; object-fit: cover; border-radius: 16px; }
+.why-copy { font-size: 32px; line-height: 35.2px; font-weight: 500; letter-spacing: -.02em; text-wrap: pretty; }
+.trust { display: flex; align-items: center; justify-content: space-between; margin-top: 54px; padding-bottom: 24px; }
+.trust .g { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 19.6px; color: var(--muted); }
+.trust .g svg { width: 32px; height: 32px; color: var(--ink); stroke-width: 1.25; }
+.avs { display: flex; }
+.avs i { width: 38px; height: 38px; border-radius: 999px; border: 2px solid var(--paper); margin-left: -10px; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 600; color: var(--white); }
+.avs i:last-child { background: #000; }
+.bigcard { display: flex; gap: 0; background: var(--white); height: 296px; padding: 12px 12px 12px 16px; margin-top: 56px; clip-path: polygon(0 0, 100% 0, 100% 100%, 24px 100%, 0 calc(100% - 24px)); }
+.bc-left { flex: 1; padding: 4px 26px 4px 0; display: flex; flex-direction: column; }
+.bc-left b { font-size: 18px; line-height: 21.6px; font-weight: 600; width: 160px; display: block; }
+.bc-left p { margin-top: 12px; font-size: 14px; line-height: 19.6px; color: #666; width: 234px; }
+.chips { display: grid; grid-template-columns: repeat(3, 84px); gap: 6px; margin-top: 18px; }
+.chips span { height: 28px; border-radius: 7px; background: var(--white); box-shadow: 0 0 3px rgba(0, 0, 0, .06); display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: -.01em; }
+.bc-left .pill { margin-top: auto; justify-content: space-between; width: 265px; padding-left: 22px; font-size: 18px; }
+.stat { position: relative; width: 275px; height: 272px; border-radius: 16px; overflow: hidden; color: var(--white); flex: none; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; padding: 16px; display: flex; flex-direction: column; }
+.slide.cur { opacity: 1; }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; filter: brightness(.55); }
+.slide .top { display: flex; justify-content: space-between; font-size: 16px; line-height: 22.4px; font-weight: 500; }
+.slide .top small { font-size: 12px; color: var(--soft); font-weight: 400; }
+.sbar { height: 2px; background: rgba(255, 255, 255, .2); margin-top: 22px; position: relative; overflow: hidden; }
+.sbar::after { content: ""; position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: left; }
+.slide.cur .sbar::after { animation: fill 3.5s linear forwards; }
+.slide strong { margin-top: auto; font-size: 36px; line-height: 39.6px; font-weight: 500; letter-spacing: -.02em; }
+.slide p { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--soft); }
+
+/* ---------- pricing ---------- */
+.pricing { background: var(--paper); padding: 60px 0 60px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.plan { position: relative; height: 550px; border-radius: 16px; background: var(--white); padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.plan.dark { background: #000; color: var(--white); }
+.ptag { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border-radius: 50px; background: var(--chip); color: var(--ink); font-size: 16px; }
+.ptag::before { content: ""; width: 10px; height: 10px; border-radius: 50px; background: var(--red); }
+.plan.dark .ptag { background: var(--white); }
+.plan .k { margin-top: 86px; font-size: 32px; line-height: 35.2px; font-weight: 500; letter-spacing: -.02em; }
+.plan .t { font-size: 52px; line-height: 62.4px; font-weight: 700; letter-spacing: -.025em; }
+.plan .d { margin-top: 40px; width: 340px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.plan.dark .d { color: var(--soft); }
+.price { margin-top: 16px; height: 94px; border-radius: 82px; background: #000; color: var(--white); display: inline-flex; align-items: center; gap: 4px; padding: 0 32px; }
+.plan.dark .price { background: var(--white); color: var(--ink); }
+.price span { font-size: 16px; line-height: 24px; color: var(--soft); align-self: flex-end; margin-bottom: 22px; }
+.plan.dark .price span { color: var(--muted); }
+.price strong { font-size: 52px; line-height: 62.4px; font-weight: 700; letter-spacing: -.025em; }
+.pfoot { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+.pfoot .g { display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 19.6px; color: var(--muted); }
+.plan.dark .pfoot .g { color: var(--soft); }
+.pfoot .g svg { width: 20px; height: 20px; stroke-width: 1.5; }
+.go { width: 60px; height: 60px; border-radius: 30px; background: var(--chip); color: var(--ink); display: grid; place-items: center; transition: background-color .3s, color .3s; }
+.go svg { width: 22px; height: 22px; transition: transform .3s; }
+.go:hover { background: var(--red); color: var(--white); }
+.go:hover svg { transform: rotate(45deg); }
+
+/* ---------- testimonials ---------- */
+.testi { background: var(--paper); padding: 60px 0 120px; }
+.testi .head { align-items: flex-start; padding-left: 20px; margin: 0 0 48px; }
+.tview { position: relative; max-width: 1120px; margin: 0 auto; overflow: hidden; }
+.tview::before, .tview::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50px; z-index: 2; pointer-events: none; }
+.tview::before { left: 0; background: linear-gradient(90deg, var(--paper), rgba(242, 242, 242, 0)); }
+.tview::after { right: 0; background: linear-gradient(270deg, var(--paper), rgba(242, 242, 242, 0)); }
+.ttrack { display: flex; gap: 16px; width: max-content; animation: tick 60s linear infinite; }
+.tview:hover .ttrack { animation-play-state: paused; }
+.tcard { position: relative; width: 363px; height: 433px; border-radius: 16px; background: var(--white); padding: 24px; display: flex; flex-direction: column; overflow: hidden; flex: none; }
+.tcard.photo { color: var(--white); }
+.tcard.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tcard.photo::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .3); box-shadow: inset 0 90px 60px -30px rgba(0, 0, 0, .35); }
+.tcard > *:not(img) { position: relative; }
+.thead { display: flex; align-items: center; gap: 12px; }
+.thead b { display: block; font-size: 14px; line-height: 23.8px; font-weight: 500; }
+.thead small { display: block; font-size: 12px; line-height: 16.8px; color: var(--muted); }
+.tcard.photo .thead small { color: var(--soft); }
+.soc { margin-left: auto; width: 38px; height: 38px; border-radius: 4px; background: var(--chip); color: var(--ink); display: grid; place-items: center; }
+.tcard.photo .soc { background: var(--white); }
+.soc svg { width: 18px; height: 18px; }
+.tcard h6 { margin-top: 32px; font-size: 20px; line-height: 30px; font-weight: 500; }
+.tcard p { margin-top: 8px; font-size: 16px; line-height: 24px; }
+.tfoot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 16px; line-height: 24px; }
+.gold { display: flex; gap: 4px; color: #f5a623; }
+.gold svg { width: 21px; height: 21px; }
+
+/* ---------- faq ---------- */
+.faq { position: sticky; top: 0; z-index: 0; background: #000; color: var(--white); padding: 120px 0 120px; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.qs { display: flex; flex-direction: column; gap: 16px; }
+.q { background: var(--tile); border-radius: 10px; padding: 20px; cursor: pointer; }
+.q .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 20px; line-height: 30px; font-weight: 500; }
+.q .tog { position: relative; width: 24px; height: 24px; border-radius: 50px; background: rgba(245, 245, 245, .1); flex: none; }
+.q .tog::before, .q .tog::after { content: ""; position: absolute; left: 8px; top: 11px; width: 8px; height: 2px; border-radius: 5px; background: var(--white); transition: transform .35s var(--ease); }
+.q .tog::after { transform: rotate(90deg); }
+.q.open .tog::after { transform: rotate(0); }
+.q .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.q.open .a { grid-template-rows: 1fr; }
+.q .a > p { overflow: hidden; font-size: 16px; line-height: 24px; color: var(--gray); }
+.q.open .a > p { padding-top: 16px; }
+.faq-img { width: 100%; height: 478px; object-fit: cover; border-radius: 16px; }
+
+/* ---------- marquee + footer ---------- */
+.after { position: relative; z-index: 2; }
+.marq { background: var(--paper); height: 244px; display: flex; align-items: center; overflow: hidden; }
+.mtrack { display: flex; gap: 32px; white-space: nowrap; will-change: transform; }
+.mword { font-size: 96px; line-height: 84px; font-weight: 700; letter-spacing: -.055em; }
+.mword sup { font-size: .5em; vertical-align: .7em; font-weight: 600; letter-spacing: 0; }
+.mword em { font-style: normal; color: var(--gray); margin-left: .18em; font-weight: 600; }
+footer { background: var(--white); padding: 63px 0 8px; }
+.ftop { display: flex; justify-content: space-between; }
+.fimg { width: 376px; height: 226px; object-fit: cover; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.fmail { display: flex; align-items: center; gap: 62px; margin-top: 18px; }
+.fmail .label { font-size: 16px; text-transform: none; }
+.fmail a { font-size: 20px; line-height: 30px; font-weight: 500; }
+.fcols { display: flex; gap: 100px; padding-right: 2px; }
+.fcols h6 { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); margin-bottom: 20px; }
+.fcols a { display: block; font-size: 20px; line-height: 30px; font-weight: 500; margin-bottom: 8px; transition: opacity .3s; }
+.fcols .social a { font-weight: 700; }
+.fcols a:hover { opacity: .5; }
+.fbar { display: flex; justify-content: space-between; align-items: center; margin-top: 60px; padding-top: 24px; border-top: 1px solid #ececec; font-size: 16px; color: var(--muted); }
+.fbar nav { display: flex; gap: 64px; }
+.fbar nav a { color: var(--ink); font-weight: 500; }
+.fword { margin-top: 40px; font-size: 232px; line-height: .82; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+.fword sup { font-size: .5em; vertical-align: .62em; font-weight: 600; letter-spacing: 0; }
+
+/* ---------- Chinese ---------- */
+html[lang="zh-CN"] .h2, html[lang="zh-CN"] .about-copy, html[lang="zh-CN"] .why-copy { letter-spacing: 0; line-height: 1.3; }
+html[lang="zh-CN"] .label { letter-spacing: .04em; }
+html[lang="zh-CN"] .hero-copy p, html[lang="zh-CN"] .wcard p { word-break: keep-all; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1199px) {
+  .hero h1 { font-size: 12.4vw; }
+  .ticker { width: 380px; }
+  .nav-links { gap: 28px; }
+  .about-grid { flex-direction: column; padding: 0; }
+  .about-grid .label { margin-bottom: 24px; }
+  .wcard .txt { left: 32px; }
+  .sitem { grid-template-columns: 180px 1fr 30px; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .bigcard { flex-direction: column; height: auto; }
+  .stat { width: 100%; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 809px) {
+  .h2 { font-size: 28px; line-height: 33.6px; letter-spacing: -.7px; }
+  .head { margin-bottom: 36px; }
+  .nav { position: fixed; top: 0; background: #000; }
+  .nav .wrap { height: 76px; }
+  .nav-links, .nav-right .pill { display: none; }
+  .lang { height: 36px; padding: 3px; }
+  .lang button { min-width: 38px; font-size: 13px; padding: 0 9px; }
+  .burger { display: grid; }
+  .logo { font-size: 26px; }
+  .hero { height: auto; min-height: 821px; }
+  .hero-body { padding: 86px 20px 40px; }
+  .hero .tag { position: static; }
+  .hero h1 { position: static; font-size: 58px; margin-top: 4px; letter-spacing: -.058em; white-space: normal; }
+  .hero-low { position: static; flex-direction: column; align-items: stretch; gap: 22px; margin-top: 70px; }
+  .hero-copy p { width: auto; }
+  .hero-btns { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 22px; }
+  .ticker { width: auto; }
+  .ticker-track { animation: none; display: grid; grid-template-columns: 1fr 1fr; width: auto; }
+  .tgroup { display: contents; }
+  .tgroup:nth-child(n+3) { display: none; }
+  .ttiles { display: contents; }
+  .ttile { width: auto; height: 115px; }
+  .ttile b { font-size: 18px; }
+  .tprog { display: none; }
+  .frame { padding: 48px 20px 40px; }
+  .hline.t { top: 20px; } .frame::before { top: 20px; }
+  .plus, .tick { display: none; }
+  .about-grid { padding: 0; }
+  .about-copy { font-size: 25px; line-height: 30px; }
+  .about-cards { flex-direction: column; margin-top: 32px; }
+  .qcard, .scard { width: 100%; height: auto; min-height: 240px; }
+  .qcard .who { margin-top: 24px; }
+  .scard .who { margin-top: 64px; }
+  .scard img { width: 100px; height: 100px; }
+  .work { padding: 50px 0 80px; }
+  .wcard { height: 320px; display: flex; }
+  .wcard .n { left: 12px; top: 12px; font-size: 28px; line-height: 36px; }
+  .wcard .txt { left: 12px; right: 12px; bottom: 16px; width: auto; }
+  .wcard h3 { font-size: 22px; line-height: 26px; }
+  .wcard p { font-size: 15px; line-height: 22px; margin-top: 8px; }
+  .services { padding: 80px 0; }
+  .sitem { grid-template-columns: 1fr 1fr 24px; padding: 12px; border-radius: 16px; }
+  .sitem .big { grid-column: 1 / 3; grid-row: 1; font-size: 40px; line-height: 44px; letter-spacing: -.05em; }
+  .sitem .pm { grid-column: 3; grid-row: 1; margin-top: 12px; }
+  .sitem .mid { grid-column: 1 / -1; }
+  .sitem h4 { font-size: 22px; line-height: 24.2px; margin-top: 6px; }
+  .tags { margin-top: 14px; gap: 8px; }
+  .sinner { flex-direction: column; padding-top: 22px; gap: 22px; }
+  .sinner img, .sinner .side { width: 100%; }
+  .sinner img { height: 150px; }
+  .sitem.open { padding-bottom: 44px; }
+  .sinner h5 { font-size: 18px; line-height: 24px; margin-bottom: 20px; }
+  .process { height: auto; padding: 80px 0 80px; }
+  .pin { position: relative; }
+  .process { display: block; }
+  .ghost-band { height: 60px; margin-top: 0; }
+  .proc-head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .steps { grid-template-columns: 1fr; gap: 12px; margin-top: 40px; }
+  .step { height: auto; min-height: 136px; }
+  .step h5 { margin-top: 40px; font-size: 18px; line-height: 24px; }
+  .step p { min-height: 0; font-size: 15px; line-height: 22px; }
+  .why { padding: 40px 0; }
+  .why-grid { grid-template-columns: 1fr; gap: 28px; }
+  .why-photo { height: 340px; }
+  .why-copy { font-size: 22px; line-height: 26px; }
+  .trust { margin-top: 28px; }
+  .bigcard { padding: 12px; margin-top: 16px; }
+  .bc-left { padding: 4px 4px 20px; }
+  .bc-left .pill { margin-top: 22px; width: 100%; }
+  .chips { grid-template-columns: repeat(3, 1fr); }
+  .pricing { padding: 40px 0; }
+  .plans { grid-template-columns: 1fr; }
+  .plan { height: auto; padding: 24px 16px 100px; }
+  .plan .k { margin-top: 40px; font-size: 22px; line-height: 24px; }
+  .plan .t { font-size: 28px; line-height: 34px; }
+  .plan .d { width: auto; margin-top: 20px; }
+  .price { height: 64px; padding: 0 22px; }
+  .price strong { font-size: 28px; }
+  .price span { margin-bottom: 14px; font-size: 14px; }
+  .pfoot { left: 16px; right: 16px; bottom: 16px; }
+  .testi { padding: 40px 0 80px; }
+  .testi .head { padding-left: 0; }
+  .tview { padding: 0 20px; }
+  .tview::before, .tview::after { display: none; }
+  .ttrack { animation: none; flex-direction: column; width: auto; gap: 12px; }
+  .ttrack .dup { display: none; }
+  .tcard { width: 100%; height: auto; min-height: 210px; padding: 16px; }
+  .tcard.photo { height: 210px; }
+  .tcard h6 { margin-top: 24px; }
+  .tfoot { margin-top: 24px; }
+  .faq { position: relative; padding: 80px 0; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .q { padding: 14px; }
+  .q .row { font-size: 17px; line-height: 24px; }
+  .faq-img { height: 240px; }
+  .marq { height: 100px; }
+  .mword { font-size: 44px; line-height: 44px; }
+  footer { padding: 20px 0 8px; }
+  .ftop { flex-direction: column; gap: 36px; }
+  .fimg { width: 100%; height: 200px; }
+  .fmail { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .fcols { justify-content: space-between; gap: 20px; }
+  .fcols .social { text-align: right; }
+  .fcols a { font-size: 17px; line-height: 25px; }
+  .fbar { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 32px; font-size: 14px; }
+  .fbar nav { gap: 20px; }
+  .fword { font-size: 17.6vw; margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track, .ttrack, .tline::after { animation: none; }
+  .rv, .ch { opacity: 1 !important; transform: none !important; transition: none; }
+  .wcard, .step { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/3051493/free-video-3051493.jpg?auto=compress&cs=tinysrgb&w=1600">
+    <source src="https://videos.pexels.com/video-files/3051493/3051493-hd_1280_720_50fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Velto Studio home">velto<sup>®</sup></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="pill pill-ghost" href="#pricing">Start a Project <span class="dot"></span></a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="drawer" id="drawer">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <div class="hero-body wrap">
+    <p class="tag">Independent studio for growing brands</p>
+    <h1>velto<sup>®</sup> studio</h1>
+    <div class="hero-low">
+      <div class="hero-copy">
+        <p>We design and ship websites that help young brands look established, load fast and win customers.</p>
+        <div class="hero-btns">
+          <a class="pill pill-ghost" href="#work">See Our Work <span class="dot"></span></a>
+          <a class="pill pill-arrow pill-light" href="#pricing">Book an Intro <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="tgroup"><div class="ttiles"><div class="ttile"><img src="https://images.pexels.com/photos/7147665/pexels-photo-7147665.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div><div class="ttile"><img src="https://images.pexels.com/photos/39190477/pexels-photo-39190477.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><b>velto® studio</b></div></div><div class="tprog"><span>0.1</span><i class="tline"></i><span>0.2</span></div></div>
+          <div class="tgroup"><div class="ttiles"><div class="ttile"><img src="https://images.pexels.com/photos/8546590/pexels-photo-8546590.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div><div class="ttile"><img src="https://images.pexels.com/photos/6322360/pexels-photo-6322360.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div></div><div class="tprog"><span>0.2</span><i class="tline"></i><span>0.3</span></div></div>
+          <div class="tgroup"><div class="ttiles"><div class="ttile"><img src="https://images.pexels.com/photos/7147665/pexels-photo-7147665.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div><div class="ttile"><img src="https://images.pexels.com/photos/39190477/pexels-photo-39190477.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><b>velto® studio</b></div></div><div class="tprog"><span>0.3</span><i class="tline"></i><span>0.4</span></div></div>
+          <div class="tgroup"><div class="ttiles"><div class="ttile"><img src="https://images.pexels.com/photos/8546590/pexels-photo-8546590.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div><div class="ttile"><img src="https://images.pexels.com/photos/6322360/pexels-photo-6322360.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""></div></div><div class="tprog"><span>0.4</span><i class="tline"></i><span>0.1</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="about" id="about">
+    <div class="frame">
+      <span class="hline t"></span><span class="hline b"></span>
+      <span class="plus" style="left:15px;top:50px"></span><span class="plus" style="right:15px;top:50px"></span>
+      <span class="plus" style="left:15px;bottom:-5px"></span><span class="plus" style="right:15px;bottom:-5px"></span>
+      <span class="tick" style="left:63%;top:55px;width:16px;height:1px"></span>
+      <span class="tick" style="left:20px;top:46%;width:1px;height:16px"></span>
+      <span class="tick" style="right:20px;top:46%;width:1px;height:16px"></span>
+      <div class="about-grid">
+        <p class="label rv s">About Velto</p>
+        <div>
+          <h3 class="about-copy typed"><span class="tl"><span class="src">We partner with founders who want more than a template, pairing strategy, design and no-code builds into sites that keep working long after launch.</span></span></h3>
+          <div class="about-act rv"><a class="btn-square" href="#faq"><span>Say Hello</span><i></i></a></div>
+          <div class="about-cards rv">
+            <div class="qcard cut-tr">
+              <div class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg></div>
+              <p>"Velto rebuilt our site in three weeks. It finally looks like the company we are."</p>
+              <div class="who"><span class="av" style="background:linear-gradient(135deg,#ff6a3d,#7a1d0f)">ML</span><div><b>Maya Lindqvist</b><span>Founder, Fernpoint</span></div></div>
+            </div>
+            <div class="scard cut-tl-br">
+              <div class="num"><strong>80+</strong><span>Sites Launched</span></div>
+              <img src="https://images.pexels.com/photos/30468665/pexels-photo-30468665.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Portrait of Clara Voss">
+              <div class="who" style="margin-top:auto;padding-left:15px"><div><b>Clara Voss</b><span>Creative Lead, Velto Studio</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv s">Work</p>
+        <h2 class="h2 center typed"><span class="tl"><span class="src">Work that ships,</span></span><span class="tl"><span class="src">and keeps performing.</span></span></h2>
+      </div>
+      <div class="stack">
+        <div class="wcard"><div class="wm"><img src="https://images.pexels.com/photos/10545425/pexels-photo-10545425.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Cyclist riding through a blurred city street"></div><div class="wb"><h2 class="n" aria-hidden="true">01</h2><div class="txt"><h3>Cycling Apparel Store</h3><p>A fast storefront for a cycling label, with product drops that sell out before lunch.</p></div></div></div>
+        <div class="wcard"><div class="wm"><img src="https://images.pexels.com/photos/36569293/pexels-photo-36569293.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Red train passing a station platform"></div><div class="wb"><h2 class="n" aria-hidden="true">02</h2><div class="txt"><h3>Transit Payments App</h3><p>A launch site for a contactless fare app, explaining pricing in three quiet steps.</p></div></div></div>
+        <div class="wcard"><div class="wm"><img src="https://images.pexels.com/photos/30893009/pexels-photo-30893009.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Woman on a night street with blurred traffic"></div><div class="wb"><h2 class="n" aria-hidden="true">03</h2><div class="txt"><h3>Night Market Festival</h3><p>An event site with live line-ups, ticket tiers and a map that works on a crowded phone.</p></div></div></div>
+        <div class="wcard"><div class="wm"><img src="https://images.pexels.com/photos/33001980/pexels-photo-33001980.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Black and white motorbike in motion"></div><div class="wb"><h2 class="n" aria-hidden="true">04</h2><div class="txt"><h3>Motorbike Rentals</h3><p>A booking flow for city bike rentals that cut checkout from six screens to two.</p></div></div></div>
+        <div class="wcard"><div class="wm"><img src="https://images.pexels.com/photos/4954/road-street-car-blur.jpg?auto=compress&cs=tinysrgb&w=1600" alt="Car blurred on a grey street"></div><div class="wb"><h2 class="n" aria-hidden="true">05</h2><div class="txt"><h3>Mobility Research Lab</h3><p>A research hub for an urban mobility lab, turning dense reports into readable stories.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="head on-dark">
+        <p class="label rv s">Services</p>
+        <h2 class="h2 center typed"><span class="tl"><span class="src">Focused services.</span></span><span class="tl"><span class="src">Built to last past launch.</span></span></h2>
+      </div>
+      <div class="acc" id="svc">
+        <div class="sitem open rv s"><span class="big">01.</span><div class="mid"><h4>Website Design</h4><div class="tags"><span>UI/UX</span><span>Responsive</span><span>Accessibility</span></div><div class="sbody"><div><div class="sinner"><img src="https://images.pexels.com/photos/7675029/pexels-photo-7675029.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Designers reviewing a layout on a monitor"><div class="side"><h5>Sites designed to be read, clicked and remembered on every screen.</h5><a class="pill pill-arrow pill-light" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div></div></div></div><span class="pm"></span></div>
+        <div class="sitem rv s"><span class="big">02.</span><div class="mid"><h4>No-Code Builds</h4><div class="tags"><span>CMS</span><span>Animation</span><span>Hosting</span></div><div class="sbody"><div><div class="sinner"><img src="https://images.pexels.com/photos/39190477/pexels-photo-39190477.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team working on laptops"><div class="side"><h5>Fast, editable sites your team can update without a developer.</h5><a class="pill pill-arrow pill-light" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div></div></div></div><span class="pm"></span></div>
+        <div class="sitem rv s"><span class="big">03.</span><div class="mid"><h4>Automation</h4><div class="tags"><span>Forms</span><span>Workflows</span><span>Integrations</span></div><div class="sbody"><div><div class="sinner"><img src="https://images.pexels.com/photos/7147665/pexels-photo-7147665.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Designer working at a laptop"><div class="side"><h5>Leads, bookings and payments routed to the tools you already use.</h5><a class="pill pill-arrow pill-light" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div></div></div></div><span class="pm"></span></div>
+        <div class="sitem rv s"><span class="big">04.</span><div class="mid"><h4>Brand Identity</h4><div class="tags"><span>Logo</span><span>Typography</span><span>Guidelines</span></div><div class="sbody"><div><div class="sinner"><img src="https://images.pexels.com/photos/8546590/pexels-photo-8546590.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Type and colour cards on a table"><div class="side"><h5>A clear logo, type and colour system that holds together everywhere.</h5><a class="pill pill-arrow pill-light" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div></div></div></div><span class="pm"></span></div>
+        <div class="sitem rv s"><span class="big">05.</span><div class="mid"><h4>SEO &amp; Analytics</h4><div class="tags"><span>Search</span><span>Tracking</span><span>Reporting</span></div><div class="sbody"><div><div class="sinner"><img src="https://images.pexels.com/photos/6322360/pexels-photo-6322360.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team reviewing results together"><div class="side"><h5>Pages people can find, and numbers that show what is working.</h5><a class="pill pill-arrow pill-light" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a></div></div></div></div></div><span class="pm"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="pin">
+    <div class="wrap">
+      <div class="proc-head">
+        <div>
+          <p class="label rv s">Process</p>
+          <h2 class="h2 typed" style="margin-top:12px"><span class="tl"><span class="src">A simple four-step path</span></span><span class="tl"><span class="src">from first call to a site</span></span><span class="tl"><span class="src">your team can run alone.</span></span></h2>
+        </div>
+        <a class="pill pill-arrow pill-dark rv s" href="#faq" style="font-size:18px;padding-left:22px">Get in Touch <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><h5>01 — Listen</h5><p>We map your goals, audience and the pages that matter before drawing anything.</p></div>
+        <div class="step dark"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h5>02 — Design</h5><p>Wireframes become full designs, reviewed with you in short weekly loops.</p></div>
+        <div class="step"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m2 12 9.17 4.17a2 2 0 0 0 1.66 0L22 12"/><path d="m2 17 9.17 4.17a2 2 0 0 0 1.66 0L22 17"/></svg></span><h5>03 — Build</h5><p>We build in no-code with tidy structure, fast loading and an easy CMS.</p></div>
+        <div class="step dark"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><h5>04 — Launch</h5><p>We go live, train your team and stay on call for the first month.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="ghost-band" aria-hidden="true"><svg class="ghost" viewBox="0 0 1200 330"><text x="600" y="318" text-anchor="middle">VELTO</text></svg></div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv s">Why Velto</p>
+        <h2 class="h2 center typed"><span class="tl"><span class="src">A small team that</span></span><span class="tl"><span class="src">acts like your own.</span></span></h2>
+      </div>
+      <div class="why-grid">
+        <img class="why-photo rv" src="https://images.pexels.com/photos/23496667/pexels-photo-23496667.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Studio team talking around a table">
+        <div class="rv">
+          <p class="why-copy">Design and no-code under one roof means fewer handoffs, faster launches and a site your team can update without us.</p>
+          <div class="trust">
+            <div class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Clients Worldwide<br>14 Countries</span></div>
+            <div class="avs"><i style="background:linear-gradient(135deg,#ff6a3d,#7a1d0f)">DO</i><i style="background:linear-gradient(135deg,#9aa4ad,#2f363c)">PR</i><i style="background:linear-gradient(135deg,#e2b07a,#6b4426)">SL</i><i>14</i></div>
+          </div>
+          <div class="bigcard">
+            <div class="bc-left">
+              <b>Trusted by Growing Teams</b>
+              <p>From seed-stage startups to established studios.</p>
+              <div class="chips"><span>Northwind</span><span>Lumio</span><span>Parcel</span><span>Quillo</span><span>Hexa</span><span>Orbitly</span></div>
+              <a class="pill pill-arrow pill-dark" href="#pricing">Start a Project <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span></a>
+            </div>
+            <div class="stat" id="stat">
+              <div class="slide cur"><img src="https://images.pexels.com/photos/9849297/pexels-photo-9849297.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><div class="top"><span>Projects Launched</span><small>01/04</small></div><div class="sbar"></div><strong data-count="120" data-suffix="+">120+</strong><p>Live sites for brands across nine industries.</p></div>
+              <div class="slide"><img src="https://images.pexels.com/photos/7674645/pexels-photo-7674645.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><div class="top"><span>Countries Served</span><small>02/04</small></div><div class="sbar"></div><strong data-count="14" data-suffix="">14</strong><p>Clients from Lisbon to Singapore.</p></div>
+              <div class="slide"><img src="https://images.pexels.com/photos/9849297/pexels-photo-9849297.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><div class="top"><span>Years in Practice</span><small>03/04</small></div><div class="sbar"></div><strong data-count="8" data-suffix="+">8+</strong><p>Building for the web since 2018.</p></div>
+              <div class="slide"><img src="https://images.pexels.com/photos/7674645/pexels-photo-7674645.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><div class="top"><span>Client Retention</span><small>04/04</small></div><div class="sbar"></div><strong data-count="92" data-suffix="%">92%</strong><p>Most clients come back for round two.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv s">Pricing</p>
+        <h2 class="h2 center typed"><span class="tl"><span class="src">Clear pricing for</span></span><span class="tl"><span class="src">every stage.</span></span></h2>
+      </div>
+      <div class="plans">
+        <div class="plan rv from-l">
+          <span class="ptag">One Website</span>
+          <p class="k">Single</p><p class="t">Website</p>
+          <p class="d">For startups that need one sharp site, designed and launched in weeks.</p>
+          <div class="price"><span>From</span><strong>$690</strong><span>/ Site</span></div>
+          <div class="pfoot"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Remote, Worldwide</span><a class="go" href="#faq" aria-label="Ask about the single website plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+        </div>
+        <div class="plan dark rv from-r">
+          <span class="ptag">Ongoing Partner</span>
+          <p class="k">Monthly</p><p class="t">Retainer</p>
+          <p class="d">For growing teams that want new pages, tests and updates every month.</p>
+          <div class="price"><span>From</span><strong>$1,850</strong><span>/ Month</span></div>
+          <div class="pfoot"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Remote, Worldwide</span><a class="go" href="#faq" aria-label="Ask about the studio retainer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testi" id="testimonials">
+    <div class="wrap">
+      <div class="head">
+        <p class="label rv s">Testimonials</p>
+        <h2 class="h2 typed"><span class="tl"><span class="src">Kind words from</span></span><span class="tl"><span class="src">teams we build for.</span></span></h2>
+      </div>
+    </div>
+    <div class="tview rv s">
+      <div class="ttrack" id="ttrack">
+        <div class="tcard"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#ff6a3d,#7a1d0f)">DO</span><div><b>Daniel Okafor</b><small>Head of Growth</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><h6>"Launched a week early."</h6><p>They planned every step, hit every date and handed over a CMS our marketers enjoy.</p><div class="tfoot"><span class="gold"></span><span>03/14/2026</span></div></div>
+        <div class="tcard photo"><img src="https://images.pexels.com/photos/7471637/pexels-photo-7471637.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Lena Hartmann"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#9aa4ad,#2f363c)">LH</span><div><b>Lena Hartmann</b><small>Founder, Atelier Nine</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><div class="tfoot"><span class="gold"></span><span>02/27/2026</span></div></div>
+        <div class="tcard"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#e2b07a,#6b4426)">PR</span><div><b>Priya Raman</b><small>Product Lead</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><h6>"Our best launch yet."</h6><p>Velto turned a messy brief into a clear site, and sign-ups climbed in the first month.</p><div class="tfoot"><span class="gold"></span><span>02/09/2026</span></div></div>
+        <div class="tcard photo"><img src="https://images.pexels.com/photos/31268616/pexels-photo-31268616.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Portrait of Marco Silva"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#7f8c5a,#2c3320)">MS</span><div><b>Marco Silva</b><small>CEO, Tidewell</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><div class="tfoot"><span class="gold"></span><span>01/22/2026</span></div></div>
+        <div class="tcard"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#b48cf0,#3c2466)">SL</span><div><b>Sophie Laurent</b><small>Marketing Director</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><h6>"Felt like our own team."</h6><p>Weekly reviews kept us close to the work, and nothing came as a surprise at handover.</p><div class="tfoot"><span class="gold"></span><span>01/05/2026</span></div></div>
+        <div class="tcard"><div class="thead"><span class="av" style="background:linear-gradient(135deg,#4fb3a9,#173f3b)">KA</span><div><b>Kenji Arai</b><small>Operations Manager</small></div><span class="soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.1-6.7L5.4 22H2.3l7.7-8.8L2 2h6.7l4.6 6.1zm-1.1 18h1.7L7.3 3.9H5.5z"/></svg></span></div><h6>"Booking forms that work."</h6><p>The new site sends every request straight to our calendar. No more lost emails.</p><div class="tfoot"><span class="gold"></span><span>12/18/2025</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="head on-dark">
+        <p class="label rv s">FAQ</p>
+        <h2 class="h2 center typed"><span class="tl"><span class="src">Questions we hear</span></span><span class="tl"><span class="src">before most projects.</span></span></h2>
+      </div>
+      <div class="faq-grid">
+        <div class="qs" id="qs">
+          <div class="q open rv s"><div class="row"><span>How long does a website take?</span><i class="tog"></i></div><div class="a"><p>Most sites launch in three to five weeks, depending on page count, content and review rounds.</p></div></div>
+          <div class="q rv s"><div class="row"><span>Do you offer support after launch?</span><i class="tog"></i></div><div class="a"><p>Yes. Every project includes a month of fixes, and the retainer covers ongoing updates.</p></div></div>
+          <div class="q rv s"><div class="row"><span>Can you rework our current site?</span><i class="tog"></i></div><div class="a"><p>We can redesign it in place or rebuild it, keeping your content, links and search rankings.</p></div></div>
+          <div class="q rv s"><div class="row"><span>Which tools do you build with?</span><i class="tog"></i></div><div class="a"><p>We use no-code builders with a visual CMS, so your team can edit pages without code.</p></div></div>
+          <div class="q rv s"><div class="row"><span>How do we get started?</span><i class="tog"></i></div><div class="a"><p>Book a short intro call. We send a scope and a fixed quote within two working days.</p></div></div>
+        </div>
+        <img class="faq-img rv" src="https://images.pexels.com/photos/34520939/pexels-photo-34520939.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Team discussing a project in a bright studio">
+      </div>
+    </div>
+  </section>
+
+  <div class="after">
+    <section class="marq" aria-hidden="true">
+      <div class="mtrack" id="mtrack">
+        <span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span><span class="mword">velto<sup>®</sup><em>studio</em></span>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="ftop rv s">
+          <div>
+            <img class="fimg" src="https://images.pexels.com/photos/7674644/pexels-photo-7674644.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Studio team around a worktable">
+            <div class="fmail"><span class="label">Start a conversation</span><a href="mailto:hello@velto.example">hello@velto.example</a></div>
+          </div>
+          <div class="fcols">
+            <div><h6>Navigation</h6><a href="#top">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a></div>
+            <div class="social"><h6>Social media</h6><a href="#top">X</a><a href="#top">Dribbble</a><a href="#top">Instagram</a><a href="#top">LinkedIn</a></div>
+          </div>
+        </div>
+        <div class="fbar"><span>©2026 Velto Studio. All rights reserved.</span><nav><a href="#top">Terms of Use</a><a href="#top">Privacy Policy</a></nav></div>
+        <p class="fword rv s">Velto<sup>®</sup> Studio</p>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = () => innerWidth < 810;
+
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1z"/></svg>';
+  document.querySelectorAll(".gold").forEach((g) => (g.innerHTML = star.repeat(5)));
+
+  const track = document.getElementById("ttrack");
+  [...track.children].forEach((c) => { const d = c.cloneNode(true); d.classList.add("dup"); d.setAttribute("aria-hidden", "true"); track.appendChild(d); });
+
+  function buildTyped() {
+    document.querySelectorAll(".typed .src").forEach((src) => {
+      const text = src.textContent;
+      let out = src.nextElementSibling;
+      if (!out || !out.classList.contains("chars")) {
+        out = document.createElement("span");
+        out.className = "chars";
+        out.setAttribute("aria-hidden", "true");
+        src.after(out);
+      }
+      if (out.dataset.text === text) return;
+      out.dataset.text = text;
+      out.textContent = "";
+      let i = 0;
+      const zh = /[㐀-鿿]/.test(text);
+      const words = zh ? [...text] : text.split(/(\s+)/);
+      words.forEach((wd) => {
+        if (/^\s+$/.test(wd)) { out.append(" "); return; }
+        const w = document.createElement("span");
+        w.className = "w";
+        [...wd].forEach((c) => {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          s.style.transitionDelay = i++ * 18 + "ms";
+          w.append(s);
+        });
+        out.append(w);
+      });
+    });
+  }
+  buildTyped();
+  addEventListener("resize", buildTyped);
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains("typed") ? "on" : "in"); io.unobserve(e.target); }
+  }), { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".rv, .typed").forEach((el) => (reduce ? el.classList.add("in", "on") : io.observe(el)));
+
+  function single(listSel, itemSel) {
+    const list = document.querySelector(listSel);
+    list.addEventListener("click", (e) => {
+      const it = e.target.closest(itemSel);
+      if (!it || e.target.closest("a")) return;
+      const was = it.classList.contains("open");
+      list.querySelectorAll(itemSel).forEach((x) => x.classList.remove("open"));
+      if (!was) it.classList.add("open");
+    });
+  }
+  single("#svc", ".sitem");
+  single("#qs", ".q");
+
+  const burger = document.querySelector(".burger");
+  const drawer = document.getElementById("drawer");
+  burger.addEventListener("click", () => {
+    const open = drawer.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  drawer.addEventListener("click", (e) => { if (e.target.closest("a")) { drawer.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+
+  const slides = [...document.querySelectorAll("#stat .slide")];
+  let cur = 0;
+  function count(el) {
+    const to = +el.dataset.count, suf = el.dataset.suffix, t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  if (!reduce) setInterval(() => {
+    slides[cur].classList.remove("cur");
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add("cur");
+    count(slides[cur].querySelector("strong"));
+  }, 3500);
+
+  const cards = [...document.querySelectorAll(".wcard")];
+  const steps = [...document.querySelectorAll(".step")];
+  const fan = [[34, 40, -8.5], [-10, 30, 10], [-120, 20, -10], [-60, 50, 8]];
+  const mtrack = document.getElementById("mtrack");
+  const marq = mtrack.parentElement;
+
+  function frame() {
+    const vh = innerHeight;
+    const gap = mobile() ? 30 : 70;
+    cards.forEach((c, i) => { c.style.top = i * gap + "px"; });
+    if (!reduce) {
+      const H = cards[0].offsetHeight;
+      cards.forEach((c, i) => {
+        let s = 1;
+        for (let j = i + 1; j < cards.length; j++) {
+          const top = cards[j].getBoundingClientRect().top;
+          s -= 0.05 * Math.min(1, Math.max(0, 1 - (top - j * gap) / H));
+        }
+        c.style.transform = `scale(${s.toFixed(4)})`;
+      });
+      const r = document.getElementById("process").getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / (vh * 0.6 + 390)));
+      const k = mobile() ? 0 : 1 - p;
+      steps.forEach((s, i) => {
+        const [x, y, rot] = fan[i];
+        s.style.transform = k ? `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) rotate(${(rot * k).toFixed(2)}deg)` : "";
+      });
+      const mr = marq.getBoundingClientRect();
+      if (mr.bottom > 0 && mr.top < vh) mtrack.style.transform = `translateX(${((mr.top - vh) * 0.42).toFixed(1)}px)`;
+    }
+  }
+  const faq = document.getElementById("faq");
+  const pinFaq = () => { faq.style.top = mobile() ? "" : Math.min(0, innerHeight - faq.offsetHeight) + "px"; };
+  new ResizeObserver(pinFaq).observe(faq);
+  addEventListener("resize", pinFaq);
+
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
+  addEventListener("resize", frame);
+  frame();
+})();
+</script>
+<script>
+const I18N = { zh: {
+  "Velto Studio · Web Design Studio": "Velto Studio · 网站设计工作室",
+  "Work": "作品",
+  "Services": "服务",
+  "Process": "流程",
+  "Pricing": "价格",
+  "Start a Project": "开始合作",
+  "FAQ": "常见问题",
+  "Independent studio for growing brands": "为成长型品牌服务的独立工作室",
+  "We design and ship websites that help young brands look established, load fast and win customers.": "我们设计并上线网站，让年轻品牌看起来成熟可信，打开飞快，还能把访客变成客户。",
+  "See Our Work": "看看作品",
+  "Book an Intro": "预约沟通",
+  "About Velto": "关于 Velto",
+  "We partner with founders who want more than a template, pairing strategy, design and no-code builds into sites that keep working long after launch.": "我们和不满足于套模板的创始人合作，把策略、设计和无代码搭建合在一起，做出上线很久以后依然好用的网站。",
+  "Say Hello": "打个招呼",
+  "\"Velto rebuilt our site in three weeks. It finally looks like the company we are.\"": "「Velto 三周就重做了我们的网站，终于和我们公司本来的样子对上了。」",
+  "Founder, Fernpoint": "Fernpoint 创始人",
+  "Sites Launched": "个网站已上线",
+  "Creative Lead, Velto Studio": "Velto Studio 创意总监",
+  "Work that ships,": "做得出来的作品，",
+  "and keeps performing.": "上线后也一直见效。",
+  "Cycling Apparel Store": "骑行服饰网店",
+  "A fast storefront for a cycling label, with product drops that sell out before lunch.": "给骑行服饰品牌做的轻快网店，新品上架不到中午就卖完。",
+  "Transit Payments App": "公交支付应用",
+  "A launch site for a contactless fare app, explaining pricing in three quiet steps.": "无接触乘车应用的发布页，三步讲清楚票价规则。",
+  "Night Market Festival": "夜市节活动站",
+  "An event site with live line-ups, ticket tiers and a map that works on a crowded phone.": "实时节目单、分档门票，人挤人时用手机也能看清的地图。",
+  "Motorbike Rentals": "城市摩托租赁",
+  "A booking flow for city bike rentals that cut checkout from six screens to two.": "城市摩托租赁的预订流程，结账从六屏缩到两屏。",
+  "Mobility Research Lab": "出行研究实验室",
+  "A research hub for an urban mobility lab, turning dense reports into readable stories.": "城市出行实验室的研究站，把厚重的报告改写成好读的故事。",
+  "Focused services.": "服务不多，",
+  "Built to last past launch.": "每项都经得起上线后的考验。",
+  "Website Design": "网站设计",
+  "UI/UX": "界面与体验",
+  "Responsive": "响应式",
+  "Accessibility": "无障碍",
+  "Sites designed to be read, clicked and remembered on every screen.": "在任何屏幕上都好读、好点、让人记得住的网站。",
+  "No-Code Builds": "无代码搭建",
+  "CMS": "内容管理",
+  "Animation": "动效",
+  "Hosting": "托管",
+  "Fast, editable sites your team can update without a developer.": "打开快、改起来方便，团队不找程序员也能自己更新。",
+  "Automation": "自动化",
+  "Forms": "表单",
+  "Workflows": "工作流",
+  "Integrations": "系统对接",
+  "Leads, bookings and payments routed to the tools you already use.": "线索、预约和付款，自动送进你们已经在用的工具。",
+  "Brand Identity": "品牌形象",
+  "Logo": "标志",
+  "Typography": "字体",
+  "Guidelines": "规范",
+  "A clear logo, type and colour system that holds together everywhere.": "一套清晰的标志、字体和配色，放在哪里都统一。",
+  "SEO & Analytics": "搜索优化与数据",
+  "Search": "搜索",
+  "Tracking": "埋点",
+  "Reporting": "报表",
+  "Pages people can find, and numbers that show what is working.": "让页面被搜得到，也让数据告诉你什么在起作用。",
+  "A simple four-step path": "简单四步，",
+  "from first call to a site": "从第一次通话，",
+  "your team can run alone.": "到团队能自己运营的网站。",
+  "Get in Touch": "联系我们",
+  "01 — Listen": "01 · 倾听",
+  "We map your goals, audience and the pages that matter before drawing anything.": "动笔之前，先理清你的目标、受众和最重要的页面。",
+  "02 — Design": "02 · 设计",
+  "Wireframes become full designs, reviewed with you in short weekly loops.": "线框图细化成完整设计，每周和你过一轮。",
+  "03 — Build": "03 · 搭建",
+  "We build in no-code with tidy structure, fast loading and an easy CMS.": "用无代码搭建，结构清楚、加载快，后台好上手。",
+  "04 — Launch": "04 · 上线",
+  "We go live, train your team and stay on call for the first month.": "正式上线，培训你的团队，第一个月随叫随到。",
+  "Why Velto": "为什么选 Velto",
+  "A small team that": "一支小团队，",
+  "acts like your own.": "用起来像自己人。",
+  "Design and no-code under one roof means fewer handoffs, faster launches and a site your team can update without us.": "设计和无代码搭建在同一个团队里完成，交接更少，上线更快，网站以后你们自己就能更新。",
+  "Clients Worldwide": "客户遍布全球",
+  "14 Countries": "14 个国家",
+  "Trusted by Growing Teams": "成长型团队的选择",
+  "From seed-stage startups to established studios.": "从种子轮初创公司到成熟的工作室。",
+  "Projects Launched": "上线项目",
+  "Live sites for brands across nine industries.": "覆盖九个行业的品牌网站。",
+  "Countries Served": "服务国家",
+  "Clients from Lisbon to Singapore.": "客户从里斯本到新加坡。",
+  "Years in Practice": "从业年数",
+  "Building for the web since 2018.": "2018 年起专注做网站。",
+  "Client Retention": "客户续约率",
+  "Most clients come back for round two.": "大多数客户都会回来做第二期。",
+  "Clear pricing for": "价格透明，",
+  "every stage.": "每个阶段都有方案。",
+  "One Website": "单个网站",
+  "Single": "单次",
+  "Website": "建站",
+  "For startups that need one sharp site, designed and launched in weeks.": "适合需要一个好网站的初创公司，几周内设计并上线。",
+  "From": "起价",
+  "/ Site": "/ 站",
+  "Remote, Worldwide": "远程协作，面向全球",
+  "Ongoing Partner": "长期合作",
+  "Monthly": "按月",
+  "Retainer": "月度服务",
+  "For growing teams that want new pages, tests and updates every month.": "适合每月都要加页面、做测试和更新的成长型团队。",
+  "/ Month": "/ 月",
+  "Testimonials": "客户评价",
+  "Kind words from": "合作过的团队，",
+  "teams we build for.": "这样说我们。",
+  "Head of Growth": "增长负责人",
+  "\"Launched a week early.\"": "「提前一周上线。」",
+  "They planned every step, hit every date and handed over a CMS our marketers enjoy.": "每一步都有计划，每个日期都守住了，交付的后台连市场部都用得顺手。",
+  "Founder, Atelier Nine": "Atelier Nine 创始人",
+  "Product Lead": "产品负责人",
+  "\"Our best launch yet.\"": "「我们最成功的一次发布。」",
+  "Velto turned a messy brief into a clear site, and sign-ups climbed in the first month.": "Velto 把一份零散的需求做成了清晰的网站，第一个月注册量就上来了。",
+  "CEO, Tidewell": "Tidewell 首席执行官",
+  "Marketing Director": "市场总监",
+  "\"Felt like our own team.\"": "「就像自己的团队。」",
+  "Weekly reviews kept us close to the work, and nothing came as a surprise at handover.": "每周评审让我们一直了解进度，交付时没有任何意外。",
+  "Operations Manager": "运营经理",
+  "\"Booking forms that work.\"": "「预约表单终于好用了。」",
+  "The new site sends every request straight to our calendar. No more lost emails.": "新网站把每个预约直接送进日历，再也不会漏掉邮件。",
+  "Questions we hear": "开始合作之前，",
+  "before most projects.": "大家常问这些。",
+  "How long does a website take?": "做一个网站要多久？",
+  "Most sites launch in three to five weeks, depending on page count, content and review rounds.": "多数网站三到五周上线，具体看页面数量、内容和评审轮次。",
+  "Do you offer support after launch?": "上线后还提供支持吗？",
+  "Yes. Every project includes a month of fixes, and the retainer covers ongoing updates.": "提供。每个项目都含一个月的修改期，月度服务覆盖后续更新。",
+  "Can you rework our current site?": "能改造我们现有的网站吗？",
+  "We can redesign it in place or rebuild it, keeping your content, links and search rankings.": "可以在原站上改版，也可以重建，内容、链接和搜索排名都会保留。",
+  "Which tools do you build with?": "你们用什么工具搭建？",
+  "We use no-code builders with a visual CMS, so your team can edit pages without code.": "我们用带可视化后台的无代码工具，团队不写代码也能改页面。",
+  "How do we get started?": "怎么开始合作？",
+  "Book a short intro call. We send a scope and a fixed quote within two working days.": "先约一次简短通话，两个工作日内我们发来范围说明和固定报价。",
+  "Start a conversation": "聊聊你的项目",
+  "Navigation": "导航",
+  "Home": "首页",
+  "Social media": "社交媒体",
+  "©2026 Velto Studio. All rights reserved.": "©2026 Velto Studio 保留所有权利。",
+  "Terms of Use": "使用条款",
+  "Privacy Policy": "隐私政策",
+  "Velto Studio home": "Velto Studio 首页",
+  "Main": "主导航",
+  "Language": "语言",
+  "Open menu": "打开菜单",
+  "Portrait of Clara Voss": "Clara Voss 的肖像",
+  "Cyclist riding through a blurred city street": "骑车人穿过动态模糊的城市街道",
+  "Red train passing a station platform": "红色列车驶过站台",
+  "Woman on a night street with blurred traffic": "夜晚街头的女子，身后车流模糊",
+  "Black and white motorbike in motion": "行驶中的摩托车，黑白照片",
+  "Car blurred on a grey street": "灰色街道上模糊的汽车",
+  "Designers reviewing a layout on a monitor": "设计师对着显示器讨论版面",
+  "Team working on laptops": "团队用笔记本电脑工作",
+  "Designer working at a laptop": "设计师在笔记本电脑前工作",
+  "Type and colour cards on a table": "桌上的字体和色卡",
+  "Team reviewing results together": "团队一起查看成果",
+  "Studio team talking around a table": "工作室团队围桌交谈",
+  "Ask about the single website plan": "咨询单站方案",
+  "Ask about the studio retainer": "咨询月度服务",
+  "Portrait of Lena Hartmann": "Lena Hartmann 的肖像",
+  "Portrait of Marco Silva": "Marco Silva 的肖像",
+  "Team discussing a project in a bright studio": "团队在明亮的工作室讨论项目",
+  "Studio team around a worktable": "工作室团队围在工作台旁"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
