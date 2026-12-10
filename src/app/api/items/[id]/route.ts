@@ -6,7 +6,7 @@ import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
 import { deleteItem, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
-import { hasBilingualText, normalizeCategory } from "@/lib/types";
+import { hasBilingualText, normalizeCategory, parseScope } from "@/lib/types";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -53,7 +53,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
       const zh = body.tagsZh.filter((t): t is string => typeof t === "string" && t.trim() !== "");
       it.tagsZh = zh.length ? zh : undefined;
     }
-    if (body.scope === "section" || body.scope === "site") it.scope = body.scope;
+    const scope = parseScope(body.scope);
+    if (scope) it.scope = scope;
     if (typeof body.category === "string" || body.scope) {
       it.category = normalizeCategory(it.scope, typeof body.category === "string" ? body.category : it.category);
     }

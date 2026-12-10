@@ -5,7 +5,7 @@ import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
 import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
-import { categoriesOf, type ItemSummary, type Scope } from "./types";
+import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPE_PATH, SCOPES } from "./types";
 
 const t = messages.en;
 
@@ -25,6 +25,12 @@ function licenseLine(id: string) {
     : null;
 }
 
+const SCOPE_SUMMARY: Record<Scope, string> = {
+  site: "complete one-page websites grouped by industry, such as e-commerce, AI, SaaS, fintech, portfolio, food & drink and real estate.",
+  section: "single page sections such as navbars, hero sections, feature grids, pricing tables, FAQs and footers, to combine into new pages.",
+  inner: "the product screens behind a landing page, such as an AI chat window, a dashboard, a data table or a settings page. One screen per template, with an interactive preview that needs no backend.",
+};
+
 function intro(items: ItemSummary[]) {
   const free = items.filter((item) => isFreeItem(item.id));
   const freeLine = free.length
@@ -43,17 +49,15 @@ function intro(items: ItemSummary[]) {
     ...(freeLine ? ["", freeLine] : []),
     ...(exceptions.length ? ["", "These templates are exceptions to the general terms:", ...exceptions] : []),
     "",
-    "Templates come in two scopes:",
-    `- ${t.scope.section} (${absoluteUrl("/sections")}): single page sections such as navbars, hero sections, feature grids, pricing tables, FAQs and footers, to combine into new pages.`,
-    `- ${t.scope.site} (${absoluteUrl("/sites")}): complete one-page websites grouped by industry, such as e-commerce, AI, SaaS, fintech, portfolio, food & drink and real estate.`,
+    `Templates come in ${SCOPES.length} scopes:`,
+    ...SCOPES.map((s) => `- ${t.scope[s]} (${absoluteUrl(SCOPE_PATH[s])}): ${SCOPE_SUMMARY[s]}`),
     "",
     "Chinese versions of every page are available by adding `?lang=zh` to the URL.",
     "",
     "## Key pages",
     "",
     `- [All templates](${absoluteUrl("/explore")}): featured and latest templates, plus an FAQ`,
-    `- [Industry site templates](${absoluteUrl("/sites")})`,
-    `- [Section templates](${absoluteUrl("/sections")})`,
+    ...SCOPES.map((s) => `- [${t.scope[s]}](${absoluteUrl(SCOPE_PATH[s])})`),
     `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not; template-specific exceptions are listed on that page`,
     `- [Full text for LLMs](${absoluteUrl("/llms-full.txt")}): every template with its summary, tags and what it includes`,
     "",
@@ -62,11 +66,11 @@ function intro(items: ItemSummary[]) {
 
 function grouped(items: ItemSummary[], render: (item: ItemSummary) => string[]) {
   const out: string[] = [];
-  for (const scope of ["site", "section"] as Scope[]) {
+  for (const scope of SCOPES) {
     const inScope = items.filter((i) => i.scope === scope);
     if (!inScope.length) continue;
     out.push(`## ${t.scope[scope]}`, "");
-    for (const category of categoriesOf(scope)) {
+    for (const category of SCOPE_CATEGORIES[scope]) {
       const inCat = inScope.filter((i) => i.category === category);
       if (!inCat.length) continue;
       out.push(`### ${categoryLabel(category, "en")}`, "");

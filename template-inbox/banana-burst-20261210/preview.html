@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana Burst</title>
+<meta name="claude:search" content="Interactive demo of a banana burst effect beside a search box. Clicking a floating banana bunch or a cute pineapple, or submitting the search box, shoots eight pieces of that fruit into the air; they spin, fall with real physics and pile up along the bottom of the screen. Light sky backdrop, playful toy-like motion, with a button to clear the pile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: playful toy, one joke told well
+IDEA: fruit stickers you can press that spill fruit onto the floor of the page
+PICTURE: the floating banana bunch and the growing pile below it
+COLOUR and TYPE: pale sky field, soft blue glow, banana yellows; Google Sans Flex with Noto Sans SC
+LAYOUT: one centered stage, headline above the sticker, pile owns the bottom edge
+*/
+:root { --ink: #1f1f1f; --muted: #5f6368; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font: 16px/1.5 "Google Sans Flex", "Noto Sans SC", system-ui, sans-serif; color: var(--ink); background: #f8fafd; }
+.stage { position: fixed; inset: 0; overflow: hidden; }
+.glow { position: absolute; left: 50%; top: 58%; width: min(1100px, 140vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(168, 206, 255, .75), rgba(200, 225, 255, .35) 55%, transparent); pointer-events: none; animation: bloom 1s cubic-bezier(.2, 0, 0, 1) both; }
+.copy { position: absolute; left: 50%; top: 20vh; transform: translateX(-50%); width: min(560px, 90vw); text-align: center; z-index: 3; }
+.copy h1 { margin: 0; font-weight: 400; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; animation: rise 1.05s .12s cubic-bezier(.25, .85, .35, 1) both; }
+.copy p { margin: 12px 0 0; color: var(--muted); font-size: 17px; text-wrap: balance; animation: rise 1.05s .2s cubic-bezier(.25, .85, .35, 1) both; }
+.stickers { position: absolute; left: calc(50% - 219px); top: calc(46vh - 112px); height: 124px; display: flex; align-items: flex-end; gap: 6px; z-index: 4; animation: rise 1.05s .3s cubic-bezier(.25, .85, .35, 1) both; }
+.sticker { flex: none; width: 84px; height: 84px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sticker.big { width: 168px; height: 124px; }
+.sticker.tall { width: 73px; height: 112px; }
+.sticker:focus-visible { outline: 2px solid #0b57d0; outline-offset: 6px; border-radius: 24px; }
+.sticker .float { display: block; width: 100%; height: 100%; animation: float var(--dur, 5s) var(--delay, 0s) ease-in-out infinite alternate; }
+.sticker img { display: block; width: 100%; height: 100%; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); filter: drop-shadow(0 14px 18px rgba(60, 64, 67, .22)); user-select: none; -webkit-user-drag: none; }
+.sticker:hover img { transform: scale(1.06) rotate(-3deg); }
+.sticker.press img { transform: scale(.9) rotate(2deg); transition-duration: .08s; }
+.tools { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 5; }
+.tools button { height: 40px; padding: 0 16px; border: 0; border-radius: 999px; font: 500 14px/1 inherit; font-family: inherit; color: var(--ink); background: rgba(255, 255, 255, .85); box-shadow: 0 1px 2px rgba(60, 64, 67, .2); cursor: pointer; }
+.tools button:hover { background: #fff; }
+.tools button:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+.ask { position: absolute; left: 50%; top: 46vh; transform: translateX(-50%); width: min(660px, calc(100vw - 32px)); height: 64px; display: flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: 32px; background: #fff; box-shadow: 0 2px 6px rgba(31, 31, 31, .08), 0 10px 28px rgba(66, 133, 244, .12); z-index: 4; animation: rise-x 1.05s .3s cubic-bezier(.25, .85, .35, 1) both; }
+.ask:focus-within { box-shadow: 0 2px 6px rgba(31, 31, 31, .1), 0 10px 32px rgba(66, 133, 244, .2); }
+.ask input { flex: 1; height: 100%; border: 0; outline: 0; background: none; font: 16px/1 inherit; font-family: inherit; color: var(--ink); padding: 0 6px; }
+.ask input::placeholder { color: #5f6368; }
+.ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #444746; cursor: pointer; }
+.ic:hover { background: #f0f4f9; }
+.ic:focus-visible { outline: 2px solid #0b57d0; }
+.ic svg { width: 22px; height: 22px; }
+.send { background: #1f1f1f; color: #fff; display: none; }
+.send:hover { background: #3c4043; }
+.ask.has-text .send { display: grid; }
+.ask.has-text .mic { display: none; }
+.count { position: absolute; left: 16px; top: 22px; font-size: 14px; color: var(--muted); z-index: 5; font-variant-numeric: tabular-nums; }
+.pile { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.body { position: absolute; top: 0; left: 0; will-change: transform; contain: size layout style; }
+.pop { display: block; width: 100%; height: 100%; animation: pop .42s cubic-bezier(.34, 1.56, .64, 1) both; }
+.pop img { display: block; width: 100%; height: 100%; }
+.body.flip img { transform: scaleX(-1); }
+.body.out { transition: opacity .4s; opacity: 0; }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 40% { transform: scale(.62); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes float { from { transform: translateZ(0) rotate(0); } to { transform: translate3d(calc(var(--dir, 1) * 10px), -26px, 0) rotate(calc(var(--dir, 1) * 2.5deg)); } }
+@keyframes rise { from { transform: translateY(10px) scale(.9); opacity: 0; } }
+@keyframes rise-x { from { transform: translateX(-50%) translateY(10px) scale(.9); opacity: 0; } }
+@keyframes bloom { from { transform: translate(-50%, -50%) scale(0); opacity: 0; } }
+@media (max-width: 760px) { .copy { top: 14vh; } .ask { top: 36vh; } .stickers { left: calc(50% - 155px); top: calc(36vh - 84px); height: 83px; } .sticker { width: 60px; height: 60px; } .sticker.big { width: 112px; height: 83px; } .sticker.tall { width: 51px; height: 79px; } }
+@media (prefers-reduced-motion: reduce) { .sticker .float, .glow, .copy h1, .copy p, .stickers, .ask { animation: none; } .pop { animation-duration: .01s; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="glow"></div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="tools" role="group" aria-label="Controls">
+    <button type="button" id="lang">中文</button>
+    <button type="button" id="clear">Clear pile</button>
+  </div>
+  <div class="copy">
+    <h1 id="title">Go bananas</h1>
+    <p id="sub">Press a fruit, or type and hit Enter.</p>
+  </div>
+  <form class="ask" id="ask" autocomplete="off">
+    <button class="ic" type="button" id="plus" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <input id="q" type="text" placeholder="Ask anything" aria-label="Ask anything">
+    <button class="ic mic" type="button" id="mic" aria-label="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></button>
+    <button class="ic send" type="submit" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+  <div class="stickers" id="stickers" role="group" aria-label="Fruit"></div>
+  <div class="pile" id="pile"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script>
+{
+const A = "./assets/";
+const KINDS = {
+  single: { w: 450, h: 332, shape: "box", src: A + "banana-single.webp" },
+  bunch: { w: 450, h: 332, shape: "box", src: A + "bananas.webp" },
+  slice: { w: 450, h: 336, shape: "circle", src: A + "banana-slice.webp" },
+  peeled: { w: 450, h: 336, shape: "box", src: A + "banana-peeled.webp" },
+  half: { w: 450, h: 336, shape: "box", src: A + "banana-half-peeled.webp" },
+  pineapple: { w: 274, h: 421, shape: "tall", size: [40, 74], src: A + "pineapple.webp" },
+};
+const STICKERS = [
+  { id: "banana", big: true, img: KINDS.bunch.src, pool: ["single", "single", "bunch", "slice", "half", "peeled", "half", "slice"], label: { en: "Drop bananas", zh: "掉香蕉" }, float: ["5s", "0s", 1] },
+  { id: "pineapple", tall: true, img: KINDS.pineapple.src, pool: ["pineapple"], label: { en: "Drop pineapples", zh: "掉菠萝" }, float: ["5.8s", ".35s", -1] },
+];
+const MIXED = STICKERS.flatMap(st => st.pool);
+
+const { Engine, Bodies, Body, Composite, Runner, Sleeping } = Matter;
+const BURST = 8, GRAVITY = 1.57;
+const stage = document.getElementById("stage");
+const pile = document.getElementById("pile");
+const stickers = document.getElementById("stickers");
+const count = document.getElementById("count");
+const ask = document.getElementById("ask");
+const q = document.getElementById("q");
+for (const st of STICKERS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "sticker" + (st.big ? " big" : "") + (st.tall ? " tall" : "");
+  b.dataset.fruit = st.id;
+  b.style.cssText = `--dur:${st.float[0]};--delay:${st.float[1]};--dir:${st.float[2]}`;
+  b.innerHTML = `<span class="float"><img alt="" draggable="false" src="${st.img}"></span>`;
+  b.addEventListener("click", () => {
+    burstFrom(b, 0, st.pool);
+    b.classList.add("press");
+    setTimeout(() => b.classList.remove("press"), 110);
+  });
+  st.el = b;
+  stickers.appendChild(b);
+}
+
+const engine = Engine.create({ enableSleeping: true });
+engine.gravity.y = GRAVITY;
+const runner = Runner.create();
+Runner.run(runner, engine);
+
+const live = [];
+let walls = [];
+const buildWalls = () => {
+  Composite.remove(engine.world, walls);
+  const W = stage.clientWidth, H = stage.clientHeight, T = 200;
+  walls = [
+    Bodies.rectangle(W / 2, H + T / 2, W * 3, T, { isStatic: true, friction: .9 }),
+    Bodies.rectangle(-T / 2, H / 2 - 2000, T, H + 4000, { isStatic: true }),
+    Bodies.rectangle(W + T / 2, H / 2 - 2000, T, H + 4000, { isStatic: true }),
+  ];
+  Composite.add(engine.world, walls);
+  live.forEach(o => Sleeping.set(o.body, false));
+};
+buildWalls();
+const resizeObs = new ResizeObserver(buildWalls);
+resizeObs.observe(stage);
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const spawn = (cx, cy, pool) => {
+  const W = stage.clientWidth, scale = Math.min(1, Math.max(.55, W / 1000)), max = W < 600 ? 120 : 260;
+  for (let i = 0; i < BURST; i++) {
+    const kind = KINDS[pool[(Math.random() * pool.length) | 0]];
+    const [lo, hi] = kind.size || [44, 125];
+    const w = Math.round(rnd(lo, hi) * scale);
+    const h = Math.round(w * kind.h / kind.w);
+    const x = cx + rnd(-60, 60), y = cy + rnd(-40, 30);
+    const opts = { restitution: .18, friction: .6, frictionAir: .012, density: .0012, angle: rnd(-.3, .3) };
+    const body = kind.shape === "tall" ? Bodies.rectangle(x, y, w * .85, h * .75, { ...opts, chamfer: { radius: w * .35 } }) : kind.shape === "circle" ? Bodies.circle(x, y, w * .3, opts) : Bodies.rectangle(x, y, w * .78, h * .5, { ...opts, chamfer: { radius: h * .22 } });
+    const vx = Math.max(-16, Math.min(16, (W * rnd(.06, .94) - x) / 40));
+    Body.setVelocity(body, { x: vx, y: rnd(-7.5, -4.5) });
+    Body.setAngularVelocity(body, rnd(-.09, .09));
+    Composite.add(engine.world, body);
+    const el = document.createElement("div");
+    el.className = "body" + (Math.random() < .5 ? " flip" : "");
+    el.style.width = w + "px"; el.style.height = h + "px";
+    el.innerHTML = `<span class="pop" style="animation-delay:${i * 18}ms"><img alt="" draggable="false" src="${kind.src}"></span>`;
+    pile.appendChild(el);
+    live.push({ body, el, w, h });
+  }
+  while (live.length > max) {
+    const old = live.shift();
+    Composite.remove(engine.world, old.body);
+    old.el.classList.add("out");
+    setTimeout(() => old.el.remove(), 400);
+  }
+  renderCount();
+};
+
+const draw = () => {
+  for (const o of live) {
+    if (o.body.isSleeping && o.drawn) continue;
+    const { x, y } = o.body.position;
+    o.el.style.transform = `translate3d(${(x - o.w / 2).toFixed(1)}px, ${(y - o.h / 2).toFixed(1)}px, 0) rotate(${o.body.angle.toFixed(4)}rad)`;
+    o.drawn = true;
+  }
+  requestAnimationFrame(draw);
+};
+requestAnimationFrame(draw);
+
+const T = {
+  en: { title: "Go bananas", sub: "Press a fruit, or type and hit Enter.", ph: "Ask anything", clear: "Clear pile", lang: "中文", count: n => n ? `${n} pieces of fruit on the floor` : "" },
+  zh: { title: "香蕉，管够", sub: "点一下水果，或者输入点什么再按回车。", ph: "问点什么", clear: "清空", lang: "EN", count: n => n ? `地上有 ${n} 个水果` : "" },
+};
+let lang = "en";
+try { if (localStorage.lang === "zh") lang = "zh"; } catch (e) {}
+const renderCount = () => { count.textContent = T[lang].count(live.length); };
+const applyLang = () => {
+  const t = T[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("sub").textContent = t.sub;
+  document.getElementById("clear").textContent = t.clear;
+  document.getElementById("lang").textContent = t.lang;
+  for (const st of STICKERS) st.el.setAttribute("aria-label", st.label[lang]);
+  q.placeholder = t.ph; q.setAttribute("aria-label", t.ph);
+  renderCount();
+};
+applyLang();
+document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; try { localStorage.lang = lang; } catch (e) {} applyLang(); });
+document.getElementById("clear").addEventListener("click", () => {
+  for (const o of live.splice(0)) { Composite.remove(engine.world, o.body); o.el.classList.add("out"); setTimeout(() => o.el.remove(), 400); }
+  renderCount();
+});
+const burstFrom = (el, dy, pool) => {
+  const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  spawn(r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top + dy, pool);
+};
+q.addEventListener("input", () => ask.classList.toggle("has-text", q.value.trim() !== ""));
+ask.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!q.value.trim()) return;
+  burstFrom(ask, -50, MIXED);
+  q.value = "";
+  ask.classList.remove("has-text");
+});
+}
+</script>
+</body>
+</html>

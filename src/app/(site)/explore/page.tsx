@@ -1,31 +1,30 @@
-import { ArrowRight, LayoutTemplate, PanelsTopLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CommunityCard } from "@/components/community-card";
 import { Gallery } from "@/components/gallery";
 import { JsonLd } from "@/components/json-ld";
+import { SCOPE_ICON } from "@/components/scope-icon";
 import { categoryLabel, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { collectionLd, faqLd, pageMeta } from "@/lib/seo";
 import { listItems } from "@/lib/store";
-import { categoriesOf, type Scope, SCOPE_PATH, summarize } from "@/lib/types";
+import { type Scope, SCOPE_CATEGORIES, SCOPE_PATH, summarize } from "@/lib/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = messages[locale];
-  return pageMeta({ title: t.nav.explore, description: `${t.explore.body} ${t.explore.sectionBlurb} ${t.explore.siteBlurb}`, path: "/explore", locale });
+  return pageMeta({ title: t.nav.explore, description: [t.explore.body, ...ENTRIES.map((s) => t.explore.blurb[s])].join(" "), path: "/explore", locale });
 }
 
-const ENTRIES: { scope: Scope; icon: typeof PanelsTopLeft; blurb: "sectionBlurb" | "siteBlurb" }[] = [
-  { scope: "section", icon: PanelsTopLeft, blurb: "sectionBlurb" },
-  { scope: "site", icon: LayoutTemplate, blurb: "siteBlurb" },
-];
+// 入口卡片的顺序:先单个区块,再整站,最后内页
+const ENTRIES: Scope[] = ["section", "site", "inner"];
 
 /** 内容区首页:从落地页「开始进入」后来到这里 */
 export default async function ExplorePage() {
   const [items, locale] = await Promise.all([listItems(), getLocale()]);
   const { explore: t, scope: scopeLabel, faq, nav, community } = messages[locale];
-  // 下方只放最新的 30 套行业整站模板(先在上面两张卡片里选功能区还是行业)
+  // 下方只放最新的 30 套行业整站模板(先在上面三张卡片里选类型)
   const latestSites = items
     .filter((i) => i.scope === "site")
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -43,8 +42,9 @@ export default async function ExplorePage() {
         </p>
       </header>
 
-      <section className="grid animate-fade-up gap-4 md:grid-cols-2" style={{ animationDelay: "160ms" }}>
-        {ENTRIES.map(({ scope, icon: Icon, blurb }) => {
+      <section className="grid animate-fade-up gap-4 md:grid-cols-3" style={{ animationDelay: "160ms" }}>
+        {ENTRIES.map((scope) => {
+          const Icon = SCOPE_ICON[scope];
           const count = items.filter((i) => i.scope === scope).length;
           return (
             <Link
@@ -57,9 +57,9 @@ export default async function ExplorePage() {
                 <span className="text-[10px] uppercase tracking-widest text-white/50">{t.count(count)}</span>
               </div>
               <h2 className="mt-6 text-2xl font-semibold text-white">{scopeLabel[scope]}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{t[blurb]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{t.blurb[scope]}</p>
               <div className="mt-5 flex flex-wrap gap-1.5">
-                {categoriesOf(scope)
+                {SCOPE_CATEGORIES[scope]
                   .slice(0, 6)
                   .map((c) => (
                     <span key={c} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/70">

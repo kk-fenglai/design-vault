@@ -1,0 +1,30 @@
+{
+  "title": "Kestrel CRM · Sales Back Office Dashboard",
+  "titleZh": "Kestrel CRM · 销售管理后台仪表盘",
+  "scope": "inner",
+  "category": "仪表盘",
+  "tags": [
+    "Admin dashboard",
+    "CRM",
+    "SVG charts",
+    "Data table",
+    "Skeleton loading",
+    "Error and retry",
+    "Dark mode",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "管理后台",
+    "CRM",
+    "SVG 图表",
+    "数据表格",
+    "骨架屏加载",
+    "出错重试",
+    "深色模式",
+    "中英双语"
+  ],
+  "description": "Back office for a fictional sales team, in a neutral zinc admin style: white sidebar and top bar on a pale blue-grey canvas, white cards with hairline borders and 16px corners, near-black buttons and one data blue. The Workspace opens with four KPI cards, a monthly contract chart against last year, a leaderboard, a sales funnel, a due-versus-collected chart and a customer-source donut, all hand-drawn SVG with hover tooltips. Customers has a collapsible filter form, ownership tabs, coloured tags and a sticky action column; clicking a name opens a detail page with follow-up records. Every screen loads behind a shimmering skeleton, searches can come back empty with a clear-filters button, the Reports page fails once and recovers on retry, and Export shows a busy spinner. There is also a to-do rail, a split-screen sign-in page, a collapsible sidebar that becomes a drawer on phones, and a dark mode. One HTML file, no libraries.",
+  "descriptionZh": "虚构销售团队的管理后台，走中性灰的后台风格：浅灰蓝底上是白色侧栏和顶栏，白卡片配细描边和 16px 圆角，按钮近黑，数据只用一种蓝。工作台先是四张指标卡，下面是今年对比去年的合同金额月趋势、业绩排行榜、销售漏斗、应收与实收对比和客户来源环形图，全部用手写 SVG 画成，悬停能看数值。客户页有可收起的筛选表单、归属页签、彩色标签和固定在右侧的操作列，点客户名进入详情页，能看到跟进记录。每个页面先显示带光泽扫过的骨架屏，搜索可能没有结果并给出「清除筛选」，「数据统计」页第一次打开会出错、点重试后恢复，导出时按钮显示转圈。另有待办分类栏、左右分屏的登录页、可收起的侧栏（手机上变成抽屉）和深色模式。单个 HTML 文件，不依赖任何库。",
+  "sourceLang": "html",
+  "status": "draft"
+}

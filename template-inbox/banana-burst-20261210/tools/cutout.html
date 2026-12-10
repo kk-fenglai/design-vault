@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><body><script>
+window.cut = async (src, tol, satMax, feather, seedTol = 24) => {
+  const img = new Image(); img.src = src; await img.decode();
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+  const d = x.getImageData(0, 0, W, H), p = d.data;
+  const sat = i => { const r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+  const bg = new Uint8Array(W * H), q = [];
+  for (let i = 0; i < W; i++) { q.push(i, (H - 1) * W + i); }
+  for (let j = 0; j < H; j++) { q.push(j * W, j * W + W - 1); }
+  for (let y = 0; y < H; y++) {
+    const l = y * W * 4, r = (y * W + W - 1) * 4;
+    const br = (p[l] + p[r]) / 2, bgc = (p[l + 1] + p[r + 1]) / 2, bb = (p[l + 2] + p[r + 2]) / 2;
+    for (let xx = 0; xx < W; xx++) { const k = y * W + xx, i = k * 4; if (y > H * 0.5 && p[i] + p[i + 1] + p[i + 2] <= br + bgc + bb + 12 && Math.abs(p[i] - br) + Math.abs(p[i + 1] - bgc) + Math.abs(p[i + 2] - bb) <= seedTol && sat(i) <= satMax) q.push(k); }
+  }
+  for (const k of q) bg[k] = 1;
+  while (q.length) {
+    const k = q.pop(), kx = k % W, ky = (k / W) | 0, i = k * 4;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = kx + dx, ny = ky + dy;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const n = ny * W + nx; if (bg[n]) continue;
+      const j = n * 4, dist = Math.abs(p[i] - p[j]) + Math.abs(p[i + 1] - p[j + 1]) + Math.abs(p[i + 2] - p[j + 2]);
+      if (dist <= tol && sat(j) <= satMax) { bg[n] = 1; q.push(n); }
+    }
+  }
+  const seen = new Uint8Array(W * H);
+  for (let k0 = 0; k0 < W * H; k0++) {
+    if (!bg[k0] || seen[k0]) continue;
+    const cells = [], st = [k0]; seen[k0] = 1; let edge = false;
+    while (st.length) { const k = st.pop(); cells.push(k); const kx = k % W, ky = (k / W) | 0;
+      if (kx === 0 || ky === 0 || kx === W - 1 || ky === H - 1) edge = true;
+      for (const m of [k - 1, k + 1, k - W, k + W]) { if (m < 0 || m >= W * H || (m === k - 1 && kx === 0) || (m === k + 1 && kx === W - 1)) continue; if (bg[m] && !seen[m]) { seen[m] = 1; st.push(m); } } }
+    if (!edge && cells.length < 800) for (const k of cells) bg[k] = 0;
+  }
+  const comp = new Int32Array(W * H).fill(-1); let best = -1, bestN = 0;
+  for (let k0 = 0; k0 < W * H; k0++) {
+    if (bg[k0] || comp[k0] >= 0) continue;
+    let n = 0; const st = [k0]; comp[k0] = k0;
+    while (st.length) { const k = st.pop(); n++; const kx = k % W;
+      for (const m of [k - 1, k + 1, k - W, k + W]) { if (m < 0 || m >= W * H || (m === k - 1 && kx === 0) || (m === k + 1 && kx === W - 1)) continue; if (!bg[m] && comp[m] < 0) { comp[m] = k0; st.push(m); } } }
+    if (n > bestN) { bestN = n; best = k0; }
+  }
+  for (let k = 0; k < W * H; k++) if (!bg[k] && comp[k] !== best) bg[k] = 1;
+  const a = new Float32Array(W * H);
+  for (let k = 0; k < W * H; k++) a[k] = bg[k] ? 0 : 1;
+  for (let r = 0; r < feather; r++) {
+    const b = a.slice();
+    for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++) { const k = y * W + xx; if (bg[k]) continue; b[k] = (a[k] * 4 + a[k - 1] + a[k + 1] + a[k - W] + a[k + W]) / 8; }
+    a.set(b);
+  }
+  let x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) { const k = y * W + xx; p[k * 4 + 3] = Math.round(a[k] * 255); if (a[k] > 0.05) { x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+  x.putImageData(d, 0, 0);
+  const pad = 6, cw = x1 - x0 + 1 + pad * 2, ch = y1 - y0 + 1 + pad * 2;
+  const o = document.createElement("canvas"); o.width = cw; o.height = ch;
+  o.getContext("2d").drawImage(c, x0 - pad, y0 - pad, cw, ch, 0, 0, cw, ch);
+  return { url: o.toDataURL("image/webp", 0.9), w: cw, h: ch };
+};
+</script></body></html>

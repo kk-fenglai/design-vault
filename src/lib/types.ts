@@ -1,5 +1,4 @@
 export type ItemKind = "html" | "site" | "media" | "snippet";
-export type Scope = "section" | "site";
 export type SourceLang = "tsx" | "jsx" | "vue" | "html";
 export type Status = "published" | "draft";
 
@@ -11,9 +10,9 @@ export interface VaultItem {
   titleZh?: string;
   descriptionZh?: string;
   tagsZh?: string[];
-  /** 功能区模板 / 行业整站模板 */
+  /** 行业整站 / 功能区 / 内页,见 SCOPES */
   scope: Scope;
-  /** scope=section 取 SECTION_TYPES,scope=site 取 INDUSTRIES */
+  /** 取 SCOPE_CATEGORIES[scope] 里的一项 */
   category: string;
   tags: string[];
   /** 决定预览方式:html/site 用 iframe,media 用图片视频,snippet 只有文本 */
@@ -70,18 +69,44 @@ export const INDUSTRIES = [
   "其他",
 ] as const;
 
-export const SCOPE_PATH: Record<Scope, string> = {
-  section: "/sections",
-  site: "/sites",
+export const INNER_TYPES = [
+  "AI 对话",
+  "仪表盘",
+  "数据表格/列表",
+  "详情页",
+  "编辑器/画布",
+  "设置与账号",
+  "消息/收件箱",
+  "个人主页",
+  "购物车/结账",
+  "文档/阅读",
+  "其他",
+] as const;
+
+/** 模板类型注册表;顺序也是后台下拉、筛选的显示顺序 */
+export const SCOPES = ["site", "section", "inner"] as const;
+export type Scope = (typeof SCOPES)[number];
+
+export const SCOPE_CATEGORIES: Record<Scope, readonly string[]> = {
+  site: INDUSTRIES,
+  section: SECTION_TYPES,
+  inner: INNER_TYPES,
 };
 
-export function categoriesOf(scope: Scope): readonly string[] {
-  return scope === "section" ? SECTION_TYPES : INDUSTRIES;
+export const SCOPE_PATH: Record<Scope, string> = {
+  site: "/sites",
+  section: "/sections",
+  inner: "/inner",
+};
+
+/** 接口、上传脚本收到的 scope 在这里解析,不认识的值返回 undefined */
+export function parseScope(value: unknown): Scope | undefined {
+  return SCOPES.find((s) => s === value);
 }
 
 /** 分类不在当前 scope 的列表里时,回退到列表最后一项(页脚 / 其他) */
 export function normalizeCategory(scope: Scope, category: string) {
-  const list = categoriesOf(scope);
+  const list = SCOPE_CATEGORIES[scope];
   return list.includes(category) ? category : list[list.length - 1];
 }
 

@@ -1,4 +1,4 @@
-import { categoriesOf } from '@site/types';
+import { SCOPE_CATEGORIES } from '@site/types';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -36,7 +36,7 @@ export default function HomeScreen() {
   // The search bar and chips render right away, so a slow or unreachable network shows a spinner or a retry under them, never a blank screen.
   const items = feed.status === 'ready' ? feed.items : [];
   const visible = visibleItems(items, browse, categoryEn, interests);
-  const tabs: CategoryTab[] = [null, ...categoryTabs(items, browse.type, categoriesOf)];
+  const tabs: CategoryTab[] = [null, ...categoryTabs(items, browse.type, SCOPE_CATEGORIES)];
   const tabLabel = (c: CategoryTab) => (c === null ? t('all') : isScope(c) ? t(`type_${c}`) : categoryLabel(c, locale));
 
   const surprise = () => {

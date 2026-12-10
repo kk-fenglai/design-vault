@@ -1,0 +1,406 @@
+{
+ "source": {
+  "url": "见 README 来源行",
+  "capturedAt": "2026-12-09",
+  "scope": "site",
+  "sectionIndex": null
+ },
+ "meta": {
+  "title": "Halftone · Pinned Diamond-Iris Portrait Studio Site",
+  "scope": "site",
+  "category": "作品集",
+  "language": "en",
+  "tags": [
+   "Pinned scroll stage",
+   "Diamond iris reveal",
+   "Full-bleed video hero",
+   "Condensed display type",
+   "Hover photo swap",
+   "Bilingual EN/ZH"
+  ],
+  "description": "Portrait studio site: diamond-opening load, video hero folding into a diamond on a pinned scroll, hover-swapped works stage."
+ },
+ "tokens": {
+  "colors": {
+   "background": "#000000",
+   "paper": "#f0efed",
+   "cream": "#fceece",
+   "muted": "#676767",
+   "fog": "#d5d5d5",
+   "rule": "#d9d9d9",
+   "ink": "#131313",
+   "white": "#ffffff",
+   "glass": "rgba(0,0,0,.12)",
+   "scrim": "rgba(0,0,0,.35)"
+  },
+  "fonts": {
+   "display": {
+    "original": "Anton",
+    "replacement": "Anton",
+    "reason": "原站已用 Google Fonts 字体"
+   },
+   "sans": {
+    "original": "Inter Variable",
+    "replacement": "Inter 500/600"
+   },
+   "serif": {
+    "original": "Playfair Display 500(logo)",
+    "replacement": "Playfair Display 500"
+   },
+   "zh": {
+    "heading": "ZCOOL QingKe HuangYou 400",
+    "body": "Noto Sans SC 500/600",
+    "reason": "气质表「粗体展示、海报」行:Anton 是窄长展示字,配窄长的 ZCOOL QingKe HuangYou;正文 Noto Sans SC"
+   },
+   "googleUrl": "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600&family=Playfair+Display:wght@500&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@500;600&display=swap"
+  },
+  "type": {
+   "h1": {
+    "size": "228px (15.83 --vw)",
+    "weight": "400",
+    "lineHeight": "1",
+    "letterSpacing": "-0.02em",
+    "family": "Anton"
+   },
+   "h2": {
+    "size": "96px (6.67 --vw)",
+    "weight": "400",
+    "family": "Anton"
+   },
+   "services-title": {
+    "size": "120px"
+   },
+   "works-names": {
+    "size": "72px"
+   },
+   "works-title": {
+    "size": "200px"
+   },
+   "quote": {
+    "size": "48px"
+   },
+   "band": {
+    "size": "235px"
+   },
+   "wordmark": {
+    "size": "386px"
+   },
+   "h3": {
+    "size": "28px",
+    "weight": "400",
+    "family": "Anton"
+   },
+   "body": {
+    "size": "14px",
+    "weight": "600",
+    "lineHeight": "1.43",
+    "letterSpacing": "-0.04em",
+    "transform": "uppercase",
+    "family": "Inter"
+   },
+   "button": {
+    "size": "14px",
+    "weight": "600"
+   }
+  },
+  "layout": {
+   "containerMaxWidth": "1440px layout, 1336px content",
+   "paddingX": "max(16px, 3.6 --vw) = 52px",
+   "sectionPaddingY": "52px",
+   "unit": "--vw: min(1vw, 14.4px)"
+  },
+  "radius": {
+   "all": "0"
+  },
+  "shadow": null,
+  "buttons": {
+   "primary": {
+    "tw": "h-11 px-6 bg-cream text-ink t-small, hover bg-white 200ms"
+   }
+  }
+ },
+ "effects": [
+  {
+   "name": "glass",
+   "css": "background: rgba(0,0,0,.12); backdrop-filter: blur(15px)",
+   "usedIn": [
+    "contact form"
+   ]
+  },
+  {
+   "name": "clip-row / mask",
+   "css": "clip-path: inset(-0.3em -100vw 0 -100vw)",
+   "usedIn": [
+    "hero rows",
+    "statement rows",
+    "quote",
+    "contact title"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "rule": "展示字只有 Anton 400 大写、字距 -0.02em、行高 1;所有小字都是 Inter 600 14px 大写、字距 -0.04em",
+   "evidence": [
+    "nav",
+    "hero",
+    "about",
+    "services",
+    "works",
+    "notes",
+    "closing"
+   ]
+  },
+  {
+   "rule": "全站直角,没有圆角、阴影、描边卡片",
+   "evidence": [
+    "button",
+    "form",
+    "photos"
+   ]
+  },
+  {
+   "rule": "只有黑 / 奶油 / 纸灰三种大面积颜色,奶油色是唯一强调色",
+   "evidence": [
+    "hero 标题",
+    "按钮",
+    "works 标记方块"
+   ]
+  },
+  {
+   "rule": "大标题的词两端对齐撑满内容宽度(justify-between),中间夹小号标签",
+   "evidence": [
+    "hero",
+    "statement",
+    "services",
+    "works",
+    "closing"
+   ]
+  },
+  {
+   "rule": "区块上下内边距 52px,左右内边距 52px",
+   "evidence": [
+    "services",
+    "works",
+    "notes",
+    "closing"
+   ]
+  },
+  {
+   "rule": "菱形是贯穿的母题:开场菱形开口、首屏收成菱形、作品切换用菱形 iris、logo 前的菱形",
+   "evidence": [
+    "load",
+    "intro",
+    "works",
+    "nav"
+   ]
+  }
+ ],
+ "principles": [
+  {
+   "trigger": "首屏需要冲击力",
+   "decision": "标题字号撑满整行宽度、视频不加遮罩",
+   "reason": "照片和字本身就是内容",
+   "evidence": "h1 228px、宽 1336px",
+   "restraint": false
+  },
+  {
+   "trigger": "作品区要能切换项目",
+   "decision": "悬停名字换背景大图,用菱形从标记方块展开",
+   "reason": "保留整屏照片,不做卡片网格",
+   "evidence": "works 6 张满屏图叠放",
+   "restraint": false
+  },
+  {
+   "trigger": "层次",
+   "decision": "不用阴影、圆角、渐变",
+   "reason": "靠照片明暗和黑/纸灰色块分区",
+   "evidence": "全站 0 处 box-shadow、0 处渐变、圆角 0",
+   "restraint": true
+  },
+  {
+   "trigger": "图标",
+   "decision": "全站不用图标",
+   "reason": "文字和照片已足够",
+   "evidence": "icons 计数 0",
+   "restraint": true
+  }
+ ],
+ "motion": {
+  "enter": {
+   "iris": "黑色菱形开口 45°→90°、0→铺满视口,1.8s power3.out",
+   "video": "brightness 2.1/contrast .45/saturate .35 + scale 1.3 → 正常,1.6s",
+   "headline": "逐字 scaleY .2→1, y 30%→0, 1s, 每字 50ms,第一行从左、第二行从右",
+   "nav": "opacity 0→1 0.8s,0.8s 起每项 50ms"
+  },
+  "pin": {
+   "length": "3.5 视口高",
+   "stages": [
+    "0–0.8 首屏边框 → 菱形",
+    "0–2 菱形缩到 0.098·L",
+    "0.28–0.78 about 两列淡入",
+    "2.1–2.9 两张半屏照片擦入",
+    "≥2.7 statement 标题升起",
+    "钉住结束后 100vh 内照片下移 25% 并变暗 0.6"
+   ]
+  },
+  "scrollReveal": {
+   "services": "标题逐字拉伸;正文 y24 0.8s;三项 80ms 错开",
+   "works": "闪光 brightness .12→1.3→1 + y-40 scale1.1 → 0,1.2s;标题逐字从右侧滑入",
+   "notes": "引语遮罩上移 110%→0 0.8s;词带图片宽度随滚动 0→24.7",
+   "closing": "照片 30 条横带自下而上展开;标题遮罩上移;表单 y30 淡入;字标逐字从 10 倍放大+模糊飞入"
+  },
+  "hover": {
+   "navLink": "opacity .6 200ms",
+   "primaryButton": "bg → #ffffff 200ms",
+   "worksItem": "菱形 iris 600ms + 名字上滚 500ms + 其他项 .3 + 标记放大 1.5"
+  },
+  "smoothScroll": {
+   "lib": "lenis",
+   "options": {
+    "lerp": 0.1
+   }
+  },
+  "sticky": [
+   "intro stage (pin)"
+  ],
+  "marquee": false,
+  "pointer": []
+ },
+ "sections": [
+  {
+   "role": "hero",
+   "name": "Intro: Hero → About → Statement (pinned 450vh)"
+  },
+  {
+   "role": "features",
+   "name": "Services",
+   "layout": "title spread, lead right 429px, 3-column list"
+  },
+  {
+   "role": "content",
+   "name": "Works",
+   "layout": "full-bleed photo stage, right-aligned list, spread title at bottom"
+  },
+  {
+   "role": "testimonials",
+   "name": "Client notes",
+   "layout": "12-col grid label + quote, scrubbed word band"
+  },
+  {
+   "role": "cta",
+   "name": "Contact",
+   "layout": "centered title + 340px glass form"
+  },
+  {
+   "role": "footer",
+   "name": "Footer",
+   "layout": "5 spread links + fitted wordmark"
+  }
+ ],
+ "assets": [
+  {
+   "slot": "hero-video",
+   "kind": "video",
+   "ratio": "16:9",
+   "source": "pexels",
+   "url": "https://videos.pexels.com/video-files/8328452/8328452-hd_1920_1080_25fps.mp4",
+   "credit": "Pexels video 8328452 — https://www.pexels.com/video/a-woman-posing-for-the-camera-8328452/"
+  },
+  {
+   "slot": "statement-left",
+   "ratio": "4:5",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/30743729/pexels-photo-30743729.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "credit": "https://www.pexels.com/photo/moody-portrait-of-a-man-with-mustache-30743729/"
+  },
+  {
+   "slot": "statement-right",
+   "ratio": "4:5",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/32321525/pexels-photo-32321525.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "credit": "https://www.pexels.com/photo/moody-portrait-of-young-man-with-crossed-arms-32321525/"
+  },
+  {
+   "slot": "works-1",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/37105847/pexels-photo-37105847.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/moody-portrait-of-a-man-in-leather-jacket-37105847/"
+  },
+  {
+   "slot": "works-2",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/16762656/pexels-photo-16762656.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/portrait-of-a-man-wearing-denim-shirt-in-shadow-16762656/"
+  },
+  {
+   "slot": "works-3",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/16577924/pexels-photo-16577924.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/model-with-afro-hairstyle-16577924/"
+  },
+  {
+   "slot": "works-4",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/12865900/pexels-photo-12865900.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/woman-in-black-lace-long-sleeves-dress-seriously-looking-at-the-camera-12865900/"
+  },
+  {
+   "slot": "works-5",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/39849785/pexels-photo-39849785.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/artistic-black-and-white-portrait-of-a-woman-39849785/"
+  },
+  {
+   "slot": "works-6",
+   "ratio": "16:10",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/33681512/pexels-photo-33681512.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/captivating-portrait-of-a-young-woman-in-leather-jacket-33681512/"
+  },
+  {
+   "slot": "band / phone diamond",
+   "ratio": "1.5:1",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/7408085/pexels-photo-7408085.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "credit": "https://www.pexels.com/photo/a-man-in-black-suit-smiling-7408085/"
+  },
+  {
+   "slot": "closing",
+   "ratio": "16:13",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/696407/pexels-photo-696407.jpeg?auto=compress&cs=tinysrgb&w=1920",
+   "credit": "https://www.pexels.com/photo/brown-wooden-armchair-on-brown-wooden-floor-696407/"
+  }
+ ],
+ "responsive": {
+  "nav": "logo row on top, 4 links spread below, switch top-right",
+  "intro": "not pinned below 768px: hero (video top 62%), about stacked with diamond photo, two 85svh statement halves",
+  "h1": "15.67vw",
+  "grids": "services list 1 column"
+ },
+ "substitutions": [
+  {
+   "what": "brand",
+   "original": "(original studio)",
+   "replacement": "Halftone (fictional)"
+  },
+  {
+   "what": "all copy",
+   "replacement": "rewritten"
+  },
+  {
+   "what": "all photos and video",
+   "replacement": "Pexels"
+  },
+  {
+   "what": "GSAP + SplitText + ScrollTrigger",
+   "replacement": "motion/react + rAF scroll math (App), CSS transitions + rAF (preview)"
+  }
+ ]
+}

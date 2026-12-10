@@ -25,8 +25,8 @@ const zh = {
     termsHeading: "个别模板的例外",
     termsSource: "原项目",
   },
-  nav: { explore: "全部模板", sections: "功能区模板", sites: "行业整站模板", search: "搜索", logout: "退出登录", signIn: "登录", account: "我的账号" },
-  scope: { section: "功能区模板", site: "行业整站模板" } as Record<Scope, string>,
+  nav: { explore: "全部模板", sections: "功能区模板", sites: "行业整站模板", inner: "内页模板", search: "搜索", logout: "退出登录", signIn: "登录", account: "我的账号" },
+  scope: { section: "功能区模板", site: "行业整站模板", inner: "内页模板" } as Record<Scope, string>,
   landing: {
     titleA: "好设计,",
     titleB: "交给 AI 一键复刻",
@@ -35,17 +35,23 @@ const zh = {
   },
   explore: {
     title: "选择模板类型",
-    body: "按功能区挑单个区块自由拼装,或者直接拿一整套行业网站模板。",
-    sectionBlurb: "导航、Hero、价格表、页脚……按页面功能区拆好的单个区块,拿来拼装新页面。",
-    siteBlurb: "电商、AI、SaaS、作品集……各行业成熟的整站模板,一次拿到完整页面。",
+    body: "按功能区挑单个区块自由拼装,直接拿一整套行业网站模板,或者找落地页之后的产品内页。",
+    blurb: {
+      section: "导航、Hero、价格表、页脚……按页面功能区拆好的单个区块,拿来拼装新页面。",
+      site: "电商、AI、SaaS、作品集……各行业成熟的整站模板,一次拿到完整页面。",
+      inner: "AI 对话、仪表盘、设置页……点进落地页之后的产品界面,每个模板一屏,预览可以直接操作。",
+    } as Record<Scope, string>,
     count: (n: number) => `${n} 个模板`,
     browse: "进入浏览",
     latestSites: "最新行业模板",
     empty: "模板库还是空的",
   },
   scopePage: {
-    sectionBlurb: "按页面功能区拆好的单个区块:导航栏、Hero、功能介绍、价格表、页脚……挑几个拼起来,就是一个新页面。",
-    siteBlurb: "各行业成熟网站的完整模板:电商、AI、SaaS、金融科技、作品集……拿到就是一整页。",
+    blurb: {
+      section: "按页面功能区拆好的单个区块:导航栏、Hero、功能介绍、价格表、页脚……挑几个拼起来,就是一个新页面。",
+      site: "各行业成熟网站的完整模板:电商、AI、SaaS、金融科技、作品集……拿到就是一整页。",
+      inner: "用户登录、点进产品之后看到的界面:AI 对话窗口、仪表盘、数据表格、设置页……每个模板一屏,预览不用后端也能操作。",
+    } as Record<Scope, string>,
   },
   gallery: {
     featured: "精选",
@@ -113,8 +119,8 @@ const zh = {
         a: "打开模板详情页,点「交给 AI 构建」,选择目标工具。网站会把提示词和源码打包成构建任务并复制到剪贴板,再打开对应工具,粘贴即可生成页面。",
       },
       {
-        q: "功能区模板和行业整站模板有什么区别?",
-        a: "功能区模板是单个页面区块(导航栏、Hero、价格表、FAQ、页脚等),用来拼装新页面;行业整站模板是按行业整理的完整网站,比如电商、AI、SaaS、作品集、餐饮、房地产。",
+        q: "功能区模板、行业整站模板和内页模板有什么区别?",
+        a: "功能区模板是单个页面区块(导航栏、Hero、价格表、FAQ、页脚等),用来拼装新页面;行业整站模板是按行业整理的完整网站,比如电商、AI、SaaS、作品集、餐饮、房地产;内页模板是点进落地页之后的产品界面,比如 AI 对话窗口、仪表盘、数据表格、设置页,每个模板一屏。",
       },
       {
         q: "需要付费或注册吗?",
@@ -482,7 +488,7 @@ const zh = {
       colViews: "浏览",
       colFeatured: "精选",
       colUploaded: "上传",
-      scopeShort: { section: "功能区", site: "整站" } as Record<Scope, string>,
+      scopeShort: { section: "功能区", site: "整站", inner: "内页" } as Record<Scope, string>,
       edit: "编辑",
       noItemsYet: "还没有模板,去「上传网站」添加第一个",
       noMatch: "没有符合条件的模板",
@@ -583,8 +589,8 @@ const en: Messages = {
     termsHeading: "Template-specific exceptions",
     termsSource: "Original project",
   },
-  nav: { explore: "All templates", sections: "Section templates", sites: "Industry site templates", search: "Search", logout: "Log out", signIn: "Sign in", account: "My account" },
-  scope: { section: "Section Templates", site: "Industry Sites" },
+  nav: { explore: "All templates", sections: "Section templates", sites: "Industry site templates", inner: "Inner page templates", search: "Search", logout: "Log out", signIn: "Sign in", account: "My account" },
+  scope: { section: "Section Templates", site: "Industry Sites", inner: "Inner Pages" },
   landing: {
     titleA: "Great design,",
     titleB: "rebuilt by AI in one click",
@@ -593,18 +599,25 @@ const en: Messages = {
   },
   explore: {
     title: "Choose a template type",
-    body: "Pick individual sections and mix them freely, or grab a complete website template for your industry.",
-    sectionBlurb: "Navbars, heroes, pricing tables, footers… single blocks split by page section, ready to assemble into new pages.",
-    siteBlurb: "E-commerce, AI, SaaS, portfolios… complete website templates from every industry, a full page in one go.",
+    body: "Pick individual sections and mix them freely, grab a complete website template for your industry, or find the product screens behind the landing page.",
+    blurb: {
+      section: "Navbars, heroes, pricing tables, footers… single blocks split by page section, ready to assemble into new pages.",
+      site: "E-commerce, AI, SaaS, portfolios… complete website templates from every industry, a full page in one go.",
+      inner: "AI chats, dashboards, settings… the product screens behind the landing page, one screen per template, with a preview you can click through.",
+    },
     count: (n: number) => `${n} ${n === 1 ? "template" : "templates"}`,
     browse: "Browse",
     latestSites: "Latest industry sites",
     empty: "The library is still empty",
   },
   scopePage: {
-    sectionBlurb:
-      "Single blocks split by page section: navbars, heroes, features, pricing tables, footers… combine a few and you have a new page.",
-    siteBlurb: "Complete templates of polished industry websites: e-commerce, AI, SaaS, fintech, portfolios… a whole page, ready to go.",
+    blurb: {
+      section:
+        "Single blocks split by page section: navbars, heroes, features, pricing tables, footers… combine a few and you have a new page.",
+      site: "Complete templates of polished industry websites: e-commerce, AI, SaaS, fintech, portfolios… a whole page, ready to go.",
+      inner:
+        "The screens people see once they sign in: AI chat windows, dashboards, data tables, settings… one screen per template, with a preview that works without a backend.",
+    },
   },
   gallery: {
     featured: "Featured",
@@ -672,8 +685,8 @@ const en: Messages = {
         a: "Open a template, click \"Build with AI\" and pick a tool. Design Vault bundles the prompt and source into a build task, copies it to your clipboard and opens the tool, so you only need to paste it to generate the page.",
       },
       {
-        q: "What is the difference between section templates and industry site templates?",
-        a: "Section templates are single page sections (navbars, hero sections, pricing tables, FAQs, footers and more) that you combine into new pages. Industry site templates are complete websites grouped by industry, such as e-commerce, AI, SaaS, portfolio, food & drink and real estate.",
+        q: "What is the difference between section, industry site and inner page templates?",
+        a: "Section templates are single page sections (navbars, hero sections, pricing tables, FAQs, footers and more) that you combine into new pages. Industry site templates are complete websites grouped by industry, such as e-commerce, AI, SaaS, portfolio, food & drink and real estate. Inner page templates are the product screens behind the landing page, such as an AI chat window, a dashboard, a data table or a settings page, one screen per template.",
       },
       {
         q: "Is it free? Do I need an account?",
@@ -1041,7 +1054,7 @@ const en: Messages = {
       colViews: "Views",
       colFeatured: "Featured",
       colUploaded: "Uploaded",
-      scopeShort: { section: "Section", site: "Site" },
+      scopeShort: { section: "Section", site: "Site", inner: "Inner" },
       edit: "Edit",
       noItemsYet: "No templates yet. Add your first one under \"Upload site\".",
       noMatch: "No templates match these filters",
@@ -1151,6 +1164,16 @@ const CATEGORY_EN: Record<string, string> = {
   房地产: "Real estate",
   游戏: "Gaming",
   Web3: "Web3",
+  "AI 对话": "AI chat",
+  仪表盘: "Dashboard",
+  "数据表格/列表": "Tables & lists",
+  详情页: "Detail page",
+  "编辑器/画布": "Editor & canvas",
+  设置与账号: "Settings & account",
+  "消息/收件箱": "Messages & inbox",
+  个人主页: "Profile",
+  "购物车/结账": "Cart & checkout",
+  "文档/阅读": "Docs & reading",
   其他: "Other",
 };
 

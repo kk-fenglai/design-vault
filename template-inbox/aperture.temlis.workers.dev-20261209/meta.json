@@ -1,0 +1,26 @@
+{
+  "title": "Halftone · Pinned Diamond-Iris Portrait Studio Site",
+  "titleZh": "Halftone · 菱形开口钉屏人像工作室官网",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Pinned scroll stage",
+    "Diamond iris reveal",
+    "Full-bleed video hero",
+    "Condensed display type",
+    "Hover photo swap",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "钉屏滚动",
+    "菱形开口转场",
+    "满版视频首屏",
+    "窄长展示字",
+    "悬停换图",
+    "中英双语"
+  ],
+  "description": "Site for a fictional portrait atelier: a black diamond opening rotates to reveal a full-bleed video hero with an edge-to-edge condensed cream headline; a 3.5-screen pinned scroll folds the video into a small diamond between two about columns, wipes in two portrait halves and raises a split statement; then a paper-grey services block, a full-screen works stage where hovering a project name swaps the photo through a diamond iris, a quote with a scroll-scrubbed word-and-photo band, and a closing block whose studio photo opens in horizontal bands under a glass contact form and a giant fitted wordmark. Square corners, no shadows, Lenis smooth scroll.",
+  "descriptionZh": "虚构人像工作室的官网：黑色菱形开口旋转展开，露出满版视频首屏和撑满整行的奶油色窄长大标题；之后钉住 3.5 屏滚动，视频收成画面中央的小菱形，两侧淡入简介，两张半屏人像上下擦入，宣言逐行升起；下面是纸灰色服务区、整屏作品舞台（悬停项目名时用菱形开口切换大图）、带滚动拉开「词 + 照片」横条的客户评价，最后是照片按横条展开的联系区：玻璃表单加撑满整行的巨型字标。全站直角、无阴影，Lenis 平滑滚动。",
+  "sourceLang": "tsx",
+  "status": "published"
+}

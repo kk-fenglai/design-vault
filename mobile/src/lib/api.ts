@@ -70,7 +70,8 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
 }
 
 export function fetchItems(): Promise<ItemSummary[]> {
-  return request<ItemSummary[]>('/api/items');
+  // The server leaves inner pages out unless asked, so builds that predate them never see one.
+  return request<ItemSummary[]>('/api/items?scopes=inner');
 }
 
 export function fetchItem(id: string): Promise<ItemForViewer> {

@@ -94,6 +94,7 @@ const NAV = [
   { href: "/explore", label: "Explore", title: "explore" },
   { href: "/sections", label: "Sections", title: "sections" },
   { href: "/sites", label: "Industries", title: "sites" },
+  { href: "/inner", label: "Inner Pages", title: "inner" },
 ] as const;
 
 function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: boolean; onSearch: () => void }) {

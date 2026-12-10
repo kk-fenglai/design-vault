@@ -1,0 +1,12 @@
+{
+  "title": "Lanternloop · Scanline Terminal AI Chat Page",
+  "titleZh": "Lanternloop · 扫描线终端风 AI 对话页",
+  "scope": "inner",
+  "category": "AI 对话",
+  "tags": ["Dark", "Scanline overlay", "Chamfered buttons", "Streaming replies", "Collapsible sidebar", "Bilingual EN/ZH"],
+  "tagsZh": ["深色", "扫描线叠层", "切角按钮", "逐字输出", "可折叠侧栏", "中英双语"],
+  "description": "Logged-in AI security assistant: a near-black sidebar with grouped chat history and a chamfered New check button, an ink-dark thread with finding cards, and a bordered composer under CRT scanlines. Fully operable without a backend: pre-written replies stream in character by character, with thinking, empty, error-and-retry and stop states, a collapsible sidebar and a phone drawer.",
+  "descriptionZh": "登录后的 AI 安全助手对话页：近黑侧栏里是分组的对话历史和切角的「新建检查」按钮，墨黑对话区带漏洞卡片，底部是描边输入框，全屏叠着 CRT 扫描线。不需要后端也能完整操作：预写的回复逐字打出，带思考中、空状态、出错重试、停止输出等状态，侧栏可折叠，手机端是抽屉。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

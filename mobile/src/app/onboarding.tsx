@@ -1,7 +1,7 @@
-import { INDUSTRIES, SECTION_TYPES, type ItemSummary } from '@site/types';
+import { SCOPE_CATEGORIES, type ItemSummary } from '@site/types';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,7 +15,7 @@ import { interestsStore, savedStore, toggleSave } from '@/components/saved';
 import { copyText, shareLink } from '@/components/share';
 import { Text } from '@/components/text';
 import { coverUrl, inviteUrl } from '@/lib/api';
-import { pickTemplates } from '@/lib/browse';
+import { pickTemplates, SCOPE_ORDER } from '@/lib/browse';
 import { isSaved } from '@/lib/favorites';
 import { categoryLabel, itemText } from '@/lib/i18n';
 import { color, glass, radius } from '@/theme';
@@ -101,8 +101,9 @@ function Interests({ onNext, onSkip }: { onNext: () => void; onSkip: () => void 
           {t('interestsTitle')}
         </Text>
         <Text style={styles.p}>{t('interestsSub')}</Text>
-        {group(t('type_section'), SECTION_TYPES)}
-        {group(t('type_site'), INDUSTRIES)}
+        {SCOPE_ORDER.map((s) => (
+          <Fragment key={s}>{group(t(`type_${s}`), SCOPE_CATEGORIES[s])}</Fragment>
+        ))}
       </ScrollView>
       <Foot>
         <Button label={t('next')} onPress={onNext} disabled={chosen.size === 0} testID="ob-next" />
