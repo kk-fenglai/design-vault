@@ -1,0 +1,26 @@
+{
+  "title": "Banana Burst · Fruit-Physics Easter Egg on an AI Chat Empty State",
+  "titleZh": "Banana Burst · AI 对话空状态里的水果物理彩蛋",
+  "scope": "inner",
+  "category": "AI 对话",
+  "tags": [
+    "Empty state",
+    "Rigid-body physics",
+    "Easter egg",
+    "Falling intro",
+    "Matter.js",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "空状态",
+    "刚体物理",
+    "彩蛋",
+    "开场掉落",
+    "Matter.js",
+    "中英双语"
+  ],
+  "description": "One-screen empty state for a fictional AI chat assistant: a \"Go bananas\" headline, a white pill ask box and two floating stickers (a banana bunch and a cartoon pineapple) resting on its top edge. On load, 28 bananas rain from above the screen and pile up along the bottom. Pressing a sticker pops 8 pieces of that fruit into the air; submitting the box drops a mixed handful. Every piece spins, falls and stacks with Matter.js rigid-body physics, capped at 260 pieces with the oldest fading out, plus a live count and a Clear pile button.",
+  "descriptionZh": "虚构 AI 助手的单屏空状态：「Go bananas」标题，一条白色胶囊输入框，框上沿站着两个浮动贴纸，一串香蕉和一个卡通菠萝。页面一打开，28 根香蕉从屏幕上方落下，堆在底部。点贴纸会弹出 8 个对应的水果，在输入框按回车掉一把混合水果。每个水果都用 Matter.js 刚体物理旋转、下落、堆叠，最多 260 个，超出时最早的淡出；左上角实时计数，右上角可一键清空。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

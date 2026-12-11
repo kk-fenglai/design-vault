@@ -1,0 +1,11 @@
+import { chromium } from "playwright-core";
+import { writeFileSync } from "fs";
+const [, , page, src, out, tol = "18", satMax = "0.12", feather = "2", seedTol = "24"] = process.argv;
+const b = await chromium.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome", args: ["--no-sandbox", "--allow-file-access-from-files"] });
+const p = await b.newPage();
+p.on("pageerror", e => console.log("PAGEERROR", e.message));
+await p.goto(page);
+const r = await p.evaluate(([s, t, m, f, st]) => window.cut(s, +t, +m, +f, +st), [src, tol, satMax, feather, seedTol]);
+writeFileSync(out, Buffer.from(r.url.split(",")[1], "base64"));
+console.log(out, r.w, r.h);
+await b.close();
