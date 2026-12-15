@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mainframe® — Creative Agency</title>
+<link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium">
+<link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+body { font-family: var(--font-body); color: #fff; -webkit-font-smoothing: antialiased; touch-action: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.bg { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; pointer-events: none; }
+
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-text { font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.025em; line-height: 1.2; }
+.logo-star { font-size: 25px; line-height: 1; letter-spacing: -0.02em; user-select: none; }
+.links, .nav-right { display: none; font-size: 23px; line-height: 1.2; }
+.links a, .cta, .lang button { transition: opacity .15s; }
+.links a:hover, .cta:hover, .lang button:hover { opacity: .6; }
+.cta { text-decoration: underline; text-underline-offset: 2px; }
+.nav-right { align-items: center; gap: 28px; }
+.lang { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+.lang button { opacity: .45; }
+.lang button[aria-pressed="true"] { opacity: 1; }
+.lang span { opacity: .45; }
+
+.burger { display: flex; flex-direction: column; gap: 5px; padding: 6px 0 6px 6px; }
+.burger i { display: block; width: 24px; height: 2px; background: #fff; transition: transform .3s, opacity .3s; }
+.nav.open .burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.open .burger i:nth-child(2) { opacity: 0; }
+.nav.open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.overlay { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; padding: 0 32px; background: rgba(0,0,0,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.overlay.open { opacity: 1; pointer-events: auto; }
+.overlay a { font-size: 32px; font-weight: 500; line-height: 1.2; }
+.overlay .lang { font-size: 18px; gap: 10px; }
+
+.hero { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 20px 48px; overflow: hidden; pointer-events: none; }
+.copy { position: relative; z-index: 10; max-width: 36rem; pointer-events: auto; }
+.intro { pointer-events: none; user-select: none; margin-bottom: 20px; font-size: clamp(18px, 4vw, 26px); line-height: 1.3; font-weight: 400; filter: blur(4px); }
+.typed { margin-bottom: 20px; font-size: clamp(18px, 4vw, 26px); line-height: 1.35; font-weight: 400; min-height: 54px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: #fff; vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
+.caret[hidden] { display: none; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.pills { display: flex; flex-wrap: wrap; row-gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+.pills.in { opacity: 1; transform: none; }
+.pill { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; font-size: 13px; line-height: 1.5; padding: .3em 16px; margin: 0 .2em .4em; transition: background-color .2s, color .2s; }
+.pill.solid { background: #fff; color: #000; border: 1px solid rgba(0,0,0,.1); }
+.pill.solid:hover { background: #000; color: #fff; }
+.pill.ghost { gap: 8px; background: transparent; color: #fff; border: 1px solid #fff; }
+.pill.ghost:hover { background: #fff; color: #000; }
+.pill.ghost u { text-underline-offset: 1px; }
+.pill.ghost svg { width: 12px; height: 12px; flex: none; }
+
+@media (min-width: 640px) {
+  .nav { padding: 20px 32px; }
+  .logo-text { font-size: 26px; }
+  .logo-star { font-size: 30px; }
+  .hero { padding-left: 32px; padding-right: 32px; }
+  .intro, .typed { margin-bottom: 24px; }
+  .pill { font-size: 15px; padding-left: 20px; padding-right: 20px; }
+  .pill.ghost { gap: 12px; }
+}
+@media (min-width: 768px) {
+  .links, .nav-right { display: flex; }
+  .burger, .overlay { display: none; }
+  .hero { justify-content: center; padding: 0 40px; }
+}
+html[lang="zh-CN"] .intro, html[lang="zh-CN"] .typed { line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .pills { transition: none; }
+}
+</style>
+</head>
+<body>
+<video class="bg" id="bg" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#" aria-label="Mainframe home">
+    <span class="logo-text">Mainframe®</span>
+    <span class="logo-star" aria-hidden="true">✳︎</span>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="#" data-t="labs">Labs</a><span data-t="sep">, </span><a href="#" data-t="studio">Studio</a><span data-t="sep">, </span><a href="#" data-t="openings">Openings</a><span data-t="sep">, </span><a href="#" data-t="shop">Shop</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+    <a class="cta" href="mailto:hello@mainframe.co" data-t="touch">Get in touch</a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><i></i><i></i><i></i></button>
+</header>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <a href="#" data-t="labs">Labs</a>
+  <a href="#" data-t="studio">Studio</a>
+  <a href="#" data-t="openings">Openings</a>
+  <a href="#" data-t="shop">Shop</a>
+  <a class="cta" href="mailto:hello@mainframe.co" data-t="touch">Get in touch</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+</div>
+
+<main class="hero">
+  <div class="copy">
+    <div class="intro" aria-hidden="true"><span data-t="intro1">Hey there, meet A.R.I.A,</span><br><span data-t="intro2">Mainframe's Adaptive Response Interface Agent</span></div>
+    <p class="typed" aria-live="polite"><span id="typed"></span><span class="caret" id="caret"></span></p>
+    <div class="pills" id="pills">
+      <a class="pill solid" href="#" data-t="p1">Pitch us an idea</a>
+      <a class="pill solid" href="#" data-t="p2">Come work here</a>
+      <a class="pill solid" href="#" data-t="p3">Send a brief hello</a>
+      <a class="pill solid" href="#" data-t="p4">See how we operate</a>
+      <button class="pill ghost" id="copy" type="button"><span><span data-t="reach">Reach us:</span> <u>hello@mainframe.co</u></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1"/><rect x="1" y="1" width="7.5" height="7.5" rx="1"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const T = {
+    en: { labs: "Labs", studio: "Studio", openings: "Openings", shop: "Shop", sep: ", ", touch: "Get in touch",
+      intro1: "Hey there, meet A.R.I.A,", intro2: "Mainframe's Adaptive Response Interface Agent",
+      typed: "Glad you stopped in. Good taste tends to find us. Now, what are we building?",
+      p1: "Pitch us an idea", p2: "Come work here", p3: "Send a brief hello", p4: "See how we operate",
+      reach: "Reach us:", copied: "Copied", open: "Open menu", close: "Close menu" },
+    zh: { labs: "实验室", studio: "工作室", openings: "招聘", shop: "商店", sep: "、", touch: "联系我们",
+      intro1: "你好，认识一下 A.R.I.A，", intro2: "Mainframe 的自适应响应界面助理",
+      typed: "欢迎光临。好品味总会找到我们。那么，我们要做点什么？",
+      p1: "提个创意", p2: "加入我们", p3: "简单打个招呼", p4: "看看我们怎么工作",
+      reach: "联系：", copied: "已复制", open: "打开菜单", close: "关闭菜单" },
+  };
+  let lang = "en";
+  const t = k => T[lang][k];
+
+  const video = document.getElementById("bg");
+  const SENSITIVITY = 0.8;
+  let prevX = null, targetTime = 0, seeking = false;
+  const seek = () => {
+    if (!video.duration) return;
+    if (Math.abs(video.currentTime - targetTime) < 0.001) { seeking = false; return; }
+    seeking = true;
+    video.currentTime = targetTime;
+  };
+  video.addEventListener("seeked", () => { seeking = false; if (Math.abs(video.currentTime - targetTime) >= 0.001) seek(); });
+  video.addEventListener("loadedmetadata", () => { targetTime = 0.001; seek(); });
+  window.addEventListener("pointerdown", e => { prevX = e.clientX; });
+  window.addEventListener("pointermove", e => {
+    if (prevX === null) { prevX = e.clientX; return; }
+    const delta = e.clientX - prevX;
+    prevX = e.clientX;
+    if (!video.duration) return;
+    targetTime = Math.min(video.duration, Math.max(0, targetTime + (delta / window.innerWidth) * SENSITIVITY * video.duration));
+    if (!seeking) seek();
+  });
+
+  const typedEl = document.getElementById("typed"), caret = document.getElementById("caret");
+  let timer = 0;
+  function type(text, startDelay) {
+    clearTimeout(timer); clearInterval(timer);
+    typedEl.textContent = ""; caret.hidden = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { typedEl.textContent = text; caret.hidden = true; return; }
+    let i = 0;
+    timer = setTimeout(() => {
+      timer = setInterval(() => {
+        typedEl.textContent = text.slice(0, ++i);
+        if (i >= text.length) { clearInterval(timer); caret.hidden = true; }
+      }, 38);
+    }, startDelay);
+  }
+
+  const pills = document.getElementById("pills");
+  setTimeout(() => pills.classList.add("in"), 400);
+
+  const copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", () => {
+    navigator.clipboard?.writeText("hello@mainframe.co").then(() => {
+      const label = copyBtn.querySelector("[data-t=reach]");
+      label.textContent = t("copied");
+      setTimeout(() => { label.textContent = t("reach"); }, 1400);
+    }, () => {});
+  });
+
+  const nav = document.getElementById("nav"), burger = document.getElementById("burger"), overlay = document.getElementById("overlay");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", String(!open));
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", t(open ? "close" : "open"));
+  }
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  overlay.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  function setLang(next, retype) {
+    lang = next;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    burger.setAttribute("aria-label", t(nav.classList.contains("open") ? "close" : "open"));
+    if (retype) type(t("typed"), 200);
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch {}
+  setLang(saved, false);
+  type(t("typed"), 600);
+})();
+</script>
+</body>
+</html>

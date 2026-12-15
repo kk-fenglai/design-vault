@@ -1,0 +1,12 @@
+{
+  "title": "Halden Peaks · Scroll-Driven Elevator Ride Alpine Residence Tower",
+  "titleZh": "Halden Peaks · 滚动驱动电梯之旅的高山住宅塔楼",
+  "scope": "site",
+  "category": "房地产",
+  "tags": ["Scroll-scrubbed video", "WebCodecs frame cache", "Camera flight", "Floor counter", "Rolling labels", "Hotspot tags", "Light trace", "Bilingual EN/ZH"],
+  "tagsZh": ["滚动拖动视频", "WebCodecs 帧缓存", "镜头飞行", "楼层计数器", "滚动标签", "热点标注", "光线描边", "中英双语"],
+  "description": "Landing hero for a fictional alpine residence tower where the whole page is one scroll-driven elevator ride. It opens on a glass-and-timber tower at dusk among snowy pines; scrolling flies the camera into the entrance canopy, through the double-height lobby and up the facade while a floor counter climbs to 32, past a sunset penthouse at level 48 to a rooftop infinity pool, and ends on the tower at night with a closing headline and a warm light line growing up its edge. Five AI camera-flight clips are decoded with WebCodecs into a JPEG frame cache and scrubbed by scroll with a soft lag, over seven stills that zoom and pan. Hotspot tags pop onto the lobby, the residence and the pool; an altitude rail, a golden-hour timeline and rolling labels follow the ride. One HTML file, no build step.",
+  "descriptionZh": "虚构高山住宅塔楼的落地首屏，整页就是一趟由滚动驱动的电梯之旅。开场是黄昏雪松林间的玻璃木构塔楼；往下滚，镜头飞进入口雨棚、穿过挑高大堂、沿立面上升，楼层计数器一路跳到 32，再经过 48 层的日落顶层公寓到屋顶无边泳池，最后停在夜色中的塔楼上，收尾标题浮现，一道暖光沿塔楼边缘向上生长。五段 AI 镜头飞行视频用 WebCodecs 解码成 JPEG 帧缓存，随滚动带一点延迟地拖动，下面垫着七张会缩放平移的静帧。大堂、住宅和泳池上会弹出热点标注，右侧海拔刻度、黄金时刻时间轴和滚动切换的标签跟着旅程变化。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}

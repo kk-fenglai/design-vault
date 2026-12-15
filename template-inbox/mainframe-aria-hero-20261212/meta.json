@@ -1,0 +1,12 @@
+{
+  "title": "Mainframe · Mouse-Scrubbed Video Creative Agency Landing",
+  "titleZh": "Mainframe · 鼠标拖动视频的创意机构落地页",
+  "scope": "site",
+  "category": "作品集",
+  "tags": ["Mouse-scrubbed video", "Typewriter", "Blurred intro", "Pill buttons", "Copy email", "Comma nav", "One screen", "Bilingual EN/ZH"],
+  "tagsZh": ["鼠标拖动视频", "打字机效果", "模糊引言", "胶囊按钮", "复制邮箱", "逗号导航", "单屏", "中英双语"],
+  "description": "One-screen landing page for a fictional creative agency, Mainframe. A full-screen video does not autoplay: moving the mouse left or right scrubs it backward and forward, with queued seeks so it never floods. Over it sit a minimal nav (logo with ® and ✳︎, comma-separated links, underlined Get in touch), a blurred two-line intro from the agency's agent A.R.I.A, a typewriter line with a blinking caret, four white pill buttons and an outline pill that copies the email. A full-screen black menu with an animated burger on phones. One HTML file, no build step.",
+  "descriptionZh": "虚构创意机构 Mainframe 的单屏落地页。全屏视频不自动播放：鼠标左右移动就把它往前或往后拖，跳转排队执行，不会堆积。上面是极简顶栏（带 ® 和 ✳︎ 的 Logo、逗号分隔的链接、带下划线的「联系我们」），一段模糊的两行引言来自机构的助理 A.R.I.A，一行带闪烁光标的打字机文字，四个白色胶囊按钮和一个点击即复制邮箱的描边胶囊。手机上是全屏黑色菜单和会变形的汉堡按钮。单个 HTML 文件，无需构建。",
+  "sourceLang": "html",
+  "status": "draft"
+}

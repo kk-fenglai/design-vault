@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banana Burst</title>
-<meta name="claude:search" content="Interactive demo of a banana burst effect beside a search box. Clicking a floating banana bunch or a cute pineapple, or submitting the search box, shoots eight pieces of that fruit into the air; they spin, fall with real physics and pile up along the bottom of the screen. Light sky backdrop, playful toy-like motion, with a button to clear the pile.">
+<meta name="claude:search" content="Interactive demo of a banana burst effect beside a search box. On load, bananas rain down from above the screen and settle along the bottom. Clicking a floating banana bunch or a cute pineapple, or submitting the search box, shoots eight pieces of that fruit into the air; they spin, fall with real physics and pile up along the bottom of the screen. Light sky backdrop, playful toy-like motion, with a button to clear the pile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,7 @@ body { font: 16px/1.5 "Google Sans Flex", "Noto Sans SC", system-ui, sans-serif;
 .pile { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .body { position: absolute; top: 0; left: 0; will-change: transform; contain: size layout style; }
 .pop { display: block; width: 100%; height: 100%; animation: pop .42s cubic-bezier(.34, 1.56, .64, 1) both; }
-.pop img { display: block; width: 100%; height: 100%; }
+.body img { display: block; width: 100%; height: 100%; }
 .body.flip img { transform: scaleX(-1); }
 .body.out { transition: opacity .4s; opacity: 0; }
 @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 40% { transform: scale(.62); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
@@ -151,27 +151,28 @@ const resizeObs = new ResizeObserver(buildWalls);
 resizeObs.observe(stage);
 
 const rnd = (a, b) => a + Math.random() * (b - a);
-const spawn = (cx, cy, pool) => {
-  const W = stage.clientWidth, scale = Math.min(1, Math.max(.55, W / 1000)), max = W < 600 ? 120 : 260;
-  for (let i = 0; i < BURST; i++) {
-    const kind = KINDS[pool[(Math.random() * pool.length) | 0]];
-    const [lo, hi] = kind.size || [44, 125];
-    const w = Math.round(rnd(lo, hi) * scale);
-    const h = Math.round(w * kind.h / kind.w);
-    const x = cx + rnd(-60, 60), y = cy + rnd(-40, 30);
-    const opts = { restitution: .18, friction: .6, frictionAir: .012, density: .0012, angle: rnd(-.3, .3) };
-    const body = kind.shape === "tall" ? Bodies.rectangle(x, y, w * .85, h * .75, { ...opts, chamfer: { radius: w * .35 } }) : kind.shape === "circle" ? Bodies.circle(x, y, w * .3, opts) : Bodies.rectangle(x, y, w * .78, h * .5, { ...opts, chamfer: { radius: h * .22 } });
-    const vx = Math.max(-16, Math.min(16, (W * rnd(.06, .94) - x) / 40));
-    Body.setVelocity(body, { x: vx, y: rnd(-7.5, -4.5) });
-    Body.setAngularVelocity(body, rnd(-.09, .09));
-    Composite.add(engine.world, body);
-    const el = document.createElement("div");
-    el.className = "body" + (Math.random() < .5 ? " flip" : "");
-    el.style.width = w + "px"; el.style.height = h + "px";
-    el.innerHTML = `<span class="pop" style="animation-delay:${i * 18}ms"><img alt="" draggable="false" src="${kind.src}"></span>`;
-    pile.appendChild(el);
-    live.push({ body, el, w, h });
-  }
+const sizeFor = (kind) => {
+  const W = stage.clientWidth, scale = Math.min(1, Math.max(.55, W / 1000));
+  const [lo, hi] = kind.size || [44, 125];
+  const w = Math.round(rnd(lo, hi) * scale);
+  return { w, h: Math.round(w * kind.h / kind.w) };
+};
+const addFruit = (kindId, x, y, v, popDelay) => {
+  const kind = KINDS[kindId], { w, h } = sizeFor(kind);
+  const opts = { restitution: .18, friction: .6, frictionAir: .012, density: .0012, angle: rnd(-.3, .3) };
+  const body = kind.shape === "tall" ? Bodies.rectangle(x, y, w * .85, h * .75, { ...opts, chamfer: { radius: w * .35 } }) : kind.shape === "circle" ? Bodies.circle(x, y, w * .3, opts) : Bodies.rectangle(x, y, w * .78, h * .5, { ...opts, chamfer: { radius: h * .22 } });
+  Body.setVelocity(body, v);
+  Body.setAngularVelocity(body, rnd(-.09, .09));
+  Composite.add(engine.world, body);
+  const el = document.createElement("div");
+  el.className = "body" + (Math.random() < .5 ? " flip" : "");
+  el.style.width = w + "px"; el.style.height = h + "px";
+  el.innerHTML = popDelay == null ? `<img alt="" draggable="false" src="${kind.src}">` : `<span class="pop" style="animation-delay:${popDelay}ms"><img alt="" draggable="false" src="${kind.src}"></span>`;
+  pile.appendChild(el);
+  live.push({ body, el, w, h });
+};
+const trim = () => {
+  const max = stage.clientWidth < 600 ? 120 : 260;
   while (live.length > max) {
     const old = live.shift();
     Composite.remove(engine.world, old.body);
@@ -179,6 +180,25 @@ const spawn = (cx, cy, pool) => {
     setTimeout(() => old.el.remove(), 400);
   }
   renderCount();
+};
+const pick = (pool) => pool[(Math.random() * pool.length) | 0];
+const spawn = (cx, cy, pool) => {
+  const W = stage.clientWidth;
+  for (let i = 0; i < BURST; i++) {
+    const x = cx + rnd(-60, 60), y = cy + rnd(-40, 30);
+    const vx = Math.max(-16, Math.min(16, (W * rnd(.06, .94) - x) / 40));
+    addFruit(pick(pool), x, y, { x: vx, y: rnd(-7.5, -4.5) }, i * 18);
+  }
+  trim();
+};
+const rain = (pool, n, ms) => {
+  for (let i = 0; i < n; i++) {
+    setTimeout(() => {
+      const W = stage.clientWidth;
+      addFruit(pick(pool), W * rnd(.04, .96), rnd(-260, -120), { x: rnd(-1.2, 1.2), y: rnd(3, 7) });
+      trim();
+    }, (i / n) * ms + rnd(0, 60));
+  }
 };
 
 const draw = () => {
@@ -228,6 +248,9 @@ ask.addEventListener("submit", (e) => {
   q.value = "";
   ask.classList.remove("has-text");
 });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setTimeout(() => rain(STICKERS[0].pool, stage.clientWidth < 600 ? 14 : 28, 1600), 350);
+}
 }
 </script>
 </body>

@@ -26,6 +26,7 @@ const MIXED = STICKERS.flatMap((st) => st.pool);
 
 const BURST = 8;
 const GRAVITY = 1.57;
+const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 const ZH: Record<string, string> = {
@@ -43,7 +44,7 @@ const ZH: Record<string, string> = {
 const CSS = `
 .bb-body{position:absolute;top:0;left:0;will-change:transform;contain:size layout style}
 .bb-pop{display:block;width:100%;height:100%;animation:bb-pop .42s cubic-bezier(.34,1.56,.64,1) both}
-.bb-pop img{display:block;width:100%;height:100%}
+.bb-body img{display:block;width:100%;height:100%}
 .bb-body.flip img{transform:scaleX(-1)}
 .bb-body.out{transition:opacity .4s;opacity:0}
 .bb-float{animation:bb-float var(--dur,5s) var(--delay,0s) ease-in-out infinite alternate}
@@ -124,39 +125,60 @@ export default function BananaBurst() {
     setTimeout(() => o.el.remove(), 400);
   };
 
-  const spawn = (from: HTMLElement, dy: number, pool: KindId[]) => {
-    const stage = stageRef.current!, pile = pileRef.current!, engine = engineRef.current!;
-    const r = from.getBoundingClientRect(), s = stage.getBoundingClientRect();
-    const cx = r.left + r.width / 2 - s.left, cy = r.top + r.height / 2 - s.top + dy;
-    const W = stage.clientWidth, scale = Math.min(1, Math.max(0.55, W / 1000)), max = W < 600 ? 120 : 260;
-    const live = liveRef.current;
-    for (let i = 0; i < BURST; i++) {
-      const kind: Kind = KINDS[pool[Math.floor(Math.random() * pool.length)]];
-      const [lo, hi] = kind.size ?? [44, 125];
-      const w = Math.round(rnd(lo, hi) * scale);
-      const h = Math.round((w * kind.h) / kind.w);
-      const x = cx + rnd(-60, 60), y = cy + rnd(-40, 30);
-      const opts = { restitution: 0.18, friction: 0.6, frictionAir: 0.012, density: 0.0012, angle: rnd(-0.3, 0.3) };
-      const body = kind.shape === "tall"
-        ? Matter.Bodies.rectangle(x, y, w * 0.85, h * 0.75, { ...opts, chamfer: { radius: w * 0.35 } })
-        : kind.shape === "circle"
-        ? Matter.Bodies.circle(x, y, w * 0.3, opts)
-        : Matter.Bodies.rectangle(x, y, w * 0.78, h * 0.5, { ...opts, chamfer: { radius: h * 0.22 } });
-      const vx = Math.max(-16, Math.min(16, (W * rnd(0.06, 0.94) - x) / 40));
-      Matter.Body.setVelocity(body, { x: vx, y: rnd(-7.5, -4.5) });
-      Matter.Body.setAngularVelocity(body, rnd(-0.09, 0.09));
-      Matter.Composite.add(engine.world, body);
-      const el = document.createElement("div");
-      el.className = "bb-body" + (Math.random() < 0.5 ? " flip" : "");
-      el.style.width = `${w}px`;
-      el.style.height = `${h}px`;
-      el.innerHTML = `<span class="bb-pop" style="animation-delay:${i * 18}ms"><img alt="" draggable="false" src="${kind.src}"></span>`;
-      pile.appendChild(el);
-      live.push({ body, el, w, h, drawn: false });
-    }
+  const addFruit = (kindId: KindId, x: number, y: number, v: Matter.Vector, popDelay?: number) => {
+    const stage = stageRef.current!, engine = engineRef.current!;
+    const kind: Kind = KINDS[kindId];
+    const scale = Math.min(1, Math.max(0.55, stage.clientWidth / 1000));
+    const [lo, hi] = kind.size ?? [44, 125];
+    const w = Math.round(rnd(lo, hi) * scale);
+    const h = Math.round((w * kind.h) / kind.w);
+    const opts = { restitution: 0.18, friction: 0.6, frictionAir: 0.012, density: 0.0012, angle: rnd(-0.3, 0.3) };
+    const body = kind.shape === "tall"
+      ? Matter.Bodies.rectangle(x, y, w * 0.85, h * 0.75, { ...opts, chamfer: { radius: w * 0.35 } })
+      : kind.shape === "circle"
+      ? Matter.Bodies.circle(x, y, w * 0.3, opts)
+      : Matter.Bodies.rectangle(x, y, w * 0.78, h * 0.5, { ...opts, chamfer: { radius: h * 0.22 } });
+    Matter.Body.setVelocity(body, v);
+    Matter.Body.setAngularVelocity(body, rnd(-0.09, 0.09));
+    Matter.Composite.add(engine.world, body);
+    const el = document.createElement("div");
+    el.className = "bb-body" + (Math.random() < 0.5 ? " flip" : "");
+    el.style.width = `${w}px`;
+    el.style.height = `${h}px`;
+    const img = `<img alt="" draggable="false" src="${kind.src}">`;
+    el.innerHTML = popDelay === undefined ? img : `<span class="bb-pop" style="animation-delay:${popDelay}ms">${img}</span>`;
+    pileRef.current!.appendChild(el);
+    liveRef.current.push({ body, el, w, h, drawn: false });
+  };
+
+  const trim = () => {
+    const live = liveRef.current, max = stageRef.current!.clientWidth < 600 ? 120 : 260;
     while (live.length > max) retire(live.shift()!);
     setCount(live.length);
   };
+
+  const spawn = (from: HTMLElement, dy: number, pool: KindId[]) => {
+    const stage = stageRef.current!;
+    const r = from.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - s.left, cy = r.top + r.height / 2 - s.top + dy;
+    const W = stage.clientWidth;
+    for (let i = 0; i < BURST; i++) {
+      const x = cx + rnd(-60, 60), y = cy + rnd(-40, 30);
+      const vx = Math.max(-16, Math.min(16, (W * rnd(0.06, 0.94) - x) / 40));
+      addFruit(pick(pool), x, y, { x: vx, y: rnd(-7.5, -4.5) }, i * 18);
+    }
+    trim();
+  };
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = stageRef.current!.clientWidth, n = W < 600 ? 14 : 28, pool = STICKERS[0].pool;
+    const timers = Array.from({ length: n }, (_, i) => setTimeout(() => {
+      addFruit(pick(pool), stageRef.current!.clientWidth * rnd(0.04, 0.96), rnd(-260, -120), { x: rnd(-1.2, 1.2), y: rnd(3, 7) });
+      trim();
+    }, 350 + (i / n) * 1600 + rnd(0, 60)));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   const pressSticker = (e: React.MouseEvent<HTMLButtonElement>, st: Sticker) => {
     spawn(e.currentTarget, 0, st.pool);

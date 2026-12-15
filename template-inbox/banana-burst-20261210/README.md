@@ -1,16 +1,18 @@
 # Banana Burst · 点香蕉掉一堆香蕉
 
-来源:Gemini 网页版空状态的「Nano Banana 3」彩蛋(gemini.google.com/app)。交互和动效参数照原站实测;代码自己写,物理用 Matter.js。**香蕉图是原站的真实图片**(按用户要求,2026-12-10),从 gstatic 下载放在 `assets/`,版权归 Google,只能自己看、学习用,**不能作为 Design Vault 模板公开上传**。要上传就得换回自己的素材。
+来源:Gemini 网页版空状态的「Nano Banana 3」彩蛋(gemini.google.com/app)。交互和动效参数照原站实测;代码自己写,物理用 Matter.js。**香蕉图是原站的真实图片**,从 gstatic 下载放在 `assets/`。2026-12-11 试过换成自己画的卡通香蕉,用户不要,要用原图,并确认原图可以上传到 Design Vault。
 
-状态:效果样例(含原站素材,不可公开上传),还不是 Design Vault 模板(没有 prompt.md、cover.webp、meta.json),没有提交。
+状态:Design Vault 内页模板(分类「AI 对话」),meta.json 为草稿,没有提交。
 
 ## 文件
 
+- `prompt.md`:复刻提示词(英文),`App.tsx`:React 源码,`cover.webp`:卡片封面(1200×750,开场香蕉落地后又点了两次香蕉、一次菠萝时的首屏),`meta.json`:中英文标题、简介、标签
 - `preview.html`:直接打开就能玩,图片用相对路径 `./assets/`。依赖 cdnjs 的 matter-js 0.20.0 和 Google Fonts
-- `assets/`:原站的 6 张香蕉图(webp,约 450×336,共 128 KB):单根、一串(贴纸也用它)、切片、全剥、半剥,以及首屏用的 `bananas-new.webp`(本页没用)
+- `preview.zip`:上传用的预览包,`index.html`(即 preview.html)+ `assets/`
+- `assets/` 里 5 张原站香蕉图(透明 webp):单根、一串(450×332,贴纸也用它),切片、全剥、半剥(450×336)
 - `assets/pineapple.webp`:卡通菠萝(粉黄渐变、小脸),用户 2026-12-10 提供的图,原图在 `tools/src/pineapple.png`(388×515,白底带粉色投影)。用 `tools/cutout` 抠成透明背景(参数 `22 0.22 3`:颜色容差 22、背景饱和度上限 0.22 以去掉粉色投影、羽化 3 轮),274×421 webp
 - `tools/cutout.html` + `cutout.mjs`:抠图工具。从四条边往里漫水填充低饱和、和相邻像素颜色接近的背景;下半张图里不比背景亮、和该行背景色接近的像素也作为起点(去掉腿间、手臂和身体之间的封闭空隙);只保留最大的一块前景(去掉脚下阴影碎片);小于 800 像素的封闭背景块还原(保住牙缝);边缘羽化 2 轮。重跑:`node tools/cutout.mjs file://$PWD/tools/cutout.html file://$PWD/tools/src/pineapple.png assets/pineapple.webp 22 0.22 3`(需要 playwright-core 和 Chromium)
-- `BananaBurst.tsx`:同样效果的 React 组件,依赖 `react`、`matter-js`(`npm i matter-js @types/matter-js`)、`lucide-react`、Tailwind v4;图片从 `/assets/` 读,把 `assets/` 放进项目的 public 目录
+- `App.tsx`:同样效果的 React 组件,依赖 `react`、`matter-js`(`npm i matter-js @types/matter-js`)、`lucide-react`、Tailwind v4;图片从 `/assets/` 读,把 `assets/` 放进项目的 public 目录
 
 ## 原站实测(2026-12-10,1440×900)
 
@@ -30,4 +32,4 @@
 - 香蕉旁边加了一个卡通菠萝贴纸,一起压在搜索框上沿,浮动周期 5.8s、方向和香蕉相反。点它掉 8 个菠萝,宽 40–74px,碰撞按圆角矩形;按回车掉的是香蕉和菠萝混合
 - 加了「清空香蕉」按钮、香蕉计数和 EN / 中文切换
 - 每根香蕉随机挑一个落点(屏宽 6%–94%),按落点给横向速度(上限 ±16 px/帧),让香蕉铺满整个地面。原站横向速度小,底部本来就有开场动画留下的一层香蕉
-- 没做原站的开场:香蕉从天而降铺满底部、照片卡片散开
+- 开场:页面打开 350ms 后,香蕉从屏幕上方 120–260px 处陆续落下,1.6s 内落完,电脑 28 根、手机 14 根,只用香蕉贴纸的那 5 种图,横向速度 ±1.2、向下 3–7 px/帧,不带出现动画,落地后留在底部,计入计数。系统开了「减少动态效果」时不播。原站开场里的照片卡片散开没做
