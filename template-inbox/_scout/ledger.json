@@ -4049,5 +4049,30 @@
     "substitutions": [],
     "notes": "brand Tumbolo; 详见 README 验收记录",
     "id": "e43156cf05a2"
+  },
+  {
+    "date": "2026-12-20",
+    "batch": null,
+    "url": "https://motionsites.ai/design/email-landing-page",
+    "domain": "motionsites.ai/design/email-landing-page",
+    "source": "motionsites.ai (SaaS & tech)",
+    "scope": "site",
+    "category": "SaaS",
+    "dir": "template-inbox/quell-ai-mail-saas-20261220",
+    "title": "Quell · Silk-Ribbon Dark AI Mail Client Landing",
+    "titleZh": "Quell · 丝带光影暗色 AI 邮件客户端落地页",
+    "taste": null,
+    "score": 99,
+    "mode": "daily template (live preview page captured, compare.js by index)",
+    "status": "达标",
+    "warns": [
+      "#0 hero height 526 → 784 (full-screen rule)"
+    ],
+    "substitutions": [
+      "Aura → Quell",
+      "background video → canvas-drawn ribbon",
+      "real company names → fictional"
+    ],
+    "notes": "Daily run 2026-12-20, theme SaaS Tech; uploaded as draft via Upload template workflow."
   }
 ]
