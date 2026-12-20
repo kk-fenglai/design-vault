@@ -32,4 +32,4 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: node --test --test-concurrency=1 test/
+      - run: node --test --test-concurrency=1 "test/*.test.mjs"
