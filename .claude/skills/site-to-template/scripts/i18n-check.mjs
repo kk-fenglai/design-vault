@@ -5,10 +5,10 @@
 //
 // 用法:
 //   node i18n-check.mjs <preview.html> [--allow "Oriel,Oriel Health,Android,iPhone"]
-// 有问题时退出码为 1。用本机 Chrome(channel: "chrome")。
+// 有问题时退出码为 1。浏览器见 gate/launch.mjs(S2T_CHROME → 本机 Chrome → Playwright 自带 Chromium)。
 
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright-core";
+import { launch } from "./gate/launch.mjs";
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith("--"));
@@ -20,7 +20,7 @@ if (!file) {
 }
 const url = /^https?:/.test(file) ? file : pathToFileURL(file).href;
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await launch();
 let problems = 0;
 
 for (const [w, h] of [[1440, 900], [390, 844]]) {

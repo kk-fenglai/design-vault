@@ -1,5 +1,8 @@
 // 把 template-inbox/<目录> 作为草稿写进数据库和对象存储,效果等同在 /admin/upload 选 HTML 文件(或 zip)+ 封面 + 存为草稿:
-//   node scripts/upload-template.mjs template-inbox/<目录> [--dry-run] [--publish]
+//   node scripts/upload-template.mjs template-inbox/<目录> --gate-report <report.json> [--publish]
+//   node scripts/upload-template.mjs template-inbox/<目录> --dry-run
+// --gate-report:同一次工作流里 gate.mjs verify 写出的报告(.claude/skills/site-to-template/references/gate.md)。
+//   报告要是通过的、目录相同、文件指纹和现在磁盘上的一致,否则不写库。--dry-run 不写库,不需要它。
 // --publish 直接建成已发布;它绕过网站的发布接口,不会往 Discord 发新模板通知,但会给 iOS App 发推送(src/lib/push.ts,读同一个库的 push_tokens)
 // 需要 DATABASE_URL 和 S3_*(和网站同一套变量)。生产库只在 GitHub Actions 里跑(.github/workflows/upload-template.yml)。
 // id 由目录名算出,重复执行时发现已存在就跳过,不会建出两条。
@@ -9,6 +12,7 @@ import path from "node:path";
 import { hasBilingualText, parseScope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS } from "../src/lib/types.ts";
 import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
 import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
+import { diffFiles, fingerprint } from "../.claude/skills/site-to-template/scripts/gate/fingerprint.mjs";
 
 const MAX_HTML_BYTES = 4 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
@@ -18,7 +22,7 @@ const COVER_NAMES = IMAGE_EXTS.map((ext) => `cover.${ext}`);
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const publish = args.includes("--publish");
-const dirArg = args.find((a) => !a.startsWith("--"));
+const dirArg = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--gate-report");
 if (!dirArg) throw new Error("用法:node scripts/upload-template.mjs template-inbox/<目录> [--dry-run]");
 
 const inbox = path.resolve("template-inbox");
@@ -27,6 +31,17 @@ if (path.dirname(dir) !== inbox) throw new Error(`只能上传 template-inbox/ �
 
 const exists = (file) => stat(file).then((s) => s.isFile(), () => false);
 const readText = async (name) => ((await exists(path.join(dir, name))) ? (await readFile(path.join(dir, name), "utf8")).replace(/\r\n/g, "\n").trim() : "");
+
+const reportIndex = args.indexOf("--gate-report");
+if (!dryRun) {
+  if (reportIndex < 0 || !args[reportIndex + 1]) throw new Error("没有质量关卡报告:先在同一次工作流里跑 gate.mjs verify,再用 --gate-report 传进来");
+  const report = JSON.parse(await readFile(args[reportIndex + 1], "utf8"));
+  const fp = await fingerprint(dir);
+  if (!report.pass) throw new Error(`质量关卡没通过,不上传:${(report.errors ?? []).join(";")}`);
+  if (report.dir !== path.basename(dir)) throw new Error(`质量关卡报告是 ${report.dir} 的,不是 ${path.basename(dir)}`);
+  if (report.digest !== fp.digest) throw new Error(`质量关卡检查之后文件变了:${diffFiles(report.files, fp.files).join("、")}`);
+  console.log(`质量关卡通过:${report.track} 线${report.exception ? `,破例:${report.exception}` : ""}`);
+}
 
 const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8"));
 const scope = meta.scope === undefined ? "site" : parseScope(meta.scope);
