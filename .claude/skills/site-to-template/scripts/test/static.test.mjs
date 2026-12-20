@@ -34,7 +34,7 @@ const cases = [
   ["i18nAllow is not a string list", "package", (d) => edit(d, "meta.json", json((m) => ({ ...m, i18nAllow: "Larkspur" })))],
   ["cover is not 16:10", "package", async (d) => writeFile(path.join(d, "cover.webp"), await readFile(new URL("./fixtures/cover-4x3.webp", import.meta.url)))],
   ["a capture screenshot is left in the folder", "package", (d) => writeFile(path.join(d, "desktop-full.jpeg"), "x")],
-  ["source domain in prompt.md", "source-domain-files", (d) => edit(d, "prompt.md", (s) => `${s}\nLike source-site.example.\n`)],
+  ["source domain in prompt.md", ["source-domain-files", "prompt"], (d) => edit(d, "prompt.md", (s) => `${s}\nLike source-site.example.\n`)],
   ["adjective in prompt.md", "prompt", (d) => edit(d, "prompt.md", (s) => s.replace("No shadows.", "No shadows, keep it clean."))],
   ["prompt.md without Acceptance check", "prompt", (d) => edit(d, "prompt.md", (s) => s.replace("## Acceptance check", "## Checks"))],
   ["prompt section without numbers", "prompt", (d) => edit(d, "prompt.md", (s) => s.replace("## Design constraints", "## Mood\n\nWarm and calm.\n\n## Design constraints"))],
@@ -45,7 +45,7 @@ for (const [label, name, mutate] of cases) {
   test(`blocked: ${label}`, async () => {
     const dir = await copyFixture();
     await mutate(dir);
-    assert.deepEqual(failedNames(await staticChecks(dir)), [name]);
+    assert.deepEqual(failedNames(await staticChecks(dir)), [name].flat());
   });
 }
 

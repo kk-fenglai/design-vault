@@ -14,7 +14,7 @@ test("good fixture passes every browser check", async () => {
 
 const cases = [
   ["console error", ["console"], inject("<script>console.error('boom')</script>")],
-  ["horizontal overflow", ["overflow"], inject('<div style="width:3000px;height:10px;background:#1f1a14"></div>')],
+  ["horizontal overflow", ["overflow"], inject('<p style="width:3000px">Wide line</p>')],
   ["image that does not load", ["console", "images"], inject('<img alt="Missing photo" src="/missing.jpg" width="10" height="10">')],
   ["text hidden under reduced motion", ["reduced-motion"], (s) => s.replace("@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }", "@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 0; } }")],
   ["low contrast text", ["axe"], (s) => s.replace("color: #4a4036; }\n</style>", "color: #ece6da; }\n</style>")],

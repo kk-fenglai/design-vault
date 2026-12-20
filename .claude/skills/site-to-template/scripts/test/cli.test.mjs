@@ -68,7 +68,7 @@ test("blocked at upload: review missing", async () => {
 });
 
 test("blocked at upload: console error, overflow, broken image even with a passed verdict", async () => {
-  for (const html of ["<script>console.error('boom')</script>", '<div style="width:3000px;height:1px"></div>', '<img alt="x" src="/missing.jpg" width="9" height="9">']) {
+  for (const html of ["<script>console.error('boom')</script>", '<p style="width:3000px" data-zh="很宽的一行">Wide line</p>', '<img alt="x" src="/missing.jpg" width="9" height="9">']) {
     const { dir } = await passedPackage();
     await edit(dir, "preview.html", (s) => s.replace("</main>", `${html}</main>`));
     const r = await gate("verify", dir, "--track", "prompt", "--retries", "0");

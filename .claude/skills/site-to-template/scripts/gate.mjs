@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Template quality gate. The only writer of <package>/verdict.json. Rules: references/gate.md.
 //
-//   node gate.mjs selftest <dir> [--record --track live|prompt] [--ci] [--retries 2]
+//   node gate.mjs selftest <dir> [--record --track live|prompt] [--ci] [--retries 2] [--json out.json]
 //   node gate.mjs compare  <dir> [--contrast adjustments.json] -- <compare.js args>
 //   node gate.mjs shots    <dir> --out <screenshot dir outside the package>
 //   node gate.mjs review   <dir> <review.json>
@@ -32,7 +32,7 @@ const argv = process.argv.slice(2);
 const dashdash = argv.indexOf("--");
 const own = dashdash < 0 ? argv : argv.slice(0, dashdash);
 const passthrough = dashdash < 0 ? [] : argv.slice(dashdash + 1);
-const VALUE_OPTIONS = new Set(["--track", "--retries", "--contrast", "--out", "--exception", "--report"]);
+const VALUE_OPTIONS = new Set(["--track", "--retries", "--contrast", "--out", "--exception", "--report", "--json"]);
 const [command, dirArg, extraArg] = own.filter((a, i) => !a.startsWith("--") && !VALUE_OPTIONS.has(own[i - 1]));
 const flag = (name) => own.includes(`--${name}`);
 const option = (name) => { const i = own.indexOf(`--${name}`); return i < 0 ? undefined : own[i + 1]; };
@@ -159,6 +159,7 @@ async function main() {
     const v = await readVerdict(dir);
     const result = await selfTest(dir, { ci: flag("ci"), retries: Number(option("retries") ?? 0), track: track ?? v?.track });
     printChecks(result);
+    if (option("json")) await writeFile(option("json"), JSON.stringify(result, null, 2));
     if (flag("record")) await record(dir, (round) => { round.selfTest = result; }, track);
     return result.pass ? 0 : 1;
   }

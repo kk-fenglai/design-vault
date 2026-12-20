@@ -63,6 +63,20 @@ async function visit(browser, url, { width, height, reducedMotion, domain, measu
   if (measure) out.loadMs = await page.evaluate(() => Math.round(performance.getEntriesByType("navigation")[0].loadEventEnd));
   await settle(page);
   out.overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  // html/body { overflow-x: clip } (required by the skill) hides overflow from scrollWidth, so also look for
+  // text and media that stick out of the viewport and are clipped only by body or html.
+  out.offscreen = await page.evaluate(() => [...document.body.querySelectorAll("*")].filter((el) => {
+    const media = /^(IMG|VIDEO|PICTURE|SVG|CANVAS)$/i.test(el.tagName);
+    if (!media && ![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) return false;
+    if (el.closest("[aria-hidden=true]") || getComputedStyle(el).position === "fixed") return false;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || (r.right <= innerWidth + 2 && r.left >= -2)) return false;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      if (/hidden|clip|auto|scroll/.test(cs.overflowX) || cs.position === "fixed") return false;
+    }
+    return true;
+  }).slice(0, 5).map((el) => `${el.tagName.toLowerCase()}「${(el.textContent || el.getAttribute("alt") || "").trim().slice(0, 40)}」`));
   out.brokenImages = await page.evaluate(() =>
     [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("src")).map((i) => (i.currentSrc || i.src).slice(0, 160)));
   out.textMap = await page.evaluate(visibleTextMap);
@@ -101,6 +115,7 @@ export async function browserChecks(dir, { domain = null, measure = true } = {})
         }
       }
       if (normal.overflow > 1) d.overflow.push(`${at} 横向溢出 ${normal.overflow}px`);
+      d.overflow.push(...normal.offscreen.map((e) => `${at} 超出屏幕被裁掉:${e}`));
       d.axe.push(...normal.axe.map((v) => `${at} ${v}`));
       for (const [key, n] of Object.entries(normal.textMap)) {
         if (n.visible && reduced.textMap[key] && !reduced.textMap[key].visible) d.motion.push(`${at} 减少动效后看不见:「${n.text}」`);

@@ -21,6 +21,7 @@ export async function servePackage(dir, extra = {}) {
   const server = createServer((req, res) => {
     const name = decodeURIComponent(new URL(req.url, "http://x").pathname.slice(1)) || entry;
     const body = files.get(name);
+    if (!body && name === "favicon.ico") return res.writeHead(204).end();
     if (!body) return res.writeHead(404).end();
     res.writeHead(200, { "content-type": mimeOf(name) }).end(body);
   });
