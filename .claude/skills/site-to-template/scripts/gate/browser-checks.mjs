@@ -68,9 +68,10 @@ async function visit(browser, url, { width, height, reducedMotion, domain, measu
   out.offscreen = await page.evaluate(() => [...document.body.querySelectorAll("*")].filter((el) => {
     const media = /^(IMG|VIDEO|PICTURE|SVG|CANVAS)$/i.test(el.tagName);
     if (!media && ![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) return false;
-    if (el.closest("[aria-hidden=true]") || getComputedStyle(el).position === "fixed") return false;
+    if (el.closest("[aria-hidden=true]") || el.getAttribute("alt") === "" || getComputedStyle(el).position === "fixed") return false;
     const r = el.getBoundingClientRect();
-    if (!r.width || !r.height || (r.right <= innerWidth + 2 && r.left >= -2)) return false;
+    // Fully off-screen elements (skip links, closed off-canvas menus) are parked there on purpose; only straddling ones are cut.
+    if (!r.width || !r.height || (r.right <= innerWidth + 2 && r.left >= -2) || r.right <= 0 || r.left >= innerWidth) return false;
     for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
       const cs = getComputedStyle(a);
       if (/hidden|clip|auto|scroll/.test(cs.overflowX) || cs.position === "fixed") return false;
