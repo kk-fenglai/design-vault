@@ -1,0 +1,12 @@
+{
+  "title": "Braidline · Bead-Helix 3D Data-Sync SaaS Landing",
+  "titleZh": "Braidline · 串珠绞绳 3D 数据同步 SaaS 落地页",
+  "scope": "site",
+  "category": "SaaS",
+  "tags": ["Three.js bead sculpture", "Ruled grid", "Monochrome", "Single blue accent", "Hover invert", "Square corners", "Bilingual EN/ZH"],
+  "tagsZh": ["Three.js 串珠雕塑", "细线网格", "黑白单色", "单一蓝色点缀", "悬停反色", "直角", "中英双语"],
+  "description": "Marketing site for a fictional real-time data-sync platform, Braidline. The first screen splits at 51/49: a two-tone tight headline on the left, and on the right a Three.js sculpture of two bead ropes crossing in an X, with beads flowing up their twisted strands. Hovering the panel inverts it to dark with pale beads. Below, every block sits in a 1px ruled grid with square corners and one electric blue: feature strip, three steps, numbers band, source-type grid, three-tier pricing, black CTA band and footer.",
+  "descriptionZh": "虚构实时数据同步平台 Braidline 的官网。首屏按 51/49 左右分栏：左边是字距收紧、上灰下黑的两行大标题；右边是 Three.js 画的两股串珠绞绳交叉成 X，珠子沿螺旋线不停向上流动，鼠标移上去整块面板反色成深底浅珠。往下每个区块都排在 1px 细线网格里，全部直角，只用一种电光蓝：功能条、三步流程、数据带、数据源类型网格、三档价格、黑色行动号召和页脚。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}

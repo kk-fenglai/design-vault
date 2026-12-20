@@ -4049,5 +4049,27 @@
     "substitutions": [],
     "notes": "brand Tumbolo; 详见 README 验收记录",
     "id": "e43156cf05a2"
+  },
+  {
+    "date": "2026-12-20",
+    "batch": null,
+    "url": "https://motionsites.ai/design/data-relay",
+    "domain": "motionsites.ai/design/data-relay",
+    "source": "motionsites.ai (SaaS & tech)",
+    "scope": "site",
+    "category": "SaaS",
+    "dir": "braidline-bead-helix-saas-20261220",
+    "title": "Braidline · Bead-Helix 3D Data-Sync SaaS Landing",
+    "titleZh": "Braidline · 串珠绞绳 3D 数据同步 SaaS 落地页",
+    "taste": null,
+    "score": null,
+    "mode": "daily template (reference was a preview recording, no compare.js)",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Mobius → Braidline",
+      "pre-rendered bead sculpture → procedural Three.js"
+    ],
+    "notes": "Owner picked motionsites.ai SaaS & tech for the 2026-12-20 daily run; uploaded as draft via Upload template workflow."
   }
 ]

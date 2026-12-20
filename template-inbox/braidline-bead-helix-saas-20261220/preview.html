@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braidline · Real-time data sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+  html, body { overflow-x: clip; }
+  html { background: #fdfdfd; color: #0b0b0b; -webkit-font-smoothing: antialiased; }
+  .display { font-size: clamp(44px, 5.83vw, 96px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
+  .mono-label { font-family: "Geist Mono", "Noto Sans SC", ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  html[lang="zh-CN"] .display { line-height: 1.3; letter-spacing: 0; }
+  html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter-spacing: 0; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+  .rise { animation: rise .6s cubic-bezier(0,0,.2,1) both; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(0,0,.2,1), transform .6s cubic-bezier(0,0,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-cell > * { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(0,0,.2,1) var(--d, 0s), transform .6s cubic-bezier(0,0,.2,1) var(--d, 0s); }
+  .reveal-cell.in > * { opacity: 1; transform: none; }
+  [data-lang] { color: #6b6b6b; transition: color .2s; }
+  [data-lang]:hover, [data-lang][aria-pressed="true"] { color: #0b0b0b; }
+  .src-cell:hover .src-dot { background: #2b33ff; }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot, .rise { animation: none !important; }
+    .reveal, .reveal-cell > * { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:Geist Mono,Noto Sans SC,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!visible{visibility:visible!important}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-\[51\%\]{left:51%}.top-0{top:0}.z-40{z-index:40}.col-span-3{grid-column:span 3/span 3}.ml-1{margin-left:.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-3{height:.75rem}.h-\[3px\]{height:3px}.h-\[50px\]{height:50px}.h-\[58px\]{height:58px}.h-full{height:100%}.min-h-\[260px\]{min-height:260px}.min-h-\[440px\]{min-height:440px}.min-h-\[88px\]{min-height:88px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-\[58px\]{width:58px}.w-full{width:100%}.w-px{width:1px}.max-w-\[300px\]{max-width:300px}.max-w-\[340px\]{max-width:340px}.max-w-\[390px\]{max-width:390px}.max-w-\[400px\]{max-width:400px}.max-w-\[440px\]{max-width:440px}.max-w-\[460px\]{max-width:460px}.max-w-\[560px\]{max-width:560px}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-px{gap:1px}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.rounded-\[2px\]{border-radius:2px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-foreground{--tw-border-opacity:1;border-color:rgb(11 11 11/var(--tw-border-opacity,1))}.border-line{--tw-border-opacity:1;border-color:rgb(232 232 232/var(--tw-border-opacity,1))}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.bg-\[\#c6c6c6\]{--tw-bg-opacity:1;background-color:rgb(198 198 198/var(--tw-bg-opacity,1))}.bg-accent{--tw-bg-opacity:1;background-color:rgb(43 51 255/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(253 253 253/var(--tw-bg-opacity,1))}.bg-foreground{--tw-bg-opacity:1;background-color:rgb(11 11 11/var(--tw-bg-opacity,1))}.bg-line{--tw-bg-opacity:1;background-color:rgb(232 232 232/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-12{padding-bottom:3rem}.pl-5{padding-left:1.25rem}.pt-16{padding-top:4rem}.pt-20{padding-top:5rem}.font-sans{font-family:Geist,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.text-\[13\.5px\]{font-size:13.5px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[22px\]{font-size:22px}.text-\[36px\]{font-size:36px}.text-\[44px\]{font-size:44px}.text-\[48px\]{font-size:48px}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.25\]{line-height:1.25}.leading-\[1\.3\]{line-height:1.3}.leading-\[1\.55\]{line-height:1.55}.leading-\[1\.6\]{line-height:1.6}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[-0\.02em\]{letter-spacing:-.02em}.tracking-\[-0\.03em\]{letter-spacing:-.03em}.tracking-\[-0\.045em\]{letter-spacing:-.045em}.tracking-\[-0\.04em\]{letter-spacing:-.04em}.text-accent{--tw-text-opacity:1;color:rgb(43 51 255/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(11 11 11/var(--tw-text-opacity,1))}.text-ink-soft{--tw-text-opacity:1;color:rgb(74 74 74/var(--tw-text-opacity,1))}.text-muted{--tw-text-opacity:1;color:rgb(107 107 107/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/55{color:hsla(0,0%,100%,.55)}.text-white\/70{color:hsla(0,0%,100%,.7)}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_1px_2px_rgba\(0\2c 0\2c 0\2c 0\.06\)\2c 0_0_0_1px_rgba\(0\2c 0\2c 0\2c 0\.04\)\]{--tw-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color),0 0 0 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:border-accent:hover{--tw-border-opacity:1;border-color:rgb(43 51 255/var(--tw-border-opacity,1))}.hover\:bg-accent:hover{--tw-bg-opacity:1;background-color:rgb(43 51 255/var(--tw-bg-opacity,1))}.hover\:bg-accent-deep:hover{--tw-bg-opacity:1;background-color:rgb(31 38 214/var(--tw-bg-opacity,1))}.hover\:bg-foreground:hover{--tw-bg-opacity:1;background-color:rgb(11 11 11/var(--tw-bg-opacity,1))}.hover\:bg-wash:hover{--tw-bg-opacity:1;background-color:rgb(243 243 243/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-accent:hover{--tw-text-opacity:1;color:rgb(43 51 255/var(--tw-text-opacity,1))}.hover\:text-foreground:hover{--tw-text-opacity:1;color:rgb(11 11 11/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:768px){.md\:col-span-1{grid-column:span 1/span 1}.md\:block{display:block}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:min-h-\[200px\]{min-height:200px}.md\:min-h-\[728px\]{min-height:728px}.md\:w-\[49\%\]{width:49%}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:grid-cols-\[0\.8fr_1fr_1fr_1fr_1\.25fr\]{grid-template-columns:.8fr 1fr 1fr 1fr 1.25fr}.md\:grid-cols-\[51\%_1fr\]{grid-template-columns:51% 1fr}.md\:grid-cols-\[51\%_1fr_1fr_1fr\]{grid-template-columns:51% 1fr 1fr 1fr}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:justify-between{justify-content:space-between}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:px-6{padding-left:1.5rem;padding-right:1.5rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:py-24{padding-top:6rem;padding-bottom:6rem}.md\:pl-10{padding-left:2.5rem}.md\:text-\[64px\]{font-size:64px}}</style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+
+<header class="sticky top-0 z-40 bg-background border-b border-line">
+  <div class="flex h-[58px] items-stretch justify-between">
+    <a href="#" class="flex items-center gap-2.5 pl-5 md:pl-10">
+      <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0b0b0b"/><path d="M5.5 8.5c2.2 0 3.3 5 5.5 5s3.3-5 5.5-5M5.5 13.5c2.2 0 3.3-5 5.5-5s3.3 5 5.5 5" fill="none" stroke="#fdfdfd" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="text-[17px] font-semibold tracking-[-0.02em]">Braidline</span>
+    </a>
+    <nav class="flex md:grid md:w-[49%] md:grid-cols-[0.8fr_1fr_1fr_1fr_1.25fr]">
+      <div class="flex items-center justify-center gap-1 border-l border-line px-3" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="mono-label px-2 py-1">EN</button>
+        <span class="h-3 w-px bg-line"></span>
+        <button type="button" data-lang="zh" class="mono-label px-2 py-1">中文</button>
+      </div>
+      <a href="#features" class="hidden md:flex items-center justify-center border-l border-line text-[15px] font-medium transition-colors duration-200 hover:bg-wash">Product</a>
+      <a href="#sources" class="hidden md:flex items-center justify-center border-l border-line text-[15px] font-medium transition-colors duration-200 hover:bg-wash">Sources</a>
+      <a href="#pricing" class="hidden md:flex items-center justify-center border-l border-line text-[15px] font-medium transition-colors duration-200 hover:bg-wash">Pricing</a>
+      <a href="#cta" class="hidden md:flex items-center justify-center bg-accent text-[15px] font-medium text-white transition-colors duration-200 hover:bg-accent-deep">Talk to sales</a>
+      <button type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" class="flex w-[58px] items-center justify-center bg-accent text-white md:hidden">
+        <svg id="menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="menu-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div id="menu-panel" class="hidden border-t border-line bg-background md:hidden">
+    <a href="#features" class="flex h-14 items-center px-5 text-[17px] font-medium">Product</a>
+    <a href="#sources" class="flex h-14 items-center border-t border-line px-5 text-[17px] font-medium">Sources</a>
+    <a href="#pricing" class="flex h-14 items-center border-t border-line px-5 text-[17px] font-medium">Pricing</a>
+    <a href="#cta" class="flex h-14 items-center border-t border-line px-5 text-[17px] font-medium text-accent">Talk to sales</a>
+  </div>
+</header>
+
+<main>
+  <div class="relative h-12 border-b border-line"><span class="absolute bottom-0 left-[51%] top-0 hidden w-px bg-line md:block"></span></div>
+
+  <section class="grid gap-px bg-line border-b border-line md:grid-cols-[51%_1fr]">
+    <div class="flex flex-col justify-center bg-background px-5 py-14 md:min-h-[728px] md:px-10 md:py-16">
+      <div class="rise inline-flex items-center gap-2.5 self-start rounded-[2px] bg-white px-3 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)]" style="animation-delay:.12s">
+        <span class="live-dot h-1.5 w-1.5 bg-accent"></span>
+        <span class="mono-label text-accent">Live · 1.7B events synced today</span>
+      </div>
+      <h1 class="display rise mt-8" style="animation-delay:.2s">
+        <span class="block text-ink-soft">Data, braided</span>
+        <span class="block text-foreground">into one stream</span>
+      </h1>
+      <p class="rise mt-7 max-w-[440px] text-[16px] leading-[1.6] text-muted" style="animation-delay:.28s">Braidline streams every table, event and file into the warehouse you already use. Change capture in seconds, no scripts to babysit.</p>
+      <div class="rise mt-9 flex flex-wrap gap-3" style="animation-delay:.36s">
+        <a href="#cta" class="inline-flex h-[50px] items-center border border-foreground bg-foreground px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:border-accent hover:bg-accent">Start syncing</a>
+        <a href="#how" class="inline-flex h-[50px] items-center border border-foreground px-7 text-[15px] font-medium text-foreground transition-colors duration-200 hover:bg-foreground hover:text-white">Watch a demo</a>
+      </div>
+    </div>
+    <div id="helix-panel" class="relative min-h-[440px] bg-[#c6c6c6] md:min-h-[728px]">
+      <canvas id="helix" role="img" aria-label="Twisted strands of beads flowing like data" class="absolute inset-0 h-full w-full"></canvas>
+    </div>
+  </section>
+
+  <div class="relative h-12 border-b border-line"><span class="absolute bottom-0 left-[51%] top-0 hidden w-px bg-line md:block"></span></div>
+
+  <section id="features" class="grid gap-px bg-line border-b border-line md:grid-cols-[51%_1fr]">
+    <div class="reveal-cell flex flex-col justify-between gap-10 bg-background px-5 py-10 md:min-h-[200px] md:px-10">
+      <h2 class="max-w-[460px] text-[22px] font-semibold leading-[1.25] tracking-[-0.02em]">Plumbing you never have to think about.</h2>
+      <p class="max-w-[390px] text-[13.5px] leading-[1.55] text-muted">Connect a source once. Braidline handles schema changes, retries and replays by itself.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+      <div class="reveal-cell bg-background px-5 py-8 md:px-6">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        <h3 class="mt-6 text-[17px] font-semibold leading-[1.3] tracking-[-0.01em]">Streaming capture</h3>
+        <p class="mt-2 text-[13.5px] leading-[1.55] text-muted">Row-level changes land in seconds from relational and document databases.</p>
+      </div>
+      <div class="reveal-cell bg-background px-5 py-8 md:px-6" style="--d:.08s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <h3 class="mt-6 text-[17px] font-semibold leading-[1.3] tracking-[-0.01em]">280+ sources</h3>
+        <p class="mt-2 text-[13.5px] leading-[1.55] text-muted">Databases, SaaS apps, event buses and files, all prebuilt.</p>
+      </div>
+      <div class="reveal-cell bg-background px-5 py-8 md:px-6" style="--d:.16s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <h3 class="mt-6 text-[17px] font-semibold leading-[1.3] tracking-[-0.01em]">Replay any hour</h3>
+        <p class="mt-2 text-[13.5px] leading-[1.55] text-muted">Rewind a destination to any point in the last 30 days.</p>
+      </div>
+      <div class="reveal-cell bg-background px-5 py-8 md:px-6" style="--d:.24s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+        <h3 class="mt-6 text-[17px] font-semibold leading-[1.3] tracking-[-0.01em]">Audited security</h3>
+        <p class="mt-2 text-[13.5px] leading-[1.55] text-muted">Encrypted in transit and at rest, with regional data pinning.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative h-12 border-b border-line"><span class="absolute bottom-0 left-[51%] top-0 hidden w-px bg-line md:block"></span></div>
+
+  <section id="how">
+    <div class="reveal flex flex-col gap-4 border-b border-line px-5 pb-12 pt-20 md:flex-row md:items-end md:justify-between md:px-10">
+      <div>
+        <p class="mono-label text-muted">How it works</p>
+        <h2 class="mt-4 max-w-[560px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em]">From source to sheet in three moves.</h2>
+      </div>
+    </div>
+    <div class="grid gap-px bg-line border-b border-line md:grid-cols-3">
+      <div class="reveal-cell flex min-h-[260px] flex-col bg-background px-5 py-10 transition-colors duration-200 hover:bg-wash md:px-10">
+        <p class="mono-label text-accent">01</p>
+        <h3 class="mt-auto pt-16 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em]">Connect</h3>
+        <p class="mt-3 max-w-[340px] text-[15px] leading-[1.6] text-muted">Pick a source, paste credentials, choose tables. No agents to install.</p>
+        <p class="mono-label mt-6">≈ 2 min</p>
+      </div>
+      <div class="reveal-cell flex min-h-[260px] flex-col bg-background px-5 py-10 transition-colors duration-200 hover:bg-wash md:px-10" style="--d:.08s">
+        <p class="mono-label text-accent">02</p>
+        <h3 class="mt-auto pt-16 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em]">Map</h3>
+        <p class="mt-3 max-w-[340px] text-[15px] leading-[1.6] text-muted">Braidline infers types and keys, then keeps them in step as the source changes.</p>
+        <p class="mono-label mt-6">≈ 1 min</p>
+      </div>
+      <div class="reveal-cell flex min-h-[260px] flex-col bg-background px-5 py-10 transition-colors duration-200 hover:bg-wash md:px-10" style="--d:.16s">
+        <p class="mono-label text-accent">03</p>
+        <h3 class="mt-auto pt-16 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em]">Stream</h3>
+        <p class="mt-3 max-w-[340px] text-[15px] leading-[1.6] text-muted">Changes flow continuously. Alerts fire only when a human is actually needed.</p>
+        <p class="mono-label mt-6">Always on</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-2 gap-px bg-line border-b border-line md:grid-cols-4">
+    <div class="reveal-cell bg-background px-5 py-12 md:px-10"><p class="text-[44px] font-semibold leading-none tracking-[-0.045em] md:text-[64px]">1.7B</p><p class="mt-4 text-[13.5px] text-muted">events moved per day</p></div>
+    <div class="reveal-cell bg-background px-5 py-12 md:px-10" style="--d:.08s"><p class="text-[44px] font-semibold leading-none tracking-[-0.045em] md:text-[64px]">99.99%</p><p class="mt-4 text-[13.5px] text-muted">pipeline uptime, last 12 months</p></div>
+    <div class="reveal-cell bg-background px-5 py-12 md:px-10" style="--d:.16s"><p class="text-[44px] font-semibold leading-none tracking-[-0.045em] md:text-[64px]">&lt;3s</p><p class="mt-4 text-[13.5px] text-muted">median change-to-warehouse lag</p></div>
+    <div class="reveal-cell bg-background px-5 py-12 md:px-10" style="--d:.24s"><p class="text-[44px] font-semibold leading-none tracking-[-0.045em] md:text-[64px]">280+</p><p class="mt-4 text-[13.5px] text-muted">prebuilt source connectors</p></div>
+  </section>
+
+  <div class="relative h-12 border-b border-line"><span class="absolute bottom-0 left-[51%] top-0 hidden w-px bg-line md:block"></span></div>
+
+  <section id="sources" class="grid gap-px bg-line border-b border-line md:grid-cols-[51%_1fr]">
+    <div class="reveal-cell flex flex-col gap-6 bg-background px-5 py-16 md:px-10">
+      <p class="mono-label text-muted">Sources</p>
+      <h2 class="max-w-[460px] text-[36px] font-semibold leading-[1.1] tracking-[-0.03em]">Plugs into the stack you already run.</h2>
+      <p class="max-w-[400px] text-[15px] leading-[1.6] text-muted">Every connector is maintained by us and versioned with your pipeline.</p>
+      <a href="#sources" class="inline-flex items-center gap-1.5 self-start text-[15px] font-medium underline underline-offset-4 transition-colors duration-200 hover:text-accent">Browse all sources<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-px bg-line sm:grid-cols-3">
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Relational DB</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Document store</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Event bus</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Object storage</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Billing API</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">CRM</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Ad platform</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Product analytics</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Warehouse</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Lakehouse</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Spreadsheet</span></div>
+      <div class="src-cell flex min-h-[88px] items-center gap-3 bg-background px-5 transition-colors duration-200 hover:bg-wash md:px-6"><span class="src-dot h-1.5 w-1.5 bg-foreground transition-colors duration-200"></span><span class="mono-label">Webhooks</span></div>
+    </div>
+  </section>
+
+  <div class="relative h-12 border-b border-line"><span class="absolute bottom-0 left-[51%] top-0 hidden w-px bg-line md:block"></span></div>
+
+  <section id="pricing">
+    <div class="reveal flex flex-col gap-4 border-b border-line px-5 pb-12 pt-20 md:px-10">
+      <p class="mono-label text-muted">Pricing</p>
+      <h2 class="text-[36px] font-semibold leading-[1.1] tracking-[-0.03em]">Pay for rows, not seats.</h2>
+    </div>
+    <div class="grid gap-px bg-line border-b border-line md:grid-cols-3">
+      <div class="reveal-cell relative flex flex-col bg-background px-5 py-10 md:px-10">
+        <p class="text-[17px] font-semibold">Starter</p>
+        <p class="mt-6"><span class="text-[48px] font-semibold leading-none tracking-[-0.04em]">$0</span><span class="ml-1 text-[15px] text-muted">/ month</span></p>
+        <p class="mt-3 text-[13.5px] text-muted">Up to 5M rows a month</p>
+        <ul class="mt-8 flex-1 space-y-3 text-[15px]">
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 sources</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hourly syncs</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Community support</li>
+        </ul>
+        <a href="#cta" class="mt-10 flex h-[50px] items-center justify-center border border-foreground text-[15px] font-medium transition-colors duration-200 hover:bg-foreground hover:text-white">Start free</a>
+      </div>
+      <div class="reveal-cell relative flex flex-col bg-background px-5 py-10 md:px-10" style="--d:.08s">
+        <span class="absolute inset-x-0 top-0 h-[3px] bg-accent"></span>
+        <p class="flex items-center gap-3 text-[17px] font-semibold">Growth<span class="mono-label text-accent">Most teams</span></p>
+        <p class="mt-6"><span class="text-[48px] font-semibold leading-none tracking-[-0.04em]">$480</span><span class="ml-1 text-[15px] text-muted">/ month</span></p>
+        <p class="mt-3 text-[13.5px] text-muted">Up to 200M rows a month</p>
+        <ul class="mt-8 flex-1 space-y-3 text-[15px]">
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited sources</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Streaming capture</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30-day replay</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Email + chat support</li>
+        </ul>
+        <a href="#cta" class="mt-10 flex h-[50px] items-center justify-center bg-foreground text-[15px] font-medium text-white transition-colors duration-200 hover:bg-accent">Start a trial</a>
+      </div>
+      <div class="reveal-cell relative flex flex-col bg-background px-5 py-10 md:px-10" style="--d:.16s">
+        <p class="text-[17px] font-semibold">Scale</p>
+        <p class="mt-6"><span class="text-[48px] font-semibold leading-none tracking-[-0.04em]">Custom</span></p>
+        <p class="mt-3 text-[13.5px] text-muted">Billions of rows, committed pricing</p>
+        <ul class="mt-8 flex-1 space-y-3 text-[15px]">
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Private networking</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Regional data pinning</li>
+          <li class="flex items-center gap-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Named engineer on call</li>
+        </ul>
+        <a href="#cta" class="mt-10 flex h-[50px] items-center justify-center border border-foreground text-[15px] font-medium transition-colors duration-200 hover:bg-foreground hover:text-white">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="grid items-end gap-10 bg-foreground px-5 py-16 text-white md:grid-cols-[51%_1fr] md:px-10 md:py-24">
+    <h2 class="display reveal">
+      <span class="block text-white/55">Stop babysitting</span>
+      <span class="block text-white">pipelines.</span>
+    </h2>
+    <div class="reveal" style="transition-delay:.08s">
+      <p class="text-[17px] text-white/70">Start syncing in under ten minutes.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#" class="inline-flex h-[50px] items-center bg-accent px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-accent-deep">Start syncing</a>
+        <a href="#" class="inline-flex h-[50px] items-center border border-white/40 px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-white hover:text-foreground">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="grid grid-cols-3 gap-px bg-line border-b border-line md:grid-cols-[51%_1fr_1fr_1fr]">
+    <div class="col-span-3 bg-background px-5 py-12 md:col-span-1 md:px-10">
+      <a href="#" class="flex items-center gap-2.5">
+        <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0b0b0b"/><path d="M5.5 8.5c2.2 0 3.3 5 5.5 5s3.3-5 5.5-5M5.5 13.5c2.2 0 3.3-5 5.5-5s3.3 5 5.5 5" fill="none" stroke="#fdfdfd" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="text-[17px] font-semibold tracking-[-0.02em]">Braidline</span>
+      </a>
+      <p class="mt-4 max-w-[300px] text-[13.5px] leading-[1.55] text-muted">Real-time data movement for teams that would rather ship.</p>
+    </div>
+    <div class="bg-background px-5 py-12 md:px-10">
+      <p class="mono-label text-muted">Product</p>
+      <ul class="mt-5 space-y-3 text-[15px]"><li><a href="#" class="transition-colors duration-200 hover:text-accent">Platform</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Sources</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Pricing</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Changelog</a></li></ul>
+    </div>
+    <div class="bg-background px-5 py-12 md:px-10">
+      <p class="mono-label text-muted">Company</p>
+      <ul class="mt-5 space-y-3 text-[15px]"><li><a href="#" class="transition-colors duration-200 hover:text-accent">About</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Careers</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Contact</a></li></ul>
+    </div>
+    <div class="bg-background px-5 py-12 md:px-10">
+      <p class="mono-label text-muted">Resources</p>
+      <ul class="mt-5 space-y-3 text-[15px]"><li><a href="#" class="transition-colors duration-200 hover:text-accent">Docs</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Status</a></li><li><a href="#" class="transition-colors duration-200 hover:text-accent">Security</a></li></ul>
+    </div>
+  </div>
+  <div class="flex flex-col gap-2 px-5 py-5 md:flex-row md:justify-between md:px-10">
+    <p class="mono-label text-muted">© 2026 Braidline Inc. All rights reserved.</p>
+    <p class="mono-label flex items-center gap-2 text-muted"><span class="live-dot h-1.5 w-1.5 bg-accent"></span>All systems streaming</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -80px 0px" });
+  document.querySelectorAll(".reveal, .reveal-cell").forEach((el) => io.observe(el));
+  const btn = document.getElementById("menu-btn"), panel = document.getElementById("menu-panel");
+  btn.addEventListener("click", () => {
+    const open = panel.classList.toggle("hidden") === false;
+    btn.setAttribute("aria-expanded", String(open));
+    document.getElementById("menu-open").classList.toggle("hidden", open);
+    document.getElementById("menu-close").classList.toggle("hidden", !open);
+  });
+  panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => btn.click()));
+</script>
+<script type="module">
+  import * as THREE from "three";
+  import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+  const host = document.getElementById("helix-panel");
+  const canvas = document.getElementById("helix");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { renderer = null; }
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0, 22);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(-6, 8, 10);
+    scene.add(sun);
+
+    const STRANDS = 20, BEADS = 76, SPACING = 0.4, RADIUS = 1.5, TWIST = 0.4, SPEED = 0.9;
+    const LENGTH = BEADS * SPACING;
+    const ropes = [
+      { dir: new THREE.Vector3(0.8, 1, 0).normalize(), origin: new THREE.Vector3(0, 0, 0.9), phase: 0 },
+      { dir: new THREE.Vector3(-0.8, 1, 0).normalize(), origin: new THREE.Vector3(0, 0, -0.9), phase: 1.1 },
+    ].map((r) => {
+      const u = new THREE.Vector3().crossVectors(r.dir, new THREE.Vector3(0, 0, 1)).normalize();
+      const v = new THREE.Vector3().crossVectors(r.dir, u).normalize();
+      return { ...r, u, v };
+    });
+
+    const geometry = new THREE.SphereGeometry(0.22, 12, 8);
+    const material = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.32, metalness: 0.05 });
+    const mesh = new THREE.InstancedMesh(geometry, material, ropes.length * STRANDS * BEADS);
+    const group = new THREE.Group();
+    group.add(mesh);
+    scene.add(group);
+
+    const m4 = new THREE.Matrix4(), p = new THREE.Vector3();
+    function layout(t) {
+      let i = 0;
+      for (const r of ropes) for (let j = 0; j < STRANDS; j++) for (let k = 0; k < BEADS; k++) {
+        const s = ((k * SPACING + t * SPEED) % LENGTH) - LENGTH / 2;
+        const th = (j * Math.PI * 2) / STRANDS + s * TWIST + r.phase;
+        p.copy(r.origin).addScaledVector(r.dir, s).addScaledVector(r.u, RADIUS * Math.cos(th)).addScaledVector(r.v, RADIUS * Math.sin(th));
+        m4.makeTranslation(p.x, p.y, p.z);
+        mesh.setMatrixAt(i++, m4);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+
+    const panelA = new THREE.Color("#c6c6c6"), panelB = new THREE.Color("#232323");
+    const beadA = new THREE.Color("#2a2a2a"), beadB = new THREE.Color("#dcdcdc");
+    const clear = new THREE.Color();
+    let m = 0, mTarget = 0, px = 0, py = 0, tx = 0, ty = 0, visible = true, dirty = true, t = 0, last = performance.now();
+
+    host.addEventListener("pointerenter", () => (mTarget = 1));
+    host.addEventListener("pointerleave", () => { mTarget = 0; tx = 0; ty = 0; });
+    host.addEventListener("pointermove", (e) => {
+      const b = host.getBoundingClientRect();
+      tx = ((e.clientX - b.left) / b.width) * 2 - 1;
+      ty = ((e.clientY - b.top) / b.height) * 2 - 1;
+    });
+
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      dirty = true;
+    }
+    new ResizeObserver(resize).observe(host);
+    resize();
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(host);
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!visible) return;
+      if (still) { if (!dirty && m === mTarget) return; m = mTarget; dirty = false; }
+      else { t += dt; m += (mTarget - m) * (1 - Math.exp(-dt * 6)); }
+      if (!still) { const k = 1 - Math.exp(-dt * 4); px += (tx - px) * k; py += (ty - py) * k; }
+      layout(t);
+      group.rotation.y = still ? 0 : Math.sin(t * 0.25) * 0.22 + px * 0.12;
+      group.rotation.x = still ? 0 : -py * 0.12;
+      clear.copy(panelA).lerp(panelB, m);
+      renderer.setClearColor(clear, 1);
+      material.color.copy(beadA).lerp(beadB, m);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(frame);
+  }
+</script>
+<script>const I18N = { zh: {"Product":"产品","Sources":"数据源","Pricing":"价格","Talk to sales":"联系销售","Open menu":"打开菜单","Live · 1.7B events synced today":"实时 · 今日已同步 17 亿条事件","Data, braided":"每一份数据，","into one stream":"拧成一股流","Braidline streams every table, event and file into the warehouse you already use. Change capture in seconds, no scripts to babysit.":"Braidline 把每张表、每个事件、每个文件实时送进你现有的数仓。变更秒级捕获，不用再守着脚本。","Start syncing":"开始同步","Watch a demo":"观看演示","Twisted strands of beads flowing like data":"像数据一样流动的串珠绞绳","Plumbing you never have to think about.":"从此不用再操心的数据管道。","Connect a source once. Braidline handles schema changes, retries and replays by itself.":"数据源只需连接一次。表结构变化、失败重试和数据回放，Braidline 全部自动处理。","Streaming capture":"流式捕获","Row-level changes land in seconds from relational and document databases.":"关系型和文档型数据库的行级变更，几秒内送达。","280+ sources":"280+ 数据源","Databases, SaaS apps, event buses and files, all prebuilt.":"数据库、SaaS 应用、事件总线和文件，全部开箱即用。","Replay any hour":"任意时刻回放","Rewind a destination to any point in the last 30 days.":"把目标库回退到过去 30 天里的任意时间点。","Audited security":"通过审计的安全","Encrypted in transit and at rest, with regional data pinning.":"传输和存储全程加密，数据可固定在指定地区。","How it works":"工作方式","From source to sheet in three moves.":"三步，从数据源到报表。","Connect":"连接","Pick a source, paste credentials, choose tables. No agents to install.":"选一个数据源，填入凭据，勾选要同步的表。无需安装任何代理。","≈ 2 min":"约 2 分钟","Map":"映射","Braidline infers types and keys, then keeps them in step as the source changes.":"Braidline 自动推断字段类型和主键，源表变化时同步跟上。","≈ 1 min":"约 1 分钟","Stream":"同步","Changes flow continuously. Alerts fire only when a human is actually needed.":"变更持续流入。只有真正需要人处理时才会发出告警。","Always on":"全天候运行","events moved per day":"每天搬运的事件数","pipeline uptime, last 12 months":"过去 12 个月的管道可用率","median change-to-warehouse lag":"变更到数仓的中位延迟","prebuilt source connectors":"预置数据源连接器","Plugs into the stack you already run.":"直接接入你现有的技术栈。","Every connector is maintained by us and versioned with your pipeline.":"每个连接器都由我们维护，并随你的管道一起做版本管理。","Browse all sources":"查看全部数据源","Relational DB":"关系型数据库","Document store":"文档数据库","Event bus":"事件总线","Object storage":"对象存储","Billing API":"计费接口","Ad platform":"广告平台","Product analytics":"产品分析","Warehouse":"数据仓库","Lakehouse":"湖仓","Spreadsheet":"电子表格","Webhooks":"Webhook 回调","Pay for rows, not seats.":"按数据行计费，不按席位。","Starter":"入门版","/ month":"/ 月","Up to 5M rows a month":"每月最多 500 万行","10 sources":"10 个数据源","Hourly syncs":"每小时同步","Community support":"社区支持","Start free":"免费开始","Growth":"成长版","Most teams":"多数团队之选","Up to 200M rows a month":"每月最多 2 亿行","Unlimited sources":"不限数据源","30-day replay":"30 天回放","Email + chat support":"邮件和在线客服","Start a trial":"开始试用","Scale":"企业版","Custom":"定制","Billions of rows, committed pricing":"数十亿行，承诺用量价格","Private networking":"私有网络","Regional data pinning":"数据驻留指定地区","Named engineer on call":"专属值班工程师","Stop babysitting":"别再守着","pipelines.":"数据管道了。","Start syncing in under ten minutes.":"十分钟内开始同步。","Real-time data movement for teams that would rather ship.":"给更想专注交付的团队的实时数据搬运。","Company":"公司","Resources":"资源","Platform":"平台","Changelog":"更新日志","About":"关于我们","Careers":"招聘","Contact":"联系我们","Docs":"文档","Status":"运行状态","Security":"安全","© 2026 Braidline Inc. All rights reserved.":"© 2026 Braidline Inc. 保留所有权利。","All systems streaming":"所有系统运行正常","Language":"语言"} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
