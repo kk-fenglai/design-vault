@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Tea House</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { overflow-x: clip; }
+  body { font-family: Georgia, "Noto Serif SC", serif; background: #f6f1e7; color: #1f1a14; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; }
+  .lang { display: flex; gap: 4px; }
+  .lang button { font: inherit; padding: 6px 12px; border: 1px solid #1f1a14; background: transparent; color: #1f1a14; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #1f1a14; color: #f6f1e7; }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 32px; }
+  h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+  html[lang="zh-CN"] h1 { line-height: 1.3; }
+  p { font-size: 18px; line-height: 1.6; max-width: 560px; margin-top: 24px; color: #4a4036; }
+  .hero-img { display: block; width: 100%; height: auto; margin-top: 40px; border-radius: 16px; }
+  .reveal { animation: rise 600ms ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+  footer { padding: 32px; text-align: center; font-size: 14px; color: #4a4036; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Larkspur</strong>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="zh">中文</button>
+  </div>
+</header>
+<main>
+  <h1 class="reveal">Slow tea for quick mornings</h1>
+  <p class="reveal">Small-batch leaves, brewed to order and served by the window.</p>
+  <img class="hero-img" width="1600" height="900" alt="A cup of tea on a wooden table" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%23c9b38f'/%3E%3C/svg%3E">
+</main>
+<footer>© 2026 Larkspur Tea House</footer>
+<script>const I18N = { zh: {
+  "Larkspur Tea House": "Larkspur 茶室",
+  "Language": "语言",
+  "Slow tea for quick mornings": "给匆忙早晨的一杯慢茶",
+  "Small-batch leaves, brewed to order and served by the window.": "小批量茶叶，现点现泡，靠窗慢慢喝。",
+  "A cup of tea on a wooden table": "木桌上的一杯茶",
+  "© 2026 Larkspur Tea House": "© 2026 Larkspur 茶室"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
