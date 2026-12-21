@@ -109,7 +109,7 @@ export function Gallery({
               type="button"
               aria-label={t.gallery.scrollRight}
               onClick={() => scroller.current?.scrollBy({ left: 240 })}
-              className="absolute right-1 flex size-8 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
             >
               <ChevronRight className="size-4" />
             </button>
