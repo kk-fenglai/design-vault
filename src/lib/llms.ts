@@ -34,7 +34,7 @@ const SCOPE_SUMMARY: Record<Scope, string> = {
 function intro(items: ItemSummary[]) {
   const free = items.filter((item) => isFreeItem(item.id));
   const freeLine = free.length
-    ? `Free sample, no sign-up required: ${free.map((item) => `[${itemText(item, "en").title}](${absoluteUrl(`/t/${item.id}`)})`).join(", ")}. Its design prompt, reference source, full-site download and 3D model are on that page. Opening it does not use a free unlock.`
+    ? `Free sample, no sign-up required: ${free.map((item) => `[${itemText(item, "en").title}](${absoluteUrl(`/t/${item.id}`)})`).join(", ")}. Its design prompt, reference source and single-page HTML file are on that page. Opening it does not use a free unlock.`
     : "";
   const exceptions = items.map((item) => {
     const note = licenseLine(item.id);
@@ -108,7 +108,7 @@ export async function llmsFullTxt() {
           : `Reference source: ${langName(item.source.lang)}, available on the template page after a free sign-up`,
       );
     }
-    if (free && item?.file) out.push("Full-site download: on the template page, no sign-up required");
+    if (free && item?.file) out.push(`${item.kind === "site" ? "Full-site zip" : "File"} download: on the template page, no sign-up required`);
     if (free && item?.model) out.push("3D model: on the template page, no sign-up required");
     const license = licenseLine(s.id);
     if (license) out.push(license);

@@ -99,7 +99,7 @@ const zh = {
     ],
     howFree: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      "这个样板无需注册:直接复制「设计提示词」和源码,或点「交给 AI 构建」发送到 Claude、Cursor、ChatGPT、DeepSeek。下载整站 zip 和 3D 模型也不用登录,而且不消耗免费解锁次数。",
+      "这个样板无需注册:直接复制「设计提示词」和源码,或点「交给 AI 构建」发送到 Claude、Cursor、ChatGPT、DeepSeek。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。",
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
   },
@@ -124,7 +124,7 @@ const zh = {
       },
       {
         q: "需要付费或注册吗?",
-        a: "不用付费。浏览和预览不用注册。其中一个样板的提示词、源码、整站 zip 和 3D 模型无需注册即可使用,打开它也不会消耗免费解锁次数。用邮箱免费注册还能再解锁 1 个其他模板,邀请 1 位朋友注册后永久解锁全部模板。",
+        a: "不用付费。浏览和预览不用注册。其中一个样板的提示词、源码和单页 HTML 文件无需注册即可使用,打开它也不会消耗免费解锁次数。用邮箱免费注册还能再解锁 1 个其他模板,邀请 1 位朋友注册后永久解锁全部模板。",
       },
     ],
   },
@@ -665,7 +665,7 @@ const en: Messages = {
     ],
     howFree: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      "This sample needs no sign-up: copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek. The full-site zip and 3D model download without an account, and opening this page does not use a free unlock.",
+      "This sample needs no sign-up: copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.",
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
   },
@@ -690,7 +690,7 @@ const en: Messages = {
       },
       {
         q: "Is it free? Do I need an account?",
-        a: "It is free. Browsing and previews need no account. One sample template's prompt, source, full-site zip and 3D model are available with no sign-up, and opening it does not use a free unlock. Sign up free with your email to unlock 1 other template, and invite 1 friend to sign up to unlock every template for good.",
+        a: "It is free. Browsing and previews need no account. One sample template's prompt, source and single-page HTML file are available with no sign-up, and opening it does not use a free unlock. Sign up free with your email to unlock 1 other template, and invite 1 friend to sign up to unlock every template for good.",
       },
     ],
   },

@@ -1,7 +1,7 @@
 import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
-import { isFreeItem, licenseException } from "@/lib/site-config";
+import { licenseException } from "@/lib/site-config";
 import { getItem, isOwnCover } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
 import { withLicenseFiles } from "@/lib/zip-license";
@@ -50,8 +50,8 @@ export async function GET(req: Request, { params }: Ctx) {
     const user = await currentUser();
     const privateNoStore = { "cache-control": "private, no-store", vary: "cookie" };
     if (!canAccess(user, id)) return new Response("Forbidden", { status: 403, headers: privateNoStore });
-    // 样板 id 写在配置里就会放行。下架成草稿后,除站长外不再提供 zip / 模型(和详情页一样)
-    if (isFreeItem(id) && !user?.isAdmin) {
+    // canAccess 只看解锁状态,不看是否发布。草稿除站长外不提供 zip / 模型(和详情页一样)
+    if (!user?.isAdmin) {
       const item = await getItem(id);
       if (!item || item.status !== "published") return new Response("Not found", { status: 404, headers: privateNoStore });
     }
