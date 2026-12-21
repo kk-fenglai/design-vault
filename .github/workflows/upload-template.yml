@@ -7,6 +7,18 @@ on:
         description: "template-inbox 下的目录名,例如 machi-coffee.framer.website-20261121"
         required: true
         type: string
+      track:
+        description: "来源线:live = 有可打开的真实页面(要有 compare.js 分数);prompt = 只有提示词、视频或截图。必须和 verdict.json 一致"
+        required: true
+        type: choice
+        options:
+          - live
+          - prompt
+      exception:
+        description: "破例原因。只有用户明确同意破例时才填,原样写进模板 README;填了才允许 verdict.json 结论不是 pass"
+        required: false
+        type: string
+        default: ""
       publish:
         description: "直接建成已发布(绕过后台,不发 Discord 通知,iOS App 推送照发)"
         required: false
@@ -24,7 +36,7 @@ jobs:
   upload:
     runs-on: ubuntu-latest
     environment: Vercel Production
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,6 +47,17 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: npm ci
+        working-directory: .claude/skills/site-to-template/scripts
+      # 不带任何 secrets:这一步在浏览器里跑模板,和写库分开
+      - name: Quality gate
+        env:
+          DIR: ${{ inputs.dir }}
+          TRACK: ${{ inputs.track }}
+          EXCEPTION: ${{ inputs.exception }}
+          NODE_NO_WARNINGS: "1"
+        run: |
+          node .claude/skills/site-to-template/scripts/gate.mjs verify "template-inbox/$DIR" --track "$TRACK" --exception "$EXCEPTION" --report "$RUNNER_TEMP/gate-report.json"
       - name: Upload
         env:
           DIR: ${{ inputs.dir }}
@@ -46,4 +69,4 @@ jobs:
           S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
           S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
           NODE_NO_WARNINGS: "1"
-        run: node scripts/upload-template.mjs "template-inbox/$DIR" $PUBLISH
+        run: node scripts/upload-template.mjs "template-inbox/$DIR" --gate-report "$RUNNER_TEMP/gate-report.json" $PUBLISH

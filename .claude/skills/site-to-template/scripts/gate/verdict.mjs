@@ -1,0 +1,104 @@
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { diffFiles } from "./fingerprint.mjs";
+
+export const MAX_ROUNDS = 3;
+export const MIN_COMPARE = 98;
+export const REVIEW_ITEMS = ["typography", "rhythm", "imagery", "consistency", "finish"];
+export const REVIEW_MIN_TOTAL = 20;
+export const REVIEW_MIN_ITEM = 3;
+export const TRACKS = ["live", "prompt"];
+
+export class GateError extends Error {}
+
+export const emptyVerdict = (track) => {
+  if (!TRACKS.includes(track)) throw new GateError(`track 只能是 live 或 prompt,收到 ${track}`);
+  return { version: 1, track, result: "pending", rounds: [] };
+};
+
+export async function readVerdict(dir) {
+  try {
+    return JSON.parse(await readFile(path.join(dir, "verdict.json"), "utf8"));
+  } catch (err) {
+    if (err.code === "ENOENT") return null;
+    throw err;
+  }
+}
+
+export const writeVerdict = (dir, v) => writeFile(path.join(dir, "verdict.json"), `${JSON.stringify(v, null, 2)}\n`);
+
+const steps = (track) => (track === "live" ? ["selfTest", "compare", "review"] : ["selfTest", "review"]);
+
+export function roundStatus(round, track) {
+  const required = steps(track);
+  const failed = required.some((s) => round[s] && !round[s].pass);
+  const missing = required.filter((s) => !round[s]);
+  return { complete: failed || missing.length === 0, pass: !failed && missing.length === 0, missing };
+}
+
+// Each call with the files' current fingerprint returns the round results should be recorded on.
+// A round that has not failed yet is restarted in place when files change; a failed round is closed
+// and the next edit opens a new one, up to MAX_ROUNDS.
+export function currentRound(v, fp) {
+  const last = v.rounds.at(-1);
+  if (last?.digest === fp.digest) return last;
+  if (v.result === "paused") throw new GateError(`已暂停:${MAX_ROUNDS} 轮都没通过,不能再开新一轮,报告给用户`);
+  if (v.result === "pass") v.result = "pending";
+  const fresh = { digest: fp.digest, files: fp.files, startedAt: new Date().toISOString() };
+  if (last && !roundStatus(last, v.track).complete) {
+    const restarted = { round: last.round, ...fresh };
+    v.rounds[v.rounds.length - 1] = restarted;
+    return restarted;
+  }
+  if (v.rounds.length >= MAX_ROUNDS) throw new GateError(`已经用完 ${MAX_ROUNDS} 轮,不能再开新一轮,报告给用户`);
+  const round = { round: v.rounds.length + 1, ...fresh };
+  v.rounds.push(round);
+  return round;
+}
+
+export function finalize(v) {
+  if (v.result === "paused") return v;
+  const last = v.rounds.at(-1);
+  const status = last ? roundStatus(last, v.track) : { complete: false, pass: false };
+  if (status.pass) v.result = "pass";
+  else if (status.complete && v.rounds.length >= MAX_ROUNDS) v.result = "paused";
+  else v.result = "pending";
+  return v;
+}
+
+export function reviewErrors(review) {
+  const errors = [];
+  let total = 0;
+  for (const item of REVIEW_ITEMS) {
+    const s = review?.scores?.[item];
+    if (!s || !Number.isInteger(s.score) || s.score < 1 || s.score > 5) {
+      errors.push(`评审缺少 ${item} 的 1–5 分`);
+      continue;
+    }
+    total += s.score;
+    const deductions = s.deductions ?? [];
+    if (deductions.length < 5 - s.score) errors.push(`${item} 扣了 ${5 - s.score} 分,只写了 ${deductions.length} 条依据`);
+    for (const d of deductions) if (!d.shot || !d.where || !d.why) errors.push(`${item} 的扣分依据要写 shot、where、why`);
+  }
+  return { errors, total };
+}
+
+// Errors that stop an upload. `fp` is the fingerprint of the files about to be uploaded.
+export function verifyVerdict({ v, fp, track, exception }) {
+  if (!TRACKS.includes(track)) return [`track 只能是 live 或 prompt,收到 ${track}`];
+  if (!v) return exception ? [] : ["没有 verdict.json:没跑过质量检查。用户同意破例时才可以填 exception"];
+  if (v.track !== track) return [`track 不一致:上传填的是 ${track},verdict.json 里是 ${v.track}`];
+  if (exception) return [];
+  const errors = [];
+  if (v.result !== "pass") errors.push(`verdict.json 的结论是 ${v.result},不是 pass`);
+  const last = v.rounds?.at(-1);
+  if (!last) return [...errors, "verdict.json 里没有任何一轮记录"];
+  if (last.digest !== fp.digest) errors.push(`文件在最后一次检查后改过,要重新检查和评审:${diffFiles(last.files, fp.files).join("、")}`);
+  if (!last.selfTest?.pass) errors.push("最后一轮没有通过的自动测试(selfTest)");
+  if (!last.review?.pass) errors.push("最后一轮没有通过的独立评审(review)");
+  else if (last.review.total < REVIEW_MIN_TOTAL) errors.push(`独立评审总分 ${last.review.total} < ${REVIEW_MIN_TOTAL}`);
+  if (track === "live" && !(last.compare?.pass && last.compare.score >= MIN_COMPARE)) {
+    errors.push(`live 线最后一轮要有 compare.js 分数且 ≥ ${MIN_COMPARE},现在是 ${last.compare?.score ?? "没有"}`);
+  }
+  return errors;
+}

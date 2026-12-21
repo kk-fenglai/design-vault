@@ -90,6 +90,8 @@ preview.html 只允许请求 `cdn.tailwindcss.com`、`fonts.googleapis.com`、`f
 
 ## 7. 上传前的硬规则(用户 2026-10-30 定)
 
+> 2026-12-20 起上传还要过质量关卡(`references/gate.md`):最终打分用 `gate.mjs compare` 记录,放行以 `verdict.json` 的结论为准。下面的人工检查照做,不能代替关卡。
+
 compare.js 的分数只说明量到的数值接近原站。这些数值本来就是从原站量来的,高分不代表好看,也不代表没有问题。量化达标之后,下面每一条都做完才算可以上传。
 
 **人工检查,每条都要实际做:**

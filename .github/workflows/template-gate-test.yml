@@ -1,0 +1,35 @@
+name: Template gate tests
+
+on:
+  pull_request:
+    paths:
+      - ".claude/skills/site-to-template/scripts/**"
+      - "scripts/upload-template.mjs"
+      - "src/lib/types.ts"
+      - "src/lib/mime.ts"
+      - "src/lib/zip-entry.ts"
+      - ".github/workflows/upload-template.yml"
+      - ".github/workflows/template-gate-test.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/skills/site-to-template/scripts/**"
+      - "scripts/upload-template.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .claude/skills/site-to-template/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node --test --test-concurrency=1 "test/*.test.mjs"

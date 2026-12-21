@@ -9,7 +9,9 @@
 // --map:两边区块切分不一样时(原站把导航算一块、把 Hero 和下一屏合成一块……),按序号比较会整体错位。
 //        看着两边的 section-<i>.jpeg 写「原站序号:预览序号」对照表,只比较对上的区块;原站没对上的区块记一条 WARN。
 //        给了 --map 时不再比 roleGuess(角色已经由人看图对齐)。
-// 退出码始终为 0;看打印出来的表,WARN 的项逐个回头改提示词 / 预览。
+// --contrast <adjustments.json>:[{ from, to, where }],为了对比度达标改过的颜色;原站色板里 from 那一项的 WARN 不扣分。
+// --json <out.json>:把得分、结论、WARN 项写成 JSON,给 gate.mjs compare 记进 verdict.json。
+// 退出码:量化达标 0,未达标 2;看打印出来的表,WARN 的项逐个回头改提示词 / 预览。
 //
 // 对比的不是像素,而是视觉语言:色板、字号阶梯、容器宽度、导航、区块数量与列数、按钮形态、圆角、动效有无。
 // 文案和图片本来就不同,不在对比范围内。
@@ -212,6 +214,21 @@ if (AM && BM) {
   if (h1a) add("手机", "h1 字号", AM.tokens.type.h1.size, BM.tokens.type?.h1?.size, within(h1a, h1b, 0.15));
 }
 
+// ---------- 对比度调整 ----------
+// 为了对比度达标改过的颜色(gate.mjs compare --contrast 传进来):原站这个颜色对应的色板 WARN 不扣分,逐条打印
+const ci = args.indexOf("--contrast");
+const contrast = ci > -1 && args[ci + 1] ? load(args[ci + 1]) : [];
+const hex6 = (s) => /#[0-9a-f]{6}/i.exec(String(s || ""))?.[0].toLowerCase();
+const excused = [];
+for (const r of rows) {
+  if (r.ok || r.group !== "色板") continue;
+  const adj = contrast.find((a) => hex6(a.from) && hex6(a.from) === hex6(r.original));
+  if (!adj) continue;
+  r.ok = true;
+  r.note = `对比度调整 ${adj.from} → ${adj.to}(${adj.where})`;
+  excused.push({ item: r.item, ...adj });
+}
+
 // ---------- 输出 ----------
 const pad = (s, w) => String(s).padEnd(w).slice(0, w);
 let passed = 0;
@@ -248,3 +265,10 @@ console.log(
     : `结论   量化达标(${score} ≥ ${MIN_SCORE},色板 / 字号 / 区块数量无 WARN);还要过 verify.md 第 7 节的人工检查才能上传`,
 );
 process.exitCode = reasons.length ? 2 : 0;
+const ji = args.indexOf("--json");
+if (ji > -1 && args[ji + 1]) {
+  fs.writeFileSync(args[ji + 1], JSON.stringify({
+    score: exact, rounded: score, pass: !reasons.length, reasons, mode: PINNED ? "pinned" : MAP ? "map" : "index",
+    warns: rows.filter((r) => !r.ok).map((r) => `${r.group}/${r.item}`), excused, notCompared,
+  }, null, 2));
+}

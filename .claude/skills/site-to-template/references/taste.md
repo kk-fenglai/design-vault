@@ -66,3 +66,5 @@ Work Sans、Open Sans、Roboto、Lato、Montserrat、Poppins、Raleway、Nunito�
 5. **一句话结论写进 README 验收记录**:「品味检查:字体 Geist / Instrument Serif,照片 7 张 Unsplash,无占位」
 
 有一条没过就不算「达标」,先改再报分。
+
+这是做模板的 agent 的自评,照做;但能不能放行以独立评审为准(`references/review-rubric.md`,2026-12-20 起),自评通过不等于可以上传。

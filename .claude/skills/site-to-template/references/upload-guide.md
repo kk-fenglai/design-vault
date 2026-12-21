@@ -10,6 +10,7 @@
 ├── cover.webp         列表卡片封面,16:10(make-cover.mjs 生成)
 ├── design-map.json    第 2 步的中间产物,以后微调用
 ├── meta.json          上传向导第 2 步要填的字段
+├── verdict.json       质量关卡的结果,只由 scripts/gate.mjs 写(references/gate.md)
 ├── assets/          (只在用了用户自己的素材时有)<slot>.webp
 ├── preview.zip      (同上)index.html + assets/,上传时用它
 └── README.md          上传步骤、检查清单、替代说明、素材来源、来源
@@ -30,7 +31,8 @@
   "description": "SaaS landing page with glass cards on a dark background: two-column hero, three-column features, three-tier pricing, FAQ and footer.",
   "descriptionZh": "暗色背景 + 玻璃卡片的 SaaS 落地页：两栏 Hero、三列功能、三档价格表、FAQ、页脚。",
   "sourceLang": "tsx",
-  "status": "draft"
+  "status": "draft",
+  "i18nAllow": ["Nebula"]
 }
 ```
 
@@ -41,6 +43,7 @@
 - `titleZh` / `descriptionZh` / `tagsZh`:同样内容的**中文版**,每次上传都要有(design-vault/CLAUDE.md「上传规则」),中文按中文习惯写、全角标点
 - `category` 例外:照抄 `INDUSTRIES` / `SECTION_TYPES` 的原值(中文存储,网站显示时自动翻译)
 - `status` 固定 `draft`:让用户在后台看过预览再发布
+- `i18nAllow`:中英文检查(`i18n-check.mjs --allow`)放行的词,**只放品牌名和人名**;质量关卡和上传流程都用这份名单重跑,每天的报告会列出它
 
 ## README.md 模板
 
@@ -94,4 +97,4 @@
 3. 文件 ↔ 向导步骤的对应(三行)
 4. 替代了什么(字体、视频、logo 墙……)
 
-最后问:「要我在 Chrome 里打开 http://localhost:3000/admin/upload 吗?」不要自己打开,也不要自动上传。
+上传走「Upload template」工作流(`dir`、`track` 两项必填),关卡结论不是 `pass` 时它会拒绝。用户没说上传就不要自己触发。

@@ -1,0 +1,13 @@
+{
+  "title": "Larkspur · Warm Serif Tea House Hero",
+  "titleZh": "Larkspur · 暖色衬线茶室首屏",
+  "scope": "section",
+  "category": "Hero 首屏",
+  "tags": ["Serif headings", "Warm beige", "Bilingual EN/ZH"],
+  "tagsZh": ["衬线标题", "暖米色", "中英双语"],
+  "description": "Test fixture for the template quality gate.",
+  "descriptionZh": "模板质量关卡的测试样例。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Larkspur"]
+}

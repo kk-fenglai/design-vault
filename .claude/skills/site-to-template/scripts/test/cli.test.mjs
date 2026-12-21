@@ -1,0 +1,115 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { copyFixture, edit } from "./helpers.mjs";
+
+const GATE = fileURLToPath(new URL("../gate.mjs", import.meta.url));
+const exec = promisify(execFile);
+const gate = (...args) => exec(process.execPath, [GATE, ...args], { maxBuffer: 1 << 24 }).then(
+  (r) => ({ code: 0, out: r.stdout }),
+  (e) => ({ code: e.code, out: `${e.stdout}${e.stderr}` }),
+);
+const tmp = () => mkdtemp(path.join(os.tmpdir(), "gate-cli-"));
+
+const review = (overrides = {}) => ({
+  reviewer: "fresh subagent",
+  scores: {
+    typography: { score: 5, deductions: [] },
+    rhythm: { score: 4, deductions: [{ shot: "full-1440.png", where: "footer", why: "footer padding is tighter than the hero" }] },
+    imagery: { score: 5, deductions: [] },
+    consistency: { score: 5, deductions: [] },
+    finish: { score: 5, deductions: [] },
+    ...overrides,
+  },
+});
+
+async function passedPackage() {
+  const dir = await copyFixture();
+  const shotsDir = await tmp();
+  assert.equal((await gate("selftest", dir, "--record", "--track", "prompt")).code, 0);
+  assert.equal((await gate("shots", dir, "--out", shotsDir)).code, 0);
+  const file = path.join(await tmp(), "review.json");
+  await writeFile(file, JSON.stringify(review()));
+  assert.equal((await gate("review", dir, file)).code, 0);
+  return { dir, shotsDir };
+}
+
+test("full prompt-track run passes and verify accepts it", async () => {
+  const { dir } = await passedPackage();
+  const v = JSON.parse(await readFile(path.join(dir, "verdict.json"), "utf8"));
+  assert.equal(v.result, "pass");
+  assert.equal(v.rounds.length, 1);
+  assert.equal(v.rounds[0].review.total, 24);
+  const report = path.join(await tmp(), "report.json");
+  const r = await gate("verify", dir, "--track", "prompt", "--report", report);
+  assert.equal(r.code, 0, r.out);
+  assert.equal(JSON.parse(await readFile(report, "utf8")).pass, true);
+});
+
+test("blocked at upload: file changed after review", async () => {
+  const { dir } = await passedPackage();
+  await edit(dir, "prompt.md", (s) => s.replace("No shadows.", "No drop shadows."));
+  const r = await gate("verify", dir, "--track", "prompt");
+  assert.equal(r.code, 1);
+  assert.match(r.out, /prompt\.md 改过/);
+});
+
+test("blocked at upload: review missing", async () => {
+  const dir = await copyFixture();
+  assert.equal((await gate("selftest", dir, "--record", "--track", "prompt")).code, 0);
+  const r = await gate("verify", dir, "--track", "prompt");
+  assert.equal(r.code, 1);
+  assert.match(r.out, /独立评审/);
+});
+
+test("blocked at upload: console error, overflow, broken image even with a passed verdict", async () => {
+  for (const html of ["<script>console.error('boom')</script>", '<p style="width:3000px" data-zh="很宽的一行">Wide line</p>', '<img alt="x" src="/missing.jpg" width="9" height="9">']) {
+    const { dir } = await passedPackage();
+    await edit(dir, "preview.html", (s) => s.replace("</main>", `${html}</main>`));
+    const r = await gate("verify", dir, "--track", "prompt", "--retries", "0");
+    assert.equal(r.code, 1, html);
+    assert.match(r.out, /自动测试没通过/);
+  }
+});
+
+test("blocked at upload: wrong track and no verdict", async () => {
+  const { dir } = await passedPackage();
+  assert.match((await gate("verify", dir, "--track", "live")).out, /track 不一致/);
+  const fresh = await copyFixture();
+  assert.match((await gate("verify", fresh, "--track", "prompt")).out, /没有 verdict\.json/);
+});
+
+test("exception needs the reason in README and then lets a package without verdict through", async () => {
+  const dir = await copyFixture();
+  const reason = "严格分 95,用户同意例外(2026-12-20)";
+  assert.match((await gate("verify", dir, "--track", "prompt", "--exception", reason)).out, /README/);
+  await edit(dir, "README.md", (s) => `${s}\n${reason}\n`);
+  assert.equal((await gate("verify", dir, "--track", "prompt", "--exception", reason)).code, 0);
+});
+
+test("review below the bar fails the round; malformed review is refused", async () => {
+  const dir = await copyFixture();
+  const shotsDir = await tmp();
+  await gate("selftest", dir, "--record", "--track", "prompt");
+  await gate("shots", dir, "--out", shotsDir);
+  const file = path.join(shotsDir, "..", "low.json");
+  await writeFile(file, JSON.stringify(review({ imagery: { score: 2, deductions: [1, 2, 3].map(() => ({ shot: "first-390.png", where: "hero photo", why: "blurry" })) } })));
+  const low = await gate("review", dir, file);
+  assert.equal(low.code, 1);
+  assert.match(low.out, /不通过/);
+  await writeFile(file, JSON.stringify(review({ finish: { score: 3, deductions: [] } })));
+  const bad = await gate("review", dir, file);
+  assert.equal(bad.code, 2);
+  assert.match(bad.out, /只写了 0 条依据/);
+});
+
+test("shots refuse to write inside the package", async () => {
+  const dir = await copyFixture();
+  await gate("selftest", dir, "--record", "--track", "prompt");
+  assert.equal((await gate("shots", dir, "--out", path.join(dir, "shots"))).code, 2);
+});

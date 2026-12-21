@@ -1,11 +1,11 @@
 ---
 name: site-to-template
-description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vault 模板:用 Playwright 打开真实页面,提取视觉语言(色板、字体、间距、区块骨架、动效、按钮),按 docs/design-prompt-spec.md 写出设计提示词,再据提示词重建原创的 React/Tailwind 源码和可独立打开的 preview.html,打包到一个文件夹供用户手动到 /admin/upload 上传。只借视觉语言,不复制对方的 HTML、CSS、文案、图片、截图。用户说"把这个网站做成模板""照这个站抽一个模板""这个网站的页脚/Hero 做成功能区模板""把这个网站拆成几个功能区模板""导航、Hero、价格表、页脚各做一个""抽象成 Design Vault 模板""这个站好看想收藏成模板",或者贴来一个网址想收进 Design Vault 时都要用,即使没提"模板"二字。原站 Hero 是 Three.js/WebGL 3D 时会自动检测并走内置的 3D 分支(抽风格卡、用代码重建,可以同风格换主体),所以"把这个 3D 网站做成模板""照这个 3D 风格换成男人/猫"也用这个 skill。不用于:只想要设计 tokens 或设计分析(用 taste)、拆广告视频(用 ad-to-template)、抓取网页内容或源码。
+description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vault 模板:用 Playwright 打开真实页面,提取视觉语言(色板、字体、间距、区块骨架、动效、按钮),按 docs/design-prompt-spec.md 写出设计提示词,再据提示词重建原创的 React/Tailwind 源码和可独立打开的 preview.html,打包到一个文件夹,过质量关卡(scripts/gate.mjs 自动测试 + 独立评审)后用 Upload template 工作流建草稿。只借视觉语言,不复制对方的 HTML、CSS、文案、图片、截图。用户说"把这个网站做成模板""照这个站抽一个模板""这个网站的页脚/Hero 做成功能区模板""把这个网站拆成几个功能区模板""导航、Hero、价格表、页脚各做一个""抽象成 Design Vault 模板""这个站好看想收藏成模板",或者贴来一个网址想收进 Design Vault 时都要用,即使没提"模板"二字。原站 Hero 是 Three.js/WebGL 3D 时会自动检测并走内置的 3D 分支(抽风格卡、用代码重建,可以同风格换主体),所以"把这个 3D 网站做成模板""照这个 3D 风格换成男人/猫"也用这个 skill。不用于:只想要设计 tokens 或设计分析(用 taste)、拆广告视频(用 ad-to-template)、抓取网页内容或源码。
 ---
 
 # 网站 → Design Vault 模板
 
-目标:给一个网址,产出一个**模板文件夹**(提示词 + 源码 + 预览 + 元信息),用户再去 Design Vault 后台 `/admin/upload` 手动上传。产物必须是**原创重建**:只有视觉语言来自原站,其余一切都是自己写的。
+目标:给一个网址,产出一个**模板文件夹**(提示词 + 源码 + 预览 + 元信息),过了质量关卡(`references/gate.md`)才能用 Upload template 工作流建成草稿。产物必须是**原创重建**:只有视觉语言来自原站,其余一切都是自己写的。
 
 项目背景在 `C:\Users\davin\OneDrive\Desktop\front_end\design-vault\`:
 - `docs/design-prompt-spec.md`:提示词的标准结构和交付前检查清单,第一次用时先读第三、四、五节
@@ -146,6 +146,16 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 
 **这一步先不清理**:第 6 步编译后还要用 `site-capture/{domain}/` 里的原站数据再打一次分。
 
+### 质量关卡(上传前必须过,用户 2026-12-20 定)
+
+读 `references/gate.md`。没通过关卡的模板建不了草稿,标准由 `scripts/gate.mjs` 执行,不靠自述:
+
+1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(12 项自动测试,390 / 1440 / 1920)
+2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
+3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
+4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户
+5. 有原站数据时,清理(`cleanup-temp.py`)放在关卡通过之后
+
 ### 第 6 步 · 打包 + 交接
 
 先把预览变成上线版本,再生成卡片封面(两个脚本都在 `scripts/`,第一次用先在该目录 `npm i`):
@@ -173,15 +183,15 @@ PYTHONUTF8=1 python "C:/Users/davin/.claude/skills/site-to-template/scripts/clea
 读 `references/upload-guide.md`,写 `meta.json` 和 `README.md`。最后跑一遍:
 
 ```bash
-ls <输出目录>                      # 应有 prompt.md App.tsx preview.html cover.webp design-map.json meta.json README.md
+ls <输出目录>                      # 应有 prompt.md App.tsx preview.html cover.webp design-map.json meta.json README.md(关卡跑完后还有 verdict.json)
 grep -ril '{domain}' <输出目录>    # 只应命中 README.md
 ```
 
 有用户自己的素材(`assets/` 目录)时,再打一个预览包:`preview.zip`,里面是 `index.html`(即 preview.html)+ `assets/`,上传时选它而不是 preview.html。用 Python 的 `zipfile` 打包,不要把 design-map、README 这些打进去。
 
-给用户的交接**第一行就是最终得分和计分方式**,例如「最终得分 99 / 100(按序号)✅ 量化达标,人工检查已做完」;没达标不交接,继续改(连续三轮不涨,或差的项不该修时,按 verify.md 第 7 节停下问用户,这时第一行写「最终得分 N / 100 ❌ 未达标」并说明差在哪,用户同意例外前不上传)。然后只说四件事:输出目录路径;建议的标题 / 类型 / 分类 / 标签;哪个文件填上传向导的哪一步(`cover.webp` 填第 2 步的封面,列表卡片靠它,不传卡片就会退回成运行整个网站的 iframe,很慢);字体或效果上做了哪些替代。然后问一句要不要在 Chrome 打开 `http://localhost:3000/admin/upload`,不要自己打开。
+给用户的交接**第一行就是关卡结论(`gate.mjs status`)、最终得分和计分方式**,例如「最终得分 99 / 100(按序号)✅ 量化达标,人工检查已做完」;没达标不交接,继续改(连续三轮不涨,或差的项不该修时,按 verify.md 第 7 节停下问用户,这时第一行写「最终得分 N / 100 ❌ 未达标」并说明差在哪,用户同意例外前不上传)。然后只说四件事:输出目录路径;建议的标题 / 类型 / 分类 / 标签;哪个文件填上传向导的哪一步(`cover.webp` 填第 2 步的封面,列表卡片靠它,不传卡片就会退回成运行整个网站的 iframe,很慢);字体或效果上做了哪些替代。然后问一句要不要在 Chrome 打开 `http://localhost:3000/admin/upload`,不要自己打开。
 
-上传保持手动,不存后台密码。用户的决定是:先手动传几次、检验产物质量没问题之后,再加自动上传(届时写 `scripts/upload.py`,API 字段已知:`POST /api/auth/login {password}` 拿 `dv_session` cookie,`POST /api/items` multipart:title / scope / category / tags / description / status / prompt / sourceCode / sourceLang / file 或 htmlCode / cover)。
+上传走「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录> -f track=live|prompt`),不再手动去 /admin/upload。工作流会先跑质量关卡,没过就不建草稿,见下一节。
 
 ## 异常处理
 
