@@ -1,0 +1,30 @@
+{
+  "title": "Nettle · Glowing Jellyfish Private Treasury Landing Page",
+  "titleZh": "Nettle · 发光水母私人财库落地页",
+  "scope": "site",
+  "category": "金融科技",
+  "tags": [
+    "Dark",
+    "WebGL",
+    "Bioluminescent",
+    "Technical callouts",
+    "Hairline grid",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "暗色",
+    "WebGL",
+    "生物发光",
+    "技术标注",
+    "细线网格",
+    "中英双语"
+  ],
+  "description": "One-screen landing page for a fictional private treasury: three translucent jellyfish pulse and drift in live WebGL on black, hairline callouts explain the portfolio as jellyfish anatomy, and four numbered nav items swap a notched note card beside a 68px three-line headline.",
+  "descriptionZh": "虚构私人财库的一屏落地页：黑色背景上，三只半透明水母用 WebGL 实时搏动、漂游，细线标注把投资组合讲成水母的身体结构；左侧是三行大标题，四个编号导航项切换右下角的切角说明卡。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Nettle",
+    "NETTLE"
+  ]
+}
