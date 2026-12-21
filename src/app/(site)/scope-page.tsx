@@ -12,7 +12,7 @@ export async function scopeMetadata(scope: Scope): Promise<Metadata> {
 }
 
 /** /sections、/sites、/inner 共用的列表页 */
-export async function ScopePage({ scope, category }: { scope: Scope; category?: string }) {
+export async function ScopePage({ scope }: { scope: Scope }) {
   const [t, locale] = await Promise.all([getMessages(), getLocale()]);
   const items = (await listItems({ scope })).map(summarize);
   const categories = SCOPE_CATEGORIES[scope];
@@ -33,11 +33,7 @@ export async function ScopePage({ scope, category }: { scope: Scope; category?: 
           {t.scopePage.blurb[scope]}
         </p>
       </header>
-      <Gallery
-        items={items}
-        categories={categories}
-        initialCategory={category && categories.includes(category) ? category : undefined}
-      />
+      <Gallery items={items} categories={categories} />
     </>
   );
 }
