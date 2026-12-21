@@ -41,7 +41,7 @@ node $G status   $D                                  # 看现在第几轮、还�
 | 9 | `App.tsx` 过 `tsc --strict` 并能渲染(`App.html` 打开后控制台无错) | 重跑 |
 | 10 | `prompt.md` 过规范自检(禁用形容词、域名、节数、三个必有节、每节有数值) | 重跑 |
 | 11 | 包完整:meta 字段齐全、分类在表里、`status: draft`、封面 16:10、目录里只有交付文件 | 重跑 |
-| 12 | 原创性:图片和视频只来自登记的图库(`images.unsplash.com`、`images.pexels.com`、`videos.pexels.com`)或包内文件;live 线本机 `--record` 时还打开原站比对,24 个字符以上的句子和图片地址不能和原站相同 | 只查图库地址 |
+| 12 | 原创性:图片和视频只来自登记的图库(`images.unsplash.com`、`images.pexels.com`、`videos.pexels.com`、`assets.mixkit.co`,用户 2026-12-21 同意加 Mixkit)或包内文件;live 线本机 `--record` 时还打开原站比对,24 个字符以上的句子和图片地址不能和原站相同 | 只查图库地址 |
 
 目录里允许的文件:`preview.html`、`preview.zip`、`App.tsx` / `App.html`、`prompt.md`、`cover.webp`、`meta.json`、`design-map.json`、`README.md`、`verdict.json`、`assets/`。
 

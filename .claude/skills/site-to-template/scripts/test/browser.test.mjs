@@ -40,3 +40,17 @@ test("preview.zip is served instead of preview.html", async () => {
   await rm(path.join(dir, "preview.html"));
   assert.deepEqual(failedNames(await browserChecks(dir, { domain: "source-site.example", measure: false })), []);
 });
+
+const mediaHosts = async (tag) => {
+  const dir = await copyFixture();
+  await edit(dir, "preview.html", inject(tag));
+  return (await browserChecks(dir, { domain: "source-site.example", measure: false })).find((r) => r.name === "media-hosts");
+};
+
+test("media from assets.mixkit.co is allowed, an unregistered host is not", async () => {
+  const mixkit = await mediaHosts('<video muted playsinline preload="auto" src="https://assets.mixkit.co/videos/9035/9035-720.mp4"></video>');
+  assert.equal(mixkit.pass, true, mixkit.details.join("\n"));
+  const picsum = await mediaHosts('<img alt="Tea" src="https://picsum.photos/id/40/160/90" width="160" height="90">');
+  assert.equal(picsum.pass, false);
+  assert.match(picsum.details.join("\n"), /picsum\.photos/);
+});

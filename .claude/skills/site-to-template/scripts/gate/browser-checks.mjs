@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const AXE = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 
 export const WIDTHS = [[390, 844], [1440, 900], [1920, 1080]];
-export const MEDIA_HOSTS = ["images.unsplash.com", "images.pexels.com", "videos.pexels.com"];
+export const MEDIA_HOSTS = ["images.unsplash.com", "images.pexels.com", "videos.pexels.com", "assets.mixkit.co"];
 const IGNORED_FAILURES = /net::ERR_ABORTED/;
 
 const result = (id, name, details, metrics) => ({ id, name, pass: details.length === 0, details: [...new Set(details)].slice(0, 30), ...(metrics ? { metrics } : {}) });

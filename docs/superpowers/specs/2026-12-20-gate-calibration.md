@@ -32,6 +32,6 @@
 | 9 源码 | 97 / 2 | keel-dashboard 渲染时 SVG 高度为负;meadowbell 的 App.html 引用了 zip 里的相对素材 |
 | 10 提示词 | 4 / 95 | 2026-11-29 之前是旧格式,没有 Scene and scale / Design constraints / Acceptance check |
 | 11 包完整 | 18 / 81 | 79 个已发布包 status 是 published;另有一个缺封面、一个带 tools/ 和三张 jpg |
-| 12 图库地址 | 66 / 33 | picsum.photos(skill 2026-11-13 起禁用)、images.higgs.ai、assets.mixkit.co、cloudfront、figma.site、motionsites.ai |
+| 12 图库地址 | 66 / 33 | picsum.photos(skill 2026-11-13 起禁用)、images.higgs.ai、assets.mixkit.co、cloudfront、figma.site、motionsites.ai(2026-12-21 起 assets.mixkit.co 改为允许,用到它的 7 个包这一项不再因它不过) |
 
 结论:没有一个旧包能原样通过全部 12 项,这符合预期:旧包是在新规则之前做的。旧包要重新上传时走补跑检查或破例。
