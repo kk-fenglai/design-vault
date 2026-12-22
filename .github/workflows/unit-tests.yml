@@ -36,3 +36,24 @@ jobs:
         run: |
           shopt -s failglob
           node --test src/lib/*.test.ts scripts/*.test.mjs
+
+  # 构建期不需要任何环境变量,也不连数据库
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Vercel 按 .vercelignore 不带这两个目录;留着的话,类型检查会停在模板源码(缺 lenis 等包)
+      - run: rm -rf template-inbox mobile
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: pnpm build

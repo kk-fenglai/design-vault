@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-12-22 · GitHub 自动跑完整构建
+
+- `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致
+- `CLAUDE.md`、`docs/deploy-vercel.md`:上线前以 GitHub 的构建结果为准,本机不用再构建
+
 ## 2026-12-22 · 关掉 Vercel 自动部署
 
 - 新增 `vercel.json`,`git.deploymentEnabled` 为 `false`:推送和合并只进 GitHub,不再自动部署,包括 `main`
