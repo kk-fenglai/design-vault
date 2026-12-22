@@ -57,7 +57,7 @@ function browser(jar: Record<string, string> = {}) {
       const req = new NextRequest(`https://site.test${path}`, { headers: { ...init, ...(cookie ? { cookie } : {}) } });
       const res = await proxy(req);
       const kept = res.headers.get("x-middleware-override-headers");
-      ctx.headers = kept === null ? new Headers(req.headers) : new Headers(kept.split(",").map((k) => [k, res.headers.get(`x-middleware-request-${k}`) ?? ""]));
+      ctx.headers = kept === null ? new Headers(req.headers) : new Headers(Object.fromEntries(kept.split(",").map((k) => [k, res.headers.get(`x-middleware-request-${k}`) ?? ""])));
       for (const c of res.cookies.getAll()) cookies.set(c.name, c.value);
       ctx.cookies = cookies;
       return { locale: await getLocale(), setCookie: res.headers.get("set-cookie"), res };
