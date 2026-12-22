@@ -53,6 +53,13 @@ test("a matching report gets past the gate (then stops at missing database env)"
   });
 });
 
+test("--publish records the first publish time, a draft does not", async () => {
+  await withInboxCopy(async (dir) => {
+    assert.match((await upload(dir, "--dry-run", "--publish")).out, /published,首次发布 \d{4}-\d\d-\d\dT/);
+    assert.doesNotMatch((await upload(dir, "--dry-run")).out, /首次发布/);
+  });
+});
+
 test("preview.zip with a secret file in it is refused by name", async () => {
   // shop/index.html + shop/.env.local
   const zip = Buffer.from("UEsDBBQAAAAAAAAAIVxBDEPHBgAAAAYAAAAPAAAAc2hvcC9pbmRleC5odG1sPGh0bWw+UEsDBBQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAc2hvcC8uZW52LmxvY2FsQT0xUEsBAhQDFAAAAAAAAAAhXEEMQ8cGAAAABgAAAA8AAAAAAAAAAAAAAIABAAAAAHNob3AvaW5kZXguaHRtbFBLAQIUAxQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAAAAAAAAAAACAATMAAABzaG9wLy5lbnYubG9jYWxQSwUGAAAAAAIAAgB6AAAAYwAAAAAA", "base64");

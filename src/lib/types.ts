@@ -37,6 +37,8 @@ export interface VaultItem {
   featured: boolean;
   views: number;
   createdAt: string;
+  /** 第一次发布的时间,只由 publish.ts 的 setStatus() 写,下架再发布不变;旧数据没有,显示和排序用 addedAt() */
+  publishedAt?: string;
 }
 
 export const SECTION_TYPES = [

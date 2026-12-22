@@ -1,18 +1,16 @@
 import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
+import { setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError, errorText } from "@/lib/locale";
 import { deleteItems, listItems, updateItems } from "@/lib/store";
 import { hasBilingualText, type ItemSummary } from "@/lib/types";
 
-const ACTIONS: Record<string, (item: ItemSummary) => void> = {
-  publish: (it) => {
-    it.status = "published";
-  },
-  draft: (it) => {
-    it.status = "draft";
-  },
+/** 返回 true 表示这个模板是第一次发布 */
+const ACTIONS: Record<string, (item: ItemSummary) => boolean | void> = {
+  publish: (it) => setStatus(it, "published"),
+  draft: (it) => setStatus(it, "draft"),
   feature: (it) => {
     it.featured = true;
   },
@@ -35,16 +33,16 @@ export async function POST(req: Request) {
     const error = failed.length ? await errorText("deleteIncomplete", String(failed.length)) : undefined;
     return NextResponse.json({ count: removed.length, failed, error });
   }
-  // 这次真正从草稿变成已发布的模板,发布后通知 Discord 和 App
-  let newlyPublished: ItemSummary[] = [];
   if (action === "publish") {
     const items = await listItems({ includeDrafts: true });
-    newlyPublished = items.filter((i) => ids.includes(i.id) && i.status !== "published");
-    if (newlyPublished.some((i) => !hasBilingualText(i))) return apiError("bilingualRequired", 400);
+    if (items.some((i) => ids.includes(i.id) && i.status !== "published" && !hasBilingualText(i))) return apiError("bilingualRequired", 400);
   }
   const patch = typeof action === "string" ? ACTIONS[action] : undefined;
   if (!patch) return apiError("unknownAction", 400);
-  const count = await updateItems(ids, patch);
-  if (newlyPublished.length) after(() => Promise.all([announcePublished(newlyPublished), notifyPublished(newlyPublished)]));
+  const firstPublished: ItemSummary[] = [];
+  const count = await updateItems(ids, (it) => {
+    if (patch(it)) firstPublished.push(it);
+  });
+  if (firstPublished.length) after(() => Promise.all([announcePublished(firstPublished), notifyPublished(firstPublished)]));
   return NextResponse.json({ count });
 }

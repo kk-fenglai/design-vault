@@ -7,6 +7,7 @@ import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { signUpHref } from "@/lib/login-params";
 import { freeItemIds } from "@/lib/site-config";
+import { CopyFailed, selectText, useCopy } from "./copy";
 import { useT } from "./locale";
 
 export interface Lock {
@@ -34,7 +35,9 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const { state: copyState, copy } = useCopy();
+  const copied = copyState === "copied";
+  const inviteLink = () => `${window.location.origin}/?ref=${lock.inviteCode}`;
 
   async function unlock() {
     setBusy(true);
@@ -51,13 +54,6 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
     }
     setBusy(false);
     setError(((await res?.json().catch(() => ({}))) as { error?: string } | undefined)?.error || t.unlock.failed);
-  }
-
-  function copyInvite() {
-    navigator.clipboard.writeText(`${window.location.origin}/?ref=${lock.inviteCode}`).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
   }
 
   return (
@@ -114,10 +110,23 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
               )}
             </p>
             <p className="text-white/70">{t.unlock.invite}</p>
-            <button type="button" onClick={copyInvite} className={primary}>
+            <button type="button" onClick={() => copy(inviteLink())} className={primary}>
               {copied ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
               {copied ? t.unlock.copied : t.unlock.copyLink}
             </button>
+            {copyState === "copyFailed" && (
+              <div className="space-y-2">
+                <CopyFailed>{t.unlock.copyFailed}</CopyFailed>
+                <input
+                  readOnly
+                  ref={selectText}
+                  value={inviteLink()}
+                  aria-label={t.unlock.linkLabel}
+                  onFocus={(e) => e.target.select()}
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-xs text-white/80 outline-none"
+                />
+              </div>
+            )}
             <Link href="/account" className={secondary}>
               {t.unlock.progress}
             </Link>

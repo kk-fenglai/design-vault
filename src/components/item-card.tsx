@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, FileCode2, Film, FolderArchive, Globe, Star } from "lucide-react";
+import { FileCode2, Film, FolderArchive, Globe, Star } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { categoryLabel, itemText } from "@/lib/i18n";
@@ -15,29 +15,6 @@ export const KIND_ICON: Record<ItemKind, typeof Globe> = {
   media: Film,
   snippet: FileCode2,
 };
-
-export function CopyButton({ text, label, onCopied }: { text: string; label: string; onCopied?: () => void }) {
-  const [done, setDone] = useState(false);
-  const { t } = useT();
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        navigator.clipboard.writeText(text).then(() => {
-          onCopied?.();
-          setDone(true);
-          setTimeout(() => setDone(false), 1500);
-        });
-      }}
-      className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-sm transition-colors hover:bg-white/20"
-    >
-      {done ? <Check className="size-4 text-emerald-400" /> : <Copy className="size-4" />}
-      {done ? t.card.copied : label}
-    </button>
-  );
-}
 
 export function ItemCard({ item, index }: { item: ItemSummary; index: number }) {
   const [hover, setHover] = useState(false);

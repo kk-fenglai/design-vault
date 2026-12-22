@@ -65,7 +65,7 @@ export async function sendPush(messages: PushMessage[], { url = process.env.EXPO
 let warnedMissing = false;
 
 /**
- * 模板从草稿变成已发布时给装了 App 的人推送(和 Discord 通知同一时机,调用方放在 after() 里)。
+ * 模板第一次发布时给装了 App 的人推送(和 Discord 通知同一时机,调用方放在 after() 里)。
  * 生产库还没跑 db-init 时没有 push_tokens 表:跳过,同一进程只记一次日志。
  * 内页模板先不推:令牌没记 App 版本,旧版 App 点开会看到不认识的类型,新版普及后再放开
  */

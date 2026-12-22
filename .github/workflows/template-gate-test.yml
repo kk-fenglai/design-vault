@@ -7,6 +7,7 @@ on:
       - "scripts/upload-template.mjs"
       - "src/lib/types.ts"
       - "src/lib/mime.ts"
+      - "src/lib/publish.ts"
       - "src/lib/zip-entry.ts"
       - "src/lib/zip-directory.ts"
       - "src/lib/sensitive-files.ts"

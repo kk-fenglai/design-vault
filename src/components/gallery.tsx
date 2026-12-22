@@ -4,6 +4,7 @@ import { ChevronRight, UploadCloud } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/i18n";
+import { byNewest } from "@/lib/publish";
 import type { ItemSummary } from "@/lib/types";
 import { ItemCard } from "./item-card";
 import { useT } from "./locale";
@@ -18,11 +19,10 @@ const SORTS: Sort[] = ["featured", "popular", "recent"];
 /** 「全部」分类的内部值,不会和真实分类重名 */
 const ALL = "";
 
-const byDate = (a: ItemSummary, b: ItemSummary) => b.createdAt.localeCompare(a.createdAt);
 const SORTERS: Record<Sort, (a: ItemSummary, b: ItemSummary) => number> = {
-  featured: (a, b) => Number(b.featured) - Number(a.featured) || byDate(a, b),
-  popular: (a, b) => b.views - a.views || byDate(a, b),
-  recent: byDate,
+  featured: (a, b) => Number(b.featured) - Number(a.featured) || byNewest(a, b),
+  popular: (a, b) => b.views - a.views || byNewest(a, b),
+  recent: byNewest,
 };
 
 const pill = (active: boolean) =>
@@ -40,7 +40,7 @@ export function Gallery({
   items: ItemSummary[];
   categories?: readonly string[];
   emptyHint?: string;
-  /** false:不显示排序按钮,固定按上传时间从新到旧 */
+  /** false:不显示排序按钮,固定按发布时间从新到旧 */
   sortable?: boolean;
 }) {
   const { locale, t } = useT();

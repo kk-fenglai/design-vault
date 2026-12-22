@@ -3,9 +3,11 @@
 import { Check, Download, ExternalLink, Package } from "lucide-react";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { copyText, type CopyResult } from "@/lib/clipboard";
 import { buildPackage, handoffNotes, handoffUrl } from "@/lib/handoff";
 import { formerNote, type Target, toolName, TOOLS } from "@/lib/tool-names";
 import type { VaultItem } from "@/lib/types";
+import { CopyFailed } from "./copy";
 import { useT } from "./locale";
 import { Modal } from "./modal";
 
@@ -15,35 +17,26 @@ interface Pending {
   target: Target;
   url: string;
   prefilled: boolean;
-  copy: "copying" | "copied" | "copyFailed";
-}
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return "copied" as const;
-  } catch {
-    return "copyFailed" as const;
-  }
+  copy: "copying" | CopyResult;
 }
 
 /** 把模板打包成构建任务,一键交给各个 AI 工具 */
 export function AiHandoff({ item }: { item: VaultItem }) {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<CopyResult | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const { locale, t } = useT();
 
   async function prepare(target: Target) {
     const { text, url, prefilled } = handoffUrl(item, target, locale);
-    setStatus("");
+    setStatus(null);
     setPending({ target, url, prefilled, copy: "copying" });
     // 剪贴板不可用(非 https、权限被拒)时也要让确认层说明,不能静默失败
     const copy = await copyText(text);
     setPending((p) => (p?.url === url && p.target === target ? { ...p, copy } : p));
   }
 
-  function copyAll() {
-    navigator.clipboard.writeText(buildPackage(item, undefined, locale)).then(() => setStatus(t.handoff.copied));
+  async function copyAll() {
+    setStatus(await copyText(buildPackage(item, undefined, locale)));
   }
 
   function downloadMd() {
@@ -100,11 +93,12 @@ export function AiHandoff({ item }: { item: VaultItem }) {
               <Download className="size-3.5" /> {t.handoff.downloadMd}
             </button>
           </div>
-          {status && (
+          {status === "copied" && (
             <p className="mt-3 flex items-start gap-1.5 text-xs text-emerald-300">
-              <Check className="mt-0.5 size-3.5 shrink-0" /> {status}
+              <Check className="mt-0.5 size-3.5 shrink-0" /> {t.handoff.copied}
             </p>
           )}
+          {status === "copyFailed" && <CopyFailed className="mt-3">{t.handoff.copyFailed}</CopyFailed>}
         </>
       ) : (
         <p className="mt-4 text-sm text-white/60">{t.handoff.notReady}</p>

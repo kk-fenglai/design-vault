@@ -5,7 +5,7 @@ import type { ItemSummary } from "./types";
 type Announced = Pick<ItemSummary, "id" | "title" | "titleZh" | "description" | "descriptionZh" | "tags" | "tagsZh" | "cover" | "coverType">;
 
 /**
- * 模板从草稿变成已发布时,往 Discord 的 #new-templates 频道发通知(DISCORD_WEBHOOK_URL,没配就不发)。
+ * 模板第一次发布时,往 Discord 的 #new-templates 频道发通知(DISCORD_WEBHOOK_URL,没配就不发)。
  * 每个模板一条;失败只记日志,不影响发布。调用方用 next/server 的 after() 在响应之后执行
  */
 export async function announcePublished(items: Announced[]) {
