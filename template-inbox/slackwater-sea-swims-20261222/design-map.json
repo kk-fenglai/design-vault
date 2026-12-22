@@ -1,0 +1,17 @@
+{
+  "source": "see README",
+  "patterns": ["White half, photo half", "One word of the headline filled with the photo", "Ring pins with a short line and a white label", "Corner cut out of the photo for small actions", "Copy pinned to the bottom left"],
+  "principles": [
+    {"trigger": "photo needs explaining", "decision": "pins that open", "reason": "the photo stays clear until asked", "restraint": false},
+    {"trigger": "empty upper left", "decision": "leave it white", "reason": "gives the photo and headline weight", "restraint": true},
+    {"trigger": "accent colour", "decision": "none", "reason": "the sea supplies the green", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"background": "#ffffff", "foreground": "#111417", "muted": "#5b6268", "deep": "#0b2b2c"},
+    "fonts": {"sans": {"original": "Plus Jakarta Sans", "replacement": "Plus Jakarta Sans"}, "zh": {"family": "Noto Sans SC", "weights": [400, 500, 700], "reason": "neutral sans"}},
+    "type": {"h1": "60/600/-0.022em/1.1", "body": "15.7/400", "button": "14/400"},
+    "radius": {"panel": 26, "label": 18, "corner": 36}
+  },
+  "sections": [{"role": "hero", "columns": 2, "motion": "staggered rise, pins draw, slow drift"}],
+  "assets": [17697830]
+}
