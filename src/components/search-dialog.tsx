@@ -1,13 +1,16 @@
 "use client";
 
 import { Search } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { categoryLabel, itemText } from "@/lib/i18n";
-import type { SearchHit } from "@/lib/types";
+import { categoryPath, type SearchHit, type SearchResult } from "@/lib/types";
 import { KIND_ICON } from "./item-card";
 import { useT } from "./locale";
 import { Modal } from "./modal";
+
+const EMPTY: SearchResult = { items: [], total: 0, suggestions: [] };
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -22,13 +25,13 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const { locale, t } = useT();
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchHit[] | null>(null);
+  const [results, setResults] = useState<SearchResult | null>(null);
 
   useEffect(() => {
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
       fetch(`/api/search?q=${encodeURIComponent(query.trim())}`, { signal: ctrl.signal })
-        .then((r) => (r.ok ? r.json() : []))
+        .then((r) => (r.ok ? r.json() : EMPTY))
         .then(setResults)
         .catch(() => {});
     }, 150);
@@ -43,7 +46,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
     router.push(`/t/${item.id}`);
   }
 
-  const list = results ?? [];
+  const { items: list, total, mainCategory, suggestions } = results ?? EMPTY;
   return (
     <div className="overflow-hidden rounded-2xl border border-white/15 bg-black/55 shadow-2xl backdrop-blur-2xl">
       <div className="flex items-center gap-3 border-b border-white/10 px-4">
@@ -57,7 +60,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
         />
       </div>
-      <ul className="max-h-96 overflow-y-auto p-2">
+      <ul className="max-h-[26rem] overflow-y-auto p-2">
         {list.map((item) => {
           const Icon = KIND_ICON[item.kind];
           return (
@@ -77,7 +80,33 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
           );
         })}
         {results && list.length === 0 && (
-          <li className="px-3 py-8 text-center text-sm text-muted-foreground">{t.search.none}</li>
+          <li className="px-3 py-8 text-center text-sm text-muted-foreground">
+            {suggestions.length ? t.search.noneTryCategories : t.search.none}
+            {suggestions.length > 0 && (
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {suggestions.map((s) => (
+                  <Link
+                    key={s.category}
+                    href={categoryPath(s)}
+                    onClick={onClose}
+                    className="rounded-full bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
+                  >
+                    {categoryLabel(s.category, locale)}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </li>
+        )}
+        {total > list.length && (
+          <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-3 text-sm text-muted-foreground">
+            {t.search.more(total - list.length)}
+            {mainCategory && (
+              <Link href={categoryPath(mainCategory)} onClick={onClose} className="text-white underline-offset-4 hover:underline">
+                {t.search.viewCategory(categoryLabel(mainCategory.category, locale))}
+              </Link>
+            )}
+          </li>
         )}
       </ul>
     </div>
