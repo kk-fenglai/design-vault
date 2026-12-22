@@ -34,7 +34,7 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
   const [cooldown, setCooldown] = useState(0);
   const [sentCode, setSentCode] = useState<SentCode | null>(null);
   const [reused, setReused] = useState(false);
-  const [exists, setExists] = useState<{ passwordChanged: boolean } | null>(null);
+  const [exists, setExists] = useState(false);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -42,7 +42,7 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
     return () => clearTimeout(timer);
   }, [cooldown]);
 
-  async function post(url: string, body: object): Promise<{ isAdmin?: boolean; isNew?: boolean; passwordChanged?: boolean } | null> {
+  async function post(url: string, body: object): Promise<{ isAdmin?: boolean; isNew?: boolean } | null> {
     setBusy(true);
     setError("");
     try {
@@ -106,7 +106,7 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
       const extra = mode === "signup" ? { password, invite, marketing } : {};
       const res = await post("/api/auth/verify", { email, code, ...extra });
       if (res) {
-        if (mode === "signup" && !res.isNew) return setExists({ passwordChanged: Boolean(res.passwordChanged) });
+        if (mode === "signup" && !res.isNew) return setExists(true);
         if (mode === "signup") trackEvent("signup", { lang: locale });
         done();
       }
@@ -128,22 +128,7 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
   const button = mode === "signin" ? t.login.submit : !sent ? t.login.sendCode : mode === "signup" ? t.login.finishSignUp : t.login.submit;
 
   if (exists) {
-    return (
-      <div role="status" className="liquid-glass glass-dark w-full max-w-sm rounded-3xl p-6 sm:p-8">
-        <UserCheck className="size-6 text-white" />
-        <h1 className="mt-4 text-2xl font-semibold text-white">{t.login.existsTitle}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-white/80">{exists.passwordChanged ? t.login.existsPasswordChanged : t.login.existsPasswordKept}</p>
-        <p className="mt-2 text-sm leading-relaxed text-white/60">{t.login.existsIgnored}</p>
-        <button
-          type="button"
-          autoFocus
-          onClick={() => done()}
-          className="mt-6 w-full rounded-full bg-white py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
-        >
-          {t.login.existsContinue}
-        </button>
-      </div>
-    );
+    return <AccountExists onContinue={() => done()} />;
   }
 
   return (
@@ -260,5 +245,33 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
         </Link>
       </p>
     </form>
+  );
+}
+
+/** 走「注册」的邮箱已有账号:已登录,密码、邀请码和邮件选择都没有用上 */
+export function AccountExists({ onContinue }: { onContinue: () => void }) {
+  const { t } = useT();
+  return (
+    <div role="status" className="liquid-glass glass-dark w-full max-w-sm rounded-3xl p-6 sm:p-8">
+      <UserCheck className="size-6 text-white" />
+      <h1 className="mt-4 text-2xl font-semibold text-white">{t.login.existsTitle}</h1>
+      <p className="mt-3 text-sm leading-relaxed text-white/80">{t.login.existsPasswordKept}</p>
+      <p className="mt-2 text-sm leading-relaxed text-white/80">
+        {t.login.existsSetPassword}
+        {/* 整页打开:登录前缓存的页面和顶栏还是未登录的样子 */}
+        <a href="/account" className="underline hover:text-white">
+          {t.login.existsAccountLink}
+        </a>
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-white/60">{t.login.existsIgnored}</p>
+      <button
+        type="button"
+        autoFocus
+        onClick={onContinue}
+        className="mt-6 w-full rounded-full bg-white py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+      >
+        {t.login.existsContinue}
+      </button>
+    </div>
   );
 }

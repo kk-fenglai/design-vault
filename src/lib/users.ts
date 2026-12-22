@@ -91,9 +91,9 @@ export async function requestCode(input: unknown, ip: string, locale: Locale, si
 
 /**
  * 校验验证码:老用户直接登录,新邮箱建账号(= 注册完成)。
- * 注册时带着密码一起提交,验证码通过后才保存;老用户带了密码就是改密码(验证码已证明邮箱是本人的)。
+ * 注册时带着密码一起提交,只有新账号才保存;老用户带了密码也不改,原来没设过密码的也不设,要改去「我的账号」。
  * 新账号带了有效邀请码时,邀请人永久解锁全部模板。
- * 检查都通过后才作废验证码;passwordChanged 只在老用户的密码真的被换掉时为 true
+ * 先查验证码再查邀请码:验证码不对时不透露邀请码对不对。检查都通过后才作废验证码
  */
 export async function verifyCode(
   input: unknown,
@@ -107,16 +107,6 @@ export async function verifyCode(
   // 密码不合格要在用掉验证码之前提示
   if (password !== undefined && !validPassword(password)) throw new AuthError("passwordTooShort");
 
-  // 手动填的邀请码无效要提示;cookie 里的无效就忽略
-  let inviterId: string | null = null;
-  const typed = invite?.trim().toUpperCase();
-  if (typed) {
-    inviterId = await inviterOf(typed);
-    if (!inviterId) throw new AuthError("invalidInvite");
-  } else if (inviteFromCookie) {
-    inviterId = await inviterOf(inviteFromCookie.trim().toUpperCase());
-  }
-
   const [row] = await sql<{ code_hash: string; attempts: number; expired: boolean }[]>`
     select code_hash, attempts, expires_at < now() as expired from login_codes where email = ${email}`;
   if (!row || row.expired || row.attempts >= CODE_MAX_ATTEMPTS) throw new AuthError("codeExpired");
@@ -125,13 +115,17 @@ export async function verifyCode(
     throw new AuthError("wrongCode");
   }
 
-  const hash = password === undefined ? null : await hashPassword(password as string);
-  const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now(), password_hash = coalesce(${hash}, password_hash)
-    where email = ${email} returning id`;
+  // 手动填的邀请码无效要提示;cookie 里的无效就忽略。查错太多次后不再提示、注册照常:对的仍然算数,错的当没填
+  const typed = invite?.trim();
+  if (typed && (await checkInvite(typed, ip)) === "invalid") throw new AuthError("invalidInvite");
+  const inviterId = await inviterOf(typed || inviteFromCookie || "");
+
+  const [existing] = await sql<{ id: string }[]>`update users set last_login_at = now() where email = ${email} returning id`;
   if (!existing && (await signupQuotaUsed(ip))) throw new AuthError("signupLimit");
   await sql`delete from login_codes where email = ${email}`;
-  if (existing) return { id: existing.id, isNew: false, passwordChanged: hash !== null };
+  if (existing) return { id: existing.id, isNew: false };
 
+  const hash = password === undefined ? null : await hashPassword(password as string);
   const id = randomBytes(6).toString("hex");
   return sql.begin(async (tx) => {
     const [created] = await tx<{ id: string }[]>`
@@ -141,10 +135,10 @@ export async function verifyCode(
     // 同一邮箱并发注册:另一个请求已经建好了,当作登录
     if (!created) {
       const [other] = await tx<{ id: string }[]>`select id from users where email = ${email}`;
-      return { id: other.id, isNew: false, passwordChanged: false };
+      return { id: other.id, isNew: false };
     }
     if (inviterId) await tx`update users set unlocked_at = coalesce(unlocked_at, now()) where id = ${inviterId}`;
-    return { id, isNew: true, passwordChanged: false };
+    return { id, isNew: true };
   });
 }
 
@@ -189,18 +183,19 @@ async function signupQuotaUsed(ip: string) {
 }
 
 /**
- * 提前告诉用户邀请码能不能用(发码前、登录页)。同一 IP 查错 5 次后 15 分钟内只答 "unknown",防止批量试码;
+ * 告诉用户邀请码能不能用(发码前、登录页、验证码通过后)。同一 IP 查错 5 次后 15 分钟内只答 "unknown",防止批量试码;
  * 计数和登录失败分开记(键加 invite: 前缀)。"unknown" 不拦人,注册照常进行
  */
 export async function checkInvite(input: string, ip: string): Promise<"valid" | "invalid" | "unknown"> {
   const key = `invite:${ip}`;
   if (await isLocked(key)) return "unknown";
-  if (await inviterOf(input.trim().toUpperCase())) return "valid";
+  if (await inviterOf(input)) return "valid";
   await recordFailure(key);
   return "invalid";
 }
 
-async function inviterOf(code: string) {
+async function inviterOf(input: string) {
+  const code = input.trim().toUpperCase();
   if (!/^[A-Z0-9]{8}$/.test(code)) return null;
   const [row] = await sql<{ id: string }[]>`select id from users where invite_code = ${code}`;
   return row?.id ?? null;

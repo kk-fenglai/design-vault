@@ -56,11 +56,6 @@ async function query(strings: TemplateStringsArray, ...values: unknown[]): Promi
   if (is("select id from users where invite_code")) return world.users.filter((u) => u.invite_code === v[0]);
   if (is("select id, password_hash from users where email")) return world.users.filter((u) => u.email === v[0]);
   if (is("select count(*)::int as count from users where signup_ip")) return [{ count: world.users.filter((u) => u.signup_ip === v[0] && u.created > world.now - DAY).length }];
-  if (is("update users set last_login_at = now(), password_hash")) {
-    const found = world.users.filter((u) => u.email === v[1]);
-    for (const u of found) u.password_hash = v[0] ?? u.password_hash;
-    return found;
-  }
   if (is("update users set last_login_at = now() where email")) return world.users.filter((u) => u.email === v[0]);
   if (is("update users set last_login_at = now() where id")) return [];
   if (is("update users set password_hash")) {
