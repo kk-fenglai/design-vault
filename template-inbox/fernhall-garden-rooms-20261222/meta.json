@@ -1,0 +1,29 @@
+{
+  "title": "Fernhall · Curved Photo Ribbon Garden-Room Studio Site",
+  "titleZh": "Fernhall · 弧形照片带的花园房设计工作室",
+  "scope": "site",
+  "category": "房地产",
+  "tags": [
+    "Curved gallery",
+    "Draggable",
+    "White space",
+    "Large sans headline",
+    "Single screen",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "弧形画廊",
+    "可拖动",
+    "大留白",
+    "大号无衬线标题",
+    "单屏",
+    "中英双语"
+  ],
+  "description": "One-screen site for a studio that builds glasshouses: a centred two-line headline, a drifting photo ribbon bent by two white arcs that you can drag, and a caption that names the house in the middle.",
+  "descriptionZh": "玻璃温室建造工作室的单屏网站：居中的两行大标题，一条被上下两道白色弧线压弯、可以拖动的照片带，下方文字随时显示正中那间房子的名字。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Fernhall"
+  ]
+}
