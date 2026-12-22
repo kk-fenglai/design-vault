@@ -1,6 +1,7 @@
 "use client";
 
-import { LOCALE_COOKIE, messages, resolveLocale } from "@/lib/i18n";
+import { messages } from "@/lib/i18n";
+import { localeOfPage } from "@/lib/request-locale";
 import { fileUrl, type Status, type VaultItem } from "@/lib/types";
 import { KIND_ICON } from "../item-card";
 import { useT } from "../locale";
@@ -148,10 +149,9 @@ export function ProgressBar({ ratio }: { ratio: number }) {
   );
 }
 
-/** 普通函数里用不了 useT(),直接按 cookie 取当前语言的文案 */
+/** 普通函数里用不了 useT(),按页面正在显示的语言取文案 */
 export function clientMessages() {
-  const value = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
-  return messages[resolveLocale(value)];
+  return messages[localeOfPage(document)];
 }
 
 function adminText() {

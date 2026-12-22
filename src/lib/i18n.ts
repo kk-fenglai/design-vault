@@ -7,11 +7,6 @@ export type Locale = "zh" | "en";
 export const LOCALES: Locale[] = ["zh", "en"];
 export const LOCALE_COOKIE = "lang";
 
-/** 以 cookie 为准;没有 cookie 就用英文 */
-export function resolveLocale(cookie?: string): Locale {
-  return cookie === "zh" ? "zh" : "en";
-}
-
 const zh = {
   htmlLang: "zh-CN",
   switchTo: "Switch to English",
