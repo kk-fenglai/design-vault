@@ -1,0 +1,240 @@
+{
+  "source": {
+    "url": "see README",
+    "capturedAt": "2026-12-22",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Serin · Hanging Stoneware Bird Feeder Shop with Swinging Feeders",
+    "scope": "site",
+    "category": "电商",
+    "tags": [
+      "Giant wordmark",
+      "Hanging products",
+      "Pendulum swing",
+      "Full-screen steps",
+      "Warm paper",
+      "Bilingual EN/ZH"
+    ],
+    "description": "Single-product shop in four full screens: glazed bird feeders hang on cords over a giant lowercase wordmark, swing when the pointer passes, come apart into labelled pieces, and can be reserved in four glazes."
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f6f1ec",
+      "text": "#21170f",
+      "glazes": [
+        "#ecb48c",
+        "#eae1cd",
+        "#8f7465",
+        "#ee9a76"
+      ]
+    },
+    "fonts": {
+      "sans": {
+        "original": "Inter",
+        "replacement": "Inter"
+      },
+      "display": {
+        "original": "Inter Tight 800",
+        "replacement": "Inter Tight 800"
+      },
+      "zh": {
+        "family": "Noto Sans SC",
+        "weights": [
+          400,
+          600,
+          700,
+          900
+        ],
+        "reason": "neutral grotesque with heavy display words"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700;900&display=swap"
+    },
+    "type": {
+      "giant": {
+        "size": "301 / 330 / 294px at 1440",
+        "weight": "800",
+        "lineHeight": "1.16",
+        "letterSpacing": "-0.045em"
+      },
+      "head": {
+        "size": "46px",
+        "weight": "600"
+      },
+      "body": {
+        "size": "17px",
+        "weight": "400",
+        "lineHeight": "26px"
+      },
+      "button": {
+        "size": "18px",
+        "weight": "700"
+      }
+    },
+    "layout": {
+      "frame": "1440x810 landscape, 390x844 portrait",
+      "screens": 4,
+      "screenHeight": "100svh"
+    },
+    "radius": {
+      "button": "0"
+    },
+    "shadow": null,
+    "buttons": {
+      "primary": "48px, 1.5px ink border, transparent, hover ink fill 250ms"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "One ink colour on one paper colour",
+      "evidence": [
+        "all"
+      ]
+    },
+    {
+      "rule": "One giant lowercase word per screen, on the baseline",
+      "evidence": [
+        "serin",
+        "shelter",
+        "reserve"
+      ]
+    },
+    {
+      "rule": "Every object hangs from the top edge",
+      "evidence": [
+        "all"
+      ]
+    },
+    {
+      "rule": "Square outline button with arrow",
+      "evidence": [
+        "serin",
+        "parts",
+        "reserve"
+      ]
+    },
+    {
+      "rule": "No containers: elements sit directly on the paper",
+      "evidence": [
+        "all"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Products need depth",
+      "decision": "Overlap and blur, no shadows",
+      "reason": "The renders already carry light",
+      "evidence": "0 box-shadow",
+      "restraint": true
+    },
+    {
+      "trigger": "Colour choice",
+      "decision": "Colour only on products",
+      "reason": "The glaze is the thing being sold",
+      "evidence": "2 interface colours",
+      "restraint": true
+    },
+    {
+      "trigger": "Four screens",
+      "decision": "One gesture, one screen",
+      "reason": "Each composition needs the full window",
+      "evidence": "stage does not free-scroll",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": "word slices + grow 750ms, feeders drop 750ms, 90ms apart",
+    "scrollReveal": "26 slices, 450ms, random delay 0-260ms",
+    "hover": {
+      "primaryButton": "ink fill, 250ms"
+    },
+    "pointer": [
+      {
+        "appliesTo": "feeders",
+        "kind": "pendulum",
+        "stiffness": 9,
+        "damping": 0.9
+      }
+    ],
+    "exit": "hero feeders leave 1.82x faster",
+    "smoothScroll": null,
+    "sticky": []
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "serin"
+    },
+    {
+      "role": "content",
+      "name": "shelter"
+    },
+    {
+      "role": "features",
+      "name": "parts"
+    },
+    {
+      "role": "cta",
+      "name": "reserve"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "clay",
+      "source": "original render",
+      "url": "./assets/feeder-clay.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    },
+    {
+      "slot": "chalk",
+      "source": "original render",
+      "url": "./assets/feeder-chalk.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    },
+    {
+      "slot": "umber",
+      "source": "original render",
+      "url": "./assets/feeder-umber.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    },
+    {
+      "slot": "coral",
+      "source": "original render",
+      "url": "./assets/feeder-coral.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    },
+    {
+      "slot": "close",
+      "source": "original render",
+      "url": "./assets/feeder-close.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    },
+    {
+      "slot": "parts",
+      "source": "original render",
+      "url": "./assets/feeder-parts.webp",
+      "credit": "Path-traced for this template from code; no third-party material"
+    }
+  ],
+  "responsive": {
+    "portrait": "390x844 frame below 820px or aspect ratio 21/20",
+    "hidden": "the two blurred feeders"
+  },
+  "substitutions": [
+    {
+      "what": "product",
+      "original": "pendant lamp",
+      "replacement": "bird feeder"
+    },
+    {
+      "what": "product images",
+      "replacement": "own path-traced renders"
+    },
+    {
+      "what": "social icons",
+      "replacement": "EN / 中文 switch"
+    }
+  ]
+}

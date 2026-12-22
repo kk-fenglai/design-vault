@@ -1,0 +1,30 @@
+{
+  "title": "Serin · Hanging Stoneware Bird Feeder Shop with Swinging Feeders",
+  "titleZh": "Serin · 会摇摆的悬挂陶制喂鸟器商店",
+  "scope": "site",
+  "category": "电商",
+  "tags": [
+    "Giant wordmark",
+    "Hanging products",
+    "Pendulum swing",
+    "Full-screen steps",
+    "Warm paper",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "超大字标",
+    "悬挂商品",
+    "钟摆摇摆",
+    "整屏切换",
+    "暖纸底色",
+    "中英双语"
+  ],
+  "description": "Single-product shop in four full screens: glazed bird feeders hang on cords over a giant lowercase wordmark, swing when the pointer passes, come apart into labelled pieces, and can be reserved in four glazes.",
+  "descriptionZh": "四屏单品商店：四只釉色喂鸟器用棉绳悬挂在超大小写字标旁，鼠标掠过会摇摆；第三屏拆解展示零件，最后一屏选釉色并预订。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "serin",
+    "Serin"
+  ]
+}
