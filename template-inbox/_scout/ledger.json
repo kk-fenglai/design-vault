@@ -4096,5 +4096,26 @@
       "real company names → fictional"
     ],
     "notes": "Daily run 2026-12-20, theme SaaS Tech; uploaded as draft via Upload template workflow."
+  },
+  {
+    "date": "2026-12-21",
+    "batch": "daily",
+    "source": "motionsites",
+    "url": "https://motionsites.ai/preview/aurex-finance",
+    "domain": "motionsites.ai",
+    "dir": "template-inbox/nettle-jellyfish-treasury-20261221",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Nettle · Glowing Jellyfish Private Treasury Landing Page",
+    "titleZh": "Nettle · 发光水母私人财库落地页",
+    "score": 100,
+    "mode": "按序号",
+    "status": "草稿",
+    "warns": [],
+    "substitutions": [
+      "发光花朵视频 → 自写 WebGL 水母",
+      "Graphik LCG → Manrope;中文 Noto Sans SC 400"
+    ],
+    "notes": "质量关卡 live 线第 1 轮通过:自动测试 12/12,评审 20/25"
   }
 ]
