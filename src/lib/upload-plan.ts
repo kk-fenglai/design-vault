@@ -3,9 +3,11 @@
 // 替换时新文件不会覆盖线上正在用的旧文件;提交成功后才删旧文件。
 // 浏览器先拿计划去直传,提交时服务器用 checkPlan 重新校验客户端交回的计划。
 // 只用相对导入,方便单独测试。
-import type { ErrorKey } from "./i18n";
-import { extOf, mediaTypeOf, mimeOf, MODEL_EXTS } from "./mime";
-import { pickEntry } from "./zip-entry";
+import type { ErrorKey } from "./i18n.ts";
+import { extOf, mediaTypeOf, mimeOf, MODEL_EXTS } from "./mime.ts";
+import { sensitivePaths } from "./sensitive-files.ts";
+import { type ReadRange, ZipDirectoryError, zipEntryNames } from "./zip-directory.ts";
+import { pickEntry } from "./zip-entry.ts";
 
 export const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
 export const MAX_UNZIPPED_BYTES = 300 * 1024 * 1024;
@@ -59,6 +61,24 @@ export function safeRel(rel: string): string | null {
   return rel;
 }
 
+/** 有敏感文件就拒绝,错误里列出文件名;太长时只列前 20 个 */
+function rejectSensitive(paths: string[]) {
+  const found = sensitivePaths(paths);
+  if (found.length) throw new PlanError("sensitiveFiles", found.slice(0, 20).join(", ") + (found.length > 20 ? ` … (+${found.length - 20})` : ""));
+}
+
+/** zip 会原样存下来给人下载,所以里面有敏感文件就整包拒绝。只读文件名,不看内容,也不看包里再套的 zip */
+export async function checkZip(size: number, read: ReadRange): Promise<void> {
+  let names: string[];
+  try {
+    names = await zipEntryNames(size, read);
+  } catch (err) {
+    if (err instanceof ZipDirectoryError) throw new PlanError("zipUnreadable");
+    throw err;
+  }
+  rejectSensitive(names);
+}
+
 const isHtml = (path: string) => /\.html?$/i.test(path);
 
 function file(role: PlannedFile["role"], path: string, size: number): PlannedFile {
@@ -80,6 +100,7 @@ export function planUploads(req: UploadRequest, now = Date.now()): UploadPlan {
       plan.entry = plan.file = `index-${stamp}.html`;
       plan.files.push(file("preview", plan.file, preview.size));
     } else if (ext === "zip") {
+      rejectSensitive(siteFiles.map((f) => f.path));
       const names: string[] = [];
       let total = 0;
       for (const f of siteFiles) {
@@ -133,8 +154,23 @@ const FIXED: Record<Exclude<PlannedFile["role"], "site">, RegExp> = {
   model: /^model-[a-z0-9]+\.[a-z0-9]+$/,
 };
 
+const isPlannedPath = (rel: string) => /^site-[a-z0-9]+\//.test(rel) || Object.values(FIXED).some((re) => re.test(rel));
+
+/**
+ * 从 paths 里挑出可以删的:是直传生成的路径,而且模板现在没在用。
+ * 模板正在用的预览、整站目录、源码包、封面、模型,以及不带时间戳的旧文件,一律留下。
+ */
+export function unusedUploads(item: { entry?: string; file?: string; cover?: string; model?: string }, paths: unknown[]): string[] {
+  const used = new Set([item.entry, item.file, item.cover, item.model]);
+  const siteDir = item.entry?.includes("/") ? `${item.entry.split("/")[0]}/` : null;
+  return paths.filter(
+    (p): p is string => typeof p === "string" && safeRel(p) !== null && isPlannedPath(p) && !used.has(p) && !(siteDir && p.startsWith(siteDir)),
+  );
+}
+
 /** 重新校验客户端交回的计划:路径合法、命名与角色相符、字段指向计划里的文件、大小限制 */
 export function checkPlan(plan: UploadPlan): void {
+  rejectSensitive(plan.files.map((f) => f.path));
   const paths = new Set<string>();
   let total = 0;
   let unzipped = 0;

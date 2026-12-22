@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { apiError, uploadError } from "@/lib/locale";
-import { applyUploads, getItem, removeStale, updateItem, updateItemBytes } from "@/lib/store";
+import { applyUploads, discardUploads, getItem, removeStale, updateItem, updateItemBytes } from "@/lib/store";
 import type { UploadPlan } from "@/lib/upload-plan";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -22,9 +22,12 @@ export async function PUT(req: Request, { params }: Ctx) {
     return apiError("nothingToReplace", 400);
   }
 
+  // 先在副本上处理文件,写回数据库成功后再删旧文件
+  const draft = { ...current };
+  // 没换成时清掉这次新传的文件;draft.file 可能是刚写进存储的粘贴 HTML
+  const discard = () =>
+    discardUploads(id, [...(Array.isArray(plan?.files) ? plan.files.map((f) => f?.path) : []), draft.file]).catch((err) => console.error("discardUploads", id, err));
   try {
-    // 先在副本上处理文件,写回数据库成功后再删旧文件
-    const draft = { ...current };
     const stale = await applyUploads(draft, plan, { htmlCode, clearCover, clearModel });
     const item = await updateItem(id, (it) => {
       it.kind = draft.kind;
@@ -35,10 +38,15 @@ export async function PUT(req: Request, { params }: Ctx) {
       it.model = draft.model;
       it.modelName = draft.modelName;
     });
+    if (!item) {
+      await discard();
+      return apiError("notFound", 404);
+    }
     await removeStale(id, stale);
     await updateItemBytes(id).catch((err) => console.error("updateItemBytes", id, err));
     return NextResponse.json(item);
   } catch (err) {
+    await discard();
     return uploadError(err, "replaceFailed");
   }
 }

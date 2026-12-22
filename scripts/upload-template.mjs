@@ -11,6 +11,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { hasBilingualText, parseScope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS } from "../src/lib/types.ts";
 import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
+import { checkZip, PlanError } from "../src/lib/upload-plan.ts";
 import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
 import { diffFiles, fingerprint } from "../.claude/skills/site-to-template/scripts/gate/fingerprint.mjs";
 
@@ -73,6 +74,10 @@ const objects = [...preview.objects, ...(cover ? [{ rel: coverRel, body: cover, 
 // 和 lib/upload-plan.ts 的 planUploads 同一套命名:zip 存成 source-<t>.zip(详情页的「下载」),解压到 site-<t>/ 做预览
 async function zipPreview(zip) {
   if (zip.length > MAX_UPLOAD_BYTES) throw new Error(`preview.zip 超过 100MB(${zip.length} 字节)`);
+  await checkZip(zip.length, async (start, end) => zip.subarray(start, end)).catch((err) => {
+    if (!(err instanceof PlanError)) throw err;
+    throw new Error(err.key === "sensitiveFiles" ? `preview.zip 里有可能含密钥的文件,删掉再传:${err.param}` : "preview.zip 打不开,可能已损坏");
+  });
   const { unzipSync } = await import("fflate");
   const site = [];
   let unzipped = 0;

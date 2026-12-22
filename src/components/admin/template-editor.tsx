@@ -143,6 +143,12 @@ export function TemplateEditor({ item: initial, draftBase }: { item: VaultItem; 
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : t.deleteFailed);
+      // 没删完的模板已被转成草稿,重新取一次,免得保存时又把它发布出去
+      const now = await requestJson<VaultItem>(`/api/items/${item.id}`, "GET").catch(() => null);
+      if (now) {
+        setItem(now);
+        setStatus(now.status);
+      }
       setDeleting(false);
     }
   }

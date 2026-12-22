@@ -7,7 +7,8 @@ import { LOCALE_COOKIE_OPTIONS, localeFromUrl } from "@/lib/request-locale";
  * 1. /admin…:不是站长就改写到一个不存在的地址,返回的 404 和随便乱输的地址一模一样,访客看不出这里有后台
  *    (只在后台布局里 notFound() 不够:那种 404 带着路由结构,能和普通 404 区分开)。后台页面里的 requireAdmin() 是第二道防线
  * 2. ?lang=zh / ?lang=en:用地址指定语言,并记进 cookie,之后的站内跳转、刷新、接口都用它(规则见 lib/request-locale.ts)。
- *    爬虫和 AI 不带 cookie,没有这个就只能看到英文版;sitemap 和 hreflang 里的中文地址就是 ?lang=zh。
+ *    爬虫和 AI 不带 cookie 和浏览器语言,没有这个就只能看到英文版;sitemap 和 hreflang 里的中文地址就是 ?lang=zh。
+ *    没有 ?lang 时这里什么都不写,由 getLocale() 按 cookie 和浏览器语言判断。
  *    /admin 也走同一套,否则带 ?lang 时它的 404 和乱输的地址语言不同。
  */
 export async function proxy(req: NextRequest) {
