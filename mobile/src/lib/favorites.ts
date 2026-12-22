@@ -35,6 +35,16 @@ export function savedItems(list: SavedEntry[], fresh: ItemSummary[]): ItemSummar
   return list.map((e) => byId.get(e.item.id) ?? e.item);
 }
 
+/**
+ * Saved templates the server no longer lists. Only a list just loaded from the server can say so:
+ * offline (or before the list arrives) nothing counts as taken down.
+ */
+export function takenDownIds(list: SavedEntry[], fresh: ItemSummary[] | null): Set<string> {
+  if (!fresh) return new Set();
+  const listed = new Set(fresh.map((i) => i.id));
+  return new Set(list.map((e) => e.item.id).filter((id) => !listed.has(id)));
+}
+
 export function parseStringList(raw: string | null): string[] {
   try {
     const list = raw ? (JSON.parse(raw) as unknown) : [];

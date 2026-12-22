@@ -52,3 +52,14 @@ test("a matching report gets past the gate (then stops at missing database env)"
     assert.match(r.out, /缺少环境变量 DATABASE_URL|Cannot find package 'postgres'/);
   });
 });
+
+test("preview.zip with a secret file in it is refused by name", async () => {
+  // shop/index.html + shop/.env.local
+  const zip = Buffer.from("UEsDBBQAAAAAAAAAIVxBDEPHBgAAAAYAAAAPAAAAc2hvcC9pbmRleC5odG1sPGh0bWw+UEsDBBQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAc2hvcC8uZW52LmxvY2FsQT0xUEsBAhQDFAAAAAAAAAAhXEEMQ8cGAAAABgAAAA8AAAAAAAAAAAAAAIABAAAAAHNob3AvaW5kZXguaHRtbFBLAQIUAxQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAAAAAAAAAAACAATMAAABzaG9wLy5lbnYubG9jYWxQSwUGAAAAAAIAAgB6AAAAYwAAAAAA", "base64");
+  await withInboxCopy(async (dir) => {
+    await writeFile(path.join(dir, "preview.zip"), zip);
+    const r = await upload(dir, "--dry-run");
+    assert.notEqual(r.code, 0);
+    assert.match(r.out, /可能含密钥的文件.*shop\/\.env\.local/);
+  });
+});

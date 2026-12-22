@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import { requireAdmin } from "@/lib/auth";
+import { draftFilesBase, requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TemplateEditor } from "@/components/admin/template-editor";
@@ -26,7 +26,7 @@ export default async function EditTemplatePage({ params }: Props) {
       <Link href="/admin/templates" className="mb-4 inline-flex items-center gap-1 text-sm text-white/60 hover:text-white">
         <ArrowLeft className="size-4" /> {t.back}
       </Link>
-      <TemplateEditor item={item} />
+      <TemplateEditor item={item} draftBase={await draftFilesBase(item.id)} />
     </>
   );
 }

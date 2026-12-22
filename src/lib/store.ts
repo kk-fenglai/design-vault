@@ -1,9 +1,10 @@
-import { deleteKeys, deletePrefix, headObject, itemKey, itemPrefix, listPrefix, putObject } from "./blob";
+import { deleteKeys, deletePrefix, headObject, itemKey, itemPrefix, listPrefix, putObject, readRange } from "./blob";
 import { sql } from "./db";
 import type { ErrorKey } from "./i18n";
 import { mediaTypeOf } from "./mime";
+import { purgeItems } from "./purge-items";
 import { searchTemplates } from "./search";
-import { checkPlan, MAX_HTML_BYTES, PlanError, type UploadPlan } from "./upload-plan";
+import { checkPlan, checkZip, MAX_HTML_BYTES, PlanError, unusedUploads, type UploadPlan } from "./upload-plan";
 import type { ItemSummary, Scope, VaultItem } from "./types";
 
 // 存储:
@@ -74,6 +75,19 @@ export async function getItem(id: string): Promise<VaultItem | null> {
   return { ...row.meta, views: row.views, prompt: row.prompt ?? undefined, source: row.source ?? undefined };
 }
 
+/** 只取发布状态:/files 每个文件请求都要查一次,不能用 getItem(会读提示词和源码全文) */
+export async function itemStatus(id: string): Promise<VaultItem["status"] | null> {
+  const [row] = await sql<{ status: VaultItem["status"] }[]>`select meta->>'status' as status from items where id = ${id}`;
+  return row?.status ?? null;
+}
+
+/** 给定的 id 里哪些已发布 */
+export async function publishedIds(ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const rows = await sql<{ id: string }[]>`select id from items where id in ${sql(ids)} and meta->>'status' = 'published'`;
+  return new Set(rows.map((r) => r.id));
+}
+
 /** 搜已发布的模板,匹配规则见 search.ts */
 export async function searchItems(query: string) {
   return searchTemplates(await listItems(), query);
@@ -104,15 +118,17 @@ export function updateItem(id: string, patch: (item: VaultItem) => void): Promis
   });
 }
 
-export async function deleteItem(id: string) {
-  return (await deleteItems([id])) > 0;
-}
-
-/** 批量删除,返回实际删除的数量 */
-export async function deleteItems(ids: string[]) {
-  const removed = await sql<{ id: string }[]>`delete from items where id in ${sql(ids)} returning id`;
-  await Promise.all(removed.map((r) => deletePrefix(itemPrefix(r.id))));
-  return removed.length;
+/** 删除模板(文件和记录);没删完的在 failed 里,已转成草稿,可以再删一次 */
+export function deleteItems(ids: string[]) {
+  return purgeItems(ids, {
+    hide: async (all) => {
+      const rows = await sql<{ id: string }[]>`
+        update items set meta = jsonb_set(meta, '{status}', '"draft"') where id in ${sql(all)} returning id`;
+      return rows.map((r) => r.id);
+    },
+    removeFiles: (id) => deletePrefix(itemPrefix(id)),
+    removeRow: (id) => sql`delete from items where id = ${id}`,
+  });
 }
 
 /** 批量改元数据(状态、精选),返回实际修改的数量 */
@@ -129,9 +145,10 @@ export function updateItems(ids: string[], patch: (item: ItemSummary) => void) {
   });
 }
 
-/** 记一次浏览,返回当前计数;模板不存在返回 null */
+/** 记一次浏览,返回当前计数;模板不存在或是草稿返回 null */
 export async function addView(id: string) {
-  const [row] = await sql<{ views: number }[]>`update items set views = views + 1 where id = ${id} returning views`;
+  const [row] = await sql<{ views: number }[]>`update items set views = views + 1
+    where id = ${id} and meta->>'status' = 'published' returning views`;
   return row ? row.views : null;
 }
 
@@ -181,6 +198,13 @@ export async function removeStale(id: string, stale: Stale) {
   }
 }
 
+/** 上传失败后清掉这次新传的文件;模板已不存在时清掉整个目录,存在时只删它没在用的 */
+export async function discardUploads(id: string, paths: unknown[]) {
+  const item = await getItem(id);
+  if (!item) return void (await deletePrefix(itemPrefix(id)));
+  await deleteKeys(unusedUploads(item, paths).map((rel) => itemKey(id, rel)));
+}
+
 export interface UploadOptions {
   /** 粘贴的 HTML 代码,优先于计划里的预览文件 */
   htmlCode?: string;
@@ -202,12 +226,16 @@ export async function applyUploads(item: VaultItem, plan: UploadPlan | undefined
   if (plan) {
     try {
       checkPlan(plan);
+      const heads = await Promise.all(plan.files.map((f) => headObject(itemKey(item.id, f.path))));
+      if (heads.some((h, i) => !h || h.size !== plan.files[i].size)) throw new StoreError("uploadIncomplete");
+      // 浏览器查过一遍,但不能只信它:原包和 zip 格式的 3D 模型会给人下载,这里从存储里读目录再查
+      for (const f of plan.files) {
+        if (f.role !== "site" && f.path.endsWith(".zip")) await checkZip(f.size, (start, end) => readRange(itemKey(item.id, f.path), start, end));
+      }
     } catch (err) {
       if (err instanceof PlanError) throw new StoreError(err.key, err.param);
       throw err;
     }
-    const heads = await Promise.all(plan.files.map((f) => headObject(itemKey(item.id, f.path))));
-    if (heads.some((h, i) => !h || h.size !== plan.files[i].size)) throw new StoreError("uploadIncomplete");
   }
 
   if (html) {

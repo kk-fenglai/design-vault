@@ -17,6 +17,8 @@ export interface Lock {
   loggedIn: boolean;
   /** 免费次数用在了哪个模板;null 表示还没用 */
   freeItemId: string | null;
+  /** 那个模板已下架:详情页打不开,不给链接 */
+  freeItemWithdrawn: boolean;
   inviteCode: string | null;
 }
 
@@ -103,9 +105,13 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
           <>
             <p>
               {t.unlock.used}{" "}
-              <Link href={`/t/${lock.freeItemId}`} className="underline hover:text-white">
-                {t.unlock.usedLink}
-              </Link>
+              {lock.freeItemWithdrawn ? (
+                t.unlock.usedWithdrawn
+              ) : (
+                <Link href={`/t/${lock.freeItemId}`} className="underline hover:text-white">
+                  {t.unlock.usedLink}
+                </Link>
+              )}
             </p>
             <p className="text-white/70">{t.unlock.invite}</p>
             <button type="button" onClick={copyInvite} className={primary}>

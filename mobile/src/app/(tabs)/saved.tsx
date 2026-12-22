@@ -1,24 +1,28 @@
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { useReadyItems } from '@/components/items';
+import { useItems } from '@/components/items';
 import { useT } from '@/components/locale';
 import { PageHead } from '@/components/page-head';
 import { savedStore } from '@/components/saved';
-import { TemplateCard } from '@/components/template-card';
+import { TakenDownCard, TemplateCard } from '@/components/template-card';
 import { Text } from '@/components/text';
-import { savedItems } from '@/lib/favorites';
+import { savedItems, takenDownIds } from '@/lib/favorites';
 import { color } from '@/theme';
 
 export default function SavedScreen() {
   const { t } = useT();
-  const items = savedItems(savedStore.useValue(), useReadyItems());
+  const { feed } = useItems();
+  const saved = savedStore.useValue();
+  const items = savedItems(saved, feed.status === 'ready' ? feed.items : []);
+  const takenDown = takenDownIds(saved, feed.status === 'ready' && !feed.offline ? feed.items : null);
   return (
     <View style={styles.screen}>
       <PageHead title={t('saved')} subtitle={t('savedSubtitle')} />
       <FlatList
         data={items}
         keyExtractor={(i) => i.id}
-        renderItem={({ item }) => <TemplateCard item={item} />}
+        extraData={takenDown}
+        renderItem={({ item }) => (takenDown.has(item.id) ? <TakenDownCard item={item} /> : <TemplateCard item={item} />)}
         contentContainerStyle={styles.list}
         ListEmptyComponent={<Text style={styles.empty}>{t('savedEmpty')}</Text>}
       />

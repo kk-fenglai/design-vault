@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import type { ItemSummary } from '@site/types';
 
-import { isSaved, parseSaved, parseStringList, savedItems, toggleSaved } from './favorites.ts';
+import { isSaved, parseSaved, parseStringList, savedItems, takenDownIds, toggleSaved } from './favorites.ts';
 import { passwordStrength, validEmail, validPassword } from './forms.ts';
 
 function item(id: string, views = 0): ItemSummary {
@@ -31,6 +31,13 @@ test('stored list survives a round trip and drops duplicates and junk', () => {
 test('saved cards prefer fresh data and fall back to the saved copy offline', () => {
   const list = [{ item: item('a', 1), savedAt: 'x' }, { item: item('gone', 2), savedAt: 'y' }];
   assert.deepEqual(savedItems(list, [item('a', 99)]).map((i) => [i.id, i.views]), [['a', 99], ['gone', 2]]);
+});
+
+test('a saved template is marked as taken down only when a fresh server list lacks it', () => {
+  const list = [{ item: item('a'), savedAt: 'x' }, { item: item('gone'), savedAt: 'y' }];
+  assert.deepEqual([...takenDownIds(list, [item('a')])], ['gone']);
+  assert.deepEqual([...takenDownIds(list, null)], []);
+  assert.deepEqual([...takenDownIds(list, [item('a'), item('gone')])], []);
 });
 
 test('interest list keeps unique strings only', () => {

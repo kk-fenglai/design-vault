@@ -1,8 +1,10 @@
 import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
+import { fileAccess, splitFilesSegment } from "@/lib/draft-files";
 import { mimeOf } from "@/lib/mime";
 import { licenseException } from "@/lib/site-config";
-import { getItem, isOwnCover } from "@/lib/store";
+import { storageFailure } from "@/lib/storage-error";
+import { isOwnCover, itemStatus } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
 import { withLicenseFiles } from "@/lib/zip-license";
 
@@ -39,26 +41,45 @@ function cacheControl(rel: string, isHtml: boolean) {
 // 所有文件都带沙箱 CSP:HTML 和 SVG(可内嵌脚本)直接打开时也拿不到本站的同源权限;对图片、视频等无影响
 const SANDBOX = "sandbox allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock";
 
-/** 托管上传的文件 */
-export async function GET(req: Request, { params }: Ctx) {
-  const { id, path: parts } = await params;
-  let rel = safeRel(parts.map(decode).join("/"));
-  if (!rel || !/^[a-zA-Z0-9_-]+$/.test(id)) return new Response("Not found", { status: 404 });
-  // 拒绝也必须是 private / no-store:公共缓存把 200 或 302 存下来再发给别人,就会把源码包和模型漏出去
-  const lockedFile = LOCKED.test(rel);
-  if (lockedFile) {
-    const user = await currentUser();
-    const privateNoStore = { "cache-control": "private, no-store", vary: "cookie" };
-    if (!canAccess(user, id)) return new Response("Forbidden", { status: 403, headers: privateNoStore });
-    // canAccess 只看解锁状态,不看是否发布。草稿除站长外不提供 zip / 模型(和详情页一样)
-    if (!user?.isAdmin) {
-      const item = await getItem(id);
-      if (!item || item.status !== "published") return new Response("Not found", { status: 404, headers: privateNoStore });
-    }
-  }
+const DENIED = { 403: "Forbidden", 404: "Not found", 503: "Service unavailable" } as const;
 
+/** 托管上传的文件:先判断能不能看(草稿只有站长能看,见 lib/draft-files.ts),再取文件 */
+export async function GET(req: Request, { params }: Ctx) {
+  const { id, path } = await params;
+  const { segment, rest } = splitFilesSegment(path.map(decode));
+  const rel = safeRel(rest.join("/"));
+  if (!rel || !/^[a-zA-Z0-9_-]+$/.test(id)) return new Response("Not found", { status: 404 });
+  const locked = LOCKED.test(rel);
+  // 和状态查询同时发出,已发布的模板不用多等一个来回;没通过判断时结果直接丢掉
+  const firstHead = headObject(itemKey(id, rel));
+  firstHead.catch(() => {});
+  const access = await fileAccess({
+    id,
+    segment,
+    locked,
+    secret: process.env.SESSION_SECRET,
+    status: () => itemStatus(id),
+    viewer: async () => {
+      const user = await currentUser();
+      return { isAdmin: Boolean(user?.isAdmin), canAccess: canAccess(user, id) };
+    },
+  });
+  // 拒绝也必须是 private / no-store:公共缓存把 200 或 302 存下来再发给别人,就会把源码包和模型漏出去
+  if (!access.ok) return new Response(DENIED[access.status], { status: access.status, headers: { "cache-control": "private, no-store", vary: "cookie" } });
+
+  const res = await serveFile(req, id, rel, locked, firstHead);
+  if (access.noStore) {
+    res.headers.set("cache-control", "private, no-store");
+    res.headers.set("vary", "cookie");
+    // 预览页去取外站素材时,不把带签名的完整地址放进 Referer
+    res.headers.set("referrer-policy", "strict-origin");
+  }
+  return res;
+}
+
+async function serveFile(req: Request, id: string, rel: string, lockedFile: boolean, firstHead: ReturnType<typeof headObject>) {
   try {
-    let head = await headObject(itemKey(id, rel));
+    let head = await firstHead;
     // 目录地址(如 site/about/)回退到其中的 index.html
     if (!head && !/\.[a-z0-9]+$/i.test(rel)) {
       rel = `${rel}/index.html`;
@@ -139,7 +160,7 @@ export async function GET(req: Request, { params }: Ctx) {
 
     headers["content-length"] = String(size);
     return new Response(await getObject(itemKey(id, rel)), { headers });
-  } catch {
-    return new Response("Not found", { status: 404 });
+  } catch (err) {
+    return storageFailure(err, itemKey(id, rel));
   }
 }

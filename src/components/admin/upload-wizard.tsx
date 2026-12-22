@@ -451,7 +451,7 @@ function BatchUpload() {
         {rows.length > 0 && (
           <ul className="divide-y divide-white/10 rounded-2xl border border-white/10">
             {rows.map((r) => (
-              <li key={r.file.name + r.file.size} className="flex items-center gap-3 px-4 py-2.5 text-sm">
+              <li key={r.file.name + r.file.size} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
                 <span className="w-5 shrink-0">
                   {r.status === "done" && <CheckCircle2 className="size-4 text-emerald-400" />}
                   {r.status === "error" && <XCircle className="size-4 text-red-400" />}
@@ -461,13 +461,13 @@ function BatchUpload() {
                 <span className="shrink-0 text-xs text-white/45">{formatBytes(r.file.size)}</span>
                 <span className="w-28 shrink-0 text-right text-xs">
                   {r.status === "uploading" && <ProgressBar ratio={r.progress} />}
-                  {r.status === "error" && <span className="text-red-400">{r.error}</span>}
                   {r.status === "done" && r.id && (
                     <Link href={`/admin/templates/${r.id}`} className="text-white/70 hover:text-white">
                       {t.editDraft}
                     </Link>
                   )}
                 </span>
+                {r.status === "error" && <p className="w-full break-words pl-8 text-xs text-red-400">{r.error}</p>}
               </li>
             ))}
           </ul>

@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { sql } from "./db";
+import { signFilesSegment } from "./draft-files";
 import { bearerToken, makeToken, safeEqual, signPayload, verifyToken } from "./session-token";
 import { isFreeItem } from "./site-config";
 
@@ -130,6 +131,15 @@ export async function isAdmin() {
  */
 export async function requireAdmin() {
   if (!(await isAdmin())) notFound();
+}
+
+/**
+ * 站长预览草稿用的文件地址前缀,1–2 小时内有效(见 draft-files.ts)。自带站长检查;
+ * 只能在 src/app/(admin) 的页面里调用,不能放进前台页面(draft-files.test.ts 会检查)
+ */
+export async function draftFilesBase(id: string) {
+  await requireAdmin();
+  return `/files/${id}/${signFilesSegment(id, secret())}`;
 }
 
 /**

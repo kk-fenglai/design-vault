@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { fileUrl, type VaultItem } from "@/lib/types";
@@ -25,17 +26,21 @@ export function TemplatePreview({
   version,
   maxHeight = "calc(100dvh - 200px)",
   locked = false,
+  draftBase,
 }: {
   item: VaultItem;
   version?: number;
   maxHeight?: string;
   /** 没解锁:隐藏下载和 3D 模型按钮 */
   locked?: boolean;
+  /** 草稿的签名地址前缀,只有后台编辑页给。没有它时草稿的页面素材加载不出来,改成显示封面并指向后台 */
+  draftBase?: string;
 }) {
   const { locale, t } = useT();
   const [device, setDevice] = useState<(typeof DEVICES)[number]>(DEVICES[0]);
   const bust = (url: string) => (version ? `${url}?v=${version}` : url);
-  const pageUrl = item.entry ? bust(fileUrl(item.id, item.entry)) : null;
+  const draft = item.status === "draft";
+  const pageUrl = item.entry && (!draft || draftBase) ? bust(fileUrl(item.id, item.entry, draft ? draftBase : undefined)) : null;
   const coverUrl = item.cover ? bust(fileUrl(item.id, item.cover)) : null;
 
   return (
@@ -90,6 +95,15 @@ export function TemplatePreview({
         </div>
       )}
 
+      {draft && !draftBase && item.entry && (
+        <p className="mb-3 px-1 text-sm text-amber-200">
+          {t.preview.draftOnly}{" "}
+          <Link href={`/admin/templates/${item.id}`} className="underline hover:text-white">
+            {t.preview.draftOpen}
+          </Link>
+        </p>
+      )}
+
       {pageUrl ? (
         <div
           className="mx-auto overflow-hidden rounded-xl"
@@ -103,7 +117,7 @@ export function TemplatePreview({
         ) : (
           <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
         )
-      ) : (
+      ) : draft && item.entry ? null : (
         <p className="px-4 py-16 text-center text-sm text-white/50">{t.preview.none}</p>
       )}
     </section>
