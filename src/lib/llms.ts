@@ -59,7 +59,7 @@ function intro(items: ItemSummary[]) {
     "",
     `- [All templates](${absoluteUrl("/explore")}): featured and latest templates, plus an FAQ`,
     ...SCOPES.map((s) => `- [${t.scope[s]}](${absoluteUrl(SCOPE_PATH[s])})`),
-    `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not; template-specific exceptions are listed on that page`,
+    `- [Terms of use](${absoluteUrl("/terms")}): personal and commercial end products are allowed; resale as templates, template packs or UI kits is not${exceptions.length ? "; template-specific exceptions are listed on that page" : ""}`,
     `- [Full text for LLMs](${absoluteUrl("/llms-full.txt")}): every template with its summary, tags and what it includes`,
     "",
   ];
@@ -123,7 +123,8 @@ export function textResponse(body: string) {
   return new Response(body, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
-      "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      // 不加 stale-while-revalidate:否则模板下架一天后,CDN 还可能先发一次旧列表
+      "cache-control": "public, max-age=0, s-maxage=600",
     },
   });
 }

@@ -4,6 +4,7 @@ import { messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { pageMeta } from "@/lib/seo";
 import { licenseExceptions, siteConfig } from "@/lib/site-config";
+import { publishedIds } from "@/lib/store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -17,8 +18,9 @@ export default async function TermsPage() {
   const date = siteConfig.terms.effectiveDate.trim();
   const email = siteConfig.terms.contactEmail.trim();
   const discord = siteConfig.discordInvite;
-  // 个别模板的许可例外(数据在 site-config.ts),通用条款不变
-  const exceptions = Object.entries(licenseExceptions);
+  // 个别模板的许可例外(数据在 site-config.ts),通用条款不变;已下架的模板不列
+  const published = await publishedIds(Object.keys(licenseExceptions));
+  const exceptions = Object.entries(licenseExceptions).filter(([id]) => published.has(id));
 
   return (
     <article className="liquid-glass glass-dark mx-auto mt-8 w-full max-w-2xl animate-fade-up rounded-3xl p-6 sm:p-10">
@@ -30,8 +32,10 @@ export default async function TermsPage() {
           <p className="mt-1.5 text-sm leading-relaxed text-white/70">{s.p}</p>
         </section>
       ))}
+      {/* 锚点一直在:没有例外可列时,指向 #license-exceptions 的链接也不会断 */}
+      <div id="license-exceptions" className="scroll-mt-24" />
       {exceptions.length > 0 && (
-        <section id="license-exceptions" className="mt-6 scroll-mt-24">
+        <section className="mt-6">
           <h2 className="text-base font-medium text-white">{messages[locale].license.termsHeading}</h2>
           {exceptions.map(([id, ex]) => (
             <div key={id} className="mt-1.5 text-sm leading-relaxed text-white/70">
