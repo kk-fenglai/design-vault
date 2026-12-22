@@ -36,7 +36,7 @@
 
 - 本地开发:`.env.local`(连 `dev` 分支 + 开发桶)
 - 正式环境的值留底在 `.env.production.local`(不提交、不上传);Vercel 上 Production 用正式库和正式桶,Preview 用 `dev` 分支和开发桶
-- 改变量:`vercel env add <名字> production --force`,改完要重新部署才生效
+- 改变量:`vercel env add <名字> production --force`,改完要重新部署才生效(这时可以用 Redeploy,见「日常发布」)
 
 ## 用 GitHub Actions 上传模板
 
@@ -48,7 +48,7 @@
 
 ## 用 GitHub Actions 给生产库建表
 
-`.github/workflows/db-init.yml` 手动触发(Actions → DB init → Run workflow),在 Environment `Vercel Production` 里用 secret `DATABASE_URL` 运行 `scripts/db-init.mjs`,把 `db/schema.sql` 应用到生产库。只建缺少的表、列和索引,可重复执行。新增表的代码合并上线后跑一次,例如 iOS App 推送用的 `push_tokens`:没建表之前网站照常发布,只是不推送(日志里记一次「push_tokens 表不存在」),`POST /api/push` 会报 500。
+`.github/workflows/db-init.yml` 手动触发(Actions → DB init → Run workflow),在 Environment `Vercel Production` 里用 secret `DATABASE_URL` 运行 `scripts/db-init.mjs`,把 `db/schema.sql` 应用到生产库。只建缺少的表、列和索引,可重复执行。新增表的代码合并并手动部署后跑一次,例如 iOS App 推送用的 `push_tokens`:没建表之前网站照常发布,只是不推送(日志里记一次「push_tokens 表不存在」),`POST /api/push` 会报 500。
 
 ## iOS App 推送
 
@@ -73,11 +73,62 @@
 6. 把本地 `storage/` 搬上去:`node --env-file=<env 文件> scripts/migrate-to-cloud.mjs`(可重复执行,同 id 覆盖)
 7. Vercel:`vercel link --project design-vault`,按上表 `vercel env add`,然后部署
 
-## 日常发布
+## 日常发布:推送只进 GitHub,上线要自己点
 
-- 预览:`vercel deploy`(用 dev 库和开发桶,不影响线上数据)
-- 正式:推送到 GitHub `kk-fenglai/design-vault` 的 `main` 就自动上线(Vercel 项目已连接该仓库,生产分支 `main`);也可以手动 `vercel deploy --prod`
-- 推送其他分支会生成预览部署(用 dev 库和开发桶);提交作者必须是 Vercel 账号的邮箱 `alzy1210@163.com`,否则 Vercel 会拦下部署
+2026-12-22 起,推送任何分支、合并到 `main`,都只更新 GitHub,**不会**再让 Vercel 自动部署。开关是仓库根目录 `vercel.json` 里的 `git.deploymentEnabled: false`,对所有分支有效,包括 `main`([官方说明](https://vercel.com/docs/project-configuration/git-configuration#turning-off-all-automatic-deployments))。想上线时按下面做。
+
+### 上线(推荐做法)
+
+1. 打开 https://vercel.com/dashboard ,点项目 `design-vault`。
+2. 点左侧的 **Deployments**。
+3. 点 **Create Deployment** 按钮。
+4. 在输入框里填 `main`,意思是用 `main` 上最新的代码。想上线某一个提交,就改填它的完整提交号(GitHub 提交页上的一长串字母数字)。
+5. 如果弹出分支选择,选 `main`。选别的分支会用预览的数据库和文件桶。
+6. 再点 **Create Deployment**,等状态变成 **Ready**。
+7. 按下面「确认上线的是哪个提交」核对一次。
+
+步骤来自[官方文档](https://vercel.com/docs/git#creating-a-deployment-from-a-git-reference)。关掉自动部署后这个按钮仍然能用:2024 年有人遇到它被挡住,Vercel 员工[回复已修好](https://github.com/vercel/community/discussions/5888#discussioncomment-8617607)。官方文档没有直接写这一点,我们也还没在本项目上试过。
+
+> ### ⚠️ 上线新代码,不要点旧部署的「Redeploy」
+>
+> **Redeploy 会把那次部署用的旧提交再构建一遍,不会去拿最新的 `main`。** 点完显示成功,网站却还是旧代码。
+>
+> Redeploy 只适合改了环境变量、代码不变的时候,而且要在标着 **Current** 的那一条上点。
+>
+> 依据:[部署接口文档](https://vercel.com/docs/rest-api/deployments/create-a-new-deployment)里,重新部署要另外打开 `withLatestCommit` 才会改用最新提交。后台按钮的[说明页](https://vercel.com/docs/deployments/managing-deployments#redeploy-a-project)没有写明用哪个提交,这里是按接口文档推断的。
+
+### 确认上线的是哪个提交
+
+1. 在项目的 **Deployments** 里找标着 **Current** 的那一条,它就是访客正在看的版本([状态说明](https://vercel.com/docs/deployments/promoting-a-deployment#production-deployment-state))。
+2. 看这一条的分支和提交号,和 GitHub 上 `main` 最新的提交号对比。前 7 位一样就是同一个。
+3. 新部署是 Ready 但没有标 Current,说明它还没对外。点它右边的「…」,选 **Promote**。
+
+不要用 GitHub 仓库页的 Deployments 判断有没有上线:那里的「Vercel Production」是上传模板、建表等 GitHub 工作流留下的记录,不是网站部署。
+
+### 出问题,退回上一版
+
+1. 在项目首页的 **Production Deployment** 卡片上点 **Instant Rollback**。
+2. 选上一版,点 **Continue**,再点 **Confirm Rollback**。它不重新构建,马上生效。
+
+- 免费版只能退回紧挨着的上一版。
+- 环境变量也会回到那一版构建时的值;数据库里的内容不会退回。
+- **退回之后,新的正式部署不会自动对外。** 修好后先照常新建部署,再到项目首页的卡片上点 **Manage**,选新的那一条,点 **Confirm**。这样也会恢复成平时的状态。
+
+步骤来自[官方文档](https://vercel.com/docs/instant-rollback)。
+
+### 部署次数用完时
+
+免费版一天最多 100 次部署,按账号算,同一账号下的其他项目也占次数([官方限额](https://vercel.com/docs/limits#deployments-per-day-hobby))。用完后,这个仓库的提交旁边出现过红叉和 `Deployment rate limited — retry in 24 hours.`,点进去是升级付费的页面。不用升级,线上的旧版照常能打开,等额度恢复再部署。在后台点 Create Deployment 时会显示什么文字,没有确认。
+
+### 其他办法
+
+- **部署钩子**(Settings → Git → Deploy Hooks):打开一个专用网址就部署指定分支的最新代码。现在没有建,也不推荐,因为拿到网址的人都能触发部署([官方说明](https://vercel.com/docs/deploy-hooks))。`git.deploymentEnabled: false` 会不会挡住它,官方文档没写,没有确认。
+- **`vercel deploy --prod`**:上传的是[本机文件夹里的文件](https://vercel.com/docs/deployments#vercel-cli),不是 GitHub 上的 `main`,没提交的改动也会跟着上线,所以平时不用。不带 `--prod` 是预览部署,用 dev 库和开发桶,不影响线上数据。
+
+### 还要知道
+
+- 开关写在代码里。[有人实测](https://github.com/zachshallbetter/cuda-compatibility/pull/270)推送时看的是这次提交自己的 `vercel.json`;官方文档没写明,没有确认。所以在加开关之前建的分支,要先合并最新的 `main`,否则推送时可能还会产生预览部署。
+- 提交作者必须是 Vercel 账号的邮箱 `alzy1210@163.com`,否则 Vercel 会拦下部署。
 
 ## 以后切到 AWS
 
