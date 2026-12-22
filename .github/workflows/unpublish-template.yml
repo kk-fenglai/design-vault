@@ -1,0 +1,51 @@
+name: Unpublish template
+
+# 手动运行:把一个已发布的模板改回草稿(只改 status,不删除、不碰文件)。重新发布在后台操作
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "模板编号:详情页地址 /t/ 后面的 12 位字符,例如 0123456789ab"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unpublish-template
+  cancel-in-progress: false
+
+jobs:
+  # 不写 environment,这个任务拿不到生产密钥
+  check-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Only main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::只能从 main 运行:在 Run workflow 里把分支选成 main。没有读取密钥,什么都没改"
+            exit 1
+          fi
+
+  unpublish:
+    needs: check-branch
+    runs-on: ubuntu-latest
+    environment: Vercel Production
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Unpublish
+        env:
+          TEMPLATE_ID: ${{ inputs.id }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/unpublish-template.mjs
