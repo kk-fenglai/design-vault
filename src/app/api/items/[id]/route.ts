@@ -2,7 +2,7 @@ import { after, NextResponse } from "next/server";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
 import { isVisible, itemForViewer } from "@/lib/item-access";
-import { setStatus } from "@/lib/publish";
+import { addedAt, setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
 import { deleteItems, getItem, updateItem } from "@/lib/store";
@@ -13,13 +13,14 @@ type Ctx = { params: Promise<{ id: string }> };
 
 /**
  * 模板详情(公开,iOS App 用):草稿对非站长 404;没解锁时不含提示词和源码,带 locked: true。
+ * createdAt 给的是发布时间,和列表接口一致。
  * 认 cookie 和 Authorization: Bearer 两种登录;按用户返回不同内容,所以不让共享缓存
  */
 export async function GET(_req: Request, { params }: Ctx) {
   const { id } = await params;
   const [item, user] = await Promise.all([getItem(id), currentUser()]);
   if (!item || !isVisible(item, Boolean(user?.isAdmin))) return apiError("notFound", 404);
-  return NextResponse.json(itemForViewer(item, canAccess(user, id)), { headers: { "cache-control": "private, no-store" } });
+  return NextResponse.json({ ...itemForViewer(item, canAccess(user, id)), createdAt: addedAt(item) }, { headers: { "cache-control": "private, no-store" } });
 }
 
 /** 编辑元数据(仅站长):{ featured?, status?, title?, description?, scope?, category?, tags?, prompt?, source? } */

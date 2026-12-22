@@ -115,7 +115,7 @@ const SECRET = "publish-test-secret";
 Object.assign(process.env, { SESSION_SECRET: SECRET, ADMIN_EMAIL: "owner@example.com", DISCORD_WEBHOOK_URL: "https://discord.example/hook", EXPO_PUSH_URL: "https://expo.example/send" });
 const load = (path: string) => import(new URL(path.split("/").map(encodeURIComponent).join("/"), SRC).href);
 const create = (await load("app/api/items/route.ts")) as { GET: (r: Request) => Promise<Response>; POST: (r: Request) => Promise<Response> };
-const { PATCH } = (await load("app/api/items/[id]/route.ts")) as { PATCH: (r: Request, c: { params: Promise<{ id: string }> }) => Promise<Response> };
+const { GET: getOne, PATCH } = (await load("app/api/items/[id]/route.ts")) as { GET: (r: Request, c: { params: Promise<{ id: string }> }) => Promise<Response>; PATCH: (r: Request, c: { params: Promise<{ id: string }> }) => Promise<Response> };
 const bulk = (await load("app/api/items/bulk/route.ts")) as { POST: (r: Request) => Promise<Response> };
 
 let sent: { discord: string[]; push: string[] };
@@ -160,6 +160,8 @@ for (const [way, set] of Object.entries(WAYS)) {
     await set("olddraft", "published");
     assert.deepEqual(await order(), ["olddraft", "newer"]);
     assert.equal((await newest())[0].createdAt.slice(0, 10), today, "the iOS app sorts by createdAt itself");
+    const one = (await (await getOne(new Request("http://x/api"), { params: Promise.resolve({ id: "olddraft" }) })).json()) as { createdAt: string };
+    assert.equal(one.createdAt, (await newest())[0].createdAt, "the app shows the same date in the list and on the detail screen");
 
     const explore = renderToStaticMarkup(await (await load("app/(site)/explore/page.tsx")).default());
     assert.ok(explore.indexOf('href="/t/olddraft"') < explore.indexOf('href="/t/newer"') && explore.includes('href="/t/olddraft"'));
