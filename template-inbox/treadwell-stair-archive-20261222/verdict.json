@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "608da75134bd31a4a95ee799d404d3136489298874a246a50f6c75e570a9f0d6",
+      "files": {
+        "preview.html": "d57bb527480ce4c32ce9a7e4fd3512b150a416d5de1402be3ebb6aff0f9feed6",
+        "App.tsx": "fa5bb141205fa4b2c20ec2edca8cee526efaef48f7061b14f55e3577245e940c",
+        "prompt.md": "5290e1950f0fbaa618d79e489f03ae9896508ccb387069dffd0bb53dc8a5b442",
+        "cover.webp": "5f5c34cd76bb6f4c7d8d3de7c592357aadf4d086f8cce347ea1b9f3099f50026",
+        "meta.json": "d149415b538c28b8ed4f94d73d6cfeb5cceb7b048345ef3f42d3ae36eb5c1b12"
+      },
+      "startedAt": "2026-12-22T19:10:51.902Z",
+      "selfTest": {
+        "at": "2026-12-22T19:10:51.896Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 29263,
+              "preview.zip": null,
+              "cover.webp": 65028
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 236,
+              "pageWeightBytes": 739773
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Treadwell",
+                "TREADWELL"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-22T19:11:06.036Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-22T19:11:14.115Z",
+        "files": {
+          "first-1440.png": "0224ce7bc27a2c04996f80344f5155e8d010e7b49051e7e15b86ac051ade9d80",
+          "full-1440.png": "b1c595a85c4a19612f30aaf473ff660f0ee70472161fb99d3d6bfcf89d5961fa",
+          "dense-1440.png": "44a2151f8acbf5f0ce0876beb9648d8adb489a69a5a52dc6d4f7205b97d98fc6",
+          "zh-full-1440.png": "055e8e9a2dc8f89bdf428d6ed1fe12e5a0c85970b347bded221728db3aa22699",
+          "first-390.png": "44a4f6aaad2d61f22a011b5738b8081ffe3cf58f51d9126b617ca791bbcc6ebf",
+          "full-390.png": "2beaef8ff99ab0c949b759c5524d8b2d567b2f0c551f36510d7ea9f847c055e8",
+          "dense-390.png": "5b276191e9deb35fdc77f92be62b9f515df5d19b3331644f179d5aff20904543",
+          "zh-full-390.png": "b4887371c5f179a63a4d66f50fd20f4c32c85e335978c4733a89f07f8019c306"
+        }
+      },
+      "review": {
+        "at": "2026-12-22T19:11:50.750Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-390.png",
+                "where": "标题下方简介的第二、三行",
+                "why": "日期「3 月 28 日」被拆成两行,末行只剩「28 日。」,断行难看"
+              },
+              {
+                "shot": "zh-full-390.png",
+                "where": "顶栏 TREADWELL 下方的中文小标语",
+                "why": "字号过小且字距拉得很开,笔画发糊,几乎读不清"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "大标题第一行「EVERY STEP」右端",
+                "why": "文字几乎贴到屏幕右边缘(约剩 5px),左侧边距约 18px,也超出上方导航卡和下方卡片墙的右边界,左右边距不一致"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "右侧三列卡片墙",
+                "why": "同列卡片上下间隙约 4px,列间距约 15px,上下明显偏挤"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 5,
+            "deductions": []
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "按钮行下方、卡片墙的上边缘",
+                "why": "卡片在浅色背景上被一条水平线直接切断,没有渐隐或容器边界,顶部残留的照片碎片像截断错误"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "导航右上角的搜索按钮",
+                "why": "灰色小方块圆角很小,贴在白色导航卡的直角边上,和页面其他大圆角、圆形按钮不是一套"
+              }
+            ]
+          }
+        },
+        "total": 22,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}

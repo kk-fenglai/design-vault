@@ -1,0 +1,67 @@
+{
+  "source": "Reference was a 6-second preview recording (one screen at 1468x1080). No live DOM, so values are estimates read from frames and scaled to a 1440 reference.",
+  "scope": "site",
+  "category": "SaaS",
+  "brand": "Braidline (fictional data-sync platform)",
+  "tokens": {
+    "colors": {
+      "background": "#fdfdfd",
+      "foreground": "#0b0b0b",
+      "headlineMuted": "#4a4a4a",
+      "muted": "#6b6b6b",
+      "line": "#e8e8e8",
+      "accent": "#2b33ff",
+      "panelLight": "#c6c6c6",
+      "panelDark": "#232323",
+      "beadDark": "#2a2a2a",
+      "beadLight": "#dcdcdc"
+    },
+    "fonts": {
+      "en": { "sans": "Geist 400/500/600", "mono": "Geist Mono 400/500", "note": "Reference uses a neo-grotesk with very tight display tracking; Geist is the Google Fonts stand-in." },
+      "zh": { "title": "Noto Sans SC 600", "body": "Noto Sans SC 400", "reason": "neutral sans, SaaS / tech row of the font table" }
+    },
+    "type": {
+      "h1": "84px / 1.04, 600, -0.045em; line 1 #4a4a4a, line 2 #0b0b0b",
+      "h2": "36px / 1.1, 600, -0.03em",
+      "h3": "22px / 1.25, 600, -0.02em",
+      "cardTitle": "17px / 1.3, 600, -0.01em",
+      "body": "16px / 1.6, 400, #6b6b6b",
+      "small": "13.5px / 1.55, 400, #6b6b6b",
+      "mono": "11px, 500, 0.08em uppercase"
+    },
+    "layout": { "container": "full bleed; 40px side padding", "split": "hero splits 51% / 49% at x=733 of 1440", "nav": "58px, cells 184px wide with 1px left borders, last cell filled accent", "bands": "48px empty ruled bands between blocks" }
+  },
+  "sections": [
+    { "role": "nav", "skeleton": "logo + name left; right: language cell, 3 link cells, accent CTA cell" },
+    { "role": "hero", "skeleton": "left half: mono status chip, two-line headline (gray then black), paragraph, black filled + outlined button; right half: full-height 3D bead-rope X on a gray panel" },
+    { "role": "features", "skeleton": "left: h3 + small note pinned to bottom; right: 4 ruled cells with 18px line icon, title, 3-line description" },
+    { "role": "steps", "skeleton": "added: 3 ruled cells, mono step numbers, title, text, mono meta" },
+    { "role": "stats", "skeleton": "added: 4 ruled cells with 64px numbers" },
+    { "role": "grid", "skeleton": "added: source types, 4x3 ruled mono cells" },
+    { "role": "pricing", "skeleton": "added: 3 ruled tiers, middle tier has 3px accent top bar" },
+    { "role": "cta", "skeleton": "added: black band, two-line headline, accent + outline buttons" },
+    { "role": "footer", "skeleton": "added: ruled columns, mono bottom bar" }
+  ],
+  "motion": {
+    "hero3d": "beads flow continuously along twisted strands; hovering the panel inverts panel and bead colors over ~600ms; pointer tilts the sculpture by up to 0.12 rad",
+    "load": "hero copy rises 24px with 80ms stagger",
+    "reveal": "sections below the hero fade up 24px once in view",
+    "hover": "buttons invert / darken in 200ms; nav cells get #f3f3f3 background"
+  },
+  "patterns": [
+    "Every block sits in a ruled grid: 1px #e8e8e8 lines, no gaps, no cards floating on a background.",
+    "Zero border radius anywhere, including buttons and chips (chip excepted: 2px).",
+    "One accent blue, used only on the nav CTA cell, the status dot, the featured price bar and the CTA band button.",
+    "Mono uppercase micro-labels carry all metadata.",
+    "Display type is tight (-0.045em) and set in two tones: gray first line, black second."
+  ],
+  "principles": [
+    { "trigger": "depth", "decision": "No drop shadows except the 1px chip lift", "why": "the grid lines alone carry structure", "restraint": true },
+    { "trigger": "imagery", "decision": "Only one visual: the 3D bead sculpture; no photos, illustrations or logos", "why": "keeps the page monochrome around one object", "restraint": true },
+    { "trigger": "color", "decision": "Black, white and grays plus one blue", "why": "blue reads as the only action color", "restraint": true },
+    { "trigger": "corners", "decision": "Square corners on buttons, cells and panel", "why": "matches the ruled grid", "restraint": true }
+  ],
+  "assets": [
+    { "slot": "hero visual", "kind": "procedural three.js", "note": "drawn in code, no files" }
+  ]
+}

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treadwell · A photographic archive of staircases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f5f4ef; --ink: #0f0f0e; --muted: #62615d; --photo: #a9a8a5;
+  --red: #ef5d44; --yellow: #fcdd71; --blue: #9fd5f7; --cream: #f9f6f1; --dark: #151515;
+  --u: min(calc(100vw / 1280), calc(100vh / 800));
+  --u: min(calc(100vw / 1280), calc(100svh / 800));
+  --display: "Archivo", "Noto Sans SC", sans-serif;
+  --sans: "Inter", "Noto Sans SC", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); overflow-x: clip; }
+body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: var(--paper); }
+
+/* header sheet, hangs from the top edge */
+.hdr { position: absolute; z-index: 10; top: 0; left: calc(40 * var(--u)); right: calc(40 * var(--u)); height: calc(142 * var(--u)); background: #fff; border-radius: 0 0 22px 22px; box-shadow: 0 0 0 1px rgba(15,15,14,.08), 0 16px 36px -24px rgba(15,15,14,.3); }
+.util { height: calc(40 * var(--u)); display: flex; align-items: center; padding-left: calc(29 * var(--u)); border-bottom: 1px solid rgba(15,15,14,.08); font-size: max(12px, calc(12.44 * var(--u))); font-weight: 500; line-height: 1.2; }
+.util .tel { display: flex; align-items: center; gap: calc(10 * var(--u)); white-space: nowrap; }
+.util .tel svg { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+.vr { width: 1px; height: calc(19 * var(--u)); margin: 0 calc(24 * var(--u)); background: rgba(15,15,14,.16); }
+.unav { margin-left: auto; width: calc(530 * var(--u)); display: flex; justify-content: space-between; padding-right: calc(34 * var(--u)); white-space: nowrap; }
+.search { width: calc(39 * var(--u)); height: calc(39 * var(--u)); display: grid; place-items: center; background: #e8e7e2; border-radius: 5px 0 0 5px; font-size: max(12px, calc(12.44 * var(--u))); font-weight: 500; transition: background-color .25s; }
+.search:hover { background: var(--yellow); }
+.search svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.mainrow { height: calc(102 * var(--u)); display: flex; align-items: center; padding: 0 calc(35 * var(--u)) 0 calc(29 * var(--u)); font-size: max(13px, calc(14.67 * var(--u))); font-weight: 500; }
+.logo { display: block; white-space: nowrap; }
+.logo b { display: block; font: 900 calc(31 * var(--u))/1 var(--display); letter-spacing: -.045em; }
+.logo small { display: block; margin-top: calc(5 * var(--u)); font-size: calc(8.5 * var(--u)); line-height: 1.1; letter-spacing: .03em; color: var(--muted); }
+.mainnav { display: flex; align-items: center; margin-left: calc(38 * var(--u)); gap: calc(34 * var(--u)); white-space: nowrap; }
+.mainnav .go { display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.mainnav .sep { width: 1px; height: calc(28 * var(--u)); background: rgba(15,15,14,.16); }
+.circ { flex: none; display: grid; place-items: center; width: calc(24 * var(--u)); height: calc(24 * var(--u)); border-radius: 50%; background: var(--ink); color: #fff; }
+.circ svg { width: 58%; height: 58%; transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.go:hover .circ svg { transform: translateX(3px); }
+.line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .35s cubic-bezier(.16,1,.3,1); padding-bottom: 2px; }
+a:hover > .line, a.line:hover { background-size: 100% 1.5px; }
+.lang { display: flex; margin-left: auto; margin-right: calc(24 * var(--u)); padding: 3px; border-radius: 99px; background: #eceae4; font-size: max(12px, calc(12.44 * var(--u))); }
+.lang button { min-width: calc(34 * var(--u)); height: calc(26 * var(--u)); padding: 0 calc(8 * var(--u)); border-radius: 99px; line-height: 1; white-space: nowrap; }
+.lang button[aria-pressed="true"] { background: #fff; }
+.menu-btn { display: flex; align-items: center; gap: calc(18 * var(--u)); height: calc(44 * var(--u)); }
+.bars { position: relative; display: block; width: calc(24 * var(--u)); height: calc(16 * var(--u)); }
+.bars i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .2s; }
+.bars i:nth-child(1) { top: 0; } .bars i:nth-child(2) { top: calc(50% - 1px); } .bars i:nth-child(3) { bottom: 0; }
+.menu-btn[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(calc(8 * var(--u) - 1px)) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .bars i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(calc(-8 * var(--u) + 1px)) rotate(-45deg); }
+.cta { display: flex; gap: 2px; margin-left: calc(38 * var(--u)); }
+
+/* the button pair: rounded slab + ticket disc */
+.pill { display: grid; place-items: center; height: calc(63 * var(--u)); padding: 0 calc(26 * var(--u)); border-radius: 22px; background: var(--ink); color: #fff; font-size: calc(16 * var(--u)); font-weight: 600; white-space: nowrap; transition: background-color .25s, color .25s; }
+.tick { flex: none; display: grid; place-items: center; width: calc(63 * var(--u)); height: calc(63 * var(--u)); border-radius: 50%; background: var(--ink); color: #fff; transition: background-color .25s, color .25s; }
+.tick svg { width: 44%; height: 44%; rotate: -45deg; transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.pill:hover, .tick:hover { background: var(--red); color: var(--ink); }
+.tick:hover svg { transform: rotate(45deg); }
+
+/* menu sheet */
+.panel { position: absolute; z-index: 9; top: calc(100% + 10px); right: 0; width: min(100%, 420px); padding: 14px 26px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(15,15,14,.08), 0 16px 36px -24px rgba(15,15,14,.3); opacity: 0; visibility: hidden; transform: translateY(-14px); transition: opacity .25s, transform .4s cubic-bezier(.16,1,.3,1), visibility 0s .25s; }
+.panel.open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .4s cubic-bezier(.16,1,.3,1); }
+.panel a { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(15,15,14,.12); font: 900 26px/1.1 var(--display); letter-spacing: -.03em; }
+.panel a span:last-child { font: 500 14px/1 var(--sans); letter-spacing: 0; color: var(--muted); }
+.panel a:hover { color: #c0351d; }
+.panel label { display: block; margin-top: 18px; font-size: 14px; font-weight: 500; }
+.panel input { width: 100%; height: 48px; margin-top: 8px; padding: 0 16px; border: 1px solid rgba(15,15,14,.3); border-radius: 14px; background: var(--paper); font: 400 16px var(--sans); color: var(--ink); }
+.panel input::placeholder { color: var(--muted); }
+
+/* copy column */
+.hero { position: absolute; z-index: 2; left: calc(86 * var(--u)); top: calc(203 * var(--u)); width: calc(480 * var(--u)); }
+h1 { font: 900 calc(71.1 * var(--u))/.96 var(--display); letter-spacing: -.06em; word-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+h1 .ln { display: block; overflow: hidden; padding: .04em .06em .04em 0; margin-right: -.2em; margin-bottom: -.02em; }
+h1 .ln > span { display: block; }
+.hero p { margin-top: calc(38 * var(--u)); max-width: calc(452 * var(--u)); font-size: max(14px, calc(16 * var(--u))); line-height: 1.5; text-wrap: pretty; }
+.hero p strong { font-weight: 700; }
+.acts { display: flex; align-items: center; margin-top: calc(36 * var(--u)); gap: 2px; }
+.acts .go { display: flex; align-items: center; gap: calc(18 * var(--u)); margin-left: calc(32 * var(--u)); font-size: calc(16 * var(--u)); font-weight: 600; white-space: nowrap; }
+.acts .circ { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+
+/* three looping columns; each holds its tiles twice and travels exactly half its height */
+.wall { position: absolute; top: 0; bottom: 0; left: calc(576 * var(--u)); right: calc(62 * var(--u)); overflow: hidden; }
+.shaft { position: absolute; top: 0; bottom: 0; width: 32%; }
+.shaft:nth-child(1) { left: 0; } .shaft:nth-child(2) { left: 34%; } .shaft:nth-child(3) { left: 68%; }
+.shaft:nth-child(4) { display: none; }
+.col { position: absolute; left: 0; right: 0; top: 0; }
+.down { animation: down 48s linear infinite; }
+.up { animation: up 48s linear infinite; }
+.shaft:nth-child(2) .col { animation-delay: -14s; }
+.shaft:nth-child(3) .col { animation-delay: -27s; }
+.shaft:nth-child(4) .col { animation-delay: -8s; }
+.wall:hover .col { animation-play-state: paused; }
+@keyframes down { from { transform: translate3d(0,-50%,0); } to { transform: none; } }
+@keyframes up { from { transform: none; } to { transform: translate3d(0,-50%,0); } }
+.cell { position: relative; overflow: hidden; width: 100%; aspect-ratio: 205 / 278; margin-bottom: 4px; border-radius: 22px; container-type: inline-size; }
+.cell img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.cell:hover img { transform: scale(1.05); }
+.ph { background: var(--photo); }
+.red { background: var(--red); } .yellow { background: var(--yellow); } .blue { background: var(--blue); }
+.cream { background: var(--cream); box-shadow: inset 0 0 0 1px #dcd8ce; }
+.dark { background: var(--dark); color: #fff; }
+.card { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 8cqw; font-size: 7cqw; font-weight: 500; line-height: 1.3; }
+.card .big { font: 900 34cqw/.86 var(--display); letter-spacing: -.06em; }
+.card .say { text-wrap: balance; word-spacing: .1em; font: 900 15.5cqw/1 var(--display); letter-spacing: -.045em; }
+.card svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+
+/* entrance */
+@keyframes sheet { from { transform: translateY(-130%); } to { transform: none; } }
+@keyframes line { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes shaft-down { from { opacity: 0; transform: translateY(-160px); } to { opacity: 1; transform: none; } }
+@keyframes shaft-up { from { opacity: 0; transform: translateY(160px); } to { opacity: 1; transform: none; } }
+.hdr { animation: sheet .95s cubic-bezier(.16,1,.3,1) both; }
+h1 .ln > span { animation: line 1s cubic-bezier(.16,1,.3,1) both; }
+h1 .ln:nth-child(1) > span { animation-delay: .3s; } h1 .ln:nth-child(2) > span { animation-delay: .385s; }
+h1 .ln:nth-child(3) > span { animation-delay: .47s; } h1 .ln:nth-child(4) > span { animation-delay: .555s; }
+.hero p { animation: rise .9s cubic-bezier(.25,1,.5,1) .72s both; }
+.acts { animation: rise .8s cubic-bezier(.25,1,.5,1) .84s both; }
+.shaft { animation: shaft-down 1.6s cubic-bezier(.22,1,.36,1) .1s both; }
+.shaft:nth-child(even) { animation-name: shaft-up; }
+
+/* Chinese */
+html[lang="zh-CN"] h1 { letter-spacing: -.02em; line-height: 1.08; font-size: calc(68 * var(--u)); }
+html[lang="zh-CN"] .logo small { letter-spacing: .3em; }
+html[lang="zh-CN"] .card .say, html[lang="zh-CN"] .panel a { letter-spacing: 0; line-height: 1.2; word-break: keep-all; }
+
+/* very wide windows get a fourth column */
+@media (min-aspect-ratio: 2/1) {
+  .shaft { width: 23.5%; }
+  .shaft:nth-child(2) { left: 25.5%; } .shaft:nth-child(3) { left: 51%; } .shaft:nth-child(4) { display: block; left: 76.5%; }
+}
+
+/* phones on their side */
+@media (min-aspect-ratio: 1/1) and (max-height: 559px) {
+  :root { --u: calc(100svh / 600); }
+  .util, .mainnav, .hdr .cta { display: none; }
+  .hdr { height: 60px; } .mainrow { height: 60px; }
+  .hero { left: 40px; top: 84px; width: 46vw; } .wall { left: 52vw; right: 24px; }
+  .stage { min-height: 340px; } .hero { top: 74px; } h1, html[lang="zh-CN"] h1 { font-size: min(10.5svh, 6vw); } .hero p { margin-top: 10px; line-height: 1.4; } .acts { margin-top: 10px; }
+}
+
+/* portrait: copy on top, columns fill the rest of the screen */
+@media (max-aspect-ratio: 1/1) {
+  :root { --u: min(calc(100vw / 390), 1.5px); }
+  .stage { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100svh; }
+  .util, .mainnav, .hdr .cta { display: none; }
+  .hdr { left: 12px; right: 12px; height: calc(60 * var(--u)); }
+  .mainrow { height: 100%; padding: 0 16px; font-size: calc(15 * var(--u)); }
+  .logo b { font-size: calc(24 * var(--u)); } .logo small { font-size: calc(7.6 * var(--u)); margin-top: calc(3 * var(--u)); }
+  .lang { margin-right: calc(12 * var(--u)); font-size: calc(12 * var(--u)); }
+  .lang button { min-width: 0; padding: 0 calc(8 * var(--u)); }
+  .menu-btn { gap: calc(9 * var(--u)); } .bars { width: calc(20 * var(--u)); height: calc(14 * var(--u)); }
+  .menu-btn[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(calc(7 * var(--u) - 1px)) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(calc(-7 * var(--u) + 1px)) rotate(-45deg); }
+  .hero { position: relative; left: 0; top: 0; width: 100%; padding: calc(84 * var(--u)) 18px 18px; }
+  h1 { font-size: min(14.8vw, 9svh); }
+  html[lang="zh-CN"] h1 { font-size: min(15.7vw, 9svh); }
+  .hero p { margin-top: calc(18 * var(--u)); max-width: 560px; font-size: calc(15.5 * var(--u)); line-height: 1.42; }
+  .acts { margin-top: calc(18 * var(--u)); }
+  .pill { height: calc(50 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: 18px; font-size: calc(15 * var(--u)); }
+  .tick { width: calc(50 * var(--u)); height: calc(50 * var(--u)); }
+  .acts .go { margin-left: calc(17 * var(--u)); gap: calc(12 * var(--u)); font-size: calc(15 * var(--u)); }
+  .acts .circ { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+  .wall { position: relative; left: 0; right: 0; flex: 1 0 34svh; margin: 0 12px; }
+  .cell { border-radius: 16px; margin-bottom: 3px; }
+  .card { font-size: 9.6cqw; line-height: 1.2; } .card .big { font-size: 38cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="hero">
+    <h1><span class="ln"><span>Every step</span></span><span class="ln"><span>tells a</span></span><span class="ln"><span>second</span></span><span class="ln"><span>storey</span></span></h1>
+    <p>Treadwell keeps black-and-white photographs of stairs from towers, mills and back doors. See them at <strong>The Long Way Up</strong>, open until 28 March.</p>
+    <div class="acts">
+      <a class="pill" href="#tickets">Tickets</a><a class="tick" href="#tickets" aria-label="Buy a ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></a>
+      <a class="go" href="#stairwells"><span class="line">Stairwells</span><span class="circ"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a>
+    </div>
+  </main>
+  <div class="wall">
+    <div class="shaft"><div class="col down">
+      <div class="cell red"><div class="card"><span>Water tower</span><span class="big">214</span><span>steps, and no lift</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/27976847/pexels-photo-27976847.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Looking down a six-sided stairwell" width="560" height="760"></div>
+      <div class="cell blue"><div class="card"><span>Pitch</span><span class="big">38°</span><span>Steep enough to need the rail</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/2637851/pexels-photo-2637851.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Stone spiral stair with an iron rail" width="560" height="760"></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/13516950/pexels-photo-13516950.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="A climber pausing beside a concrete column" width="560" height="760"></div>
+    </div></div>
+    <div class="shaft"><div class="col up">
+      <div class="cell yellow"><div class="card"><span class="say">Going up</span><span></span></div><svg viewBox="0 0 205 150" aria-hidden="true"><path d="M0 150V126H34V101H68V76H102V51H136V26H170V1H205V150Z" fill="#0f0f0e"/></svg></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/929280/pexels-photo-929280.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="White stair curling around a round floor" width="560" height="760"></div>
+      <div class="cell dark"><div class="card"><span>Plate 031</span><span class="say">Mind the last step.</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/36873625/pexels-photo-36873625.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Railing shadows folding over dark steps" width="560" height="760"></div>
+      <div class="cell red"><div class="card"><span>Plate 077</span><span class="big">3 <span style="font-size:.4em;letter-spacing:-.03em">a.m.</span></span><span>The quietest hour in any stairwell</span></div></div>
+    </div></div>
+    <div class="shaft"><div class="col down">
+      <div class="cell ph"><img src="https://images.pexels.com/photos/7209396/pexels-photo-7209396.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Round stairwell seen from below" width="560" height="760"></div>
+      <div class="cell cream"><div class="card"><span>Riser</span><span class="big">17</span><span>cm, the height a knee expects</span></div></div>
+      <div class="cell yellow"><div class="card"><span>On show</span><span class="say">The long way is the good way.</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/2453602/pexels-photo-2453602.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Concrete steps beside a sloping wall" width="560" height="760"></div>
+      <div class="cell blue"><div class="card"><span class="say">Going up</span><span></span></div><svg viewBox="0 0 205 150" aria-hidden="true"><path d="M0 150V126H34V101H68V76H102V51H136V26H170V1H205V150Z" fill="#0f0f0e"/></svg></div>
+    </div></div>
+    <div class="shaft"><div class="col up">
+      <div class="cell ph"><img src="https://images.pexels.com/photos/2637851/pexels-photo-2637851.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Stone spiral stair with an iron rail" width="560" height="760"></div>
+      <div class="cell red"><div class="card"><span>Plate 077</span><span class="big">3 <span style="font-size:.4em;letter-spacing:-.03em">a.m.</span></span><span>The quietest hour in any stairwell</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/929280/pexels-photo-929280.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="White stair curling around a round floor" width="560" height="760"></div>
+      <div class="cell cream"><div class="card"><span>Riser</span><span class="big">17</span><span>cm, the height a knee expects</span></div></div>
+      <div class="cell ph"><img src="https://images.pexels.com/photos/7209396/pexels-photo-7209396.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=560&h=760" alt="Round stairwell seen from below" width="560" height="760"></div>
+    </div></div>
+  </div>
+  <header class="hdr">
+    <div class="util">
+      <a class="tel" href="tel:04175550142"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.8 9.6 3l1.5 5-2.3 2a13 13 0 0 0 5.2 5.2l2-2.300 5 1.500.2 3a3 3 0 0 1-3.200 3C10 20 4 14 3.600 6a3 3 0 0 1 3-3.200Z"/></svg><span>Reading room: 0417 555 0142</span></a><span class="vr"></span>
+      <a class="tel" href="tel:04175550143"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.8 9.6 3l1.5 5-2.3 2a13 13 0 0 0 5.2 5.2l2-2.300 5 1.500.2 3a3 3 0 0 1-3.200 3C10 20 4 14 3.600 6a3 3 0 0 1 3-3.200Z"/></svg><span>Print desk: 0417 555 0143</span></a>
+      <nav class="unav" aria-label="More"><a class="line" href="#walks">Walks</a><a class="line" href="#talks">Talks</a><a class="line" href="#prints">Prints</a><a class="line" href="#visit">Visit</a><a class="line" href="#lend">Lend a stair</a></nav>
+      <button class="search" type="button" aria-label="Search the archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="m15 15 5.500 5.500"/></svg></button>
+    </div>
+    <div class="mainrow">
+      <a class="logo" href="#top"><b>TREADWELL</b><small>EVERY STAIRCASE, ONE STEP AT A TIME</small></a>
+      <nav class="mainnav" aria-label="Main"><a class="go" href="#stairwells"><span class="line">Stairwells</span><span class="circ"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></a><span class="sep"></span><a class="line" href="#climbers">Climbers</a><a class="line" href="#plans">Plans</a></nav>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+      <div class="cta"><a class="pill" href="#tickets">Tickets</a><a class="tick" href="#tickets" aria-label="Buy a ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></a></div>
+    </div>
+    <div class="panel" id="panel">
+      <a href="#stairwells"><span>Stairwells</span><span>1,204</span></a><a href="#climbers"><span>Climbers</span><span>86</span></a><a href="#plans"><span>Plans</span><span>312</span></a><a href="#visit"><span>Visit</span><span>10–18</span></a>
+      <label for="q">Search the archive</label><input id="q" type="search" placeholder="Try “spiral”">
+    </div>
+  </header>
+</div>
+<script>
+// each column holds its tiles twice so a -50% travel loops without a seam
+document.querySelectorAll(".col").forEach((col) => [...col.children].forEach((cell) => {
+  const copy = cell.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("img").forEach((img) => (img.alt = ""));
+  col.append(copy);
+}));
+</script>
+<script>
+const I18N = { zh: {
+  "Treadwell · A photographic archive of staircases": "Treadwell · 楼梯摄影档案馆",
+  "Reading room: 0417 555 0142": "阅览室：0417 555 0142",
+  "Print desk: 0417 555 0143": "照片柜台：0417 555 0143",
+  "Walks": "踏访",
+  "Talks": "讲座",
+  "Prints": "照片",
+  "Visit": "到访",
+  "Lend a stair": "提供线索",
+  "Search the archive": "搜索档案",
+  "EVERY STAIRCASE, ONE STEP AT A TIME": "一级一级看楼梯",
+  "Stairwells": "楼梯间",
+  "Climbers": "登楼人",
+  "Plans": "图纸",
+  "Menu": "菜单",
+  "Tickets": "购票",
+  "Buy a ticket": "买一张票",
+  "Every step": "每级台阶",
+  "tells a": "都通往",
+  "second": "另一层",
+  "storey": "故事",
+  "Treadwell keeps black-and-white photographs of stairs from towers, mills and back doors. See them at": "Treadwell 收藏高塔、磨坊和后门里的楼梯黑白照片。欢迎来看",
+  "The Long Way Up": "「慢慢上楼」",
+  ", open until 28 March.": "展览，展期至 3 月 28 日。",
+  "Water tower": "水塔",
+  "steps, and no lift": "级台阶，没有电梯",
+  "Pitch": "坡度",
+  "Steep enough to need the rail": "陡到得扶着栏杆",
+  "Going up": "往上走",
+  "Plate 031": "图版 031",
+  "Mind the last step.": "小心 最后一级",
+  "Plate 077": "图版 077",
+  "a.m.": "点钟",
+  "The quietest hour in any stairwell": "凌晨，楼梯间最安静的时候",
+  "Riser": "踏步高",
+  "cm, the height a knee expects": "厘米，膝盖最习惯的高度",
+  "On show": "正在展出",
+  "The long way is the good way.": "绕远路，更好看",
+  "Looking down a six-sided stairwell": "俯瞰六边形楼梯间",
+  "Stone spiral stair with an iron rail": "带铁扶手的石砌旋梯",
+  "A climber pausing beside a concrete column": "在混凝土柱旁停下的登楼人",
+  "White stair curling around a round floor": "绕着圆形地面盘旋的白色楼梯",
+  "Railing shadows folding over dark steps": "栏杆的影子折过深色台阶",
+  "Round stairwell seen from below": "从下往上看的圆形楼梯间",
+  "Concrete steps beside a sloping wall": "斜墙旁的混凝土台阶",
+  "Main": "主导航",
+  "More": "更多",
+  "Language": "语言",
+  "Try “spiral”": "试试「旋梯」"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+<script>
+const hdr = document.querySelector(".hdr"), btn = hdr.querySelector(".menu-btn"), panel = document.getElementById("panel");
+const setOpen = (open) => { panel.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+btn.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+hdr.querySelector(".search").addEventListener("click", () => { setOpen(true); panel.querySelector("input").focus({ preventScroll: true }); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && panel.classList.contains("open")) { setOpen(false); btn.focus(); } });
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link) e.preventDefault();
+  if (!hdr.contains(e.target) || link) setOpen(false);
+});
+</script>
+</body>
+</html>

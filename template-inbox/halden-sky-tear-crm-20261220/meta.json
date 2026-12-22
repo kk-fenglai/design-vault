@@ -1,0 +1,12 @@
+{
+  "title": "Halden · Torn-Paper Sky WebGL CRM Landing",
+  "titleZh": "Halden · 撕开纸质天空的 WebGL CRM 落地页",
+  "scope": "site",
+  "category": "SaaS",
+  "tags": ["WebGL shader", "Torn paper", "Cursor interaction", "Oil painting", "Auto-advancing tabs", "Single HTML file", "Bilingual EN/ZH"],
+  "tagsZh": ["WebGL 着色器", "撕纸效果", "鼠标互动", "古典油画", "自动轮播标签", "单个 HTML 文件", "中英双语"],
+  "description": "Landing page for a fictional sales CRM, Halden, built as one HTML file with a hand-written WebGL shader. The hero's cloudy sky behaves like printed paper. On load it tears open onto an oil painting of an eye, with a painted hand draped over the torn edge, and the cursor rips ragged holes that slowly heal. Below come an avatar proof row with a masked serif headline, an endless logo strip, auto-advancing feature tabs beside a statues collage with a frosted glass bar chart, and a night band where the same tear splits the daytime sky from the stars.",
+  "descriptionZh": "虚构销售 CRM Halden 的落地页，单个 HTML 文件加一段手写的 WebGL 着色器。首屏的云天像一张印刷纸：加载后从中间撕开，露出一幅眼睛的油画，一只画中的手搭在撕口边上；鼠标划过的地方会撕出毛边小洞，再慢慢愈合。往下是头像背书行和遮罩滑入的衬线大标题、无限滚动的 Logo 条、自动轮播的功能标签（旁边是古典雕像拼贴和磨砂玻璃柱状图卡片），最后一条夜空带用同样的撕纸效果把白天的云和星空分开。",
+  "sourceLang": "html",
+  "status": "draft"
+}

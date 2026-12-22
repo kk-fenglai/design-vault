@@ -4049,5 +4049,73 @@
     "substitutions": [],
     "notes": "brand Tumbolo; 详见 README 验收记录",
     "id": "e43156cf05a2"
+  },
+  {
+    "date": "2026-12-20",
+    "batch": null,
+    "url": "https://motionsites.ai/design/data-relay",
+    "domain": "motionsites.ai/design/data-relay",
+    "source": "motionsites.ai (SaaS & tech)",
+    "scope": "site",
+    "category": "SaaS",
+    "dir": "template-inbox/braidline-bead-helix-saas-20261220",
+    "title": "Braidline · Bead-Helix 3D Data-Sync SaaS Landing",
+    "titleZh": "Braidline · 串珠绞绳 3D 数据同步 SaaS 落地页",
+    "taste": null,
+    "score": null,
+    "mode": "daily template (reference was a preview recording, no compare.js)",
+    "status": "达标",
+    "warns": [],
+    "substitutions": [
+      "Mobius → Braidline",
+      "pre-rendered bead sculpture → procedural Three.js"
+    ],
+    "notes": "Owner picked motionsites.ai SaaS & tech for the 2026-12-20 daily run; uploaded as draft via Upload template workflow."
+  },
+  {
+    "date": "2026-12-20",
+    "batch": null,
+    "url": "https://motionsites.ai/design/email-landing-page",
+    "domain": "motionsites.ai/design/email-landing-page",
+    "source": "motionsites.ai (SaaS & tech)",
+    "scope": "site",
+    "category": "SaaS",
+    "dir": "template-inbox/quell-ai-mail-saas-20261220",
+    "title": "Quell · Silk-Ribbon Dark AI Mail Client Landing",
+    "titleZh": "Quell · 丝带光影暗色 AI 邮件客户端落地页",
+    "taste": null,
+    "score": 99,
+    "mode": "daily template (live preview page captured, compare.js by index)",
+    "status": "达标",
+    "warns": [
+      "#0 hero height 526 → 784 (full-screen rule)"
+    ],
+    "substitutions": [
+      "Aura → Quell",
+      "background video → canvas-drawn ribbon",
+      "real company names → fictional"
+    ],
+    "notes": "Daily run 2026-12-20, theme SaaS Tech; uploaded as draft via Upload template workflow."
+  },
+  {
+    "date": "2026-12-21",
+    "batch": "daily",
+    "source": "motionsites",
+    "url": "https://motionsites.ai/preview/aurex-finance",
+    "domain": "motionsites.ai",
+    "dir": "template-inbox/nettle-jellyfish-treasury-20261221",
+    "scope": "site",
+    "category": "金融科技",
+    "title": "Nettle · Glowing Jellyfish Private Treasury Landing Page",
+    "titleZh": "Nettle · 发光水母私人财库落地页",
+    "score": 100,
+    "mode": "按序号",
+    "status": "草稿",
+    "warns": [],
+    "substitutions": [
+      "发光花朵视频 → 自写 WebGL 水母",
+      "Graphik LCG → Manrope;中文 Noto Sans SC 400"
+    ],
+    "notes": "质量关卡 live 线第 1 轮通过:自动测试 12/12,评审 20/25"
   }
 ]

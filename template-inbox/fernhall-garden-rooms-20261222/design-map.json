@@ -1,0 +1,17 @@
+{
+  "source": "see README",
+  "patterns": ["White page, one ink, colour only in photos", "Everything centred on one axis", "Pill and underline are the only two link forms", "Copy sits in the dips of the arcs", "One easing curve cubic-bezier(.16,1,.3,1)"],
+  "principles": [
+    {"trigger": "photos need shape", "decision": "white arcs over a flat strip", "reason": "gives depth without 3D", "restraint": false},
+    {"trigger": "photo labels", "decision": "one caption under the ribbon", "reason": "photos stay free of text", "restraint": true},
+    {"trigger": "accent colour", "decision": "none", "reason": "planting supplies the green", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"background": "#ffffff", "foreground": "#171717", "muted": "#5c5c58", "surface": "#f0eeea", "line": "#dedbd4"},
+    "fonts": {"sans": {"original": "Geist", "replacement": "Geist"}, "zh": {"family": "Noto Sans SC", "weights": [400, 500, 700], "reason": "neutral sans"}},
+    "type": {"h1": "89/600/-0.045em/1", "body": "20/400", "button": "14/500"},
+    "radius": {"slide": 16, "pill": 9999}
+  },
+  "sections": [{"role": "hero"}, {"role": "grid", "columns": 12, "motion": "drift + drag inertia"}, {"role": "content"}],
+  "assets": [29676479, 29077091, 2448532, 17962614, 18408543, 14239634]
+}

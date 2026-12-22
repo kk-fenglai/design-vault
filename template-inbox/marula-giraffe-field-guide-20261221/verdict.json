@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "a1166634035a8896fa564b6dc68e2966b8a0a92a5bc8949b59a25c217ed125e0",
+      "files": {
+        "preview.html": "c2c086771c2cb3bc8444a2fbd8093c6d9575f3ab91b42b0f7cd2e846c43ef754",
+        "App.tsx": "8c191e795322b89fba54b4a541af12ceafeca62fb8215aa205537e93b11c8068",
+        "prompt.md": "e343b288f17b2b4a98d2cdcff10834af0a4c837b41ff18d34e640ba8243151b4",
+        "cover.webp": "c58429f004c36113e6a30cd3a46b99e73f921390b46c6954887122bbaddfdf85",
+        "meta.json": "e38985d01dd16a9ac344cfb60b007f016ec66d9c899ad29795c37d3d1d98df0a"
+      },
+      "startedAt": "2026-12-21T16:27:39.404Z",
+      "selfTest": {
+        "at": "2026-12-21T16:27:39.400Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 33100,
+              "preview.zip": null,
+              "cover.webp": 81642
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 818,
+              "pageWeightBytes": 922677
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Marula"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-21T16:27:40.159Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [
+          {
+            "from": "#a86438",
+            "to": "#8f5230",
+            "where": "10.5px and 14px rust labels and table values on #ECE3D1"
+          }
+        ],
+        "notCompared": [
+          "h3 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-21T16:27:53.239Z",
+        "files": {
+          "first-1440.png": "ae07982ae8c6a997a0f18c91ae8dfeebdd5177f71b69a0a99131d2763a675cca",
+          "full-1440.png": "2a64f43e5658505e040be9aba10a0b1d4e87ea2d45d07d126fb801f750578c36",
+          "dense-1440.png": "6c8d73f8811ead384a5f8f7056a3c035e35129e5ea698929dd0c055e586e9a84",
+          "zh-full-1440.png": "c01f62bc8ab1895268c188d25446e7ce18aeef5d5004b89cfb1afce452c49a77",
+          "first-390.png": "2c9368f61e767ff61f516bd3f1a26b366381c7e1eb40fae298204a2fc5969f05",
+          "full-390.png": "efbb033fc2b8b5b1649916aa88f14cb7b2487cbf58f5add9a27fcc80d35bd5e8",
+          "dense-390.png": "3d3874e256ab81aecbda4693e6d7e871486c6f6c5b9775107801b3d5a91aabb8",
+          "zh-full-390.png": "0cebd9c1b54722c789499a6799e83693f06b76975f9657587ff1875153d1de32"
+        }
+      },
+      "review": {
+        "at": "2026-12-21T16:28:56.834Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "首屏中央大标题「长颈鹿」(约 y 260–380)",
+                "why": "中文主标题糊成一团、第三个字几乎看不见,只有「长」清楚,首屏标题读不出来(zh-full-390.png 首屏同样模糊)"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "野外笔记区左侧标题「关于 / 长颈鹿的 / 野外 / 笔记」(约 y 1960–2260)",
+                "why": "照搬英文逐词换行,中文断成四行长短不一,「关于」「野外」「笔记」各占一行,读起来生硬"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "标语区圆形徽章下方到分隔线之间(约 y 1620–1980)",
+                "why": "约 350px 空白,明显大于其他区块间距,像缺了一个区块(full-390.png 同位置约 y 1270–1470 也空)"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "野外笔记区以下到页面底部(约 y 2520–2700)",
+                "why": "内容结束后只剩一段空米色,没有收尾区块,页面节奏断在半路(full-390.png 底部同样)"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "右侧长颈鹿头部竖图",
+                "why": "头部被右边缘直接切掉,只剩口鼻和半只眼,构图像裁错;底部大片空白天空"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "野外笔记区右侧竖图",
+                "why": "冷青色天空和整页暖米色、深棕配色不搭,也和首屏偏暖的草原照片色温不一致"
+              }
+            ]
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "页面底部",
+                "why": "没有页脚,也没有导航之外的任何收尾信息,次要区块明显没做完"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "首屏大标题 GIRAFFE 右半(F、E 两个字母)",
+                "why": "长颈鹿脖子压住字母,E 只露出边缘,390 宽度下(first-390.png)A、F 也被遮住,标题读成 GIRA…E"
+              }
+            ]
+          }
+        },
+        "total": 17,
+        "min": 3,
+        "pass": false
+      }
+    },
+    {
+      "round": 2,
+      "digest": "397a663b805afafecd0a5c8538bbcee2abef8829acde7694922acc9ab7c41c3d",
+      "files": {
+        "preview.html": "e5b9d134a42cf032cefbf63775433a3d46bf2d5e7f4a191fb941fa497c90fc50",
+        "App.tsx": "e6ff77d48b5a62c709745663b6c0a3b7cc15bdd9780e2d8735e80d90390a3b44",
+        "prompt.md": "6b36acd37ecf18d7456e6f26b4e435f078522dbd762b28e126b5ede08031ded7",
+        "cover.webp": "f256e9706ebe3f87d901c1fd19edf8ab13c5592d8aa0c7ddb59acb5038444ae4",
+        "meta.json": "e38985d01dd16a9ac344cfb60b007f016ec66d9c899ad29795c37d3d1d98df0a"
+      },
+      "startedAt": "2026-12-21T16:34:47.233Z",
+      "selfTest": {
+        "at": "2026-12-21T16:34:47.229Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 34914,
+              "preview.zip": null,
+              "cover.webp": 82070
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 764,
+              "pageWeightBytes": 942254
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Marula"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-21T16:35:04.566Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [
+          {
+            "from": "#a86438",
+            "to": "#8f5230",
+            "where": "10.5px and 14px rust labels and table values on #ECE3D1"
+          }
+        ],
+        "notCompared": [
+          "h3 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-21T16:35:18.574Z",
+        "files": {
+          "first-1440.png": "d68903994b5eeb67467fb1c0c15471add8e1fe4385b98fd8880e0b3c0dc2d3fc",
+          "full-1440.png": "9a0b175932bc120e7f12812b8b8d44ad9b82d843f1c03d40c9b98920a420be57",
+          "dense-1440.png": "653f8b327a3558de7dbb52e3762e175593fd4439d3edddba0fc845fcd186401d",
+          "zh-full-1440.png": "3345241ee91aa1acd4efbe998c72ae1d01e8f236f8b79eab77c73efa83bf5109",
+          "first-390.png": "033f15b7d97412963fe126916230481bd59794f52161e5122c27ee679727185e",
+          "full-390.png": "4e94a547aff27cc7343e7f00da4faa858f1d9fa39b6122c55f629cf64df5b915",
+          "dense-390.png": "5d547acc13a2168b002c9f2f8ce4ff5746a1ff5c2310fa3870d3774b337f4abb",
+          "zh-full-390.png": "549abc8ff23d6ad71fbccd9a69e534f1724ac5a6801c01ec2160cbb5e8f8d3fd"
+        }
+      },
+      "review": {
+        "at": "2026-12-21T16:36:31.546Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "Field Notes 区块中栏正文段落最后一行",
+                "why": "中文正文末行只剩一个「员。」孤字,断行难看"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「THE TALLEST WATCHER ON THE SAVANNA」区块圆形印章下方到分隔线之间",
+                "why": "印章下方留出约 180px 空白,明显大于该区块上方眉标前的间距,区块底部像缺了内容"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "标语区块的印章图标下方到 Field Notes 分隔线之间",
+                "why": "390 宽度下同样留出一大块空白(约占一屏的三分之一),节奏断开"
+              },
+              {
+                "shot": "dense-390.png",
+                "where": "页脚导航",
+                "why": "CONTACT 单独折到第二行,导航排布参差"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Field Notes 区块右侧长颈鹿头部特写",
+                "why": "照片底色是近白色,在米色背景上呈现一个生硬的亮白矩形,像抠图没处理好的素材"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "首屏「马赛长颈鹿」眉标和「东非的长颈鹿」眉标",
+                "why": "中文版眉标字号明显更小、失去英文版的大字距小型大写气质,两版细节层级不一致"
+              }
+            ]
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "首屏大标题 GIRAFFE",
+                "why": "长颈鹿脖子完全盖住中间的 FF,标题读起来是「GIRA E」,在手机上像坏掉的排版"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "页脚导航 CONTACT",
+                "why": "最后一个导航项被挤到第二行单独一行,页脚收尾不精致"
+              }
+            ]
+          }
+        },
+        "total": 18,
+        "min": 3,
+        "pass": false
+      }
+    },
+    {
+      "round": 3,
+      "digest": "e627fbd6f82af2fd48ee73c257fb7c2171e174966dfbc387523bb9a9c5a7ba20",
+      "files": {
+        "preview.html": "a36f7043606bc07a6c8eb34e039e1d5865958ade50bd8ea82b2b93731ecf8259",
+        "App.tsx": "7de94ec59e41c7b272de12a27464d349bd11ce6ea7d1676aea0cdc530b520258",
+        "prompt.md": "97a09ce3238353f7c93a75800e438dd8c9309b7c7b124f279282b0eed5d514ae",
+        "cover.webp": "f256e9706ebe3f87d901c1fd19edf8ab13c5592d8aa0c7ddb59acb5038444ae4",
+        "meta.json": "e38985d01dd16a9ac344cfb60b007f016ec66d9c899ad29795c37d3d1d98df0a"
+      },
+      "startedAt": "2026-12-21T16:39:41.069Z",
+      "selfTest": {
+        "at": "2026-12-21T16:39:41.064Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 35417,
+              "preview.zip": null,
+              "cover.webp": 82070
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 745,
+              "pageWeightBytes": 930010
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Marula"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-21T16:39:41.820Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [
+          {
+            "from": "#a86438",
+            "to": "#8f5230",
+            "where": "10.5px and 14px rust labels and table values on #ECE3D1"
+          }
+        ],
+        "notCompared": [
+          "h3 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-21T16:39:55.355Z",
+        "files": {
+          "first-1440.png": "d68903994b5eeb67467fb1c0c15471add8e1fe4385b98fd8880e0b3c0dc2d3fc",
+          "full-1440.png": "f1ff419e056609eae7361633f9a708b6801919641213f3f170b00446a19fa350",
+          "dense-1440.png": "fe49d4e60600909ce4ec1e7ee6e4e717eb46d75a3359750bcda2da3079629985",
+          "zh-full-1440.png": "4d4b6773ecdb592b64004397915ca128cc7a91ae291307ed167a75915cf8de67",
+          "first-390.png": "cb5849b86610d4688666ffb9eb5b8be41dd3ba446007bef9b711571ca8afe0f5",
+          "full-390.png": "ac6d280265c9d81622efe01a605a027abc850a60c22b1a7a46871898b183e946",
+          "dense-390.png": "2ea66808e131d3a477ab50f5f41fa89377c912a20a47d0cfd1b46f94539ced50",
+          "zh-full-390.png": "eb5013e55de6a2258bf9cdc6f216ebcfdf43bc646f6efce0bf0ec0ab0bc82a9b"
+        }
+      },
+      "review": {
+        "at": "2026-12-21T16:40:43.129Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "首屏大标题 GIRAFFE",
+                "why": "长颈鹿脖子从标题中段(第二个 F 到 E)横穿过去,窄屏下字母被遮掉大半,标题读起来断成 GIRA…FE;zh-full-390.png 首屏「鹿」字同样被脖子压住"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-390.png",
+                "where": "资料表下方的长颈鹿特写图下部(约 y=1300–1500)到页脚",
+                "why": "图片下三分之一是几乎和底色融成一片的浅色渐变,再接页脚前的大段留白,看起来像一大块空白,比其他区块间距明显松"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Field Notes 区右侧竖幅长颈鹿特写",
+                "why": "头部被左右两边裁掉、耳朵和角挤在顶边,下方约三分之一只有空背景,构图像随手裁的;full-390.png 中同一张图问题更明显"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Field Notes 区右侧特写图背景",
+                "why": "偏冷的薄荷绿背景和整页暖奶油底色、暖棕文字不搭,像从另一套配色里拿来的照片;其他照片(首屏、标题内嵌圆图)色调都是暖的或自然的"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Field Notes 区中栏正文段落",
+                "why": "正文字号小、灰色偏浅,在奶油底上对比度低,和旁边深色大标题、橙棕资料表比显得发虚;zh-full-1440.png 中文正文同样偏小偏淡"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
