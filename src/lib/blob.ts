@@ -7,6 +7,7 @@ import {
   S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { isMissingObject } from "./storage-error.ts";
 
 // 对象存储(S3 标准接口):现在指向 Cloudflare R2,以后换 AWS S3 只改 S3_* 环境变量
 // 对象键:items/<id>/<相对路径>
@@ -36,6 +37,7 @@ function bucket() {
 export const itemPrefix = (id: string) => `items/${id}/`;
 export const itemKey = (id: string, rel: string) => `${itemPrefix(id)}${rel}`;
 
+/** 对象不存在返回 null;其他错误(包括 403)照常抛出 */
 export async function headObject(key: string) {
   try {
     const res = await client().send(new HeadObjectCommand({ Bucket: bucket(), Key: key }));
@@ -46,8 +48,7 @@ export async function headObject(key: string) {
       contentType: res.ContentType,
     };
   } catch (err) {
-    const status = (err as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
-    if (status === 404 || status === 403) return null;
+    if (isMissingObject(err)) return null;
     throw err;
   }
 }
@@ -57,6 +58,11 @@ export async function getObject(key: string, range?: { start: number; end: numbe
     new GetObjectCommand({ Bucket: bucket(), Key: key, Range: range ? `bytes=${range.start}-${range.end}` : undefined }),
   );
   return res.Body!.transformToWebStream() as ReadableStream<Uint8Array>;
+}
+
+/** 读对象的 [start, end) 这一段 */
+export async function readRange(key: string, start: number, end: number) {
+  return new Uint8Array(await new Response(await getObject(key, { start, end: end - 1 })).arrayBuffer());
 }
 
 export async function putObject(key: string, body: Uint8Array | string, contentType: string) {
@@ -77,7 +83,9 @@ export async function listPrefix(prefix: string) {
 export async function deleteKeys(keys: string[]) {
   for (let i = 0; i < keys.length; i += 1000) {
     const batch = keys.slice(i, i + 1000);
-    await client().send(new DeleteObjectsCommand({ Bucket: bucket(), Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true } }));
+    const res = await client().send(new DeleteObjectsCommand({ Bucket: bucket(), Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true } }));
+    // 单个对象删失败时整个请求仍是 200,要看 Errors
+    if (res.Errors?.length) throw new Error(`deleteObjects: ${res.Errors.length} failed (${res.Errors[0].Code})`);
   }
 }
 
