@@ -39,6 +39,7 @@ registerHooks({
 const { NextRequest } = await import("next/server.js");
 const { proxy } = await import("../proxy.ts");
 const { getLocale } = await import("./locale.ts");
+const { switchLocale } = await import("./request-locale.ts");
 const { messages } = await import("./i18n.ts");
 const { POST: sendCode } = await import("../app/api/auth/code/route.ts");
 
@@ -151,4 +152,28 @@ test("/admin?lang= answers a visitor in the same language and with the same cook
   const visible = (h: Headers) => [h.get("set-cookie"), h.get("cache-control"), h.get("x-middleware-request-x-lang")];
   assert.deepEqual(visible(admin.headers), visible(typo.headers));
   assert.match(admin.headers.get("x-middleware-rewrite") ?? "", /__not-found/);
+});
+
+/** 在 path 上点切换按钮,返回整页刷新那一刻的地址和 cookie */
+function press(next: "zh" | "en", path: string) {
+  const page = {
+    document: { cookie: "" },
+    location: { href: `https://site.test${path}` },
+    history: { replaceState: (_data: unknown, _unused: string, url?: string | URL | null) => void (page.location.href = String(url)) },
+  };
+  const refreshed: { path: string; cookie: string }[] = [];
+  switchLocale(next, page, () => refreshed.push({ path: page.location.href.replace("https://site.test", ""), cookie: page.document.cookie }));
+  return refreshed;
+}
+
+test("switching language refreshes the whole page once, with ?lang gone and the choice stored", () => {
+  const cookie = "lang=en; path=/; max-age=31536000; samesite=lax";
+  assert.deepEqual(press("en", "/explore?lang=zh&q=ai#top"), [{ path: "/explore?q=ai#top", cookie }]);
+  assert.deepEqual(press("en", "/explore"), [{ path: "/explore", cookie }]);
+});
+
+test("the switch button and the address store the same cookie", async () => {
+  const attributes = (cookie: string) => new Set(cookie.toLowerCase().split("; ").filter((part) => !part.startsWith("expires=")));
+  const { setCookie } = await browser().open("/explore?lang=zh");
+  assert.deepEqual(attributes(setCookie ?? ""), attributes(press("zh", "/explore")[0].cookie));
 });

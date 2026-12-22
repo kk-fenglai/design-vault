@@ -3,7 +3,8 @@
 import { Languages } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createContext, useContext } from "react";
-import { LOCALE_COOKIE, type Locale, messages } from "@/lib/i18n";
+import { type Locale, messages } from "@/lib/i18n";
+import { switchLocale } from "@/lib/request-locale";
 
 // 前台和后台的布局都会包 Provider;没包时默认英文
 const LocaleContext = createContext<Locale>("en");
@@ -25,16 +26,8 @@ export function LanguageSwitch() {
 
   function toggle() {
     const next: Locale = locale === "zh" ? "en" : "zh";
-    document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.lang = messages[next].htmlLang;
-    // 地址里带 ?lang= 时它优先于 cookie,要一起改掉,否则切换不生效
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.delete("lang");
-      router.replace(url.pathname + url.search + url.hash);
-    } else {
-      router.refresh();
-    }
+    switchLocale(next, window, () => router.refresh());
   }
 
   return (
