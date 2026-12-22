@@ -4,7 +4,7 @@ import { Check, Download, ExternalLink, Package } from "lucide-react";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { buildPackage, handoffNotes, handoffUrl } from "@/lib/handoff";
-import { type Target, toolName, TOOLS } from "@/lib/tool-names";
+import { formerNote, type Target, toolName, TOOLS } from "@/lib/tool-names";
 import type { VaultItem } from "@/lib/types";
 import { useT } from "./locale";
 import { Modal } from "./modal";
@@ -76,7 +76,10 @@ export function AiHandoff({ item }: { item: VaultItem }) {
                 onClick={() => prepare(target)}
                 className="flex items-center justify-between gap-2 rounded-2xl bg-white/10 px-4 py-3 text-left text-sm text-white transition-colors hover:bg-white/20"
               >
-                {toolName(target, locale)}
+                <span>
+                  {TOOLS[target].name}{" "}
+                  <span className="block whitespace-nowrap text-xs text-white/60">{formerNote(target, locale)}</span>
+                </span>
                 <ExternalLink className="size-3.5 shrink-0 text-white/50" />
               </button>
             ))}

@@ -11,11 +11,17 @@ export const TOOLS: Record<Target, { name: string; former?: string }> = {
   deepseek: { name: "DeepSeek" },
 };
 
+/** 旧名说明:「（原 X）」/ "(formerly X)";没改过名的返回空字符串 */
+export function formerNote(target: Target, locale: Locale) {
+  const { former } = TOOLS[target];
+  if (!former) return "";
+  return locale === "zh" ? `（原 ${former}）` : `(formerly ${former})`;
+}
+
 /** 全名,一段话里第一次出现时用;后面重复时用 TOOLS[target].name */
 export function toolName(target: Target, locale: Locale) {
-  const { name, former } = TOOLS[target];
-  if (!former) return name;
-  return locale === "zh" ? `${name}（原 ${former}）` : `${name} (formerly ${former})`;
+  const note = formerNote(target, locale);
+  return note ? `${TOOLS[target].name}${locale === "zh" ? "" : " "}${note}` : TOOLS[target].name;
 }
 
 /** 四个工具连成一句:「A、B、C 或 D」/ "A, B, C or D" */

@@ -167,7 +167,7 @@ const zh = {
     downloadMd: "下载 .md",
     copied: "构建包已复制",
     confirm: {
-      title: (name: string) => `去 ${name} 之前，先看这几点`,
+      title: (name: string) => `先看这几点，再去 ${name}`,
       copying: "正在复制构建包…",
       copied: "构建包已复制到剪贴板。内容很长，大部分是写给 AI 看的英文说明，不用自己读。",
       copyFailed: "没能自动复制。请先点「取消」，再点「下载 .md」，把下载的文件内容交给 AI。",
