@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marula Field Journeys · Giraffe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+
+<style>
+  :root { --paper: #ECE3D1; --paper-2: #E6DCC8; --ink: #43282A; --ink-2: rgba(67,40,42,.72); --rust: #8F5230; --rule: rgba(67,40,42,.16); --cream: #F4EDE0; --out: cubic-bezier(.25,1,.5,1); --inout: cubic-bezier(.76,0,.24,1); }
+  html, body { overflow-x: clip; }
+  html { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
+  .serif { font-family: "Bodoni Moda", "Noto Serif SC", serif; font-weight: 500; font-variation-settings: "opsz" 11; text-transform: uppercase; }
+  .label { font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.2; }
+  html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .label, html[lang="zh-CN"] .serif { letter-spacing: 0; }
+  html[lang="zh-CN"] .serif { line-height: 1.3; }
+  html[lang="zh-CN"] .label, html[lang="zh-CN"] .row dt, html[lang="zh-CN"] .row dd, html[lang="zh-CN"] .colophon { font-size: 12px; letter-spacing: .1em; }
+  html[lang="zh-CN"] .eyebrow { font-size: .8cqw; }
+  html[lang="zh-CN"] .facts .label, html[lang="zh-CN"] .caption { font-size: 15px; letter-spacing: .1em; }
+
+  .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; mix-blend-mode: multiply; opacity: .38;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* hero */
+  .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; background: var(--paper); }
+  .stage { position: absolute; top: 0; left: 50%; width: max(100vw, 100svh * 1.3316); aspect-ratio: 2000 / 1502; transform: translate3d(-50%, var(--drift, 0px), 0); container-type: inline-size; }
+  .zoom { position: absolute; inset: 0; animation: settle 2.2s var(--out) both; }
+  .zoom > img, .zoom > canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(var(--blur, 0px)); }
+  .zoom > img { object-fit: cover; }
+  .zoom > canvas { z-index: 3; opacity: 0; transition: opacity .3s; }
+  .zoom > canvas.ready { opacity: 1; }
+  .title-block { position: absolute; top: 19.2%; left: 0; right: 0; text-align: center; white-space: nowrap; }
+  .tb-inner { display: inline-block; }
+  .title-block { left: -16%; }
+  html[lang="zh-CN"] .title-block { left: -22%; }
+  .eyebrow { position: relative; z-index: 4; text-align: center; font-size: .66cqw; color: var(--ink); animation: fadeDown .8s var(--out) .15s both; }
+  .hero-title { position: relative; z-index: 2; margin: .9cqw 0 0; font-size: 9.6cqw; line-height: .8; letter-spacing: .01em; color: var(--ink); }
+  .hero-title .ch { display: inline-block; animation: rise 1s var(--out) both; animation-delay: calc(.35s + var(--i) * 95ms); }
+  .hero-title.settled .ch { animation: none; }
+  .melt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: calc(34% + var(--p, 0) * 66%); opacity: var(--p, 0); pointer-events: none;
+    background: linear-gradient(to bottom, rgba(236,227,209,0) 0%, rgba(236,227,209,.82) 46%, #ECE3D1 78%); }
+  .nav { position: absolute; z-index: 10; top: 0; left: 0; right: 0; height: 76px; padding: 0 34px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; animation: fadeDown .8s var(--out) .15s both; }
+  .nav a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand { flex-direction: column; gap: 3px !important; text-align: center; }
+  .brand-name { font-family: "Bodoni Moda", "Noto Serif SC", serif; font-variation-settings: "opsz" 11; font-weight: 500; font-size: 19px; line-height: 1; text-transform: none; }
+  .brand-sub { font-size: 7.5px; font-weight: 600; letter-spacing: .32em; line-height: 1; text-transform: uppercase; }
+  .nav-right { justify-self: end; display: flex; align-items: center; gap: 22px; }
+  .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(244,237,224,.94); }
+  .lang button { border: 0; background: transparent; color: var(--ink); font: 600 10.5px/1 "Inter", "Noto Sans SC", sans-serif; letter-spacing: .12em; padding: 7px 10px; border-radius: 999px; cursor: pointer; transition: background-color .3s, color .3s; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+  .pill { position: absolute; z-index: 3; left: 50%; bottom: 26px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 14px; height: 34px; white-space: nowrap; padding: 0 14px 0 6px; border-radius: 999px; background: rgba(244,237,224,.94); color: var(--ink); text-decoration: none; box-shadow: 0 1px 0 rgba(67,40,42,.06); animation: pillIn .8s var(--out) 1.05s both; transition: background-color .3s; }
+  .pill:hover { background: #F4EDE0; }
+  .pill .pin { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; }
+  .pill .arrow { transition: transform .3s var(--out); }
+  .pill:hover .arrow { transform: translateX(3px); }
+
+  /* split letters */
+  .w { display: inline-block; white-space: nowrap; }
+  .reveal .ch { display: inline-block; opacity: 0; transform: translateY(.55em) rotate(4deg); transform-origin: 0 100%; transition: opacity .7s var(--out), transform .9s var(--out); transition-delay: calc(var(--i) * var(--step, 26ms)); }
+  .reveal.in .ch { opacity: 1; transform: none; }
+
+  /* statement */
+  .statement { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 150px 24px 64px; text-align: center; }
+  .statement .label { color: var(--rust); margin: 0 0 40px; }
+  .statement h2 { margin: 0; font-size: clamp(40px, 7.2vw, 132px); line-height: 1.06; letter-spacing: .01em; }
+  .statement h2 .line { display: block; }
+  .dot { display: inline-block; width: .86em; height: .86em; border-radius: 50%; overflow: hidden; vertical-align: -.06em; margin: 0 .16em; transform: scale(0); transition: transform .9s cubic-bezier(.34,1.56,.64,1); }
+  .dot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.5); transition: transform 1.2s var(--out); }
+  .reveal.in .dot { transform: scale(1); transition-delay: .25s; }
+  .reveal.in .dot img { transform: scale(1); transition-delay: .25s; }
+  .emblem { margin-top: 56px; color: #A86438; transform: rotate(-90deg) scale(.6); opacity: 0; transition: transform 1.2s var(--out) .5s, opacity .8s var(--out) .5s; }
+  .reveal.in .emblem { transform: none; opacity: 1; }
+
+  /* facts */
+  .facts { display: flex; flex-direction: column; padding: 56px 24px 0; }
+  .colophon { width: 100%; max-width: 1180px; align-self: center; padding: 26px 0 30px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--ink); font-size: 10.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.2; }
+  html[lang="zh-CN"] .colophon { letter-spacing: 0; }
+  .colophon .mark { font-family: "Bodoni Moda", "Noto Serif SC", serif; font-variation-settings: "opsz" 11; font-weight: 500; font-size: 19px; line-height: 1; letter-spacing: 0; text-transform: none; }
+  .colophon nav { display: flex; gap: 28px; }
+  .colophon a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--out); }
+  .colophon a:hover { background-size: 100% 1px; }
+  .colophon .copy { color: var(--ink-2); font-weight: 400; }
+  .facts-inner { width: 100%; max-width: 1180px; margin: 0 auto 96px; border-top: 1px solid var(--rule); padding-top: 54px; display: grid; grid-template-columns: 1.12fr 1.12fr .96fr; gap: 64px; }
+  .facts .label { color: var(--rust); font-weight: 400; font-size: 14px; letter-spacing: .14em; margin: 0 0 22px; }
+  .facts h2 { margin: 0; font-size: clamp(34px, 4.25vw, 66px); line-height: .92; letter-spacing: .01em; --step: 30ms; }
+  .facts h2 .line { display: block; }
+  .badge { margin-top: 44px; width: 84px; height: 84px; position: relative; color: var(--ink-2); }
+  .badge .ticks { position: absolute; inset: 0; animation: spin 16s linear infinite; }
+  .badge .play { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); }
+  .caption { margin: 14px 0 0; font-size: 14px; letter-spacing: .14em; color: var(--rust); text-transform: uppercase; }
+  .body { margin: 0; font-size: 13.4px; line-height: 1.72; color: var(--ink-2); max-width: 340px; text-wrap: pretty; }
+  .rise { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--out), transform .8s var(--out); }
+  .reveal.in .rise { opacity: 1; transform: none; }
+  .facts-table { margin: 30px 0 0; max-width: 370px; border-top: 1px solid var(--rule); }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); opacity: 0; transition: opacity .7s var(--out); }
+  .row dt { font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+  .row dd { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); text-align: right; }
+  .reveal.in .row { opacity: 1; }
+  .portrait { aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px; background: var(--paper); isolation: isolate; clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--inout); }
+  .portrait img { width: 100%; height: 114%; margin-top: -7%; object-fit: cover; display: block; filter: sepia(.15); mix-blend-mode: multiply; transform: translateY(var(--par, 0%)) scale(1.25); transition: transform 1.2s var(--out); }
+  .reveal.in .portrait { clip-path: inset(0 0 0 0); }
+  .reveal.in .portrait img { transform: translateY(var(--par, 0%)) scale(1); }
+
+  @keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(.18em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes pillIn { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 760px) {
+    .nav { padding: 0 18px; }
+    .nav .word { display: none; }
+    .nav-right { gap: 12px; }
+    .stage { transform: translate3d(-64%, var(--drift, 0px), 0); }
+    .title-block { top: 17%; left: 28%; }
+    html[lang="zh-CN"] .title-block { left: 14%; }
+    .eyebrow { font-size: 10px; text-align: left; }
+    .hero-title { font-size: 15.6vw; margin-top: 10px; }
+    .statement { padding: 112px 24px 56px; }
+    .hero-title { z-index: 4; }
+    html[lang="zh-CN"] .eyebrow { font-size: 12px; }
+    .statement h2 { font-size: 8.6vw; }
+    .facts { padding: 56px 20px 0; }
+    .facts-inner { margin-bottom: 64px; }
+    .colophon { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .colophon nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 12px 32px; }
+    .facts-inner { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+    .facts h2 { font-size: 12vw; }
+    .body, .facts-table { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal .ch, .rise, .row, .emblem { opacity: 1 !important; transform: none !important; }
+    .dot, .dot img { transform: none !important; }
+    .portrait { clip-path: none !important; }
+    .portrait img { transform: none !important; }
+  }
+</style>
+<style data-tailwind="precompiled v3.4.17">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.m-0{margin:0}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.border{border-width:1px}.bg-paper{--tw-bg-opacity:1;background-color:rgb(236 227 209/var(--tw-bg-opacity,1))}.font-sans{font-family:Inter,Noto Sans SC,ui-sans-serif,system-ui,sans-serif}.uppercase{text-transform:uppercase}.text-ink{--tw-text-opacity:1;color:rgb(67 40 42/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}</style>
+</head>
+<body class="bg-paper text-ink font-sans">
+<div class="grain" aria-hidden="true"></div>
+<main>
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <div class="zoom">
+        <img id="heroPhoto" src="https://images.unsplash.com/photo-1566198672579-b8bc88c028fd?w=2000&q=80&auto=format" crossorigin="anonymous" alt="A Masai giraffe standing in tall savanna grass below a green escarpment">
+        <div class="title-block"><div class="tb-inner">
+          <p class="eyebrow label m-0">Giraffa tippelskirchi</p>
+          <h1 class="hero-title serif" data-split data-en="GIRAFFE" data-zh="长颈鹿" aria-label="Giraffe"></h1>
+        </div></div>
+        <canvas id="cutout" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="melt" id="melt" aria-hidden="true"></div>
+    <header class="nav">
+      <a href="#" class="label" aria-label="Menu"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 2h16M1 8h11"/></svg><span class="word">Menu</span></a>
+      <a href="#" class="brand"><span class="brand-name">Marula</span><small class="brand-sub">Field Journeys</small></a>
+      <div class="nav-right">
+        <a href="#" class="label" aria-label="Search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="word">Search</span></a>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+      </div>
+    </header>
+    <a href="#facts" class="pill label">
+      <span class="pin"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span>View sightings</span>
+      <svg class="arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <section class="statement reveal" data-reveal="0.35">
+    <p class="label">Giraffes of East Africa</p>
+    <h2 class="serif" data-split data-en="THE {0} TALLEST|WATCHER {1} ON|THE SAVANNA" data-zh="站得最高 {0}|看得最远 {1} 的|草原守望者" aria-label="The tallest watcher on the savanna"></h2>
+    <span class="dot" data-slot="0"><img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=360&h=360&fit=crop&q=80&auto=format" alt="A giraffe behind an acacia tree in amber evening light"></span>
+    <span class="dot" data-slot="1"><img src="https://images.unsplash.com/photo-1506865529340-f533fd39958b?w=360&h=360&fit=crop&q=80&auto=format" alt="Three giraffes looking over the green bush"></span>
+    <svg class="emblem" width="66" height="66" viewBox="0 0 66 66" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="33" cy="33" r="32"/><circle cx="33" cy="33" r="28" stroke-dasharray="1 2.4"/>
+      <path d="M27 50c1-8 2-15 4-21l-3-2c-2-1-2-3 0-4l4-1 2-4m0 0 1-4m-1 4 3-1m-2 5c3 0 6 1 8 3 1 1 0 3-2 3l-5-1c-1 6-1 13 0 22" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="35.5" cy="25" r=".9" fill="currentColor" stroke="none"/>
+    </svg>
+  </section>
+
+  <section class="facts" id="facts">
+    <div class="facts-inner reveal" data-reveal="0.3">
+      <div>
+        <p class="label">Giraffe</p>
+        <h2 class="serif" data-split data-en="FIELD|NOTES|ON THE|GIRAFFE" data-zh="长颈鹿|野外笔记" aria-label="Field notes on the giraffe"></h2>
+        <div class="badge rise" aria-hidden="true">
+          <svg class="ticks" viewBox="0 0 84 84" id="ticks"></svg>
+          <span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a.6.6 0 0 0 .9.5l12-7.5a.6.6 0 0 0 0-1l-12-7.5a.6.6 0 0 0-.9.5z"/></svg></span>
+        </div>
+        <p class="caption rise">5 minute film</p>
+      </div>
+      <div>
+        <p class="body rise">Most travellers first meet the Masai giraffe at a waterhole, front legs splayed wide so its head can reach the surface. It is the tallest of the four giraffe species and the one most at home in the acacia country of Kenya and Tanzania. Browsing the crowns of thorn trees, it prunes the woodland, carries seeds across the plains and keeps sightlines open for the herds grazing below. Its numbers have halved in thirty years, so every sighting our guides log is shared with field researchers.</p>
+        <dl class="facts-table">
+          <div class="row" style="transition-delay:.5s"><dt>Habitat:</dt><dd>Acacia woodland and open plains</dd></div>
+          <div class="row" style="transition-delay:.62s"><dt>Scientific name:</dt><dd>Giraffa tippelskirchi</dd></div>
+          <div class="row" style="transition-delay:.74s"><dt>Adult height:</dt><dd>4.5 – 5.8 m</dd></div>
+          <div class="row" style="transition-delay:.86s"><dt>IUCN status:</dt><dd>Endangered</dd></div>
+        </dl>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="https://images.unsplash.com/photo-1530824395616-b1ec7fac4aff?w=900&h=1350&fit=crop&crop=focalpoint&fp-x=.56&fp-y=.5&q=80&auto=format" alt="A giraffe's head in profile against a pale sky" loading="lazy">
+      </div>
+    </div>
+    <div class="colophon" role="contentinfo">
+      <span class="mark">Marula</span>
+      <nav aria-label="Footer"><a href="#">Journeys</a><a href="#">Field notes</a><a href="#">Conservation</a><a href="#">Contact</a></nav>
+      <span class="copy">© 2026 Marula Field Journeys</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // split text: "|" separates lines, "{n}" is the round photo in slot n
+  var dots = {};
+  document.querySelectorAll(".dot[data-slot]").forEach(function (d) { dots[d.dataset.slot] = d; });
+  function render(el) {
+    var zh = document.documentElement.lang === "zh-CN";
+    var src = el.getAttribute(zh && el.dataset.zh ? "data-zh" : "data-en");
+    var lines = src.split("|"), multi = lines.length > 1, i = 0;
+    if (el.dataset.done) el.classList.add("settled");
+    el.dataset.done = "1";
+    el.querySelectorAll(".dot").forEach(function (d) { document.body.appendChild(d); });
+    el.textContent = "";
+    lines.forEach(function (line) {
+      var holder = multi ? el.appendChild(document.createElement("span")) : el;
+      if (multi) holder.className = "line";
+      var prevDot = false;
+      line.split(" ").forEach(function (word, wi) {
+        var slot = word.match(/^\{(\d)\}$/);
+        if (wi && !slot && !prevDot) holder.appendChild(document.createTextNode(" "));
+        prevDot = !!slot;
+        if (slot) { holder.appendChild(dots[slot[1]]); return; }
+        var w = holder.appendChild(document.createElement("span"));
+        w.className = "w"; w.setAttribute("aria-hidden", "true");
+        Array.from(word).forEach(function (c) {
+          var s = w.appendChild(document.createElement("span"));
+          s.className = "ch"; s.style.setProperty("--i", i++); s.textContent = c;
+        });
+      });
+    });
+  }
+  var splits = document.querySelectorAll("[data-split]");
+  splits.forEach(render);
+  new MutationObserver(function () { splits.forEach(render); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  // reveals
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: [0.3, 0.35] });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  // badge ticks
+  var ticks = document.getElementById("ticks"), ns = "http://www.w3.org/2000/svg";
+  for (var k = 0; k < 48; k++) {
+    var a = k / 48 * Math.PI * 2, l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", 42 + Math.cos(a) * 33); l.setAttribute("y1", 42 + Math.sin(a) * 33);
+    l.setAttribute("x2", 42 + Math.cos(a) * 41); l.setAttribute("y2", 42 + Math.sin(a) * 41);
+    l.setAttribute("stroke", "currentColor"); l.setAttribute("stroke-width", "1.2");
+    ticks.appendChild(l);
+  }
+
+  // cut the giraffe's head and neck out of the sky so the title sits behind it
+  var photo = document.getElementById("heroPhoto"), cut = document.getElementById("cutout");
+  function keyOut() {
+    var W = photo.naturalWidth, H = photo.naturalHeight, Y1 = Math.round(H * .36), X0 = Math.round(W * .45), X1 = Math.round(W * .86);
+    var c = document.createElement("canvas"); c.width = W; c.height = Y1;
+    var x = c.getContext("2d"); x.drawImage(photo, 0, 0);
+    var p; try { p = x.getImageData(0, 0, W, Y1).data; } catch (e) { return; }
+    var dist = new Float32Array(W * Y1), sky = new Uint8Array(W * Y1), q = [], T0 = 26, T1 = 56;
+    for (var y = 0; y < Y1; y++) {
+      var r = 0, g = 0, b = 0, n = 0;
+      for (var s = Math.round(W * .02); s < Math.round(W * .08); s++) { var o = (y * W + s) * 4; r += p[o]; g += p[o + 1]; b += p[o + 2]; n++; }
+      r /= n; g /= n; b /= n;
+      for (var X = 0; X < W; X++) { var j = (y * W + X) * 4; dist[y * W + X] = Math.hypot(p[j] - r, p[j + 1] - g, p[j + 2] - b); }
+    }
+    function push(X, y) { var j = y * W + X; if (!sky[j] && dist[j] < T1) { sky[j] = 1; q.push(j); } }
+    for (var X2 = 0; X2 < W; X2++) push(X2, 0);
+    for (var y2 = 0; y2 < Y1; y2++) { push(0, y2); push(W - 1, y2); }
+    while (q.length) { var jj = q.pop(), xx = jj % W, yy = (jj - xx) / W; if (xx > 0) push(xx - 1, yy); if (xx < W - 1) push(xx + 1, yy); if (yy > 0) push(xx, yy - 1); if (yy < Y1 - 1) push(xx, yy + 1); }
+    var out = x.createImageData(W, Y1), d = out.data;
+    for (var y3 = 0; y3 < Y1; y3++) for (var X3 = X0; X3 < X1; X3++) {
+      var k2 = y3 * W + X3, a2 = sky[k2] ? Math.max(0, Math.min(1, (dist[k2] - T0) / (T1 - T0))) : 1;
+      if (a2 > 0) { var m = k2 * 4; d[m] = p[m]; d[m + 1] = p[m + 1]; d[m + 2] = p[m + 2]; d[m + 3] = Math.round(a2 * 255); }
+    }
+    cut.width = W; cut.height = H;
+    cut.getContext("2d").putImageData(out, 0, 0);
+    cut.classList.add("ready");
+  }
+  if (photo.complete && photo.naturalWidth) keyOut(); else photo.addEventListener("load", keyOut);
+
+  // scroll: stage drift, melt into paper, blur, portrait parallax
+  var stage = document.getElementById("stage"), melt = document.getElementById("melt"), portrait = document.getElementById("portrait"), ticking = false;
+  function frame() {
+    ticking = false;
+    var y = scrollY, vh = innerHeight, pr = Math.min(1, Math.max(0, y / (vh * .6)));
+    stage.style.setProperty("--drift", (y * .32) + "px");
+    stage.style.setProperty("--blur", (pr * 6).toFixed(2) + "px");
+    melt.style.setProperty("--p", pr.toFixed(3));
+    var r = portrait.getBoundingClientRect(), t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+    portrait.style.setProperty("--par", (Math.max(-1, Math.min(1, t)) * 7).toFixed(2) + "%");
+  }
+  if (!reduce) { addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); addEventListener("resize", frame); frame(); }
+})();
+</script>
+<script>const I18N = { zh: {
+  "Footer": "页脚",
+  "Journeys": "行程",
+  "Field notes": "野外笔记",
+  "Conservation": "保护计划",
+  "Contact": "联系我们",
+  "© 2026 Marula Field Journeys": "© 2026 Marula 野径旅行",
+  "Marula Field Journeys · Giraffe": "Marula 野径旅行 · 长颈鹿",
+  "Giraffa tippelskirchi": "马赛长颈鹿",
+  "Menu": "菜单",
+  "Field Journeys": "野径旅行",
+  "Search": "搜索",
+  "View sightings": "查看目击地图",
+  "Giraffes of East Africa": "东非的长颈鹿",
+  "Giraffe": "长颈鹿",
+  "5 minute film": "五分钟短片",
+  "Most travellers first meet the Masai giraffe at a waterhole, front legs splayed wide so its head can reach the surface. It is the tallest of the four giraffe species and the one most at home in the acacia country of Kenya and Tanzania. Browsing the crowns of thorn trees, it prunes the woodland, carries seeds across the plains and keeps sightlines open for the herds grazing below. Its numbers have halved in thirty years, so every sighting our guides log is shared with field researchers.": "多数旅人第一次见到马赛长颈鹿，是在水塘边：它把前腿大大张开，才能把头低到水面。它是四种长颈鹿里最高的一种，也最适应肯尼亚和坦桑尼亚的金合欢林地。它啃食刺槐树冠，等于替林地修枝，又把种子带过整片草原，还让下面吃草的兽群视野开阔。三十年来它的数量减少了一半，所以向导记下的每一次目击，都会同步给野外研究人员。",
+  "Habitat:": "栖息地：",
+  "Acacia woodland and open plains": "金合欢林地与开阔草原",
+  "Scientific name:": "学名：",
+  "Adult height:": "成年身高：",
+  "4.5 – 5.8 m": "4.5–5.8 米",
+  "IUCN status:": "保护等级：",
+  "Endangered": "濒危",
+  "A Masai giraffe standing in tall savanna grass below a green escarpment": "一只马赛长颈鹿站在高高的草丛里，身后是绿色的山崖",
+  "Language": "语言",
+  "The tallest watcher on the savanna": "站得最高、看得最远的草原守望者",
+  "A giraffe behind an acacia tree in amber evening light": "傍晚琥珀色的光里，一只长颈鹿站在金合欢树后",
+  "Three giraffes looking over the green bush": "三只长颈鹿从绿色灌木丛上探出头来",
+  "Field notes on the giraffe": "关于长颈鹿的野外笔记",
+  "A giraffe's head in profile against a pale sky": "淡色天空下长颈鹿头部的侧影"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
