@@ -9,7 +9,7 @@ import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/lice
 import { addedAt } from "@/lib/publish";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
-import { CopyButton } from "./item-card";
+import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
 import { LicenseBadge, LicenseNotice } from "./license-notice";
 import { useT } from "./locale";
 import { useAdmin } from "./site-shell";
@@ -206,6 +206,14 @@ function CodeBlock({
   onDownload?: () => void;
 }) {
   const { t } = useT();
+  const { state, copy } = useCopy();
+  const pre = useRef<HTMLPreElement>(null);
+
+  async function onClick() {
+    if ((await copy(text)) === "copied") onCopy?.();
+    else selectText(pre.current);
+  }
+
   return (
     <div>
       <div className="mb-2 flex justify-end gap-2">
@@ -219,9 +227,10 @@ function CodeBlock({
         >
           <Download className="size-4" /> {t.detail.download}
         </button>
-        <CopyButton text={text} label={copyLabel} onCopied={onCopy} />
+        <CopyButton copied={state === "copied"} label={copyLabel} onClick={onClick} />
       </div>
-      <pre className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-black/50 p-5 font-mono text-[12.5px] leading-relaxed text-white/90">
+      {state === "copyFailed" && <CopyFailed className="mb-2 sm:text-right">{t.detail.copyFailed}</CopyFailed>}
+      <pre ref={pre} className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-black/50 p-5 font-mono text-[12.5px] leading-relaxed text-white/90">
         {text}
       </pre>
     </div>

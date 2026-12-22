@@ -3,9 +3,10 @@
 import { Check, Copy, Gift, KeyRound, LayoutDashboard, Loader2, LogOut, Trash2, Unlock, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PASSWORD_MIN } from "@/lib/password-rules";
 import { CommunityCard } from "./community-card";
+import { CopyFailed, selectText, useCopy } from "./copy";
 import { useT } from "./locale";
 import { PasswordInput } from "./password-input";
 
@@ -35,7 +36,9 @@ export function AccountPanel({
   const { t } = useT();
   const router = useRouter();
   const [link, setLink] = useState(`/?ref=${inviteCode}`);
-  const [copied, setCopied] = useState(false);
+  const linkInput = useRef<HTMLInputElement>(null);
+  const { state: copyState, copy: copyLink } = useCopy();
+  const copied = copyState === "copied";
   const [marketing, setMarketing] = useState(initialMarketing);
   const [saved, setSaved] = useState(false);
   const [hasPassword, setHasPassword] = useState(initialHasPassword);
@@ -46,11 +49,8 @@ export function AccountPanel({
   // 完整地址要等到浏览器里才知道域名
   useEffect(() => setLink(`${window.location.origin}/?ref=${inviteCode}`), [inviteCode]);
 
-  function copy() {
-    navigator.clipboard.writeText(link).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
+  async function copy() {
+    if ((await copyLink(link)) === "copyFailed") selectText(linkInput.current);
   }
 
   async function toggleMarketing(value: boolean) {
@@ -135,6 +135,8 @@ export function AccountPanel({
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input
               readOnly
+              ref={linkInput}
+              aria-label={t.unlock.linkLabel}
               value={link}
               onFocus={(e) => e.target.select()}
               className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 font-mono text-xs text-white/80 outline-none"
@@ -148,6 +150,7 @@ export function AccountPanel({
               {copied ? t.unlock.copied : t.unlock.copyLink}
             </button>
           </div>
+          {copyState === "copyFailed" && <CopyFailed className="mt-2">{t.unlock.copyFailed}</CopyFailed>}
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-white/70">
             <span>
               {t.account.inviteCode}: <span className="font-mono tracking-widest text-white">{inviteCode}</span>

@@ -52,7 +52,7 @@
 
 ## iOS App 推送
 
-模板从草稿变成已发布时(新建直接发布、编辑页、批量发布、上传脚本 `--publish`),`src/lib/push.ts` 的 `notifyPublished()` 在响应之后(`after()`)按每台设备的语言发「New template · 标题」/「新模板 · 中文标题」,点开进入模板详情。走 Expo 的推送服务(`https://exp.host/--/api/v2/push/send`,每次 100 条),失败只记日志。Expo 回执里是 `DeviceNotRegistered` 的令牌(App 已删除或关了通知)当场从 `push_tokens` 删掉;没有读 15 分钟后的推送回执(`getReceipts`),那需要定时任务。
+模板第一次发布时(新建直接发布、编辑页、批量发布、上传脚本 `--publish`;下架再发布不再推),`src/lib/push.ts` 的 `notifyPublished()` 在响应之后(`after()`)按每台设备的语言发「New template · 标题」/「新模板 · 中文标题」,点开进入模板详情。走 Expo 的推送服务(`https://exp.host/--/api/v2/push/send`,每次 100 条),失败只记日志。Expo 回执里是 `DeviceNotRegistered` 的令牌(App 已删除或关了通知)当场从 `push_tokens` 删掉;没有读 15 分钟后的推送回执(`getReceipts`),那需要定时任务。
 
 - 不需要新的环境变量。`EXPO_PUSH_URL` 只给本地测试用(指向记录请求的假服务器),线上不要设置。
 - 以后在 expo.dev 打开 Enhanced Security for Push Notifications 时,要给请求加 `Authorization: Bearer <EXPO_ACCESS_TOKEN>`,现在没有开。
