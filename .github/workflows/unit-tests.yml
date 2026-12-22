@@ -1,0 +1,38 @@
+name: Unit tests
+
+# 不加路径过滤:有的测试会读 src 里别的文件(如 tool-names.test.ts),漏跑比多跑更糟
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unit-tests-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # failglob:任何一个通配没匹配到文件就失败,不会 0 个测试也显示通过
+      - name: Test
+        shell: bash
+        env:
+          NODE_NO_WARNINGS: "1"
+        run: |
+          shopt -s failglob
+          node --test src/lib/*.test.ts scripts/*.test.mjs
