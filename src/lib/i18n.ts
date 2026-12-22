@@ -149,7 +149,13 @@ const zh = {
     copyFailed: (name: string) => `已打开 ${name};复制失败,请用下方「复制构建包」`,
     notReady: "这个模板还没有提示词或源码,暂时无法交给 AI。",
   },
-  search: { placeholder: "搜索模板标题、标签、分类…", none: "没有匹配的模板" },
+  search: {
+    placeholder: "搜索模板标题、标签、分类…",
+    none: "没有匹配的模板",
+    noneTryCategories: "没有匹配的模板,看看这些分类",
+    more: (n: number) => `还有 ${n} 个结果`,
+    viewCategory: (category: string) => `去「${category}」分类看全部`,
+  },
   login: {
     title: "登录 / 注册",
     tabSignIn: "登录",
@@ -715,7 +721,13 @@ const en: Messages = {
     copyFailed: (name: string) => `Opened ${name}, but copying failed. Use "Copy package" below.`,
     notReady: "This template has no prompt or source yet, so it can't be sent to AI.",
   },
-  search: { placeholder: "Search titles, tags, categories…", none: "No matching templates" },
+  search: {
+    placeholder: "Search titles, tags, categories…",
+    none: "No matching templates",
+    noneTryCategories: "No matching templates. Try these categories",
+    more: (n: number) => `${n} more ${n === 1 ? "result" : "results"}`,
+    viewCategory: (category: string) => `See all in ${category}`,
+  },
   login: {
     title: "Sign in / Sign up",
     tabSignIn: "Sign in",

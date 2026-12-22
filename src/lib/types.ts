@@ -149,3 +149,21 @@ export function summarize(item: VaultItem | ItemSummary): ItemSummary {
 
 /** 搜索结果只需要这几个字段 */
 export type SearchHit = Pick<ItemSummary, "id" | "title" | "titleZh" | "category" | "scope" | "kind" | "tags" | "tagsZh">;
+
+export type CategoryRef = { scope: Scope; category: string };
+
+/** 列表页的某个分类 */
+export function categoryPath({ scope, category }: CategoryRef) {
+  return `${SCOPE_PATH[scope]}?cat=${encodeURIComponent(category)}`;
+}
+
+/** GET /api/search 的响应 */
+export type SearchResult = {
+  items: SearchHit[];
+  /** 命中总数,可能比 items 多 */
+  total: number;
+  /** 结果没列全、且超过一半在同一个分类时才有 */
+  mainCategory?: CategoryRef;
+  /** 没有结果时推荐的分类 */
+  suggestions: CategoryRef[];
+};

@@ -2,6 +2,7 @@ import { deleteKeys, deletePrefix, headObject, itemKey, itemPrefix, listPrefix, 
 import { sql } from "./db";
 import type { ErrorKey } from "./i18n";
 import { mediaTypeOf } from "./mime";
+import { searchTemplates } from "./search";
 import { checkPlan, MAX_HTML_BYTES, PlanError, type UploadPlan } from "./upload-plan";
 import type { ItemSummary, Scope, VaultItem } from "./types";
 
@@ -73,16 +74,9 @@ export async function getItem(id: string): Promise<VaultItem | null> {
   return { ...row.meta, views: row.views, prompt: row.prompt ?? undefined, source: row.source ?? undefined };
 }
 
-/** 标题、标签、分类里搜关键词,只搜已发布的 */
-export async function searchItems(query: string, limit = 8) {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  // 空查询:最新的几个
-  const hits = (await readSummaries()).filter((i) => {
-    if (i.status !== "published") return false;
-    const hay = [i.title, i.titleZh, i.description, i.descriptionZh, i.category, ...i.tags, ...(i.tagsZh ?? [])].join(" ").toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
-  return hits.slice(0, limit).map(({ id, title, titleZh, category, scope, kind, tags, tagsZh }) => ({ id, title, titleZh, category, scope, kind, tags, tagsZh }));
+/** 搜已发布的模板,匹配规则见 search.ts */
+export async function searchItems(query: string) {
+  return searchTemplates(await listItems(), query);
 }
 
 /** 新建;同 id 已存在时返回 false(不覆盖) */
