@@ -4071,5 +4071,30 @@
       "pre-rendered bead sculpture → procedural Three.js"
     ],
     "notes": "Owner picked motionsites.ai SaaS & tech for the 2026-12-20 daily run; uploaded as draft via Upload template workflow."
+  },
+  {
+    "date": "2026-12-20",
+    "batch": null,
+    "url": "https://motionsites.ai/design/email-landing-page",
+    "domain": "motionsites.ai/design/email-landing-page",
+    "source": "motionsites.ai (SaaS & tech)",
+    "scope": "site",
+    "category": "SaaS",
+    "dir": "template-inbox/quell-ai-mail-saas-20261220",
+    "title": "Quell · Silk-Ribbon Dark AI Mail Client Landing",
+    "titleZh": "Quell · 丝带光影暗色 AI 邮件客户端落地页",
+    "taste": null,
+    "score": 99,
+    "mode": "daily template (live preview page captured, compare.js by index)",
+    "status": "达标",
+    "warns": [
+      "#0 hero height 526 → 784 (full-screen rule)"
+    ],
+    "substitutions": [
+      "Aura → Quell",
+      "background video → canvas-drawn ribbon",
+      "real company names → fictional"
+    ],
+    "notes": "Daily run 2026-12-20, theme SaaS Tech; uploaded as draft via Upload template workflow."
   }
 ]

@@ -1,0 +1,12 @@
+{
+  "title": "Quell · Silk-Ribbon Dark AI Mail Client Landing",
+  "titleZh": "Quell · 丝带光影暗色 AI 邮件客户端落地页",
+  "scope": "site",
+  "category": "SaaS",
+  "tags": ["Dark", "Glassmorphism", "Canvas ribbon", "Shimmer gradient text", "App window mockup", "Pricing toggle", "Bilingual EN/ZH"],
+  "tagsZh": ["暗色", "玻璃拟态", "Canvas 丝带", "流光渐变字", "应用窗口样机", "价格切换", "中英双语"],
+  "description": "Landing page for a fictional AI mail client for the Mac, Quell. A glowing navy-to-cyan silk ribbon, drawn on a fixed canvas, sweeps from the lower-left corner to the top-right and slowly twists behind a 72px two-line headline whose second word shimmers. The first screen fills the window and ends in a Mac-style menu bar strip. Below come a three-pane inbox window with an AI summary, a glass triage card, a wordmark row, three glass testimonials, a giant watermark headline behind three 44px-radius pricing cards with a yearly toggle, and a glass closing card. No images or video.",
+  "descriptionZh": "虚构 Mac 端 AI 邮件客户端 Quell 的落地页。一条从深海军蓝渐变到青色的发光丝带画在固定的 Canvas 上，从左下角扫向右上角并缓缓扭转，前面是 72px 的两行大标题，第二个词带流光。首屏正好铺满一屏，底边是一条仿 Mac 菜单栏。往下依次是带 AI 摘要的三栏收件箱窗口、玻璃质感的分拣卡片、品牌字标行、三张玻璃评价卡、压在超大水印标题上的三张 44px 圆角价格卡（可切换按年付费），以及玻璃收尾卡片。不用任何图片和视频。",
+  "sourceLang": "tsx",
+  "status": "draft"
+}
