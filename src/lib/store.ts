@@ -74,6 +74,19 @@ export async function getItem(id: string): Promise<VaultItem | null> {
   return { ...row.meta, views: row.views, prompt: row.prompt ?? undefined, source: row.source ?? undefined };
 }
 
+/** 只取发布状态:/files 每个文件请求都要查一次,不能用 getItem(会读提示词和源码全文) */
+export async function itemStatus(id: string): Promise<VaultItem["status"] | null> {
+  const [row] = await sql<{ status: VaultItem["status"] }[]>`select meta->>'status' as status from items where id = ${id}`;
+  return row?.status ?? null;
+}
+
+/** 给定的 id 里哪些已发布 */
+export async function publishedIds(ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const rows = await sql<{ id: string }[]>`select id from items where id in ${sql(ids)} and meta->>'status' = 'published'`;
+  return new Set(rows.map((r) => r.id));
+}
+
 /** 搜已发布的模板,匹配规则见 search.ts */
 export async function searchItems(query: string) {
   return searchTemplates(await listItems(), query);
@@ -129,9 +142,10 @@ export function updateItems(ids: string[], patch: (item: ItemSummary) => void) {
   });
 }
 
-/** 记一次浏览,返回当前计数;模板不存在返回 null */
+/** 记一次浏览,返回当前计数;模板不存在或是草稿返回 null */
 export async function addView(id: string) {
-  const [row] = await sql<{ views: number }[]>`update items set views = views + 1 where id = ${id} returning views`;
+  const [row] = await sql<{ views: number }[]>`update items set views = views + 1
+    where id = ${id} and meta->>'status' = 'published' returning views`;
   return row ? row.views : null;
 }
 

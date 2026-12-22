@@ -46,6 +46,22 @@ export function HeartButton({ item, size = 38 }: { item: ItemSummary; size?: num
   );
 }
 
+/** A saved template that was taken down: nothing to open or share, only the notice and the heart to remove it. */
+export function TakenDownCard({ item }: { item: ItemSummary }) {
+  const { locale, t } = useT();
+  return (
+    <View style={styles.takenDown} testID="taken-down">
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text weight="semibold" style={[styles.title, { marginTop: 0 }]}>
+          {itemText(item, locale).title}
+        </Text>
+        <Text style={styles.meta}>{t('takenDown')}</Text>
+      </View>
+      <HeartButton item={item} />
+    </View>
+  );
+}
+
 export function TemplateCard({ item }: { item: ItemSummary }) {
   const { locale, t } = useT();
   const { account } = useAuth();
@@ -99,6 +115,7 @@ const BADGE_INK: Partial<Record<MessageKey, string>> = { free: '#4b34c7', unlock
 
 const styles = StyleSheet.create({
   card: { gap: 6 },
+  takenDown: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: radius.card, backgroundColor: color.badgeBg },
   acts: { position: 'absolute', top: 10, right: 10, flexDirection: 'row', gap: 8 },
   act: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   title: { marginTop: 8, fontSize: 18, letterSpacing: -0.36, lineHeight: 22.5 },

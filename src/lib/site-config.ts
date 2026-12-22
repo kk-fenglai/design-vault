@@ -111,7 +111,8 @@ export interface LicenseException {
 
 export const licenseExceptions: Record<string, LicenseException> = {
   // 3D Character Résumé:3D 人物模型来自 Sen Zheng 的开源项目,模型是他本人的形象。
-  // 模板改为草稿后这条也要保留:以后重新公开时,限制和署名不能丢
+  // 站长 2026-12-22 决定把它下架成草稿。这条仍要保留:以后重新发布时,限制和署名不能丢。
+  // /terms 和 llms 只列已发布的模板,下架期间这条不会显示
   "31a668735cd9": {
     restriction: {
       zh: "仅限个人学习使用，不得商用",

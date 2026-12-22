@@ -27,7 +27,8 @@ export function AccountPanel({
   unlockedAll: boolean;
   inviteCode: string;
   invited: number;
-  freeItem: { id: string; title: string } | null;
+  /** published 为 false:模板已下架,详情页打不开,不给链接 */
+  freeItem: { id: string; title: string; published: boolean } | null;
   marketing: boolean;
   hasPassword: boolean;
 }) {
@@ -165,9 +166,15 @@ export function AccountPanel({
             {freeItem ? (
               <>
                 {t.account.freeUsed}{" "}
-                <Link href={`/t/${freeItem.id}`} className="text-white underline">
-                  {freeItem.title}
-                </Link>
+                {freeItem.published ? (
+                  <Link href={`/t/${freeItem.id}`} className="text-white underline">
+                    {freeItem.title}
+                  </Link>
+                ) : (
+                  <span className="text-white">
+                    {freeItem.title} {t.account.freeWithdrawn}
+                  </span>
+                )}
               </>
             ) : (
               t.account.freeUnused
