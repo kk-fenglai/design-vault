@@ -4,6 +4,7 @@ import { zipSync } from "fflate";
 import { FileArchive, FileCode2, FolderOpen, ImageIcon, Loader2, ClipboardPaste, Ban } from "lucide-react";
 import { useEffect, useState } from "react";
 import { mediaTypeOf } from "@/lib/mime";
+import { isSensitivePath, sensitivePaths } from "@/lib/sensitive-files";
 import { ScaledFrame } from "../item-preview";
 import { useT } from "../locale";
 import { DropZone } from "./drop-zone";
@@ -31,11 +32,16 @@ const SOURCES: { kind: SourceKind; icon: typeof FolderOpen }[] = [
 // 打包文件夹时跳过的目录
 const SKIP = /(^|\/)(node_modules|\.git|\.next|\.DS_Store)(\/|$)/;
 
+const relOf = (f: File) => f.webkitRelativePath || f.name;
+
+/** 密钥类文件不打包,列给站长看 */
+const leftOut = (files: File[]) => sensitivePaths(files.map(relOf).filter((rel) => !SKIP.test(rel)));
+
 async function zipFolder(files: File[], noHtml: string) {
   const entries: Record<string, Uint8Array> = {};
   for (const f of files) {
-    const rel = f.webkitRelativePath || f.name;
-    if (SKIP.test(rel)) continue;
+    const rel = relOf(f);
+    if (SKIP.test(rel) || isSensitivePath(rel)) continue;
     entries[rel] = new Uint8Array(await f.arrayBuffer());
   }
   const names = Object.keys(entries);
@@ -122,6 +128,7 @@ export function SourcePicker({
     return () => URL.revokeObjectURL(url);
   }, [value]);
 
+  const secrets = kind === "folder" ? leftOut(picked) : [];
   const sources = allowNone ? SOURCES : SOURCES.filter((s) => s.kind !== "none");
 
   return (
@@ -172,6 +179,17 @@ export function SourcePicker({
       {error && <p className="text-sm text-red-400">{error}</p>}
       {kind === "folder" && value.kind === "file" && !busy && (
         <p className="text-xs text-emerald-300">{t.zipped(value.file.name, formatBytes(value.file.size))}</p>
+      )}
+
+      {secrets.length > 0 && (
+        <div className="rounded-xl border border-amber-300/30 bg-amber-400/10 p-3 text-xs text-amber-200">
+          <p>{t.leftOut(secrets.length)}</p>
+          <ul className="mt-2 max-h-40 overflow-auto font-mono">
+            {secrets.map((path) => (
+              <li key={path} className="break-all">{path}</li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {/* 本地预览:HTML 直接渲染,媒体用对象地址,zip/文件夹要上传后才能看 */}

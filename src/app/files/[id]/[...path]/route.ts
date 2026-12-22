@@ -2,6 +2,7 @@ import { canAccess, currentUser } from "@/lib/auth";
 import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { mimeOf } from "@/lib/mime";
 import { licenseException } from "@/lib/site-config";
+import { storageFailure } from "@/lib/storage-error";
 import { getItem, isOwnCover } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
 import { withLicenseFiles } from "@/lib/zip-license";
@@ -139,7 +140,7 @@ export async function GET(req: Request, { params }: Ctx) {
 
     headers["content-length"] = String(size);
     return new Response(await getObject(itemKey(id, rel)), { headers });
-  } catch {
-    return new Response("Not found", { status: 404 });
+  } catch (err) {
+    return storageFailure(err, itemKey(id, rel));
   }
 }
