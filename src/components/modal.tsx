@@ -7,11 +7,15 @@ export function Modal({
   open,
   onClose,
   className = "",
+  labelledBy,
+  describedBy,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   className?: string;
+  labelledBy?: string;
+  describedBy?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -26,6 +30,8 @@ export function Modal({
   return (
     <dialog
       ref={ref}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       className={`m-auto max-h-none max-w-none bg-transparent p-0 text-foreground ${className}`}

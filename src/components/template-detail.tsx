@@ -303,6 +303,14 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
             <li key={step}>{step}</li>
           ))}
         </ol>
+        <h3 className="mt-6 text-sm font-semibold text-white">{a.goLiveTitle}</h3>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{a.goLiveIntro}</p>
+        <ol className="mt-2 max-w-2xl list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
+          {a.goLive.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <p className="mt-3 max-w-2xl text-xs leading-relaxed text-white/60">{a.goLiveNote}</p>
       </div>
       <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2.5 text-sm">
         {facts.map(([k, v]) => (

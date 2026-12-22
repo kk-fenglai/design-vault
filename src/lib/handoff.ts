@@ -1,6 +1,6 @@
-import { categoryLabel, itemText, type Locale, messages } from "./i18n";
-import { codeWithLicense, licenseMarkdown } from "./license";
-import { fileUrl, type Scope, type VaultItem } from "./types";
+import { categoryLabel, itemText, type Locale, messages } from "./i18n.ts";
+import { codeWithLicense, licenseMarkdown } from "./license.ts";
+import { fileUrl, type Scope, type VaultItem } from "./types.ts";
 
 export type Target = "claude" | "cursor" | "chatgpt" | "deepseek";
 
@@ -122,4 +122,15 @@ export function handoffUrl(item: VaultItem, target: Target, locale: Locale = "zh
   const url = info.url(text);
   const prefilled = info.maxUrl > 0 && url.length <= info.maxUrl;
   return { text, url: prefilled ? url : info.home, prefilled };
+}
+
+/** 打开目标工具之前要告诉用户的话:怎么把内容放进去、要不要账号 */
+export function handoffNotes(target: Target, prefilled: boolean, locale: Locale) {
+  const t = messages[locale].handoff.confirm;
+  const name = TARGETS[target].label;
+  const next =
+    target === "cursor"
+      ? prefilled ? t.cursorPrefilled : t.cursorPaste
+      : prefilled ? t.prefilled(name) : t.paste(name);
+  return { next, account: t.account[target] };
 }
