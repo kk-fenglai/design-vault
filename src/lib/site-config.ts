@@ -75,11 +75,11 @@ export const siteConfig = {
 };
 
 /**
- * 免注册即可拿走提示词、源码、整站 zip 和 3D 模型的样板。
+ * 免注册即可拿走全部内容的样板:Kumo 咖啡馆整站(单页 HTML,可商用)。
  * 只在这里配置一份 id;服务端授权和前台徽章都用 isFreeItem()。
- * 站长已确认该模板的 3D 模型可以公开分发。
+ * 换样板时同步改 i18n.ts 的 about.howFree 和 FAQ:那里写明了样板包含哪些内容。
  */
-export const freeItemIds = ["31a668735cd9"] as const;
+export const freeItemIds = ["eb0afc7c2317"] as const;
 
 export function isFreeItem(itemId: string) {
   return (freeItemIds as readonly string[]).includes(itemId);
@@ -107,7 +107,8 @@ export interface LicenseException {
 }
 
 export const licenseExceptions: Record<string, LicenseException> = {
-  // 3D Character Résumé:3D 人物模型来自 Sen Zheng 的开源项目,模型是他本人的形象
+  // 3D Character Résumé:3D 人物模型来自 Sen Zheng 的开源项目,模型是他本人的形象。
+  // 模板改为草稿后这条也要保留:以后重新公开时,限制和署名不能丢
   "31a668735cd9": {
     restriction: {
       zh: "仅限个人学习使用，不得商用",
