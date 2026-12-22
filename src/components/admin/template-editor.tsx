@@ -15,7 +15,7 @@ import { uploadDirect } from "./direct-upload";
 
 type FileAction = "preview" | "cover" | "clearCover" | "model" | "clearModel";
 
-export function TemplateEditor({ item: initial }: { item: VaultItem }) {
+export function TemplateEditor({ item: initial, draftBase }: { item: VaultItem; draftBase: string }) {
   const { locale, t: m } = useT();
   const t = m.admin.editor;
   const f = m.admin.form;
@@ -278,7 +278,7 @@ export function TemplateEditor({ item: initial }: { item: VaultItem }) {
               </span>
               {item.cover && <span>{t.cover(ownCover ? item.cover : t.coverIsMedia)}</span>}
             </div>
-            <TemplatePreview item={item} version={version} maxHeight="60vh" />
+            <TemplatePreview item={item} draftBase={draftBase} version={version} maxHeight="60vh" />
           </div>
 
           <Panel title={t.replacePreview} description={t.replacePreviewBody}>

@@ -7,7 +7,7 @@ import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { coverImage, pageMeta, templateLd } from "@/lib/seo";
 import { isFreeItem } from "@/lib/site-config";
-import { getItem } from "@/lib/store";
+import { getItem, itemStatus } from "@/lib/store";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -59,6 +59,8 @@ export default async function TemplatePage({ params }: Props) {
 
   // 没解锁:提示词和源码不发给浏览器,只告诉前端有哪些内容
   const { prompt, source, ...rest } = item;
+  const freeItemId = user?.freeItemId ?? null;
+  const freeItemWithdrawn = freeItemId !== null && (await itemStatus(freeItemId)) !== "published";
   return (
     <>
       {ld}
@@ -69,7 +71,8 @@ export default async function TemplatePage({ params }: Props) {
           hasSource: Boolean(source),
           sourceLang: source?.lang ?? null,
           loggedIn: Boolean(user),
-          freeItemId: user?.freeItemId ?? null,
+          freeItemId,
+          freeItemWithdrawn,
           inviteCode: user?.inviteCode ?? null,
         }}
       />

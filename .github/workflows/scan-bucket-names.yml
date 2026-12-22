@@ -1,0 +1,38 @@
+name: Scan bucket names
+
+# 手动运行,只读:列出正式桶 items/ 下的文件名(含草稿),看有没有误传的密钥文件。不打开、不改动任何文件
+# 只有绿色才表示查完且没有可疑文件;红色时看 Scan 那一步的说明,分清「查到可疑文件」和「检查没有完成」
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-bucket-names
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    environment: Vercel Production
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Scan
+        env:
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          NODE_NO_WARNINGS: "1"
+        run: node scripts/scan-bucket-names.mjs

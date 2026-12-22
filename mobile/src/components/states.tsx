@@ -12,9 +12,11 @@ export function ErrorState({ onRetry, busy, message = 'loadFailed' }: { onRetry?
     <View style={styles.center}>
       <Text style={styles.message}>{t(message)}</Text>
       {/* Names the server, so "cannot load" on a phone can be told apart from a network that blocks that host. */}
-      <Text style={styles.host}>
-        {t('apiHost')}: {API_BASE.replace(/^https?:\/\//, '')}
-      </Text>
+      {message === 'loadFailed' ? (
+        <Text style={styles.host}>
+          {t('apiHost')}: {API_BASE.replace(/^https?:\/\//, '')}
+        </Text>
+      ) : null}
       {onRetry ? (
         <Pressable style={styles.button} onPress={onRetry} disabled={busy}>
           {busy ? <ActivityIndicator color="#fff" /> : <Text weight="semibold" style={styles.buttonText}>{t('retry')}</Text>}

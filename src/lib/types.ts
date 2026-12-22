@@ -120,9 +120,9 @@ export function hasBilingualText(i: { title: string; titleZh?: string; descripti
   return titles && descriptions && tags;
 }
 
-/** 条目内文件的访问地址 */
-export function fileUrl(id: string, rel: string) {
-  return `/files/${id}/${rel.split("/").map(encodeURIComponent).join("/")}`;
+/** 条目内文件的访问地址;base 是站长预览草稿用的签名前缀(auth.ts 的 draftFilesBase) */
+export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
+  return `${base}/${rel.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 /**
