@@ -160,6 +160,6 @@ export async function clearFailures(ip: string) {
   await sql`delete from login_failures where ip = ${ip}`;
 }
 
-export function clientIp(req: Request) {
+export function clientIp(req: { headers: Pick<Headers, "get"> }) {
   return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
 }
