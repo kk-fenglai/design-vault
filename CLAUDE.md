@@ -8,6 +8,7 @@
 - 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAIL` + `ADMIN_PASSWORD`(唯一的站长账号,用密码登录)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
 - 改完代码用 `npx tsc --noEmit` 快速检查,上线前跑 `pnpm build`
+- 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);每个目标为 main 的 PR 和推到 main 时由 `.github/workflows/unit-tests.yml` 自动跑,不带任何密钥和环境变量,新测试也要能这样跑通
 - 用 Docker 运行:`docker compose up -d --build`(读 `.env.local`,端口只绑本机 3000),说明见 `docs/deploy-docker.md`
 
 ## 结构
