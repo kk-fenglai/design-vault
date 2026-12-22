@@ -60,8 +60,9 @@ export function Gallery({
     const url = new URL(window.location.href);
     if (c === ALL) url.searchParams.delete("cat");
     else url.searchParams.set("cat", c);
-    // replaceState:切分类不新增历史记录,但打开详情再后退时仍回到这个分类
-    window.history.replaceState(window.history.state, "", url);
+    // replaceState:切分类不新增历史记录,但打开详情再后退时仍回到这个分类。
+    // 第一个参数必须是 null:传 history.state 会被 Next 当成内部调用,useSearchParams 不更新
+    window.history.replaceState(null, "", url);
   }
 
   // 换排序或分类时回到第一批
