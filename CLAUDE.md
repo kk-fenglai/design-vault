@@ -1,6 +1,6 @@
 # Design Vault 前端模板库
 
-公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(见 `docs/deploy-vercel.md`;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(**推送和合并都不会自动部署**,`vercel.json` 已关掉,由站长在 Vercel 后台手动上线,步骤见 `docs/deploy-vercel.md`「日常发布」;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
 
 ## 运行
 
