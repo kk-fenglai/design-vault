@@ -18,5 +18,3 @@ export function formatCount(n: number, locale: Locale = "zh") {
   if (locale === "en") return n.toLocaleString("en-US");
   return n >= 10000 ? `${(n / 10000).toFixed(1)} 万` : n.toLocaleString("zh-CN");
 }
-
-export const ciProbe: number = "故意的类型错误";
