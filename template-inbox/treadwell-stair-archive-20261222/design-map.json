@@ -1,0 +1,17 @@
+{
+  "source": "see README",
+  "patterns": ["One unit u = min(vw/1280, vh/800) scales every length", "Ink #0f0f0e is the only button colour", "Every tile shares radius 22 and a 4px gap", "Photos are always greyscale, colour lives in flat tiles", "Neighbouring columns travel in opposite directions at one speed"],
+  "principles": [
+    {"trigger": "colour tiles next to photos", "decision": "photos stay greyscale", "reason": "flat colour is the only chroma", "restraint": true},
+    {"trigger": "header over moving columns", "decision": "white sheet with one soft shadow", "reason": "keeps links readable while tiles pass behind", "restraint": false},
+    {"trigger": "one-screen page", "decision": "no scroll and no further sections", "reason": "the loop supplies the movement", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"background": "#f5f4ef", "foreground": "#0f0f0e", "muted": "#62615d", "red": "#ef5d44", "yellow": "#fcdd71", "blue": "#9fd5f7", "cream": "#f9f6f1", "dark": "#151515"},
+    "fonts": {"display": {"original": "Archivo", "replacement": "Archivo 900"}, "body": {"original": "Inter", "replacement": "Inter"}, "zh": {"family": "Noto Sans SC", "weights": [400, 500, 700, 900], "reason": "heavy grotesque headline, poster feel"}},
+    "type": {"h1": "80/900/-0.06em/.96", "body": "18/400", "button": "18/600", "small": "9.6/400"},
+    "radius": {"tile": 22, "header": "0 0 22 22"}
+  },
+  "sections": [{"role": "nav", "height": 160}, {"role": "hero", "columns": 3, "tile": "231x313", "loop": "linear infinite"}],
+  "assets": [27976847, 2637851, 13516950, 929280, 36873625, 7209396, 2453602]
+}
