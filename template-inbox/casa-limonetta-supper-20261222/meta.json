@@ -1,0 +1,13 @@
+{
+  "title": "Casa Limonetta · Stacked Full-Screen Photo Story Restaurant Site",
+  "titleZh": "Casa Limonetta · 整屏照片层层叠进的海港餐厅",
+  "scope": "site",
+  "category": "餐饮",
+  "tags": ["Full-screen photos", "Scroll story", "Condensed heavy type", "Colour bands", "Warm palette", "Bilingual EN/ZH"],
+  "tagsZh": ["整屏照片", "滚动叙事", "超粗窄体大标题", "大色块分区", "暖色调", "中英双语"],
+  "description": "Restaurant site that opens on a cliff village at dusk with the name across the bottom, then stacks three more full-screen photos as you scroll, followed by a yellow menu, a dough section, visiting details and a footer.",
+  "descriptionZh": "海港餐厅网站：首屏是黄昏的悬崖小镇，店名横跨底部；往下滚动，三张整屏照片一张盖过一张，接着是黄色菜单、手工面介绍、到店信息和页脚。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Casa Limonetta"]
+}

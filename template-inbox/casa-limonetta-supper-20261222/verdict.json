@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "616c4ed56974c4d24a870557a07e3c67b4ac8d558838352a86a71c67041aa3ea",
+      "files": {
+        "preview.html": "a35776fce93fdec7c6fd8a20fc89602d4fcc98b127a1964255913585431f8b32",
+        "App.tsx": "0abc65d5fee2efa966c73f4cabbc62d4ee8233aee4f8be8e99fff43eda5f5ea9",
+        "prompt.md": "0386db98ed28772ae93f0564432e16892c9318db4dc0c19a39c372131e4609f3",
+        "cover.webp": "5a75f72ab70ff8eba864d782bde0083380b2c7df885c5502972c339f075d92d6",
+        "meta.json": "3b7be8977af626edba25a6ae9a77d9cea1130aae78c8dd5a940082f35896687b"
+      },
+      "startedAt": "2026-12-22T21:29:29.477Z",
+      "selfTest": {
+        "at": "2026-12-22T21:29:29.444Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 33407,
+              "preview.zip": null,
+              "cover.webp": 139756
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 356,
+              "pageWeightBytes": 2027896
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Casa Limonetta"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-22T21:29:45.283Z",
+        "score": 98.11320754716981,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "区块/#0→0 高度"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-22T21:30:06.988Z",
+        "files": {
+          "first-1440.png": "c00bfd890a11e15197d0314b7877779c71047a502f95f972a39af7c2683464b7",
+          "full-1440.png": "e144d536edf93fbacac2d557c822e5a36a98c8375c02fe3198363ca8857d2f43",
+          "dense-1440.png": "38d00252f4b8cbed8226abed08cdce23bb9e80364bde55c59a4f220e72917902",
+          "zh-full-1440.png": "41f7df6d5720906a1a7db8838db7c72eed45f039c472fcbe63cfa30cc26d66a8",
+          "first-390.png": "e55c6b7de31c6cbb2946b030c009ddbd72aed168c899e0d231a757fa11d6f8c9",
+          "full-390.png": "0b4843099e43078086de14545e58b510a9c724c2c55bf03310460b99645ef684",
+          "dense-390.png": "6fad8f5c74078ff39c951a71b9ed68dda05a96d48237c172a6013f1f96d67361",
+          "zh-full-390.png": "7ea35107be78c4657d0025b8599a932e6a56499642c7f9016df2c7feb84a32c4"
+        }
+      },
+      "review": {
+        "at": "2026-12-22T21:33:32.092Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "菜名「LEMON ICE」「BITTER LEAVES」「ANCHOVIES ON TOAST」和按钮「BOOK A TABLE」",
+                "why": "紧字距把词间空格也压得很窄,小字号下单词几乎连在一起,读起来像 LEMONICE"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "整页左边缘:首屏和三张全屏照片的标题、菜单区与页脚、「SHORT REST.」米色卡片",
+                "why": "左起点分别约为 45、58、34(卡内文字 80)像素,上下滚动时左边线来回错动"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「SHORT REST. LONG TABLE.」右侧的切面照片",
+                "why": "景深太浅,下半幅和右侧手指大面积虚焦,宽幅裁切后显得发糊,不如其他照片清楚"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "擀面照片右下角的数据组,与「SHORT REST.」卡片底部的数据组",
+                "why": "同一类数据两种写法:一处标签在上、单位大写「40 MIN」,另一处标签在下、单位小写「40 min」,标签字体粗细也不同"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-390.png",
+                "where": "「面醒一会儿。」卡片底部三列数据的中间一列",
+                "why": "「40 分钟」右端离竖分隔线只有约 5 像素,几乎贴上,而左侧留有约 12 像素"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "意面照片上的标题第三行「YOU CAME FOR.」",
+                "why": "行尾句号到约 377 像素,超出其他内容统一的 372 像素右边线,右边距比左边距窄"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}

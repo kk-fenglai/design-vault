@@ -1,0 +1,17 @@
+{
+  "source": "see README",
+  "patterns": ["Full-screen photos before any flat colour", "One short sentence per photo", "Heavy condensed capitals for every headline", "Flat full-width colour bands", "Square paper panels, pill buttons", "The name set at full width twice: first screen and footer"],
+  "principles": [
+    {"trigger": "a story in four photos", "decision": "sticky photos that stack", "reason": "each one gets a whole screen and no scroll is wasted", "restraint": false},
+    {"trigger": "panels need separation", "decision": "colour bands, no shadows", "reason": "the photos already carry depth", "restraint": true},
+    {"trigger": "accent colour", "decision": "brown only for type and buttons", "reason": "the yellow and blue bands do the work", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"ink": "#2a1c12", "cocoa": "#5a3418", "deep": "#451e0f", "butter": "#f1d58a", "sky": "#cfe0f4", "card": "#f6eedf", "cream": "#fbf4e2", "sand": "#c9b9a3"},
+    "fonts": {"display": {"original": "Archivo", "replacement": "Archivo"}, "sans": {"original": "Figtree", "replacement": "Figtree"}, "zh": {"family": "Noto Sans SC", "weights": [500, 800, 900], "reason": "heavy display sans"}},
+    "type": {"h1": "205/900/63%", "h2": "94/900/71%", "h3": "44/900/65%", "body": "25/500", "small": "13/600"},
+    "radius": {"button": 999, "panel": 0}
+  },
+  "sections": [{"role": "hero", "screens": 4, "motion": "stacking photos, scale and dim follow scroll"}, {"role": "menu", "columns": 2}, {"role": "dough", "columns": 1}, {"role": "visit", "columns": 2}, {"role": "footer", "columns": 1}],
+  "assets": [3225528, 18523348, 6287310, 6287546, 4377233, 19965093]
+}

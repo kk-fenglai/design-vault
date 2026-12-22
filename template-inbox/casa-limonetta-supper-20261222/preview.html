@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Limonetta · Supper house above the harbour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Figtree:wght@500;600;700&family=Noto+Sans+SC:wght@500;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FBF4E2; --butter: #F1D58A; --sky: #CFE0F4; --cocoa: #5A3418; --ink: #2A1C12; --deep: #451E0F; --card: #F6EEDF; --sand: #C9B9A3;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --v: min(calc(100vw / 1440), calc(100svh / 760));
+  --u: calc(min(100vw, 1920px) / 1440);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); overflow-x: clip; }
+body { font-family: "Figtree", "Noto Sans SC", system-ui, sans-serif; font-weight: 500; color: var(--cocoa); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.d { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 900; font-stretch: 65%; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; }
+.ln { display: block; }
+
+/* four photos, one screen each; every photo is sticky, so the next one slides over it */
+.film { position: relative; background: var(--ink); }
+.scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--sand); color: #fff; }
+.scene .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
+.scene .shade { position: absolute; inset: 0; pointer-events: none; }
+.scene .dim { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+.s1 .pic { object-position: 50% 54%; }
+.s1 .shade { background: linear-gradient(180deg, rgba(42,28,18,0) 52%, rgba(42,28,18,.62) 100%), radial-gradient(90% 74% at 0 0, rgba(255,222,196,.94) 0%, rgba(255,214,190,.78) 40%, rgba(255,206,184,0) 82%); }
+.s2 .shade { background: linear-gradient(90deg, rgba(30,18,10,.78) 0%, rgba(30,18,10,.5) 34%, rgba(30,18,10,0) 66%); }
+.s3 .shade { background: linear-gradient(0deg, rgba(30,18,10,.86) 0%, rgba(30,18,10,.55) 30%, rgba(30,18,10,0) 62%); }
+.s4 .shade { background: linear-gradient(90deg, rgba(20,14,6,.5) 0%, rgba(20,14,6,0) 60%); }
+
+/* hero copy */
+.nav { position: absolute; z-index: 1; left: calc(44 * var(--v)); right: calc(36 * var(--v)); top: calc(26 * var(--v)); height: calc(34 * var(--v)); display: flex; align-items: center; color: var(--cocoa); }
+.logo { font-size: calc(32 * var(--v)); font-stretch: 72%; white-space: nowrap; }
+.tools { flex: 1; display: flex; align-items: center; margin-left: calc(76 * var(--v)); }
+.links { display: flex; gap: calc(50 * var(--v)); }
+.links a { padding: calc(6 * var(--v)) 0; font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 96%; font-size: max(12px, calc(14.5 * var(--v))); letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--ease); }
+.links a:hover { background-size: 100% 2px; }
+.lang { display: flex; margin-left: auto; padding: 3px; background: var(--card); font-size: max(12px, calc(13.5 * var(--v))); font-weight: 700; line-height: 1; }
+.lang button { padding: max(6px, calc(7 * var(--v))) max(9px, calc(12 * var(--v))); color: var(--cocoa); transition: background .3s, color .3s; }
+.lang button[aria-pressed="true"] { background: var(--cocoa); color: var(--cream); }
+.intro { position: absolute; left: calc(45 * var(--v)); top: calc(112 * var(--v)); width: calc(430 * var(--v)); font-size: calc(25 * var(--v)); line-height: 1.28; letter-spacing: -.005em; color: var(--ink); text-wrap: pretty; }
+.plate { position: absolute; right: calc(36 * var(--v)); top: calc(94 * var(--v)); width: calc(372 * var(--v)); padding: calc(22 * var(--v)) calc(24 * var(--v)) calc(22 * var(--v)); background: var(--card); color: var(--ink); }
+.plate h3 { font-size: calc(44 * var(--v)); line-height: .98; color: var(--cocoa); }
+.plate p { margin-top: calc(14 * var(--v)); font-size: calc(20.4 * var(--v)); line-height: 1.24; letter-spacing: -.005em; text-wrap: pretty; }
+.plate .meta { margin-top: calc(16 * var(--v)); padding-top: calc(14 * var(--v)); border-top: 1px solid rgba(90,52,24,.35); font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 92%; font-size: max(12px, calc(13.5 * var(--v))); letter-spacing: .02em; text-transform: uppercase; }
+.hello { position: absolute; left: calc(45 * var(--v)); bottom: calc(206 * var(--v)); font-size: calc(46 * var(--v)); letter-spacing: -.01em; line-height: 1.1; color: var(--cream); }
+.word { position: absolute; left: calc(40 * var(--v)); bottom: calc(14 * var(--v)); font-size: calc(205 * var(--v)); font-stretch: 63%; line-height: .9; white-space: nowrap; color: var(--cream); }
+
+/* words over the other three photos */
+.beat { position: absolute; left: calc(44 * var(--v)); }
+.b2 { top: 50%; translate: 0 -50%; font-size: calc(112 * var(--v)); }
+.b3 { right: calc(44 * var(--v)); bottom: calc(44 * var(--v)); display: flex; align-items: flex-end; justify-content: space-between; font-size: calc(132 * var(--v)); }
+.b4 { top: 50%; translate: 0 -50%; font-size: calc(124 * var(--v)); }
+.facts { display: flex; gap: calc(44 * var(--v)); padding-bottom: calc(8 * var(--v)); }
+.facts small { display: block; font-family: "Figtree", "Noto Sans SC", sans-serif; font-weight: 600; font-stretch: 100%; font-size: calc(13 * var(--v)); line-height: 1.2; letter-spacing: .08em; }
+.facts b { display: block; margin-top: calc(6 * var(--v)); font-weight: 900; font-stretch: 70%; font-size: calc(44 * var(--v)); line-height: 1; }
+
+/* entrances: words rise out of a blur, once */
+.rv { opacity: 0; translate: 0 18px; transition: opacity 1s var(--ease) var(--d, 0s), translate 1s var(--ease) var(--d, 0s); }
+.scene .rv { translate: 0 .3em; filter: blur(12px); transition: opacity .8s var(--ease) var(--d, 0s), translate .8s var(--ease) var(--d, 0s), filter .8s var(--ease) var(--d, 0s); }
+.rv.in, .scene .rv.in { opacity: 1; translate: 0 0; filter: none; }
+
+.pill { display: inline-flex; align-items: center; justify-content: center; height: calc(46 * var(--u)); padding: 0 calc(36 * var(--u)); border-radius: 999px; background: var(--cocoa); color: var(--cream); font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 88%; font-size: calc(17 * var(--u)); letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+.pill { transition: background .3s; }
+.pill:hover { background: var(--ink); }
+
+/* menu */
+.menu { position: relative; background: var(--butter); padding: calc(52 * var(--u)) calc(58 * var(--u)) calc(52 * var(--u)); }
+.menu .top { display: flex; justify-content: space-between; align-items: flex-end; }
+.menu h2 { font-size: calc(94 * var(--u)); font-stretch: 71%; }
+.menu .top p { width: calc((100% - 85 * var(--u)) / 2); font-size: calc(18.2 * var(--u)); line-height: 1.4; color: var(--ink); text-wrap: balance; }
+.menu .top p span { display: block; max-width: calc(470 * var(--u)); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(85 * var(--u)); margin-top: calc(34 * var(--u)); }
+.item { display: grid; grid-template-columns: 1fr auto; align-items: baseline; min-height: calc(98 * var(--u)); padding: calc(16 * var(--u)) 0; border-top: 1.5px solid rgba(90,52,24,.4); }
+.item h3 { font-size: calc(31 * var(--u)); font-stretch: 69%; line-height: 1; transition: translate .35s var(--ease); }
+.item:hover h3 { translate: calc(10 * var(--u)) 0; }
+.item b { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 85%; font-size: calc(25 * var(--u)); line-height: 1; }
+.item p { grid-column: 1 / -1; margin-top: calc(6 * var(--u)); padding-right: calc(70 * var(--u)); font-size: calc(18.2 * var(--u)); line-height: 1.3; color: var(--ink); text-wrap: balance; }
+.menu .pill { margin-top: calc(18 * var(--u)); }
+
+/* dough */
+.dough { position: relative; background: var(--deep); padding: calc(34 * var(--u)); }
+.dough img { position: absolute; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.sheet { position: relative; width: calc(640 * var(--u)); padding: calc(34 * var(--u)) calc(46 * var(--u)) calc(36 * var(--u)); background: var(--card); }
+.eyebrow { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 90%; font-size: calc(15 * var(--u)); letter-spacing: .02em; text-transform: uppercase; }
+.sheet h2 { margin-top: calc(14 * var(--u)); font-size: calc(72 * var(--u)); font-stretch: 74%; }
+.sheet > p { margin-top: calc(20 * var(--u)); font-size: calc(18.2 * var(--u)); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.nums { display: grid; grid-template-columns: 1fr 1.15fr 1fr; margin-top: calc(22 * var(--u)); padding-top: calc(20 * var(--u)); border-top: 1.5px solid rgba(90,52,24,.3); }
+.nums div + div { padding-left: calc(28 * var(--u)); border-left: 1.5px solid rgba(90,52,24,.3); }
+.nums b { display: block; font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 900; font-stretch: 70%; font-size: calc(38 * var(--u)); line-height: 1; white-space: nowrap; }
+.nums span { display: block; margin-top: calc(10 * var(--u)); font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 90%; font-size: max(12px, calc(13.5 * var(--u))); letter-spacing: .02em; text-transform: uppercase; }
+
+/* visit */
+.visit { background: var(--sky); padding: calc(40 * var(--u)) calc(58 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(85 * var(--u)); align-items: stretch; }
+.visit .side { display: flex; flex-direction: column; align-items: flex-start; }
+.visit h2 { font-size: calc(77 * var(--u)); font-stretch: 76%; }
+.where { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: calc(28 * var(--u)); padding-top: calc(20 * var(--u)); border-top: 1.5px solid rgba(90,52,24,.35); }
+.where div + div { padding-left: calc(36 * var(--u)); border-left: 1.5px solid rgba(90,52,24,.35); }
+.where h3 { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 88%; font-size: calc(17 * var(--u)); letter-spacing: .01em; text-transform: uppercase; }
+.where p { margin-top: calc(8 * var(--u)); font-size: calc(19.6 * var(--u)); line-height: 1.33; color: var(--ink); }
+.visit .pill { margin-top: auto; }
+.visit img { width: 100%; height: calc(375 * var(--u)); object-fit: cover; object-position: 50% 74%; }
+
+/* footer */
+.foot { background: var(--ink); color: var(--cream); padding: calc(40 * var(--u)) calc(58 * var(--u)) calc(30 * var(--u)); }
+.foot .row { display: flex; justify-content: space-between; align-items: flex-start; }
+.foot .line { font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 78%; font-size: calc(38 * var(--u)); line-height: 1.1; letter-spacing: -.01em; }
+.foot .lists { display: grid; grid-template-columns: repeat(3, calc(170 * var(--u))); }
+.foot h3 { margin-bottom: calc(8 * var(--u)); font-family: "Archivo", "Noto Sans SC", sans-serif; font-weight: 800; font-stretch: 90%; font-size: calc(15 * var(--u)); letter-spacing: .03em; text-transform: uppercase; }
+.foot .lists a { display: block; width: fit-content; font-size: calc(17 * var(--u)); line-height: 1.5; transition: color .3s; }
+.foot .lists a:hover { color: var(--butter); }
+.foot .big { margin: calc(26 * var(--u)) 0 0 calc(-6 * var(--u)); font-size: calc(199 * var(--u)); font-stretch: 63%; line-height: .8; white-space: nowrap; color: var(--butter); }
+
+/* Chinese: lines break at punctuation only, heavier leading for the display type */
+html[lang="zh-CN"] body { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="zh-CN"] :is(.d, .intro, .plate p, .links a, .pill, .eyebrow, .facts small, .line, .hello) { letter-spacing: 0; }
+html[lang="zh-CN"] :is(h2, .beat, .plate h3).d { line-height: 1.12; }
+html[lang="zh-CN"] :is(.b2, .b4) { font-size: calc(104 * var(--v)); }
+html[lang="zh-CN"] .facts small { font-size: calc(15 * var(--v)); }
+html[lang="zh-CN"] .nums span { font-size: max(13px, calc(14 * var(--u))); }
+html[lang="zh-CN"] .plate .meta { font-size: max(13px, calc(15 * var(--v))); }
+html[lang="zh-CN"] .menu h2 { font-size: calc(80 * var(--u)); }
+html[lang="zh-CN"] .sheet h2, html[lang="zh-CN"] .visit h2 { font-size: calc(62 * var(--u)); }
+html[lang="zh-CN"] .plate h3 { font-size: calc(38 * var(--v)); }
+html[lang="zh-CN"] .intro { font-size: calc(23 * var(--v)); line-height: 1.5; }
+html[lang="zh-CN"] .plate p { font-size: calc(18 * var(--v)); line-height: 1.5; }
+
+/* phones and upright tablets */
+@media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+  :root { --v: calc(100vw / 390); --u: calc(100vw / 390); }
+  .s1 .pic { object-position: 58% 50%; }
+  .s1 .shade { background: linear-gradient(180deg, rgba(42,28,18,0) 58%, rgba(42,28,18,.66) 100%), linear-gradient(180deg, rgba(255,222,196,.94) 0%, rgba(255,214,190,.8) 17%, rgba(255,206,184,0) 40%); }
+  .s2 .pic { object-position: 58% 50%; }
+  .s3 .pic { object-position: 24% 50%; }
+  .s4 .pic { object-position: 72% 50%; }
+  .s2 .shade { background: linear-gradient(0deg, rgba(30,18,10,.88) 0%, rgba(30,18,10,.5) 36%, rgba(30,18,10,0) 64%); }
+  .s4 .shade { background: linear-gradient(180deg, rgba(20,14,6,.8) 0%, rgba(20,14,6,.45) 32%, rgba(20,14,6,0) 54%); }
+  .nav { left: calc(18 * var(--v)); right: calc(18 * var(--v)); top: calc(16 * var(--v)); height: calc(28 * var(--v)); }
+  .logo { font-size: calc(22 * var(--v)); }
+  .tools { margin-left: calc(16 * var(--v)); }
+  .links { gap: calc(12 * var(--v)); }
+  .links a { font-size: calc(12 * var(--v)); }
+  .links a:nth-child(2) { display: none; }
+  .lang { font-size: calc(12 * var(--v)); }
+  .lang button { padding: calc(6 * var(--v)) calc(8 * var(--v)); }
+  .intro { left: calc(18 * var(--v)); top: calc(66 * var(--v)); width: calc(330 * var(--v)); font-size: calc(16 * var(--v)); line-height: 1.35; }
+  .plate { right: auto; left: calc(18 * var(--v)); top: calc(152 * var(--v)); width: calc(236 * var(--v)); padding: calc(14 * var(--v)) calc(16 * var(--v)); }
+  .plate h3 { font-size: calc(28 * var(--v)); }
+  .plate p { margin-top: calc(8 * var(--v)); font-size: calc(14 * var(--v)); }
+  .plate .meta { margin-top: calc(10 * var(--v)); padding-top: calc(10 * var(--v)); font-size: calc(12 * var(--v)); }
+  .hello { left: calc(18 * var(--v)); bottom: calc(76 * var(--v)); font-size: calc(26 * var(--v)); }
+  .word { left: calc(17 * var(--v)); bottom: calc(22 * var(--v)); font-size: calc(54 * var(--v)); }
+  .beat { left: calc(18 * var(--v)); }
+  .b2 { top: auto; bottom: calc(28 * var(--v)); translate: none; font-size: calc(54 * var(--v)); }
+  .b3 { right: calc(18 * var(--v)); bottom: calc(28 * var(--v)); flex-direction: column; align-items: flex-start; gap: calc(18 * var(--v)); font-size: calc(66 * var(--v)); }
+  .b4 { top: calc(40 * var(--v)); translate: none; font-size: calc(62 * var(--v)); }
+  .facts { gap: calc(30 * var(--v)); padding: 0; }
+  .facts small { font-size: calc(12 * var(--v)); }
+  .facts b { font-size: calc(32 * var(--v)); }
+
+  .menu { padding: calc(40 * var(--u)) calc(18 * var(--u)); }
+  .menu .top { display: block; }
+  .menu h2 { font-size: calc(56 * var(--u)); }
+  .menu .top p { width: auto; margin-top: calc(16 * var(--u)); font-size: calc(15 * var(--u)); }
+  .cols { grid-template-columns: 1fr; margin-top: calc(22 * var(--u)); }
+  .item { min-height: 0; padding: calc(14 * var(--u)) 0; }
+  .item h3 { font-size: calc(24 * var(--u)); }
+  .item b { font-size: calc(20 * var(--u)); }
+  .item p { padding-right: calc(24 * var(--u)); font-size: calc(14.5 * var(--u)); }
+  .pill { height: calc(46 * var(--u)); padding: 0 calc(28 * var(--u)); font-size: calc(14 * var(--u)); }
+  .menu .pill { margin-top: calc(12 * var(--u)); }
+
+  .dough { padding: 0 calc(18 * var(--u)) calc(18 * var(--u)); }
+  .dough img { position: relative; width: calc(100% + 36 * var(--u)); height: calc(250 * var(--u)); margin: 0 calc(-18 * var(--u)); }
+  .sheet { width: auto; margin-top: calc(-36 * var(--u)); padding: calc(24 * var(--u)) calc(20 * var(--u)); }
+  .eyebrow { font-size: calc(12 * var(--u)); }
+  .sheet h2 { font-size: calc(54 * var(--u)); }
+  .sheet > p { font-size: calc(15 * var(--u)); }
+  .nums { grid-template-columns: repeat(3, 1fr); }
+  .nums div + div { padding-left: calc(12 * var(--u)); }
+  .nums b { font-size: calc(28 * var(--u)); }
+  .nums span { font-size: calc(12 * var(--u)); }
+
+  .visit { grid-template-columns: 1fr; row-gap: calc(26 * var(--u)); padding: calc(40 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u)); }
+  .visit h2 { font-size: calc(48 * var(--u)); }
+  .where div + div { padding-left: calc(16 * var(--u)); }
+  .where h3 { font-size: calc(14 * var(--u)); }
+  .where p { font-size: calc(15 * var(--u)); }
+  .visit .pill { margin-top: calc(24 * var(--u)); }
+  .visit img { height: calc(240 * var(--u)); }
+
+  .foot { padding: calc(36 * var(--u)) calc(18 * var(--u)) calc(26 * var(--u)); }
+  .foot .row { display: block; }
+  .foot .line { font-size: calc(30 * var(--u)); }
+  .foot .lists { grid-template-columns: repeat(3, 1fr); margin-top: calc(24 * var(--u)); }
+  .foot h3 { font-size: calc(12 * var(--u)); }
+  .foot .lists a { font-size: calc(14.5 * var(--u)); line-height: 1.7; }
+  .foot .big { margin: calc(26 * var(--u)) 0 0 calc(-1 * var(--u)); font-size: calc(54 * var(--u)); }
+
+  html[lang="zh-CN"] :is(.b2, .b4) { font-size: calc(54 * var(--v)); }
+  html[lang="zh-CN"] .b3 { font-size: calc(58 * var(--v)); }
+  html[lang="zh-CN"] .menu h2 { font-size: calc(50 * var(--u)); }
+  html[lang="zh-CN"] .sheet h2 { font-size: calc(44 * var(--u)); }
+  html[lang="zh-CN"] .visit h2 { font-size: calc(48 * var(--u)); }
+  html[lang="zh-CN"] .plate h3 { font-size: calc(24 * var(--v)); }
+  html[lang="zh-CN"] .intro { font-size: calc(15 * var(--v)); }
+  html[lang="zh-CN"] .plate p { font-size: calc(13.5 * var(--v)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv, .scene .rv { opacity: 1; translate: none; filter: none; }
+  .scene .pic { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="film" id="top">
+    <div class="scene s1">
+      <img decoding="async" class="pic" src="https://images.pexels.com/photos/3225528/pexels-photo-3225528.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A harbour village on a cliff at dusk, lamps coming on above the boats" fetchpriority="high">
+      <div class="shade"></div>
+      <nav class="nav" aria-label="Main">
+        <a class="logo d" href="#top">Casa Limonetta</a>
+        <div class="tools"><div class="links"><a href="#menu">Menu</a><a href="#dough">Our dough</a><a href="#visit">Visit</a></div>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div></div>
+      </nav>
+      <p class="intro rv" style="--d:.1s">A supper house above the harbour. Lemons from the wall outside, pasta rolled the same afternoon, one long sitting a night.</p>
+      <aside class="plate rv" style="--d:.2s">
+        <h3 class="d"><span class="ln">Tonight's</span><span class="ln">Spaghetti · 17</span></h3>
+        <p>Slow tomato, lemon peel and a spoon of the pasta water.</p>
+        <div class="meta">With a glass of white</div>
+      </aside>
+      <div class="hello rv" style="--d:.32s">Good evening,</div>
+      <h1 class="word d rv" style="--d:.4s">Casa Limonetta</h1>
+      <div class="dim"></div>
+    </div>
+    <div class="scene s2">
+      <img decoding="async" class="pic" src="https://images.pexels.com/photos/18523348/pexels-photo-18523348.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Ripe lemons hanging from a wooden pergola">
+      <div class="shade"></div>
+      <p class="beat b2 d"><span class="ln rv">Picked at four,</span><span class="ln rv" style="--d:.07s">still warm</span><span class="ln rv" style="--d:.14s">from the wall.</span></p>
+      <div class="dim"></div>
+    </div>
+    <div class="scene s3">
+      <img decoding="async" class="pic" src="https://images.pexels.com/photos/6287310/pexels-photo-6287310.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Hands lifting a sheet of pasta dough on a rolling pin over a floured table">
+      <div class="shade"></div>
+      <div class="beat b3 d">
+        <p><span class="ln rv">Rolled</span><span class="ln rv" style="--d:.07s">at five.</span></p>
+        <div class="facts rv" style="--d:.16s"><div><small>Yolks</small><b>30</b></div><div><small>Rest</small><b>40 min</b></div><div><small>Thickness</small><b>2 mm</b></div></div>
+      </div>
+      <div class="dim"></div>
+    </div>
+    <div class="scene s4">
+      <img decoding="async" class="pic" src="https://images.pexels.com/photos/6287546/pexels-photo-6287546.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Spaghetti in tomato sauce wound tightly around a fork">
+      <div class="shade"></div>
+      <p class="beat b4 d"><span class="ln rv">This is</span><span class="ln rv" style="--d:.07s">the forkful</span><span class="ln rv" style="--d:.14s">you came for.</span></p>
+      <div class="dim"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="top">
+      <h2 class="d rv"><span class="ln">Lit at seven.</span><span class="ln">Empty by ten.</span></h2>
+      <p class="rv"><span>A short card that follows the boats and the garden. Six plates, written each afternoon, and gone when the pans are.</span></p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="item rv"><h3 class="d">Spaghetti, slow tomato</h3><b>17</b><p>Four hours on the back burner, finished with lemon peel.</p></div>
+        <div class="item rv"><h3 class="d">Anchovies on toast</h3><b>9</b><p>Salted here in spring, laid over cold butter.</p></div>
+        <div class="item rv"><h3 class="d">Ribbons, brown butter</h3><b>16</b><p>Wide pasta, sage leaves and a hard sheep's cheese.</p></div>
+      </div>
+      <div>
+        <div class="item rv"><h3 class="d">Whole fish, salt crust</h3><b>28</b><p>Whatever came in today, cracked open at the table.</p></div>
+        <div class="item rv"><h3 class="d">Bitter leaves</h3><b>8</b><p>Chicory, toasted almonds and yesterday's bread.</p></div>
+        <div class="item rv"><h3 class="d">Lemon ice</h3><b>6</b><p>Served in the lemon, with a pinch of sea salt.</p></div>
+      </div>
+    </div>
+    <a class="pill" href="#visit">Book a table</a>
+  </section>
+
+  <section class="dough" id="dough">
+    <img fetchpriority="low" decoding="async" src="https://images.pexels.com/photos/4377233/pexels-photo-4377233.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Fingers pulling apart fresh ribbons of pasta on a dark table">
+    <div class="sheet">
+      <div class="eyebrow rv">Our afternoon dough</div>
+      <h2 class="d rv"><span class="ln">Short rest.</span><span class="ln">Long table.</span></h2>
+      <p class="rv">Flour, yolks and a little patience. We roll it by hand at five, cut it at six and never keep it for tomorrow.</p>
+      <div class="nums rv">
+        <div><b>30</b><span>Yolks a kilo</span></div>
+        <div><b>40 min</b><span>At rest</span></div>
+        <div><b>18:00</b><span>Knives out</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="side">
+      <h2 class="d rv"><span class="ln">Come hungry.</span><span class="ln">Linger late.</span></h2>
+      <div class="where rv">
+        <div><h3>The house</h3><p><span class="ln">11 Lantern Steps</span><span class="ln">above the old harbour</span></p></div>
+        <div><h3>Evenings</h3><p><span class="ln">19:00 – 23:30</span><span class="ln">Closed Tuesday</span></p></div>
+      </div>
+      <a class="pill" href="#visit">Get directions</a>
+    </div>
+    <img fetchpriority="low" decoding="async" src="https://images.pexels.com/photos/19965093/pexels-photo-19965093.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="The dining room: white tablecloths, cane chairs, a stone wall and tall windows">
+  </section>
+</main>
+<footer class="foot">
+  <div class="row">
+    <div class="line rv">Lamps on at seven.</div>
+    <div class="lists rv" style="--d:.1s">
+      <div><h3>Explore</h3><a href="#menu">Menu</a><a href="#dough">Our dough</a><a href="#top">Evening</a></div>
+      <div><h3>Find us</h3><a href="#visit">Directions</a><a href="#visit">Hours</a><a href="#visit">Contact</a></div>
+      <div><h3>Follow</h3><a href="#top">Photos</a><a href="#top">Letters</a></div>
+    </div>
+  </div>
+  <div class="big d">Casa Limonetta</div>
+</footer>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "100000px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+/* a photo settles from 1.16 to 1 while it slides in, then grows to 1.12 and darkens while the next one covers it */
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const film = document.querySelector(".film");
+const scenes = [...film.querySelectorAll(".scene")].map((el) => ({ pic: el.querySelector(".pic"), dim: el.querySelector(".dim") }));
+const clamp = (n) => Math.min(1, Math.max(0, n));
+let queued = false;
+function paint() {
+  queued = false;
+  if (still.matches) return;
+  const step = film.offsetHeight / scenes.length, y = (scrollY - film.offsetTop) / step;
+  scenes.forEach((s, i) => {
+    const enter = clamp(y - i + 1), leave = i === scenes.length - 1 ? 0 : clamp(y - i);
+    s.pic.style.transform = `scale(${(1.16 - 0.16 * enter + 0.12 * leave).toFixed(4)})`;
+    s.dim.style.opacity = (0.55 * leave).toFixed(3);
+  });
+}
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+addEventListener("scroll", queue, { passive: true });
+addEventListener("resize", queue);
+paint();
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+});
+</script>
+<script>
+const I18N = { zh: {
+  "Casa Limonetta · Supper house above the harbour": "Casa Limonetta · 港口上方的晚餐小馆",
+  "Main": "主导航",
+  "Language": "语言",
+  "Menu": "菜单",
+  "Our dough": "手工面",
+  "Visit": "到店",
+  "A harbour village on a cliff at dusk, lamps coming on above the boats": "黄昏的悬崖港口小镇，船只上方亮起灯火",
+  "A supper house above the harbour. Lemons from the wall outside, pasta rolled the same afternoon, one long sitting a night.": "港口上方的晚餐小馆。柠檬摘自门外的院墙，面条当天下午手擀，每晚只开一轮，慢慢吃。",
+  "Tonight's": "今晚的",
+  "Spaghetti · 17": "番茄意面 · 17",
+  "Slow tomato, lemon peel and a spoon of the pasta water.": "慢炖番茄，刨一点柠檬皮，再加一勺煮面水。",
+  "With a glass of white": "配一杯白葡萄酒",
+  "Good evening,": "晚上好，",
+  "Ripe lemons hanging from a wooden pergola": "木棚架上垂下的成熟柠檬",
+  "Picked at four,": "四点摘下，",
+  "still warm": "还带着",
+  "from the wall.": "墙边的余温。",
+  "Hands lifting a sheet of pasta dough on a rolling pin over a floured table": "双手用擀面杖提起一张面皮，桌上撒满面粉",
+  "Rolled": "五点",
+  "at five.": "开擀。",
+  "Yolks": "蛋黄",
+  "Rest": "醒面",
+  "40 min": "40 分钟",
+  "Thickness": "厚度",
+  "2 mm": "2 毫米",
+  "Spaghetti in tomato sauce wound tightly around a fork": "叉子上紧紧卷起的番茄意面",
+  "This is": "你来，",
+  "the forkful": "就为了",
+  "you came for.": "这一口。",
+  "Lit at seven.": "七点亮灯。",
+  "Empty by ten.": "十点吃光。",
+  "A short card that follows the boats and the garden. Six plates, written each afternoon, and gone when the pans are.": "菜单很短，跟着渔船和菜园走。每天下午写好六道菜，锅空了就收。",
+  "Spaghetti, slow tomato": "慢炖番茄意面",
+  "Four hours on the back burner, finished with lemon peel.": "小火炖足四小时，出锅前刨柠檬皮。",
+  "Anchovies on toast": "鳀鱼烤面包",
+  "Salted here in spring, laid over cold butter.": "春天自己腌的鳀鱼，铺在冷黄油上。",
+  "Ribbons, brown butter": "焦化黄油宽面",
+  "Wide pasta, sage leaves and a hard sheep's cheese.": "宽面配鼠尾草叶，再刨上硬质羊奶酪。",
+  "Whole fish, salt crust": "盐焗整鱼",
+  "Whatever came in today, cracked open at the table.": "当天到什么鱼就做什么，上桌再敲开。",
+  "Bitter leaves": "苦叶沙拉",
+  "Chicory, toasted almonds and yesterday's bread.": "菊苣、烤杏仁，加上隔夜面包丁。",
+  "Lemon ice": "柠檬冰",
+  "Served in the lemon, with a pinch of sea salt.": "盛在柠檬壳里，撒一小撮海盐。",
+  "Book a table": "预订座位",
+  "Fingers pulling apart fresh ribbons of pasta on a dark table": "手指在深色桌面上拨开新鲜的宽面条",
+  "Our afternoon dough": "每天下午的面团",
+  "Short rest.": "面醒一会儿。",
+  "Long table.": "人坐一整晚。",
+  "Flour, yolks and a little patience. We roll it by hand at five, cut it at six and never keep it for tomorrow.": "面粉、蛋黄，加一点耐心。五点手擀，六点切面，从不留到第二天。",
+  "Yolks a kilo": "每公斤蛋黄",
+  "At rest": "静置醒面",
+  "Knives out": "开始切面",
+  "Come hungry.": "空着肚子来。",
+  "Linger late.": "坐到很晚。",
+  "The house": "地址",
+  "11 Lantern Steps": "灯笼台阶 11 号",
+  "above the old harbour": "老港口上方",
+  "Evenings": "营业时间",
+  "19:00 – 23:30": "19:00–23:30",
+  "Closed Tuesday": "周二休息",
+  "Get directions": "查看路线",
+  "The dining room: white tablecloths, cane chairs, a stone wall and tall windows": "餐厅内景：白桌布、藤椅、石墙和高窗",
+  "Lamps on at seven.": "七点亮灯。",
+  "Explore": "浏览",
+  "Evening": "今晚",
+  "Find us": "找到我们",
+  "Directions": "路线",
+  "Hours": "时间",
+  "Contact": "联系",
+  "Follow": "关注",
+  "Photos": "照片",
+  "Letters": "来信"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+</body>
+</html>
