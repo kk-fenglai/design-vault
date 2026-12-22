@@ -1,0 +1,45 @@
+{
+  "source": { "kind": "live", "capturedAt": "2026-12-21", "viewports": ["1440x900", "390x844"], "note": "live page renders inside a srcdoc iframe; the srcdoc was captured over file:// in scratch and deleted after scoring" },
+  "brand": { "name": "Marula", "sub": "Field Journeys", "industry": "safari outfitter species page" },
+  "tokens": {
+    "colors": { "paper": "#ECE3D1", "paper2": "#E6DCC8", "ink": "#43282A", "ink2": "rgba(67,40,42,.72)", "rule": "rgba(67,40,42,.16)", "rust": "#8F5230", "emblem": "#A86438", "cream": "#F4EDE0" },
+    "contrastAdjustments": [{ "from": "#a86438", "to": "#8f5230", "where": "10.5px and 14px rust labels and table values on #ECE3D1 (3.6:1 -> 4.9:1)" }],
+    "fonts": {
+      "display": { "family": "Bodoni Moda", "weight": 500, "opsz": 11, "case": "uppercase", "original": "Bodoni Moda", "reason": "same family as the source, on Google Fonts" },
+      "body": { "family": "Inter", "weights": [400, 600], "original": "Inter" },
+      "zh": { "title": "Noto Serif SC 500", "body": "Noto Sans SC 400/600", "reason": "Didone editorial display with a sans body" }
+    },
+    "type": { "h1": "9.6cqw (138px at 1440)", "h2Statement": "clamp(40px,7.2vw,132px)", "h2Facts": "clamp(34px,4.25vw,66px)", "body": "13.4px/1.72", "label": "10.5px 600 .2em", "small": "7.5px 600 .32em" },
+    "radii": ["999px pills", "50% photo dots", "2px portrait"],
+    "shadows": ["0 1px 0 ink@6% on the map pill only"]
+  },
+  "sections": [
+    { "role": "hero", "height": "100svh", "layout": "photo stage 2000:1502 covering width, pinned top, container-type inline-size; title block top 19.2% centred; runtime cut-out canvas above title", "nav": "absolute 76px, 3 columns: menu / brand stack / search + EN|中文" },
+    { "role": "content", "name": "statement", "height": "100svh", "layout": "centred column: rust label, 3-line uppercase Didone headline with 2 inline round photos, 66px emblem" },
+    { "role": "content", "name": "field notes", "height": "100svh", "layout": "1180px column, hairline top, grid 1.12fr 1.12fr .96fr gap 64px; title + badge / paragraph + 4-row dl / 2:3 portrait" }
+  ],
+  "motion": {
+    "load": ["photo scale 1.06->1 2.2s Out", "nav + eyebrow fade down 150ms", "title letters rise .18em from blur 10px, 95ms apart from 350ms", "pill rises at 1050ms"],
+    "scroll": ["stage drifts 0.32x", "melt gradient 34%->100% height, opacity p by 0.6vh", "photo + cut-out blur to 6px", "portrait parallax +-7%"],
+    "reveals": ["statement letters .55em + 4deg, 26ms apart at 35% visible; dots spring from scale 0 with photo zoom 1.5->1; emblem from -90deg scale .6", "facts letters 30ms apart; paragraph rises 22px; rows fade 500-860ms; portrait clip-path inset(100% 0 0 0)->inset(0) 1.2s with image 1.25->1"]
+  },
+  "patterns": [
+    "All display text is uppercase Bodoni Moda 500 with opsz pinned at 11",
+    "Every small label is 10.5px Inter 600 tracked uppercase",
+    "Only one warm accent (rust) on a cream paper ground",
+    "Structure comes from 1px ink-16% hairlines, never cards",
+    "Each section is exactly one screen tall",
+    "Motion is letter-level and slow; nothing bounces except the photo dots"
+  ],
+  "principles": [
+    { "trigger": "small labels on cream paper", "decision": "darken rust to #8F5230", "reason": "the source rust reads 3.6:1 at 10.5px", "evidence": "axe color-contrast" },
+    { "trigger": "decoration", "decision": "no shadows, no cards, no gradients except the melt", "reason": "documentary magazine feel", "evidence": "source effects list: one gradient, one 1px shadow", "restraint": true },
+    { "trigger": "page end", "decision": "no footer", "reason": "the source is three stacked sections only", "evidence": "3 sections, 2700px", "restraint": true }
+  ],
+  "assets": [
+    { "slot": "hero", "url": "https://images.unsplash.com/photo-1566198672579-b8bc88c028fd", "credit": "Unsplash License" },
+    { "slot": "dot-1", "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53", "credit": "Unsplash License" },
+    { "slot": "dot-2", "url": "https://images.unsplash.com/photo-1506865529340-f533fd39958b", "credit": "Unsplash License" },
+    { "slot": "portrait", "url": "https://images.unsplash.com/photo-1530824395616-b1ec7fac4aff", "credit": "Unsplash License" }
+  ]
+}

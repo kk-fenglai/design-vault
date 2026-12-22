@@ -1,0 +1,29 @@
+{
+  "title": "Slackwater · Sea-Swim Club with Pinned Aerial Photo Panel",
+  "titleZh": "Slackwater · 航拍照片带标注的海泳俱乐部",
+  "scope": "site",
+  "category": "医疗健康",
+  "tags": [
+    "Split layout",
+    "Photo pins",
+    "Image-filled word",
+    "White space",
+    "Single screen",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "左右分栏",
+    "照片标注",
+    "图片填充文字块",
+    "大留白",
+    "单屏",
+    "中英双语"
+  ],
+  "description": "One-screen site for a guided sea-swim club: a short headline with one word set on a strip of water, and a tall rounded aerial photo whose two pins open to explain what they point at.",
+  "descriptionZh": "海泳俱乐部的单屏网站：短标题里有一个词压在一小块海水照片上，右侧是高高的圆角航拍图，图上两个标注可以展开，说明它指的是什么。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Slackwater"
+  ]
+}

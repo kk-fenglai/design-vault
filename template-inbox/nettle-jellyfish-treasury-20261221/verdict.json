@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "621e54ef4a26d281c76751e6b243e26d3869230a09cebde37a48b00353f8e4ff",
+      "files": {
+        "preview.html": "ed24a47dfce0257476d42fbade22376d2fdb671e084c6bdf881342f5a9943666",
+        "App.tsx": "d97d35c97d52b6e248dcfb9731cce9bddf58653876f3b639c3a0143e8b8f86b2",
+        "prompt.md": "dc25a10e3e952e3325083d8deab2be45619a8943d2b9c35e2cc1367a75c2ed3e",
+        "cover.webp": "a7d538b9547a3becfd49846ea29010049ba6829b12eb8486596a47dc3e2f43fd",
+        "meta.json": "86963616192ba5164341ccde9e01cb0f7038d6756b81f36872e3a392f84f95cc"
+      },
+      "startedAt": "2026-12-21T22:23:46.614Z",
+      "selfTest": {
+        "at": "2026-12-21T22:23:46.606Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 47282,
+              "preview.zip": null,
+              "cover.webp": 46414
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 1598,
+              "pageWeightBytes": 319548
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Nettle",
+                "NETTLE"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "shots": {
+        "at": "2026-12-21T22:24:47.790Z",
+        "files": {
+          "first-1440.png": "13296976a331bcf781298e4f0d0ecdb4599a51076ddb9256d6304e6388c97622",
+          "full-1440.png": "a6e475688c593b9caad47de4b85233fc6643b99d05e714005fbefa84456dceb4",
+          "dense-1440.png": "a6e475688c593b9caad47de4b85233fc6643b99d05e714005fbefa84456dceb4",
+          "zh-full-1440.png": "95564cbd6b227dd34b4fa1022d273a2abb4452c7d24f3609deb13d2edc31e644",
+          "first-390.png": "8ac03ecde8f6efc2be935e017aa8fd116670efafc5cac2800b75a12d54773c46",
+          "full-390.png": "81c75c706c53af7fa4d3c8d2e41dd5d336004f533e5f3fc8955a6741c36c595b",
+          "dense-390.png": "81c75c706c53af7fa4d3c8d2e41dd5d336004f533e5f3fc8955a6741c36c595b",
+          "zh-full-390.png": "86023c3391decdfb8a772a9b5c4a8a479c5beed22db2974c266204ba272f3f45"
+        }
+      },
+      "compare": {
+        "at": "2026-12-21T22:24:50.109Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [
+          {
+            "from": "#ffffff @50%",
+            "to": "#ffffff @62%",
+            "where": "callout descriptions, 12px on #000000"
+          }
+        ],
+        "notCompared": [
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)",
+          "small 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "review": {
+        "at": "2026-12-21T22:25:35.709Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "三处标注的说明文字([ THE BELL ]、[ THE PULSE ]、[ THE TENTACLES ] 下方)",
+                "why": "约 12px 的深灰细字压在纯黑底上,和约 70px 的大标题之间缺少中间层级,偏小偏暗,读起来吃力"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "左上方 [ THE BELL ] 标注与大标题 Wealth that 之间",
+                "why": "标注贴在标题右上角,与标题末尾字母上下只隔约 40px,这一角偏挤;而标题下方到 [ THE TENTACLES ] 之间左侧空出约 280px,疏密不匀"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 5,
+            "deductions": []
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "顶栏右侧 HARBOUR 标签,对比右下 RESERVES FIRST 标签和左下按钮",
+                "why": "同样的浅蓝色块,HARBOUR 是圆角,其余标签、按钮、卡片都是直角或切角,圆角规则不统一"
+              }
+            ]
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "[ THE BELL ] 文字右侧的引线起点(约 x=576)",
+                "why": "引线离说明文字约 100px 才开始,看起来是断开的;[ THE PULSE ] 的引线则紧贴文字(约 9px),两处处理不一致"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "画面中下方 [ THE PULSE ] 引线所指的方框(约 x=720–820、y=567–667)",
+                "why": "方框里几乎全是黑底,只有几根很淡的触须,没有框住任何水母的主体,标注像是指错了位置;右上方框也没有引线相连,伞盖的引线直接落在伞面上"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 3,
+        "pass": true
+      }
+    }
+  ]
+}

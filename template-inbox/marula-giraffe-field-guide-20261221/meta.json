@@ -1,0 +1,13 @@
+{
+  "title": "Marula · Giraffe Species Page with Letter-by-Letter Didone Type",
+  "titleZh": "Marula · 逐字浮现的 Didone 大字长颈鹿物种页",
+  "scope": "site",
+  "category": "旅行",
+  "tags": ["Editorial", "Didone serif", "Cream paper", "Letter-by-letter reveal", "Scroll melt hero", "Bilingual EN/ZH"],
+  "tagsZh": ["杂志感", "Didone 衬线", "米色纸张", "逐字浮现", "滚动溶解首屏", "中英双语"],
+  "description": "Safari outfitter species page in three screens: a full-bleed giraffe photo with a huge serif title tucked behind its neck that melts into cream paper on scroll, a letter-by-letter statement with round photo pills, and a field-notes block with a facts table and a wipe-in portrait.",
+  "descriptionZh": "野生动物旅行社的物种页，共三屏：首屏是整幅长颈鹿照片，巨大的衬线标题藏在它的脖子后面，滚动时照片溶进米色纸张；第二屏逐字浮现的宣言里嵌着圆形照片；第三屏是野外笔记，带资料表和自下而上擦出的竖幅人像。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Marula"]
+}

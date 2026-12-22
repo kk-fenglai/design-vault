@@ -1,0 +1,30 @@
+{
+  "title": "Treadwell · Colour-Block Photo Archive with Looping Stair Columns",
+  "titleZh": "Treadwell · 色块与循环照片柱的楼梯摄影档案馆",
+  "scope": "site",
+  "category": "作品集",
+  "tags": [
+    "Colour blocks",
+    "Black-and-white photos",
+    "Heavy grotesque type",
+    "Looping columns",
+    "Single screen",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "色块",
+    "黑白照片",
+    "超粗无衬线大标题",
+    "循环滚动照片柱",
+    "单屏",
+    "中英双语"
+  ],
+  "description": "One-screen site for a photography archive: a four-line heavy headline on warm paper, a white header sheet hanging from the top, and three columns of black-and-white stair photos and colour cards that loop past each other.",
+  "descriptionZh": "摄影档案馆单屏网站：暖白底上四行超粗大标题，顶部垂下一张白色导航板，右侧三列黑白楼梯照片和彩色卡片上下交错循环。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Treadwell",
+    "TREADWELL"
+  ]
+}
