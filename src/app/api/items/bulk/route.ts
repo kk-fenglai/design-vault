@@ -3,7 +3,7 @@ import { isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
 import { setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
-import { apiError } from "@/lib/locale";
+import { apiError, errorText } from "@/lib/locale";
 import { deleteItems, listItems, updateItems } from "@/lib/store";
 import { hasBilingualText, type ItemSummary } from "@/lib/types";
 
@@ -27,7 +27,12 @@ export async function POST(req: Request) {
     return apiError("selectItems", 400);
   }
 
-  if (action === "delete") return NextResponse.json({ count: await deleteItems(ids) });
+  // 部分失败时 failed 是没删完的 id,error 是给站长看的说明
+  if (action === "delete") {
+    const { removed, failed } = await deleteItems(ids);
+    const error = failed.length ? await errorText("deleteIncomplete", String(failed.length)) : undefined;
+    return NextResponse.json({ count: removed.length, failed, error });
+  }
   if (action === "publish") {
     const items = await listItems({ includeDrafts: true });
     if (items.some((i) => ids.includes(i.id) && i.status !== "published" && !hasBilingualText(i))) return apiError("bilingualRequired", 400);

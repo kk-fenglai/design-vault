@@ -5,7 +5,7 @@ import { isVisible, itemForViewer } from "@/lib/item-access";
 import { setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
-import { deleteItem, getItem, updateItem } from "@/lib/store";
+import { deleteItems, getItem, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
 import { hasBilingualText, normalizeCategory, parseScope } from "@/lib/types";
 
@@ -85,8 +85,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
 export async function DELETE(_req: Request, { params }: Ctx) {
   if (!(await isAdmin())) return apiError("loginRequired", 401);
   const { id } = await params;
-  if (!(await deleteItem(id))) {
-    return apiError("notFound", 404);
-  }
+  const { removed, failed } = await deleteItems([id]);
+  if (failed.length) return apiError("deleteIncomplete", 500, "1");
+  if (!removed.length) return apiError("notFound", 404);
   return new NextResponse(null, { status: 204 });
 }

@@ -65,9 +65,11 @@ export function TemplatesTable({ items, initialStatus }: { items: ItemSummary[];
     setBusy(action);
     setError("");
     try {
-      await requestJson("/api/items/bulk", "POST", { ids: [...selected], action });
-      setSelected(new Set());
+      const res = await requestJson<{ failed?: string[]; error?: string }>("/api/items/bulk", "POST", { ids: [...selected], action });
+      // 没删完的留着选中,再点一次就能重试
+      setSelected(new Set(res.failed));
       setConfirmDelete(false);
+      if (res.error) setError(res.error);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : m.admin.actionFailed);

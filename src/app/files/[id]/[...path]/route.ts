@@ -3,6 +3,7 @@ import { getObject, headObject, itemKey, presignGet } from "@/lib/blob";
 import { fileAccess, splitFilesSegment } from "@/lib/draft-files";
 import { mimeOf } from "@/lib/mime";
 import { licenseException } from "@/lib/site-config";
+import { storageFailure } from "@/lib/storage-error";
 import { isOwnCover, itemStatus } from "@/lib/store";
 import { safeRel } from "@/lib/upload-plan";
 import { withLicenseFiles } from "@/lib/zip-license";
@@ -159,7 +160,7 @@ async function serveFile(req: Request, id: string, rel: string, lockedFile: bool
 
     headers["content-length"] = String(size);
     return new Response(await getObject(itemKey(id, rel)), { headers });
-  } catch {
-    return new Response("Not found", { status: 404 });
+  } catch (err) {
+    return storageFailure(err, itemKey(id, rel));
   }
 }

@@ -9,6 +9,9 @@ on:
       - "src/lib/mime.ts"
       - "src/lib/publish.ts"
       - "src/lib/zip-entry.ts"
+      - "src/lib/zip-directory.ts"
+      - "src/lib/sensitive-files.ts"
+      - "src/lib/upload-plan.ts"
       - ".github/workflows/upload-template.yml"
       - ".github/workflows/template-gate-test.yml"
   push:

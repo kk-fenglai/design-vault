@@ -59,3 +59,14 @@ test("--publish records the first publish time, a draft does not", async () => {
     assert.doesNotMatch((await upload(dir, "--dry-run")).out, /首次发布/);
   });
 });
+
+test("preview.zip with a secret file in it is refused by name", async () => {
+  // shop/index.html + shop/.env.local
+  const zip = Buffer.from("UEsDBBQAAAAAAAAAIVxBDEPHBgAAAAYAAAAPAAAAc2hvcC9pbmRleC5odG1sPGh0bWw+UEsDBBQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAc2hvcC8uZW52LmxvY2FsQT0xUEsBAhQDFAAAAAAAAAAhXEEMQ8cGAAAABgAAAA8AAAAAAAAAAAAAAIABAAAAAHNob3AvaW5kZXguaHRtbFBLAQIUAxQAAAAAAAAAIVxhdi+1AwAAAAMAAAAPAAAAAAAAAAAAAACAATMAAABzaG9wLy5lbnYubG9jYWxQSwUGAAAAAAIAAgB6AAAAYwAAAAAA", "base64");
+  await withInboxCopy(async (dir) => {
+    await writeFile(path.join(dir, "preview.zip"), zip);
+    const r = await upload(dir, "--dry-run");
+    assert.notEqual(r.code, 0);
+    assert.match(r.out, /可能含密钥的文件.*shop\/\.env\.local/);
+  });
+});
