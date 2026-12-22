@@ -1,6 +1,6 @@
 // 许可例外的文字拼装(纯函数,浏览器和服务器共用)。数据在 site-config.ts 的 licenseExceptions
 import type { Locale } from "./i18n";
-import { type LicenseException, licenseException } from "./site-config";
+import { type LicenseException, licenseException } from "./site-config.ts";
 
 export { licenseException };
 
