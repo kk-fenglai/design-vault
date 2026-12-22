@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { signUpHref } from "@/lib/login-params";
+import { freeItemIds } from "@/lib/site-config";
 import { useT } from "./locale";
 
 export interface Lock {
@@ -67,9 +69,14 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
         {!lock.loggedIn ? (
           <>
             <p>{t.unlock.guest}</p>
-            <Link href={`/login?next=/t/${itemId}`} className={primary}>
+            <Link href={signUpHref(`/t/${itemId}`)} className={primary}>
               {t.unlock.signUp}
             </Link>
+            {freeItemIds.length > 0 && (
+              <Link href={`/t/${freeItemIds[0]}`} className={secondary}>
+                {t.unlock.trySample}
+              </Link>
+            )}
           </>
         ) : !lock.freeItemId ? (
           <>

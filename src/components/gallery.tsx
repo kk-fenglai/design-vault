@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight, UploadCloud } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/i18n";
 import type { ItemSummary } from "@/lib/types";
@@ -29,24 +30,23 @@ const pill = (active: boolean) =>
     active ? "bg-white/15 text-white" : "text-white/60 hover:text-white"
   }`;
 
-/** 模板墙:排序 + 分类胶囊 + 等大卡片网格;categories 为空时不显示分类栏 */
+/** 模板墙:排序 + 分类胶囊 + 等大卡片网格;categories 为空时不显示分类栏。分类存在地址 ?cat= 里,后退、刷新、分享都能保留 */
 export function Gallery({
   items,
   categories,
-  initialCategory = ALL,
   emptyHint,
   sortable = true,
 }: {
   items: ItemSummary[];
   categories?: readonly string[];
-  initialCategory?: string;
   emptyHint?: string;
   /** false:不显示排序按钮,固定按上传时间从新到旧 */
   sortable?: boolean;
 }) {
   const { locale, t } = useT();
   const [sort, setSort] = useState<Sort>(sortable ? "featured" : "recent");
-  const [category, setCategory] = useState(initialCategory);
+  const cat = useSearchParams().get("cat");
+  const category = cat && categories?.includes(cat) ? cat : ALL;
   const scroller = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(PAGE);
@@ -55,6 +55,15 @@ export function Gallery({
     .filter((i) => category === ALL || i.category === category)
     .sort(SORTERS[sort]);
   const hasMore = shown < visible.length;
+
+  function setCategory(c: string) {
+    const url = new URL(window.location.href);
+    if (c === ALL) url.searchParams.delete("cat");
+    else url.searchParams.set("cat", c);
+    // replaceState:切分类不新增历史记录,但打开详情再后退时仍回到这个分类。
+    // 第一个参数必须是 null:传 history.state 会被 Next 当成内部调用,useSearchParams 不更新
+    window.history.replaceState(null, "", url);
+  }
 
   // 换排序或分类时回到第一批
   useEffect(() => setShown(PAGE), [sort, category]);

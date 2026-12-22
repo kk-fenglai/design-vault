@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import type { LoginMode as Mode } from "@/lib/login-params";
 import { PASSWORD_MIN } from "@/lib/password-rules";
 import { useT } from "./locale";
 import { PasswordInput } from "./password-input";
@@ -12,17 +13,14 @@ import { PasswordInput } from "./password-input";
 const input =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-white/30";
 
-type Mode = "signin" | "signup" | "code";
-
 /**
  * 三种模式:登录(邮箱 + 密码,站长也用它)、注册(邮箱 + 密码,再用验证码确认邮箱)、
  * 验证码登录(忘记密码或还没设密码时用)
  */
-export function LoginForm({ next, fromInvite }: { next: string; fromInvite: boolean }) {
+export function LoginForm({ next, initialMode, fromInvite }: { next: string; initialMode: Mode; fromInvite: boolean }) {
   const router = useRouter();
   const { locale, t } = useT();
-  // 通过邀请链接来的多半是新用户,直接显示注册
-  const [mode, setMode] = useState<Mode>(fromInvite ? "signup" : "signin");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [sent, setSent] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
