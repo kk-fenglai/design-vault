@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-12-22 · 关掉 Vercel 自动部署
+
+- 新增 `vercel.json`,`git.deploymentEnabled` 为 `false`:推送和合并只进 GitHub,不再自动部署,包括 `main`
+- `docs/deploy-vercel.md`「日常发布」改写成手动上线、核对版本、退回上一版的步骤;`CLAUDE.md` 和 Vercel 设计文档里的旧说法一起改对
+
 ## 2026-11-14 · 核对线上,修正过时的台账和 meta
 
 - 对照线上 `GET /api/items`(119 个,全部已发布;后台草稿筛选为 0)逐条核对 `template-inbox/` 和台账,确认没有待审 / 待发布的模板

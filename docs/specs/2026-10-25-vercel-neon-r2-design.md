@@ -89,7 +89,7 @@ Vercel 运行时文件系统只读且是临时的,所以现在"写本地文件"�
 - R2 桶 CORS:`GET`、`PUT` 允许任意来源(`*`),允许 `content-type`、`range` 头。原因:沙箱预览页的来源是 `null`,302 跳到 R2 的大文件(模块脚本、GLB、视频)要能跨源加载;`PUT` 靠预签名地址鉴权,不靠来源。桶本身仍是私有,没有签名拿不到文件。
 - 开发环境:Neon 开一个 `dev` 分支,R2 建一个单独的开发桶;本地 `.env.local`(不提交)。
 - 部署:Vercel 项目关联私有仓库 `kk-fenglai/design-vault` 的 `main`。环境变量 `DATABASE_URL`、`S3_*`、`ADMIN_PASSWORD`、`SESSION_SECRET`:Production 用正式库和正式桶;**Preview(分支预览部署)用 Neon `dev` 分支和开发桶**,分支上的测试不会写到线上数据。
-- 开发在单独分支上进行,用户同意后才合并到 `main`(推送 `main` 即自动上线)。
+- 开发在单独分支上进行,用户同意后才合并到 `main`(当时推送 `main` 即自动上线;2026-12-22 起改为手动部署,见 `docs/deploy-vercel.md`)。
 - 文档:新增 `docs/deploy-vercel.md`(账号、建库、建桶、CORS、环境变量、迁移、部署、以后切 AWS 的步骤);更新项目 `CLAUDE.md` 的存储、鉴权、部署说明;更新 `docs/changelog.md`。
 
 ### 以后切 AWS(本次只写进文档,不执行)
