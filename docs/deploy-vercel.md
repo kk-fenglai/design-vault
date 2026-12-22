@@ -79,6 +79,8 @@
 
 ### 上线(推荐做法)
 
+先看 GitHub 上 `main` 最新提交旁边是不是绿勾:每次推到 `main`,GitHub 会自动跑单元测试和完整构建(Actions →「Unit tests」)。红叉就先别上线。
+
 1. 打开 https://vercel.com/dashboard ,点项目 `design-vault`。
 2. 点左侧的 **Deployments**。
 3. 点 **Create Deployment** 按钮。
