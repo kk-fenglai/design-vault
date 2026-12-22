@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handoffNotes, handoffUrl, type Target, TARGETS } from "./handoff.ts";
+import { handoffNotes, handoffUrl, TARGETS } from "./handoff.ts";
 import { type Locale, messages } from "./i18n.ts";
+import type { Target } from "./tool-names.ts";
 import type { VaultItem } from "./types.ts";
 
 const targets = Object.keys(TARGETS) as Target[];
@@ -42,7 +43,7 @@ test("a full-size package opens the tool's home page and still returns the text 
   }
 });
 
-test("a short package is pre-filled in Cursor through its official link", () => {
+test("a short package is pre-filled in Grok Build through its official link", () => {
   const out = handoffUrl(item("short"), "cursor", "en");
   assert.equal(out.prefilled, true);
   assert.equal(new URL(out.url).searchParams.get("text"), out.text);

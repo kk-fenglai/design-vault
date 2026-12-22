@@ -5,6 +5,7 @@ import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
 import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
+import { toolList } from "./tool-names";
 import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPE_PATH, SCOPES } from "./types";
 
 const t = messages.en;
@@ -45,7 +46,7 @@ function intro(items: ItemSummary[]) {
     "",
     `> ${siteConfig.description.en}`,
     "",
-    "Design Vault is a free, bilingual (English / 中文) library of front-end website templates. Every template page shows a live preview, a design prompt written so an AI model can rebuild the page from text alone, and reference source code (React + Tailwind CSS by default). Browsing and previews are open to everyone. One sample template is fully open with no sign-up. Signing up free with an email unlocks the prompt and source of 1 other template, and inviting 1 friend unlocks every template. Unlocked templates can be copied or sent with the \"Build with AI\" button to Claude, Cursor, ChatGPT or DeepSeek.",
+    `Design Vault is a free, bilingual (English / 中文) library of front-end website templates. Every template page shows a live preview, a design prompt written so an AI model can rebuild the page from text alone, and reference source code (React + Tailwind CSS by default). Browsing and previews are open to everyone. One sample template is fully open with no sign-up. Signing up free with an email unlocks the prompt and source of 1 other template, and inviting 1 friend unlocks every template. Unlocked templates can be copied piece by piece, or as one package from "Build with AI" to paste into ${toolList("en")}.`,
     ...(freeLine ? ["", freeLine] : []),
     ...(exceptions.length ? ["", "These templates are exceptions to the general terms:", ...exceptions] : []),
     "",

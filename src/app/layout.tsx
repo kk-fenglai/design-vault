@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { getLocale, getMessages } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import { TOOLS } from "@/lib/tool-names";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,10 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: title, template: `%s · ${siteConfig.name}` },
     description,
     applicationName: "Design Vault",
+    // 仍有人搜旧名,所以 Cursor 单独留作关键词
     keywords:
       locale === "zh"
-        ? ["前端模板", "网站模板", "设计提示词", "React 模板", "Tailwind 模板", "AI 生成网站", "Claude", "Cursor", "DeepSeek"]
-        : ["front-end templates", "website templates", "design prompts", "React templates", "Tailwind CSS templates", "AI website builder prompts", "Claude", "Cursor", "ChatGPT", "DeepSeek"],
+        ? ["前端模板", "网站模板", "设计提示词", "React 模板", "Tailwind 模板", "AI 生成网站", "Claude", TOOLS.cursor.name, "Cursor", "DeepSeek"]
+        : ["front-end templates", "website templates", "design prompts", "React templates", "Tailwind CSS templates", "AI website builder prompts", "Claude", TOOLS.cursor.name, "Cursor", "ChatGPT", "DeepSeek"],
     openGraph: {
       type: "website",
       siteName: "Design Vault",

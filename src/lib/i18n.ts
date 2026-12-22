@@ -1,6 +1,6 @@
 // 前台和后台的中英文案;不带 "use client",服务端组件和客户端组件都能用。
 // 模板的标题、简介、标签是站长上传的内容,不在这里翻译;分类存的是中文,只在显示时翻译。
-import type { Target } from "./handoff";
+import { type Target, toolList, toolName, TOOLS } from "./tool-names.ts";
 import type { ItemKind, Scope, Status } from "./types";
 
 export type Locale = "zh" | "en";
@@ -33,7 +33,7 @@ const zh = {
     tag: "提示词 + 源码 · 直接交给 AI",
     titleA: "好设计,",
     titleB: "交给 AI 一键复刻",
-    body: "每个模板都附带设计提示词和 React 源码,一键发送到 Claude、Cursor、ChatGPT、DeepSeek,直接生成你的页面。",
+    body: `每个模板都附带设计提示词和 React 源码,一键复制,粘贴到 ${toolList("zh")},就能生成你的页面。`,
     cta: "开始进入",
   },
   explore: {
@@ -86,7 +86,7 @@ const zh = {
   about: {
     title: "关于这个模板",
     summary: (title: string, scope: string, category: string, parts: string) =>
-      `「${title}」是 Design Vault 收录的${category}类${scope},包含${parts}。把设计提示词交给 Claude、Cursor、ChatGPT 或 DeepSeek,就能生成同样风格的页面。`,
+      `「${title}」是 Design Vault 收录的${category}类${scope},包含${parts}。把设计提示词交给 ${toolList("zh")},就能生成同样风格的页面。`,
     parts: { preview: "在线预览", prompt: "设计提示词", source: "参考源码", html: "HTML 文件", zip: "整站 zip 包", model: "3D 模型" },
     join: (list: string[]) => list.join("、"),
     type: "类型",
@@ -97,12 +97,12 @@ const zh = {
     howTitle: "怎么用",
     how: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      "用邮箱免费注册并解锁模板,然后复制「设计提示词」和源码,或点「交给 AI 构建」直接发送到 Claude、Cursor、ChatGPT、DeepSeek。",
+      `用邮箱免费注册并解锁模板,然后复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
     howFree: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      "这个样板无需注册:直接复制「设计提示词」和源码,或点「交给 AI 构建」发送到 Claude、Cursor、ChatGPT、DeepSeek。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。",
+      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
     goLiveTitle: "从模板到顾客能打开的网址",
@@ -119,7 +119,7 @@ const zh = {
       "可选：想用自己的域名，先买一个（另外付费，一般按年续费），再到项目的「Domain management」里添加，并按提示修改域名的 DNS 设置。不绑定也能用 netlify.app 网址。",
     ],
     goLiveNote:
-      "Netlify 免费方案每月有 300 点额度，每次发布用 15 点，顾客访问也会用。额度用完后网站会暂停，要等下个计费周期或升级付费。规则可能调整，以 Netlify 当前说明为准。备选：Claude 和 ChatGPT 只在部分国家和地区提供，用不了可以选 DeepSeek；发布也可以用 Cloudflare Drop。Cursor 是给开发者用的编程工具，新手不用选它。",
+      `Netlify 免费方案每月有 300 点额度，每次发布用 15 点，顾客访问也会用。额度用完后网站会暂停，要等下个计费周期或升级付费。规则可能调整，以 Netlify 当前说明为准。备选：Claude 和 ChatGPT 只在部分国家和地区提供，用不了可以选 DeepSeek；发布也可以用 Cloudflare Drop。${toolName("cursor", "zh")}是给开发者用的编程工具，新手不用选它。`,
   },
   faq: {
     title: "常见问题",
@@ -133,8 +133,8 @@ const zh = {
         a: "实时预览(桌面 / 平板 / 手机)、按统一规范写的设计提示词、参考源码;单页模板可以直接复制 HTML,整站模板提供 zip 下载,部分模板还附 3D 模型。",
       },
       {
-        q: "怎么用 Claude、Cursor、ChatGPT 或 DeepSeek 复刻一个模板?",
-        a: "打开模板详情页,点「交给 AI 构建」,选择目标工具。网站会把提示词和源码打包成构建任务并复制到剪贴板,再打开对应工具,粘贴即可生成页面。",
+        q: `怎么用 ${toolList("zh")} 复刻一个模板?`,
+        a: "打开模板详情页,在「交给 AI 构建」里选一个工具。网站会先把提示词和源码打包成构建包,复制到剪贴板,再弹出说明,告诉你怎么粘贴、需要什么账号。看完点「打开」,才会在新窗口打开这个工具。把构建包粘贴到输入框并发送,AI 就会生成页面。内容较短时,输入框里可能已经填好,检查后发送即可。",
       },
       {
         q: "生成好的页面怎么变成顾客能打开的网址？",
@@ -162,7 +162,7 @@ const zh = {
   },
   handoff: {
     title: "交给 AI 构建",
-    body: "把提示词和源码打包成构建任务,按各工具的特点附上说明后发送。",
+    body: "把提示词和源码打包成构建任务,并按各工具的特点附上说明。选一个工具,先复制,再去粘贴发送。",
     copy: "复制构建包",
     downloadMd: "下载 .md",
     copied: "构建包已复制",
@@ -173,11 +173,11 @@ const zh = {
       copyFailed: "没能自动复制。请先点「取消」，再点「下载 .md」，把下载的文件内容交给 AI。",
       paste: (name: string) => `打开 ${name} 后，要自己粘贴到输入框再发送。手机上长按输入框，选「粘贴」。`,
       prefilled: (name: string) => `打开 ${name} 后，内容可能已经填好。如果输入框是空的，就自己粘贴（手机上长按输入框，选「粘贴」），再发送。`,
-      cursorPaste: "这次内容太长，不能自动填好，会打开 Cursor 官网。请在 Cursor 应用里打开你的项目，把内容粘贴到对话框再发送。",
-      cursorPrefilled: "打开后会跳到 Cursor 应用，内容已经填在对话框里。检查一遍，再自己确认发送。",
+      cursorPaste: `这次内容太长，不能自动填好，会打开 ${TOOLS.cursor.name} 官网。请在 ${TOOLS.cursor.name} 应用里打开你的项目，把内容粘贴到对话框再发送。`,
+      cursorPrefilled: `打开后会跳到 ${TOOLS.cursor.name} 应用，内容已经填在对话框里。检查一遍，再自己确认发送。`,
       account: {
         claude: "需要登录 Claude 账号，可以免费注册。Claude 只在部分国家和地区提供。",
-        cursor: "需要先在电脑上安装 Cursor（现已更名为 Grok Build）并登录账号。它是给开发者用的编程工具。",
+        cursor: `需要先在电脑上安装 ${TOOLS.cursor.name} 并登录账号。它是给开发者用的编程工具。`,
         chatgpt: "ChatGPT 在部分国家和地区不登录也能用，但可能会要求你先登录。登录后才能保存对话。",
         deepseek: "需要注册并登录 DeepSeek 账号。",
       } satisfies Record<Target, string>,
@@ -646,7 +646,7 @@ const en: Messages = {
     tag: "Prompts + Source · Ready for AI",
     titleA: "Great design,",
     titleB: "rebuilt by AI in one click",
-    body: "Every template comes with a design prompt and React source. Send it to Claude, Cursor, ChatGPT or DeepSeek in one click and get your page.",
+    body: `Every template comes with a design prompt and React source. Copy it in one click, then paste it into ${toolList("en")} to get your page.`,
     cta: "Get started",
   },
   explore: {
@@ -701,7 +701,7 @@ const en: Messages = {
   about: {
     title: "About this template",
     summary: (title: string, scope: string, category: string, parts: string) =>
-      `${title} is a ${category} template in Design Vault's ${scope}. It includes ${parts}. Give the design prompt to Claude, Cursor, ChatGPT or DeepSeek to generate a page in the same style.`,
+      `${title} is a ${category} template in Design Vault's ${scope}. It includes ${parts}. Give the design prompt to ${toolList("en")} to generate a page in the same style.`,
     parts: { preview: "a live preview", prompt: "a design prompt", source: "reference source code", html: "the HTML file", zip: "a full-site zip", model: "a 3D model" },
     join: (list: string[]) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`),
     type: "Type",
@@ -712,12 +712,12 @@ const en: Messages = {
     howTitle: "How to use it",
     how: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      "Sign up free with your email and unlock the template, then copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek.",
+      `Sign up free with your email and unlock the template. Then copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
     howFree: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      "This sample needs no sign-up: copy the design prompt and source, or click \"Build with AI\" to send them to Claude, Cursor, ChatGPT or DeepSeek. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.",
+      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
     goLiveTitle: "From template to a web address customers can open",
@@ -734,7 +734,7 @@ const en: Messages = {
       "Optional: to use your own domain, buy one (a separate cost, usually renewed yearly) and add it under \"Domain management\" in the project, then update the domain's DNS settings as instructed. The netlify.app address works without it.",
     ],
     goLiveNote:
-      "Netlify's free plan includes 300 credits a month. Each publish uses 15, and customer visits use some too. If they run out, the site pauses until the next billing cycle or until you upgrade. These rules can change, so check Netlify's current terms. Other options: Claude and ChatGPT are only offered in some countries and regions, so try DeepSeek if you can't use them. You can also publish with Cloudflare Drop. Cursor is a coding tool for developers, so beginners can skip it.",
+      `Netlify's free plan includes 300 credits a month. Each publish uses 15, and customer visits use some too. If they run out, the site pauses until the next billing cycle or until you upgrade. These rules can change, so check Netlify's current terms. Other options: Claude and ChatGPT are only offered in some countries and regions, so try DeepSeek if you can't use them. You can also publish with Cloudflare Drop. ${toolName("cursor", "en")} is a coding tool for developers, so beginners can skip it.`,
   },
   faq: {
     title: "FAQ",
@@ -748,8 +748,8 @@ const en: Messages = {
         a: "A live preview (desktop, tablet and mobile), a design prompt written to a consistent spec, and reference source code. Single-page templates let you copy the HTML, full-site templates come as a zip download, and some templates also include a 3D model.",
       },
       {
-        q: "How do I rebuild a template with Claude, Cursor, ChatGPT or DeepSeek?",
-        a: "Open a template, click \"Build with AI\" and pick a tool. Design Vault bundles the prompt and source into a build task, copies it to your clipboard and opens the tool, so you only need to paste it to generate the page.",
+        q: `How do I rebuild a template with ${toolList("en")}?`,
+        a: "Open a template and pick a tool under \"Build with AI\". Design Vault first bundles the prompt and source into a build package and copies it to your clipboard. A note then explains how to paste it and which account you need. The tool opens in a new window only when you click \"Open\". Paste the package into the message box and send it, and the AI generates the page. If the package is short, the box may already be filled in, so check it and send.",
       },
       {
         q: "How do I turn the generated page into a web address customers can open?",
@@ -788,11 +788,11 @@ const en: Messages = {
       copyFailed: "Copying didn't work. Choose \"Cancel\", then \"Download .md\", and give the contents of that file to the AI.",
       paste: (name: string) => `After ${name} opens, paste it into the message box yourself and send it. On a phone, press and hold the box, then choose Paste.`,
       prefilled: (name: string) => `After ${name} opens, the message may already be filled in. If the box is empty, paste it yourself (on a phone, press and hold the box, then choose Paste). Then send it.`,
-      cursorPaste: "This package is too long to fill in for you, so the Cursor website will open. Open your project in the Cursor app, paste the package into the chat and send it.",
-      cursorPrefilled: "This takes you to the Cursor app with the message already in the chat. Check it, then confirm to send it.",
+      cursorPaste: `This package is too long to fill in for you, so the ${TOOLS.cursor.name} website will open. Open your project in the ${TOOLS.cursor.name} app, paste the package into the chat and send it.`,
+      cursorPrefilled: `This takes you to the ${TOOLS.cursor.name} app with the message already in the chat. Check it, then confirm to send it.`,
       account: {
         claude: "You need to log in to a Claude account, which is free to create. Claude is only offered in some countries and regions.",
-        cursor: "You need the Cursor app (now called Grok Build) installed on a computer, and an account to sign in. It is a coding tool for developers.",
+        cursor: `You need the ${TOOLS.cursor.name} app installed on a computer, and an account to sign in. It is a coding tool for developers.`,
         chatgpt: "In some countries and regions ChatGPT works without logging in, but it may ask you to log in first. You need an account to save the chat.",
         deepseek: "You need to register and log in to a DeepSeek account.",
       },
