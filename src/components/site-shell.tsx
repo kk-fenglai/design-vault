@@ -89,12 +89,12 @@ export function Logo() {
   );
 }
 
-// 导航两种语言都用英文标签,当前语言的说明放在 title 里悬停可见
+// 标签用短的 navShort,完整说明(nav)放在 title 里悬停可见
 const NAV = [
-  { href: "/explore", label: "Explore", title: "explore" },
-  { href: "/sections", label: "Sections", title: "sections" },
-  { href: "/sites", label: "Industries", title: "sites" },
-  { href: "/inner", label: "Inner Pages", title: "inner" },
+  { href: "/explore", key: "explore" },
+  { href: "/sections", key: "sections" },
+  { href: "/sites", key: "sites" },
+  { href: "/inner", key: "inner" },
 ] as const;
 
 function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: boolean; onSearch: () => void }) {
@@ -103,21 +103,22 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
 
   return (
     // main 的 overflow-x-hidden 会让 sticky 失效,所以顶栏用 fixed;
-    // .liquid-glass 自带 position: relative 且优先级高于 Tailwind 工具类,fixed 只能放在外层
+    // .liquid-glass 自带 position: relative 且优先级高于 Tailwind 工具类,fixed 只能放在外层。
+    // bg-black/75!:浅色封面滚到后面时,glass-dark 的 42% 底色不够,菜单文字看不清
     <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-[calc(80rem-3rem)] sm:inset-x-6">
-      <div className="liquid-glass flex h-14 items-center gap-3 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
+      <div className="liquid-glass glass-dark bg-black/75! flex h-14 items-center gap-3 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
         <Logo />
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              title={t.nav[n.title]}
+              title={t.nav[n.key]}
               className={`text-sm tracking-wide transition-colors ${
                 pathname.startsWith(n.href) ? "text-white" : "text-white/60 hover:text-white"
               }`}
             >
-              {n.label}
+              {t.navShort[n.key]}
             </Link>
           ))}
         </nav>
@@ -178,15 +179,15 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
         </div>
       </div>
       {/* 手机上的导航 */}
-      <nav className="mt-2 flex justify-center gap-2 md:hidden">
+      <nav className="mt-2 flex justify-center gap-1.5 sm:gap-2 md:hidden">
         {NAV.map((n) => (
           <Link
             key={n.href}
             href={n.href}
-            title={t.nav[n.title]}
-            className={`liquid-glass rounded-full px-4 py-1.5 text-sm ${pathname.startsWith(n.href) ? "text-white" : "text-white/60"}`}
+            title={t.nav[n.key]}
+            className={`liquid-glass glass-dark bg-black/75! flex-auto whitespace-nowrap rounded-full px-1 py-1.5 text-center text-sm sm:flex-none sm:px-4 ${pathname.startsWith(n.href) ? "text-white" : "text-white/60"}`}
           >
-            {n.label}
+            {t.navShort[n.key]}
           </Link>
         ))}
       </nav>

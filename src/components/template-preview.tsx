@@ -14,7 +14,7 @@ const DEVICES = [
 ] as const;
 
 const action =
-  "flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-sm transition-colors hover:bg-white/10";
+  "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-sm whitespace-nowrap transition-colors hover:bg-white/10";
 
 /**
  * 模板预览面板:HTML/整站可切换设备尺寸并交互,媒体直接展示。
@@ -41,7 +41,7 @@ export function TemplatePreview({
   return (
     <section className="liquid-glass glass-dark min-w-0 rounded-3xl p-3 sm:p-4">
       {(pageUrl || (!locked && (item.file || item.model))) && (
-        <div className="mb-3 flex items-center gap-2">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           {pageUrl && (
             <div className="flex rounded-full border border-white/10 p-1">
               {DEVICES.map((d) => (
@@ -59,7 +59,7 @@ export function TemplatePreview({
               ))}
             </div>
           )}
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap justify-end gap-2">
             {(pageUrl || coverUrl) && (
               <a href={pageUrl ?? coverUrl!} target="_blank" rel="noreferrer" className={action}>
                 <ExternalLink className="size-4" /> {t.preview.newWindow}

@@ -26,8 +26,10 @@ const zh = {
     termsSource: "原项目",
   },
   nav: { explore: "全部模板", sections: "功能区模板", sites: "行业整站模板", inner: "内页模板", search: "搜索", logout: "退出登录", signIn: "登录", account: "我的账号" },
+  navShort: { explore: "浏览", sections: "功能区", sites: "行业整站", inner: "内页" },
   scope: { section: "功能区模板", site: "行业整站模板", inner: "内页模板" } as Record<Scope, string>,
   landing: {
+    tag: "提示词 + 源码 · 直接交给 AI",
     titleA: "好设计,",
     titleB: "交给 AI 一键复刻",
     body: "每个模板都附带设计提示词和 React 源码,一键发送到 Claude、Cursor、ChatGPT、DeepSeek,直接生成你的页面。",
@@ -597,8 +599,10 @@ const en: Messages = {
     termsSource: "Original project",
   },
   nav: { explore: "All templates", sections: "Section templates", sites: "Industry site templates", inner: "Inner page templates", search: "Search", logout: "Log out", signIn: "Sign in", account: "My account" },
+  navShort: { explore: "Explore", sections: "Sections", sites: "Industries", inner: "Inner Pages" },
   scope: { section: "Section Templates", site: "Industry Sites", inner: "Inner Pages" },
   landing: {
+    tag: "Prompts + Source · Ready for AI",
     titleA: "Great design,",
     titleB: "rebuilt by AI in one click",
     body: "Every template comes with a design prompt and React source. Send it to Claude, Cursor, ChatGPT or DeepSeek in one click and get your page.",

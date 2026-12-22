@@ -16,7 +16,7 @@ export default async function Landing() {
   return (
     <section className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
       <span className="liquid-glass animate-fade-up rounded-full px-3.5 py-1.5 text-[10px] uppercase leading-none tracking-widest text-white/80">
-        Prompts + Source · Ready for AI
+        {t.tag}
       </span>
       <h1
         className="mt-5 animate-fade-up text-[44px] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
