@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { type Target, toolName, TOOLS } from "@/lib/tool-names";
 
 // 默认分享卡片 1200×630(没有封面的页面都用它);纯文字 + 渐变,不依赖外部素材
 export const dynamic = "force-static";
@@ -29,13 +30,10 @@ export function GET() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 24, opacity: 0.6 }}>
-          <span>Claude</span>
-          <span>·</span>
-          <span>Cursor</span>
-          <span>·</span>
-          <span>ChatGPT</span>
-          <span>·</span>
-          <span>DeepSeek</span>
+          {(Object.keys(TOOLS) as Target[]).flatMap((target, i) => [
+            i > 0 && <span key={`${target}-dot`}>·</span>,
+            <span key={target}>{toolName(target, "en")}</span>,
+          ])}
         </div>
       </div>
     ),

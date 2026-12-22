@@ -3,7 +3,8 @@
 import { Check, Download, ExternalLink, Package } from "lucide-react";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { buildPackage, handoffNotes, handoffUrl, type Target, TARGETS } from "@/lib/handoff";
+import { buildPackage, handoffNotes, handoffUrl } from "@/lib/handoff";
+import { formerNote, type Target, toolName, TOOLS } from "@/lib/tool-names";
 import type { VaultItem } from "@/lib/types";
 import { useT } from "./locale";
 import { Modal } from "./modal";
@@ -68,15 +69,18 @@ export function AiHandoff({ item }: { item: VaultItem }) {
       {ready ? (
         <>
           <div className="mt-4 grid grid-cols-2 gap-2">
-            {ORDER.map((t) => (
+            {ORDER.map((target) => (
               <button
-                key={t}
+                key={target}
                 type="button"
-                onClick={() => prepare(t)}
-                className="flex items-center justify-between gap-2 rounded-2xl bg-white/10 px-4 py-3 text-sm text-white transition-colors hover:bg-white/20"
+                onClick={() => prepare(target)}
+                className="flex items-center justify-between gap-2 rounded-2xl bg-white/10 px-4 py-3 text-left text-sm text-white transition-colors hover:bg-white/20"
               >
-                {TARGETS[t].label}
-                <ExternalLink className="size-3.5 text-white/50" />
+                <span>
+                  {TOOLS[target].name}{" "}
+                  <span className="block whitespace-nowrap text-xs text-white/60">{formerNote(target, locale)}</span>
+                </span>
+                <ExternalLink className="size-3.5 shrink-0 text-white/50" />
               </button>
             ))}
           </div>
@@ -123,7 +127,6 @@ function HandoffConfirm({ pending, itemId, onClose }: { pending: Pending; itemId
   const { locale, t } = useT();
   const c = t.handoff.confirm;
   const { target, url, prefilled, copy } = pending;
-  const name = TARGETS[target].label;
   const notes = handoffNotes(target, prefilled, locale);
 
   function opened() {
@@ -134,7 +137,7 @@ function HandoffConfirm({ pending, itemId, onClose }: { pending: Pending; itemId
   return (
     <div className="max-h-[calc(100dvh-32px)] overflow-y-auto rounded-3xl border border-white/15 bg-neutral-950 p-6 text-white shadow-2xl">
       <h2 id="handoff-title" className="text-lg font-semibold">
-        {c.title(name)}
+        {c.title(toolName(target, locale))}
       </h2>
       <ol id="handoff-notes" className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-white/80">
         <li className={copy === "copyFailed" ? "text-amber-300" : undefined}>
@@ -151,7 +154,7 @@ function HandoffConfirm({ pending, itemId, onClose }: { pending: Pending; itemId
           onClick={opened}
           className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-medium text-black transition-colors hover:bg-white/90"
         >
-          {c.open(name)} <ExternalLink className="size-3.5" />
+          {c.open(TOOLS[target].name)} <ExternalLink className="size-3.5" />
         </a>
         <button
           type="button"

@@ -1,7 +1,10 @@
 // 站点品牌与页脚信息;公开前把这里改成你自己的内容。文案都有中英两份({ zh, en })
-import type { Locale } from "./i18n";
+import type { Locale } from "./i18n.ts";
+import { type Target, toolList, toolName } from "./tool-names.ts";
 
 type Text = Record<Locale, string>;
+
+const sendTo = (target: Target): Text => ({ zh: `交给 ${toolName(target, "zh")}`, en: `Send to ${toolName(target, "en")}` });
 
 export const siteConfig = {
   name: "designvault",
@@ -10,8 +13,8 @@ export const siteConfig = {
     en: "Design Vault · Front-end Templates",
   } as Text,
   description: {
-    zh: "按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,一键交给 Claude、Cursor、ChatGPT、DeepSeek 构建。",
-    en: "Front-end templates organized by page section and industry, each with a design prompt and React source, ready to hand to Claude, Cursor, ChatGPT or DeepSeek.",
+    zh: `按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,一键交给 ${toolList("zh")} 构建。`,
+    en: `Front-end templates organized by page section and industry, each with a design prompt and React source, ready to hand to ${toolList("en")}.`,
   } as Text,
   footerBlurb: {
     zh: "收集成熟的页面区块与行业网站模板,提示词与源码开放复制,帮你更快搭出好看的网站。",
@@ -41,9 +44,9 @@ export const siteConfig = {
     {
       title: { zh: "使用", en: "Use" },
       links: [
-        { label: { zh: "交给 Claude", en: "Send to Claude" }, href: "https://claude.ai" },
-        { label: { zh: "交给 Cursor", en: "Send to Cursor" }, href: "https://cursor.com" },
-        { label: { zh: "交给 DeepSeek", en: "Send to DeepSeek" }, href: "https://chat.deepseek.com" },
+        { label: sendTo("claude"), href: "https://claude.ai" },
+        { label: sendTo("cursor"), href: "https://cursor.com" },
+        { label: sendTo("deepseek"), href: "https://chat.deepseek.com" },
       ],
     },
     {

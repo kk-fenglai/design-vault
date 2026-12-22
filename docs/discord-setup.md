@@ -24,7 +24,7 @@
 
 **COMMUNITY**
 - `#general`:闲聊
-- `#help`(论坛频道):怎么把提示词交给 Claude / Cursor / ChatGPT / DeepSeek、生成结果不理想怎么办
+- `#help`(论坛频道):怎么把提示词交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek、生成结果不理想怎么办
 - `#feedback`:网站的问题和建议
 - `#中文`:中文交流
 

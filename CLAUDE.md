@@ -1,6 +1,6 @@
 # Design Vault 前端模板库
 
-公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Cursor / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(见 `docs/deploy-vercel.md`;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(见 `docs/deploy-vercel.md`;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
 
 ## 运行
 
@@ -20,7 +20,7 @@
 - 格式化工具放 `src/lib/format.ts`(无 "use client",服务端组件可用);`ui.tsx` 是客户端模块,服务端组件只能从它导入组件,不能调用普通函数
 - 数据:`src/lib/types.ts` 的 `VaultItem`(`scope`、`category`、`prompt`、`source: {code, lang}`、`status: published | draft`;`kind` 只决定预览方式)。`listItems()` 返回 `ItemSummary`(不含提示词和源码全文),默认只返回已发布,后台传 `{ includeDrafts: true }`;只有 `getItem(id)` 才读提示词和源码。搜索走 `GET /api/search?q=`(`searchItems`),页面不再附带全部模板数据。匹配、排序、推荐分类是 `src/lib/search.ts` 的纯函数(测试 `node --test src/lib/search.test.ts`),店主常用词的近义词表在 `src/lib/search-words.ts`:搜不到某个行业词时往表里加,不改匹配代码
 - 模板类型是注册表(`types.ts`):`SCOPES`(`site`、`section`、`inner`,也是后台的显示顺序)、`SCOPE_CATEGORIES`(`INDUSTRIES`、`SECTION_TYPES`、`INNER_TYPES`)、`SCOPE_PATH`;接口和上传脚本用 `parseScope()` 解析。不要再写 `scope === "section" ? … : …`,文案用 `Record<Scope, string>` 查表(漏键会报类型错)。分类不在表里时 `normalizeCategory` 回退到最后一项
-- 交给 AI:`src/lib/handoff.ts` 组装构建包(Markdown),各目标的说明句和链接在 `TARGETS` 里。Claude、ChatGPT 的 `?q=` 不是官方参数,Cursor 用官方的 `cursor.com/link/prompt?text=`(上限 8000 字符),DeepSeek 不支持预填;所以按钮总是**先复制、弹出确认层说明(已复制、要自己粘贴、要什么账号),用户点「打开」才开新窗口**;各工具的说明文案在 `i18n.ts` 的 `handoff.confirm`,新增目标时 `account` 漏写会报类型错
+- 交给 AI:`src/lib/handoff.ts` 组装构建包(Markdown),各目标的说明句和链接在 `TARGETS` 里;四个工具的显示名只写在 `src/lib/tool-names.ts`(`toolName()` 全名、`TOOLS[…].name` 短名、`toolList()` 连成一句),文案里不要手写工具名列表;Cursor 已更名为 Grok Build,内部键仍是 `cursor`。Claude、ChatGPT 的 `?q=` 不是官方参数,Grok Build 用官方的 `cursor.com/link/prompt?text=`(上限 8000 字符),DeepSeek 不支持预填;所以按钮总是**先复制、弹出确认层说明(已复制、要自己粘贴、要什么账号),用户点「打开」才开新窗口**;各工具的说明文案在 `i18n.ts` 的 `handoff.confirm`,新增目标时 `account` 漏写会报类型错
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
 - 许可例外:个别模板不适用通用许可(如 `31a668735cd9` 仅限个人学习使用,3D 模型是原作者形象)时,在 `site-config.ts` 的 `licenseExceptions` 加一条;详情页提示(`components/license-notice.tsx`)、`/terms#license-exceptions`、构建包 / 复制的提示词和源码、llms 输出都从它生成(文字在 `lib/license.ts`),`/files` 下载 ≤4MB 的 `source*.zip` 时用 `lib/zip-license.ts` 现场加入 LICENSE / NOTICE(R2 原文件不改)
 - Discord 社区:邀请链接写在 `site-config.ts` 的 `discordInvite`,留空时入口全部隐藏;入口在页脚社交图标、电脑版顶栏(`site-shell.tsx`)、`/explore` 底部和「我的账号」(共用 `components/community-card.tsx`),图标 `components/discord-icon.tsx`。模板草稿 → 已发布时(新建直接发布、编辑页、批量发布)用 `after()` 调 `lib/discord.ts` 的 `announcePublished()` 往 `DISCORD_WEBHOOK_URL` 发通知,每个模板一次,失败不影响发布。搭建步骤见 `docs/discord-setup.md`

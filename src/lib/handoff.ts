@@ -1,11 +1,9 @@
 import { categoryLabel, itemText, type Locale, messages } from "./i18n.ts";
 import { codeWithLicense, licenseMarkdown } from "./license.ts";
+import { type Target, toolName } from "./tool-names.ts";
 import { fileUrl, type Scope, type VaultItem } from "./types.ts";
 
-export type Target = "claude" | "cursor" | "chatgpt" | "deepseek";
-
 interface TargetInfo {
-  label: string;
   /** 构建包开头的任务说明,按各工具的长处定制 */
   instruction: (item: VaultItem) => Record<Locale, string>;
   /** 能预填就返回带内容的地址,否则返回首页(此时靠剪贴板粘贴) */
@@ -28,7 +26,6 @@ function componentName(item: VaultItem) {
 // claude/chatgpt 的 ?q= 不是官方文档参数,可能失效;所以按钮总会先复制构建包
 export const TARGETS: Record<Target, TargetInfo> = {
   claude: {
-    label: "Claude",
     instruction: () => ({
       zh: "请严格按照下面的设计提示词,用 React + Tailwind CSS 实现这个界面,并放在一个可直接预览的 Artifact 里。参考源码可以直接使用或改写。",
       en: "Build this UI with React + Tailwind CSS, following the design prompt below exactly, and put it in an Artifact I can preview directly. Feel free to use or adapt the reference source.",
@@ -38,7 +35,6 @@ export const TARGETS: Record<Target, TargetInfo> = {
     home: "https://claude.ai/new",
   },
   cursor: {
-    label: "Cursor",
     instruction: (item) => ({
       zh: `请在当前项目中新建组件 \`components/${componentName(item)}.tsx\`(React + Tailwind CSS),严格按照下面的设计提示词实现,然后把它接入合适的页面。项目缺少依赖时先安装。`,
       en: `Create a new component \`components/${componentName(item)}.tsx\` (React + Tailwind CSS) in the current project, following the design prompt below exactly, then wire it into a suitable page. Install any missing dependencies first.`,
@@ -48,7 +44,6 @@ export const TARGETS: Record<Target, TargetInfo> = {
     home: "https://cursor.com",
   },
   chatgpt: {
-    label: "ChatGPT",
     instruction: () => ({
       zh: "请严格按照下面的设计提示词,用 React + Tailwind CSS 输出完整、可直接运行的代码,不要省略任何部分。",
       en: "Following the design prompt below exactly, output complete, ready-to-run React + Tailwind CSS code. Don't leave anything out.",
@@ -58,7 +53,6 @@ export const TARGETS: Record<Target, TargetInfo> = {
     home: "https://chatgpt.com",
   },
   deepseek: {
-    label: "DeepSeek",
     instruction: () => ({
       zh: "请严格按照下面的设计提示词,输出一个完整的单文件 HTML(通过 CDN 引入 Tailwind CSS),保存后用浏览器直接打开就能看到效果。参考源码是 React 写法,请改写成原生 HTML/JS。",
       en: "Following the design prompt below exactly, output one complete single-file HTML page (Tailwind CSS via CDN) that works when saved and opened in a browser. The reference source is React; rewrite it as plain HTML/JS.",
@@ -127,7 +121,7 @@ export function handoffUrl(item: VaultItem, target: Target, locale: Locale = "zh
 /** 打开目标工具之前要告诉用户的话:怎么把内容放进去、要不要账号 */
 export function handoffNotes(target: Target, prefilled: boolean, locale: Locale) {
   const t = messages[locale].handoff.confirm;
-  const name = TARGETS[target].label;
+  const name = toolName(target, locale);
   const next =
     target === "cursor"
       ? prefilled ? t.cursorPrefilled : t.cursorPaste
