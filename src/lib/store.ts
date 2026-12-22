@@ -2,6 +2,7 @@ import { deleteKeys, deletePrefix, headObject, itemKey, itemPrefix, listPrefix, 
 import { sql } from "./db";
 import type { ErrorKey } from "./i18n";
 import { mediaTypeOf } from "./mime";
+import { byNewest } from "./publish";
 import { searchTemplates } from "./search";
 import { checkPlan, MAX_HTML_BYTES, PlanError, type UploadPlan } from "./upload-plan";
 import type { ItemSummary, Scope, VaultItem } from "./types";
@@ -61,9 +62,10 @@ async function readSummaries(): Promise<ItemSummary[]> {
 
 // ---------- 对外接口 ----------
 
-/** 列表用的摘要;默认只返回已发布的模板,后台传 includeDrafts 拿全部 */
+/** 列表用的摘要;默认只返回已发布的模板,最新发布的在前;后台传 includeDrafts 拿全部,按上传时间排 */
 export async function listItems({ scope, includeDrafts = false }: { scope?: Scope; includeDrafts?: boolean } = {}) {
-  return (await readSummaries()).filter((i) => (!scope || i.scope === scope) && (includeDrafts || i.status === "published"));
+  const items = (await readSummaries()).filter((i) => (!scope || i.scope === scope) && (includeDrafts || i.status === "published"));
+  return includeDrafts ? items : items.sort(byNewest);
 }
 
 /** 完整模板(含提示词和源码) */

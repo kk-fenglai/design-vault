@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
+import { addedAt } from "./publish";
 import { isFreeItem, siteConfig } from "./site-config";
 import { fileUrl, type ItemSummary, SCOPE_PATH, type VaultItem } from "./types";
 
@@ -130,7 +131,7 @@ export function templateLd(item: VaultItem, locale: Locale) {
       programmingLanguage: item.source ? langName(item.source.lang) : undefined,
       runtimePlatform: "Web browser",
       dateCreated: item.createdAt,
-      datePublished: item.createdAt,
+      datePublished: addedAt(item),
       inLanguage: t.htmlLang,
       // 只有免注册样板的源码是公开的;其余模板预览免费,提示词和源码仍要解锁
       isAccessibleForFree: isFreeItem(item.id),

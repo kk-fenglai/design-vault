@@ -3,7 +3,7 @@
 //   node scripts/upload-template.mjs template-inbox/<目录> --dry-run
 // --gate-report:同一次工作流里 gate.mjs verify 写出的报告(.claude/skills/site-to-template/references/gate.md)。
 //   报告要是通过的、目录相同、文件指纹和现在磁盘上的一致,否则不写库。--dry-run 不写库,不需要它。
-// --publish 直接建成已发布;它绕过网站的发布接口,不会往 Discord 发新模板通知,但会给 iOS App 发推送(src/lib/push.ts,读同一个库的 push_tokens)
+// --publish 直接建成已发布,并记下首次发布时间(以后在后台下架再发布不会再发通知);它绕过网站的发布接口,不会往 Discord 发新模板通知,但会给 iOS App 发推送(src/lib/push.ts,读同一个库的 push_tokens)
 // 需要 DATABASE_URL 和 S3_*(和网站同一套变量)。生产库只在 GitHub Actions 里跑(.github/workflows/upload-template.yml)。
 // id 由目录名算出,重复执行时发现已存在就跳过,不会建出两条。
 import { createHash } from "node:crypto";
@@ -11,6 +11,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { hasBilingualText, parseScope, SCOPE_CATEGORIES, SCOPES, SOURCE_LANGS } from "../src/lib/types.ts";
 import { extOf, IMAGE_EXTS, mimeOf } from "../src/lib/mime.ts";
+import { setStatus } from "../src/lib/publish.ts";
 import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
 import { diffFiles, fingerprint } from "../.claude/skills/site-to-template/scripts/gate/fingerprint.mjs";
 
@@ -95,6 +96,7 @@ async function htmlPreview() {
   const entry = `index-${stamp}.html`;
   return { kind: "html", entry, file: entry, objects: [{ rel: entry, body: html, contentType: mimeOf(entry) }] };
 }
+const now = new Date();
 const row = {
   id,
   title: text.title,
@@ -110,13 +112,14 @@ const row = {
   file: preview.file,
   cover: coverRel,
   coverType: cover ? "image" : undefined,
-  status: publish ? "published" : "draft",
+  status: "draft",
   featured: false,
-  createdAt: new Date().toISOString(),
+  createdAt: now.toISOString(),
 };
+if (publish) setStatus(row, "published", now);
 const bytes = objects.reduce((sum, o) => sum + o.body.length, 0);
 
-console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category}  ${row.status}`);
+console.log(`id ${id}  ${row.title} / ${row.titleZh}  ${scope} · ${row.category}  ${row.status}${row.publishedAt ? `,首次发布 ${row.publishedAt}` : ""}`);
 for (const o of objects) console.log(`  items/${id}/${o.rel}  ${o.contentType}  ${o.body.length} B`);
 console.log(`  prompt ${prompt.length} 字符,源码 App.${lang} ${code.length} 字符`);
 if (!prompt || !code) throw new Error("缺少 prompt.md 或源码文件");

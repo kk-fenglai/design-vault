@@ -27,7 +27,6 @@ export default async function ExplorePage() {
   // 下方只放最新的 30 套行业整站模板(先在上面三张卡片里选类型)
   const latestSites = items
     .filter((i) => i.scope === "site")
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 30)
     .map(summarize);
 

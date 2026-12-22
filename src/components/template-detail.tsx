@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { categoryLabel, itemText } from "@/lib/i18n";
 import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
+import { addedAt } from "@/lib/publish";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton } from "./item-card";
@@ -285,7 +286,7 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
     [a.category, category],
     ...(lang ? [[a.stack, STACK[lang] ?? lang] as [string, string]] : []),
     [a.includes, a.join(parts)],
-    [a.added, item.createdAt.slice(0, 10)],
+    [a.added, addedAt(item).slice(0, 10)],
   ];
 
   return (

@@ -52,3 +52,10 @@ test("a matching report gets past the gate (then stops at missing database env)"
     assert.match(r.out, /缺少环境变量 DATABASE_URL|Cannot find package 'postgres'/);
   });
 });
+
+test("--publish records the first publish time, a draft does not", async () => {
+  await withInboxCopy(async (dir) => {
+    assert.match((await upload(dir, "--dry-run", "--publish")).out, /published,首次发布 \d{4}-\d\d-\d\dT/);
+    assert.doesNotMatch((await upload(dir, "--dry-run")).out, /首次发布/);
+  });
+});

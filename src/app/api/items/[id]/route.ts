@@ -2,6 +2,7 @@ import { after, NextResponse } from "next/server";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
 import { isVisible, itemForViewer } from "@/lib/item-access";
+import { setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
 import { deleteItem, getItem, updateItem } from "@/lib/store";
@@ -40,11 +41,10 @@ export async function PATCH(req: Request, { params }: Ctx) {
     if (current.status !== "published" && !hasBilingualText(current)) return apiError("bilingualRequired", 400);
   }
 
-  let wasPublished = false;
+  let firstPublish = false;
   const item = await updateItem(id, (it) => {
-    wasPublished = it.status === "published";
     if (typeof body.featured === "boolean") it.featured = body.featured;
-    if (body.status === "published" || body.status === "draft") it.status = body.status;
+    if (body.status === "published" || body.status === "draft") firstPublish = setStatus(it, body.status);
     if (typeof body.title === "string" && body.title.trim()) it.title = body.title.trim();
     if (typeof body.description === "string") it.description = body.description.trim();
     if (typeof body.titleZh === "string") it.titleZh = body.titleZh.trim() || undefined;
@@ -77,8 +77,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
   });
 
   if (!item) return apiError("notFound", 404);
-  // 只在草稿 → 已发布的那一次通知 Discord 和 App
-  if (!wasPublished && item.status === "published") after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
+  // 只在第一次发布时通知 Discord 和 App
+  if (firstPublish) after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
   return NextResponse.json(item);
 }
 

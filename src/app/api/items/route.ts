@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { deletePrefix, itemPrefix } from "@/lib/blob";
 import { announcePublished } from "@/lib/discord";
 import { parseLang, parseTags } from "@/lib/form";
+import { addedAt, setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError, uploadError } from "@/lib/locale";
 import { addItem, applyUploads, getItem, listItems } from "@/lib/store";
@@ -12,12 +13,13 @@ import type { UploadPlan } from "@/lib/upload-plan";
 
 /**
  * 公开列表,只有 iOS App 在用(网站服务端直接 listItems())。
+ * App 自己按 createdAt 排「最新」,所以这里的 createdAt 给的是发布时间。
  * 旧版 App 不认识内页类型,所以默认不返回内页;新版带 ?scopes=inner(逗号分隔)才返回
  */
 export async function GET(req: Request) {
   const optIn = new Set((new URL(req.url).searchParams.get("scopes") ?? "").split(",").map(parseScope));
   const items = (await listItems()).filter((i) => i.scope !== "inner" || optIn.has("inner"));
-  return NextResponse.json(items.map(summarize));
+  return NextResponse.json(items.map((i) => ({ ...summarize(i), createdAt: addedAt(i) })));
 }
 
 /** 取文本字段;textarea 的换行可能是 CRLF,统一成 LF */
@@ -57,6 +59,7 @@ export async function POST(req: Request) {
 
   const id = itemId ?? randomUUID().replace(/-/g, "").slice(0, 12);
   const scope = parseScope(text(body, "scope")) ?? "site";
+  const now = new Date();
   const item: VaultItem = {
     id,
     title,
@@ -70,11 +73,12 @@ export async function POST(req: Request) {
     kind: "snippet",
     prompt: prompt || undefined,
     source: code ? { code, lang: parseLang(text(body, "sourceLang")) } : undefined,
-    status: batch || text(body, "status") === "draft" ? "draft" : "published",
+    status: "draft",
     featured: false,
     views: 0,
-    createdAt: new Date().toISOString(),
+    createdAt: now.toISOString(),
   };
+  const firstPublish = !batch && text(body, "status") !== "draft" && setStatus(item, "published", now);
 
   // 同 id 已存在(重复提交):不处理文件,也不清理,那些文件属于已有的模板
   if (await getItem(id)) return apiError("uploadFailed", 400);
@@ -83,7 +87,7 @@ export async function POST(req: Request) {
     await applyUploads(item, plan, { htmlCode });
     inserted = await addItem(item);
     if (!inserted) return apiError("uploadFailed", 400);
-    if (item.status === "published") after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
+    if (firstPublish) after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
     return NextResponse.json(item, { status: 201 });
   } catch (err) {
     // 只有没建成时才清理这次上传的文件
