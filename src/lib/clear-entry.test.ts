@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import { modelNote } from "./handoff.ts";
 import { type Locale, messages } from "./i18n.ts";
 import { freeItemIds, licenseException, licenseExceptions, siteConfig } from "./site-config.ts";
 
@@ -59,6 +60,7 @@ const load = (path: string) => import(new URL(path.split("/").map(encodeURICompo
 const { LocaleProvider } = await load("components/locale.tsx");
 const { ViewerProvider } = await load("components/viewer.tsx");
 const { ItemCard } = await load("components/item-card.tsx");
+const { TemplatePreview } = await load("components/template-preview.tsx");
 const { isPhone } = await load("lib/device.ts");
 const ExplorePage = (await load("app/(site)/explore/page.tsx")).default as () => Promise<ReactElement>;
 const TemplatePage = (await load("app/(site)/t/[id]/page.tsx")).default as (props: { params: Promise<{ id: string }> }) => Promise<ReactElement>;
@@ -233,6 +235,70 @@ test("the how-to steps offer the HTML file before the AI rebuild only when there
         }
       }
     }
+  }
+});
+
+/** 「怎么用」的每一步,去掉标签 */
+const howSteps = (html: string, locale: Locale) => {
+  const from = html.indexOf("<ol", html.indexOf(messages[locale].about.howTitle));
+  return [...html.slice(from, html.indexOf("</ol>", from)).matchAll(/<li>(.*?)<\/li>/gs)].map((m) => m[1]);
+};
+const PREVIEW = /预览|preview/i;
+const visitors: [string, SiteUser | null, string][] = [
+  ["guest", null, OTHER],
+  ["member, still locked", member(), OTHER],
+  ["member, unlocked", member({ freeItemId: OTHER }), OTHER],
+  ["guest on the free sample", null, SAMPLE],
+];
+
+test("a template with no preview never sends anyone to one, in the steps or anywhere else on the page", async () => {
+  for (const locale of locales) {
+    const t = messages[locale];
+    for (const [who, user, id] of visitors) {
+      for (const model of [undefined, "model-1.glb"]) {
+        world.user = user;
+        world.items = [{ ...item(id), kind: "snippet", entry: undefined, cover: undefined, model } as { id: string }];
+        const html = await page(id, locale);
+        const label = `${locale} ${who} ${model ?? "no model"}`;
+        const panel = [t.preview.none, t.preview.noneLocked].find((text) => html.includes(text));
+        assert.ok(panel, `${label}: the panel says there is none`);
+        const steps = howSteps(html, locale);
+        assert.equal(steps.length, 2, label);
+        assert.doesNotMatch(steps.join("\n"), PREVIEW, label);
+        const rest = html.replace(panel, "").replace(/<[^>]*>/g, "\n").split("\n").filter((line) => PREVIEW.test(line));
+        assert.deepEqual(rest, [], label);
+      }
+    }
+    assert.doesNotMatch(modelNote({ id: OTHER, model: "model-1.glb" }, locale)!, PREVIEW, `${locale}: Build with AI note`);
+  }
+});
+
+test("a template with a preview still starts the steps with looking at it", async () => {
+  for (const locale of locales) {
+    const t = messages[locale];
+    for (const [who, user, id] of visitors) {
+      for (const kind of ["html", "site", "media"] as const) {
+        world.user = user;
+        world.items = [{ ...item(id), kind, file: filesOf[kind], entry: kind === "media" ? undefined : "index.html" } as { id: string }];
+        const html = await page(id, locale);
+        const steps = howSteps(html, locale);
+        const label = `${locale} ${who} ${kind}`;
+        assert.ok(!html.includes(t.preview.none) && !html.includes(t.preview.noneLocked), label);
+        assert.equal(steps.length, 3, label);
+        assert.match(steps[0], { zh: /上方预览/, en: /preview above/ }[locale], label);
+      }
+    }
+  }
+});
+
+test("a draft whose page only opens in the admin is not reported as having no preview", () => {
+  for (const locale of locales) {
+    const t = messages[locale].preview;
+    const draft = { ...item(OTHER), status: "draft", cover: undefined };
+    const withPage = render(createElement(TemplatePreview, { item: draft }), locale);
+    assert.ok(withPage.includes(t.draftOnly) && !withPage.includes(t.none), locale);
+    const empty = render(createElement(TemplatePreview, { item: { ...draft, entry: undefined } }), locale);
+    assert.ok(empty.includes(t.none) && !empty.includes(t.draftOnly), locale);
   }
 });
 

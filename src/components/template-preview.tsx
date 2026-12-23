@@ -4,7 +4,7 @@ import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { fileUrl, htmlFilename, previewPageUrl, type VaultItem } from "@/lib/types";
+import { fileUrl, hasPreview, htmlFilename, previewPageUrl, type VaultItem } from "@/lib/types";
 import { ScaledFrame } from "./item-preview";
 import { useT } from "./locale";
 
@@ -122,7 +122,7 @@ export function TemplatePreview({
         ) : (
           <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
         )
-      ) : draft && item.entry ? null : (
+      ) : hasPreview(item) ? null : (
         <p className="px-4 py-16 text-center text-sm text-white/50">{locked ? t.preview.noneLocked : t.preview.none}</p>
       )}
     </section>

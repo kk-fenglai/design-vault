@@ -96,7 +96,7 @@ const NAV = [
 
 function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: boolean; onSearch: () => void }) {
   const pathname = usePathname();
-  const { t } = useT();
+  const { locale, t } = useT();
 
   return (
     // main 的 overflow-x-hidden 会让 sticky 失效,所以顶栏用 fixed;
@@ -175,14 +175,14 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
           )}
         </div>
       </div>
-      {/* 手机上的导航 */}
-      <nav className="mt-2 flex justify-center gap-1.5 max-[360px]:gap-0.5 sm:gap-2 md:hidden">
+      {/* 手机上的导航。英文标签长,窄屏收小间距和字号,让文字离边框至少 8px(nav-fit.test.ts 检查) */}
+      <nav className="mt-2 flex justify-center gap-1.5 max-[375px]:gap-0.5 sm:gap-2 md:hidden">
         {NAV.map((n) => (
           <Link
             key={n.href}
             href={n.href}
             title={t.nav[n.key]}
-            className={`liquid-glass glass-dark bg-black/75! flex-auto whitespace-nowrap rounded-full px-1 py-1.5 text-center text-sm sm:flex-none sm:px-4 ${pathname.startsWith(n.href) ? "text-white" : "text-white/60"}`}
+            className={`liquid-glass glass-dark bg-black/75! flex-auto whitespace-nowrap rounded-full px-1 py-1.5 text-center text-sm ${locale === "en" ? "max-[360px]:text-xs/5" : ""} sm:flex-none sm:px-4 ${pathname.startsWith(n.href) ? "text-white" : "text-white/60"}`}
           >
             {t.navShort[n.key]}
           </Link>

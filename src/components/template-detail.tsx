@@ -8,7 +8,7 @@ import { type FetchedText, fetchText } from "@/lib/fetch-text";
 import { categoryLabel, itemText } from "@/lib/i18n";
 import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
 import { addedAt } from "@/lib/publish";
-import { fileUrl, htmlFilename, SCOPE_PATH, type VaultItem } from "@/lib/types";
+import { fileUrl, hasPreview, htmlFilename, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
 import { LicenseBadge, LicenseNotice } from "./license-notice";
@@ -310,7 +310,8 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
   ].filter((p): p is string => Boolean(p));
   const hasHtml = item.kind === "html";
   const help = hasHtml ? [...a.goLiveHelpHtml, ...a.goLiveHelp] : a.goLiveHelp;
-  const how = hasHtml ? (freeSample ? a.howFreeHtml : a.howHtml) : freeSample ? a.howFree : a.how;
+  const use = hasHtml ? (freeSample ? a.howFreeHtml : a.howHtml) : freeSample ? a.howFree : a.how;
+  const how = hasPreview(item) ? [a.howPreview, ...use] : use;
   const facts: [string, string][] = [
     [a.type, scope],
     [a.category, category],

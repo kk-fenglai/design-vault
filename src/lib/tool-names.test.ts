@@ -64,7 +64,7 @@ test("the FAQ and how-to steps say the note comes before the tool opens", () => 
     const t = messages[locale];
     const faq = t.faq.items.find((i) => i.q.includes(FULL[locale]));
     assert.ok(faq);
-    for (const text of [faq.a, t.about.how[1], t.about.howFree[1], t.about.howHtml[2], t.about.howFreeHtml[2]]) {
+    for (const text of [faq.a, t.about.how[0], t.about.howFree[0], t.about.howHtml[1], t.about.howFreeHtml[1]]) {
       const at = text.indexOf(open[locale]);
       assert.ok(at > text.indexOf(copied[locale]) && text.indexOf(copied[locale]) >= 0, text);
       assert.ok(text.toLowerCase().indexOf(paste[locale], at) > at, text);
