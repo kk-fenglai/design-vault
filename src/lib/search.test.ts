@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { messages } from "./i18n.ts";
 import { type Searchable, searchTemplates } from "./search.ts";
 
 const item = (id: string, category: string, title: string, titleZh: string, more: Partial<Searchable> = {}): Searchable => ({
@@ -182,7 +183,7 @@ test("a short real word is not corrected into another word", () => {
 test("no result: unknown words also get SaaS and AI, known words get their own categories in any scope", () => {
   const categories = (q: string) => inVault(q).suggestions.map((s) => s.category);
   assert.ok(categories("量子力学").includes("SaaS") && categories("量子力学").includes("AI"));
-  assert.deepEqual(inVault("香水价格表").suggestions, [{ scope: "site", category: "电商" }, { scope: "section", category: "价格表" }]);
+  assert.deepEqual(inVault("香水仪表盘").suggestions, [{ scope: "site", category: "电商" }, { scope: "inner", category: "仪表盘" }]);
 });
 
 test("a long unknown query stays fast", () => {
@@ -194,4 +195,86 @@ test("a long unknown query stays fast", () => {
 test("a limit of Infinity returns every match", () => {
   const r = searchTemplates(vault, "页脚", Infinity);
   assert.equal(r.items.length, r.total);
+});
+
+// ── 行业 + 区块 ──
+
+const withoutBakeryFooter = vault.filter((i) => i.id !== "phone");
+
+test("咖啡店价格表 has no exact match: other pricing tables, then food sites with the café first, marked as a near miss", () => {
+  for (const query of ["咖啡店价格表", "咖啡店 价格表", "coffee shop pricing", "餐饮价格表", "餐饮的价格表", "food & drink pricing"]) {
+    const r = inVault(query);
+    assert.deepEqual(r.nearMiss, { section: "价格表", industry: "餐饮", lists: "both" }, query);
+    assert.equal(r.items[0].id, "dial", query);
+    assert.deepEqual(r.items.slice(1).map((i) => i.id).sort(), [FREE, "grill", "wine"].sort(), query);
+    assert.deepEqual([r.total, r.suggestions], [4, []], query);
+  }
+  assert.equal(inVault("咖啡店价格表").items[1].id, FREE);
+});
+
+test("餐厅页脚: a restaurant site that merely mentions its footer is not an exact match", () => {
+  const r = searchTemplates(withoutBakeryFooter, "餐厅页脚");
+  assert.deepEqual(r.nearMiss, { section: "页脚", industry: "餐饮", lists: "both" });
+  assert.deepEqual(r.items.map((i) => i.id), ["deck", "grill", "wine", FREE]);
+});
+
+test("餐厅页脚 with a bakery footer in the library is an exact match and comes first without a note", () => {
+  const tagged = vault.map((i) => (i.id === "phone" ? { ...i, description: "", tags: ["Bakery"] } : i));
+  for (const query of ["餐厅页脚", "restaurant footer", "bakery footer", "餐饮页脚"]) {
+    const r = searchTemplates(tagged, query);
+    assert.equal(r.nearMiss, undefined, query);
+    assert.equal(r.items[0].id, "phone", query);
+    assert.ok(!r.items.some((i) => i.id === "deck"), query);
+  }
+});
+
+test("服装首屏 matches the try-on hero on both counts and has no note", () => {
+  const r = inVault("服装首屏");
+  assert.equal(r.nearMiss, undefined);
+  assert.deepEqual(r.items.map((i) => i.id), ["tryon"]);
+});
+
+test("a stray word in a section's description does not make it about an industry", () => {
+  const hero = item("fish", "Hero 首屏", "Pixel Shark Hero", "像素鲨鱼首屏", { scope: "section", description: "Fish schools swim past a row of payment tiles." });
+  for (const query of ["教育首屏", "金融科技首屏"]) assert.ok(searchTemplates([...vault, hero], query).nearMiss, query);
+});
+
+test("one kind of thing alone is never a near miss", () => {
+  for (const query of ["价格表", "咖啡店", "餐饮", "AI", "硬件页脚", "免费页脚", "", "量子力学"]) assert.equal(inVault(query).nearMiss, undefined, query);
+});
+
+test("in a near miss every other word still has to match", () => {
+  const r = inVault("free coffee pricing");
+  assert.deepEqual(r.items.map((i) => i.id), [FREE]);
+  assert.deepEqual(r.nearMiss, { section: "价格表", industry: "餐饮", lists: "site" });
+  assert.equal(inVault("quantum coffee pricing").total, 0);
+  assert.equal(inVault("quantum coffee pricing").nearMiss, undefined);
+});
+
+test("a near miss names only the lists it has", () => {
+  assert.deepEqual(inVault("旅行页脚").nearMiss, { section: "页脚", industry: "旅行", lists: "section" });
+  assert.deepEqual(inVault("餐厅FAQ").nearMiss, { section: "FAQ", industry: "餐饮", lists: "site" });
+});
+
+test("a near miss that is cut short counts everything and links to the category that was cut", () => {
+  const cut = (limit: number) => searchTemplates(withoutBakeryFooter.concat(vault.filter((i) => i.id === "phone").map((i) => ({ ...i, id: "plain", description: "" }))), "餐厅页脚", limit);
+  assert.deepEqual([cut(1).items.length, cut(1).total], [1, 5]);
+  assert.deepEqual(cut(1).mainCategory, { scope: "section", category: "页脚" });
+  assert.deepEqual(cut(2).mainCategory, { scope: "site", category: "餐饮" });
+  assert.equal(cut(2).nearMiss?.lists, "both");
+  const all = cut(Infinity);
+  assert.deepEqual([all.items.length, all.mainCategory, all.nearMiss?.lists], [5, undefined, "both"]);
+});
+
+test("the note says in both languages that nothing fits exactly, and what is listed instead", () => {
+  const note = inVault("咖啡店价格表").nearMiss!;
+  assert.equal(messages.zh.search.nearMiss(note), "还没有「餐饮」类的「价格表」。下面不是完全匹配：先列其他「价格表」，再列「餐饮」类的整站。");
+  assert.equal(
+    messages.en.search.nearMiss(note),
+    "No “Pricing” section for “Food & drink” yet. These aren't exact matches: other “Pricing” sections first, then “Food & drink” sites.",
+  );
+  assert.equal(messages.zh.search.nearMiss({ ...note, lists: "section" }), "还没有「餐饮」类的「价格表」。下面不是完全匹配，是其他「价格表」。");
+  assert.equal(messages.en.search.nearMiss({ ...note, lists: "section" }), "No “Pricing” section for “Food & drink” yet. These aren't exact matches, just other “Pricing” sections.");
+  assert.equal(messages.zh.search.nearMiss({ ...note, lists: "site" }), "还没有「餐饮」类的「价格表」。下面不是完全匹配，是「餐饮」类的整站。");
+  assert.equal(messages.en.search.nearMiss({ ...note, lists: "site" }), "No “Pricing” section for “Food & drink” yet. These aren't exact matches, just “Food & drink” sites.");
 });

@@ -28,6 +28,17 @@ test("Enter opens nothing while the new words are still being searched", () => {
   assert.equal(hitToOpen(typing, "coffee", ENTER), undefined);
 });
 
+test("Enter opens nothing when no result fits exactly, before and after showing all", () => {
+  const nearMiss: SearchResult = { ...result("pricing"), nearMiss: { section: "价格表", industry: "餐饮", lists: "both" } };
+  const answer = (state: SearchState) => run(state, { type: "loaded", request: state.request, result: nearMiss });
+  const ready = answer(run(INITIAL_SEARCH, { type: "typed", text: "咖啡店价格表" }));
+  assert.equal(ready.phase, "ready");
+  assert.equal(hitToOpen(ready, "咖啡店价格表", ENTER), undefined);
+  const all = run(ready, { type: "showAll" });
+  assert.equal(hitToOpen(all, "咖啡店价格表", ENTER), undefined);
+  assert.equal(hitToOpen(answer(all), "咖啡店价格表", ENTER), undefined);
+});
+
 test("Enter that confirms an input-method word opens nothing", () => {
   const ready = loaded(run(INITIAL_SEARCH, { type: "typed", text: "saas" }), "x");
   assert.equal(hitToOpen(ready, "saas", { ...ENTER, isComposing: true }), undefined);

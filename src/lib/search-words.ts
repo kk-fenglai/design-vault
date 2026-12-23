@@ -65,10 +65,14 @@ export const CONCEPTS: Concept[] = [
     targets: site("SaaS", "金融科技", "AI", "Web3"),
     wholeType: true,
   },
-  { words: ["金融", "理财", "银行", "支付", "fintech", "finance", "bank", "banking", "payment"], targets: site("金融科技"), wholeType: true },
+  { words: ["金融科技", "金融", "理财", "银行", "支付", "fintech", "finance", "bank", "banking", "payment"], targets: site("金融科技"), wholeType: true },
   { words: ["区块链", "加密货币", "web3", "crypto", "blockchain"], targets: site("Web3"), wholeType: true },
   { words: ["游戏", "game", "gaming"], targets: site("游戏"), wholeType: true },
   { words: ["作品集", "个人网站", "简历", "portfolio", "personal website", "personal site", "resume"], targets: site("作品集"), wholeType: true },
+  { words: ["餐饮", "food & drink"], targets: site("餐饮"), wholeType: true },
+  { words: ["教育", "education"], targets: site("教育"), wholeType: true },
+  { words: ["医疗健康", "医疗", "健康", "health"], targets: site("医疗健康"), wholeType: true },
+  { words: ["房地产", "real estate"], targets: site("房地产"), wholeType: true },
 
   {
     words: ["奶茶", "茶饮", "茶馆", "茶叶", "tea", "boba"],

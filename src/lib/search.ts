@@ -2,7 +2,7 @@
 import { categoryLabel, LOCALES } from "./i18n.ts";
 import { type Concept, CONCEPTS, DEFAULT_TARGETS, FILLER_WORDS, NOISE_WORDS, type Target } from "./search-words.ts";
 import { isFreeItem } from "./site-config.ts";
-import type { CategoryRef, ItemSummary, SearchHit, SearchResult } from "./types.ts";
+import type { CategoryRef, ItemSummary, NearMiss, Scope, SearchHit, SearchResult } from "./types.ts";
 
 export type Searchable = SearchHit & Pick<ItemSummary, "description" | "descriptionZh">;
 
@@ -182,6 +182,59 @@ function rankOf(pieces: Piece[], entry: Entry) {
   return rank;
 }
 
+/** 命中的模板,最接近的在前;同样接近的保持传入顺序 */
+function rank(entries: Entry[], pieces: Piece[]): Searchable[] {
+  const ranked: { item: Searchable; rank: number }[] = [];
+  for (const entry of entries) {
+    const n = rankOf(pieces, entry);
+    if (n !== undefined) ranked.push({ item: entry.item, rank: n });
+  }
+  return ranked.sort((a, b) => a.rank - b.rank).map((r) => r.item);
+}
+
+// ── 行业 + 区块 ──
+
+/** 这个词首先指的是哪个行业(site)或哪种区块(section) */
+function primaryCategory({ concept }: { concept?: Concept }, scope: Scope) {
+  const target = concept?.targets[0];
+  return target && target !== "free" && target.scope === scope ? target.category : undefined;
+}
+
+/** 说到这个词就是在说这个行业:面包店属于餐饮;花店只是暂时归在电商,不算 */
+const namesIndustry = (concept: Concept, industry: string) =>
+  primaryCategory({ concept }, "site") === industry && (concept.wholeType || [...concept.words, ...(concept.near ?? [])].includes(industry));
+
+/** 区块的内容和行业有关:命中访客输入的词,或标题、标签写到同行业的词。简介里碰巧写到的太多(支付图标、fish schools),不算 */
+const isAbout = (entry: Entry, industry: string, typed: Piece[]) =>
+  typed.some((p) => distance(p, entry) !== undefined) ||
+  CONCEPTS.some((c) => namesIndustry(c, industry) && c.words.some((w) => hasTerm(entry.title, w)));
+
+type Matches = { hits: Searchable[]; nearMiss?: NearMiss };
+
+function findMatches(entries: Entry[], pieces: Piece[]): Matches {
+  const hits = rank(entries, pieces);
+  const first = (scope: Scope) => pieces.map((p) => primaryCategory(p, scope)).find((c) => c !== undefined);
+  const [section, industry] = [first("section"), first("site")];
+  if (!section || !industry) return { hits };
+
+  const ofIndustry = pieces.filter((p) => primaryCategory(p, "site") === industry);
+  const others = pieces.filter((p) => !ofIndustry.includes(p) && primaryCategory(p, "section") !== section);
+  const inCategory = (scope: Scope, category: string) => entries.filter(({ item }) => item.scope === scope && item.category === category);
+  const sections = inCategory("section", section);
+
+  const exact = sections.filter((e) => isAbout(e, industry, ofIndustry));
+  if (exact.length) {
+    const isExact = new Set(exact.map((e) => e.item));
+    return { hits: [...new Set([...hits.filter((h) => isExact.has(h)), ...rank(exact, others), ...hits])] };
+  }
+
+  const otherSections = rank(sections, others);
+  const sites = rank(inCategory("site", industry), [...others, ...ofIndustry.map((p) => ({ ...p, optional: true }))]);
+  if (!otherSections.length && !sites.length) return { hits: [] };
+  const lists = !sites.length ? "section" : !otherSections.length ? "site" : "both";
+  return { hits: [...otherSections, ...sites], nearMiss: { section, industry, lists } };
+}
+
 // ── 结果 ──
 
 /** 超过一半结果所在的分类 */
@@ -211,7 +264,7 @@ function suggest(items: Searchable[], pieces: Piece[]): CategoryRef[] {
 
 const toHit = ({ id, title, titleZh, category, scope, kind, tags, tagsZh }: Searchable): SearchHit => ({ id, title, titleZh, category, scope, kind, tags, tagsZh });
 
-/** 每个词都要命中;类型对的在前,同样接近的保持传入顺序。空查询返回最前面的几个,不算「还有更多」 */
+/** 每个词都要命中;类型对的在前。搜「行业 + 区块」没有两样都符合的,就先列这种区块、再列这个行业的整站,并带 nearMiss。空查询返回最前面的几个,不算「还有更多」 */
 export function searchTemplates(items: Searchable[], query: string, limit = 8): SearchResult {
   const entries = items.map(toEntry);
   const pieces = parseQuery(query, entries.map(textOf));
@@ -220,17 +273,14 @@ export function searchTemplates(items: Searchable[], query: string, limit = 8): 
     return { items: latest, total: latest.length, suggestions: [] };
   }
 
-  const ranked: { item: Searchable; rank: number }[] = [];
-  for (const entry of entries) {
-    const rank = rankOf(pieces, entry);
-    if (rank !== undefined) ranked.push({ item: entry.item, rank });
-  }
-  const hits = ranked.sort((a, b) => a.rank - b.rank).map((r) => r.item);
+  const { hits, nearMiss } = findMatches(entries, pieces);
+  const cut = hits.at(limit);
 
   return {
     items: hits.slice(0, limit).map(toHit),
     total: hits.length,
-    mainCategory: hits.length > limit ? mainCategoryOf(hits) : undefined,
+    mainCategory: cut && (nearMiss ? { scope: cut.scope, category: cut.category } : mainCategoryOf(hits)),
+    ...(nearMiss && { nearMiss }),
     suggestions: hits.length ? [] : suggest(items, pieces),
   };
 }

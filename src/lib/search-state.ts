@@ -55,8 +55,9 @@ export async function runSearch(request: SearchRequest, signal: AbortSignal): Pr
   return { type: "failed", request, reason: "server" };
 }
 
-/** 按键该打开哪个模板:只有回车、当前输入的结果已经到了、并且不是输入法在选字。Safari 选字的回车 isComposing 是 false,但 keyCode 是 229 */
+/** 按键该打开哪个模板:只有回车、当前输入的结果已经到了、是完全匹配(没有 nearMiss)、并且不是输入法在选字。Safari 选字的回车 isComposing 是 false,但 keyCode 是 229 */
 export function hitToOpen(state: SearchState, text: string, key: { key: string; isComposing: boolean; keyCode: number }): SearchHit | undefined {
   if (key.key !== "Enter" || key.isComposing || key.keyCode === 229) return;
-  return state.phase === "ready" && state.request.query === text.trim() ? state.result.items[0] : undefined;
+  if (state.phase !== "ready" || state.request.query !== text.trim() || state.result.nearMiss) return;
+  return state.result.items[0];
 }

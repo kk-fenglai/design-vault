@@ -2,7 +2,7 @@
 // 模板的标题、简介、标签是站长上传的内容,不在这里翻译;分类存的是中文,只在显示时翻译。
 import { type Target, toolList, toolName, TOOLS } from "./tool-names.ts";
 import type { SearchFailure } from "./search-state.ts";
-import type { ItemKind, Scope, Status } from "./types";
+import type { ItemKind, NearMiss, Scope, Status } from "./types";
 
 export type Locale = "zh" | "en";
 export const LOCALES: Locale[] = ["zh", "en"];
@@ -201,6 +201,14 @@ const zh = {
     retry: "重试",
     showRest: (n: number) => `显示其余 ${n} 个结果`,
     viewCategory: (category: string) => `去「${category}」分类看全部`,
+    nearMiss: ({ section, industry, lists }: NearMiss) =>
+      `还没有「${industry}」类的「${section}」。${
+        {
+          both: `下面不是完全匹配：先列其他「${section}」，再列「${industry}」类的整站。`,
+          section: `下面不是完全匹配，是其他「${section}」。`,
+          site: `下面不是完全匹配，是「${industry}」类的整站。`,
+        }[lists]
+      }`,
   },
   login: {
     title: "登录 / 注册",
@@ -846,6 +854,12 @@ const en: Messages = {
     retry: "Try again",
     showRest: (n: number) => `Show ${n} more ${n === 1 ? "result" : "results"}`,
     viewCategory: (category: string) => `See all in ${category}`,
+    nearMiss: ({ section, industry, lists }: NearMiss) => {
+      const [sections, sites] = [`“${categoryLabel(section, "en")}” sections`, `“${categoryLabel(industry, "en")}” sites`];
+      return `No “${categoryLabel(section, "en")}” section for “${categoryLabel(industry, "en")}” yet. These aren't exact matches${
+        { both: `: other ${sections} first, then ${sites}.`, section: `, just other ${sections}.`, site: `, just ${sites}.` }[lists]
+      }`;
+    },
   },
   login: {
     title: "Sign in / Sign up",

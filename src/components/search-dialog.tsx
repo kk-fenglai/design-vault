@@ -91,7 +91,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
 }
 
 function Results({
-  result: { items, total, mainCategory, suggestions },
+  result: { items, total, mainCategory, nearMiss, suggestions },
   loading,
   onPick,
   onClose,
@@ -127,6 +127,7 @@ function Results({
   }
   return (
     <>
+      {nearMiss && <p className="px-3 pb-3 pt-2 text-sm text-muted-foreground">{t.search.nearMiss(nearMiss)}</p>}
       <ul>
         {items.map((item) => (
           <li key={item.id}>
