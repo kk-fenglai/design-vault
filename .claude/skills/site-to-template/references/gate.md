@@ -26,7 +26,7 @@ node $G status   $D                                  # 看现在第几轮、还�
 
 本机没有 Chrome 时设 `S2T_CHROME=<Chromium 可执行文件>`。每次跑浏览器都套 `systemd-run --user --scope -q -p MemoryMax=1500M -p MemorySwapMax=256M -p CPUWeight=30`。
 
-## 自动测试(第二层,12 项,390 / 1440 / 1920 三个宽度)
+## 自动测试(第二层,15 项,390 / 1440 / 1920 三个宽度)
 
 | # | 项 | 上传流程里 |
 |---|---|---|
@@ -42,6 +42,17 @@ node $G status   $D                                  # 看现在第几轮、还�
 | 10 | `prompt.md` 过规范自检(禁用形容词、域名、节数、三个必有节、每节有数值) | 重跑 |
 | 11 | 包完整:meta 字段齐全、分类在表里、`status: draft`、封面 16:10、目录里只有交付文件 | 重跑 |
 | 12 | 原创性:图片和视频只来自登记的图库(`images.unsplash.com`、`images.pexels.com`、`videos.pexels.com`、`assets.mixkit.co`,用户 2026-12-21 同意加 Mixkit)或包内文件;live 线本机 `--record` 时还打开原站比对,24 个字符以上的句子和图片地址不能和原站相同 | 只查图库地址 |
+
+| 13 | `dead-links`:每个链接都有去处。空的 `href`、`#`、页面里不存在的 `#id`、包里没有的文件都算没去处;点了能改变页面的不算,logo 和「回到顶部」用 `#` 不算 | 重跑。整站**不通过**;功能区和内页只**提醒** |
+| 14 | `menu-button`:390 和 1440 宽下,看得见的菜单按钮点了有反应 | 重跑,**不通过** |
+| 15 | `bilingual-edit`:没有拿整句英文当中文的查找键 | 重跑,只**提醒** |
+
+13–15(2026-12-22 加,代码在 `gate/usability-checks.mjs`)管的是下载的人能不能改了就用:
+
+- 整站的空链接不通过:访客下载后就是一个点不动的网站,每个链接都能指到页内区块或真实网址。功能区模板只有一块,没有可以跳到的区块,所以只提醒。
+- 菜单按钮没反应不通过:手机上没有它就没有导航,任何类型的模板都一样。
+- 双语脆弱只提醒:以前的标准写法(`i18n-runtime.js`)就是这样,旧模板几乎都有。新模板用 `content-runtime.js` 就不会出现。
+- 提醒(WARN)会打印并写进报告,不影响结论。
 
 目录里允许的文件:`preview.html`、`preview.zip`、`App.tsx` / `App.html`、`prompt.md`、`cover.webp`、`meta.json`、`design-map.json`、`README.md`、`verdict.json`、`assets/`。
 
@@ -69,7 +80,7 @@ node $G status   $D                                  # 看现在第几轮、还�
 
 ## 上传
 
-运行「Upload template」工作流,填 `dir`、`track`。工作流先在不带任何密钥的步骤里跑 `gate.mjs verify`:重跑自动测试(1–5、6 的体积、7–11、12 的图库地址),再核对 `verdict.json`(结论 `pass`、指纹一致、有通过的评审、live 线 compare ≥ 98)。通过才把报告交给 `upload-template.mjs`,它再核对一次指纹才写库。
+运行「Upload template」工作流,填 `dir`、`track`。工作流先在不带任何密钥的步骤里跑 `gate.mjs verify`:重跑自动测试(1–5、6 的体积、7–11、12 的图库地址、13–15),再核对 `verdict.json`(结论 `pass`、指纹一致、有通过的评审、live 线 compare ≥ 98)。通过才把报告交给 `upload-template.mjs`,它再核对一次指纹才写库。
 
 **破例**:只有用户明确说了同意例外,才在工作流的 `exception` 里填原因,并把**同一句话**写进模板 README(「严格分 N,用户同意例外」)。填了以后结论不是 `pass` 或没有 `verdict.json` 也能上传,但自动测试照样要过。机器验证不了用户是否真的说过,这一条靠规则约束。
 
