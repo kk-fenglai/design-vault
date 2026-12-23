@@ -5,7 +5,8 @@ import { apiError } from "@/lib/locale";
 import { AuthError, verifyCode } from "@/lib/users";
 
 /**
- * 校验验证码并登录(新邮箱即注册):POST { email, code, invite?, marketing?, password?, client? };带 password 就同时设置密码。
+ * 校验验证码并登录(新邮箱即注册):POST { email, code, invite?, marketing?, password?, client? }。password 只对新账号有效,已有账号的密码不变。
+ * 返回 { ok, isNew };isNew 为 false 说明这个邮箱已有账号。
  * client 为 "app" 时响应里多给 { token, expiresAt }
  */
 export async function POST(req: Request) {

@@ -1,0 +1,373 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+import test, { beforeEach } from "node:test";
+import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ts from "typescript";
+import { messages } from "./i18n.ts";
+
+// 注册流程:跑真的发码、验证、登录接口和登录页;只换掉外部边界:数据库、发信、next 的请求上下文
+type Row = Record<string, unknown>;
+type User = { id: string; email: string; invite_code: string; invited_by: string | null; unlocked_at: Date | null; marketing: boolean; signup_ip: string | null; created: number; password_hash: string | null };
+type Code = { code_hash: string; attempts: number; created: number; expires: number };
+const world = {
+  now: 0,
+  users: [] as User[],
+  codes: new Map<string, Code>(),
+  sends: [] as { ip: string; at: number }[],
+  failures: new Map<string, { count: number; until: number }>(),
+  cookies: new Map<string, string>(),
+  mail: [] as { to: string; code: string }[],
+  sql: Object.assign(query, { begin: (fn: (tx: unknown) => unknown) => fn(query) }),
+};
+(globalThis as Record<string, unknown>).__signup = world;
+
+const S = 1000;
+const DAY = 86_400 * S;
+async function query(strings: TemplateStringsArray, ...values: unknown[]): Promise<Row[]> {
+  const v = values as string[];
+  const text = strings.join("?").replace(/\s+/g, " ").trim();
+  const is = (start: string) => text.startsWith(start);
+  if (is("select 1 from login_codes")) return (world.codes.get(v[0])?.created ?? -Infinity) > world.now - Number(v[1]) * S ? [{}] : [];
+  if (is("select code_hash")) {
+    const c = world.codes.get(v[0]);
+    return c ? [{ ...c, expired: c.expires < world.now }] : [];
+  }
+  if (is("insert into login_codes")) {
+    world.codes.set(v[0], { code_hash: v[1], attempts: 0, created: world.now, expires: world.now + Number(v[3]) * S });
+    return [];
+  }
+  if (is("update login_codes set attempts")) {
+    world.codes.get(v[0])!.attempts++;
+    return [];
+  }
+  if (is("delete from login_codes")) {
+    world.codes.delete(v[0]);
+    return [];
+  }
+  if (is("select count(*)::int as count from code_sends")) return [{ count: world.sends.filter((s) => s.ip === v[0] && s.at > world.now - 3600 * S).length }];
+  if (is("insert into code_sends")) {
+    world.sends.push({ ip: v[0], at: world.now });
+    return [];
+  }
+  if (is("delete from code_sends")) return [];
+  if (is("select id from users where invite_code")) return world.users.filter((u) => u.invite_code === v[0]);
+  if (is("select id, password_hash from users where email")) return world.users.filter((u) => u.email === v[0]);
+  if (is("select count(*)::int as count from users where signup_ip")) return [{ count: world.users.filter((u) => u.signup_ip === v[0] && u.created > world.now - DAY).length }];
+  if (is("update users set last_login_at = now() where email")) return world.users.filter((u) => u.email === v[0]);
+  if (is("update users set last_login_at = now() where id")) return [];
+  if (is("update users set password_hash")) {
+    world.users.find((u) => u.id === v[1])!.password_hash = v[0];
+    return [];
+  }
+  if (is("select email, email_display, unlocked_at")) return world.users.filter((u) => u.id === v[0]).map((u) => ({ ...u, email_display: u.email, has_password: u.password_hash !== null }));
+  if (is("update users set unlocked_at")) {
+    for (const u of world.users) if (u.id === v[0]) u.unlocked_at ??= new Date();
+    return [];
+  }
+  if (is("insert into users")) {
+    const u = addUser(v[1], { id: v[0], invite_code: v[3], invited_by: v[4], marketing: values[5] as boolean, signup_ip: v[7], password_hash: v[8] });
+    return [{ id: u.id }];
+  }
+  if (is("select locked_until")) return [{ locked: (world.failures.get(v[0])?.until ?? 0) > world.now }];
+  if (is("insert into login_failures")) {
+    const f = world.failures.get(v[0]) ?? { count: 0, until: 0 };
+    f.count++;
+    if (f.count >= Number(v[1])) Object.assign(f, { count: 0, until: world.now + Number(v[3]) * S });
+    world.failures.set(v[0], f);
+    return [];
+  }
+  if (is("delete from login_failures")) {
+    world.failures.delete(v[0]);
+    return [];
+  }
+  throw new Error(`unexpected query: ${text}`);
+}
+
+function addUser(email: string, over: Partial<User> = {}) {
+  const u: User = { id: `u${world.users.length}`, email, invite_code: "NNNNNNNN", invited_by: null, unlocked_at: null, marketing: false, signup_ip: null, created: world.now, password_hash: null, ...over };
+  world.users.push(u);
+  return u;
+}
+
+const STUBS: Record<string, string> = {
+  "next/headers": `const w = globalThis.__signup;
+    export const headers = async () => new Headers({ "x-forwarded-for": "10.0.0.1" });
+    export const cookies = async () => ({ get: (k) => (w.cookies.has(k) ? { value: w.cookies.get(k) } : undefined), set: (k, v) => w.cookies.set(k, v), delete: (k) => w.cookies.delete(k) });`,
+  "next/link": `import { createElement } from "react"; export default ({ href, children }) => createElement("a", { href }, children);`,
+  "next/navigation": `export const useRouter = () => ({}); export const usePathname = () => "/login"; export const useSearchParams = () => new URLSearchParams();
+    export const redirect = () => { throw new Error("redirect"); }; export const notFound = redirect;`,
+  "@vercel/analytics": `export const track = () => {};`,
+  db: `export const sql = globalThis.__signup.sql;`,
+  mail: `export const sendLoginCode = async (to, code) => { globalThis.__signup.mail.push({ to, code }); };`,
+  store: `export class StoreError extends Error {}`,
+};
+const SRC = new URL("../", import.meta.url);
+registerHooks({
+  resolve(specifier, context, next) {
+    const name = specifier.replace(/^(@\/lib|\.)\//, "").replace(/\.ts$/, "");
+    if (STUBS[name] && context.parentURL?.startsWith(SRC.href)) return { url: `stub:${name}`, format: "module", shortCircuit: true };
+    if (context.parentURL?.startsWith(SRC.href) && /^(@\/|\.)/.test(specifier) && !/\.ts$/.test(specifier)) {
+      for (const ext of [".ts", ".tsx"]) {
+        const url = specifier.startsWith("@/") ? new URL(specifier.slice(2) + ext, SRC) : new URL(specifier + ext, context.parentURL);
+        if (existsSync(url)) return next(url.href, context);
+      }
+    }
+    if (context.parentURL?.startsWith("stub:")) return next(specifier, { ...context, parentURL: import.meta.url });
+    if (specifier === "next/server") return next("next/server.js", context);
+    return next(specifier, context);
+  },
+  load(url, context, next) {
+    if (url.startsWith("stub:")) return { format: "module", source: STUBS[url.slice(5)], shortCircuit: true };
+    if (!url.startsWith(SRC.href)) return next(url, context);
+    const { outputText } = ts.transpileModule(readFileSync(fileURLToPath(url), "utf8"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX } });
+    return { format: "module", source: outputText, shortCircuit: true };
+  },
+});
+
+const ADMIN = "owner@example.com";
+Object.assign(process.env, { SESSION_SECRET: "signup-test-secret", ADMIN_EMAIL: ADMIN, ADMIN_PASSWORD: "admin-test-password" });
+const load = (path: string) => import(new URL(path.split("/").map(encodeURIComponent).join("/"), SRC).href);
+const routes = {
+  code: (await load("app/api/auth/code/route.ts")).POST,
+  verify: (await load("app/api/auth/verify/route.ts")).POST,
+  login: (await load("app/api/auth/login/route.ts")).POST,
+};
+const account = await load("app/api/account/route.ts");
+const { AccountExists } = await load("components/login-form.tsx");
+const { LocaleProvider } = await load("components/locale.tsx");
+const LoginPage = (await load("app/(site)/login/page.tsx")).default;
+
+const IP = "10.0.0.1";
+const E = messages.en.errors;
+const T = messages.en.login;
+async function post(route: keyof typeof routes, body: object, ip = IP) {
+  const res: Response = await routes[route](new Request(`http://x/api/auth/${route}`, { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
+  return { status: res.status, ...((await res.json()) as { error?: string; isNew?: boolean }) };
+}
+const lastCode = () => world.mail.at(-1)!.code;
+const wrongCode = () => (lastCode() === "000000" ? "111111" : "000000");
+const user = (id: string) => world.users.find((u) => u.id === id)!;
+const canLogIn = async (email: string, password: string) => (await post("login", { email, password })).status === 200;
+const savePassword = async (password: string) => (await account.PATCH(new Request("http://x/api/account", { method: "PATCH", body: JSON.stringify({ password }) }))).status;
+/** 注册一个账号,过了发码冷却再返回 */
+async function member(email: string, password?: string) {
+  await post("code", { email });
+  await post("verify", { email, code: lastCode(), password });
+  world.cookies.clear();
+  world.now += 61 * S;
+}
+const loginPage = async () => renderToStaticMarkup(await LoginPage({ searchParams: Promise.resolve({ mode: "signup" }) }));
+const fillSignupQuota = () => ["q1", "q2", "q3"].forEach((n) => addUser(`${n}@example.com`, { signup_ip: IP }));
+
+beforeEach(() => {
+  Object.assign(world, { now: 1_800_000_000_000, users: [], codes: new Map(), sends: [], failures: new Map(), cookies: new Map(), mail: [] });
+  addUser("friend@example.com", { id: "friend", invite_code: "GDFRND22" });
+});
+
+test("a mistyped invite code is reported before any code is sent, and fixing it works at once", async () => {
+  assert.deepEqual(await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" }), { status: 400, error: E.invalidInvite });
+  assert.equal(world.mail.length, 0);
+  assert.equal((await post("code", { email: "new@example.com", mode: "signup", invite: " gdfrnd22 " })).status, 200);
+  const done = await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" });
+  assert.deepEqual([done.status, done.isNew], [200, true]);
+  assert.ok(world.users.find((u) => u.id === "friend")!.unlocked_at);
+});
+
+test("going back with a working code re-checks the invite code but sends nothing and skips the cooldown", async () => {
+  await post("code", { email: "new@example.com", mode: "signup" });
+  const again = { email: "new@example.com", mode: "signup", haveCode: true };
+  assert.equal((await post("code", { ...again, invite: "WRNGCDE2" })).error, E.invalidInvite);
+  assert.equal((await post("code", { ...again, invite: "GDFRND22" })).status, 200);
+  assert.equal(world.mail.length, 1);
+  assert.equal((await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" })).isNew, true);
+});
+
+test("the final step still rejects a bad invite code and leaves the emailed code usable", async () => {
+  await post("code", { email: "new@example.com" });
+  assert.equal((await post("verify", { email: "new@example.com", code: lastCode(), invite: "WRNGCDE2", password: "password-1" })).error, E.invalidInvite);
+  assert.equal((await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" })).isNew, true);
+});
+
+test("requests from the published iOS app behave as before", async () => {
+  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 200, ok: true });
+  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 429, error: E.codeCooldown });
+  assert.deepEqual(await post("code", { email: "new@example.com", haveCode: true }), { status: 429, error: E.codeCooldown });
+});
+
+test("a full signup quota is announced before sending, in the same words for every address", async () => {
+  fillSignupQuota();
+  for (const email of ["new@example.com", "friend@example.com", ADMIN]) {
+    assert.deepEqual(await post("code", { email, mode: "signup" }), { status: 429, error: E.signupLimitEarly }, email);
+  }
+  assert.equal(world.mail.length, 0);
+});
+
+test("a full signup quota never blocks a member from signing in with a code", async () => {
+  fillSignupQuota();
+  assert.equal((await post("code", { email: "friend@example.com" })).status, 200);
+  const done = await post("verify", { email: "friend@example.com", code: lastCode() });
+  assert.deepEqual([done.status, done.isNew], [200, false]);
+});
+
+test("hitting the quota at the final step does not use up the code", async () => {
+  await post("code", { email: "new@example.com", mode: "signup" });
+  fillSignupQuota();
+  const body = { email: "new@example.com", code: lastCode(), password: "password-1" };
+  assert.deepEqual(await post("verify", body), { status: 429, error: E.signupLimit });
+  world.users = world.users.filter((u) => u.signup_ip !== IP);
+  assert.equal((await post("verify", body)).isNew, true);
+});
+
+test("a code works once", async () => {
+  await post("code", { email: "new@example.com" });
+  const body = { email: "new@example.com", code: lastCode() };
+  assert.equal((await post("verify", body)).status, 200);
+  assert.equal((await post("verify", body)).error, E.codeExpired);
+});
+
+test("signing up with a registered email signs in and leaves the account as it was", async () => {
+  await member("old@example.com", "password-1");
+  await post("code", { email: "old@example.com", mode: "signup" });
+  const signup = await post("verify", { email: "old@example.com", code: lastCode(), password: "password-2", marketing: true, invite: "GDFRND22" });
+  assert.deepEqual(signup, { status: 200, ok: true, isNew: false });
+  assert.ok(world.cookies.get("dv_session"));
+  assert.equal(await canLogIn("old@example.com", "password-1"), true);
+  assert.equal(await canLogIn("old@example.com", "password-2"), false);
+  assert.equal(world.users.find((u) => u.email === "old@example.com")!.marketing, false);
+  assert.equal(user("friend").unlocked_at, null);
+});
+
+test("signing up with a registered email that never had a password does not set one", async () => {
+  await member("old@example.com");
+  await post("code", { email: "old@example.com", mode: "signup" });
+  assert.equal((await post("verify", { email: "old@example.com", code: lastCode(), password: "password-2" })).isNew, false);
+  assert.equal(await canLogIn("old@example.com", "password-2"), false);
+  assert.equal(await savePassword("password-3"), 200);
+  assert.equal(await canLogIn("old@example.com", "password-3"), true);
+});
+
+test("a new account keeps the password it signed up with", async () => {
+  await member("new@example.com", "password-1");
+  assert.equal(await canLogIn("new@example.com", "password-1"), true);
+});
+
+test("a forgotten password can be replaced: sign in with a code, then set a new one without the old one", async () => {
+  await member("old@example.com", "forgotten-1");
+  assert.equal(await savePassword("password-2"), 401);
+  await post("code", { email: "old@example.com" });
+  assert.equal((await post("verify", { email: "old@example.com", code: lastCode() })).isNew, false);
+  assert.equal(await savePassword("password-2"), 200);
+  assert.equal(await canLogIn("old@example.com", "password-2"), true);
+  assert.equal(await canLogIn("old@example.com", "forgotten-1"), false);
+});
+
+test("the account-exists notice says the typed password was not saved and links to My account", () => {
+  for (const locale of ["en", "zh"] as const) {
+    const html = renderToStaticMarkup(createElement(LocaleProvider, { locale }, createElement(AccountExists, { onContinue: () => {} })));
+    const t = messages[locale].login;
+    assert.ok(html.includes(t.existsTitle), locale);
+    assert.match(html, locale === "zh" ? /密码没有变.*没有保存/ : /password hasn.*t changed.*wasn.*t saved/, locale);
+    assert.ok(html.includes('href="/account"'), locale);
+  }
+});
+
+test("with a wrong emailed code, a right and a wrong invite code get the same answer and the miss counts", async () => {
+  await post("code", { email: "new@example.com" });
+  const attempt = (invite: string, code = wrongCode()) => post("verify", { email: "new@example.com", code, invite, password: "password-1" });
+  assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.wrongCode });
+  assert.deepEqual(await attempt("GDFRND22"), { status: 400, error: E.wrongCode });
+  for (let i = 0; i < 3; i++) await attempt("WRNGCDE2");
+  assert.deepEqual(await attempt("WRNGCDE2", lastCode()), { status: 429, error: E.tooManyAttempts });
+  assert.deepEqual(await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" }, "10.0.0.2"), { status: 400, error: E.codeExpired });
+});
+
+test("without any emailed code, a right and a wrong invite code get the same answer", async () => {
+  for (const invite of ["WRNGCDE2", "GDFRND22"]) {
+    assert.deepEqual(await post("verify", { email: "new@example.com", code: "123456", invite, password: "password-1" }), { status: 400, error: E.codeExpired }, invite);
+  }
+});
+
+test("a bad invite code at the final step does not count as a wrong emailed code", async () => {
+  await post("code", { email: "new@example.com" });
+  const attempt = (invite: string) => post("verify", { email: "new@example.com", code: lastCode(), invite, password: "password-1" });
+  for (let i = 0; i < 4; i++) assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.invalidInvite });
+  assert.equal(world.codes.get("new@example.com")!.attempts, 0);
+  assert.equal((await attempt("GDFRND22")).isNew, true);
+  assert.ok(user("friend").unlocked_at);
+});
+
+test("one emailed code cannot be used to keep guessing invite codes, and sign-up still goes through", async () => {
+  await post("code", { email: "new@example.com" });
+  const attempt = (invite: string) => post("verify", { email: "new@example.com", code: lastCode(), invite, password: "password-1" });
+  for (let i = 0; i < 5; i++) assert.equal((await attempt("WRNGCDE2")).error, E.invalidInvite);
+  assert.deepEqual(await attempt("WRNGCDE3"), { status: 200, ok: true, isNew: true });
+  assert.equal((await attempt("GDFRND22")).error, E.codeExpired);
+  assert.equal(world.users.find((u) => u.email === "new@example.com")!.invited_by, null);
+});
+
+test("misses before sending and at the final step share one limit", async () => {
+  for (let i = 0; i < 5; i++) await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" });
+  await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" });
+  assert.equal((await post("verify", { email: "new@example.com", code: lastCode(), invite: "WRNGCDE2", password: "password-1" })).isNew, true);
+});
+
+test("before the code is proven, a registered email gets the same answer as a new one", async () => {
+  const answers = [];
+  for (const email of ["new@example.com", "friend@example.com"]) {
+    answers.push([await post("code", { email, mode: "signup" }), await post("verify", { email, code: wrongCode(), password: "password-1" })]);
+  }
+  assert.deepEqual(answers[0], answers[1]);
+});
+
+test("the new sign-up checks answer the admin email like any other", async () => {
+  for (const extra of [{}, { invite: "WRNGCDE2" }, { haveCode: true }, { haveCode: true, invite: "WRNGCDE2" }]) {
+    const [member, admin] = [await post("code", { email: "friend@example.com", mode: "signup", ...extra }), await post("code", { email: ADMIN, mode: "signup", ...extra })];
+    assert.deepEqual(admin, member, JSON.stringify(extra));
+  }
+  assert.ok(!world.mail.some((m) => m.to === ADMIN));
+});
+
+test("guessing invite codes stops giving answers after 5 misses, without locking anyone out", async () => {
+  for (let i = 0; i < 5; i++) await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" });
+  const probe = (invite: string) => post("code", { email: "new@example.com", mode: "signup", haveCode: true, invite });
+  assert.deepEqual(await probe("WRNGCDE2"), await probe("GDFRND22"));
+  world.cookies.set("dv_ref", "GDFRND22");
+  const real = await loginPage();
+  world.cookies.set("dv_ref", "WRNGCDE2");
+  assert.equal(await loginPage(), real);
+
+  world.cookies.clear();
+  assert.equal((await post("code", { email: "new@example.com", mode: "signup", invite: "GDFRND22" })).status, 200);
+  assert.equal((await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" })).isNew, true);
+  assert.equal((await post("login", { email: "new@example.com", password: "password-1" })).status, 200);
+
+  world.now += 16 * 60 * S;
+  assert.equal((await probe("WRNGCDE2")).error, E.invalidInvite);
+});
+
+test("the login page only claims a friend's invite when the inviter still exists", async () => {
+  world.cookies.set("dv_ref", "GDFRND22");
+  const live = await loginPage();
+  assert.ok(live.includes("friend&#x27;s invite link"));
+  assert.ok(!live.includes(T.invite));
+
+  world.users = [];
+  const dead = await loginPage();
+  assert.ok(!dead.includes("Opened from a friend"));
+  assert.ok(dead.includes(T.invite), "invite field is there to fill in");
+  assert.ok(dead.includes("no longer works"));
+});
+
+test("a dead invite link does not stop sign-up, and a typed code wins over it", async () => {
+  world.cookies.set("dv_ref", "DEADCDE2");
+  await post("code", { email: "new@example.com", mode: "signup", invite: "GDFRND22" });
+  await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" });
+  assert.equal(world.users.find((u) => u.email === "new@example.com")!.invited_by, "friend");
+
+  world.cookies.set("dv_ref", "DEADCDE2");
+  await post("code", { email: "other@example.com", mode: "signup" });
+  assert.equal((await post("verify", { email: "other@example.com", code: lastCode(), password: "password-1" })).isNew, true);
+});

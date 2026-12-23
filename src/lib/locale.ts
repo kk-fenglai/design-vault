@@ -1,26 +1,26 @@
 import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
-import { type ErrorKey, LOCALE_COOKIE, type Locale, messages, resolveLocale } from "./i18n";
+import { type ErrorKey, LOCALE_COOKIE, type Locale, messages } from "./i18n";
+import { pickLocale } from "./request-locale";
 import { StoreError } from "./store";
 
-/** 服务端读取当前语言(地址 ?lang= → cookie → 英文;?lang= 由 src/proxy.ts 转成 x-lang 请求头) */
+/** 服务端读取当前语言,顺序见 pickLocale() */
 export async function getLocale(): Promise<Locale> {
-  const fromUrl = (await headers()).get("x-lang");
-  if (fromUrl === "zh" || fromUrl === "en") return fromUrl;
-  return resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
+  return pickLocale(await headers(), (await cookies()).get(LOCALE_COOKIE)?.value);
 }
 
 export async function getMessages() {
   return messages[await getLocale()];
 }
 
-/** 接口错误提示,按访客语言(默认英文) */
+/** 接口错误提示,按访客语言 */
 export async function errorText(key: ErrorKey, param = "") {
   return (await getMessages()).errors[key].replace("{0}", param);
 }
 
+/** 内容随语言变,而 404 没写缓存头时公共缓存可以自己保存,所以写明不能存 */
 export async function apiError(key: ErrorKey, status: number, param?: string) {
-  return NextResponse.json({ error: await errorText(key, param) }, { status });
+  return NextResponse.json({ error: await errorText(key, param) }, { status, headers: { "cache-control": "private, no-store" } });
 }
 
 /** 上传/替换失败:存储层的 StoreError 按语言翻译,其他异常用通用提示 */

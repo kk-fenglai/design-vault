@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { addedAt } from "@/lib/publish";
 import { absoluteUrl, coverImage, zhPath } from "@/lib/seo";
 import { listItems } from "@/lib/store";
 import { SCOPE_PATH, SCOPES } from "@/lib/types";
@@ -16,8 +17,7 @@ function entry(path: string, extra: Partial<MetadataRoute.Sitemap[number]> = {})
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items = await listItems();
-  const latest = items.reduce<string | undefined>((max, i) => (!max || i.createdAt > max ? i.createdAt : max), undefined);
-  const lastModified = latest ? new Date(latest) : undefined;
+  const lastModified = items.length ? new Date(addedAt(items[0])) : undefined;
 
   return [
     entry("/", { changeFrequency: "weekly", priority: 1, lastModified }),
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...items.map((item) => {
       const image = coverImage(item);
       return entry(`/t/${item.id}`, {
-        lastModified: new Date(item.createdAt),
+        lastModified: new Date(addedAt(item)),
         changeFrequency: "monthly" as const,
         priority: item.featured ? 0.8 : 0.7,
         images: image ? [image] : undefined,

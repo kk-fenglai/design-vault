@@ -39,22 +39,27 @@ registerHooks({
 const { NextRequest } = await import("next/server.js");
 const { proxy } = await import("../proxy.ts");
 const { getLocale } = await import("./locale.ts");
-const { switchLocale } = await import("./request-locale.ts");
+const { localeOfPage, switchLocale } = await import("./request-locale.ts");
 const { messages } = await import("./i18n.ts");
+const { alternatesFor } = await import("./seo.ts");
 const { POST: sendCode } = await import("../app/api/auth/code/route.ts");
 
 const VISIT = { accept: "text/html,*/*;q=0.8", "sec-fetch-dest": "document", "sec-fetch-mode": "navigate" };
 /** Next 在进 proxy 之前就把 rsc / next-router-prefetch 请求头去掉了,proxy 只能看到这些 */
 const RSC = { accept: "*/*", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors" };
 
-/** 一个浏览器:带着 cookie 罐发请求,像 Next 那样把 proxy 改过的请求头和新 cookie 交给页面 */
-function browser(jar: Record<string, string> = {}) {
+/** 中文系统上 Chrome 默认发的语言头 */
+const CHINESE = "zh-CN,zh;q=0.9,en;q=0.8";
+
+/** 一个浏览器:带着 cookie 罐和语言头发请求,像 Next 那样把 proxy 改过的请求头和新 cookie 交给页面 */
+function browser(jar: Record<string, string> = {}, languages?: string) {
   const cookies = new Map(Object.entries(jar));
+  const always: Record<string, string> = languages === undefined ? {} : { "accept-language": languages };
   return {
     cookies,
     async open(path: string, init: Record<string, string> = VISIT) {
       const cookie = [...cookies].map(([k, v]) => `${k}=${v}`).join("; ");
-      const req = new NextRequest(`https://site.test${path}`, { headers: { ...init, ...(cookie ? { cookie } : {}) } });
+      const req = new NextRequest(`https://site.test${path}`, { headers: { ...always, ...init, ...(cookie ? { cookie } : {}) } });
       const res = await proxy(req);
       const kept = res.headers.get("x-middleware-override-headers");
       ctx.headers = kept === null ? new Headers(req.headers) : new Headers(Object.fromEntries(kept.split(",").map((k) => [k, res.headers.get(`x-middleware-request-${k}`) ?? ""])));
@@ -63,12 +68,13 @@ function browser(jar: Record<string, string> = {}) {
       return { locale: await getLocale(), setCookie: res.headers.get("set-cookie"), res };
     },
     /** 申请验证码;/api/ 不经过 proxy。返回邮件的语言和接口报错的原文 */
-    async requestCode() {
-      ctx.headers = new Headers(RSC);
+    async requestCode(extra: Record<string, string> = {}) {
+      ctx.headers = new Headers({ ...always, ...RSC, ...extra });
       ctx.cookies = cookies;
       const post = (body: unknown) => sendCode(new Request("https://site.test/api/auth/code", { method: "POST", body: JSON.stringify(body) }));
       await post({ email: "a@example.com" });
       const failed = await post({});
+      assert.equal(failed.headers.get("cache-control"), "private, no-store");
       return { mail: ctx.mailLocale, error: ((await failed.json()) as { error: string }).error };
     },
   };
@@ -93,11 +99,85 @@ test("arriving on ?lang=en overrides an earlier Chinese choice everywhere", asyn
   assert.deepEqual(await b.requestCode(), { mail: "en", error: messages.en.errors.invalidEmail });
 });
 
-test("without ?lang or a cookie the site is English, even for a Chinese browser", async () => {
+test("a Chinese browser gets Chinese pages, API errors and code email on its first visit, and nothing is stored", async () => {
+  const b = browser({}, CHINESE);
+  for (const [path, init] of [["/explore", VISIT], ["/sites", RSC], ["/explore?lang=fr", VISIT]] as const) {
+    const { locale, setCookie } = await b.open(path, init);
+    assert.deepEqual([locale, setCookie], ["zh", null], path);
+  }
+  assert.deepEqual(await b.requestCode(), { mail: "zh", error: messages.zh.errors.invalidEmail });
+  assert.equal(b.cookies.size, 0);
+});
+
+test("without ?lang, a cookie or a language header the site is English", async () => {
   const b = browser();
-  const { locale, setCookie } = await b.open("/explore", { ...VISIT, "accept-language": "zh-CN,zh;q=0.9" });
-  assert.equal(locale, "en");
-  assert.equal(setCookie, null);
+  const { locale, setCookie } = await b.open("/explore");
+  assert.deepEqual([locale, setCookie], ["en", null]);
+  assert.deepEqual(await b.requestCode(), { mail: "en", error: messages.en.errors.invalidEmail });
+});
+
+test("a browser counts as Chinese only when it ranks Chinese above English", async () => {
+  const cases: Record<"zh" | "en", string[]> = {
+    zh: [
+      "zh", "zh-CN", "zh-TW", "zh-Hans", "zh-Hant-HK", "ZH-cn", CHINESE,
+      "en;q=0.5, zh;q=0.9", "en;q=0.8,zh-TW", "zh;q=0.8,en;q=0.8", "zh , en", "zh ; q=0.9 , en ; q=0.8",
+      "fr,zh;q=0.8,en;q=0.5", "ja,zh;q=0.1", "en;q=0,zh;q=0.1", "zh;q=0.001", "zh,*;q=0.5", ",zh,",
+    ],
+    en: [
+      "en-US,en;q=0.9", "en-US,en;q=0.9,zh-CN;q=0.8", "zh;q=0.5,en;q=0.9", "en;q=0.8,zh;q=0.8", "fr,en;q=0.8,zh;q=0.5",
+      "zh;q=0", "zh;q=0.000,fr", "*", "*;q=0.5", "fr-FR,fr;q=0.9", "zhx", "x-zh",
+      "", " ", ",", ";", "zh;q=abc", "zh;q=2", "zh;q=-1", "zh;q=", "zh;", "zh;level=1", "zh_CN", "zh en", "中文", "zh-CN,en;q=oops",
+    ],
+  };
+  for (const expected of ["zh", "en"] as const) {
+    for (const header of cases[expected]) {
+      // 请求头里不能直接放非 ASCII 字符,浏览器和 Node 收到的都是按字节解的
+      const sent = Buffer.from(header).toString("latin1");
+      assert.equal((await browser({}, sent).open("/explore")).locale, expected, JSON.stringify(header));
+    }
+  }
+});
+
+test("a stored choice beats the browser's languages, and the address beats both", async () => {
+  const chosen = browser({ lang: "en" }, CHINESE);
+  for (const init of [VISIT, RSC]) assert.equal((await chosen.open("/explore", init)).locale, "en");
+  assert.deepEqual(await chosen.requestCode(), { mail: "en", error: messages.en.errors.invalidEmail });
+  assert.equal((await browser({ lang: "zh" }, "en-US,en;q=0.9").open("/explore")).locale, "zh");
+
+  const b = browser({}, CHINESE);
+  assert.equal((await b.open("/explore?lang=en")).locale, "en");
+  assert.equal((await b.open("/sites")).locale, "en");
+  assert.equal((await browser({ lang: "broken" }, CHINESE).open("/explore")).locale, "zh");
+});
+
+test("a Chinese browser stays English after switching to English", async () => {
+  const b = browser({}, CHINESE);
+  assert.equal((await b.open("/explore")).locale, "zh");
+  const [{ cookie }] = press("en", "/explore");
+  const [name, value] = cookie.split(";")[0].split("=");
+  b.cookies.set(name, value);
+  for (const init of [RSC, VISIT, { ...VISIT, "sec-purpose": "prefetch" }]) assert.equal((await b.open("/sites", init)).locale, "en");
+  assert.deepEqual(await b.requestCode(), { mail: "en", error: messages.en.errors.invalidEmail });
+});
+
+test("the app's own x-lang wins over the phone's languages in API requests", async () => {
+  assert.deepEqual(await browser({}, CHINESE).requestCode({ "x-lang": "en" }), { mail: "en", error: messages.en.errors.invalidEmail });
+  assert.deepEqual(await browser({}, "en-US").requestCode({ "x-lang": "zh" }), { mail: "zh", error: messages.zh.errors.invalidEmail });
+});
+
+test("a language guessed from the browser does not change canonical or hreflang", async () => {
+  await browser({}, CHINESE).open("/explore");
+  assert.equal((await alternatesFor("/explore")).canonical, "/explore");
+  await browser({}, "en-US").open("/explore?lang=zh");
+  assert.equal((await alternatesFor("/explore")).canonical, "/explore?lang=zh");
+});
+
+test("browser code reads the language the page is shown in", () => {
+  for (const locale of ["zh", "en"] as const) {
+    const page = { documentElement: { lang: messages[locale].htmlLang }, cookie: `lang=${locale === "zh" ? "en" : "zh"}` };
+    assert.equal(localeOfPage(page), locale);
+  }
+  assert.equal(localeOfPage({ documentElement: { lang: "" } }), "en");
 });
 
 test("an invalid ?lang is ignored", async () => {
@@ -147,11 +227,14 @@ test("a forged x-lang header is dropped", async () => {
   for (const path of ["/explore", "/admin"]) assert.equal((await browser().open(path, { ...VISIT, "x-lang": "zh" })).locale, "en", path);
 });
 
-test("/admin?lang= answers a visitor in the same language and with the same cookie as a mistyped address", async () => {
-  const [admin, typo] = await Promise.all(["/admin?lang=zh", "/adminn?lang=zh"].map(async (p) => proxy(new NextRequest(`https://site.test${p}`, { headers: VISIT }))));
-  const visible = (h: Headers) => [h.get("set-cookie"), h.get("cache-control"), h.get("x-middleware-request-x-lang")];
-  assert.deepEqual(visible(admin.headers), visible(typo.headers));
-  assert.match(admin.headers.get("x-middleware-rewrite") ?? "", /__not-found/);
+test("/admin answers a visitor in the same language and with the same cookie as a mistyped address", async () => {
+  for (const [query, expected] of [["?lang=zh", "zh"], ["?lang=en", "en"], ["", "zh"]]) {
+    const [admin, typo] = [await browser({}, CHINESE).open(`/admin${query}`), await browser({}, CHINESE).open(`/adminn${query}`)];
+    const visible = ({ locale, setCookie, res }: typeof admin) => [locale, setCookie, res.headers.get("cache-control"), res.headers.get("vary")];
+    assert.equal(admin.locale, expected, query);
+    assert.deepEqual(visible(admin), visible(typo), query);
+    assert.match(admin.res.headers.get("x-middleware-rewrite") ?? "", /__not-found/);
+  }
 });
 
 /** 在 path 上点切换按钮,返回整页刷新那一刻的地址和 cookie */

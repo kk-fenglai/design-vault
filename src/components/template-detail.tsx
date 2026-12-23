@@ -1,14 +1,16 @@
 "use client";
 
-import { Check, ChevronRight, Download, Pencil, Star } from "lucide-react";
+import { Check, ChevronRight, Download, Pencil, RefreshCw, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { type FetchedText, fetchText } from "@/lib/fetch-text";
 import { categoryLabel, itemText } from "@/lib/i18n";
 import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
+import { addedAt } from "@/lib/publish";
 import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
-import { CopyButton } from "./item-card";
+import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
 import { LicenseBadge, LicenseNotice } from "./license-notice";
 import { useT } from "./locale";
 import { useAdmin } from "./site-shell";
@@ -205,6 +207,14 @@ function CodeBlock({
   onDownload?: () => void;
 }) {
   const { t } = useT();
+  const { state, copy } = useCopy();
+  const pre = useRef<HTMLPreElement>(null);
+
+  async function onClick() {
+    if ((await copy(text)) === "copied") onCopy?.();
+    else selectText(pre.current);
+  }
+
   return (
     <div>
       <div className="mb-2 flex justify-end gap-2">
@@ -218,9 +228,10 @@ function CodeBlock({
         >
           <Download className="size-4" /> {t.detail.download}
         </button>
-        <CopyButton text={text} label={copyLabel} onCopied={onCopy} />
+        <CopyButton copied={state === "copied"} label={copyLabel} onClick={onClick} />
       </div>
-      <pre className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-black/50 p-5 font-mono text-[12.5px] leading-relaxed text-white/90">
+      {state === "copyFailed" && <CopyFailed className="mb-2 sm:text-right">{t.detail.copyFailed}</CopyFailed>}
+      <pre ref={pre} className="max-h-[560px] overflow-auto whitespace-pre-wrap break-words rounded-2xl bg-black/50 p-5 font-mono text-[12.5px] leading-relaxed text-white/90">
         {text}
       </pre>
     </div>
@@ -229,16 +240,21 @@ function CodeBlock({
 
 /** 单页 HTML 直接拉取源码展示;整站 zip 只提供下载 */
 function HtmlSource({ item }: { item: VaultItem }) {
-  const [html, setHtml] = useState<string | null>(null);
+  const [html, setHtml] = useState<FetchedText | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const { locale, t } = useT();
 
   useEffect(() => {
     if (item.kind !== "html" || !item.entry) return;
-    fetch(fileUrl(item.id, item.entry))
-      .then((r) => r.text())
-      .then(setHtml)
-      .catch(() => setHtml(""));
-  }, [item.id, item.kind, item.entry]);
+    let stale = false;
+    setHtml(null);
+    fetchText(fileUrl(item.id, item.entry)).then((result) => {
+      if (!stale) setHtml(result);
+    });
+    return () => {
+      stale = true;
+    };
+  }, [item.id, item.kind, item.entry, attempt]);
 
   if (item.kind === "site") {
     return (
@@ -246,9 +262,19 @@ function HtmlSource({ item }: { item: VaultItem }) {
     );
   }
   if (html === null) return <p className="text-sm text-white/50">{t.detail.loading}</p>;
+  if (html.status !== "ok") {
+    return (
+      <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-amber-200">
+        <p>{html.status === "missing" ? t.detail.htmlMissing : t.detail.htmlFailed}</p>
+        <button type="button" onClick={() => setAttempt((n) => n + 1)} className="flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3 text-white transition-colors hover:bg-white/20">
+          <RefreshCw className="size-4" /> {t.detail.htmlRetry}
+        </button>
+      </div>
+    );
+  }
   return (
     <CodeBlock
-      text={codeWithLicense(item.id, html, "html")}
+      text={codeWithLicense(item.id, html.text, "html")}
       copyLabel={t.detail.copyHtml}
       filename={`${item.title}.html`}
       onDownload={() => trackEvent("source_download", { item: item.id, kind: "html", lang: locale })}
@@ -285,7 +311,7 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
     [a.category, category],
     ...(lang ? [[a.stack, STACK[lang] ?? lang] as [string, string]] : []),
     [a.includes, a.join(parts)],
-    [a.added, item.createdAt.slice(0, 10)],
+    [a.added, addedAt(item).slice(0, 10)],
   ];
 
   return (

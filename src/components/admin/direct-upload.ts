@@ -2,7 +2,8 @@
 
 import { unzipSync } from "fflate";
 import type { UploadPlan } from "@/lib/upload-plan";
-import { MAX_UNZIPPED_BYTES } from "@/lib/upload-plan";
+import { checkZip, MAX_UNZIPPED_BYTES, PlanError } from "@/lib/upload-plan";
+import { runPool } from "@/lib/upload-pool";
 import { SKIP_ZIP_ENTRY } from "@/lib/zip-entry";
 import { clientMessages, requestJson } from "./ui";
 
@@ -18,7 +19,7 @@ export interface DirectInputs {
 
 type Signed = { itemId: string; plan: UploadPlan; urls: { path: string; url: string }[] };
 
-function put(url: string, body: Blob, contentType: string, onBytes: (loaded: number) => void) {
+function put(url: string, body: Blob, contentType: string, signal: AbortSignal, onBytes: (loaded: number) => void) {
   return new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
@@ -29,8 +30,20 @@ function put(url: string, body: Blob, contentType: string, onBytes: (loaded: num
         ? resolve()
         : reject(new Error(clientMessages().admin.uploadFailedStatus(xhr.status)));
     xhr.onerror = () => reject(new Error(clientMessages().admin.networkError));
+    xhr.onabort = () => reject(signal.reason);
+    signal.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(body);
   });
+}
+
+/** 有敏感文件就拒绝整个 zip,在上传任何东西之前 */
+async function rejectSensitiveZip(file: File) {
+  try {
+    await checkZip(file.size, async (start, end) => new Uint8Array(await file.slice(start, end).arrayBuffer()));
+  } catch (err) {
+    if (err instanceof PlanError) throw new Error(clientMessages().errors[err.key].replace("{0}", () => err.param));
+    throw err;
+  }
 }
 
 /** 浏览器里解压 zip,返回 相对路径 → 内容 */
@@ -58,6 +71,7 @@ export async function uploadDirect(
   const { preview, cover, model } = inputs;
   if (!preview && !cover && !model) return null;
 
+  for (const file of [preview, model]) if (file && /\.zip$/i.test(file.name)) await rejectSensitiveZip(file);
   const isZip = preview && /\.zip$/i.test(preview.name);
   const entries = isZip ? await unzip(preview) : {};
   const signed = await requestJson<Signed>("/api/uploads", "POST", {
@@ -83,22 +97,17 @@ export async function uploadDirect(
   const report = () => onProgress?.([...loaded.values()].reduce((a, b) => a + b, 0) / total);
 
   try {
-    let next = 0;
-    const worker = async () => {
-      while (next < files.length) {
-        const f = files[next++];
-        await put(urlOf.get(f.path)!, bodyOf(f.role, f.path), f.contentType, (n) => {
-          loaded.set(f.path, n);
-          report();
-        });
-        loaded.set(f.path, f.size);
+    await runPool(files, CONCURRENCY, async (f, signal) => {
+      await put(urlOf.get(f.path)!, bodyOf(f.role, f.path), f.contentType, signal, (n) => {
+        loaded.set(f.path, n);
         report();
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker));
+      });
+      loaded.set(f.path, f.size);
+      report();
+    });
   } catch (err) {
-    // 新建失败:清掉已传的文件;替换失败:旧文件还在用,不动
-    if (!itemId) await requestJson("/api/uploads/abort", "POST", { itemId: signed.itemId }).catch(() => {});
+    // 只清这次新传的;替换时线上在用的旧文件由服务端保护(unusedUploads)
+    await requestJson("/api/uploads/abort", "POST", { itemId: signed.itemId, files: files.map((f) => f.path) }).catch(() => {});
     throw err;
   }
   return { itemId: signed.itemId, plan: signed.plan };
