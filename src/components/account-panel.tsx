@@ -28,8 +28,8 @@ export function AccountPanel({
   unlockedAll: boolean;
   inviteCode: string;
   invited: number;
-  /** published 为 false:模板已下架,详情页打不开,不给链接 */
-  freeItem: { id: string; title: string; published: boolean } | null;
+  /** null 表示免费次数还没用。published 为 false:模板已下架,详情页打不开,不给链接;title 为 null:模板已删除 */
+  freeItem: { id: string; title: string | null; published: boolean } | null;
   marketing: boolean;
   hasPassword: boolean;
 }) {
@@ -122,7 +122,7 @@ export function AccountPanel({
         <p className={label}>{t.account.status}</p>
         <p className="mt-2 flex items-center gap-2 text-lg font-medium text-white">
           <Unlock className={`size-5 ${unlockedAll ? "text-emerald-300" : "text-white/50"}`} />
-          {unlockedAll ? t.account.statusAll : freeItem ? t.account.statusFree : t.account.statusNone}
+          {unlockedAll ? t.account.statusAll : !freeItem ? t.account.statusNone : freeItem.published ? t.account.statusFree : t.account.statusFreeWithdrawn}
         </p>
       </section>
 
@@ -166,7 +166,11 @@ export function AccountPanel({
             <Gift className="size-4" /> {t.account.freeTitle}
           </h2>
           <p className="mt-1 text-sm text-white/70">
-            {freeItem ? (
+            {!freeItem ? (
+              t.account.freeUnused
+            ) : freeItem.title === null ? (
+              t.account.freeDeleted
+            ) : (
               <>
                 {t.account.freeUsed}{" "}
                 {freeItem.published ? (
@@ -179,8 +183,6 @@ export function AccountPanel({
                   </span>
                 )}
               </>
-            ) : (
-              t.account.freeUnused
             )}
           </p>
         </section>
