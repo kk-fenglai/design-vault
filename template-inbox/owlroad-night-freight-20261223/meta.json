@@ -1,0 +1,29 @@
+{
+  "title": "Owlroad · Night-to-Dawn Aerial Freight Hero on a Centre Axis",
+  "titleZh": "Owlroad · 从夜到晨的中轴航拍货运首屏",
+  "scope": "site",
+  "category": "其他",
+  "tags": [
+    "Aerial photo",
+    "Centre axis",
+    "Day-night light",
+    "Logistics",
+    "Single screen",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "航拍照片",
+    "中轴构图",
+    "昼夜光线",
+    "物流",
+    "单屏",
+    "中英双语"
+  ],
+  "description": "One-screen site for an overnight haulage company: a white lorry on a forest road runs down the middle of the window, a stacked headline sits above it, two promises flank the cab, and a small clock turns the light from night to dawn.",
+  "descriptionZh": "夜间货运公司的单屏网站：白色货车沿林间公路停在画面正中，上方是四行大标题，车头两侧各写一条承诺，小小的时钟让画面从深夜慢慢转到清晨。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Owlroad"
+  ]
+}

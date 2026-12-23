@@ -1,0 +1,16 @@
+{
+  "source": "see README",
+  "patterns": ["Aerial photo with the vehicle on the centre axis", "Stacked uppercase headline on the same axis", "Two promises mirrored around the cab", "One red-orange line drawing as the only accent", "Copy sits straight on the photo"],
+  "principles": [
+    {"trigger": "photo has one strong line", "decision": "align all copy to it", "reason": "the vehicle becomes the page's spine", "restraint": false},
+    {"trigger": "copy over a detailed photo", "decision": "soft dark shade, no panels", "reason": "the photo stays whole", "restraint": true},
+    {"trigger": "accent colour", "decision": "one, on thin lines only", "reason": "the vehicle stays the brightest thing", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"background": "#0a0b0c", "cream": "#f7f5ef", "white": "#f9f9f9", "body": "#e6e8e9", "accent": "#d6523a"},
+    "fonts": {"display": {"original": "self-hosted square sans", "replacement": "Exo 2"}, "sans": {"original": "self-hosted grotesque", "replacement": "Public Sans"}, "zh": {"family": "Noto Sans SC", "weights": [400, 700, 900], "reason": "bold display"}},
+    "type": {"h1": "69.5/800/-0.012em/.86", "h2": "21.5/700", "body": "13.75/400"}
+  },
+  "sections": [{"role": "hero", "columns": 1, "motion": "masked line rise, side slides, 48s night to dawn"}],
+  "assets": [10841111]
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owlroad · Night freight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800&family=Noto+Sans+SC:wght@400;700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow-x: clip; background: #0a0b0c; }
+.frame {
+  --u: min(100svh / 900, 100vw / 806);
+  --hs: max(133svh, 57vw);
+  --front: 77svh;
+  position: relative; width: 100%; height: 100svh; overflow: hidden; background: #0a0b0c; color: #f9f9f9;
+  font-family: "Public Sans", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased;
+}
+.frame a { color: inherit; text-decoration: none; }
+
+/* The scene keeps the photo's own shape. The truck's nose always lands on --front, its axis on the middle of the window. */
+.scene {
+  position: absolute; width: calc(var(--hs) * 1.7774); height: var(--hs);
+  left: calc(50vw - var(--hs) * .8783); top: calc(var(--front) - var(--hs) * .643);
+  transform-origin: 49.4% 64%; will-change: transform; animation: drift 48s ease-in-out infinite alternate;
+}
+.scene img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.74) saturate(.5) contrast(1.06); }
+.beam {
+  position: absolute; left: 49.4%; top: 64%; width: 9%; height: 17%; transform: translateX(-50%);
+  background: radial-gradient(60% 100% at 50% 0, rgba(255, 226, 178, .5), rgba(255, 214, 150, .16) 55%, transparent 100%);
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+}
+.night, .dawn, .shade { position: absolute; inset: 0; pointer-events: none; }
+.backdrop { position: absolute; inset: 0; overflow: hidden; }
+.night { background: rgba(14, 24, 36, .3); }
+.dawn { background: linear-gradient(200deg, rgba(255, 158, 96, .3), rgba(255, 178, 130, .12) 45%, transparent 78%); opacity: 0; animation: dawn 48s ease-in-out infinite alternate; }
+.shade {
+  background:
+    radial-gradient(46% 34% at 50% 26%, rgba(6, 8, 9, .5), transparent 100%),
+    radial-gradient(30% 32% at 33% 80%, rgba(6, 8, 9, .72), transparent 100%),
+    radial-gradient(30% 32% at 67% 80%, rgba(6, 8, 9, .72), transparent 100%),
+    linear-gradient(rgba(6, 8, 9, .5), transparent 16%);
+}
+.mist { position: absolute; width: 70%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(196, 208, 216, .2), transparent); pointer-events: none; }
+.mist.a { left: -18%; top: 16%; animation: mist 38s ease-in-out infinite alternate; }
+.mist.b { right: -22%; top: 34%; animation: mist 46s ease-in-out infinite alternate-reverse; }
+
+.bar { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: clamp(16px, 1.55vw, 40px) clamp(20px, 2.8vw, 64px); }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 calc(22 * max(var(--u), .9px))/1 "Exo 2", sans-serif; color: #f7f5ef; }
+.brand svg { width: 1.5em; height: 1.1em; }
+.tools { display: flex; align-items: center; gap: clamp(18px, 2vw, 40px); font-size: calc(15 * max(var(--u), .94px)); font-weight: 600; }
+.book { display: flex; align-items: center; gap: 6px; min-height: 32px; white-space: nowrap; }
+.book span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size .35s; }
+.book svg { width: 1.1em; height: 1.1em; transition: transform .25s; }
+.book:hover span { background-size: 0 1.5px; background-position: 100% 100%; }
+.book:hover svg { transform: translate(2px, -2px); }
+.lang { display: flex; gap: 10px; }
+.lang button { all: unset; cursor: pointer; min-height: 32px; display: grid; place-items: center; color: #c9ccce; }
+.lang button[aria-pressed="true"] { color: #f9f9f9; background: linear-gradient(#d6523a, #d6523a) 0 100% / 100% 1.5px no-repeat; }
+.frame :is(a, button):focus-visible { outline: 2px solid #f7f5ef; outline-offset: 4px; }
+
+.stage { position: absolute; left: 50%; top: 0; width: calc(1280 * var(--u)); height: 100%; transform: translateX(-50%); }
+.eyebrow { position: absolute; top: calc(104 * var(--u)); width: 100%; margin: 0; text-align: center; font-size: calc(13.5 * max(var(--u), .9px)); line-height: 1; font-weight: 700; letter-spacing: .16em; text-indent: .16em; text-transform: uppercase; color: #f7f5ef; }
+.headline { position: absolute; top: calc(134 * var(--u)); width: 100%; margin: 0; text-align: center; font: 800 calc(69.5 * var(--u))/.86 "Exo 2", "Noto Sans SC", sans-serif; letter-spacing: -.012em; text-transform: uppercase; color: #f7f5ef; text-shadow: 0 .22em .52em rgba(0, 0, 0, .5); }
+.headline span { display: block; white-space: nowrap; animation: line .9s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.28s + var(--i) * .09s); }
+
+.mark { position: absolute; left: calc(50% - 92 * var(--u)); top: calc(var(--front) - 172 * var(--u)); width: calc(52 * var(--u)); height: calc(52 * var(--u)); overflow: visible; fill: none; stroke: #d6523a; stroke-width: 1.7; stroke-linecap: round; }
+.hand { transform-origin: 26px 26px; animation: hand 48s ease-in-out infinite alternate; }
+
+.feature { position: absolute; top: calc(var(--front) - 90 * var(--u)); width: calc(268 * var(--u)); }
+.f-left { right: calc(50% + 122 * var(--u)); text-align: right; animation: left .75s cubic-bezier(.16, 1, .3, 1) .82s both; }
+.f-right { left: calc(50% + 122 * var(--u)); animation: right .75s cubic-bezier(.16, 1, .3, 1) .9s both; }
+.feature svg { display: block; width: calc(40 * var(--u)); height: calc(36 * var(--u)); fill: #f9f9f9; }
+.f-left svg { margin-left: auto; }
+.feature h2 { margin: calc(26 * var(--u)) 0 calc(14 * var(--u)); font-size: calc(21.5 * var(--u)); line-height: 1.04; font-weight: 700; letter-spacing: -.008em; text-transform: uppercase; }
+.feature h2 span { display: block; white-space: nowrap; }
+.feature p { margin: 0; font-size: calc(13.75 * var(--u)); line-height: 1.45; color: #e6e8e9; text-wrap: balance; }
+
+html[lang="zh-CN"] .headline { font-weight: 900; line-height: 1.09; letter-spacing: .04em; text-indent: .04em; top: calc(130 * var(--u)); font-size: calc(57 * var(--u)); }
+html[lang="zh-CN"] .eyebrow { letter-spacing: .08em; text-indent: .08em; }
+html[lang="zh-CN"] .feature h2 { letter-spacing: 0; line-height: 1.2; }
+html[lang="zh-CN"] .feature p { line-height: 1.65; word-break: keep-all; }
+html[lang="zh-CN"] .f-left p { margin-right: -.5em; }
+
+@keyframes line { from { opacity: 0; transform: translateY(.26em); clip-path: inset(100% -30% 0 -30%); } to { opacity: 1; transform: none; clip-path: inset(-80% -30% -100% -30%); } }
+@keyframes left { from { opacity: 0; transform: translate(-12px, 8px); } }
+@keyframes right { from { opacity: 0; transform: translate(12px, 8px); } }
+@keyframes drift { to { transform: scale(1.035); } }
+@keyframes dawn { to { opacity: 1; } }
+@keyframes mist { to { transform: translate(16%, 8%); } }
+@keyframes hand { to { transform: rotate(270deg); } }
+
+@media (max-width: 699px), (max-aspect-ratio: 1/1) {
+  .frame { --u: min(100svh / 844, 100vw / 390); --hs: max(111svh, 76vw); --front: 61svh; }
+  .stage { width: 100%; }
+  .shade { background: linear-gradient(rgba(6, 8, 9, .6), rgba(6, 8, 9, .34) 34%, transparent 42%, transparent 54%, rgba(6, 8, 9, .82) 72%); }
+  .eyebrow { top: calc(88 * var(--u)); font-size: calc(12 * var(--u)); }
+  .headline { top: calc(112 * var(--u)); font-size: calc(46 * var(--u)); line-height: .88; }
+  html[lang="zh-CN"] .headline { top: calc(110 * var(--u)); font-size: calc(37 * var(--u)); }
+  .mark { left: calc(50% - 84 * var(--u)); top: calc(var(--front) - 96 * var(--u)); }
+  .feature, .f-right { left: calc(20 * var(--u)); right: calc(20 * var(--u)); width: auto; text-align: left; padding-left: calc(56 * var(--u)); }
+  .f-left { top: calc(568 * var(--u)); }
+  .f-right { top: calc(702 * var(--u)); }
+  .feature svg { position: absolute; left: 0; top: 0; }
+  .feature h2 { margin: 0 0 calc(8 * var(--u)); font-size: calc(20 * var(--u)); }
+  .feature p { font-size: calc(14.5 * var(--u)); max-width: 21em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame *, .frame *::before { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="backdrop">
+  <div class="scene">
+    <img src="https://images.pexels.com/photos/10841111/pexels-photo-10841111.jpeg?auto=compress&cs=tinysrgb&w=2600" alt="White articulated lorry seen from above on a narrow road through dark forest" width="2600" height="1463" fetchpriority="high">
+    <i class="beam"></i>
+  </div>
+  <div class="night"></div>
+  <div class="dawn"></div>
+  <i class="mist a"></i><i class="mist b"></i>
+  <div class="shade"></div>
+  </div>
+  <header class="bar">
+    <a class="brand" href="#top"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#f7f5ef" fill-rule="evenodd" d="M8 0a8 8 0 0 1 7 4 8 8 0 1 1 0 8 8 8 0 1 1-7-12Zm0 4.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8Zm14 0a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><path fill="#d6523a" d="M11.6 15.500h6.800L15 22z"/></svg><span>Owlroad</span></a>
+    <div class="tools">
+      <a class="book" href="mailto:nights@owlroad.example"><span>Book a run</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+    </div>
+  </header>
+  <main class="stage">
+    <p class="eyebrow">Night freight, 9pm to 6am</p>
+    <h1 class="headline"><span style="--i:0">Loaded</span><span style="--i:1">after dark,</span><span style="--i:2">there before</span><span style="--i:3">you open.</span></h1>
+    <svg class="mark" viewBox="0 0 52 52" aria-hidden="true"><path d="M3 26a23 23 0 1 1 23 23"/><g class="hand"><path d="M26 26H13"/><circle cx="26" cy="26" r="2.4" fill="#d6523a"/></g></svg>
+    <section class="feature f-left">
+      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M0 4h11v28H0zM29 4h11v28H29zM14 16.5h3v3h-3zM18.5 16.5h3v3h-3zM23 16.5h3v3h-3z"/></svg>
+      <h2><span>One driver,</span><span>dock to dock</span></h2>
+      <p>The person who loads your pallets is the person who hands them over. No depot in between.</p>
+    </section>
+    <section class="feature f-right">
+      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M0 0h22v9H5l-5 3zM9 13h22v9H14l-5 3zM18 26h22v9H23l-5 1z"/></svg>
+      <h2><span>Three texts</span><span>before breakfast</span></h2>
+      <p>You hear from us when the doors shut, at the halfway stop and when your goods are inside.</p>
+    </section>
+  </main>
+</div>
+<script>
+// nothing runs before the language switch
+</script>
+<script>
+const I18N = { zh: {
+  "Owlroad · Night freight": "Owlroad · 夜间货运",
+  "White articulated lorry seen from above on a narrow road through dark forest": "俯拍：一辆白色半挂货车行驶在穿过深色森林的窄路上",
+  "Language": "语言",
+  "Book a run": "预订一趟",
+  "Night freight, 9pm to 6am": "夜间货运，晚九点到早六点",
+  "Loaded": "天黑装车",
+  "after dark,": "连夜赶路",
+  "there before": "你开门前",
+  "you open.": "货已到店",
+  "One driver,": "一名司机",
+  "dock to dock": "从头送到尾",
+  "The person who loads your pallets is the person who hands them over. No depot in between.": "谁装的货，就由谁交到对方手上，中途不进中转仓。",
+  "Three texts": "早饭之前",
+  "before breakfast": "收到三条消息",
+  "You hear from us when the doors shut, at the halfway stop and when your goods are inside.": "关上车厢门时、中途休息时、货物入库时，我们都会告诉你。"
+} };
+// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// right after `const I18N = { zh: { "English text": "中文", ... } };`.
+// - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
+//   alt / placeholder / aria-label / title attribute, or of document.title.
+// - An element with data-zh="…" (and a single text child) uses that instead of the dictionary;
+//   use it when the same English text needs different Chinese (e.g. weekday letters T / S).
+// - Buttons: any element with data-lang="en" | "zh"; the active one gets aria-pressed="true".
+(function () {
+  const dict = (typeof I18N !== "undefined" && I18N.zh) || {};
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const el = n.parentElement;
+    if (!el || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName) || el.closest("[data-lang]")) continue;
+    const key = norm(n.nodeValue);
+    if (!key) continue;
+    const zh = el.hasAttribute("data-zh") ? el.getAttribute("data-zh") : dict[key];
+    if (zh == null) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0];
+    const trail = n.nodeValue.match(/\s*$/)[0];
+    texts.push({ n, en: n.nodeValue, zh: lead + zh + trail });
+  }
+  const attrs = [];
+  document.querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach((el) => {
+    if (el.closest("[data-lang]")) return;
+    ["alt", "placeholder", "aria-label", "title"].forEach((a) => {
+      const v = el.getAttribute(a);
+      if (v && dict[norm(v)] != null) attrs.push({ el, a, en: v, zh: dict[norm(v)] });
+    });
+  });
+  const title = { en: document.title, zh: dict[norm(document.title)] };
+
+  function apply(lang) {
+    const zh = lang === "zh";
+    texts.forEach((t) => (t.n.nodeValue = zh ? t.zh : t.en));
+    attrs.forEach((t) => t.el.setAttribute(t.a, zh ? t.zh : t.en));
+    if (title.zh) document.title = zh ? title.zh : title.en;
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  apply(saved);
+})();
+</script>
+<script>
+// all motion lives in the stylesheet
+</script>
+</body>
+</html>

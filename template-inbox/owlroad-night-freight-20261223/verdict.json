@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "4f1d8979c71d77644f928d1326697d462486028ac8e21d36c46c1072dcedb418",
+      "files": {
+        "preview.html": "ae2b3ca8707bc88132d64109d62c2c75601dded31cfa1caaaba7c388d64c5c6b",
+        "App.tsx": "bc90c86299e48eb2c4c41c4d0d9a1730a17bf42fe8696b373b97348957053f65",
+        "prompt.md": "1afd7964c61d8be40a44e6d0769db1ca21dedd0e75c88b6df1c10a9f6b386945",
+        "cover.webp": "19d8e0590676252272652576353bd1c4e7b3c5f075b67190cca6823471e23da9",
+        "meta.json": "ff580a2e78f01b8cc1452cd55670b1dc1f2c2b9b8c7050829a690588d94c702e"
+      },
+      "startedAt": "2026-12-23T01:40:37.406Z",
+      "selfTest": {
+        "at": "2026-12-23T01:40:37.241Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 14684,
+              "preview.zip": null,
+              "cover.webp": 110504
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 3039,
+              "pageWeightBytes": 1170408
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Owlroad"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-23T01:41:33.561Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h1 字号(原站没读到)",
+          "h3 字号(原站没读到)",
+          "small 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "primary 按钮(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T01:42:32.286Z",
+        "files": {
+          "first-1440.png": "1c393bdab7644d64ee0a48a375a55556fe1ead999f8fbbea48a88eb49cb7cc5f",
+          "full-1440.png": "3b80c5c7fc12d088f19bcba116e9b3c6371a09dec27b3976e3728a9ea38306e5",
+          "dense-1440.png": "b931c6f1c346386b5c2ac1249a2b37bc25f2d7c14a6b291d2c69591680b2cac4",
+          "zh-full-1440.png": "1125dbef5b9b418d2491f8b3775c88c3955c71e8615ede44c1d4d02f9c534d40",
+          "first-390.png": "befd2209db0d0d9b47b28e641be48df44e24565fcc9478f4d47299e931f0d500",
+          "full-390.png": "9baa64f41e8910987981a0f2db9e37031c33ace44354c15183b6712ce45ad316",
+          "dense-390.png": "4fe2f3af76eed8f34b409f253d8b42c141ca1cbc2695813eb42fd9f4ea338eeb",
+          "zh-full-390.png": "10517a4c510e0031a4ed6a4f6333da6d57702491421bcd8ab96d72c2e07b7a92"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T01:43:35.481Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 5,
+            "deductions": []
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "顶部中央,四行大标题的上下两端",
+                "why": "标题最后一行「货已到店」离车厢顶边只有约 20px,小标题离标题也只有约 20px(英文版约 28px),整组挤在一起,而车头下方和两侧留白很大"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "画面中央的货车和车头下方的灯光",
+                "why": "灯光是两条笔直硬边的梯形,像后期叠上去的形状;车厢顶面是一整块没有细节的平灰,和周围纹理丰富的树冠照片相比偏假"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "右上角「Book a run」和「EN / 中文」",
+                "why": "两组文字的基线差约 2px,下划线一条在约 47px、一条在约 53px,高低不齐;390 宽度下同样如此"
+              }
+            ]
+          }
+        },
+        "total": 22,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
