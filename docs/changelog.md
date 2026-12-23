@@ -1,5 +1,19 @@
 # 更改记录
 
+## 2026-12-23 · 点进模板之前先说清楚要付出什么
+
+- 卡片:没解锁的模板带锁和「需解锁」,已解锁的人看不到;有许可例外的模板显示限制。访客状态由布局查一次后传给所有卡片
+- Explore 顶部写明解锁规则,并链接到免费样板;样板下架时,这里、解锁卡片和教程里的入口一起消失
+- 发布教程:没解锁时第一步是先解锁;补上收不到表单、AI 没做对或没做完、内容太长、只有手机四种情况。2026-12-23 查的官方文档:
+  - 表单:https://docs.netlify.com/manage/forms/setup/ 、https://docs.netlify.com/manage/forms/notifications/
+  - 拖文件夹发布(没有提到手机):https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+  - 对话太长时新开对话:https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+  - 可以上传 HTML 和截图:https://support.claude.com/en/articles/8241126-upload-files-to-claude
+  - 手机上也能生成文件:https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+  - 换设备后对话还在:https://claude.com/download
+- 手机访客的预览默认是手机尺寸,由服务端按请求头判断
+- 页脚「交给 X」改成「打开 X」:它只是打开官网
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致

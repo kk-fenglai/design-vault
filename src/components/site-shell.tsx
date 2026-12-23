@@ -4,21 +4,17 @@ import { Github, Instagram, LayoutDashboard, Search, Twitter, UserRound, Youtube
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site-config";
 import { Backdrop } from "./backdrop";
 import { DiscordIcon } from "./discord-icon";
 import { LanguageSwitch, useT } from "./locale";
 import { SearchDialog } from "./search-dialog";
+import { type SiteUser, ViewerProvider } from "./viewer";
 
 const SOCIAL_ICON = { github: Github, twitter: Twitter, youtube: Youtube, instagram: Instagram };
 
-const AdminContext = createContext<{ isAdmin: boolean }>({ isAdmin: false });
-
-/** 子页面拿到站长状态 */
-export const useAdmin = () => useContext(AdminContext);
-
-export function SiteShell({ user, children }: { user: { isAdmin: boolean } | null; children: React.ReactNode }) {
+export function SiteShell({ user, children }: { user: SiteUser | null; children: React.ReactNode }) {
   // 首页是纯落地页:背景清晰、没有页脚;其余页面是内容区:背景虚化压暗
   const isLanding = usePathname() === "/";
   const [searchOpen, setSearchOpen] = useState(false);
@@ -45,7 +41,7 @@ export function SiteShell({ user, children }: { user: { isAdmin: boolean } | nul
   }, []);
 
   return (
-    <AdminContext.Provider value={{ isAdmin }}>
+    <ViewerProvider value={user}>
       <main
         className={`relative w-full ${isLanding ? "min-h-dvh" : "min-h-[115vh]"} overflow-x-hidden flex flex-col items-center font-sans selection:bg-white/20 selection:text-white`}
       >
@@ -65,7 +61,7 @@ export function SiteShell({ user, children }: { user: { isAdmin: boolean } | nul
 
         <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
       </main>
-    </AdminContext.Provider>
+    </ViewerProvider>
   );
 }
 
