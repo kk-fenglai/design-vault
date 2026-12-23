@@ -1,7 +1,9 @@
-// 把一个已发布的模板改回草稿:只改这一行的 meta.status,不删除、不碰文件,也不能反过来发布(重新发布在后台操作)。
+// 把一个已发布的模板改回草稿:走 src/lib/publish.ts 的 setStatus(),只改这一行的 meta.status,
+// 旧模板没有 publishedAt 的顺便补上(不补的话重新发布会再发一次「新模板」通知)。不删除、不碰文件,也不能反过来发布(重新发布在后台操作)。
 // 正式库用 GitHub Actions 的「Unpublish template」手动运行;开发库:
 //   TEMPLATE_ID=<编号> node --env-file=.env.local scripts/unpublish-template.mjs
 import { isDeepStrictEqual } from "node:util";
+import { setStatus } from "../src/lib/publish.ts";
 import { escapeForLog } from "./scan-bucket-names.mjs";
 
 /** 网站和 upload-template.mjs 生成的编号都是 12 位小写十六进制 */
@@ -31,10 +33,13 @@ async function unpublish(sql, id, log) {
       throw new UnpublishError("这一行没有可识别的 status,不算已发布,没有改。它不在公开列表里,文件也打不开,但知道地址的人仍能打开详情页;请在后台把它存为草稿");
     }
     log("改前 published");
-    const updated = await tx`update items set meta = jsonb_set(meta, '{status}', '"draft"')
+    const next = { ...row.meta };
+    setStatus(next, "draft");
+    const changes = { status: next.status, ...(next.publishedAt && { publishedAt: next.publishedAt }) };
+    const updated = await tx`update items set meta = meta || ${tx.json(changes)}
       where id = ${id} and meta->>'status' = 'published' returning meta`;
     if (updated.length !== 1) throw new UnpublishError(`应该改 1 行,实际 ${updated.length} 行,已撤销`);
-    if (!isDeepStrictEqual(updated[0].meta, { ...row.meta, status: "draft" })) throw new UnpublishError("status 以外的字段也变了,已撤销");
+    if (!isDeepStrictEqual(updated[0].meta, { ...row.meta, ...changes })) throw new UnpublishError("status 和 publishedAt 以外的字段也变了,已撤销");
   });
   const [after] = await sql`select meta->>'status' as status from items where id = ${id}`;
   if (after?.status !== "draft") throw new UnpublishError("改完重新读取,状态不是 draft");

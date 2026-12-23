@@ -9,7 +9,7 @@
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
 - 改完代码用 `npx tsc --noEmit` 快速检查;完整构建(`pnpm build`)由 `.github/workflows/unit-tests.yml` 的 `build` 任务在每个目标为 main 的 PR 和推到 main 时自动跑,上线前看它是绿的,本机不用再构建。构建期不能依赖环境变量或数据库
 - 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);每个目标为 main 的 PR 和推到 main 时由 `.github/workflows/unit-tests.yml` 自动跑,不带任何密钥和环境变量,新测试也要能这样跑通
-- 没有站长密码时下架一个模板:Actions →「Unpublish template」→ 分支选 `main`、填 12 位编号(`scripts/unpublish-template.mjs`,只把 `meta.status` 从 published 改成 draft,不能反过来);重新发布在后台操作
+- 没有站长密码时下架一个模板:Actions →「Unpublish template」→ 分支选 `main`、填 12 位编号(`scripts/unpublish-template.mjs`,走 `setStatus()`,只把 `meta.status` 从 published 改成 draft,旧模板没有 `publishedAt` 的顺便补上,不能反过来);重新发布在后台操作
 - 用 Docker 运行:`docker compose up -d --build`(读 `.env.local`,端口只绑本机 3000),说明见 `docs/deploy-docker.md`
 
 ## 结构
