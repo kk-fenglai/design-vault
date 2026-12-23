@@ -365,14 +365,17 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
             </ol>
           </>
         )}
-        <dl className="mt-4 max-w-2xl space-y-3 text-sm leading-relaxed">
+        <div className="mt-4 max-w-2xl divide-y divide-white/10 border-y border-white/10 text-sm leading-relaxed">
           {help.map(({ q, a: answer }) => (
-            <div key={q}>
-              <dt className="font-medium text-white">{q}</dt>
-              <dd className="mt-0.5 text-white/70">{answer}</dd>
-            </div>
+            <details key={q} className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-2 font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-white/60 [&::-webkit-details-marker]:hidden">
+                {q}
+                <ChevronRight className="size-4 shrink-0 text-white/60 transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+              </summary>
+              <p className="pb-3 text-white/70">{answer}</p>
+            </details>
           ))}
-        </dl>
+        </div>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-white/60">{a.goLiveNote}</p>
       </div>
       <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2.5 text-sm">

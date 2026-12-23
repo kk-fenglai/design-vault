@@ -195,6 +195,24 @@ test("templates with a single HTML file teach editing it first, others never men
   }
 });
 
+test("each question starts collapsed with its answer in the page, and the steps and Netlify limits stay visible", async () => {
+  for (const locale of locales) {
+    const a = messages[locale].about;
+    onSample("html");
+    const html = await page(SAMPLE, locale);
+    const blocks = html.match(/<details[^>]*>.*?<\/details>/gs) ?? [];
+    const questions = [...a.goLiveHelpHtml, ...a.goLiveHelp];
+    assert.equal(blocks.length, questions.length, locale);
+    questions.forEach(({ q, a: answer }, i) => {
+      assert.doesNotMatch(blocks[i], /^<details[^>]*\sopen/, q);
+      assert.ok(blocks[i].slice(0, blocks[i].indexOf("</summary>")).includes(q), q);
+      assert.ok(blocks[i].slice(blocks[i].indexOf("</summary>")).includes(answer), q);
+    });
+    const visible = blocks.reduce((rest, block) => rest.replace(block, () => ""), html);
+    for (const text of [...a.goLiveDirect, ...a.goLivePublish, a.goLiveRebuildTitle, ...a.goLiveBuild, a.goLiveNote]) assert.ok(visible.includes(text), `${locale}: ${text}`);
+  }
+});
+
 test("the how-to steps offer the HTML file before the AI rebuild only when there is one", async () => {
   const download = { zh: "下载做好的 HTML 文件", en: /download the finished HTML file/i };
   const rebuild = { zh: "交给 AI 构建", en: "Build with AI" };
