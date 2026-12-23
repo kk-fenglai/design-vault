@@ -1,6 +1,6 @@
 name: Unpublish template
 
-# 手动运行:把一个已发布的模板改回草稿(只改 status,不删除、不碰文件)。重新发布在后台操作
+# 手动运行:把一个已发布的模板改回草稿(只改 status,旧模板补上 publishedAt,不删除、不碰文件)。重新发布在后台操作
 on:
   workflow_dispatch:
     inputs:
@@ -48,4 +48,5 @@ jobs:
         env:
           TEMPLATE_ID: ${{ inputs.id }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NODE_NO_WARNINGS: "1"
         run: node scripts/unpublish-template.mjs
