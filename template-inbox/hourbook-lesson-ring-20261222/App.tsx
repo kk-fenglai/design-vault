@@ -24,6 +24,7 @@ button { cursor: pointer; }
 .hb-book:focus-visible .hb-book > .hb-cover { outline: 3px solid var(--ink); outline-offset: 4px; }
 .hb-face { position: absolute; left: 50%; top: 50%; backface-visibility: hidden; }
 .hb-book > .hb-cover, .hb-inside { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px 5px 5px 2px; }
+.hb-book > *, .hb-mini .hb-cover { outline: 1px solid transparent; }
 .hb-book > .hb-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 3%, rgba(0, 0, 0, .2) 3.4%, rgba(255, 255, 255, .28) 4.4%, transparent 5.4%), linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .16) 47%, rgba(255, 255, 255, .02) 55%, transparent 62%); }
 .hb-inside { background: radial-gradient(circle, rgba(255, 255, 255, .42) 1.1px, transparent 1.6px) 0 0 / calc(var(--w) * .07) calc(var(--w) * .07) var(--end); box-shadow: inset -12px 0 22px rgba(0, 0, 0, .12); overflow: hidden; }
 .hb-book:not(.ajar) .hb-page, .hb-book:not(.ajar) .hb-inside { opacity: 0; }
@@ -46,7 +47,7 @@ button { cursor: pointer; }
 .hb-cover strong { position: absolute; left: .9em; right: .5em; top: .75em; font-weight: 700; font-size: 1em; line-height: 1; letter-spacing: -.045em; }
 .hb-cover strong span { display: block; font-size: var(--ts); }
 html[lang="zh-CN"] .hb-cover strong { white-space: nowrap; line-height: 1.14; letter-spacing: 0; right: .3em; }
-html[lang="zh-CN"] .hb-cover strong span { font-size: calc(var(--ts) * .86); }
+html[lang="zh-CN"] .hb-cover strong span { font-size: calc(var(--ts) * .8); }
 .hb-thumb { width: var(--w); height: calc(var(--w) * 1.327); flex: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
 
 .hb-hero { position: absolute; left: 0; top: 50.5%; z-index: 30; box-sizing: border-box; width: 100%; padding: 0 4vw; transform: translateY(-50%); text-align: center; pointer-events: none; transition: opacity .5s, visibility .5s; }
@@ -78,7 +79,7 @@ html[lang="zh-CN"] .hb-hero h1 { letter-spacing: -.01em; }
 .hb-bar { position: absolute; left: 50%; top: 26px; z-index: 40; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%); }
 .hb-bar, .hb-meta, .hb-layout { transition: opacity .4s, visibility .4s; }
 .hb-logo { font-family: var(--head); font-weight: 700; font-size: 25px; line-height: .86; letter-spacing: -.04em; text-align: center; }
-.hb-search { position: relative; width: min(340px, 80vw); margin-top: 20px; }
+.hb-search { position: relative; width: 300px; margin-top: 20px; transform: translateX(-73px); }
 .hb-field { display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 42px; padding: 0 14px 0 16px; border: 1px solid transparent; border-radius: 99px; background: rgba(251, 250, 246, .96); box-shadow: 0 8px 24px -12px rgba(60, 45, 25, .3); transition: border-color .3s, box-shadow .3s; }
 .hb-field:focus-within { border-color: rgba(20, 20, 20, .4); box-shadow: 0 12px 34px -14px rgba(60, 45, 25, .4); }
 .hb-field input { flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: none; font-size: 14.5px; }
@@ -108,7 +109,7 @@ html[lang="zh-CN"] .hb-hero h1 { letter-spacing: -.01em; }
 .hb-drop div button:hover { transform: translateY(-3px) rotate(-3deg); }
 .hb-drop .hb-note { padding: 0 4px 4px; }
 .hb-layout button { min-width: 64px; }
-.hb-layout { position: absolute; right: 24px; bottom: 24px; z-index: 40; }
+.hb-layout { position: absolute; left: calc(50% + 87px); top: 91px; z-index: 40; }
 
 .hb-panel { position: absolute; left: 57%; top: 50%; z-index: 50; width: min(36vw, max(440px, 24vw)); transform: translateY(-50%); visibility: hidden; pointer-events: none; }
 .hb-panel > * { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--out), transform .7s var(--out); transition-delay: calc(var(--i) * 60ms); }
@@ -142,10 +143,10 @@ html[lang="zh-CN"] .hb-panel h2 { line-height: 1.16; letter-spacing: 0; }
 
 @media (max-width: 759px) {
   .hb-meta, .hb-hint, .hb-field kbd, .hb-tip { display: none; }
-  .hb-bar { top: 18px; } .hb-logo { font-size: 21px; } .hb-search { margin-top: 16px; }
+  .hb-bar { top: 18px; } .hb-logo { font-size: 21px; } .hb-search { width: 80vw; margin-top: 16px; transform: none; }
   .hb-tools { left: 14px; right: 14px; top: 16px; justify-content: space-between; }
   .hb-loans { padding-left: 12px; } .hb-seg button { padding: 0 9px; }
-  .hb-tools .hb-seg { background: none; box-shadow: none; padding: 3px 0; }
+  .hb-toast, .is-open .hb-toast.on { top: 118px; bottom: auto; } .is-open .hb-toast.on { top: 84px; transform: translate(-50%, 0); }
   .hb-hero h1 { font-size: 10.2vw; }
   .hb-sub { margin: 14px auto 18px; font-size: 14px; max-width: 32ch; }
   .hb-chips { gap: 6px; } .hb-chip { height: 30px; padding: 0 10px; font-size: 12.5px; gap: 5px; }
@@ -153,7 +154,7 @@ html[lang="zh-CN"] .hb-panel h2 { line-height: 1.16; letter-spacing: 0; }
   .hb-panel h2 { margin: 6px 0; font-size: 9vw; }
   .hb-panel .facts { margin: 12px 0; padding: 10px 0; } .hb-panel .about { font-size: 14px; line-height: 1.55; } .hb-panel .acts { margin-top: 16px; }
   .hb-close { left: calc(50% - 22px); top: auto; bottom: 26px; } .hb-turn { gap: 60px; }
-  .hb-layout { right: auto; left: 50%; bottom: 16px; transform: translateX(-50%); }
+  .hb-layout { left: 50%; top: auto; bottom: 16px; transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hb *, .hb *::before { animation: none !important; transition: none !important; }
@@ -299,7 +300,7 @@ const SUBJECTS = ["Nature", "Numbers", "Sound", "Making"] as const;
 type Subject = (typeof SUBJECTS)[number];
 type Lesson = {
   id: keyof typeof ART; title: string; author: string; subject: Subject; pages: number; level: "Easy" | "Medium";
-  cover: string; ink: string; spine: string; endpaper: string; size: number; note: string; intro: string; parts: [string, string, string];
+  cover: string; wash: string; ink: string; spine: string; endpaper: string; size: number; note: string; intro: string; parts: [string, string, string];
 };
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -350,18 +351,18 @@ const ART = {
 };
 
 const LESSONS: Lesson[] = [
-  { id: "tide", title: "Reading the Tide", author: "Mara Lindqvist", subject: "Nature", pages: 32, level: "Easy", cover: "#0b2a7c", ink: "#ffffff", spine: "#071d58", endpaper: "#f26b3a", size: 1.75, note: "Two tides a day, never at the same time twice. Learn why, then predict the next one.", intro: "The moon pulls the sea into a long, low hill. You are standing on a planet that turns beneath it.", parts: ["Moon and water", "Read a tide table", "Predict tomorrow"] },
-  { id: "bell", title: "Why Bells Ring On", author: "Tobias Renn", subject: "Sound", pages: 28, level: "Easy", cover: "#e8432c", ink: "#ffffff", spine: "#b52f1c", endpaper: "#ffd9c2", size: 1.5, note: "A struck bell sings five notes at once. Find them with a glass, a spoon and your own ear.", intro: "Tap the rim and listen past the first note. The low hum under it is the last to leave.", parts: ["Strike a glass", "Find five notes", "Tune with water"] },
-  { id: "twos", title: "Counting in Twos", author: "Ines Okoro", subject: "Numbers", pages: 24, level: "Easy", cover: "#f3efe4", ink: "#141414", spine: "#cfc9b8", endpaper: "#141414", size: 1.75, note: "Ten fingers reach one thousand and twenty-three. The trick is letting each one count double.", intro: "Raise one finger for one. The next finger is worth two, and the next is worth four.", parts: ["Fingers as switches", "Add without carrying", "Read the cover"] },
-  { id: "bridge", title: "How Bridges Hold", author: "Aldo Ferri", subject: "Making", pages: 36, level: "Medium", cover: "#f47a1f", ink: "#141414", spine: "#c65b0c", endpaper: "#141414", size: 1.6, note: "Triangles do the work. Build a span from spaghetti that carries a bag of sugar.", intro: "Push on a square and it leans. Push on a triangle and it pushes back.", parts: ["Push and pull", "Glue the triangles", "Load it slowly"] },
-  { id: "moss", title: "Moss, Up Close", author: "Wren Hadley", subject: "Nature", pages: 32, level: "Easy", cover: "#dfe6c4", ink: "#141414", spine: "#aebb85", endpaper: "#2f4a24", size: 1.75, note: "A forest one centimetre tall. Take a hand lens to the nearest wall and meet its residents.", intro: "Moss has no roots. It drinks through every leaf, which is why one drop wakes it up.", parts: ["Choose a wall", "Wake it with water", "Draw what you see"] },
-  { id: "prime", title: "The Prime Spiral", author: "Jun Castellan", subject: "Numbers", pages: 28, level: "Medium", cover: "#f6d312", ink: "#141414", spine: "#c9a900", endpaper: "#141414", size: 1.7, note: "Write the numbers in a square spiral, circle the primes, and diagonal lines appear. Nobody fully knows why.", intro: "Start with one in the middle of the page and walk outward, turning left at every corner.", parts: ["Draw the spiral", "Circle the primes", "Follow the diagonals"] },
-  { id: "hum", title: "Hum", author: "Selma Achterberg", subject: "Sound", pages: 24, level: "Easy", cover: "#0f6155", ink: "#d9f7e5", spine: "#0a443b", endpaper: "#bff0d4", size: 3.6, note: "Two notes that almost agree will beat like a slow heart. Hum along and feel it happen.", intro: "Hum one long note against the fridge. Slide a little lower and wait for the throb.", parts: ["Find a drone", "Slide off the note", "Count the beats"] },
-  { id: "knot", title: "Knots That Stay", author: "Petra Holm", subject: "Making", pages: 32, level: "Easy", cover: "#b7d2ec", ink: "#141414", spine: "#86aacb", endpaper: "#e8432c", size: 1.75, note: "Three knots cover nearly everything: one that holds, one that slides, one that lets go.", intro: "Friction does the holding. A good knot only decides where the rope squeezes itself.", parts: ["Tie the figure eight", "Slide the hitch", "Undo it in one pull"] },
-  { id: "clock", title: "A Slow Clock", author: "Ravi Menon", subject: "Numbers", pages: 36, level: "Medium", cover: "#171717", ink: "#f3efe4", spine: "#000000", endpaper: "#f3efe4", size: 1.9, note: "Make a sundial from a pencil and a plate, then learn why it disagrees with your phone.", intro: "Noon by the sun and noon by your phone can sit sixteen minutes apart. Both are right.", parts: ["Set the pencil", "Mark each hour", "Correct for the season"] },
-  { id: "echo", title: "Rooms That Echo", author: "Lotte Abara", subject: "Sound", pages: 28, level: "Medium", cover: "#c8b3f1", ink: "#141414", spine: "#9f86d2", endpaper: "#f6d312", size: 1.7, note: "Clap once and a room tells you its size. Learn to hear the walls before you see them.", intro: "Stand in a doorway and clap. The late, softer clap is the far wall answering.", parts: ["Clap in three rooms", "Time the answer", "Soften a wall"] },
-  { id: "snow", title: "Snow, Six Ways", author: "Ida Varga", subject: "Nature", pages: 24, level: "Easy", cover: "#3a2cab", ink: "#ffffff", spine: "#281d7d", endpaper: "#cfe3ff", size: 1.75, note: "Every flake keeps six sides and no two keep the same ones. Cut a fair copy from paper.", intro: "Water molecules hold hands at one angle only. Six of those angles close a ring.", parts: ["Why always six", "Fold in twelfths", "Cut and open"] },
-  { id: "crane", title: "Fold a Crane", author: "Emi Sorensen", subject: "Making", pages: 28, level: "Medium", cover: "#f7c3cf", ink: "#141414", spine: "#dc8fa1", endpaper: "#e8432c", size: 1.9, note: "Twenty-two folds, no scissors, one square. The cover is the map: unfold any crane and check.", intro: "Crease every line twice, once each way. Paper remembers, and later it will fold itself.", parts: ["Crease the square", "Collapse the base", "Shape the bird"] },
+  { id: "tide", title: "Reading the Tide", author: "Mara Lindqvist", subject: "Nature", pages: 32, level: "Easy", cover: "#0b2a7c", wash: "#0b2a7c", ink: "#ffffff", spine: "#071d58", endpaper: "#f26b3a", size: 1.75, note: "Two tides a day, never at the same time twice. Learn why, then predict the next one.", intro: "The moon pulls the sea into a long, low hill. You are standing on a planet that turns beneath it.", parts: ["Moon and water", "Read a tide table", "Predict tomorrow"] },
+  { id: "bell", title: "Why Bells Ring On", author: "Tobias Renn", subject: "Sound", pages: 28, level: "Easy", cover: "#e8432c", wash: "#e8432c", ink: "#ffffff", spine: "#b52f1c", endpaper: "#ffd9c2", size: 1.5, note: "A struck bell sings five notes at once. Find them with a glass, a spoon and your own ear.", intro: "Tap the rim and listen past the first note. The low hum under it is the last to leave.", parts: ["Strike a glass", "Find five notes", "Tune with water"] },
+  { id: "twos", title: "Counting in Twos", author: "Ines Okoro", subject: "Numbers", pages: 24, level: "Easy", cover: "#f3efe4", wash: "#f3efe4", ink: "#141414", spine: "#cfc9b8", endpaper: "#141414", size: 1.75, note: "Ten fingers reach one thousand and twenty-three. The trick is letting each one count double.", intro: "Raise one finger for one. The next finger is worth two, and the next is worth four.", parts: ["Fingers as switches", "Add without carrying", "Read the cover"] },
+  { id: "bridge", title: "How Bridges Hold", author: "Aldo Ferri", subject: "Making", pages: 36, level: "Medium", cover: "#f47a1f", wash: "#f47a1f", ink: "#141414", spine: "#c65b0c", endpaper: "#141414", size: 1.42, note: "Triangles do the work. Build a span from spaghetti that carries a bag of sugar.", intro: "Push on a square and it leans. Push on a triangle and it pushes back.", parts: ["Push and pull", "Glue the triangles", "Load it slowly"] },
+  { id: "moss", title: "Moss, Up Close", author: "Wren Hadley", subject: "Nature", pages: 32, level: "Easy", cover: "#dfe6c4", wash: "#dfe6c4", ink: "#141414", spine: "#aebb85", endpaper: "#2f4a24", size: 1.75, note: "A forest one centimetre tall. Take a hand lens to the nearest wall and meet its residents.", intro: "Moss has no roots. It drinks through every leaf, which is why one drop wakes it up.", parts: ["Choose a wall", "Wake it with water", "Draw what you see"] },
+  { id: "prime", title: "The Prime Spiral", author: "Jun Castellan", subject: "Numbers", pages: 28, level: "Medium", cover: "#f6d312", wash: "#f6d312", ink: "#141414", spine: "#c9a900", endpaper: "#141414", size: 1.7, note: "Write the numbers in a square spiral, circle the primes, and diagonal lines appear. Nobody fully knows why.", intro: "Start with one in the middle of the page and walk outward, turning left at every corner.", parts: ["Draw the spiral", "Circle the primes", "Follow the diagonals"] },
+  { id: "hum", title: "Hum", author: "Selma Achterberg", subject: "Sound", pages: 24, level: "Easy", cover: "#0f6155", wash: "#0f6155", ink: "#d9f7e5", spine: "#0a443b", endpaper: "#bff0d4", size: 3.6, note: "Two notes that almost agree will beat like a slow heart. Hum along and feel it happen.", intro: "Hum one long note against the fridge. Slide a little lower and wait for the throb.", parts: ["Find a drone", "Slide off the note", "Count the beats"] },
+  { id: "knot", title: "Knots That Stay", author: "Petra Holm", subject: "Making", pages: 32, level: "Easy", cover: "#b7d2ec", wash: "#b7d2ec", ink: "#141414", spine: "#86aacb", endpaper: "#e8432c", size: 1.75, note: "Three knots cover nearly everything: one that holds, one that slides, one that lets go.", intro: "Friction does the holding. A good knot only decides where the rope squeezes itself.", parts: ["Tie the figure eight", "Slide the hitch", "Undo it in one pull"] },
+  { id: "clock", title: "A Slow Clock", author: "Ravi Menon", subject: "Numbers", pages: 36, level: "Medium", cover: "#171717", wash: "#ef5236", ink: "#f3efe4", spine: "#000000", endpaper: "#ef5236", size: 1.9, note: "Make a sundial from a pencil and a plate, then learn why it disagrees with your phone.", intro: "Noon by the sun and noon by your phone can sit sixteen minutes apart. Both are right.", parts: ["Set the pencil", "Mark each hour", "Correct for the season"] },
+  { id: "echo", title: "Rooms That Echo", author: "Lotte Abara", subject: "Sound", pages: 28, level: "Medium", cover: "#c8b3f1", wash: "#c8b3f1", ink: "#141414", spine: "#9f86d2", endpaper: "#f6d312", size: 1.7, note: "Clap once and a room tells you its size. Learn to hear the walls before you see them.", intro: "Stand in a doorway and clap. The late, softer clap is the far wall answering.", parts: ["Clap in three rooms", "Time the answer", "Soften a wall"] },
+  { id: "snow", title: "Snow, Six Ways", author: "Ida Varga", subject: "Nature", pages: 24, level: "Easy", cover: "#3a2cab", wash: "#3a2cab", ink: "#ffffff", spine: "#281d7d", endpaper: "#cfe3ff", size: 1.75, note: "Every flake keeps six sides and no two keep the same ones. Cut a fair copy from paper.", intro: "Water molecules hold hands at one angle only. Six of those angles close a ring.", parts: ["Why always six", "Fold in twelfths", "Cut and open"] },
+  { id: "crane", title: "Fold a Crane", author: "Emi Sorensen", subject: "Making", pages: 28, level: "Medium", cover: "#f7c3cf", wash: "#f7c3cf", ink: "#141414", spine: "#dc8fa1", endpaper: "#e8432c", size: 1.9, note: "Twenty-two folds, no scissors, one square. The cover is the map: unfold any crane and check.", intro: "Crease every line twice, once each way. Paper remembers, and later it will fold itself.", parts: ["Crease the square", "Collapse the base", "Shape the bird"] },
 ];
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -432,10 +433,10 @@ function mountShelf(root: HTMLElement, on: Handlers) {
     W = root.clientWidth; H = root.clientHeight; phone = W < 760;
     const hero = find(".hb-hero"), top = hero.offsetTop - hero.offsetHeight / 2;
     const head = find(".hb-hero h1"), chips = find(".hb-chips"), bar = find(".hb-bar"), layout = find(".hb-layout");
-    const barEnd = bar.offsetTop + bar.offsetHeight, footStart = layout.offsetTop;
+    const barEnd = bar.offsetTop + bar.offsetHeight, footStart = phone ? layout.offsetTop : H - 38;
     const upper = top - barEnd, lower = footStart - (top + hero.offsetHeight);
     bodies.forEach((b) => sharpen(b, 1));
-    bw = phone ? Math.min(W * 0.3, 150, (Math.min(upper, lower) * 0.86) / RATIO) : clamp(Math.min(W * 0.128, H * 0.215), 120, 320);
+    bw = phone ? Math.min(W * 0.3, 150, (Math.min(upper, lower) * 0.76) / RATIO) : clamp(Math.min(W * 0.128, H * 0.215), 120, 320);
     bh = bw * RATIO;
     root.style.setProperty("--w", `${bw}px`); root.style.setProperty("--h", `${bh}px`); root.style.setProperty("--d", `${bw * 0.085}px`);
     if (phone) {
@@ -509,6 +510,10 @@ function mountShelf(root: HTMLElement, on: Handlers) {
     b.el.style.visibility = b.shade.style.visibility = o < 0.01 ? "hidden" : "visible";
     b.el.classList.toggle("ajar", p.open > 0.002);
     faces(bw * d, bh * d, bw * d * 0.085, Math.max(0, p.open)).forEach((own, i) => (b.faces[i].style.transform = `${body} ${own}`));
+    // A side seen almost edge-on is thinner than a pixel and breaks into dashes, so it fades out below 2px.
+    const sin = (deg: number) => Math.sin((deg * Math.PI) / 180), cos = Math.cos((p.rz * Math.PI) / 180), thick = bw * 0.085 * p.s;
+    const side = Math.abs(sin(ry) * cos - sin(rx) * sin(p.rz)) * thick, end = Math.abs(sin(rx) * cos + sin(ry) * sin(p.rz)) * thick;
+    [side, side, end, end].forEach((width, i) => (b.faces[i].style.opacity = `${clamp(width - 1, 0, 1)}`));
     b.shade.style.transform = `translate(${p.x - bw / 2 + 10 + lift * 26}px,${p.y - bh / 2 + 22 + lift * 46}px) rotate(${p.rz}deg) scale(${p.s * (0.94 - lift * 0.06)})`;
     b.shade.style.opacity = `${o * Math.max(0, 0.8 - lift * 0.35)}`; b.shade.style.zIndex = `${layer - 1}`;
   }
@@ -705,7 +710,7 @@ function Shelf({ lang, setLang }: { lang: Lang; setLang(l: Lang): void }) {
   }, [toast]);
 
   const lesson = LESSONS[shownLesson], results = shown.slice(0, 6);
-  const tint = open === null ? undefined : `color-mix(in srgb, ${lesson.cover} 16%, #f4f1ea)`;
+  const tint = open === null ? undefined : `color-mix(in srgb, ${lesson.wash} 16%, #f4f1ea)`;
   const front = flip % 2 ? flip : flip + 1, back = flip % 2 ? flip + 1 : flip;
   const typed = (e: KeyboardEvent) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setPicked((picked + 1) % Math.max(1, results.length)); }

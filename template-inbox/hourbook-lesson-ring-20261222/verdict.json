@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "e66a2472b2c0d4cbbab90ee97eee01a4c26362a31c8b2388079e79d3d995d3fc",
+      "files": {
+        "preview.html": "3e4270f197e42b667e5e14bdf70bfb1b8856bf91d33a2ede34ef5d328e94d922",
+        "App.tsx": "896ab02ea17fbd51dfa34804c49ce32fb1290fd18b0997944f7ab703b69077ea",
+        "prompt.md": "d56a173f6cbfd74efcd64693ceb3d32633368f9ac322085703133d987deabe60",
+        "cover.webp": "91320406e3cf28615ea12bd4d461d48a205054cd110709d39218b9fc3a38965e",
+        "meta.json": "4ba0cc1dbdc03db7e2970d50a4f5e4ae8e056447a866de950ab6ae7927bafa12"
+      },
+      "startedAt": "2026-12-23T00:17:59.640Z",
+      "selfTest": {
+        "at": "2026-12-23T00:17:58.851Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 340859,
+              "preview.zip": null,
+              "cover.webp": 86434
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 3566,
+              "pageWeightBytes": 996359
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Hourbook",
+                "Hour",
+                "book",
+                "Mara Lindqvist",
+                "Tobias Renn",
+                "Ines Okoro",
+                "Aldo Ferri",
+                "Wren Hadley",
+                "Jun Castellan",
+                "Selma Achterberg",
+                "Petra Holm",
+                "Ravi Menon",
+                "Lotte Abara",
+                "Ida Varga",
+                "Emi Sorensen"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 5
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-23T00:23:35.719Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [
+          {
+            "item": "文字色 2",
+            "from": "#86827a",
+            "to": "#67635a",
+            "where": "muted interface text on #f4f1ea"
+          }
+        ],
+        "contrastAdjustments": [
+          {
+            "from": "#86827a",
+            "to": "#67635a",
+            "where": "muted interface text on #f4f1ea"
+          }
+        ],
+        "notCompared": [
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T00:26:10.682Z",
+        "files": {
+          "first-1440.png": "8d4d038a6055d1c113eec514e127382147052977b390c9732b6b10e123cb481a",
+          "full-1440.png": "e787250d9442589cab215d55ea882565f4510f442080764dedc2063c81e1a6e2",
+          "dense-1440.png": "85893ee18e16d5e7ed3e3d334c058103076090e7b1290616a7f864f1d75fc650",
+          "zh-full-1440.png": "709e28fb669288215421f5d8fcc072e22e26094e3655fc78ca4143b1ac528d40",
+          "first-390.png": "6eeffe58bb179c94e4f9f4c6643391c4689a5aa5b151a5f47d1643f9b8b37e83",
+          "full-390.png": "d04ae3a44e0559e2df87b440f449904bbb451552bc334f008c5dc73ae63ad1a2",
+          "dense-390.png": "38dcaec1e4ed56e0fd5a8b29dcba63415bfc29c6121ec1595d4d4b1273a35588",
+          "zh-full-390.png": "b907bddf305d522e5ecac8e61c2d4950b8ed227bd12b7381cfe1b7698a441474"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T00:29:28.045Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "底部橙色封面 How Bridges Hold 的第三行 Hold",
+                "why": "黑色标题压在黑色桥梁钢架纹理上,笔画和背景混在一起,明显比其他封面标题难读;390 宽度下同样如此"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "搜索框、上排两本书和主标题之间",
+                "why": "上排书的顶边被搜索框压住,底边又几乎贴到主标题 Learn One Odd,上半屏挤在一起,而分类胶囊下方到下排书之间留白宽松,上下疏密不均"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 5,
+            "deductions": []
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "左上角 EN / 中文 切换",
+                "why": "没有白色胶囊底和阴影,而同一行的 Borrowed、底部的 Ring / Table 以及 1440 版的语言切换都有,同类控件样式不统一"
+              }
+            ]
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "左侧黑色封面的右边缘和下边缘、左下黄色封面的右边缘",
+                "why": "旋转后的书边有明显锯齿台阶,没有抗锯齿;1440 版苔藓封面的上边缘也有虚线状锯齿"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "右下角 环形 / 平铺 切换",
+                "why": "控件直接压在红色封面的同心圆图案上,遮住封面右下部分,显得碰撞而不是有意叠放"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 3,
+        "pass": true
+      }
+    },
+    {
+      "round": 2,
+      "digest": "74f5a8671d2e107ff3577c26e8514795666f0d9ea84ac545535b42a59c6fdbe1",
+      "files": {
+        "preview.html": "9076a21cb33a468de2af42831d1139ed049ebbdbbc801c3cc3a2f783d2fc1580",
+        "App.tsx": "1f4a153d8a5517f63ffc5e382266db11c740c72f1166cc7903a7cc52bf9bbe7e",
+        "prompt.md": "7128e4d42c51d0946e26ef3a97b9d2015b3fdf1e46911d0ce28d1bfe22dd7fe0",
+        "cover.webp": "3c368d51d9d403ea85d1461c0c1689a871b059e17324d0b1211a4a1b00005ff1",
+        "meta.json": "4ba0cc1dbdc03db7e2970d50a4f5e4ae8e056447a866de950ab6ae7927bafa12"
+      },
+      "startedAt": "2026-12-23T00:52:42.302Z",
+      "selfTest": {
+        "at": "2026-12-23T01:07:14.452Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 341458,
+              "preview.zip": null,
+              "cover.webp": 81256
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 4326,
+              "pageWeightBytes": 996954
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Hourbook",
+                "Hour",
+                "book",
+                "Mara Lindqvist",
+                "Tobias Renn",
+                "Ines Okoro",
+                "Aldo Ferri",
+                "Wren Hadley",
+                "Jun Castellan",
+                "Selma Achterberg",
+                "Petra Holm",
+                "Ravi Menon",
+                "Lotte Abara",
+                "Ida Varga",
+                "Emi Sorensen"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-23T00:54:17.880Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [
+          {
+            "item": "文字色 2",
+            "from": "#86827a",
+            "to": "#67635a",
+            "where": "muted interface text on #f4f1ea"
+          }
+        ],
+        "contrastAdjustments": [
+          {
+            "from": "#86827a",
+            "to": "#67635a",
+            "where": "muted interface text on #f4f1ea"
+          }
+        ],
+        "notCompared": [
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T01:02:30.535Z",
+        "files": {
+          "first-1440.png": "35bea73066b73340ddd3ac2f808dfdfa51e804791ec5b6e215ca215868849602",
+          "full-1440.png": "83ef84e304cbb3b8e2f0556fb3cd2d4c990bdf9617d0846467753b37cc5016bd",
+          "dense-1440.png": "af38a44ea2cfe4ddfafdf1ec36b3e3d9988166ae0098e208e19108e4ef3b0def",
+          "zh-full-1440.png": "7bfb8664f808704b0cb74bcee05e87e99cf1534c93c3add2405c8d596da0e404",
+          "first-390.png": "ca5a90d9f1efb736810d7d42f6d483057f9ce363ca505d71ffec501f32cbc2de",
+          "full-390.png": "5b74943d7f9ed93d74d6d89fb8bcc4ef6e31fbd9d66a8e92d9af613a849d79d2",
+          "dense-390.png": "902c8e7a5925e060d3f874341c709b615ae518f41714526448d26348eacbf25c",
+          "zh-full-390.png": "b194c170a60341f35bfb5d71f5b954545df54bcfe2ff083f95080d65751936c0"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T01:04:56.841Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "中央大标题和各本封面标题",
+                "why": "全站用同一款中性无衬线体（观感接近 Inter），字距收紧、层级清楚，但字形本身偏通用，品牌辨识度不足"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "顶部两本册子（Rooms That Echo、Snow, Six Ways）底边与大标题之间",
+                "why": "册子底边离标题只有十几像素，明显比标题下方各组间距紧，上半屏显得拥挤"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "大标题第二行 Thing 与 in 之间的内嵌小封面",
+                "why": "米白色小封面和页面底色几乎融在一起，缩小后的黑白格糊成一团，看不出是一本册子"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "大标题第二行“学会”与“一件小事”之间",
+                "why": "内嵌小封面没有显示，留下约一个字宽的空洞，标题像断开或缺图"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "底部“凑近看苔藓”“用二来数数”的上边缘和左侧书脊",
+                "why": "倾斜册子的边缘有锯齿和虚线状断点，不够平滑；first-1440.png 右上 Fold a Crane 的书脊也有同样问题"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 3,
+        "pass": true
+      }
+    }
+  ]
+}
