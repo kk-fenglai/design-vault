@@ -527,9 +527,9 @@
     {
       "slot": "cta",
       "ratio": "2.25:1",
-      "source": "unsplash",
-      "url": "https://images.unsplash.com/photo-1633379207988-01066ba8a55d?w=1920&q=80&auto=format&fit=crop",
-      "credit": "Unsplash — https://unsplash.com/photos/a-drink-with-a-straw-in-it-sitting-on-a-table-JesLJI3-9aM"
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/34710476/pexels-photo-34710476.jpeg?auto=compress&cs=tinysrgb&w=1920",
+      "credit": "Pexels, Nguyễn Tiến Thịnh — https://www.pexels.com/photo/iced-coffee-on-wooden-table-with-tropical-vibes-34710476/"
     }
   ],
   "responsive": {

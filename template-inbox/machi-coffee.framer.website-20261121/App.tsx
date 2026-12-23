@@ -141,7 +141,7 @@ const CONTENT = {
     ],
   },
   cta: {
-    photoAlt: { en: "Iced drink with a striped straw on a sunny garden table", zh: "阳光花园桌上插着条纹吸管的冰饮" },
+    photoAlt: { en: "Iced milk coffee with a straw on a sunlit wooden table outdoors", zh: "户外木桌上插着吸管的冰奶咖啡，阳光斜照" },
     title1: { en: "Clear ice. Honest beans.", zh: "透亮冰块，诚实好豆，" },
     title2: { en: "A better cold brew.", zh: "一杯更好的冷萃。" },
   },
@@ -190,7 +190,7 @@ const PHOTOS = {
     "https://images.unsplash.com/photo-1560351520-48e05f3d7d16?w=800&q=80&auto=format&fit=crop",
   ],
   story: "https://images.pexels.com/photos/12652901/pexels-photo-12652901.jpeg?auto=compress&cs=tinysrgb&w=1800",
-  cta: "https://images.unsplash.com/photo-1633379207988-01066ba8a55d?w=1920&q=80&auto=format&fit=crop",
+  cta: "https://images.pexels.com/photos/34710476/pexels-photo-34710476.jpeg?auto=compress&cs=tinysrgb&w=1920",
 };
 
 const pick = (text: Text, lang: Lang) => (typeof text === "string" ? text : text[lang] || text.en);
@@ -565,8 +565,8 @@ function PhotoCta() {
   const t = useT();
   return (
     <section className="relative h-[560px] overflow-hidden bg-accent md:h-[640px] min-[1470px]:h-[820px]">
-      <Photo src={PHOTOS.cta} alt={t(CONTENT.cta.photoAlt)} loading="lazy" className="absolute inset-0 size-full object-cover" />
-      <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, rgba(12,14,15,0.5) 0%, rgba(12,14,15,0.18) 35%, rgba(12,14,15,0) 60%)" }} />
+      <Photo src={PHOTOS.cta} alt={t(CONTENT.cta.photoAlt)} loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_73%]" />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, rgba(12,14,15,0.5) 0%, rgba(12,14,15,0.36) 38%, rgba(12,14,15,0) 58%)" }} />
       <motion.div {...reveal(80)} className="relative mx-auto w-full max-w-[1414px] px-5 pt-12 md:px-8 md:pt-14 min-[1470px]:pt-[72px]">
         <h2 className="max-w-[560px] text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-white md:text-[40px] min-[1470px]:max-w-[640px] min-[1470px]:text-[48px]">
           {t(CONTENT.cta.title1)}
