@@ -4,7 +4,8 @@ import { type Target, toolList, toolName } from "./tool-names.ts";
 
 type Text = Record<Locale, string>;
 
-const sendTo = (target: Target): Text => ({ zh: `交给 ${toolName(target, "zh")}`, en: `Send to ${toolName(target, "en")}` });
+/** 页脚只是打开官网,不带模板内容,所以不能写成「交给」 */
+const openTool = (target: Target): Text => ({ zh: `打开 ${toolName(target, "zh")}`, en: `Open ${toolName(target, "en")}` });
 
 export const siteConfig = {
   name: "designvault",
@@ -44,9 +45,9 @@ export const siteConfig = {
     {
       title: { zh: "使用", en: "Use" },
       links: [
-        { label: sendTo("claude"), href: "https://claude.ai" },
-        { label: sendTo("cursor"), href: "https://cursor.com" },
-        { label: sendTo("deepseek"), href: "https://chat.deepseek.com" },
+        { label: openTool("claude"), href: "https://claude.ai" },
+        { label: openTool("cursor"), href: "https://cursor.com" },
+        { label: openTool("deepseek"), href: "https://chat.deepseek.com" },
       ],
     },
     {

@@ -1,5 +1,20 @@
 # 更改记录
 
+## 2026-12-23 · 点进模板之前先说清楚要付出什么
+
+- 卡片:没解锁的模板带锁和「需解锁」,已解锁的人看不到;有许可例外的模板显示限制。访客状态由布局查一次后传给所有卡片
+- Explore 顶部写明解锁规则,并链接到免费样板;样板下架时,这里、解锁卡片和教程里的入口一起消失
+- 发布教程:没解锁时第一步是先解锁;补上收不到表单、AI 没做对或没做完、内容太长、只有手机四种情况。2026-12-23 查的官方文档:
+  - 表单:https://docs.netlify.com/manage/forms/setup/ 、https://docs.netlify.com/manage/forms/notifications/
+  - 拖文件夹发布(没有提到手机):https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+  - 对话太长时新开对话:https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+  - 可以上传 HTML 和截图:https://support.claude.com/en/articles/8241126-upload-files-to-claude
+  - 手机上也能生成文件:https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+  - 换设备后对话还在:https://claude.com/download
+- 手机访客的预览默认是手机尺寸,由服务端按请求头判断
+- 页脚「交给 X」改成「打开 X」:它只是打开官网
+- 手机顶栏:收小间距,360 宽时英文「Sign in」和站长的后台按钮不再被切掉;宽度小于 360 时只留图标、不显示网站名,第二行菜单的间距也收小,320 宽放得下。按钮大小和字号不变
+
 ## 2026-12-23 · 搜索先认类型,结果和输入绑定
 
 - `search-words.ts` / `search.ts`:查询先认出行业、功能区、内页或免费样板,类型对的排在碰巧写到同一个词的前面;连写的中文能拆开(产品官网、企业官网),常见拼错能认出来(sass、portfoilo),AI 不再命中含 ai 的英文单词;没结果时的推荐加上 SaaS 和 AI

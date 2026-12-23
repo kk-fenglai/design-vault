@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <LocaleProvider locale={locale}>
       <JsonLd data={websiteLd(locale)} />
-      <SiteShell user={user && { isAdmin: user.isAdmin }}>
+      <SiteShell user={user && { isAdmin: user.isAdmin, unlockedAll: user.unlockedAll, freeItemId: user.freeItemId }}>
         {children}
       </SiteShell>
     </LocaleProvider>

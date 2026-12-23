@@ -42,6 +42,8 @@ const zh = {
     } as Record<Scope, string>,
     count: (n: number) => `${n} 个模板`,
     browse: "进入浏览",
+    unlockRule: "预览不用注册。要拿走模板需要先解锁：注册可以免费解锁 1 个，邀请 1 位朋友注册后全部解锁。带锁的就是还没解锁的模板。",
+    trySample: (title: string) => `先试免费样板，无需注册：${title}`,
     latestSites: "最新行业模板",
     empty: "模板库还是空的",
   },
@@ -62,7 +64,7 @@ const zh = {
     empty: "这里还没有模板",
     comingSoon: "站长正在整理中,稍后再来看看",
   },
-  card: { featured: "精选", prompt: "提示词", source: "源码", copied: "已复制" },
+  card: { featured: "精选", prompt: "提示词", source: "源码", copied: "已复制", locked: "需解锁" },
   detail: {
     draft: "草稿 · 仅站长可见",
     views: (n: number) => `${n} 次浏览`,
@@ -108,6 +110,8 @@ const zh = {
     goLiveTitle: "从模板到顾客能打开的网址",
     goLiveIntro:
       "第一次做，推荐用 Claude 生成页面，再用 Netlify Drop 发布。两家都有免费方案，各要注册一个账号。请在电脑上操作。",
+    goLiveUnlock: "先用本页上方的「解锁提示词与源码」解锁这个模板。解锁后，那个位置会换成「交给 AI 构建」。",
+    goLiveSample: "不想注册，可以先用免费样板",
     goLive: [
       "在本页的「交给 AI 构建」里选 Claude，把内容粘贴进去，发送。免费方案有用量限制，用完了要等额度恢复。",
       "页面出来后，把你的店名、地址、电话、营业时间、商品和价格发给它，让它换掉模板里的内容。告诉它没提供的信息不要自己编。",
@@ -117,6 +121,25 @@ const zh = {
       "新账号发布的网站默认只有你自己能看。在 Netlify 的项目里选「Make public」设为公开，再用没登录 Netlify 的手机打开网址。能打开，就可以发给顾客了。",
       "以后要改内容，让 Claude 改好文件，再把整个文件夹拖到这个项目的「Production deploys」区域，网址不变。",
       "可选：想用自己的域名，先买一个（另外付费，一般按年续费），再到项目的「Domain management」里添加，并按提示修改域名的 DNS 设置。不绑定也能用 netlify.app 网址。",
+    ],
+    // 第三方工具的说法都按官方文档写,出处见 docs/changelog.md(2026-12-23);改之前先重新查
+    goLiveHelp: [
+      {
+        q: "顾客填的表单，我能收到吗？",
+        a: "默认收不到。订位、下单、联系表单只是样子，填了不会发给你。最简单的办法是让 Claude 把表单换成你的电话、邮箱或聊天软件链接。想保留表单，可以用 Netlify 的表单功能：让 Claude 把表单直接写在 HTML 里，并在 <form> 标签上加 name 和 data-netlify=\"true\"；在 Netlify 项目的「Forms」里点「Enable form detection」，再把文件夹重新拖上去；然后到「Submission notifications」设置邮件通知。最后自己填一次，确认能收到。",
+      },
+      {
+        q: "AI 做得不对，或者没做完怎么办？",
+        a: "告诉它哪里不对、要改成什么，一次说一两处，也可以附上截图。没做完就说：「页面还没做完，请补完整，再给我完整的 index.html。」如果提示对话太长，就新开一个对话，把已有的 index.html 传上去，再说要改什么。",
+      },
+      {
+        q: "内容太长，贴不进去怎么办？",
+        a: "回到本页，在「设计提示词」里点「复制提示词」，只贴这一段，不贴源码。提示词里已经写了页面的样子，做出来的细节可能和预览有些差别。",
+      },
+      {
+        q: "我只有手机怎么办？",
+        a: "挑模板、让 Claude 做页面和改内容，都可以在手机上做。发布要把文件夹拖进 Netlify，它的说明没有提到手机怎么做，所以这一步请借一台电脑：登录同一个 Claude 账号，打开原来的对话下载文件，再从「新建一个文件夹」那步接着做。",
+      },
     ],
     goLiveNote:
       `Netlify 免费方案每月有 300 点额度，每次发布用 15 点，顾客访问也会用。额度用完后网站会暂停，要等下个计费周期或升级付费。规则可能调整，以 Netlify 当前说明为准。备选：Claude 和 ChatGPT 只在部分国家和地区提供，用不了可以选 DeepSeek；发布也可以用 Cloudflare Drop。${toolName("cursor", "zh")}是给开发者用的编程工具，新手不用选它。`,
@@ -697,6 +720,8 @@ const en: Messages = {
     },
     count: (n: number) => `${n} ${n === 1 ? "template" : "templates"}`,
     browse: "Browse",
+    unlockRule: "Previews need no account. To take a template with you, unlock it first: sign up to unlock 1 for free, or get 1 friend to sign up and unlock them all. A lock marks the ones you haven't unlocked.",
+    trySample: (title: string) => `Try the free sample, no sign-up: ${title}`,
     latestSites: "Latest industry sites",
     empty: "The library is still empty",
   },
@@ -719,7 +744,7 @@ const en: Messages = {
     empty: "No templates here yet",
     comingSoon: "New templates are on the way, check back soon",
   },
-  card: { featured: "Featured", prompt: "Prompt", source: "Source", copied: "Copied" },
+  card: { featured: "Featured", prompt: "Prompt", source: "Source", copied: "Copied", locked: "Locked" },
   detail: {
     draft: "Draft · admin only",
     views: (n: number) => `${n} ${n === 1 ? "view" : "views"}`,
@@ -765,6 +790,8 @@ const en: Messages = {
     goLiveTitle: "From template to a web address customers can open",
     goLiveIntro:
       "First time? Use Claude to make the page and Netlify Drop to publish it. Both have a free plan, and you need an account with each. Do this on a computer.",
+    goLiveUnlock: "First unlock this template with \"Unlock prompt & source\" higher up on this page. \"Build with AI\" then appears in its place.",
+    goLiveSample: "Rather not sign up? Use the free sample",
     goLive: [
       "In \"Build with AI\" on this page, pick Claude, paste the content and send it. The free plan has a usage limit. If you reach it, wait for it to reset.",
       "When the page appears, send Claude your shop name, address, phone number, opening hours, products and prices, and ask it to replace the template's content. Tell it not to make up anything you haven't given it.",
@@ -774,6 +801,24 @@ const en: Messages = {
       "On a new account, only you can see the site at first. In your Netlify project, choose \"Make public\", then open the address on a phone that isn't logged in to Netlify. If it opens, send it to your customers.",
       "To change something later, have Claude update the file, then drag the whole folder onto the \"Production deploys\" area of the same project. The address stays the same.",
       "Optional: to use your own domain, buy one (a separate cost, usually renewed yearly) and add it under \"Domain management\" in the project, then update the domain's DNS settings as instructed. The netlify.app address works without it.",
+    ],
+    goLiveHelp: [
+      {
+        q: "Will I receive what customers type into a form?",
+        a: "Not by default. Booking, order and contact forms only look real, and nothing is sent to you. The simplest fix is to ask Claude to replace the form with your phone number, email or a messaging link. To keep the form, you can use Netlify's form feature. Ask Claude to write the form directly in the HTML and add name and data-netlify=\"true\" to the <form> tag. In your Netlify project, open \"Forms\" and choose \"Enable form detection\", then drag the folder in again. Set up email under \"Submission notifications\". Then fill in the form yourself to check that it reaches you.",
+      },
+      {
+        q: "What if the AI gets it wrong or doesn't finish?",
+        a: "Tell it what is wrong and what you want instead, one or two things at a time. You can attach a screenshot. If the page is unfinished, send: \"The page isn't finished. Please complete it and give me the whole index.html.\" If it says the chat is too long, start a new chat, upload the index.html you have and say what to change.",
+      },
+      {
+        q: "What if the content is too long to paste?",
+        a: "Come back to this page, choose \"Copy prompt\" under \"Design prompt\" and paste only that, without the source. The prompt already describes the page. Small details may differ from the preview.",
+      },
+      {
+        q: "What if I only have a phone?",
+        a: "You can pick a template, have Claude make the page and change its content on a phone. Publishing means dragging a folder into Netlify, and its guide doesn't cover phones, so borrow a computer for that part. Log in to the same Claude account, open your chat, download the file and carry on from the \"Make a new folder\" step.",
+      },
     ],
     goLiveNote:
       `Netlify's free plan includes 300 credits a month. Each publish uses 15, and customer visits use some too. If they run out, the site pauses until the next billing cycle or until you upgrade. These rules can change, so check Netlify's current terms. Other options: Claude and ChatGPT are only offered in some countries and regions, so try DeepSeek if you can't use them. You can also publish with Cloudflare Drop. ${toolName("cursor", "en")} is a coding tool for developers, so beginners can skip it.`,
