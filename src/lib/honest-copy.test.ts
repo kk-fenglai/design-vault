@@ -119,7 +119,9 @@ test("a template with no preview only says the prompt is viewable to people who 
   }
 });
 
-test("the footer says prompts and source need a sign-up", () => {
+test("the footer says free samples can be copied right away and other templates need a sign-up", () => {
+  assert.match(siteConfig.footerBlurb.zh, /免费样板可以直接复制/);
+  assert.match(siteConfig.footerBlurb.en, /Free samples can be copied right away/);
   assert.match(siteConfig.footerBlurb.zh, /注册/);
   assert.match(siteConfig.footerBlurb.en, /sign up/i);
   assert.doesNotMatch(siteConfig.footerBlurb.zh, /开放复制/);
