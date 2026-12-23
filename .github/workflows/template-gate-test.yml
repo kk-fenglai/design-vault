@@ -1,5 +1,6 @@
 name: Template gate tests
 
+# 只在 PR 上跑:合并进 main 的内容在 PR 上已经测过,每次约 11 分钟,不重复跑。前提是合并前 PR 已并入最新 main
 on:
   pull_request:
     paths:
@@ -14,11 +15,6 @@ on:
       - "src/lib/upload-plan.ts"
       - ".github/workflows/upload-template.yml"
       - ".github/workflows/template-gate-test.yml"
-  push:
-    branches: [main]
-    paths:
-      - ".claude/skills/site-to-template/scripts/**"
-      - "scripts/upload-template.mjs"
 
 permissions:
   contents: read

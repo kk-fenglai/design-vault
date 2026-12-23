@@ -131,6 +131,17 @@ export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
 }
 
 /**
+ * 模板页面在预览框和新窗口里的地址。中文界面带上 ?lang=zh,模板打开就是中文;沙箱里读不到本站的 cookie,只能靠地址传。
+ * 模板页面默认英文,所以英文不带参数。version 变化时换地址,替换文件后强制刷新
+ */
+export function previewPageUrl(fileAddress: string, locale: "zh" | "en", version?: number) {
+  const query = new URLSearchParams();
+  if (version) query.set("v", String(version));
+  if (locale === "zh") query.set("lang", "zh");
+  return query.size ? `${fileAddress}?${query}` : fileAddress;
+}
+
+/**
  * 列表页用的精简字段,也是 db.json 里每条记录的样子;
  * 提示词和源码全文另存在 content/<id>.json,只有详情页和后台编辑才读
  */
@@ -162,13 +173,18 @@ export function categoryPath({ scope, category }: CategoryRef) {
   return `${SCOPE_PATH[scope]}?cat=${encodeURIComponent(category)}`;
 }
 
+/** 访客搜「行业 + 区块」、但没有两样都符合的模板时:认出的两个分类(按中文存储),和实际列出了哪几组替代 */
+export type NearMiss = { section: string; industry: string; lists: "both" | "section" | "site" };
+
 /** GET /api/search 的响应 */
 export type SearchResult = {
   items: SearchHit[];
   /** 命中总数,可能比 items 多 */
   total: number;
-  /** 结果没列全、且超过一半在同一个分类时才有 */
+  /** 结果没列全时可以去看全部的分类:超过一半结果所在的那个;nearMiss 时是没列全的那一组 */
   mainCategory?: CategoryRef;
+  /** 有它就表示结果都不是完全匹配:界面要说明,按回车不打开 */
+  nearMiss?: NearMiss;
   /** 没有结果时推荐的分类 */
   suggestions: CategoryRef[];
 };

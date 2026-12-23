@@ -26,7 +26,11 @@ export default async function AccountPage() {
       unlockedAll={user.unlockedAll}
       inviteCode={user.inviteCode}
       invited={invited}
-      freeItem={freeItem && { id: freeItem.id, title: itemText(freeItem, locale).title, published: freeItem.status === "published" }}
+      freeItem={
+        user.freeItemId
+          ? { id: user.freeItemId, title: freeItem && itemText(freeItem, locale).title, published: freeItem?.status === "published" }
+          : null
+      }
       marketing={user.marketingOptIn}
       hasPassword={user.hasPassword}
     />

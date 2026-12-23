@@ -4,7 +4,7 @@ import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { fileUrl, htmlFilename, type VaultItem } from "@/lib/types";
+import { fileUrl, htmlFilename, previewPageUrl, type VaultItem } from "@/lib/types";
 import { ScaledFrame } from "./item-preview";
 import { useT } from "./locale";
 
@@ -21,7 +21,7 @@ const action =
 
 /**
  * 模板预览面板:HTML/整站可切换设备尺寸并交互,媒体直接展示。
- * version 变化时给文件地址加查询参数,替换文件后强制刷新。
+ * version 变化时给文件地址加查询参数,替换文件后强制刷新。中文界面让模板直接显示中文(previewPageUrl)。
  */
 export function TemplatePreview({
   item,
@@ -45,7 +45,7 @@ export function TemplatePreview({
   const [device, setDevice] = useState<(typeof DEVICES)[number]>(() => DEVICES.find((d) => d.key === initialDevice)!);
   const bust = (url: string) => (version ? `${url}?v=${version}` : url);
   const draft = item.status === "draft";
-  const pageUrl = item.entry && (!draft || draftBase) ? bust(fileUrl(item.id, item.entry, draft ? draftBase : undefined)) : null;
+  const pageUrl = item.entry && (!draft || draftBase) ? previewPageUrl(fileUrl(item.id, item.entry, draft ? draftBase : undefined), locale, version) : null;
   const coverUrl = item.cover ? bust(fileUrl(item.id, item.cover)) : null;
 
   return (
@@ -123,7 +123,7 @@ export function TemplatePreview({
           <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
         )
       ) : draft && item.entry ? null : (
-        <p className="px-4 py-16 text-center text-sm text-white/50">{t.preview.none}</p>
+        <p className="px-4 py-16 text-center text-sm text-white/50">{locked ? t.preview.noneLocked : t.preview.none}</p>
       )}
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { getLocale, getMessages } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={t.htmlLang}>
       <body className="min-h-screen font-sans">
         {children}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

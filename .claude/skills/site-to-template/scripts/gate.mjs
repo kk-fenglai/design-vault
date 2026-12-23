@@ -21,6 +21,7 @@ import { browserChecks, originality } from "./gate/browser-checks.mjs";
 import { launch, servePackage } from "./gate/browser.mjs";
 import { fingerprint } from "./gate/fingerprint.mjs";
 import { sourceDomain, sourceUrl, staticChecks } from "./gate/static-checks.mjs";
+import { usabilityChecks } from "./gate/usability-checks.mjs";
 import { currentRound, emptyVerdict, finalize, GateError, readVerdict, REVIEW_ITEMS, REVIEW_MIN_ITEM, REVIEW_MIN_TOTAL, reviewErrors, roundStatus, verifyVerdict, writeVerdict } from "./gate/verdict.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -63,7 +64,7 @@ async function selfTest(dir, { ci, retries = 0, track }) {
     if (!failed.length || attempt >= retries || !failed.every((c) => NETWORK_CHECKS.has(c.name))) break;
     console.log(`外部资源加载失败,重试第 ${attempt + 1} 次`);
   }
-  const checks = [...fixed, ...browser, await i18nCheck(dir), await appCheck(dir)];
+  const checks = [...fixed, ...browser, await i18nCheck(dir), await appCheck(dir), ...(await usabilityChecks(dir))];
   if (!ci && track === "live") {
     const url = sourceUrl(readme);
     checks.push(url ? await originality(dir, url) : { id: 12, name: "originality", pass: false, details: ["live 线要比对原站:README 的来源行里没有可打开的网址"] });
@@ -72,9 +73,11 @@ async function selfTest(dir, { ci, retries = 0, track }) {
   return { at: now(), ci: Boolean(ci), pass: checks.every((c) => c.pass), checks };
 }
 
+const grade = (c) => (c.warn ? "WARN" : c.pass ? "PASS" : "FAIL");
+
 function printChecks(selfTestResult) {
   for (const c of selfTestResult.checks) {
-    console.log(`${c.pass ? "PASS" : "FAIL"}  ${String(c.id).padStart(2)} ${c.name}${c.metrics ? `  ${JSON.stringify(c.metrics)}` : ""}`);
+    console.log(`${grade(c)}  ${String(c.id).padStart(2)} ${c.name}${c.metrics ? `  ${JSON.stringify(c.metrics)}` : ""}`);
     for (const d of c.details) console.log(`        ${d}`);
   }
   console.log(selfTestResult.pass ? "自动测试:全部通过" : "自动测试:不通过");
@@ -143,7 +146,7 @@ function summary(r) {
     "",
     "| 项 | 结果 |",
     "|---|---|",
-    ...r.selfTest.checks.map((c) => `| ${c.id} ${c.name} | ${c.pass ? "PASS" : `FAIL ${cell(c.details.slice(0, 3).join("; "))}`} |`),
+    ...r.selfTest.checks.map((c) => `| ${c.id} ${c.name} | ${c.details.length ? `${grade(c)} ${cell(c.details.slice(0, 3).join("; "))}` : grade(c)} |`),
     "",
     ...r.errors.map((e) => `- ✗ ${cell(e)}`),
     "",

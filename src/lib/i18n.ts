@@ -1,7 +1,8 @@
 // 前台和后台的中英文案;不带 "use client",服务端组件和客户端组件都能用。
 // 模板的标题、简介、标签是站长上传的内容,不在这里翻译;分类存的是中文,只在显示时翻译。
 import { type Target, toolList, toolName, TOOLS } from "./tool-names.ts";
-import type { ItemKind, Scope, Status } from "./types";
+import type { SearchFailure } from "./search-state.ts";
+import type { ItemKind, NearMiss, Scope, Status } from "./types";
 
 export type Locale = "zh" | "en";
 export const LOCALES: Locale[] = ["zh", "en"];
@@ -25,11 +26,14 @@ const zh = {
   navShort: { explore: "浏览", sections: "功能区", sites: "行业整站", inner: "内页" },
   scope: { section: "功能区模板", site: "行业整站模板", inner: "内页模板" } as Record<Scope, string>,
   landing: {
-    tag: "提示词 + 源码 · 直接交给 AI",
-    titleA: "好设计,",
-    titleB: "交给 AI 一键复刻",
-    body: `每个模板都附带设计提示词和 React 源码,一键复制,粘贴到 ${toolList("zh")},就能生成你的页面。`,
+    tag: "现成的网页模板",
+    titleA: "好设计，",
+    titleB: "让 AI 照着做",
+    body: `挑一个模板，复制内容，粘贴到 ${toolName("claude", "zh")} 这类 AI 工具，它会照着做出网页。`,
     cta: "开始进入",
+    unlock: "注册可以免费解锁 1 个模板，邀请 1 位朋友注册后全部解锁。",
+    publish: "发布到网上要用电脑，推荐免费注册 Claude 和 Netlify 两个账号。",
+    steps: "看发布步骤",
   },
   explore: {
     title: "选择模板类型",
@@ -203,6 +207,7 @@ const zh = {
         a: "打开模板详情页,在「交给 AI 构建」里选一个工具。网站会先把提示词和源码打包成构建包,复制到剪贴板,再弹出说明,告诉你怎么粘贴、需要什么账号。看完点「打开」,才会在新窗口打开这个工具。把构建包粘贴到输入框并发送,AI 就会生成页面。内容较短时,输入框里可能已经填好,检查后发送即可。",
       },
       {
+        id: "go-live",
         q: "生成好的页面怎么变成顾客能打开的网址？",
         a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。有单页 HTML 的模板，在「HTML」标签里点「下载」（没解锁的要先解锁），把文件改名为 index.html，再让 Claude 只改内容，不用重做整页。没有的，就让 Claude 把页面做成一个能双击打开的 index.html 并下载。把 index.html 放进文件夹，再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
       },
@@ -224,6 +229,7 @@ const zh = {
     download: "下载",
     model: "3D 模型",
     none: "这个模板没有预览,可以直接查看提示词和源码。",
+    noneLocked: "这个模板没有预览，解锁后可以查看提示词和源码。",
     frameTitle: "预览",
     draftOnly: "这是草稿，完整预览只在后台打开。",
     draftOpen: "去后台预览",
@@ -240,6 +246,7 @@ const zh = {
       copying: "正在复制构建包…",
       copied: "构建包已复制到剪贴板。内容很长，大部分是写给 AI 看的英文说明，不用自己读。",
       copyFailed: "没能自动复制。请先点「取消」，再点「下载 .md」，把下载的文件内容交给 AI。",
+      model: "这个模板带 3D 模型，AI 工具没有你的登录状态，下载不了。请先关掉这个窗口，点预览上方的「3D 模型」下载，再自己放进项目。",
       paste: (name: string) => `打开 ${name} 后，要自己粘贴到输入框再发送。手机上长按输入框，选「粘贴」。`,
       prefilled: (name: string) => `打开 ${name} 后，内容可能已经填好。如果输入框是空的，就自己粘贴（手机上长按输入框，选「粘贴」），再发送。`,
       cursorPaste: `这次内容太长，不能自动填好，会打开 ${TOOLS.cursor.name} 官网。请在 ${TOOLS.cursor.name} 应用里打开你的项目，把内容粘贴到对话框再发送。`,
@@ -259,8 +266,22 @@ const zh = {
     placeholder: "搜索模板标题、标签、分类…",
     none: "没有匹配的模板",
     noneTryCategories: "没有匹配的模板,看看这些分类",
-    more: (n: number) => `还有 ${n} 个结果`,
+    searching: "搜索中…",
+    failed: {
+      offline: "连不上网络,这次没有搜。请检查网络后重试。",
+      server: "搜索暂时出错了,不是没有模板。请稍后重试。",
+    } satisfies Record<SearchFailure, string>,
+    retry: "重试",
+    showRest: (n: number) => `显示其余 ${n} 个结果`,
     viewCategory: (category: string) => `去「${category}」分类看全部`,
+    nearMiss: ({ section, industry, lists }: NearMiss) =>
+      `还没有「${industry}」类的「${section}」。${
+        {
+          both: `下面不是完全匹配：先列其他「${section}」，再列「${industry}」类的整站。`,
+          section: `下面不是完全匹配，是其他「${section}」。`,
+          site: `下面不是完全匹配，是「${industry}」类的整站。`,
+        }[lists]
+      }`,
   },
   login: {
     title: "登录 / 注册",
@@ -291,7 +312,7 @@ const zh = {
     existsAccountLink: "「我的账号」设置。",
     existsIgnored: "邀请码和邮件通知的选择只对新账号有效，这次没有使用。",
     existsContinue: "继续",
-    marketing: "有新模板时发邮件通知我(随时可以取消)",
+    marketing: "同意以后接收新模板的通知邮件（可随时在「我的账号」关闭）",
     agree: "继续即表示你已阅读",
     privacy: "隐私说明",
     and: "和",
@@ -314,7 +335,7 @@ const zh = {
     guest: "用邮箱免费注册,就能免费解锁 1 个模板;邀请 1 位朋友注册,永久解锁全部模板。另有一个样板无需注册,打开就能用,也不占这次免费机会。",
     signUp: "免费注册解锁",
     trySample: "先看免费样板(无需注册)",
-    free: "你有 1 次免费解锁。用在这个模板上后永久有效,不能更换。",
+    free: "你有 1 次免费解锁。用在这个模板上后不能更换；只要模板没有下架，就一直能用。",
     useFree: "用免费次数解锁",
     confirm: "确认,就用在这个模板",
     used: "你的免费次数已经用在另一个模板上。",
@@ -335,6 +356,7 @@ const zh = {
     status: "解锁状态",
     statusAll: "已解锁全部模板",
     statusFree: "已免费解锁 1 个模板",
+    statusFreeWithdrawn: "免费次数已用，但那个模板已下架",
     statusNone: "还没有解锁模板",
     inviteTitle: "邀请朋友,解锁全部模板",
     inviteBody: "把下面的链接发给朋友。TA 用新邮箱注册成功后,你就永久解锁全部模板。朋友也可以在注册时手动填写你的邀请码。",
@@ -342,9 +364,10 @@ const zh = {
     invited: (n: number) => `已成功邀请 ${n} 人`,
     freeTitle: "免费解锁",
     freeUnused: "还没用。免费样板不占这次机会;打开其他模板的详情页就可以用。",
+    freeDeleted: "已用在一个已下架的模板上。",
     freeUsed: "已用在:",
     freeWithdrawn: "（已下架）",
-    marketing: "有新模板时发邮件通知我",
+    marketing: "同意以后接收新模板的通知邮件",
     saved: "已保存",
     passwordTitle: "登录密码",
     passwordSet: "已设置。想换的话在下面输入新密码。",
@@ -371,11 +394,11 @@ const zh = {
   },
   privacy: {
     title: "隐私说明",
-    updated: "更新于 2026-11-22",
+    updated: "更新于 2026-12-23",
     sections: [
       { h: "我们收集什么", p: "注册时只收集你的邮箱地址;另外记录注册时间、注册时的 IP 地址(用于防止刷号)、邀请关系、解锁状态,以及你是否愿意接收新模板通知邮件。" },
       { h: "用来做什么", p: "邮箱用于发送登录验证码和识别你的账号;只有你主动勾选同意后,我们才会给你发新模板通知邮件。我们不出售、不出租你的信息。" },
-      { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件;以后的每封通知邮件里也会有退订链接。" },
+      { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件。" },
       { h: "保存与删除", p: "数据保存在我们使用的云数据库中。你可以随时在「我的账号」页面底部(或 iOS App 的「我的」页面)删除账号,邮箱、密码、邀请链接和解锁记录会立即清除。" },
       { h: "Cookie", p: "我们只使用必要的 cookie:登录状态、界面语言,以及你通过邀请链接打开网站时记下的邀请码(30 天)。没有广告 cookie。访问统计不使用 cookie,见下一节。" },
       { h: "访问统计", p: "我们使用 Vercel Web Analytics 统计页面访问,以及少量操作(注册、解锁模板、复制提示词、点击「交给 AI 构建」、下载源码或 3D 模型)。它不使用 cookie,也不收集邮箱、提示词、源码正文或邀请码;事件里只带模板编号、界面语言和所点工具的名称。数据由 Vercel 按其自身政策保存。除此之外没有别的跟踪。" },
@@ -729,11 +752,14 @@ const en: Messages = {
   navShort: { explore: "Explore", sections: "Sections", sites: "Industries", inner: "Inner Pages" },
   scope: { section: "Section Templates", site: "Industry Sites", inner: "Inner Pages" },
   landing: {
-    tag: "Prompts + Source · Ready for AI",
+    tag: "Ready-made web page templates",
     titleA: "Great design,",
-    titleB: "rebuilt by AI in one click",
-    body: `Every template comes with a design prompt and React source. Copy it in one click, then paste it into ${toolList("en")} to get your page.`,
+    titleB: "rebuilt by AI",
+    body: `Pick a template, copy it and paste it into an AI tool like ${toolName("claude", "en")}. The AI builds a page from it.`,
     cta: "Get started",
+    unlock: "Sign up free to unlock 1 template. Get 1 friend to sign up and unlock them all.",
+    publish: "To publish, use a computer. We suggest free Claude and Netlify accounts.",
+    steps: "See the steps",
   },
   explore: {
     title: "Choose a template type",
@@ -906,6 +932,7 @@ const en: Messages = {
         a: "Open a template and pick a tool under \"Build with AI\". Design Vault first bundles the prompt and source into a build package and copies it to your clipboard. A note then explains how to paste it and which account you need. The tool opens in a new window only when you click \"Open\". Paste the package into the message box and send it, and the AI generates the page. If the package is short, the box may already be filled in, so check it and send.",
       },
       {
+        id: "go-live",
         q: "How do I turn the generated page into a web address customers can open?",
         a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. If the template has a single-page HTML file, unlock it if it is locked, choose \"Download\" under the \"HTML\" tab, rename the file to index.html and have Claude change only the content, with no need to rebuild the page. If it doesn't, ask Claude to turn the page into one index.html file that opens with a double-click, and download it. Put index.html in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
       },
@@ -927,13 +954,14 @@ const en: Messages = {
     download: "Download",
     model: "3D model",
     none: "This template has no preview. You can still view its prompt and source below.",
+    noneLocked: "This template has no preview. Unlock it to view its prompt and source.",
     frameTitle: "Preview",
     draftOnly: "This is a draft. The full preview only opens in the admin.",
     draftOpen: "Preview in admin",
   },
   handoff: {
     title: "Build with AI",
-    body: "Bundles the prompt and source into a build task, with instructions tailored to each tool.",
+    body: "Bundles the prompt and source into a build task, with instructions tailored to each tool. Pick a tool, copy the package first, then paste it there and send.",
     copy: "Copy package",
     downloadMd: "Download .md",
     copied: "Build package copied",
@@ -943,6 +971,7 @@ const en: Messages = {
       copying: "Copying the build package…",
       copied: "The build package is on your clipboard. It is long and mostly technical notes for the AI, so you don't need to read it.",
       copyFailed: "Copying didn't work. Choose \"Cancel\", then \"Download .md\", and give the contents of that file to the AI.",
+      model: "This template comes with a 3D model. The AI tool isn't signed in as you, so it can't download the file. Close this window, download it with the \"3D model\" button above the preview, then add it to your project yourself.",
       paste: (name: string) => `After ${name} opens, paste it into the message box yourself and send it. On a phone, press and hold the box, then choose Paste.`,
       prefilled: (name: string) => `After ${name} opens, the message may already be filled in. If the box is empty, paste it yourself (on a phone, press and hold the box, then choose Paste). Then send it.`,
       cursorPaste: `This package is too long to fill in for you, so the ${TOOLS.cursor.name} website will open. Open your project in the ${TOOLS.cursor.name} app, paste the package into the chat and send it.`,
@@ -962,8 +991,20 @@ const en: Messages = {
     placeholder: "Search titles, tags, categories…",
     none: "No matching templates",
     noneTryCategories: "No matching templates. Try these categories",
-    more: (n: number) => `${n} more ${n === 1 ? "result" : "results"}`,
+    searching: "Searching…",
+    failed: {
+      offline: "Can't connect, so nothing was searched. Check your connection and try again.",
+      server: "Search isn't working right now. That doesn't mean there are no templates. Please try again shortly.",
+    },
+    retry: "Try again",
+    showRest: (n: number) => `Show ${n} more ${n === 1 ? "result" : "results"}`,
     viewCategory: (category: string) => `See all in ${category}`,
+    nearMiss: ({ section, industry, lists }: NearMiss) => {
+      const [sections, sites] = [`“${categoryLabel(section, "en")}” sections`, `“${categoryLabel(industry, "en")}” sites`];
+      return `No “${categoryLabel(section, "en")}” section for “${categoryLabel(industry, "en")}” yet. These aren't exact matches${
+        { both: `: other ${sections} first, then ${sites}.`, section: `, just other ${sections}.`, site: `, just ${sites}.` }[lists]
+      }`;
+    },
   },
   login: {
     title: "Sign in / Sign up",
@@ -994,7 +1035,7 @@ const en: Messages = {
     existsAccountLink: "go to My account.",
     existsIgnored: "Invite codes and the email choice only apply to new accounts, so they weren't used this time.",
     existsContinue: "Continue",
-    marketing: "Email me when new templates arrive (unsubscribe anytime)",
+    marketing: "I agree to receive emails about new templates in the future (turn this off anytime in My account)",
     agree: "By continuing you confirm you've read the",
     privacy: "privacy notice",
     and: " and the ",
@@ -1017,7 +1058,7 @@ const en: Messages = {
     guest: "Sign up free with your email to unlock 1 template. Invite 1 friend to sign up and unlock every template for good. One sample is open with no sign-up and does not use your free unlock.",
     signUp: "Sign up free to unlock",
     trySample: "Open the free sample (no sign-up)",
-    free: "You have 1 free unlock. Once used on this template it's permanent and can't be moved.",
+    free: "You have 1 free unlock. Once used on this template it can't be moved, and it keeps working for as long as the template stays on the site.",
     useFree: "Use my free unlock",
     confirm: "Confirm, unlock this one",
     used: "Your free unlock is already used on another template.",
@@ -1038,6 +1079,7 @@ const en: Messages = {
     status: "Access",
     statusAll: "All templates unlocked",
     statusFree: "1 template unlocked for free",
+    statusFreeWithdrawn: "Free unlock used, but that template has been taken down",
     statusNone: "No templates unlocked yet",
     inviteTitle: "Invite a friend, unlock everything",
     inviteBody: "Send this link to a friend. Once they sign up with a new email, every template is unlocked for you for good. They can also type your invite code when signing up.",
@@ -1045,9 +1087,10 @@ const en: Messages = {
     invited: (n: number) => `${n} ${n === 1 ? "friend" : "friends"} signed up`,
     freeTitle: "Free unlock",
     freeUnused: "Not used yet. The free sample doesn't use it. Open any other template page to use it.",
+    freeDeleted: "Used on a template that has been taken down.",
     freeUsed: "Used on:",
     freeWithdrawn: "(taken down)",
-    marketing: "Email me when new templates arrive",
+    marketing: "I agree to receive emails about new templates in the future",
     saved: "Saved",
     passwordTitle: "Password",
     passwordSet: "A password is set. Enter a new one below to change it.",
@@ -1074,11 +1117,11 @@ const en: Messages = {
   },
   privacy: {
     title: "Privacy notice",
-    updated: "Updated 2026-11-22",
+    updated: "Updated 2026-12-23",
     sections: [
       { h: "What we collect", p: "When you sign up we only collect your email address. We also record when you signed up, the IP address used (to prevent fake accounts), who invited you, what you've unlocked, and whether you agreed to receive new-template emails." },
       { h: "How we use it", p: "Your email is used to send sign-in codes and identify your account. We only send new-template emails if you opted in. We never sell or rent your information." },
-      { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time, and every such email will include an unsubscribe link." },
+      { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time." },
       { h: "Storage and deletion", p: "Data is stored in the cloud database we use. You can delete your account at any time at the bottom of the My account page (or the Profile tab in the iOS app); your email, password, invite link and unlocks are removed right away." },
       { h: "Cookies", p: "We only use necessary cookies: your sign-in session, your interface language, and the invite code remembered for 30 days when you open an invite link. No advertising cookies. Visit statistics do not use cookies; see the next section." },
       { h: "Analytics", p: "We use Vercel Web Analytics to count page views and a few actions (sign-up, unlocking a template, copying a prompt, clicking Build with AI, and downloading source or a 3D model). It does not use cookies, and it does not collect your email, prompt text, source code or invite code. An event carries only a template id, the interface language and the name of the tool you clicked. Vercel stores that data under its own policy. No other tracking is used." },

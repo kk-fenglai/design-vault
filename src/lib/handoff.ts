@@ -1,5 +1,6 @@
 import { categoryLabel, itemText, type Locale, messages } from "./i18n.ts";
 import { codeWithLicense, licenseMarkdown } from "./license.ts";
+import { isFreeItem } from "./site-config.ts";
 import { type Target, toolName } from "./tool-names.ts";
 import { fileUrl, type Scope, type VaultItem } from "./types.ts";
 
@@ -68,18 +69,24 @@ const PACKAGE_TEXT = {
   zh: {
     heading: (title: string, scope: string, category: string) => `# 任务:构建「${title}」(${scope} · ${category})`,
     generic: "请严格按照下面的设计提示词实现这个界面。",
-    model: (url: string, name?: string) =>
-      `## 3D 模型\n\n这个模板用到的 3D 模型:${url}(${name ?? "模型文件"})。` +
-      "请下载后放进项目,用 three.js 的 GLTFLoader(或对应格式的加载器)加载,不要用几何体代替。",
+    model: (url: string, free: boolean, name?: string) =>
+      `## 3D 模型\n\n这个模板用到一个 3D 模型(${name ?? "模型文件"}):${url}\n\n` +
+      (free
+        ? "这个地址不用登录,可以直接下载后放进项目。"
+        : "这个地址要登录并解锁后才能下载,AI 工具直接请求会被拒绝。文件由用户自己在浏览器里下载,再放进项目;项目里还没有时,请先向用户要。") +
+      "用 three.js 的 GLTFLoader(或对应格式的加载器)加载,不要用几何体代替。",
     prompt: "## 设计提示词",
     source: "## 参考源码",
   },
   en: {
     heading: (title: string, scope: string, category: string) => `# Task: build "${title}" (${scope} · ${category})`,
     generic: "Build this UI following the design prompt below exactly.",
-    model: (url: string, name?: string) =>
-      `## 3D model\n\nThis template uses a 3D model: ${url} (${name ?? "model file"}). ` +
-      "Download it into the project and load it with three.js GLTFLoader (or the loader for its format). Don't replace it with primitive geometry.",
+    model: (url: string, free: boolean, name?: string) =>
+      `## 3D model\n\nThis template uses a 3D model (${name ?? "model file"}): ${url}\n\n` +
+      (free
+        ? "This address needs no sign-in. Download the file into the project. "
+        : "This address only works when signed in and unlocked, so a request from an AI tool is refused. The user downloads the file in their own browser and adds it to the project. If it isn't there yet, ask the user for it first. ") +
+      "Load it with three.js GLTFLoader (or the loader for its format). Don't replace it with primitive geometry.",
     prompt: "## Design prompt",
     source: "## Reference source",
   },
@@ -100,7 +107,7 @@ export function buildPackage(item: VaultItem, target?: Target, locale: Locale = 
   if (item.model) {
     // 放在长提示词前面,预填地址被截断时也能保留
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    parts.push(text.model(`${origin}${fileUrl(item.id, item.model)}`, item.modelName));
+    parts.push(text.model(`${origin}${fileUrl(item.id, item.model)}`, isFreeItem(item.id), item.modelName));
   }
   if (item.prompt) parts.push(`${text.prompt}\n\n${item.prompt}`);
   if (item.source) {
@@ -116,6 +123,11 @@ export function handoffUrl(item: VaultItem, target: Target, locale: Locale = "zh
   const url = info.url(text);
   const prefilled = info.maxUrl > 0 && url.length <= info.maxUrl;
   return { text, url: prefilled ? url : info.home, prefilled };
+}
+
+/** 模型要登录并解锁才能下载,AI 工具拿不到,得由用户自己下载;免费样板的模型谁都能下载,不用提醒 */
+export function modelNote(item: Pick<VaultItem, "id" | "model">, locale: Locale) {
+  return item.model && !isFreeItem(item.id) ? messages[locale].handoff.confirm.model : null;
 }
 
 /** 打开目标工具之前要告诉用户的话:怎么把内容放进去、要不要账号 */

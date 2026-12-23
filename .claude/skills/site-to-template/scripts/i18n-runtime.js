@@ -1,4 +1,5 @@
-// EN / 中文 switch for preview.html. Inline this file in a <script> after the page markup,
+// Older EN / 中文 switch, kept for templates that already use it. New templates use content-runtime.js, where
+// editing the English cannot lose the Chinese. Inline this file in a <script> after the page markup,
 // right after `const I18N = { zh: { "English text": "中文", ... } };`.
 // - Keys are the exact English text of a text node (trimmed, whitespace collapsed), or of an
 //   alt / placeholder / aria-label / title attribute, or of document.title.
@@ -46,5 +47,7 @@
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
   let saved = "en";
   try { saved = localStorage.getItem("lang") === "zh" ? "zh" : "en"; } catch (e) {}
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "zh" || asked === "en") saved = asked;
   apply(saved);
 })();
