@@ -1,0 +1,209 @@
+// Runs in the page (injected by finish-checks.mjs). Looks only at what is inside the window right now and returns
+// candidates; finish-checks.mjs keeps the ones that stay put, so moving text (marquees, reveals) drops out.
+window.__finishProbe = ({ minMargin, atTop }) => {
+  const out = [];
+  const W = innerWidth, H = innerHeight;
+  const ctx = document.createElement("canvas").getContext("2d");
+  const cached = (fn) => { const map = new Map(); return (el) => { if (!map.has(el)) map.set(el, fn(el)); return map.get(el); }; };
+  const style = cached((el) => getComputedStyle(el));
+  const box = cached((el) => el.getBoundingClientRect());
+  const alpha = (color) => { const m = color.match(/^rgba?\(([^)]+)\)$/); if (!m) return color === "transparent" ? 0 : 1; const p = m[1].split(/[,/ ]+/); return p.length > 3 ? parseFloat(p[3]) : 1; };
+  // Degrees the element is turned on screen, NaN once anything tilts it in 3D.
+  const turn = cached((el) => {
+    if (!el || el === document.documentElement) return 0;
+    const cs = style(el);
+    const m = cs.transform === "none" ? null : new DOMMatrix(cs.transform);
+    if (m && (Math.abs(m.m13) > 0.01 || Math.abs(m.m23) > 0.01)) return NaN;
+    const own = cs.rotate === "none" ? 0 : /^-?[\d.]+deg$/.test(cs.rotate) ? parseFloat(cs.rotate) : NaN;
+    return own + (m ? (Math.atan2(m.m12, m.m11) * 180) / Math.PI : 0) + turn(el.parentElement);
+  });
+  const opacity = cached((el) => (!el || el === document.documentElement ? 1 : Number(style(el).opacity) * opacity(el.parentElement)));
+  const pinned = cached((el) => Boolean(el && el !== document.documentElement && (/fixed|sticky/.test(style(el).position) || pinned(el.parentElement))));
+  // Decoration opts out: aria-hidden, or data-bleed on type that is cut or runs to the edge on purpose.
+  const decorative = (el) => Boolean(el.closest("[aria-hidden=true], [data-bleed]"));
+  const path = (el) => { let key = ""; for (let n = el; n && n !== document.body; n = n.parentElement) key = `${n.tagName}${[...n.parentElement.children].indexOf(n)}>${key}`; return key; };
+  const isPositioned = (cs) => cs.position !== "static" || cs.transform !== "none" || cs.filter !== "none" || cs.perspective !== "none";
+
+  // Boxes that cut this element's paint, per axis. An absolute element escapes ancestors below its containing block.
+  const clippers = cached((el) => {
+    const list = [];
+    let escaping = false;
+    for (let a = el; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+      const cs = style(a);
+      if (escaping && !isPositioned(cs)) continue;
+      escaping = false;
+      const r = box(a);
+      const gradientText = cs.webkitBackgroundClip === "text" && alpha(cs.webkitTextFillColor) < 0.1;
+      if (gradientText && cs.display !== "inline") list.push({ x: true, y: true, left: r.left, right: r.right, top: r.top, bottom: r.bottom, el: a });
+      if (cs.display !== "inline" && cs.display !== "contents") {
+        const cut = (v) => /hidden|clip/.test(v);
+        const k = a.offsetHeight ? r.height / a.offsetHeight : 1;
+        if (cut(cs.overflowX) || cut(cs.overflowY)) list.push({
+          x: cut(cs.overflowX), y: cut(cs.overflowY), el: a,
+          left: r.left + a.clientLeft * k, top: r.top + a.clientTop * k,
+          right: r.right - parseFloat(cs.borderRightWidth) * k, bottom: r.bottom - parseFloat(cs.borderBottomWidth) * k,
+        });
+      }
+      if (cs.position === "fixed") break;
+      if (cs.position === "absolute") escaping = true;
+    }
+    return list;
+  });
+
+  const shownAs = (text, cs) => {
+    const t = text.replace(/\s+/g, " ");
+    if (cs.textTransform === "uppercase") return t.toUpperCase();
+    if (cs.textTransform === "lowercase") return t.toLowerCase();
+    return cs.textTransform === "capitalize" ? t.replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : t;
+  };
+  // Where the glyphs really paint: the inline box starts one font ascent above the baseline, the canvas knows the ink around it.
+  const inkOf = (text, cs, r) => {
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+    const m = ctx.measureText(shownAs(text, cs).trim());
+    const k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+    const base = r.top + m.fontBoundingBoxAscent * k;
+    return { top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k, left: r.left - m.actualBoundingBoxLeft * k, right: r.left + m.actualBoundingBoxRight * k };
+  };
+  const splitLines = (node) => {
+    const range = document.createRange();
+    const lines = [];
+    for (let i = 0; i < node.length; i++) {
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      const r = range.getClientRects()[0];
+      if (!r || !r.width) continue;
+      const last = lines.at(-1);
+      if (last && Math.abs(last.top - r.top) < r.height * 0.5) { last.text += node.nodeValue[i]; last.right = Math.max(last.right, r.right); last.left = Math.min(last.left, r.left); } else lines.push({ text: node.nodeValue[i], left: r.left, right: r.right, top: r.top, height: r.height });
+    }
+    return lines.filter((l) => l.text.trim());
+  };
+
+  // Closed menus are often hidden with clip-path; hit testing knows what is really on screen.
+  const onScreen = (el, r) => {
+    const x = (Math.max(r.left, 0) + Math.min(r.right, W)) / 2, y = (Math.max(r.top, 0) + Math.min(r.bottom, H)) / 2;
+    return style(el).pointerEvents === "none" || document.elementsFromPoint(x, y).some((e) => el.contains(e));
+  };
+
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node; (node = walker.nextNode()); ) {
+    const el = node.parentElement;
+    if (!node.nodeValue.trim() || !el || el.closest("script,style,noscript,svg,template,option,textarea")) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+    if (!rects.length || rects.every((r) => r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W)) continue;
+    if (!el.checkVisibility({ visibilityProperty: true }) || opacity(el) < 0.3) continue;
+    const angle = Math.abs(turn(el)) % 180;
+    const sideways = angle > 80 && angle < 100;
+    if (!(angle < 0.6 || angle > 179.4 || sideways)) continue;
+    const cs = style(el);
+    if (!cs.writingMode.startsWith("horizontal")) continue;
+    // Screen-reader-only text lives in a 1px box.
+    if (clippers(el).some((c) => c.right - c.left < 3 || c.bottom - c.top < 3)) continue;
+    if (!rects.some((r) => r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && onScreen(el, r))) continue;
+    texts.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
+  }
+
+  const add = (type, t, r, amount, extra = "", by) => out.push({
+    type, key: `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}`, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
+    amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by,
+    rect: { x: r.left, y: r.top, width: r.right - r.left, height: (r.bottom ?? r.top + r.height) - r.top },
+  });
+
+  const hiddenByLayer = (el, x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H || style(el).pointerEvents === "none") return false;
+    const top = document.elementFromPoint(x, y);
+    if (!top || top.contains(el) || el.contains(top)) return false;
+    // Cut-out pictures are see-through in places, so only photo formats count as solid.
+    return alpha(style(top).backgroundColor) > 0.9 || top.tagName === "VIDEO" || (top.tagName === "IMG" && /\.jpe?g|images\.(pexels|unsplash)\.com/i.test(top.currentSrc));
+  };
+
+  // text-cut
+  for (const t of texts) {
+    if (t.size < 20 || t.sideways || decorative(t.el)) continue;
+    const clips = clippers(t.el);
+    if (!clips.length) continue;
+    const lines = t.rects.length === 1 ? [{ text: t.node.nodeValue, left: t.rects[0].left, right: t.rects[0].right, top: t.rects[0].top, height: t.rects[0].height }] : splitLines(t.node);
+    lines.forEach((line, i) => {
+      const ink = inkOf(line.text, t.cs, line);
+      const cx = (ink.left + ink.right) / 2, cy = (ink.top + ink.bottom) / 2;
+      // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
+      if (cy < 0 || cy > H || clips.some((c) => (c.y && (cy < c.top || cy > c.bottom)) || (c.x && (cx < c.left || cx > c.right)))) return;
+      if (hiddenByLayer(t.el, cx, cy)) return;
+      // Glyph bounds come rounded to whole pixels; at the sides tight letter-spacing adds a few more nobody can see.
+      const limit = (side) => (side === "left" || side === "right" ? Math.max(3, t.size * 0.05) : Math.max(1.5, t.size * 0.025));
+      for (const c of clips) {
+        const over = { top: c.y ? c.top - ink.top : 0, bottom: c.y ? ink.bottom - c.bottom : 0, left: c.x ? c.left - ink.left : 0, right: c.x ? ink.right - c.right : 0 };
+        const [side, amount] = Object.entries(over).sort((a, b) => b[1] - a[1])[0];
+        if (amount <= limit(side)) continue;
+        // Sliding rows cut their items at the sides by nature.
+        if ((side === "left" || side === "right") && (c.el.scrollWidth > c.el.clientWidth * 1.3 || c.left <= 1 || c.right >= W - 1)) continue;
+        add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, amount, `${side}${i}`);
+        break;
+      }
+    });
+  }
+
+  // edge-gap
+  const slides = cached((el) => Boolean(el && el !== document.body && ((/auto|scroll/.test(style(el).overflowX) && el.scrollWidth > el.clientWidth + 1) || slides(el.parentElement))));
+  for (const t of texts) {
+    if (t.sideways || decorative(t.el) || pinned(t.el) || slides(t.el)) continue;
+    const word = t.node.nodeValue.trim();
+    if (t.size >= W * 0.12 && !/\s/.test(word)) continue;
+    const near = t.rects.map((r) => ({ r, gap: Math.min(r.left, W - r.right) })).filter(({ r }) => r.left >= -2 && r.right <= W + 2 && r.bottom > 0 && r.top < H
+      // Cropped by its own frame: a product shot or slide running off on purpose.
+      && !clippers(t.el).some((c) => c.x && (r.left < c.left - 1 || r.right > c.right + 1))).sort((a, b) => a.gap - b.gap)[0];
+    if (near && near.gap < minMargin - 0.5 && !hiddenByLayer(t.el, (near.r.left + near.r.right) / 2, (near.r.top + near.r.bottom) / 2)) add("edge-gap", t, near.r, near.gap);
+  }
+
+  // control-overlap. Hidden from screen readers or not, covered type looks broken, so decoration counts here.
+  const controls = [...document.querySelectorAll("button, [role=button], [role=switch], select, summary, [data-lang], input[type=submit], a")].filter((el) => {
+    const r = box(el);
+    return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && r.width * r.height < W * H * 0.15
+      && el.checkVisibility({ visibilityProperty: true }) && opacity(el) >= 0.3 && !decorative(el) && (atTop || !pinned(el));
+  });
+  // Line boxes of tightly set links overlap although their letters do not, so compare letters.
+  const letters = (t, r) => {
+    if (t.sideways) return { left: r.left + r.width * 0.2, right: r.right - r.width * 0.2, top: r.top, bottom: r.bottom };
+    if (t.size >= 20 && t.rects.length === 1) return inkOf(t.node.nodeValue, t.cs, r);
+    return { left: r.left, right: r.right, top: r.top + r.height * 0.2, bottom: r.bottom - r.height * 0.2 };
+  };
+  for (const el of controls) {
+    const cs = style(el);
+    const painted = alpha(cs.backgroundColor) >= 0.3 || cs.backgroundImage !== "none" || parseFloat(cs.borderTopWidth) > 0 || cs.backdropFilter !== "none";
+    const areas = painted ? [box(el)] : texts.filter((t) => el.contains(t.el)).flatMap((t) => t.rects.map((r) => letters(t, r)));
+    for (const t of texts) {
+      if (el.contains(t.el) || t.el.contains(el) || t.el.closest("[data-lang]")) continue;
+      for (const r of t.rects) {
+        const ink = letters(t, r);
+        const hit = areas.map((b) => ({ left: Math.max(b.left, ink.left), right: Math.min(b.right, ink.right), top: Math.max(b.top, ink.top), bottom: Math.min(b.bottom, ink.bottom) })).find((h) => h.right - h.left >= 4 && h.bottom - h.top >= 3);
+        if (!hit) continue;
+        const x = (hit.left + hit.right) / 2, y = (hit.top + hit.bottom) / 2;
+        const top = document.elementFromPoint(x, y);
+        if (!top || !el.contains(top)) continue;
+        // A solid panel that carries the control covers the text by itself: layered on purpose.
+        let panel = false;
+        for (let a = el.parentElement; a && !a.contains(t.el); a = a.parentElement) {
+          const b = box(a);
+          if ((alpha(style(a).backgroundColor) > 0.6 || style(a).backgroundImage !== "none") && b.left <= x && b.right >= x && b.top <= y && b.bottom >= y) panel = true;
+        }
+        if (!panel) add("control-overlap", t, hit, Math.min(hit.right - hit.left, hit.bottom - hit.top), path(el), (el.getAttribute("aria-label") || el.textContent).trim().replace(/\s+/g, " ").slice(0, 30));
+        break;
+      }
+    }
+  }
+
+  // label-wrap
+  const LABEL = "button, [role=button], [role=tab], [data-lang], label, summary, nav a, header a, [class*=btn i], [class*=button i], [class*=badge i], [class*=pill i], [class*=chip i], [class*=tag i]";
+  for (const t of texts) {
+    const label = t.el.closest(LABEL);
+    if (!label || t.rects.length < 2 || t.size >= 28 || t.sideways || decorative(t.el) || t.el.querySelector("br") || /\n/.test(t.cs.whiteSpace === "normal" ? "" : t.node.nodeValue.trim())) continue;
+    const word = label.textContent.trim().replace(/\s+/g, " ");
+    const short = /[\u4e00-\u9fff]/.test(word) ? word.length <= 8 : word.length <= 20;
+    const tops = new Set(t.rects.map((r) => Math.round(r.top / (t.size * 0.6))));
+    if (short && tops.size >= 2) add("label-wrap", t, { left: Math.min(...t.rects.map((r) => r.left)), right: Math.max(...t.rects.map((r) => r.right)), top: Math.min(...t.rects.map((r) => r.top)), bottom: Math.max(...t.rects.map((r) => r.bottom)) }, tops.size);
+  }
+  return out;
+};

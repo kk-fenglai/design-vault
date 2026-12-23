@@ -19,6 +19,7 @@ import { promisify } from "node:util";
 import { appCheck } from "./gate/app-check.mjs";
 import { browserChecks, originality } from "./gate/browser-checks.mjs";
 import { launch, servePackage } from "./gate/browser.mjs";
+import { finishChecks } from "./gate/finish-checks.mjs";
 import { fingerprint } from "./gate/fingerprint.mjs";
 import { sourceDomain, sourceUrl, staticChecks } from "./gate/static-checks.mjs";
 import { usabilityChecks } from "./gate/usability-checks.mjs";
@@ -64,7 +65,7 @@ async function selfTest(dir, { ci, retries = 0, track }) {
     if (!failed.length || attempt >= retries || !failed.every((c) => NETWORK_CHECKS.has(c.name))) break;
     console.log(`外部资源加载失败,重试第 ${attempt + 1} 次`);
   }
-  const checks = [...fixed, ...browser, await i18nCheck(dir), await appCheck(dir), ...(await usabilityChecks(dir))];
+  const checks = [...fixed, ...browser, await i18nCheck(dir), await appCheck(dir), ...(await usabilityChecks(dir)), ...(await finishChecks(dir))];
   if (!ci && track === "live") {
     const url = sourceUrl(readme);
     checks.push(url ? await originality(dir, url) : { id: 12, name: "originality", pass: false, details: ["live 线要比对原站:README 的来源行里没有可打开的网址"] });
@@ -73,7 +74,7 @@ async function selfTest(dir, { ci, retries = 0, track }) {
   return { at: now(), ci: Boolean(ci), pass: checks.every((c) => c.pass), checks };
 }
 
-const grade = (c) => (c.warn ? "WARN" : c.pass ? "PASS" : "FAIL");
+const grade = (c) => (!c.pass ? "FAIL" : c.warn ? "WARN" : "PASS");
 
 function printChecks(selfTestResult) {
   for (const c of selfTestResult.checks) {

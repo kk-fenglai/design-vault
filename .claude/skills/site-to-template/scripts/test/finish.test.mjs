@@ -1,0 +1,111 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { finishChecks, MIN_MARGIN, minMargin, placeholderFindings, scanFinish } from "../gate/finish-checks.mjs";
+import { byId, FIXTURE } from "./helpers.mjs";
+
+// Each block copies the CSS pattern of a template where the problem was seen (name in the comment above it), or of one that is fine.
+const page = async (body) => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "gate-finish-"));
+  await writeFile(path.join(dir, "index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><style>
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; } html, body { overflow-x: clip; } section { padding: 24px; position: relative; } h2 { font-size: 60px; margin: 0; }
+    .mask { display: block; overflow: hidden; }</style><body>${body}
+    <script>document.querySelector('[data-lang="zh"]')?.addEventListener("click", () => document.querySelectorAll("[data-zh]").forEach((e) => { e.textContent = e.dataset.zh; }));</script></body></html>`);
+  return dir;
+};
+const VIEW = { width: 1280, height: 800, langs: ["en"] };
+const texts = (scan, type) => [...new Set(scan.findings.filter((f) => f.type === type).map((f) => f.text))].sort();
+
+test("titles whose strokes are cut are found, in both languages", async () => {
+  const dir = await page(`
+    <button data-lang="en">EN</button><button data-lang="zh">中文</button>
+    <!-- Halden: room below, none above -->
+    <section><h2 style="line-height:.55"><span class="mask" style="padding-bottom:.4em"><span data-zh="一站式顶部">Cut at the top</span></span></h2></section>
+    <!-- Melli: descenders on the edge -->
+    <section><h2 style="line-height:.9"><span class="mask" style="margin-top:30px">Imagine just your site</span></h2></section>
+    <!-- gradient text paints only inside its own box -->
+    <section><h2 style="line-height:.6;background:linear-gradient(red,blue);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Gradient type</h2></section>`);
+  const scan = await scanFinish(dir, { views: [{ ...VIEW, langs: ["en", "zh"] }] });
+  assert.deepEqual(texts(scan, "text-cut"), ["Cut at the top", "Gradient type", "Imagine just your site", "一站式顶部"].sort());
+  const side = Object.fromEntries(scan.findings.map((f) => [f.text, f.side]));
+  assert.deepEqual([side["Cut at the top"], side["Imagine just your site"], side["一站式顶部"]], ["top", "bottom", "top"]);
+});
+
+test("a tight line box, a roomy mask, moving or decorative type are not cut titles", async () => {
+  const scan = await scanFinish(await page(`
+    <section><h2 style="line-height:.8"><span class="mask">NO TAILS</span></h2></section>
+    <section><h2 style="line-height:1"><span class="mask" style="padding:.1em 0 .2em">Imagine just your site</span></h2></section>
+    <section><div class="mask" style="height:60px"><div style="animation:up 6s linear infinite"><h2>Rolling jpg</h2><h2>Rolling jpg</h2></div></div></section>
+    <section><div class="mask" style="height:40px" aria-hidden="true"><h2>Wordmark</h2></div><div class="mask" style="height:40px" data-bleed><h2>Cropped</h2></div></section>
+    <section><h2 class="mask" style="line-height:1.2"><span style="display:block;opacity:0;transform:translateY(60%);animation:in .8s .3s forwards">Rises into place</span></h2></section>
+    <style>@keyframes up { to { transform: translateY(-50%); } } @keyframes in { to { opacity: 1; transform: none; } }</style>`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "text-cut"), []);
+});
+
+test("text at the window edge is found at the width where it happens; sliders, pictures and wordmarks are not", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Kumo before 2026-12-23: max-width 1350 with its side padding removed from 1280 up -->
+    <style>.wrap { max-width: 1350px; margin: 0 auto; padding: 0 20px; } @media (min-width: 1280px) { .wrap { padding: 0; } }</style>
+    <div class="wrap"><p>Four cold cups made to share</p></div>
+    <div style="overflow-x:auto;white-space:nowrap"><span style="display:inline-block;width:3000px">Swipe this row</span></div>
+    <div style="font-size:300px;line-height:1">WORD</div><div aria-hidden="true">texture</div>
+    <section><p>Body copy with a proper margin</p></section>`), { views: [VIEW, { width: 1440, height: 900, langs: ["en"] }, { width: 390, height: 844, langs: ["en"] }] });
+  assert.deepEqual(scan.findings.filter((f) => f.type === "edge-gap").map((f) => [f.width, f.text, f.amount]), [[1280, "Four cold cups made to share", 0]]);
+});
+
+test("a control on top of other text is found; sticky bars and controls inside a panel are not", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Mondo on a phone: language switch over the turned wordmark -->
+    <section style="height:300px"><div aria-hidden="true" style="position:absolute;left:300px;top:100px;font-size:80px;line-height:1;transform:rotate(-90deg)">MONDO</div>
+      <button data-lang="en" style="position:absolute;left:425px;top:120px;background:#000;color:#fff">EN</button></section>
+    <div style="position:sticky;top:0;height:50px"><button style="background:#fff;width:300px;height:50px">Menu</button></div>
+    <!-- Halyard: closed phone menu, hidden with clip-path -->
+    <section style="height:100px"><div style="position:absolute;inset:0;clip-path:inset(0 0 100% 0)"><a href="#n" style="font-size:28px">News</a></div><button style="position:absolute;left:0;top:0;background:#eee">Get in touch</button></section>
+    <section style="height:200px"><p>Text under a card</p><div style="position:absolute;inset:10px;background:#fff"><button style="position:absolute;left:10px;top:20px;background:#eee">Buy</button></div></section>
+    <section style="line-height:.8"><a href="#a" style="display:block">Tight links</a><a href="#b" style="display:block">Second jpg</a></section>
+    <section><p>Card with a link over it</p><a href="#x" style="position:absolute;inset:0" aria-label="Open"></a></section>
+    ${"<section><p>Long page text that scrolls under the bar</p></section>".repeat(20)}`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "control-overlap"), ["MONDO"]);
+});
+
+test("a short label broken over lines is found; one line and long labels are not", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Olivewood on a phone -->
+    <section style="display:flex;gap:10px"><button data-lang="zh" style="width:30px;padding:4px">中文</button><button>Book a table</button>
+    <button style="width:140px">Tell us everything about your next big project</button></section>`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "label-wrap"), ["中文"]);
+});
+
+test("placeholder text, repeated descriptions, empty description and internal title need no browser", () => {
+  const kinds = (input) => placeholderFindings(input).map((f) => f.kind);
+  // Halden CRM: four features with one description, Chinese in the dictionary
+  assert.deepEqual(kinds({ html: `${"<b>x</b><p>Small description in here</p>".repeat(4)}<script>const I18N = { "Small description in here": "这里是一句简短说明" }</script>` }), ["placeholder-text", "placeholder-text", "repeated-text"]);
+  assert.deepEqual(kinds({ html: `<input placeholder="Your email">${"<span>Now booking for the season</span>".repeat(8)}<p>Tea</p><p>Tea</p><p>Tea</p>` }), []);
+  assert.deepEqual(kinds({ meta: { title: "chatgpt", description: "", descriptionZh: "" } }), ["empty-description", "internal-title"]);
+  assert.deepEqual(kinds({ meta: { title: "Kumo · Café Site", description: "A café", descriptionZh: "咖啡馆" } }), []);
+});
+
+test("form hints, comments and normal sentences never block; a hint kept in CONTENT is at most a reminder", () => {
+  const kinds = (input) => placeholderFindings(input).map((f) => f.kind);
+  const hints = `<textarea placeholder="Enter your text here"></textarea><input placeholder="Your title here" /><input placeholder="Lorem ipsum">`;
+  assert.deepEqual(kinds({ html: hints, source: `${hints}<input placeholder={"Your title here"} />` }), []);
+  assert.deepEqual(kinds({ html: "<p>We write your content here in Paris</p><p>A small description in here would help, says Ana</p>" }), []);
+  assert.deepEqual(kinds({ source: `// swap the "sample text" below\nconst a = 1; /* "lorem ipsum" */\n<!-- <p>Lorem ipsum</p> -->` }), []);
+  assert.ok(!kinds({ source: `const CONTENT = { note: { en: "Paste your text here", zh: "在此输入文字" } }` }).includes("placeholder-text"));
+  assert.deepEqual(kinds({ html: "<h3>Your title here</h3>" }), ["maybe-placeholder"]);
+  assert.deepEqual(kinds({ html: "<p>\n  Lorem ipsum dolor sit amet, consectetur.\n</p>", source: "<p>{'Small description in here.'}</p>" }), ["placeholder-text", "placeholder-text"]);
+});
+
+test("the good fixture passes 16 to 21 without a reminder", async () => {
+  const results = await finishChecks(FIXTURE);
+  assert.deepEqual(results.map((r) => [r.id, r.pass, r.warn ?? false]), [16, 17, 18, 19, 20, 21].map((id) => [id, true, false]), JSON.stringify(results, null, 2));
+  assert.ok(byId(results, 21).metrics.bytes > (await readFile(path.join(FIXTURE, "preview.html"))).length * 0.9);
+});
+
+test("a gap under 12px blocks, a narrow but steady one is a reminder", async () => {
+  const at = async (gap) => byId(await finishChecks(await page(`<p style="margin:40px ${gap}px">Body copy near the side of the window</p>`), { views: [VIEW] }), 17);
+  assert.ok(MIN_MARGIN < minMargin(VIEW.width));
+  assert.deepEqual([await at(8), await at(14), await at(24)].map((r) => [r.pass, r.warn]), [[false, false], [true, true], [true, false]]);
+});

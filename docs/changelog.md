@@ -1,5 +1,20 @@
 # 更改记录
 
+## 2026-12-23 · 上架前的完成度检查(质量关卡第 16–21 项)
+
+- 起因:设计师看了 15 个模板,发现标题被切、正文贴边、占位文字没换,原来的关卡拦不住
+- 新增六项,代码在 `gate/finish-checks.mjs`、`gate/finish-probe.js`:标题笔画被切、正文离屏幕边小于 12px、没换的占位句不通过;按钮压字、短标签断行、页面总大小超过 10 MB 只提醒。规则和理由见 `references/gate.md`
+- 新增 `scripts/quality-scan.mjs` 批量跑全部模板,可断点续跑。只加检查,没有改模板
+- `cli.test.mjs` 的完整自检从 19 遍减到 9 遍,断言没减少
+- 下架脚本 `scripts/unpublish-template.mjs` 改走 `setStatus()`:旧模板补上 `publishedAt`,重新发布不会再通知一次
+
+## 2026-12-23 · 免费样板 Kumo 改成自己的店就能用,关卡加第 13–15 项(#39)
+
+- Kumo(`eb0afc7c2317`)的文字集中到文件开头的 `CONTENT`,中英文挨着,店名只写一处;链接都有去处,手机菜单能开合;新增门店信息和价格位;修好 1280 和 1366 宽的贴边、中文店名被切;号召区换了照片。正式站上的要在后台另行替换
+- 新模板统一用 `content-runtime.js`,不再拿英文原文当中文的查找键
+- 中文界面打开模板预览时,地址带 `?lang=zh`(`previewPageUrl()`)
+- 关卡加三项:整站空链接不通过(功能区和内页提醒)、菜单按钮没反应不通过、双语脆弱写法提醒
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致
