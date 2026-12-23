@@ -4,33 +4,23 @@ import { ChevronRight, UploadCloud } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/i18n";
-import { byNewest } from "@/lib/publish";
+import { DEFAULT_SORT, parseSort, SORTERS, SORTS, withParam } from "@/lib/gallery-sort";
 import type { ItemSummary } from "@/lib/types";
 import { ItemCard } from "./item-card";
 import { useT } from "./locale";
 
-type Sort = "featured" | "popular" | "recent";
-
 /** 每次渲染的卡片数;滚到底部附近再加载下一批 */
 const PAGE = 24;
 
-const SORTS: Sort[] = ["featured", "popular", "recent"];
-
 /** 「全部」分类的内部值,不会和真实分类重名 */
 const ALL = "";
-
-const SORTERS: Record<Sort, (a: ItemSummary, b: ItemSummary) => number> = {
-  featured: (a, b) => Number(b.featured) - Number(a.featured) || byNewest(a, b),
-  popular: (a, b) => b.views - a.views || byNewest(a, b),
-  recent: byNewest,
-};
 
 const pill = (active: boolean) =>
   `shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${
     active ? "bg-white/15 text-white" : "text-white/60 hover:text-white"
   }`;
 
-/** 模板墙:排序 + 分类胶囊 + 等大卡片网格;categories 为空时不显示分类栏。分类存在地址 ?cat= 里,后退、刷新、分享都能保留 */
+/** 模板墙:排序 + 分类胶囊 + 等大卡片网格;categories 为空时不显示分类栏。分类和排序存在地址 ?cat=、?sort= 里,后退、刷新、分享都能保留 */
 export function Gallery({
   items,
   categories,
@@ -44,8 +34,9 @@ export function Gallery({
   sortable?: boolean;
 }) {
   const { locale, t } = useT();
-  const [sort, setSort] = useState<Sort>(sortable ? "featured" : "recent");
-  const cat = useSearchParams().get("cat");
+  const params = useSearchParams();
+  const sort = sortable ? parseSort(params.get("sort")) : "recent";
+  const cat = params.get("cat");
   const category = cat && categories?.includes(cat) ? cat : ALL;
   const scroller = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -56,13 +47,10 @@ export function Gallery({
     .sort(SORTERS[sort]);
   const hasMore = shown < visible.length;
 
-  function setCategory(c: string) {
-    const url = new URL(window.location.href);
-    if (c === ALL) url.searchParams.delete("cat");
-    else url.searchParams.set("cat", c);
-    // replaceState:切分类不新增历史记录,但打开详情再后退时仍回到这个分类。
+  function setParam(name: "cat" | "sort", value: string | null) {
+    // replaceState:切换不新增历史记录,但打开详情再后退时仍回到这个分类和排序。
     // 第一个参数必须是 null:传 history.state 会被 Next 当成内部调用,useSearchParams 不更新
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(null, "", withParam(window.location.href, name, value));
   }
 
   // 换排序或分类时回到第一批
@@ -89,7 +77,7 @@ export function Gallery({
         {sortable && (
           <div className="liquid-glass inline-flex shrink-0 items-center rounded-full p-1">
             {SORTS.map((s) => (
-              <button key={s} type="button" onClick={() => setSort(s)} className={pill(sort === s)}>
+              <button key={s} type="button" onClick={() => setParam("sort", s === DEFAULT_SORT ? null : s)} className={pill(sort === s)}>
                 {t.gallery[s]}
               </button>
             ))}
@@ -105,7 +93,7 @@ export function Gallery({
                   <button
                     key={c}
                     type="button"
-                    onClick={() => setCategory(c)}
+                    onClick={() => setParam("cat", c === ALL ? null : c)}
                     className={`${pill(category === c)} ${count === 0 && category !== c ? "opacity-50" : ""}`}
                   >
                     {c === ALL ? t.gallery.all : categoryLabel(c, locale)}

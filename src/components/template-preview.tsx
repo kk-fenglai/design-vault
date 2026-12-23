@@ -123,7 +123,7 @@ export function TemplatePreview({
           <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
         )
       ) : draft && item.entry ? null : (
-        <p className="px-4 py-16 text-center text-sm text-white/50">{t.preview.none}</p>
+        <p className="px-4 py-16 text-center text-sm text-white/50">{locked ? t.preview.noneLocked : t.preview.none}</p>
       )}
     </section>
   );
