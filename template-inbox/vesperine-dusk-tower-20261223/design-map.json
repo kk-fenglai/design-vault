@@ -1,0 +1,87 @@
+{
+ "brand": "Vesperine",
+ "tokens": {
+  "background": "#151f3f",
+  "stage": "#6372c8",
+  "text": [
+   "#ffffff",
+   "#2b2a52"
+  ],
+  "fonts": {
+   "display": "Outfit 300",
+   "script": "Pinyon Script 400",
+   "zh": {
+    "title": "Noto Sans SC 300",
+    "script": "Noto Serif SC 400",
+    "reason": "中性无衬线气质；手写体一行对应宋体"
+   }
+  }
+ },
+ "patterns": [
+  "一座塔楼站在标题中间",
+  "整页只有一个固定舞台，章节从上面滑过",
+  "窗内的城市和首屏是同一张照片",
+  "白色只用于文字、卡片和按钮"
+ ],
+ "principles": [
+  {
+   "rule": "标题不遮住塔楼",
+   "restraint": true
+  },
+  {
+   "rule": "不用第二种强调色",
+   "restraint": true
+  },
+  {
+   "rule": "标题只用细字重",
+   "restraint": true
+  },
+  {
+   "rule": "滚动位置决定画面，不自动播放",
+   "restraint": false
+  }
+ ],
+ "motion": {
+  "load": "镜头落定 2000ms，标题升起 1100ms",
+  "scroll": "标题退场 → 穿窗后退 → 压暗 → 房源",
+  "hover": "卡片上移 8px"
+ },
+ "assets": [
+  {
+   "slot": "city",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/29580335/pexels-photo-29580335.jpeg?auto=compress&cs=tinysrgb&w=2400",
+   "credit": "https://www.pexels.com/photo/29580335/"
+  },
+  {
+   "slot": "room",
+   "source": "own render",
+   "url": "./assets/room-wide.webp",
+   "credit": "自写光线追踪程序渲染"
+  },
+  {
+   "slot": "home-18470967",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/18470967/pexels-photo-18470967.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "credit": "https://www.pexels.com/photo/18470967/"
+  },
+  {
+   "slot": "home-19399818",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/19399818/pexels-photo-19399818.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "credit": "https://www.pexels.com/photo/19399818/"
+  },
+  {
+   "slot": "home-20259352",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/20259352/pexels-photo-20259352.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "credit": "https://www.pexels.com/photo/20259352/"
+  },
+  {
+   "slot": "home-39829383",
+   "source": "pexels",
+   "url": "https://images.pexels.com/photos/39829383/pexels-photo-39829383.jpeg?auto=compress&cs=tinysrgb&w=900",
+   "credit": "https://www.pexels.com/photo/39829383/"
+  }
+ ]
+}

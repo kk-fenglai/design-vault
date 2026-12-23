@@ -1,0 +1,29 @@
+{
+  "title": "Vesperine · Dusk Tower as a Letter, Scroll Back Through the Window",
+  "titleZh": "Vesperine · 塔楼化作字母，滚动退回窗内",
+  "scope": "site",
+  "category": "房地产",
+  "tags": [
+    "Dusk skyline",
+    "Tower as letter",
+    "Scroll story",
+    "Path-traced room",
+    "Script accent",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "黄昏天际线",
+    "塔楼入字",
+    "滚动叙事",
+    "光线追踪房间",
+    "手写体点缀",
+    "中英双语"
+  ],
+  "description": "Sales site for a residential tower: a lit skyscraper stands inside the word ALTITUDE as its letter I, scrolling pulls the camera back through the window of a dark living room, then four homes and a viewing call slide in.",
+  "descriptionZh": "住宅塔楼的售楼网站：亮灯的高楼站进大标题，成为其中一个字母；向下滚动，镜头穿过窗户退回昏暗的客厅，随后滑入四套房源和看房预约。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Vesperine"
+  ]
+}

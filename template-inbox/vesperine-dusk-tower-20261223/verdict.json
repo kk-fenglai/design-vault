@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "f253ba9b68e8c8b056a4d20bf600ad9b297edd280e0be1089d0f098608aec19b",
+      "files": {
+        "preview.html": "8953470812c51dd59a6a1dd5a64d92ca6b05f87bca6ed810dd07ed903f3a80f9",
+        "preview.zip": "dcd4e71afd600baf55600a162213ab06ec79dbf5ed695827c972d5ebe76b18ca",
+        "App.tsx": "0c2db4085e71a8449f2946790bc665423aa4f288f602a1031041540ed6e88d7c",
+        "prompt.md": "5257a711ed9d273a1275d3002d70fac2d62ba9a8af8ea4dfc56b9ee6e93b6884",
+        "cover.webp": "76d34320a2eb0f507e23ec61ba095707b68d53a9ddc82df6e90d9b975b76c8aa",
+        "meta.json": "8644d70d3f9d36c4ce70d25a40f5b2f225879f68f3d35fc361ec74770477182e"
+      },
+      "startedAt": "2026-12-23T03:00:46.363Z",
+      "selfTest": {
+        "at": "2026-12-23T03:00:46.283Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 265921,
+              "preview.zip": 254747,
+              "cover.webp": 87674
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 602,
+              "pageWeightBytes": 1210574
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Vesperine"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-23T03:01:41.410Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h1 字号(原站没读到)",
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)",
+          "small 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T03:02:18.933Z",
+        "files": {
+          "first-1440.png": "a7bbce85adcbeb0432b34ac152959b2fcdd6e92f4e53f1f84a87551544175157",
+          "full-1440.png": "5f1beda244e4a9d8348d51351c06853f62e02dc4b76f68d1378abb95112052bd",
+          "dense-1440.png": "ee607419afeba6b57b68647cfb3fffa0b667ef6cd1860c674b6a4d6031bd2bbc",
+          "zh-full-1440.png": "ccced0a25bae818f0e51938dd284aea70c13739019b337712c4ca281b1b53284",
+          "first-390.png": "236f998e6b6773183ec45d6ba17e628ec97838ab7fae3efde712f7d18bf0c818",
+          "full-390.png": "fb9ac105c32ecf6c6577f39247054da8cb295ee9c569d61e7b16e8dfae21aeee",
+          "dense-390.png": "bb903ab35a5823eb756634420f35323f9d0353febfaa89740194c196d9643652",
+          "zh-full-390.png": "a9fefbb0dec9a3d98c3329e94e646b73faa1ef8a4bbba677e0b8d384f4de11f1"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T03:04:12.532Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "首屏标题「住在 / 云上人家」",
+                "why": "「住在」字号偏小、是普通宋体,没有英文手写体 Live at 的张力,和下方极细黑体大字搭配松散,左缘也没对齐"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 2,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "页面最顶部,导航上方约 0–455px",
+                "why": "整页开头是一大块没有任何内容的深蓝空白,超过半屏"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "窗景下方的地板区域到「Four homes left」之前,约 1300–1680px",
+                "why": "文字几乎看不见,视觉上是近 400px 的空地板"
+              },
+              {
+                "shot": "zh-full-390.png",
+                "where": "页面最顶部,导航上方约 0–455px",
+                "why": "中文版同样有半屏多的深蓝空白"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "第二屏的扶手椅、边桌和落地灯",
+                "why": "明显是 3D 渲染,椅子和灯罩表面平、细节少,和窗外真实夜景及下方实拍室内照放在一起有落差"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "首屏大标题",
+                "why": "英文标题左右撑满版心,中文标题左侧缩进、右侧空出约四分之一屏,左缘也不和缩略图及下方标题对齐,两版首屏构图不一致"
+              }
+            ]
+          },
+          "finish": {
+            "score": 2,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "整个首屏",
+                "why": "手机首屏只有导航和窗景,没有主标题、说明或价格,看不出在卖什么;桌面版的 Live at ALTITUDE 完全没出现"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "地板区域的「You buy the window…」标题和数据行,约 1440–1660px",
+                "why": "文字接近背景色,几乎不可读,像没加载完"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "窗景与地板交界,约 1300px",
+                "why": "画面在此处有一条横向硬接缝,上下明暗不连续,桌腿和椅腿被切断"
+              }
+            ]
+          }
+        },
+        "total": 16,
+        "min": 2,
+        "pass": false
+      }
+    },
+    {
+      "round": 2,
+      "digest": "553f5e3172b09d4f002d8312bbc0f0c8403d1aa88f8c060d578e937698ba8e3e",
+      "files": {
+        "preview.html": "0008bc4840a69a938c2d252973bc25ace52b7f32d7c815af32e05942f8b48a3e",
+        "preview.zip": "eca13e18b65a9cb104655e62715bfde49e4acafd6d184f5b1274966c3241e0f3",
+        "App.tsx": "e8cebdb0bfa9801ec183de55a0ae88d7537c2f71dc1eb5bf4a03f76f89e616f0",
+        "prompt.md": "3bbfec8424c22c76f766b3c3863b6fbce0c43a0c6fa599c64da6f7849f11d201",
+        "cover.webp": "feb5a89c37ec5d37ffc05d61265873516e67e1f73751ce2b2c8de2b306864ef7",
+        "meta.json": "8644d70d3f9d36c4ce70d25a40f5b2f225879f68f3d35fc361ec74770477182e"
+      },
+      "startedAt": "2026-12-23T03:19:33.492Z",
+      "selfTest": {
+        "at": "2026-12-23T03:19:33.479Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 266272,
+              "preview.zip": 254889,
+              "cover.webp": 85814
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 262,
+              "pageWeightBytes": 1210930
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Vesperine"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-23T03:20:02.214Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h1 字号(原站没读到)",
+          "h2 字号(原站没读到)",
+          "h3 字号(原站没读到)",
+          "small 字号(原站没读到)",
+          "button 字号(原站没读到)",
+          "secondary 按钮(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T03:21:01.503Z",
+        "files": {
+          "first-1440.png": "8306ab04861a4a7edd1c87b6593150b8d4e85bd6f06c357f3c0af611767973f5",
+          "full-1440.png": "6d404aca65fc8a1bab5f159ea1a6cf0ffbcd48517389ac792fea3b535ef58027",
+          "dense-1440.png": "ee607419afeba6b57b68647cfb3fffa0b667ef6cd1860c674b6a4d6031bd2bbc",
+          "zh-full-1440.png": "c63ce1456b7ae009970def5c17ee01fd6d39e312caba4274ba029082f5a35e31",
+          "first-390.png": "7d8b8bf44a01c4eee3cc78276da52a98f4d1740d68104643adceb7b21a890071",
+          "full-390.png": "a956a0d75553bd768d7f4766033fa1e5f7c0590600f025a605d670d35723d2a6",
+          "dense-390.png": "7d8b8bf44a01c4eee3cc78276da52a98f4d1740d68104643adceb7b21a890071",
+          "zh-full-390.png": "c2090eed00294413ecfb1a408a7ccf7d68c9a75f736ba1b80d2dddd7e362b0ef"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T03:25:18.476Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "主标题左侧 Live at 与 ALT 之间",
+                "why": "手写体缩小后笔画很细,底部几乎贴住 ALT 顶边,两行挤在一起,失去桌面版的层次"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "顶部约 200px:品牌行、导航胶囊、缩略图三层",
+                "why": "预约按钮与导航胶囊只隔约 9px,胶囊与缩略图也只隔约 17px,顶部拥挤,而下方标题四周很空"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "第二屏室内场景的扶手椅、边几和落地灯",
+                "why": "是看得出的 3D 渲染:椅背缺少布料细节、暗部发糊,灯罩像平涂色块,真实感明显低于首屏夜景和下方房源照片"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "房源卡片第四张 The Last Light",
+                "why": "照片很暗、橙棕色饱和度高,和前三张明亮的浅色室内并排时明暗色温不统一"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Come at dusk 区块右侧的 Book a viewing 按钮",
+                "why": "收尾的主要行动按钮和导航里的一样小,孤零零贴在右下,与左侧标题隔着大片空白,不如首屏用心"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
