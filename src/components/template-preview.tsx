@@ -14,6 +14,8 @@ const DEVICES = [
   { key: "mobile", icon: Smartphone, label: "mobile", width: 390, height: 844 },
 ] as const;
 
+export type DeviceKey = (typeof DEVICES)[number]["key"];
+
 const action =
   "flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-3.5 text-sm whitespace-nowrap transition-colors hover:bg-white/10";
 
@@ -27,6 +29,7 @@ export function TemplatePreview({
   maxHeight = "calc(100dvh - 200px)",
   locked = false,
   draftBase,
+  initialDevice = "desktop",
 }: {
   item: VaultItem;
   version?: number;
@@ -35,9 +38,11 @@ export function TemplatePreview({
   locked?: boolean;
   /** 草稿的签名地址前缀,只有后台编辑页给。没有它时草稿的页面素材加载不出来,改成显示封面并指向后台 */
   draftBase?: string;
+  /** 一开始选中的尺寸。由服务端按访客的设备给,不能在浏览器里再改,否则预览会先出一版再跳 */
+  initialDevice?: DeviceKey;
 }) {
   const { locale, t } = useT();
-  const [device, setDevice] = useState<(typeof DEVICES)[number]>(DEVICES[0]);
+  const [device, setDevice] = useState<(typeof DEVICES)[number]>(() => DEVICES.find((d) => d.key === initialDevice)!);
   const bust = (url: string) => (version ? `${url}?v=${version}` : url);
   const draft = item.status === "draft";
   const pageUrl = item.entry && (!draft || draftBase) ? previewPageUrl(fileUrl(item.id, item.entry, draft ? draftBase : undefined), locale, version) : null;
@@ -118,7 +123,7 @@ export function TemplatePreview({
           <img src={coverUrl} alt={item.title} className="mx-auto w-full rounded-xl" />
         )
       ) : draft && item.entry ? null : (
-        <p className="px-4 py-16 text-center text-sm text-white/50">{t.preview.none}</p>
+        <p className="px-4 py-16 text-center text-sm text-white/50">{locked ? t.preview.noneLocked : t.preview.none}</p>
       )}
     </section>
   );

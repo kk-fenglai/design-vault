@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { TemplateDetail } from "@/components/template-detail";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
+import { isPhone } from "@/lib/device";
 import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { coverImage, pageMeta, templateLd } from "@/lib/seo";
-import { isFreeItem } from "@/lib/site-config";
-import { getItem, itemStatus } from "@/lib/store";
+import { freeItemIds, isFreeItem } from "@/lib/site-config";
+import { getItem, itemStatus, publishedIds } from "@/lib/store";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -39,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TemplatePage({ params }: Props) {
   const item = await visibleItem((await params).id);
   if (!item) notFound();
-  const [user, locale] = await Promise.all([currentUser(), getLocale()]);
+  const [user, locale, requestHeaders] = await Promise.all([currentUser(), getLocale(), headers()]);
+  const initialDevice = isPhone(requestHeaders) ? "mobile" : "desktop";
   // 结构化数据只用标题、简介、源码语言等公开信息,不含提示词和源码
   const ld = item.status === "published" && <JsonLd data={templateLd(item, locale)} />;
   const freeSample = isFreeItem(item.id);
@@ -50,6 +53,7 @@ export default async function TemplatePage({ params }: Props) {
         <TemplateDetail
           item={item}
           freeSample={freeSample}
+          initialDevice={initialDevice}
           // 样板不占免费次数,也不要显示「已用免费次数解锁」
           freeUnlocked={Boolean(user && !user.unlockedAll && !freeSample && user.freeItemId === item.id)}
         />
@@ -60,7 +64,7 @@ export default async function TemplatePage({ params }: Props) {
   // 没解锁:提示词和源码不发给浏览器,只告诉前端有哪些内容
   const { prompt, source, ...rest } = item;
   const freeItemId = user?.freeItemId ?? null;
-  const freeItemWithdrawn = freeItemId !== null && (await itemStatus(freeItemId)) !== "published";
+  const [freeItemStatus, samples] = await Promise.all([freeItemId && itemStatus(freeItemId), publishedIds([...freeItemIds])]);
   return (
     <>
       {ld}
@@ -72,9 +76,11 @@ export default async function TemplatePage({ params }: Props) {
           sourceLang: source?.lang ?? null,
           loggedIn: Boolean(user),
           freeItemId,
-          freeItemWithdrawn,
+          freeItemWithdrawn: freeItemId !== null && freeItemStatus !== "published",
           inviteCode: user?.inviteCode ?? null,
+          sampleId: freeItemIds.find((id) => samples.has(id)) ?? null,
         }}
+        initialDevice={initialDevice}
       />
     </>
   );

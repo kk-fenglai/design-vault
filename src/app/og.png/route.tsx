@@ -23,7 +23,7 @@ export function GET() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>Great design,</div>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, color: "#c7d2fe" }}>
-            rebuilt by AI in one click
+            rebuilt by AI
           </div>
           <div style={{ marginTop: 28, fontSize: 30, opacity: 0.7 }}>
             Front-end templates with design prompts + React source

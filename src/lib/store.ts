@@ -91,8 +91,8 @@ export async function publishedIds(ids: string[]): Promise<Set<string>> {
 }
 
 /** 搜已发布的模板,匹配规则见 search.ts */
-export async function searchItems(query: string) {
-  return searchTemplates(await listItems(), query);
+export async function searchItems(query: string, limit?: number) {
+  return searchTemplates(await listItems(), query, limit);
 }
 
 /** 新建;同 id 已存在时返回 false(不覆盖) */
