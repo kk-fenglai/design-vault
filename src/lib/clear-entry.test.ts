@@ -223,7 +223,10 @@ test("the short route names buttons on the page and a step that exists", async (
   for (const locale of locales) {
     const { about: a, detail } = messages[locale];
     onSample("html");
-    assert.match(await page(SAMPLE, locale), /<button[^>]*>HTML<\/button>/, locale);
+    const html = await page(SAMPLE, locale);
+    const tab = html.search(/<button[^>]*>HTML<\/button>/);
+    assert.ok(tab > 0 && tab < html.indexOf(a.goLiveDirect[0]), `${locale}: the tab sits above the tutorial`);
+    assert.ok(a.goLiveDirect[0].includes({ zh: "上方", en: "higher up" }[locale]), locale);
     assert.ok(a.goLiveDirect[0].includes("HTML") && a.goLiveDirect[0].includes(detail.download), locale);
     assert.ok(a.goLivePublish[0].startsWith(step[locale]) && a.goLiveRebuildIntro.includes(step[locale]), locale);
   }

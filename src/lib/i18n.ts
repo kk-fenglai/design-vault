@@ -126,7 +126,7 @@ const zh = {
     goLiveSample: "不想注册，可以先用免费样板",
     // 有单页 HTML 的模板先走 goLiveDirect 再接 goLivePublish,重做放在后面;没有的走 goLiveBuild 再接 goLivePublish
     goLiveDirect: [
-      "在本页下方的「HTML」标签里点「下载」，把下载的文件改名为 index.html。如果电脑上看不到文件名末尾的 .html，只改成 index 就行。",
+      "在本页上方的「HTML」标签里点「下载」，把下载的文件改名为 index.html。如果电脑上看不到文件名末尾的 .html，只改成 index 就行。",
       "打开 Claude，上传 index.html，再发这段话：「请只改这个文件里的店名、地址、电话、营业时间、商品、价格和照片，其他版式和样式不要动。页面有几种语言，就每种都改。没有地方写地址和营业时间的话，在页脚前面加一块，样式写普通 CSS。我没提供的信息先问我，不要自己编。改好后给我完整的 index.html 下载。」把你的信息和照片的文件名写在后面。会改代码的话，也可以自己用文本编辑器改；文件开头写了改法的，照着做。",
     ],
     goLiveRebuildTitle: "另一种做法：让 AI 重做整页",
@@ -830,7 +830,7 @@ const en: Messages = {
     goLiveUnlock: "First unlock this template with \"Unlock prompt & source\" higher up on this page. \"Build with AI\" then appears in its place.",
     goLiveSample: "Rather not sign up? Use the free sample",
     goLiveDirect: [
-      "Under the \"HTML\" tab lower on this page, choose \"Download\" and rename the file to index.html. If your computer doesn't show the .html at the end of file names, rename it to just index.",
+      "Under the \"HTML\" tab higher up on this page, choose \"Download\" and rename the file to index.html. If your computer doesn't show the .html at the end of file names, rename it to just index.",
       "Open Claude, upload index.html and send this: \"Change only the shop name, address, phone number, opening hours, products, prices and photos in this file. Leave the rest of the layout and styles alone. If the page has more than one language, change every one. If there is nowhere to put the address and opening hours, add a section before the footer and style it with plain CSS. Ask me for anything I haven't given you and don't make it up. Then give me the whole index.html to download.\" Add your details and the file names of your photos below it. If you can edit code, you can also change the file yourself in a text editor. If the file starts with notes on how to edit it, follow them.",
     ],
     goLiveRebuildTitle: "Another way: have AI rebuild the whole page",
