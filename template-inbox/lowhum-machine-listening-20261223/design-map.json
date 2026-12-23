@@ -1,0 +1,92 @@
+{
+  "brand": "Lowhum",
+  "tokens": {
+    "background": "#000000",
+    "text": [
+      "#ffffff",
+      "#b4b4b4",
+      "#9a9a9a"
+    ],
+    "accent": "#f26b1d",
+    "border": "rgba(198,198,198,.5)",
+    "radius": "5-7px",
+    "fonts": {
+      "sans": "Inter（来源提示词即此字体）",
+      "serif": "Instrument Serif italic（同上）",
+      "zh": {
+        "title": "Noto Sans SC 500",
+        "accent": "Noto Serif SC 400",
+        "reason": "中性无衬线气质；衬线点缀词对应宋体"
+      }
+    }
+  },
+  "patterns": [
+    "每个标题只有一小段灰色衬线字",
+    "按钮、导航、价格卡都是金属渐变加细边",
+    "照片一律黑白",
+    "橙色只表示故障",
+    "首屏文字居中贴底，上方留给光带"
+  ],
+  "principles": [
+    {
+      "trigger": "需要强调色",
+      "decision": "橙色只用在故障处",
+      "reason": "颜色本身就是信息",
+      "evidence": "光带火花、声波、声音图、工单圆点",
+      "restraint": true
+    },
+    {
+      "trigger": "标题要有变化",
+      "decision": "只换一小段字体",
+      "reason": "整句衬线会失去重点",
+      "evidence": "全部标题",
+      "restraint": true
+    },
+    {
+      "trigger": "步骤区",
+      "decision": "不写编号",
+      "reason": "顺序由文字说明",
+      "evidence": "怎么用",
+      "restraint": true
+    },
+    {
+      "trigger": "设备慢",
+      "decision": "减少帧数，不降清晰度",
+      "reason": "颗粒感是画面主体",
+      "evidence": "光带绘制",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "load": "光带淡入 1600ms，文字依次上升 16px",
+    "loop": "光带缓慢翻折",
+    "pointer": "指针经过处光带抖动",
+    "sound": "两段浏览器合成的声音"
+  },
+  "assets": [
+    {
+      "slot": "fans",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/730750/pexels-photo-730750.jpeg",
+      "credit": "https://www.pexels.com/photo/730750/"
+    },
+    {
+      "slot": "gearboxes",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/19658259/pexels-photo-19658259.jpeg",
+      "credit": "https://www.pexels.com/photo/19658259/"
+    },
+    {
+      "slot": "generators",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/29807088/pexels-photo-29807088.jpeg",
+      "credit": "https://www.pexels.com/photo/29807088/"
+    },
+    {
+      "slot": "turbine",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/19716542/pexels-photo-19716542.jpeg",
+      "credit": "https://www.pexels.com/photo/19716542/"
+    }
+  ]
+}

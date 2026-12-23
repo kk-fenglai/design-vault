@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "track": "prompt",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "5dd0add93baaddf8d59bec934aac82ae76c47298ea8bbc4ad8ce71951180b3a0",
+      "files": {
+        "preview.html": "b1ff1da56690db65d605e0888aeeb000fdc2428611568916fea7551e015a14f9",
+        "App.tsx": "9258930c08a1679faf9fa2fec0d0462bc905e114e2ae1462bc6f6dbbb27793d5",
+        "prompt.md": "f6a1b39b88736042d9f5d165c70da7b69d63a6e4b1f44e0df996aadcdcf43f10",
+        "cover.webp": "7c1aa18c1a4ecd88c4f6ef895b30cf453608990a5033ed87274d141483fc28e8",
+        "meta.json": "f5e56ff30b795cbedba1962d33a98d3a9041158c808d026e1dfc6858cd0d0e36"
+      },
+      "startedAt": "2026-12-23T22:16:07.127Z",
+      "selfTest": {
+        "at": "2026-12-23T22:16:07.115Z",
+        "ci": false,
+        "pass": false,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 60956,
+              "preview.zip": null,
+              "cover.webp": 69238
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 736,
+              "pageWeightBytes": 771756
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": false,
+            "details": [
+              "✗ 1440px zh:1 处英文没翻:",
+              "    hello@lowhum.example",
+              "✗ 390px zh:1 处英文没翻:",
+              "    hello@lowhum.example",
+              "2 项不过"
+            ],
+            "metrics": {
+              "allow": [
+                "Lowhum"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 678286
+            }
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "digest": "38757d391f4dfa15d8274405f756a6dc2df8522648fb7cfe3507bfa00d92430e",
+      "files": {
+        "preview.html": "a7d3e067562ca0954487cb2b1ca68b575e02c13176ca8a55dfd56b105374dbdd",
+        "App.tsx": "7931e23f8a3cfbbc3bbefb976e451c5d0b719642e514a663ed35ed061829ba24",
+        "prompt.md": "0df0267222f96da643bbeb88937544c5ebb234270fdfd828fd64fe5b20338a10",
+        "cover.webp": "c479d34387469b0de6156a362a2cbb4bf46b0041d9c2c6df9903f06d39cff83e",
+        "meta.json": "f5e56ff30b795cbedba1962d33a98d3a9041158c808d026e1dfc6858cd0d0e36"
+      },
+      "startedAt": "2026-12-23T22:18:21.742Z",
+      "selfTest": {
+        "at": "2026-12-23T22:18:21.731Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 61003,
+              "preview.zip": null,
+              "cover.webp": 69362
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 1248,
+              "pageWeightBytes": 771835
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Lowhum"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 678322
+            }
+          }
+        ]
+      },
+      "shots": {
+        "at": "2026-12-23T22:18:36.504Z",
+        "files": {
+          "first-1440.png": "47d9ab73c1da0d8ff7f4349b85d26d6f480eb01cb99e1e3bb1c8f97fa27e9b8f",
+          "full-1440.png": "30e096fb2f250e35469904a26fe3b2caaad7d320e574b3a38d336c5c7af4ad47",
+          "dense-1440.png": "db10341d19a92c1beb642edf5cbeab16a1e9a91e9ad877ea0a9fbdfe4108c77b",
+          "zh-full-1440.png": "ef95e6be0768c3aa8017464d6e797b246c0fe4bf21c84835e8e824dfda6ed27b",
+          "first-390.png": "50911f6a592ebd343bd47ddf52be46ec4e3063a83f0421fc2b4f8c1f83a3110d",
+          "full-390.png": "35701b398a2784f72c9972b96439be236ebfd7331e74448bd7f1559a0b9039ed",
+          "dense-390.png": "c3dee44d3172cc17fa46b2071da4081b93d3e06d0473993913ea22828bfab6f7",
+          "zh-full-390.png": "325b137e3cff7eb39241a284c228f9a4a6ffdee6062f91cdabe853f98662731f"
+        }
+      },
+      "review": {
+        "at": "2026-12-23T22:19:55.188Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「每种故障」副标题、「第12天」说明、「夹上去」说明",
+                "why": "中文在句子中间断行:「它还只是/噪声里的」「人耳/根本听不出来」「无需/布线」,右侧明明还有空间,读起来磕绊"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "常见问题区块左栏,标题「安装之前先看这几条」下方",
+                "why": "左栏只有一行标题,下面空出约 300px 的黑色空白,接着又是收尾区块的上间距,这一段明显比其他区块空;英文版 full-1440.png 同一位置也偏空"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 5,
+            "deductions": []
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "三张机器照片下方,第三列「发电机」",
+                "why": "说明只有一行,「通常提前16天发现」比左边两列高出约 28px,三列底部没有对齐"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "页脚链接",
+                "why": "「Email us」单独掉到下一行,行距又比上一行大,像是没排好的剩余项"
+              }
+            ]
+          }
+        },
+        "total": 22,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}

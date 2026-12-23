@@ -1,0 +1,29 @@
+{
+  "title": "Lowhum · Ribbon of Light for a Machine-Listening AI",
+  "titleZh": "Lowhum · 一束光带，听懂机器的 AI",
+  "scope": "site",
+  "category": "AI",
+  "tags": [
+    "Black",
+    "Light ribbon",
+    "Metal buttons",
+    "Sound chart",
+    "Playable audio",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "纯黑",
+    "光带",
+    "金属按钮",
+    "声音图",
+    "可试听",
+    "中英双语"
+  ],
+  "description": "AI product site on black: a grainy ribbon of light with one failing, sparking spot, black-and-white machine photos with sound traces, a forty-day sound chart you can play, pricing and questions.",
+  "descriptionZh": "纯黑底的 AI 产品网站：颗粒感光带上有一处在抖动、冒出橙色火花；黑白机器照片配声波，四十天声音图可以试听，另有价格和常见问题。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Lowhum"
+  ]
+}
