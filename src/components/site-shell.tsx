@@ -102,7 +102,7 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
     // .liquid-glass 自带 position: relative 且优先级高于 Tailwind 工具类,fixed 只能放在外层。
     // bg-black/75!:浅色封面滚到后面时,glass-dark 的 42% 底色不够,菜单文字看不清
     <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-[calc(80rem-3rem)] sm:inset-x-6">
-      <div className="liquid-glass glass-dark bg-black/75! flex h-14 items-center gap-3 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
+      <div className="liquid-glass glass-dark bg-black/75! flex h-14 items-center gap-1 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
         <Logo />
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
@@ -118,7 +118,7 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center sm:gap-2">
           <LanguageSwitch />
           <button
             type="button"
