@@ -17,8 +17,8 @@ export const siteConfig = {
     en: `Front-end templates organized by page section and industry, each with a design prompt and React source, ready to hand to ${toolList("en")}.`,
   } as Text,
   footerBlurb: {
-    zh: "收集成熟的页面区块与行业网站模板,提示词与源码开放复制,帮你更快搭出好看的网站。",
-    en: "A collection of proven page sections and industry website templates, with prompts and source code free to copy, so you can build good-looking sites faster.",
+    zh: "收集成熟的页面区块与行业网站模板，帮你更快搭出好看的网站。预览免费开放，注册解锁后可以复制提示词与源码。",
+    en: "A collection of proven page sections and industry website templates, so you can build good-looking sites faster. Previews are open to everyone. Sign up and unlock a template to copy its prompt and source code.",
   } as Text,
   /**
    * 背景视频。当前是主题提示词自带的第三方外链,公开上线前请换成你有版权的视频,
