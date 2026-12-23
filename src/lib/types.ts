@@ -128,6 +128,17 @@ export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
 }
 
 /**
+ * 模板页面在预览框和新窗口里的地址。中文界面带上 ?lang=zh,模板打开就是中文;沙箱里读不到本站的 cookie,只能靠地址传。
+ * 模板页面默认英文,所以英文不带参数。version 变化时换地址,替换文件后强制刷新
+ */
+export function previewPageUrl(fileAddress: string, locale: "zh" | "en", version?: number) {
+  const query = new URLSearchParams();
+  if (version) query.set("v", String(version));
+  if (locale === "zh") query.set("lang", "zh");
+  return query.size ? `${fileAddress}?${query}` : fileAddress;
+}
+
+/**
  * 列表页用的精简字段,也是 db.json 里每条记录的样子;
  * 提示词和源码全文另存在 content/<id>.json,只有详情页和后台编辑才读
  */
