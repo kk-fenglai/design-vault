@@ -1,5 +1,15 @@
 # 更改记录
 
+## 2026-12-23 · 发布教程先教近路:下载 HTML 只改内容
+
+- 有单页 HTML 的模板:教程先教下载、改名为 `index.html`、只改内容、检查、发布,再教让 AI 重做整页。整站 zip、媒体和纯代码模板的顺序不变。没解锁时第一步仍是先解锁
+- 补充说明:按钮、菜单、链接和订阅要自己接;图片和字体的许可要自己核对,建议存到自己这边;只改英文会让中文失效;新增内容写普通 CSS。常见问题里对应一条同步改了
+- 预览栏「下载」和「HTML」标签里的「下载」存成同一个文件名(模板标题.html),以前预览栏存成 `index-<时间>.html`
+- 2026-12-23 重新查的官方文档:
+  - 拖文件夹发布、新网站默认是否公开、更新网站:https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/
+  - Claude 可以上传 HTML:https://support.claude.com/en/articles/8241126-upload-files-to-claude
+  - Claude 免费方案也能生成和修改文件供下载:https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+
 ## 2026-12-23 · 点进模板之前先说清楚要付出什么
 
 - 卡片:没解锁的模板带锁和「需解锁」,已解锁的人看不到;有许可例外的模板显示限制。访客状态由布局查一次后传给所有卡片

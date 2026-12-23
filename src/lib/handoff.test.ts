@@ -50,9 +50,12 @@ test("a short package is pre-filled in Grok Build through its official link", ()
 });
 
 test("the go-live steps match in both languages and name the same publishing route", () => {
-  assert.equal(messages.zh.about.goLive.length, messages.en.about.goLive.length);
+  for (const key of ["goLiveDirect", "goLiveBuild", "goLivePublish", "goLiveHelp", "goLiveHelpHtml"] as const) {
+    assert.equal(messages.zh.about[key].length, messages.en.about[key].length, key);
+  }
   for (const locale of locales) {
-    const steps = messages[locale].about.goLive.join("\n");
+    const a = messages[locale].about;
+    const steps = [...a.goLiveBuild, ...a.goLivePublish].join("\n");
     for (const fact of ["Claude", "index.html", "app.netlify.com/drop", "Make public", "Production deploys", "Domain management"]) {
       assert.ok(steps.includes(fact), `${locale}: ${fact}`);
     }

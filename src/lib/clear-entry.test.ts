@@ -139,11 +139,11 @@ test("the go-live steps start with unlocking only while the template is locked",
     const a = messages[locale].about;
     world.user = null;
     const locked = await page(OTHER, locale);
-    assert.ok(locked.indexOf(a.goLiveUnlock) > 0 && locked.indexOf(a.goLiveUnlock) < locked.indexOf(a.goLive[0]), locale);
+    assert.ok(locked.indexOf(a.goLiveUnlock) > 0 && locked.indexOf(a.goLiveUnlock) < locked.indexOf(a.goLiveDirect[0]), locale);
     assert.ok(locked.includes(a.goLiveSample), locale);
     world.user = member({ freeItemId: OTHER });
     const open = await page(OTHER, locale);
-    assert.ok(open.includes(a.goLive[0]) && !open.includes(a.goLiveUnlock) && !open.includes(a.goLiveSample), locale);
+    assert.ok(open.includes(a.goLiveDirect[0]) && !open.includes(a.goLiveUnlock) && !open.includes(a.goLiveSample), locale);
     world.user = null;
     assert.ok(!(await page(SAMPLE, locale)).includes(a.goLiveUnlock), locale);
   }
@@ -162,11 +162,56 @@ test("the go-live help covers forms, bad results, long content and phones in bot
   const facts = ['data-netlify="true"', "Enable form detection", "Submission notifications", "index.html"];
   for (const locale of locales) {
     const { goLiveHelp } = messages[locale].about;
-    assert.equal(goLiveHelp.length, 4);
     const html = await page(OTHER, locale);
     for (const { q, a } of goLiveHelp) assert.ok(html.includes(q) && html.includes(a), q);
     for (const fact of facts) assert.ok(goLiveHelp.some((h) => h.a.includes(fact)), `${locale}: ${fact}`);
   }
+});
+
+const KINDS = ["html", "site", "media", "snippet"] as const;
+const filesOf = { html: "index-1.html", site: "source-1.zip", media: "media-1.png", snippet: undefined };
+const onSample = (kind: (typeof KINDS)[number]) => {
+  world.items = [{ ...item(SAMPLE), kind, file: filesOf[kind] } as { id: string }];
+};
+
+test("templates with a single HTML file teach editing it first, others never mention downloading one", async () => {
+  for (const locale of locales) {
+    const a = messages[locale].about;
+    for (const kind of KINDS) {
+      onSample(kind);
+      const html = await page(SAMPLE, locale);
+      const at = (text: string) => html.indexOf(text);
+      const label = `${locale} ${kind}`;
+      if (kind === "html") {
+        const order = [a.goLiveIntroHtml, ...a.goLiveDirect, ...a.goLivePublish, a.goLiveRebuildTitle, ...a.goLiveBuild].map(at);
+        assert.ok(order.every((pos, i) => pos > (order[i - 1] ?? 0)), `${label}: ${order}`);
+        for (const { q } of a.goLiveHelpHtml) assert.ok(at(q) > 0, `${label}: ${q}`);
+      } else {
+        const order = [a.goLiveIntro, ...a.goLiveBuild, ...a.goLivePublish].map(at);
+        assert.ok(order.every((pos, i) => pos > (order[i - 1] ?? 0)), `${label}: ${order}`);
+        for (const text of [a.goLiveIntroHtml, ...a.goLiveDirect, a.goLiveRebuildTitle, ...a.goLiveHelpHtml.map((h) => h.q)]) assert.equal(at(text), -1, `${label}: ${text}`);
+      }
+    }
+  }
+});
+
+test("the short route names buttons on the page and a step that exists", async () => {
+  const step = { zh: "新建一个文件夹", en: "Make a new folder" };
+  for (const locale of locales) {
+    const { about: a, detail } = messages[locale];
+    onSample("html");
+    assert.match(await page(SAMPLE, locale), /<button[^>]*>HTML<\/button>/, locale);
+    assert.ok(a.goLiveDirect[0].includes("HTML") && a.goLiveDirect[0].includes(detail.download), locale);
+    assert.ok(a.goLivePublish[0].startsWith(step[locale]) && a.goLiveRebuildIntro.includes(step[locale]), locale);
+  }
+});
+
+test("the preview's download saves a single HTML file under the template's name", async () => {
+  const name = (html: string) => /<a href="\/files\/[^"]+" download="([^"]*)"/.exec(html)?.[1];
+  onSample("html");
+  assert.equal(name(await page(SAMPLE, "en")), `Title ${SAMPLE}.html`);
+  onSample("site");
+  assert.equal(name(await page(SAMPLE, "en")), "");
 });
 
 test("phones are told apart from tablets and computers", () => {

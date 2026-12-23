@@ -122,6 +122,9 @@ export function hasBilingualText(i: { title: string; titleZh?: string; descripti
   return titles && descriptions && tags;
 }
 
+/** 单页 HTML 下载后的文件名。预览栏和「HTML」标签两个下载按钮共用,不要各写各的 */
+export const htmlFilename = (item: Pick<VaultItem, "title">) => `${item.title}.html`;
+
 /** 条目内文件的访问地址;base 是站长预览草稿用的签名前缀(auth.ts 的 draftFilesBase) */
 export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
   return `${base}/${rel.split("/").map(encodeURIComponent).join("/")}`;
