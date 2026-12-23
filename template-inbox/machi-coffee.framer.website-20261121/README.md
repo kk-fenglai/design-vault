@@ -22,6 +22,18 @@
 
 三档版式:390 手机(菜单图标,卡片单列)/ 768–1469 桌面 / **≥1470 宽屏**(原站实测断点在 1460–1470 之间:首屏占满视口、正文和按钮移到右下 520px 栏、h1 96px、走马灯 180px、h2 64px、卡片 760px 高、故事区左图右文、CTA 文案对齐 1350 容器、页脚左简介右两列)。
 
+## 2026-12-23 改动(让下载的人能直接改成自己的店)
+
+- 文字、价格、店名、门店信息集中到 `CONTENT`,中英文挨着;店名只写一次。预览用 `content-runtime.js`,三份文件里的 `CONTENT` 逐字相同(`scripts/kumo-template.test.mjs` 检查)
+- 手机菜单能打开,Escape 和点链接都会收起;1024px 以下都用它(原来 768 宽时语言开关压住导航链接)
+- 链接都指到页内区块;新增门店信息区块和饮品价格位,内容是一眼能看出的示例
+- 订阅没接服务时说明没有发送;社交链接先指向三个平台首页
+- 正文左右至少 20px(768px 起 32px),原来 1280–1350 宽会贴边
+- 页脚和故事区的大字按店名实际大小缩放,中文店名不再被切
+- 图片加载不出来时露出底色;中文界面打开预览直接是中文,浏览器标题跟着语言变
+- 号召区照片换成户外木桌上的冰奶咖啡(用户选定):原来那张杯口有虫子、作者查不到。暗色层只压文字一侧
+- 下面「验收记录」里的 compare.js 分数是改动前的。新增了区块,没有再和原站比对
+
 ## 替代说明
 
 | 原站 | 本模板 |
@@ -30,7 +42,7 @@
 | 蓝天上漂浮的两杯抠图咖啡(多层叠放,大字夹在杯子后面) | 一张蓝天碰杯照片,走马灯大字压在照片上(单张照片做不出夹层) |
 | 产品罐抠图 | 图库饮品照片放进圆顶照片框 |
 | 故事区蓝天冰咖啡图 | 海边蓝天下的一杯冰饮照片 |
-| 号召区户外双人冰咖啡照片 | 阳光花园桌上的冰饮照片 |
+| 号召区户外双人冰咖啡照片 | 户外木桌上的冰奶咖啡照片 |
 | 页脚巨型字标 | 自己的 SVG `<text>`(textLength 撑满宽度) |
 | 社交图标 | 旧版 lucide 的 Instagram / Facebook / YouTube 路径内联 SVG(新版 lucide-react 已移除品牌图标,ISC 许可) |
 | 品牌与文案 | 虚构品牌 kumo(日语「云」),全部文案重写,中文另写 |
@@ -45,7 +57,7 @@
 | 卡片 3 芒果 | Unsplash photo-1525385133512 | https://unsplash.com/photos/yellow-fruit-juice-on-glass-cup-pPhN8HFzkDE |
 | 卡片 4 莓果 | Unsplash photo-1560351520 | https://unsplash.com/photos/clear-drinking-glass-with-red-tea-RXP4tr0isG0 |
 | 故事区 2.4:1 | Pexels 12652901 | https://www.pexels.com/photo/drink-with-lemon-slice-12652901/ |
-| 号召区 2.25:1 | Unsplash photo-1633379207988 | https://unsplash.com/photos/a-drink-with-a-straw-in-it-sitting-on-a-table-JesLJI3-9aM |
+| 号召区 2.25:1 | Pexels 34710476,作者 Nguyễn Tiến Thịnh | https://www.pexels.com/photo/iced-coffee-on-wooden-table-with-tropical-vibes-34710476/ ([2025-11-14 存档](https://web.archive.org/web/20251114221020/https://www.pexels.com/photo/iced-coffee-on-wooden-table-with-tropical-vibes-34710476/)) |
 
 挑图过程:第一版首屏用的 Unsplash 海边两杯图,右边杯子上印着可读的咖啡馆品牌字,且天空太淡、白色导航看不清,已换成 Pexels 蓝天碰杯图;故事区同时从琥珀色溅水图换成蓝天海边图,更接近原站的天空色。中途 Unsplash 搜索页出现人机验证,没有绕过,改去 Pexels 搜索页找。七张图都在约 600px 宽下逐张看过,没有可读文字、店招或品牌标志。
 

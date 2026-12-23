@@ -45,10 +45,12 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
   - 中文大标题的行高不要照搬英文的 1:`html[lang="zh-CN"]` 下放到 1.3
   - 用 `CSS.getPlatformFontsForNode` 或看放大截图确认字体真的生效,字体回退时肉眼不一定看得出
 - 中文下 `[class*="tracking-"]` 字距归零;`html, body { overflow-x: clip }` 防手机端横向滚动
-- **一份中文字典,键是英文原文**:`{ "Care that keeps": "跟得上你节奏的", ... }`,preview.html 和 App.tsx 共用同一份。品牌名、人名、平台名(Android、iPhone)保持英文。同一个英文要不同中文时(比如星期字母 T/S),preview 里给元素加 `data-zh="…"`,App 里换一个键
-- preview.html:HTML 不动,`</body>` 前放 `<script>const I18N = { zh: {…} };` + `scripts/i18n-runtime.js` 全文`</script>`;它按英文原文替换文字节点和 alt / placeholder / aria-label / title,切回英文还原。先用 `scripts/i18n-extract.mjs` 列出全部英文再写字典。预编译过的 Tailwind 没有新类名,开关样式写在 `<style>` 里
-- App.tsx:同一份字典放 `const ZH: Record<string, string>`,`LangContext` 存 `{ lang, setLang }`,`useT()` 返回 `t(s) => lang === "zh" ? ZH[s] ?? s : s`,每个组件 `const t = useT()`,文案都过 `t()`;模块级的文案数组改成接收 `t` 的函数(`const faqs = (t: T) => [...]`)。参考实现:`template-inbox/healthapp.google-20261024/App.tsx`、`template-inbox/pantrybybaker.com-20261024/App.tsx`
-- prompt.md:**只写英文**,不另写中文版;但必须写明网页有中英切换:开场一句提到 EN / 中文 switch,导航段写开关位置,加一节 **Language (EN / 中文)**,写明开关样式、默认语言、`localStorage.lang`、`t()` 的规则,并用 json 代码块给出完整中文字典("must be exactly this")
+- **一份内容,中英文挨着(2026-12-22 起,取代「英文原文当键」的字典)**:`const CONTENT = { brand: { en, zh }, pageTitle: { en, zh }, defaultLang: "en", hero: { title: { en: "…", zh: "…" } }, … }`,放在 preview.html 的 `<head>` 前部和 App.tsx 的开头,两边逐字相同。改一种语言不会让另一种丢掉;店名写一次,别处用 `{brand}`。品牌名、人名、平台名(Android、iPhone)保持英文
+- preview.html:元素不写死文字,写 `data-t="hero.title"`(属性用 `data-t-alt`、`data-t-aria-label` 等),`</body>` 前放 `<script>` + `scripts/content-runtime.js` 全文 + `</script>`,用法见该文件开头。它认地址里的 `?lang=zh`(中文站的预览框会带上),浏览器标题跟着语言变,内容写错时在页面上说明第几行。`<head>` 开头用注释写清怎么改内容、换照片、哪些要自己接。预编译过的 Tailwind 没有新类名,开关样式写在 `<style>` 里
+- App.tsx:同一份 `CONTENT`,`LangContext` 存 `{ lang, setLang }`,`useT()` 返回接收 `{ en, zh }` 的函数,文案都过 `t()`。参考实现:`template-inbox/machi-coffee.framer.website-20261121/`(App.tsx 和 preview.html)
+- 旧模板用的是 `scripts/i18n-runtime.js` 加英文原文当键的字典,照样能用,但关卡会提醒(第 15 项),新模板不再这样写
+- **链接和菜单要能用**:每个链接指到页内区块、`tel:` / `mailto:` 或真实网址,不写 `href="#"`;手机菜单能打开、能用 Escape 关、点了链接就收起;表单没接服务时如实说没有发送,不装作成功(关卡第 13、14 项)
+- prompt.md:**只写英文**,不另写中文版;但必须写明网页有中英切换:开场一句提到 EN / 中文 switch,导航段写开关位置,加一节 **Language (EN / 中文)**,写明开关样式、默认语言、`localStorage.lang`、`?lang=`、`t()` 的规则,并用代码块给出完整的 `CONTENT`;写明用户给了自己的店铺信息和照片时以用户的为准
 - meta.json:标题、简介、标签**中英两版都要写**(design-vault/CLAUDE.md「上传规则」:网站强制标题中英都填、简介和标签填了就要成对;模板交付时三项都写两版):`title` / `description` / `tags` 写英文(标签加 `Bilingual EN/ZH`),`titleZh` / `descriptionZh` / `tagsZh` 写中文(标签加 `中英双语`);Design Vault 按访客语言显示。`category` 照旧用 `INDUSTRIES` / `SECTION_TYPES` 的原值(中文存储,网站按语言显示)。README 照旧用中文
 - 中文按中文习惯重写,不逐词直译;标点用全角(，？：);长度和英文相近,避免撑破卡片和按钮
 - 验收:`node scripts/i18n-check.mjs preview.html --allow "品牌名,人名"` 必须「全部通过」(默认英文、开关在 1440 和 390 都看得见、中文无漏翻、无横向溢出),再看中文的首屏和一个密集区块截图,没有难看的断行;加了开关之后照常跑 compare.js,分数仍要 ≥ 98
@@ -150,7 +152,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 
 读 `references/gate.md`。没通过关卡的模板建不了草稿,标准由 `scripts/gate.mjs` 执行,不靠自述:
 
-1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(12 项自动测试,390 / 1440 / 1920)
+1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(15 项自动测试,390 / 1440 / 1920)
 2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
 3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
 4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户

@@ -73,6 +73,9 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 ## 上传规则
 
 - **每次上传模板(包括用 API / 浏览器脚本代传),标题必须有中英文两个版本;简介、标签可以不填,填了就中英文都要填**(Claude 代传时简介和标签也照样两种语言都写):英文填 `title` / `description` / `tags`,中文填 `titleZh` / `descriptionZh` / `tagsZh`。中文按中文习惯写、用全角标点,不逐词直译;品牌名、人名保持英文。`template-inbox/<目录>/meta.json` 里也写这六个字段
+- 中文界面打开模板预览时,`types.ts` 的 `previewPageUrl()` 给模板页面地址带 `?lang=zh`(沙箱里读不到本站 cookie,只能靠地址传);下载的文件默认英文,由文件里的 `defaultLang` 决定
+- 新模板的文字放在一份 `const CONTENT` 里,中英文挨着(`content-runtime.js`,规则见 site-to-template 的 SKILL.md「双语」);每个链接要有去处,手机菜单要能打开。质量关卡第 13–15 项检查这些(`scripts/gate/usability-checks.mjs`):整站空链接、菜单没反应不通过,拿英文原文当中文键只提醒
+- 免费样板 Kumo(`eb0afc7c2317`)的源文件在 `template-inbox/machi-coffee.framer.website-20261121/`:`App.tsx`、`preview.html`、`prompt.md` 三份里的 `CONTENT` 必须逐字相同,`scripts/kumo-template.test.mjs` 检查。改完在后台编辑页替换,编号不能变;不能重新走上传工作流,那会建出新编号的模板
 - 暂时没有自动翻译:两种语言都由上传的人(或 Claude)写好再提交
 - 代传到线上:提交 `template-inbox/<目录>` 后运行 GitHub Actions 的「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录>`;用户说直接发布时加 `-f publish=true`,建成已发布,但绕过网站发布接口,**不发 Discord 通知**,iOS App 推送照发),它跑 `scripts/upload-template.mjs` 建草稿(有 `preview.zip` 时按整站 zip 上传:存成 `source-<t>.zip` 供下载、解压到 `site-<t>/` 做预览,等同后台选 zip),密钥在 Environment `Vercel Production` 的 secrets 里(见 `docs/deploy-vercel.md`);本机没有生产库和正式桶的密钥,不要索要
 
