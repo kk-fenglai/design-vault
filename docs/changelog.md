@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-12-23 · 搜索先认类型,结果和输入绑定
+
+- `search-words.ts` / `search.ts`:查询先认出行业、功能区、内页或免费样板,类型对的排在碰巧写到同一个词的前面;连写的中文能拆开(产品官网、企业官网),常见拼错能认出来(sass、portfoilo),AI 不再命中含 ai 的英文单词;没结果时的推荐加上 SaaS 和 AI
+- 新增 `search-state.ts`:换词后旧结果变暗并显示「搜索中」,没搜完、输入法选字时回车不打开任何东西,慢的旧请求不会盖掉新结果,断网和服务器出错分开提示并可重试
+- 搜索框能显示其余结果(`/api/search?all=1`);名字占满整行,分类放第二行,标出免费样板和仅限个人学习的模板
+- 列表页排序写进地址 `?sort=`(默认「精选」不写),新增 `gallery-sort.ts`
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致

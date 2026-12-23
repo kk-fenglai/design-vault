@@ -1,6 +1,7 @@
 // 前台和后台的中英文案;不带 "use client",服务端组件和客户端组件都能用。
 // 模板的标题、简介、标签是站长上传的内容,不在这里翻译;分类存的是中文,只在显示时翻译。
 import { type Target, toolList, toolName, TOOLS } from "./tool-names.ts";
+import type { SearchFailure } from "./search-state.ts";
 import type { ItemKind, Scope, Status } from "./types";
 
 export type Locale = "zh" | "en";
@@ -192,7 +193,13 @@ const zh = {
     placeholder: "搜索模板标题、标签、分类…",
     none: "没有匹配的模板",
     noneTryCategories: "没有匹配的模板,看看这些分类",
-    more: (n: number) => `还有 ${n} 个结果`,
+    searching: "搜索中…",
+    failed: {
+      offline: "连不上网络,这次没有搜。请检查网络后重试。",
+      server: "搜索暂时出错了,不是没有模板。请稍后重试。",
+    } satisfies Record<SearchFailure, string>,
+    retry: "重试",
+    showRest: (n: number) => `显示其余 ${n} 个结果`,
     viewCategory: (category: string) => `去「${category}」分类看全部`,
   },
   login: {
@@ -831,7 +838,13 @@ const en: Messages = {
     placeholder: "Search titles, tags, categories…",
     none: "No matching templates",
     noneTryCategories: "No matching templates. Try these categories",
-    more: (n: number) => `${n} more ${n === 1 ? "result" : "results"}`,
+    searching: "Searching…",
+    failed: {
+      offline: "Can't connect, so nothing was searched. Check your connection and try again.",
+      server: "Search isn't working right now. That doesn't mean there are no templates. Please try again shortly.",
+    },
+    retry: "Try again",
+    showRest: (n: number) => `Show ${n} more ${n === 1 ? "result" : "results"}`,
     viewCategory: (category: string) => `See all in ${category}`,
   },
   login: {

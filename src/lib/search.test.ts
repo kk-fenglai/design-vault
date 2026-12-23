@@ -30,13 +30,14 @@ test("理发 finds the beauty salon site", () => {
   assert.deepEqual(ids("理发店"), ["spa"]);
 });
 
-test("服装 lists the direct match before the synonym match", () => {
-  assert.deepEqual(ids("服装"), ["tryon", "fashion"]);
-  assert.deepEqual(ids("服装店"), ["tryon", "fashion"]);
+test("服装 lists the clothing shop before a hero section that mentions clothes", () => {
+  assert.deepEqual(ids("服装"), ["fashion", "tryon"]);
+  assert.deepEqual(ids("服装店"), ["fashion", "tryon"]);
 });
 
-test("coffee reaches the café, after the title that literally says coffee", () => {
-  assert.deepEqual(ids("coffee").slice(0, 2), ["spa", "cafe"]);
+test("coffee finds the café first and the coffee-coloured spa last", () => {
+  assert.equal(ids("coffee")[0], "cafe");
+  assert.equal(ids("coffee").at(-1), "spa");
   assert.deepEqual(ids("coffee shop"), ids("coffee"));
 });
 
@@ -93,4 +94,104 @@ test("an empty query returns the latest templates and never claims there are mor
 
 test("regex characters in a query are treated as text", () => {
   for (const q of ["tea(", "coffee[", "c++", "*"]) assert.doesNotThrow(() => search(q));
+});
+
+// 仿照线上的标题、简介、分类;新的在前。每个词都有「碰巧写到它、但类型不对」的干扰项
+const FREE = "eb0afc7c2317";
+const vault = [
+  item("bead", "SaaS", "Braidline · Bead-Helix 3D Data-Sync SaaS Landing", "Braidline · 串珠数据同步 SaaS 落地页", { description: "Hero, pricing cards and a giant footer.", descriptionZh: "首屏、价格卡和巨型页脚。" }),
+  item("spa", "医疗健康", "Solenne · Beauty Spa Website in Apricot and Dark Coffee", "Solenne · 杏色深咖啡美容 SPA 整站", { description: "Main hero, plain captions, footer with pricing.", descriptionZh: "页脚带价格和登录入口。" }),
+  item("mail", "SaaS", "Quell · Dark AI Mail Client Landing", "Quell · 暗色 AI 邮件客户端落地页", { descriptionZh: "产品介绍、定价和页脚。" }),
+  item("wine", "餐饮", "Fernglass · Natural Wine Club Site", "Fernglass · 自然酒俱乐部官网", { description: "Restaurant-style menu, free tasting, footer." }),
+  item("grill", "餐饮", "Olivewood · Wood-fired Restaurant Homepage", "Olivewood · 柴火餐厅官网首页", { description: "Coffee and bread to finish." }),
+  item(FREE, "餐饮", "Kumo · Sky-Blue Cold Brew Café Site", "Kumo · 蓝天冷萃咖啡馆官网"),
+  item("security", "AI", "Lanternloop · Terminal AI Security Landing Page", "Lanternloop · 终端风 AI 安全落地页"),
+  item("chat", "AI 对话", "Banana Burst · AI Chat Empty State", "Banana Burst · AI 对话空状态", { scope: "inner" }),
+  item("board", "仪表盘", "Keel · Business Banking Dashboard", "Keel · 企业银行仪表盘", { scope: "inner" }),
+  item("bank", "金融科技", "Keel · Business Banking Landing Page", "Keel · 企业银行账户落地页"),
+  item("fashion", "电商", "Novu · Scroll-Orbit Fashion Landing", "Novu · 滚动环绕时装落地页"),
+  item("candle", "电商", "Noon Ritual · Red & Cream Candle Shop", "Noon Ritual · 香氛蜡烛商店", { description: "Free shipping bar." }),
+  item("tryon", "Hero 首屏", "VirtualFit · Spatial Try-On Hero", "VirtualFit · 空间试衣首屏", { scope: "section", descriptionZh: "服装试衣单屏首屏" }),
+  item("phone", "页脚", "Panetto's · Extruded Phone Footer", "Panetto's · 立体电话页脚", { scope: "section", description: "Footer for a bakery." }),
+  item("deck", "页脚", "Ohmfield · Hardware Deck Footer", "Ohmfield · 硬件面板页脚", { scope: "section" }),
+  item("dial", "价格表", "Ohmfield · Rate Dial Pricing", "Ohmfield · 旋钮报价价格表", { scope: "section" }),
+  item("folio", "作品集", "Jack · Dark 3D Creator Portfolio", "Jack · 暗色 3D 创作者作品集"),
+  item("bee", "教育", "Melli · 3D Honeybee Landing", "Melli · 3D 蜜蜂落地页", { tags: ["Parallax flowers"] }),
+];
+const inVault = (q: string) => searchTemplates(vault, q);
+
+/** 查询 → 前几名依次该是什么类型(大类/分类) */
+const LEADING: [query: string, ...types: string[]][] = [
+  ["产品官网", "site/SaaS", "site/SaaS", "site/AI"],
+  ["产品 官网", "site/SaaS", "site/SaaS", "site/AI"],
+  ["企业官网", "site/SaaS", "site/SaaS", "site/金融科技", "site/AI"],
+  ["定价", "section/价格表"],
+  ["开发者工具", "site/SaaS", "site/SaaS", "site/AI"],
+  ["创业", "site/SaaS"],
+  ["sass", "site/SaaS", "site/SaaS"],
+  ["portfoilo", "site/作品集"],
+  ["coffee", "site/餐饮", "site/餐饮"],
+  ["coffee shop", "site/餐饮", "site/餐饮"],
+  ["cafe", "site/餐饮"],
+  ["restaurant", "site/餐饮", "site/餐饮", "site/餐饮"],
+  ["bakery", "site/餐饮", "site/餐饮", "site/餐饮", "section/页脚"],
+  ["页脚", "section/页脚", "section/页脚"],
+  ["footer", "section/页脚", "section/页脚"],
+  ["AI", "site/AI", "inner/AI 对话"],
+  ["奶茶店", "site/餐饮", "site/餐饮", "site/餐饮"],
+  ["服装", "site/电商", "section/Hero 首屏"],
+  ["电商", "site/电商", "site/电商"],
+  ["仪表盘", "inner/仪表盘"],
+];
+for (const [query, ...types] of LEADING) {
+  test(`${query} leads with the type it names`, () => {
+    assert.deepEqual(inVault(query).items.slice(0, types.length).map((i) => `${i.scope}/${i.category}`), types);
+  });
+}
+
+test("the best single template comes first", () => {
+  for (const [query, id] of [["coffee", FREE], ["coffee shop", FREE], ["cafe", FREE], ["奶茶店", FREE], ["cofee", FREE], ["restaurant", "grill"], ["AI", "security"]]) {
+    assert.equal(inVault(query).items[0].id, id, query);
+  }
+});
+
+test("免费 and free return only the free sample, not templates whose text says free", () => {
+  for (const query of ["免费", "free", "免费网站模板", "free coffee template"]) assert.deepEqual(inVault(query).items.map((i) => i.id), [FREE], query);
+});
+
+test("花店 has no template and suggests e-commerce", () => {
+  assert.equal(inVault("花店").total, 0);
+  assert.deepEqual(inVault("花店").suggestions, [{ scope: "site", category: "电商" }]);
+});
+
+test("AI does not match English words that merely contain ai", () => {
+  assert.ok(!inVault("ai").items.some((i) => i.id === "spa"));
+});
+
+test("Chinese written without spaces is split, and extra words only refine the order", () => {
+  assert.deepEqual(inVault("粉色奶茶店官网").items, inVault("奶茶店").items);
+  assert.equal(inVault("硬件页脚").items[0].id, "deck");
+  assert.deepEqual(inVault("蜜蜂滚动").items, []);
+  assert.deepEqual(inVault("时装环绕").items.map((i) => i.id), ["fashion"]);
+});
+
+test("a short real word is not corrected into another word", () => {
+  assert.deepEqual(inVault("mail").items.map((i) => i.id), ["mail"]);
+});
+
+test("no result: unknown words also get SaaS and AI, known words get their own categories in any scope", () => {
+  const categories = (q: string) => inVault(q).suggestions.map((s) => s.category);
+  assert.ok(categories("量子力学").includes("SaaS") && categories("量子力学").includes("AI"));
+  assert.deepEqual(inVault("香水价格表").suggestions, [{ scope: "site", category: "电商" }, { scope: "section", category: "价格表" }]);
+});
+
+test("a long unknown query stays fast", () => {
+  const start = performance.now();
+  inVault("滚动环绕时装落地页".repeat(11));
+  assert.ok(performance.now() - start < 500);
+});
+
+test("a limit of Infinity returns every match", () => {
+  const r = searchTemplates(vault, "页脚", Infinity);
+  assert.equal(r.items.length, r.total);
 });
