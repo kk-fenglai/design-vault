@@ -195,6 +195,29 @@ test("templates with a single HTML file teach editing it first, others never men
   }
 });
 
+test("the how-to steps offer the HTML file before the AI rebuild only when there is one", async () => {
+  const download = { zh: "下载做好的 HTML 文件", en: /download the finished HTML file/i };
+  const rebuild = { zh: "交给 AI 构建", en: "Build with AI" };
+  for (const locale of locales) {
+    const a = messages[locale].about;
+    for (const id of [SAMPLE, OTHER]) {
+      for (const kind of KINDS) {
+        world.items = [{ ...item(id), kind, file: filesOf[kind] } as { id: string }];
+        const html = await page(id, locale);
+        const how = html.slice(html.indexOf(a.howTitle), html.indexOf(a.goLiveTitle, html.indexOf("</ol>", html.indexOf(a.howTitle))));
+        const label = `${locale} ${kind} ${id}`;
+        assert.ok(how.includes(rebuild[locale]), label);
+        if (kind === "html") {
+          assert.ok(how.search(download[locale]) > 0 && how.search(download[locale]) < how.indexOf(rebuild[locale]), label);
+          assert.ok(how.includes(a.goLiveTitle), `${label}: points to the full steps`);
+        } else {
+          assert.doesNotMatch(how, /HTML/, label);
+        }
+      }
+    }
+  }
+});
+
 test("the short route names buttons on the page and a step that exists", async () => {
   const step = { zh: "新建一个文件夹", en: "Make a new folder" };
   for (const locale of locales) {

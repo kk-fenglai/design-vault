@@ -103,8 +103,19 @@ const zh = {
     ],
     howFree: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。`,
+      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。打开它不消耗免费解锁次数。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
+    ],
+    // 有单页 HTML 的模板用 howHtml / howFreeHtml:先说下载 HTML 只改内容,详细步骤在下面的 goLive
+    howHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "用邮箱免费注册并解锁模板，再下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
+    ],
+    howFreeHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "这个样板无需注册，也不消耗免费解锁次数：直接下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
     ],
     goLiveTitle: "从模板到顾客能打开的网址",
     goLiveIntro:
@@ -798,8 +809,18 @@ const en: Messages = {
     ],
     howFree: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.`,
+      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. Opening this page does not use a free unlock.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
+    ],
+    howHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "Sign up free with your email and unlock the template. Then download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
+    ],
+    howFreeHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "This sample needs no sign-up and does not use a free unlock. Download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
     ],
     goLiveTitle: "From template to a web address customers can open",
     goLiveIntro:

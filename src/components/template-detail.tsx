@@ -310,6 +310,7 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
   ].filter((p): p is string => Boolean(p));
   const hasHtml = item.kind === "html";
   const help = hasHtml ? [...a.goLiveHelpHtml, ...a.goLiveHelp] : a.goLiveHelp;
+  const how = hasHtml ? (freeSample ? a.howFreeHtml : a.howHtml) : freeSample ? a.howFree : a.how;
   const facts: [string, string][] = [
     [a.type, scope],
     [a.category, category],
@@ -329,7 +330,7 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
         </p>
         <h3 className="mt-6 text-sm font-semibold text-white">{a.howTitle}</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
-          {(freeSample ? a.howFree : a.how).map((step) => (
+          {how.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
