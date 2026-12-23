@@ -85,8 +85,8 @@ export default async function ExplorePage() {
           {faq.title}
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
-          {faq.items.map(({ q, a }) => (
-            <div key={q} className="liquid-glass glass-dark rounded-3xl p-6">
+          {faq.items.map(({ id, q, a }) => (
+            <div key={q} id={id} className="scroll-mt-32 liquid-glass glass-dark rounded-3xl p-6">
               <h3 className="text-base font-semibold text-white">{q}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{a}</p>
             </div>

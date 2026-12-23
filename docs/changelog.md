@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-12-23 · 首页如实说明要付出什么
+
+- 去掉「一键复刻」和「每个模板都能一键复制」的说法;写明注册免费解锁 1 个、邀请 1 位朋友注册后全部解锁、发布要用电脑和两个账号
+- 「看发布步骤」链到 Explore 常见问题里的发布一条(新锚点 `#go-live`),首页不查数据库
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致
