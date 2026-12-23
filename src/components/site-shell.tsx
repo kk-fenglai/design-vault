@@ -65,7 +65,8 @@ export function SiteShell({ user, children }: { user: SiteUser | null; children:
   );
 }
 
-export function Logo() {
+// compact:宽度小于 360 时只留图标,链接的名字由 aria-label 提供
+export function Logo({ compact = false }: { compact?: boolean }) {
   const { t } = useT();
   return (
     <Link href="/" className="flex items-center gap-2" aria-label={`${siteConfig.name} ${t.site.home}`}>
@@ -80,7 +81,7 @@ export function Logo() {
         <rect x="3" y="3" width="26" height="26" rx="8" fill="url(#dv-logo)" />
         <path d="M10 11l6 11 6-11" fill="none" stroke="#121212" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-semibold tracking-tight">{siteConfig.name}</span>
+      <span className={`text-xl font-semibold tracking-tight ${compact ? "max-[360px]:hidden" : ""}`}>{siteConfig.name}</span>
     </Link>
   );
 }
@@ -103,7 +104,7 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
     // bg-black/75!:浅色封面滚到后面时,glass-dark 的 42% 底色不够,菜单文字看不清
     <header className="fixed inset-x-4 top-4 z-40 mx-auto max-w-[calc(80rem-3rem)] sm:inset-x-6">
       <div className="liquid-glass glass-dark bg-black/75! flex h-14 items-center gap-1 rounded-full pl-4 pr-2 sm:gap-8 sm:pl-5">
-        <Logo />
+        <Logo compact />
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((n) => (
             <Link
@@ -175,7 +176,7 @@ function Navbar({ loggedIn, isAdmin, onSearch }: { loggedIn: boolean; isAdmin: b
         </div>
       </div>
       {/* 手机上的导航 */}
-      <nav className="mt-2 flex justify-center gap-1.5 sm:gap-2 md:hidden">
+      <nav className="mt-2 flex justify-center gap-1.5 max-[360px]:gap-0.5 sm:gap-2 md:hidden">
         {NAV.map((n) => (
           <Link
             key={n.href}
