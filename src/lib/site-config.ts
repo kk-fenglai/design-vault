@@ -14,7 +14,7 @@ export const siteConfig = {
     en: "Design Vault · Front-end Templates",
   } as Text,
   description: {
-    zh: `按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,一键交给 ${toolList("zh")} 构建。`,
+    zh: `按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,可以交给 ${toolList("zh")} 构建。`,
     en: `Front-end templates organized by page section and industry, each with a design prompt and React source, ready to hand to ${toolList("en")}.`,
   } as Text,
   footerBlurb: {

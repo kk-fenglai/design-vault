@@ -26,11 +26,14 @@ const zh = {
   navShort: { explore: "浏览", sections: "功能区", sites: "行业整站", inner: "内页" },
   scope: { section: "功能区模板", site: "行业整站模板", inner: "内页模板" } as Record<Scope, string>,
   landing: {
-    tag: "提示词 + 源码 · 直接交给 AI",
-    titleA: "好设计,",
-    titleB: "交给 AI 一键复刻",
-    body: `每个模板都附带设计提示词和 React 源码,一键复制,粘贴到 ${toolList("zh")},就能生成你的页面。`,
+    tag: "现成的网页模板",
+    titleA: "好设计，",
+    titleB: "让 AI 照着做",
+    body: `挑一个模板，复制内容，粘贴到 ${toolName("claude", "zh")} 这类 AI 工具，它会照着做出网页。`,
     cta: "开始进入",
+    unlock: "注册可以免费解锁 1 个模板，邀请 1 位朋友注册后全部解锁。",
+    publish: "发布到网上要用电脑，推荐免费注册 Claude 和 Netlify 两个账号。",
+    steps: "看发布步骤",
   },
   explore: {
     title: "选择模板类型",
@@ -160,6 +163,7 @@ const zh = {
         a: "打开模板详情页,在「交给 AI 构建」里选一个工具。网站会先把提示词和源码打包成构建包,复制到剪贴板,再弹出说明,告诉你怎么粘贴、需要什么账号。看完点「打开」,才会在新窗口打开这个工具。把构建包粘贴到输入框并发送,AI 就会生成页面。内容较短时,输入框里可能已经填好,检查后发送即可。",
       },
       {
+        id: "go-live",
         q: "生成好的页面怎么变成顾客能打开的网址？",
         a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。先让 Claude 把页面做成一个能双击打开的 index.html，下载后放进文件夹。再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
       },
@@ -704,11 +708,14 @@ const en: Messages = {
   navShort: { explore: "Explore", sections: "Sections", sites: "Industries", inner: "Inner Pages" },
   scope: { section: "Section Templates", site: "Industry Sites", inner: "Inner Pages" },
   landing: {
-    tag: "Prompts + Source · Ready for AI",
+    tag: "Ready-made web page templates",
     titleA: "Great design,",
-    titleB: "rebuilt by AI in one click",
-    body: `Every template comes with a design prompt and React source. Copy it in one click, then paste it into ${toolList("en")} to get your page.`,
+    titleB: "rebuilt by AI",
+    body: `Pick a template, copy it and paste it into an AI tool like ${toolName("claude", "en")}. The AI builds a page from it.`,
     cta: "Get started",
+    unlock: "Sign up free to unlock 1 template. Get 1 friend to sign up and unlock them all.",
+    publish: "To publish, use a computer. We suggest free Claude and Netlify accounts.",
+    steps: "See the steps",
   },
   explore: {
     title: "Choose a template type",
@@ -839,6 +846,7 @@ const en: Messages = {
         a: "Open a template and pick a tool under \"Build with AI\". Design Vault first bundles the prompt and source into a build package and copies it to your clipboard. A note then explains how to paste it and which account you need. The tool opens in a new window only when you click \"Open\". Paste the package into the message box and send it, and the AI generates the page. If the package is short, the box may already be filled in, so check it and send.",
       },
       {
+        id: "go-live",
         q: "How do I turn the generated page into a web address customers can open?",
         a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. Ask Claude to turn the page into one index.html file that opens with a double-click, download it and put it in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
       },
