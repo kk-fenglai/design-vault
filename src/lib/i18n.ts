@@ -100,24 +100,22 @@ const zh = {
     includes: "包含",
     added: "收录时间",
     howTitle: "怎么用",
+    // 只有模板有预览(hasPreview)时才放在下面各组步骤的最前面
+    howPreview: "在上方预览里看桌面、平板、手机三种尺寸的效果。",
     how: [
-      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
       `用邮箱免费注册并解锁模板,然后复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
     howFree: [
-      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
       `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。打开它不消耗免费解锁次数。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
     ],
     // 有单页 HTML 的模板用 howHtml / howFreeHtml:先说下载 HTML 只改内容,详细步骤在下面的 goLive
     howHtml: [
-      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
       "用邮箱免费注册并解锁模板，再下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
       `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
     ],
     howFreeHtml: [
-      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
       "这个样板无需注册，也不消耗免费解锁次数：直接下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
       `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
     ],
@@ -171,7 +169,7 @@ const zh = {
       },
       {
         q: "内容太长，贴不进去怎么办？",
-        a: "回到本页，在「设计提示词」里点「复制提示词」，只贴这一段，不贴源码。提示词里已经写了页面的样子，做出来的细节可能和预览有些差别。",
+        a: "回到本页，在「设计提示词」里点「复制提示词」，只贴这一段，不贴源码。提示词里已经写了页面的样子，做出来的细节可能和原模板有些差别。",
       },
       {
         q: "我只有手机怎么办？",
@@ -246,7 +244,7 @@ const zh = {
       copying: "正在复制构建包…",
       copied: "构建包已复制到剪贴板。内容很长，大部分是写给 AI 看的英文说明，不用自己读。",
       copyFailed: "没能自动复制。请先点「取消」，再点「下载 .md」，把下载的文件内容交给 AI。",
-      model: "这个模板带 3D 模型，AI 工具没有你的登录状态，下载不了。请先关掉这个窗口，点预览上方的「3D 模型」下载，再自己放进项目。",
+      model: "这个模板带 3D 模型，AI 工具没有你的登录状态，下载不了。请先关掉这个窗口，点本页上方的「3D 模型」下载，再自己放进项目。",
       paste: (name: string) => `打开 ${name} 后，要自己粘贴到输入框再发送。手机上长按输入框，选「粘贴」。`,
       prefilled: (name: string) => `打开 ${name} 后，内容可能已经填好。如果输入框是空的，就自己粘贴（手机上长按输入框，选「粘贴」），再发送。`,
       cursorPaste: `这次内容太长，不能自动填好，会打开 ${TOOLS.cursor.name} 官网。请在 ${TOOLS.cursor.name} 应用里打开你的项目，把内容粘贴到对话框再发送。`,
@@ -828,23 +826,20 @@ const en: Messages = {
     includes: "Includes",
     added: "Added",
     howTitle: "How to use it",
+    howPreview: "Check the preview above at desktop, tablet and mobile sizes.",
     how: [
-      "Check the preview above at desktop, tablet and mobile sizes.",
       `Sign up free with your email and unlock the template. Then copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
     howFree: [
-      "Check the preview above at desktop, tablet and mobile sizes.",
       `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. Opening this page does not use a free unlock.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
     ],
     howHtml: [
-      "Check the preview above at desktop, tablet and mobile sizes.",
       "Sign up free with your email and unlock the template. Then download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
       `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
     ],
     howFreeHtml: [
-      "Check the preview above at desktop, tablet and mobile sizes.",
       "This sample needs no sign-up and does not use a free unlock. Download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
       `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
     ],
@@ -896,7 +891,7 @@ const en: Messages = {
       },
       {
         q: "What if the content is too long to paste?",
-        a: "Come back to this page, choose \"Copy prompt\" under \"Design prompt\" and paste only that, without the source. The prompt already describes the page. Small details may differ from the preview.",
+        a: "Come back to this page, choose \"Copy prompt\" under \"Design prompt\" and paste only that, without the source. The prompt already describes the page. Small details may differ from the original template.",
       },
       {
         q: "What if I only have a phone?",
@@ -971,7 +966,7 @@ const en: Messages = {
       copying: "Copying the build package…",
       copied: "The build package is on your clipboard. It is long and mostly technical notes for the AI, so you don't need to read it.",
       copyFailed: "Copying didn't work. Choose \"Cancel\", then \"Download .md\", and give the contents of that file to the AI.",
-      model: "This template comes with a 3D model. The AI tool isn't signed in as you, so it can't download the file. Close this window, download it with the \"3D model\" button above the preview, then add it to your project yourself.",
+      model: "This template comes with a 3D model. The AI tool isn't signed in as you, so it can't download the file. Close this window, download it with the \"3D model\" button higher up on this page, then add it to your project yourself.",
       paste: (name: string) => `After ${name} opens, paste it into the message box yourself and send it. On a phone, press and hold the box, then choose Paste.`,
       prefilled: (name: string) => `After ${name} opens, the message may already be filled in. If the box is empty, paste it yourself (on a phone, press and hold the box, then choose Paste). Then send it.`,
       cursorPaste: `This package is too long to fill in for you, so the ${TOOLS.cursor.name} website will open. Open your project in the ${TOOLS.cursor.name} app, paste the package into the chat and send it.`,

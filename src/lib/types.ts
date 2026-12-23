@@ -130,6 +130,9 @@ export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
   return `${base}/${rel.split("/").map(encodeURIComponent).join("/")}`;
 }
 
+/** 模板有没有预览(页面、截图或录屏)。预览面板的「没有预览」和使用步骤都用它,不要各写各的 */
+export const hasPreview = (item: Pick<VaultItem, "entry" | "cover">) => Boolean(item.entry || item.cover);
+
 /**
  * 模板页面在预览框和新窗口里的地址。中文界面带上 ?lang=zh,模板打开就是中文;沙箱里读不到本站的 cookie,只能靠地址传。
  * 模板页面默认英文,所以英文不带参数。version 变化时换地址,替换文件后强制刷新
