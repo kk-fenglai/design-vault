@@ -5,5 +5,16 @@ export const LIMITS = {
   previewZipBytes: 20 * 1024 * 1024, // [8.6 MB]
   coverBytes: 300 * 1024, // [160 KB]
   pageWeightBytes: 30 * 1024 * 1024, // [28.4 MB] total transfer at 1440, local only
+  pageWeightWarnBytes: 10 * 1024 * 1024, // reminder only; the owner decides the blocking line
   loadMs: 5_000, // [2.9 s] load event at 1440, local only
+};
+
+// What checks 16 to 21 do when they find something: "block" stops the upload, "remind" only prints. Change it here and nowhere else.
+export const LEVELS = {
+  "text-cut": "block",
+  "edge-gap": "block", // only under MIN_MARGIN; between that and the suggested gap it always reminds
+  "control-overlap": "remind",
+  "label-wrap": "remind",
+  placeholder: "block", // only lines that cannot be anything but a leftover; the rest always reminds
+  "page-weight": "remind",
 };

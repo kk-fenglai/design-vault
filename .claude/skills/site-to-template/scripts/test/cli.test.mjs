@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,19 +28,32 @@ const review = (overrides = {}) => ({
   },
 });
 
-async function passedPackage() {
+// A full self-test takes most of a minute, so it runs once; every test gets its own copy of the package at the stage it needs.
+const stage = (make) => {
+  let first;
+  return async () => {
+    const dir = path.join(await tmp(), "pkg");
+    await cp(await (first ??= make()), dir, { recursive: true });
+    return dir;
+  };
+};
+const photographedPackage = stage(async () => {
   const dir = await copyFixture();
-  const shotsDir = await tmp();
-  assert.equal((await gate("selftest", dir, "--record", "--track", "prompt")).code, 0);
-  assert.equal((await gate("shots", dir, "--out", shotsDir)).code, 0);
+  const checked = await gate("selftest", dir, "--record", "--track", "prompt");
+  assert.equal(checked.code, 0, checked.out);
+  assert.equal((await gate("shots", dir, "--out", await tmp())).code, 0);
+  return dir;
+});
+const passedPackage = stage(async () => {
+  const dir = await photographedPackage();
   const file = path.join(await tmp(), "review.json");
   await writeFile(file, JSON.stringify(review()));
   assert.equal((await gate("review", dir, file)).code, 0);
-  return { dir, shotsDir };
-}
+  return dir;
+});
 
 test("full prompt-track run passes and verify accepts it", async () => {
-  const { dir } = await passedPackage();
+  const dir = await passedPackage();
   const v = JSON.parse(await readFile(path.join(dir, "verdict.json"), "utf8"));
   assert.equal(v.result, "pass");
   assert.equal(v.rounds.length, 1);
@@ -52,7 +65,7 @@ test("full prompt-track run passes and verify accepts it", async () => {
 });
 
 test("blocked at upload: file changed after review", async () => {
-  const { dir } = await passedPackage();
+  const dir = await passedPackage();
   await edit(dir, "prompt.md", (s) => s.replace("No shadows.", "No drop shadows."));
   const r = await gate("verify", dir, "--track", "prompt");
   assert.equal(r.code, 1);
@@ -60,25 +73,25 @@ test("blocked at upload: file changed after review", async () => {
 });
 
 test("blocked at upload: review missing", async () => {
-  const dir = await copyFixture();
-  assert.equal((await gate("selftest", dir, "--record", "--track", "prompt")).code, 0);
+  const dir = await photographedPackage();
   const r = await gate("verify", dir, "--track", "prompt");
   assert.equal(r.code, 1);
   assert.match(r.out, /独立评审/);
 });
 
 test("blocked at upload: console error, overflow, broken image even with a passed verdict", async () => {
-  for (const html of ["<script>console.error('boom')</script>", '<p style="width:3000px" data-zh="很宽的一行">Wide line</p>', '<img alt="x" src="/missing.jpg" width="9" height="9">']) {
-    const { dir } = await passedPackage();
-    await edit(dir, "preview.html", (s) => s.replace("</main>", `${html}</main>`));
-    const r = await gate("verify", dir, "--track", "prompt", "--retries", "0");
-    assert.equal(r.code, 1, html);
-    assert.match(r.out, /自动测试没通过/);
-  }
+  const dir = await passedPackage();
+  const broken = `<script>console.error('boom')</script><p style="width:3000px" data-zh="很宽的一行">Wide line</p><img alt="x" src="/missing.jpg" width="9" height="9">`;
+  await edit(dir, "preview.html", (s) => s.replace("</main>", `${broken}</main>`));
+  const r = await gate("verify", dir, "--track", "prompt", "--retries", "0");
+  assert.equal(r.code, 1);
+  assert.match(r.out, /自动测试没通过/);
+  for (const name of ["console", "images", "overflow"]) assert.match(r.out, new RegExp(`FAIL +\\d+ ${name}\\b`));
+  assert.match(r.out, /boom/);
 });
 
 test("blocked at upload: wrong track and no verdict", async () => {
-  const { dir } = await passedPackage();
+  const dir = await passedPackage();
   assert.match((await gate("verify", dir, "--track", "live")).out, /track 不一致/);
   const fresh = await copyFixture();
   assert.match((await gate("verify", fresh, "--track", "prompt")).out, /没有 verdict\.json/);
@@ -93,11 +106,8 @@ test("exception needs the reason in README and then lets a package without verdi
 });
 
 test("review below the bar fails the round; malformed review is refused", async () => {
-  const dir = await copyFixture();
-  const shotsDir = await tmp();
-  await gate("selftest", dir, "--record", "--track", "prompt");
-  await gate("shots", dir, "--out", shotsDir);
-  const file = path.join(shotsDir, "..", "low.json");
+  const dir = await photographedPackage();
+  const file = path.join(await tmp(), "low.json");
   await writeFile(file, JSON.stringify(review({ imagery: { score: 2, deductions: [1, 2, 3].map(() => ({ shot: "first-390.png", where: "hero photo", why: "blurry" })) } })));
   const low = await gate("review", dir, file);
   assert.equal(low.code, 1);
@@ -110,6 +120,5 @@ test("review below the bar fails the round; malformed review is refused", async 
 
 test("shots refuse to write inside the package", async () => {
   const dir = await copyFixture();
-  await gate("selftest", dir, "--record", "--track", "prompt");
   assert.equal((await gate("shots", dir, "--out", path.join(dir, "shots"))).code, 2);
 });

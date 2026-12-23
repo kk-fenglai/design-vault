@@ -50,6 +50,7 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 - App.tsx:同一份 `CONTENT`,`LangContext` 存 `{ lang, setLang }`,`useT()` 返回接收 `{ en, zh }` 的函数,文案都过 `t()`。参考实现:`template-inbox/machi-coffee.framer.website-20261121/`(App.tsx 和 preview.html)
 - 旧模板用的是 `scripts/i18n-runtime.js` 加英文原文当键的字典,照样能用,但关卡会提醒(第 15 项),新模板不再这样写
 - **链接和菜单要能用**:每个链接指到页内区块、`tel:` / `mailto:` 或真实网址,不写 `href="#"`;手机菜单能打开、能用 Escape 关、点了链接就收起;表单没接服务时如实说没有发送,不装作成功(关卡第 13、14 项)
+- **不留没做完的地方**(关卡第 16–21 项):逐行升起的标题,裁切框上下都留空(`padding: .12em 0 .2em; margin: -.12em 0 -.2em`),不然字顶或 g、y、j 的尾巴会被切平;容器在每个宽度都有左右内边距,不要到某个断点就归零;语言开关不压字、不断行(`white-space: nowrap`);每条说明都写真实文案
 - prompt.md:**只写英文**,不另写中文版;但必须写明网页有中英切换:开场一句提到 EN / 中文 switch,导航段写开关位置,加一节 **Language (EN / 中文)**,写明开关样式、默认语言、`localStorage.lang`、`?lang=`、`t()` 的规则,并用代码块给出完整的 `CONTENT`;写明用户给了自己的店铺信息和照片时以用户的为准
 - meta.json:标题、简介、标签**中英两版都要写**(design-vault/CLAUDE.md「上传规则」:网站强制标题中英都填、简介和标签填了就要成对;模板交付时三项都写两版):`title` / `description` / `tags` 写英文(标签加 `Bilingual EN/ZH`),`titleZh` / `descriptionZh` / `tagsZh` 写中文(标签加 `中英双语`);Design Vault 按访客语言显示。`category` 照旧用 `INDUSTRIES` / `SECTION_TYPES` 的原值(中文存储,网站按语言显示)。README 照旧用中文
 - 中文按中文习惯重写,不逐词直译;标点用全角(，？：);长度和英文相近,避免撑破卡片和按钮
@@ -152,7 +153,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 
 读 `references/gate.md`。没通过关卡的模板建不了草稿,标准由 `scripts/gate.mjs` 执行,不靠自述:
 
-1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(15 项自动测试,390 / 1440 / 1920)
+1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(21 项自动测试)
 2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
 3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
 4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户

@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { setStatus } from "../src/lib/publish.ts";
 import { run } from "./unpublish-template.mjs";
 
 const ID = "0123456789ab";
 const OTHER = "ba9876543210";
 const DATABASE_URL = "postgres://fake-user:fake-pass@fake-host.example/fake-db";
-const meta = (over = {}) => ({ id: ID, title: "Fake title", titleZh: "假标题", tags: ["a", "b"], featured: true, status: "published", ...over });
+const CREATED = "2026-11-01T00:00:00.000Z";
+const PUBLISHED = "2026-11-02T00:00:00.000Z";
+const meta = (over = {}) => ({ id: ID, title: "Fake title", titleZh: "假标题", tags: ["a", "b"], featured: true, status: "published", createdAt: CREATED, publishedAt: PUBLISHED, ...over });
 
 /** 内存版的 items 表。update 语句里写了哪个条件才按哪个条件过滤,漏写条件就会改到别的行 */
 function fakeDb(rows, { onUpdate = () => {}, afterCommit = () => {} } = {}) {
@@ -16,12 +19,13 @@ function fakeDb(rows, { onUpdate = () => {}, afterCommit = () => {} } = {}) {
       (id) => (!/where id = \?/.test(text) || id === params.at(-1)) && (!/meta->>'status' = 'published'/.test(text) || table[id].status === "published"),
     );
     if (text.startsWith("update")) {
-      assert.match(text, /jsonb_set\(meta, '\{status\}', '"draft"'\)/);
-      for (const id of hits) table[id].status = "draft";
+      assert.match(text, /^update items set meta = meta \|\| \?/);
+      for (const id of hits) Object.assign(table[id], structuredClone(params[0].json));
       onUpdate(table);
     } else assert.match(text, /^select /);
     return hits.map((id) => structuredClone({ meta: table[id], status: table[id].status }));
   };
+  query.json = (value) => ({ json: value });
   const sql = Object.assign(query, {
     begin: async (work) => {
       const before = structuredClone(table);
@@ -57,6 +61,16 @@ test("已发布改成草稿,别的字段和别的模板不变", async () => {
   assert.equal(code, 0);
   assert.deepEqual(db.rows(), { [ID]: meta({ status: "draft" }), [OTHER]: meta({ id: OTHER }) });
   assert.deepEqual(lines, [`模板 ${ID}  Fake title`, "改前 published", "改后 draft(已重新读取确认)"]);
+});
+
+test("旧模板没有 publishedAt:下架时补上收录时间,再发布不会又算第一次", async () => {
+  const old = meta();
+  delete old.publishedAt;
+  const db = fakeDb({ [ID]: old });
+  assert.equal((await runWith(db)).code, 0);
+  const row = db.rows()[ID];
+  assert.deepEqual(row, meta({ status: "draft", publishedAt: CREATED }));
+  assert.equal(setStatus(row, "published"), false);
 });
 
 test("重复运行:说明已经是草稿,正常结束", async () => {
