@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-12-23 · 模板检查不再在 main 上重复跑
+
+- `.github/workflows/template-gate-test.yml` 去掉推到 `main` 的触发,PR 的触发和路径列表不变。PR 上已测过同样内容,每次约 11 分钟
+- 前提:合并前先并入最新 main。单元测试和完整构建在 `main` 上照跑
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致
