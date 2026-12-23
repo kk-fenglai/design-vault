@@ -32,6 +32,10 @@
 - 中英双语(前台和后台,**默认英文,中文浏览器第一次来显示中文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。访客选过的语言存在 cookie `lang`;没选过就看浏览器语言(Accept-Language 里中文排在英文前面才算中文),再没有就是英文。判断只有 `request-locale.ts` 的 `pickLocale()` 一处,按浏览器语言判断的结果不写 cookie;服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,由 `request-locale.ts` 的 `switchLocale()` 写 cookie、去掉地址里的 `?lang` 再 `router.refresh()`(只用 `router.replace()` 不会更新外层布局,顶栏会停在旧语言)。`ui.tsx` 的 `requestJson` 和 `direct-upload.ts` 不是组件,兜底错误文案用 `clientMessages()`(读 `<html lang>`,不要读 cookie:没选过语言时没有 cookie);服务端 API 的错误信息也按语言返回(`i18n.ts` 的 `errors` 块,接口里用 `locale.ts` 的 `apiError()` / `uploadError()`,它们带 `private, no-store`,`store.ts` 抛 `StoreError(key, param)`)。模板的标题、简介、标签存两套:`title` / `description` / `tags` 是英文,`titleZh` / `descriptionZh` / `tagsZh` 是中文(可选),显示时一律用 `i18n.ts` 的 `itemText(item, locale)` 取,中文界面没填中文就退回英文;上传向导和编辑页两套输入框:**标题中英文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上**(`types.ts` 的 `hasBilingualText()`,接口里也校验:新建、保存文字、发布都检查;只有「批量导入」可以先建草稿,发布前必须在编辑页补齐)。提示词、源码不翻译。新增文案时两种语言都要加
 - 详情页「从模板到顾客能打开的网址」(`i18n.ts` 的 `about.goLive*`)和 FAQ 对应一条写的是第三方工具(Claude、Netlify Drop)的步骤、额度和按钮名,2026-12-22 按官方文档核实;改之前先重新查官方文档,查不到的不写
 
+## 访问统计
+
+Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/analytics-url.ts` 的 `withoutInvite()` 在发送前去掉网址里的 `ref`(邀请码),页面浏览和自定义事件都经过它。不要在别处直接用 `<Analytics />`(测试会拦)
+
 ## SEO / GEO
 
 - 公共工具在 `src/lib/seo.ts`:`siteUrl()`(`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost)、`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`

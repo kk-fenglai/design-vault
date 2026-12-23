@@ -1,5 +1,9 @@
 # 更改记录
 
+## 2026-12-23 · 访问统计不再带上邀请码
+
+- 邀请链接 `/?ref=<邀请码>` 的完整网址以前会发给 Vercel Analytics,和隐私说明不符。现在由 `components/site-analytics.tsx` 在发送前去掉 `ref`,其他参数保留
+
 ## 2026-12-23 · 模板检查不再在 main 上重复跑
 
 - `.github/workflows/template-gate-test.yml` 去掉推到 `main` 的触发,PR 的触发和路径列表不变。PR 上已测过同样内容,每次约 11 分钟
