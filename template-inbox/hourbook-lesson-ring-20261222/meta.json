@@ -1,0 +1,43 @@
+{
+  "title": "Hourbook · Pocket Lesson Library with a Ring of Throwable 3D Booklets",
+  "titleZh": "Hourbook · 立体小册子环绕的口袋课本图书馆",
+  "scope": "site",
+  "category": "教育",
+  "tags": [
+    "3D booklets",
+    "Orbiting ring",
+    "Drag and throw",
+    "Loud covers",
+    "Warm paper",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "立体小册子",
+    "环形排列",
+    "拖动抛掷",
+    "鲜明封面",
+    "暖纸底色",
+    "中英双语"
+  ],
+  "description": "One-screen lesson library: twelve 3D booklets with bold covers circle a large headline. Drag and throw them, spin the ring, lay them on a table, search or filter, and open any one to a readable first page.",
+  "descriptionZh": "一屏式课本图书馆：十二本封面鲜明的立体小册子环绕大标题，可以拖动抛出、滚动旋转、平铺浏览、搜索筛选，点开就能翻到第一页。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Hourbook",
+    "Hour",
+    "book",
+    "Mara Lindqvist",
+    "Tobias Renn",
+    "Ines Okoro",
+    "Aldo Ferri",
+    "Wren Hadley",
+    "Jun Castellan",
+    "Selma Achterberg",
+    "Petra Holm",
+    "Ravi Menon",
+    "Lotte Abara",
+    "Ida Varga",
+    "Emi Sorensen"
+  ]
+}

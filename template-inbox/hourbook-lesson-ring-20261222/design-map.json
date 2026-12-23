@@ -1,0 +1,174 @@
+{
+  "source": {
+    "url": "see README",
+    "capturedAt": "2026-12-22",
+    "scope": "site",
+    "sectionIndex": null
+  },
+  "meta": {
+    "title": "Hourbook · Pocket Lesson Library with a Ring of Throwable 3D Booklets",
+    "scope": "site",
+    "category": "教育",
+    "tags": [
+      "3D booklets",
+      "Orbiting ring",
+      "Drag and throw",
+      "Loud covers",
+      "Warm paper",
+      "Bilingual EN/ZH"
+    ],
+    "description": "One-screen lesson library: twelve 3D booklets with bold covers circle a large headline. Drag and throw them, spin the ring, lay them on a table, search or filter, and open any one to a readable first page."
+  },
+  "tokens": {
+    "colors": {
+      "background": "#f4f1ea",
+      "text": "#141414",
+      "muted": "#67635a",
+      "body": "#4a4740",
+      "panel": "#fbfaf6",
+      "border": "rgba(20,20,20,.1)"
+    },
+    "fonts": {
+      "sans": {
+        "original": "Inter",
+        "replacement": "Inter"
+      },
+      "display": {
+        "original": "Inter Tight",
+        "replacement": "Inter Tight"
+      },
+      "zh": {
+        "family": "Noto Sans SC",
+        "weights": [
+          400,
+          500,
+          700
+        ],
+        "reason": "neutral grotesque"
+      },
+      "googleUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    },
+    "type": {
+      "h1": {
+        "size": "80.64px at 1440, 39.78px at 390",
+        "weight": "500",
+        "lineHeight": "1.02",
+        "letterSpacing": "-0.045em"
+      },
+      "h2": {
+        "size": "57.6px",
+        "weight": "600"
+      },
+      "body": {
+        "size": "15px"
+      },
+      "page": {
+        "size": "5.2% of booklet width"
+      },
+      "button": {
+        "size": "13.5-15px",
+        "weight": "500"
+      }
+    },
+    "layout": {
+      "screen": "100svh, no scroll",
+      "booklet": "min(12.8vw, 21.5vh) x 1.327"
+    },
+    "radius": {
+      "button": "99px",
+      "cover": "2px 5px 5px 2px",
+      "popover": "18px"
+    },
+    "shadow": {
+      "pill": "0 8px 24px -14px rgba(60,45,25,.35)"
+    },
+    "buttons": {
+      "primary": "46px ink pill, hover scale 1.05",
+      "chip": "34px, 1px border, hover -2px"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "One ink on one paper colour; all colour comes from covers",
+      "evidence": [
+        "hero",
+        "tools"
+      ]
+    },
+    {
+      "rule": "Every control is a pill",
+      "evidence": [
+        "search",
+        "chips",
+        "tools",
+        "panel"
+      ]
+    },
+    {
+      "rule": "Booklets always spring, never tween",
+      "evidence": [
+        "ring",
+        "table",
+        "open"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "Many loud covers",
+      "decision": "Interface stays black on paper",
+      "reason": "The covers carry the colour",
+      "evidence": "no accent colour",
+      "restraint": true
+    },
+    {
+      "trigger": "One screen only",
+      "decision": "No sections below the hero",
+      "reason": "Everything happens to the booklets",
+      "evidence": "document height = viewport",
+      "restraint": true
+    },
+    {
+      "trigger": "Booklets pass the logo",
+      "decision": "They leave upward near the centre",
+      "reason": "Logo and search stay readable",
+      "evidence": "ring layout",
+      "restraint": false
+    }
+  ],
+  "motion": {
+    "enter": "headline rise 1100ms, fades 900ms, booklets spring from the centre 45ms apart",
+    "scrollReveal": "none",
+    "hover": "booklet lift 70px, chip -2px, button scale 1.05",
+    "pointer": "repel within 1.25 widths, parallax up to 19px"
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "name": "Ring stage",
+      "layout": "centred headline inside a ring of twelve booklets"
+    }
+  ],
+  "assets": [
+    {
+      "slot": "tide cover",
+      "url": "https://images.pexels.com/photos/30902862/pexels-photo-30902862.jpeg?auto=compress&cs=tinysrgb&w=600&h=796&fit=crop",
+      "credit": "Pexels 30902862, 天玑 不器"
+    },
+    {
+      "slot": "bridge cover",
+      "url": "https://images.pexels.com/photos/225675/pexels-photo-225675.jpeg?auto=compress&cs=tinysrgb&w=600&h=796&fit=crop",
+      "credit": "Pexels 225675, Nikolaj Erema"
+    },
+    {
+      "slot": "moss cover",
+      "url": "https://images.pexels.com/photos/5993858/pexels-photo-5993858.jpeg?auto=compress&cs=tinysrgb&w=600&h=796&fit=crop",
+      "credit": "Pexels 5993858"
+    },
+    {
+      "slot": "knot cover",
+      "url": "https://images.pexels.com/photos/9945960/pexels-photo-9945960.jpeg?auto=compress&cs=tinysrgb&w=600&h=796&fit=crop",
+      "credit": "Pexels 9945960, Claudio Mota"
+    }
+  ]
+}
