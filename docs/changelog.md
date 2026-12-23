@@ -1,5 +1,10 @@
 # 更改记录
 
+## 2026-12-23 · 新模板邮件的说法改成「同意以后接收」
+
+- 网站还没有自动发新模板邮件,也没有退订链接。注册页和账号页的勾选项改成「同意以后接收」,隐私说明删掉退订链接那半句,更新日期一起改
+- 测试 `src/lib/consent-copy.test.ts`。以后做了自动发送和退订,再改文案和测试
+
 ## 2026-12-22 · GitHub 自动跑完整构建
 
 - `.github/workflows/unit-tests.yml` 加了和 `test` 并行的 `build` 任务:目标为 `main` 的 PR 和推到 `main` 时跑 `pnpm build`,不用密钥和环境变量。构建前删掉 `template-inbox`、`mobile`,和 `.vercelignore` 一致
