@@ -13,9 +13,9 @@ import { AiHandoff } from "./ai-handoff";
 import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
 import { LicenseBadge, LicenseNotice } from "./license-notice";
 import { useT } from "./locale";
-import { useAdmin } from "./site-shell";
-import { TemplatePreview } from "./template-preview";
+import { type DeviceKey, TemplatePreview } from "./template-preview";
 import { type Lock, UnlockCard } from "./unlock-card";
+import { useAdmin } from "./viewer";
 
 type Tab = "prompt" | "source" | "html";
 
@@ -25,12 +25,14 @@ export function TemplateDetail({
   lock,
   freeUnlocked,
   freeSample = false,
+  initialDevice,
 }: {
   item: VaultItem;
   lock?: Lock;
   freeUnlocked?: boolean;
   /** 免注册样板:显示徽章,不提示「已用免费次数」 */
   freeSample?: boolean;
+  initialDevice?: DeviceKey;
 }) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
@@ -121,7 +123,7 @@ export function TemplateDetail({
       </header>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_360px]">
-        <TemplatePreview item={item} locked={Boolean(lock)} />
+        <TemplatePreview item={item} locked={Boolean(lock)} initialDevice={initialDevice} />
 
         {/* 交给 AI;没解锁时换成解锁卡片 */}
         <aside className="space-y-6">
@@ -332,10 +334,31 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
         <h3 className="mt-6 text-sm font-semibold text-white">{a.goLiveTitle}</h3>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{a.goLiveIntro}</p>
         <ol className="mt-2 max-w-2xl list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
+          {lock && (
+            <li>
+              {a.goLiveUnlock}
+              {lock.sampleId && (
+                <>
+                  {" "}
+                  <Link href={`/t/${lock.sampleId}`} className="text-white underline underline-offset-4">
+                    {a.goLiveSample}
+                  </Link>
+                </>
+              )}
+            </li>
+          )}
           {a.goLive.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
+        <dl className="mt-4 max-w-2xl space-y-3 text-sm leading-relaxed">
+          {a.goLiveHelp.map(({ q, a: answer }) => (
+            <div key={q}>
+              <dt className="font-medium text-white">{q}</dt>
+              <dd className="mt-0.5 text-white/70">{answer}</dd>
+            </div>
+          ))}
+        </dl>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-white/60">{a.goLiveNote}</p>
       </div>
       <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2.5 text-sm">

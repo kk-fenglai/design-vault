@@ -5,9 +5,11 @@ import { CommunityCard } from "@/components/community-card";
 import { Gallery } from "@/components/gallery";
 import { JsonLd } from "@/components/json-ld";
 import { SCOPE_ICON } from "@/components/scope-icon";
-import { categoryLabel, messages } from "@/lib/i18n";
+import { currentUser } from "@/lib/auth";
+import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { collectionLd, faqLd, pageMeta } from "@/lib/seo";
+import { isFreeItem } from "@/lib/site-config";
 import { listItems } from "@/lib/store";
 import { type Scope, SCOPE_CATEGORIES, SCOPE_PATH, summarize } from "@/lib/types";
 
@@ -22,13 +24,16 @@ const ENTRIES: Scope[] = ["section", "site", "inner"];
 
 /** 内容区首页:从落地页「开始进入」后来到这里 */
 export default async function ExplorePage() {
-  const [items, locale] = await Promise.all([listItems(), getLocale()]);
+  const [items, locale, user] = await Promise.all([listItems(), getLocale(), currentUser()]);
   const { explore: t, scope: scopeLabel, faq, nav, community } = messages[locale];
   // 下方只放最新的 30 套行业整站模板(先在上面三张卡片里选类型)
   const latestSites = items
     .filter((i) => i.scope === "site")
     .slice(0, 30)
     .map(summarize);
+  const mustUnlock = !user?.unlockedAll;
+  // items 只有已发布的模板,样板下架后这里就没有,入口跟着消失
+  const sample = mustUnlock ? items.find((i) => isFreeItem(i.id)) : undefined;
 
   return (
     <>
@@ -39,6 +44,21 @@ export default async function ExplorePage() {
         <p className="mt-4 max-w-2xl animate-fade-up text-white/70" style={{ animationDelay: "80ms" }}>
           {t.body}
         </p>
+        {mustUnlock && (
+          <p className="mt-3 max-w-2xl animate-fade-up text-sm text-white/70" style={{ animationDelay: "80ms" }}>
+            {t.unlockRule}
+          </p>
+        )}
+        {sample && (
+          <Link
+            href={`/t/${sample.id}`}
+            className="mt-5 inline-flex max-w-full animate-fade-up items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-400/15 px-4 py-2.5 text-sm font-medium text-emerald-200 transition-colors hover:bg-emerald-400/25"
+            style={{ animationDelay: "120ms" }}
+          >
+            <span className="min-w-0">{t.trySample(itemText(sample, locale).title)}</span>
+            <ArrowRight className="size-4 shrink-0" />
+          </Link>
+        )}
       </header>
 
       <section className="grid animate-fade-up gap-4 md:grid-cols-3" style={{ animationDelay: "160ms" }}>

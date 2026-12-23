@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { sql } from "./db";
 import { signFilesSegment } from "./draft-files";
+import { canAccess } from "./item-access";
 import { bearerToken, makeToken, safeEqual, signPayload, verifyToken } from "./session-token";
-import { isFreeItem } from "./site-config";
 
-export { safeEqual };
+export { canAccess, safeEqual };
 
 // 用户登录:邮箱 + 密码(注册时验证一次邮箱),忘记密码用邮箱验证码;会话为 HMAC 签名的令牌(<userId>.<过期时间>.<签名>),
 // 网页放在 cookie 里,iOS App 放在 Authorization: Bearer 里(见 session-token.ts);
@@ -140,14 +140,6 @@ export async function requireAdmin() {
 export async function draftFilesBase(id: string) {
   await requireAdmin();
   return `/files/${id}/${signFilesSegment(id, secret())}`;
-}
-
-/**
- * 能不能拿走这个模板的提示词、源码和下载。
- * 免费样板对未登录访客也开放,并且不要求、不消耗免费解锁次数。
- */
-export function canAccess(user: SessionUser | null, itemId: string) {
-  return isFreeItem(itemId) || Boolean(user && (user.unlockedAll || user.freeItemId === itemId));
 }
 
 // 验证码校验失败计数(存数据库:无服务器环境下每次请求可能是不同的进程)

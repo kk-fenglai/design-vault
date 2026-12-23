@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { signUpHref } from "@/lib/login-params";
-import { freeItemIds } from "@/lib/site-config";
 import { CopyFailed, selectText, useCopy } from "./copy";
 import { useT } from "./locale";
 
@@ -21,6 +20,8 @@ export interface Lock {
   /** 那个模板已下架:详情页打不开,不给链接 */
   freeItemWithdrawn: boolean;
   inviteCode: string | null;
+  /** 免费样板;null 表示样板没在发布,不给入口 */
+  sampleId: string | null;
 }
 
 const primary =
@@ -70,8 +71,8 @@ export function UnlockCard({ itemId, lock }: { itemId: string; lock: Lock }) {
             <Link href={signUpHref(`/t/${itemId}`)} className={primary}>
               {t.unlock.signUp}
             </Link>
-            {freeItemIds.length > 0 && (
-              <Link href={`/t/${freeItemIds[0]}`} className={secondary}>
+            {lock.sampleId && (
+              <Link href={`/t/${lock.sampleId}`} className={secondary}>
                 {t.unlock.trySample}
               </Link>
             )}
