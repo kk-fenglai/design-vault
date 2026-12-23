@@ -4,7 +4,7 @@ import { Box, Download, ExternalLink, Monitor, Smartphone, Tablet } from "lucide
 import Link from "next/link";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { fileUrl, previewPageUrl, type VaultItem } from "@/lib/types";
+import { fileUrl, htmlFilename, previewPageUrl, type VaultItem } from "@/lib/types";
 import { ScaledFrame } from "./item-preview";
 import { useT } from "./locale";
 
@@ -78,7 +78,7 @@ export function TemplatePreview({
             {!locked && item.file && (
               <a
                 href={fileUrl(item.id, item.file)}
-                download
+                download={item.kind === "html" ? htmlFilename(item) : true}
                 className={action}
                 onClick={() => trackEvent("source_download", { item: item.id, kind: "file", lang: locale })}
               >

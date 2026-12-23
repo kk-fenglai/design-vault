@@ -29,7 +29,7 @@ test("free sample copy only promises what a single-page HTML template has", () =
     const t = messages[locale];
     const faq = t.faq.items.map((i) => i.a).find((a) => /其中一个样板|One sample template/.test(a));
     assert.ok(faq);
-    for (const text of [t.about.howFree.join(" "), faq]) {
+    for (const text of [t.about.howFreeHtml.join(" "), faq]) {
       assert.match(text, /HTML/);
       assert.doesNotMatch(text, /zip|3D/i);
     }

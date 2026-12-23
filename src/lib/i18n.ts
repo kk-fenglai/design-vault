@@ -107,26 +107,60 @@ const zh = {
     ],
     howFree: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。`,
+      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。打开它不消耗免费解锁次数。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
+    ],
+    // 有单页 HTML 的模板用 howHtml / howFreeHtml:先说下载 HTML 只改内容,详细步骤在下面的 goLive
+    howHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "用邮箱免费注册并解锁模板，再下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
+    ],
+    howFreeHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "这个样板无需注册，也不消耗免费解锁次数：直接下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
     ],
     goLiveTitle: "从模板到顾客能打开的网址",
     goLiveIntro:
       "第一次做，推荐用 Claude 生成页面，再用 Netlify Drop 发布。两家都有免费方案，各要注册一个账号。请在电脑上操作。",
+    goLiveIntroHtml:
+      "这个模板有做好的 HTML 文件。第一次做，推荐下载它，请 Claude 只改内容，再用 Netlify Drop 发布，这样最接近预览。两家都有免费方案，各要注册一个账号。请在电脑上操作。",
     goLiveUnlock: "先用本页上方的「解锁提示词与源码」解锁这个模板。解锁后，那个位置会换成「交给 AI 构建」。",
     goLiveSample: "不想注册，可以先用免费样板",
-    goLive: [
+    // 有单页 HTML 的模板先走 goLiveDirect 再接 goLivePublish,重做放在后面;没有的走 goLiveBuild 再接 goLivePublish
+    goLiveDirect: [
+      "在本页上方的「HTML」标签里点「下载」，把下载的文件改名为 index.html。如果电脑上看不到文件名末尾的 .html，只改成 index 就行。",
+      "打开 Claude，上传 index.html，再发这段话：「请只改这个文件里的店名、地址、电话、营业时间、商品、价格和照片，其他版式和样式不要动。页面有几种语言，就每种都改。没有地方写地址和营业时间的话，在页脚前面加一块，样式写普通 CSS。我没提供的信息先问我，不要自己编。改好后给我完整的 index.html 下载。」把你的信息和照片的文件名写在后面。会改代码的话，也可以自己用文本编辑器改；文件开头写了改法的，照着做。",
+    ],
+    goLiveRebuildTitle: "另一种做法：让 AI 重做整页",
+    goLiveRebuildIntro: "想大改版式时用这个做法。做出来的细节可能和预览有些差别。做完下面几步，再从上面「新建一个文件夹」那步接着做。",
+    goLiveBuild: [
       "在本页的「交给 AI 构建」里选 Claude，把内容粘贴进去，发送。免费方案有用量限制，用完了要等额度恢复。",
       "页面出来后，把你的店名、地址、电话、营业时间、商品和价格发给它，让它换掉模板里的内容。告诉它没提供的信息不要自己编。",
       "再发这句话：「请把整个页面做成一个 HTML 文件，文件名 index.html，样式和脚本都写在文件里，不用安装或构建，双击就能打开。做好后给我下载。」要用自己的照片，就把照片的文件名也告诉它。",
-      "新建一个文件夹，放进 index.html 和照片。双击 index.html，检查文字、价格和图片都对。",
+    ],
+    goLivePublish: [
+      "新建一个文件夹，放进 index.html 和照片。双击 index.html，检查文字、价格和图片都对，再把按钮和链接都点一遍。能切换语言的，每种语言都看一遍。最后把窗口拉窄，看看手机上的样子。",
       "注册并登录 Netlify，打开 app.netlify.com/drop，把文件夹拖进去，就会得到一个以 netlify.app 结尾的网址。",
       "新账号发布的网站默认只有你自己能看。在 Netlify 的项目里选「Make public」设为公开，再用没登录 Netlify 的手机打开网址。能打开，就可以发给顾客了。",
-      "以后要改内容，让 Claude 改好文件，再把整个文件夹拖到这个项目的「Production deploys」区域，网址不变。",
+      "以后要改内容，自己改或让 Claude 改好 index.html，再把整个文件夹拖到这个项目的「Production deploys」区域，网址不变。",
       "可选：想用自己的域名，先买一个（另外付费，一般按年续费），再到项目的「Domain management」里添加，并按提示修改域名的 DNS 设置。不绑定也能用 netlify.app 网址。",
     ],
     // 第三方工具的说法都按官方文档写,出处见 docs/changelog.md(2026-12-23);改之前先重新查
     goLiveHelp: [
+      {
+        q: "按钮、菜单或链接点了没反应怎么办？",
+        a: "有些模板里它们只是样子，要自己接。把没反应的告诉 Claude，并说清楚要做什么：页内链接跳到哪一块，社交图标打开你的哪个主页，手机上的菜单按钮要能展开。订阅框也要接上你自己的邮件服务，才能收到别人留的邮箱。",
+      },
+      {
+        q: "图片和字体可以商用吗？",
+        a: "要自己核对。照片和字体有各自的许可，不包含在模板的使用授权里。发布或交给客户之前，请查清每张照片和每种字体的来源和许可。查不到的，换成你自己的。",
+      },
+      {
+        q: "图片和字体以后会不会显示不出来？",
+        a: "有可能。它们可能是从别人的服务器加载的，对方撤下或者连不上时，页面上就没有了。许可允许的话，建议把照片下载下来，和 index.html 放在同一个文件夹，再让 Claude 把图片地址换成文件名。字体文件也可以这样处理。",
+      },
       {
         q: "顾客填的表单，我能收到吗？",
         a: "默认收不到。订位、下单、联系表单只是样子，填了不会发给你。最简单的办法是让 Claude 把表单换成你的电话、邮箱或聊天软件链接。想保留表单，可以用 Netlify 的表单功能：让 Claude 把表单直接写在 HTML 里，并在 <form> 标签上加 name 和 data-netlify=\"true\"；在 Netlify 项目的「Forms」里点「Enable form detection」，再把文件夹重新拖上去；然后到「Submission notifications」设置邮件通知。最后自己填一次，确认能收到。",
@@ -142,6 +176,16 @@ const zh = {
       {
         q: "我只有手机怎么办？",
         a: "挑模板、让 Claude 做页面和改内容，都可以在手机上做。发布要把文件夹拖进 Netlify，它的说明没有提到手机怎么做，所以这一步请借一台电脑：登录同一个 Claude 账号，打开原来的对话下载文件，再从「新建一个文件夹」那步接着做。",
+      },
+    ],
+    goLiveHelpHtml: [
+      {
+        q: "改了一句英文，中文页面上怎么也变成英文了？",
+        a: "有些模板靠英文原文去找对应的中文，只改英文就找不到了。让 Claude 把两种语言一起改。如果只需要一种语言，就让它去掉另一种和切换按钮。",
+      },
+      {
+        q: "自己加的内容怎么没有样式？",
+        a: "下载的 HTML 里通常只带了页面已经用到的 Tailwind 样式，新写的类名多半不起作用。请写普通 CSS；让 Claude 加内容时，也告诉它样式写普通 CSS。",
       },
     ],
     goLiveNote:
@@ -165,7 +209,7 @@ const zh = {
       {
         id: "go-live",
         q: "生成好的页面怎么变成顾客能打开的网址？",
-        a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。先让 Claude 把页面做成一个能双击打开的 index.html，下载后放进文件夹。再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
+        a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。有单页 HTML 的模板，在「HTML」标签里点「下载」（没解锁的要先解锁），把文件改名为 index.html，再让 Claude 只改内容，不用重做整页。没有的，就让 Claude 把页面做成一个能双击打开的 index.html 并下载。把 index.html 放进文件夹，再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
       },
       {
         q: "功能区模板、行业整站模板和内页模板有什么区别?",
@@ -791,25 +835,57 @@ const en: Messages = {
     ],
     howFree: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.`,
+      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. Opening this page does not use a free unlock.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
+    ],
+    howHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "Sign up free with your email and unlock the template. Then download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
+    ],
+    howFreeHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "This sample needs no sign-up and does not use a free unlock. Download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
     ],
     goLiveTitle: "From template to a web address customers can open",
     goLiveIntro:
       "First time? Use Claude to make the page and Netlify Drop to publish it. Both have a free plan, and you need an account with each. Do this on a computer.",
+    goLiveIntroHtml:
+      "This template comes with a finished HTML file. First time? Download it, have Claude change only the content and publish it with Netlify Drop. That stays closest to the preview. Both have a free plan, and you need an account with each. Do this on a computer.",
     goLiveUnlock: "First unlock this template with \"Unlock prompt & source\" higher up on this page. \"Build with AI\" then appears in its place.",
     goLiveSample: "Rather not sign up? Use the free sample",
-    goLive: [
+    goLiveDirect: [
+      "Under the \"HTML\" tab higher up on this page, choose \"Download\" and rename the file to index.html. If your computer doesn't show the .html at the end of file names, rename it to just index.",
+      "Open Claude, upload index.html and send this: \"Change only the shop name, address, phone number, opening hours, products, prices and photos in this file. Leave the rest of the layout and styles alone. If the page has more than one language, change every one. If there is nowhere to put the address and opening hours, add a section before the footer and style it with plain CSS. Ask me for anything I haven't given you and don't make it up. Then give me the whole index.html to download.\" Add your details and the file names of your photos below it. If you can edit code, you can also change the file yourself in a text editor. If the file starts with notes on how to edit it, follow them.",
+    ],
+    goLiveRebuildTitle: "Another way: have AI rebuild the whole page",
+    goLiveRebuildIntro: "Use this if you want a very different layout. Small details may differ from the preview. Do the steps below, then carry on from the \"Make a new folder\" step above.",
+    goLiveBuild: [
       "In \"Build with AI\" on this page, pick Claude, paste the content and send it. The free plan has a usage limit. If you reach it, wait for it to reset.",
       "When the page appears, send Claude your shop name, address, phone number, opening hours, products and prices, and ask it to replace the template's content. Tell it not to make up anything you haven't given it.",
       "Then send this: \"Turn the whole page into one HTML file named index.html, with all styles and scripts inside it. It must open with a double-click, with nothing to install or build. Give me the file to download.\" If you want your own photos, tell it their file names too.",
-      "Make a new folder and put index.html and your photos in it. Double-click index.html and check the text, prices and pictures.",
+    ],
+    goLivePublish: [
+      "Make a new folder and put index.html and your photos in it. Double-click index.html, check the text, prices and pictures, then click every button and link. If the page can switch languages, check each one. Last, make the window narrow to see how it looks on a phone.",
       "Sign up for Netlify and log in, open app.netlify.com/drop and drag the folder in. You get a web address ending in netlify.app.",
       "On a new account, only you can see the site at first. In your Netlify project, choose \"Make public\", then open the address on a phone that isn't logged in to Netlify. If it opens, send it to your customers.",
-      "To change something later, have Claude update the file, then drag the whole folder onto the \"Production deploys\" area of the same project. The address stays the same.",
+      "To change something later, update index.html yourself or have Claude do it, then drag the whole folder onto the \"Production deploys\" area of the same project. The address stays the same.",
       "Optional: to use your own domain, buy one (a separate cost, usually renewed yearly) and add it under \"Domain management\" in the project, then update the domain's DNS settings as instructed. The netlify.app address works without it.",
     ],
     goLiveHelp: [
+      {
+        q: "What if a button, menu or link does nothing?",
+        a: "In some templates they only look real, and you need to connect them. Tell Claude which ones do nothing and what each should do: which section a link jumps to, which of your pages a social icon opens, and that the phone menu button should open the menu. A newsletter box also needs your own email service before you receive any addresses.",
+      },
+      {
+        q: "Can I use the photos and fonts commercially?",
+        a: "Check this yourself. Photos and fonts have their own licenses and aren't covered by the permission to use the template. Before you publish or hand the site to a client, find the source and license of every photo and font. If you can't find one, use your own instead.",
+      },
+      {
+        q: "Could the photos and fonts stop showing later?",
+        a: "Yes. They may load from someone else's server, and they disappear if that server removes them or can't be reached. If the license allows it, download the photos into the same folder as index.html and ask Claude to replace the image addresses with the file names. You can do the same with the font files.",
+      },
       {
         q: "Will I receive what customers type into a form?",
         a: "Not by default. Booking, order and contact forms only look real, and nothing is sent to you. The simplest fix is to ask Claude to replace the form with your phone number, email or a messaging link. To keep the form, you can use Netlify's form feature. Ask Claude to write the form directly in the HTML and add name and data-netlify=\"true\" to the <form> tag. In your Netlify project, open \"Forms\" and choose \"Enable form detection\", then drag the folder in again. Set up email under \"Submission notifications\". Then fill in the form yourself to check that it reaches you.",
@@ -825,6 +901,16 @@ const en: Messages = {
       {
         q: "What if I only have a phone?",
         a: "You can pick a template, have Claude make the page and change its content on a phone. Publishing means dragging a folder into Netlify, and its guide doesn't cover phones, so borrow a computer for that part. Log in to the same Claude account, open your chat, download the file and carry on from the \"Make a new folder\" step.",
+      },
+    ],
+    goLiveHelpHtml: [
+      {
+        q: "I changed an English sentence. Why does the Chinese page now show English there?",
+        a: "Some templates look up the Chinese text by the original English, so changing only the English breaks the match. Ask Claude to change both languages together. If you need only one, ask it to remove the other and the language switch.",
+      },
+      {
+        q: "Why does the section I added have no styling?",
+        a: "The downloaded HTML usually includes only the Tailwind styles the page already uses, so new class names mostly do nothing. Write plain CSS, and tell Claude to do the same when it adds something.",
       },
     ],
     goLiveNote:
@@ -848,7 +934,7 @@ const en: Messages = {
       {
         id: "go-live",
         q: "How do I turn the generated page into a web address customers can open?",
-        a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. Ask Claude to turn the page into one index.html file that opens with a double-click, download it and put it in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
+        a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. If the template has a single-page HTML file, unlock it if it is locked, choose \"Download\" under the \"HTML\" tab, rename the file to index.html and have Claude change only the content, with no need to rebuild the page. If it doesn't, ask Claude to turn the page into one index.html file that opens with a double-click, and download it. Put index.html in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
       },
       {
         q: "What is the difference between section, industry site and inner page templates?",

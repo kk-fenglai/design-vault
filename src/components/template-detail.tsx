@@ -8,7 +8,7 @@ import { type FetchedText, fetchText } from "@/lib/fetch-text";
 import { categoryLabel, itemText } from "@/lib/i18n";
 import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
 import { addedAt } from "@/lib/publish";
-import { fileUrl, SCOPE_PATH, type VaultItem } from "@/lib/types";
+import { fileUrl, htmlFilename, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
 import { LicenseBadge, LicenseNotice } from "./license-notice";
@@ -278,7 +278,7 @@ function HtmlSource({ item }: { item: VaultItem }) {
     <CodeBlock
       text={codeWithLicense(item.id, html.text, "html")}
       copyLabel={t.detail.copyHtml}
-      filename={`${item.title}.html`}
+      filename={htmlFilename(item)}
       onDownload={() => trackEvent("source_download", { item: item.id, kind: "html", lang: locale })}
     />
   );
@@ -308,6 +308,9 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
     item.kind === "site" && a.parts.zip,
     item.model && a.parts.model,
   ].filter((p): p is string => Boolean(p));
+  const hasHtml = item.kind === "html";
+  const help = hasHtml ? [...a.goLiveHelpHtml, ...a.goLiveHelp] : a.goLiveHelp;
+  const how = hasHtml ? (freeSample ? a.howFreeHtml : a.howHtml) : freeSample ? a.howFree : a.how;
   const facts: [string, string][] = [
     [a.type, scope],
     [a.category, category],
@@ -327,12 +330,12 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
         </p>
         <h3 className="mt-6 text-sm font-semibold text-white">{a.howTitle}</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
-          {(freeSample ? a.howFree : a.how).map((step) => (
+          {how.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
         <h3 className="mt-6 text-sm font-semibold text-white">{a.goLiveTitle}</h3>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{a.goLiveIntro}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75">{hasHtml ? a.goLiveIntroHtml : a.goLiveIntro}</p>
         <ol className="mt-2 max-w-2xl list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
           {lock && (
             <li>
@@ -347,18 +350,32 @@ function AboutTemplate({ item, lock, freeSample }: { item: VaultItem; lock?: Loc
               )}
             </li>
           )}
-          {a.goLive.map((step) => (
+          {[...(hasHtml ? a.goLiveDirect : a.goLiveBuild), ...a.goLivePublish].map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-        <dl className="mt-4 max-w-2xl space-y-3 text-sm leading-relaxed">
-          {a.goLiveHelp.map(({ q, a: answer }) => (
-            <div key={q}>
-              <dt className="font-medium text-white">{q}</dt>
-              <dd className="mt-0.5 text-white/70">{answer}</dd>
-            </div>
+        {hasHtml && (
+          <>
+            <h4 className="mt-4 text-sm font-medium text-white">{a.goLiveRebuildTitle}</h4>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/75">{a.goLiveRebuildIntro}</p>
+            <ol className="mt-2 max-w-2xl list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-white/70">
+              {a.goLiveBuild.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </>
+        )}
+        <div className="mt-4 max-w-2xl divide-y divide-white/10 border-y border-white/10 text-sm leading-relaxed">
+          {help.map(({ q, a: answer }) => (
+            <details key={q} className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-2 font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-white/60 [&::-webkit-details-marker]:hidden">
+                {q}
+                <ChevronRight className="size-4 shrink-0 text-white/60 transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+              </summary>
+              <p className="pb-3 text-white/70">{answer}</p>
+            </details>
           ))}
-        </dl>
+        </div>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-white/60">{a.goLiveNote}</p>
       </div>
       <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-2.5 text-sm">
