@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { handoffNotes, handoffUrl, TARGETS } from "./handoff.ts";
+import { buildPackage, handoffNotes, handoffUrl, modelNote, TARGETS } from "./handoff.ts";
 import { type Locale, messages } from "./i18n.ts";
+import { freeItemIds } from "./site-config.ts";
 import type { Target } from "./tool-names.ts";
 import type { VaultItem } from "./types.ts";
 
@@ -50,11 +51,35 @@ test("a short package is pre-filled in Grok Build through its official link", ()
 });
 
 test("the go-live steps match in both languages and name the same publishing route", () => {
-  assert.equal(messages.zh.about.goLive.length, messages.en.about.goLive.length);
+  for (const key of ["goLiveDirect", "goLiveBuild", "goLivePublish", "goLiveHelp", "goLiveHelpHtml"] as const) {
+    assert.equal(messages.zh.about[key].length, messages.en.about[key].length, key);
+  }
   for (const locale of locales) {
-    const steps = messages[locale].about.goLive.join("\n");
+    const a = messages[locale].about;
+    const steps = [...a.goLiveBuild, ...a.goLivePublish].join("\n");
     for (const fact of ["Claude", "index.html", "app.netlify.com/drop", "Make public", "Production deploys", "Domain management"]) {
       assert.ok(steps.includes(fact), `${locale}: ${fact}`);
     }
+  }
+});
+
+test("a locked 3D model is the user's to download, because an AI tool gets a 403", () => {
+  const withModel = { ...item("p"), model: "model-abc.glb", modelName: "cup.glb" };
+  const [zh, en] = locales.map((locale) => buildPackage(withModel, undefined, locale));
+  assert.match(zh, /cup\.glb[\s\S]*要登录并解锁[\s\S]*用户/);
+  assert.match(en, /cup\.glb[\s\S]*signed in and unlocked[\s\S]*user/);
+  for (const text of [zh, en]) assert.ok(text.includes("/files/abc123def456/model-abc.glb"));
+  assert.match(modelNote(withModel, "zh") ?? "", /下载/);
+  assert.match(modelNote(withModel, "en") ?? "", /download/i);
+  assert.equal(modelNote(item("p"), "en"), null);
+});
+
+test("the free sample's model needs no account, so nobody is told to sign in for it", () => {
+  const sample = { ...item("p"), id: freeItemIds[0], model: "model-abc.glb" };
+  assert.match(buildPackage(sample, undefined, "zh"), /不用登录/);
+  assert.match(buildPackage(sample, undefined, "en"), /no sign-in/);
+  for (const locale of locales) {
+    assert.doesNotMatch(buildPackage(sample, undefined, locale), /要登录并解锁|signed in and unlocked/);
+    assert.equal(modelNote(sample, locale), null);
   }
 });

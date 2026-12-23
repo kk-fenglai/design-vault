@@ -1,7 +1,8 @@
 // 前台和后台的中英文案;不带 "use client",服务端组件和客户端组件都能用。
 // 模板的标题、简介、标签是站长上传的内容,不在这里翻译;分类存的是中文,只在显示时翻译。
 import { type Target, toolList, toolName, TOOLS } from "./tool-names.ts";
-import type { ItemKind, Scope, Status } from "./types";
+import type { SearchFailure } from "./search-state.ts";
+import type { ItemKind, NearMiss, Scope, Status } from "./types";
 
 export type Locale = "zh" | "en";
 export const LOCALES: Locale[] = ["zh", "en"];
@@ -25,11 +26,14 @@ const zh = {
   navShort: { explore: "浏览", sections: "功能区", sites: "行业整站", inner: "内页" },
   scope: { section: "功能区模板", site: "行业整站模板", inner: "内页模板" } as Record<Scope, string>,
   landing: {
-    tag: "提示词 + 源码 · 直接交给 AI",
-    titleA: "好设计,",
-    titleB: "交给 AI 一键复刻",
-    body: `每个模板都附带设计提示词和 React 源码,一键复制,粘贴到 ${toolList("zh")},就能生成你的页面。`,
+    tag: "现成的网页模板",
+    titleA: "好设计，",
+    titleB: "让 AI 照着做",
+    body: `挑一个模板，复制内容，粘贴到 ${toolName("claude", "zh")} 这类 AI 工具，它会照着做出网页。`,
     cta: "开始进入",
+    unlock: "注册可以免费解锁 1 个模板，邀请 1 位朋友注册后全部解锁。",
+    publish: "发布到网上要用电脑，推荐免费注册 Claude 和 Netlify 两个账号。",
+    steps: "看发布步骤",
   },
   explore: {
     title: "选择模板类型",
@@ -41,6 +45,8 @@ const zh = {
     } as Record<Scope, string>,
     count: (n: number) => `${n} 个模板`,
     browse: "进入浏览",
+    unlockRule: "预览不用注册。要拿走模板需要先解锁：注册可以免费解锁 1 个，邀请 1 位朋友注册后全部解锁。带锁的就是还没解锁的模板。",
+    trySample: (title: string) => `先试免费样板，无需注册：${title}`,
     latestSites: "最新行业模板",
     empty: "模板库还是空的",
   },
@@ -61,7 +67,7 @@ const zh = {
     empty: "这里还没有模板",
     comingSoon: "站长正在整理中,稍后再来看看",
   },
-  card: { featured: "精选", prompt: "提示词", source: "源码", copied: "已复制" },
+  card: { featured: "精选", prompt: "提示词", source: "源码", copied: "已复制", locked: "需解锁" },
   detail: {
     draft: "草稿 · 仅站长可见",
     views: (n: number) => `${n} 次浏览`,
@@ -101,21 +107,86 @@ const zh = {
     ],
     howFree: [
       "在上方预览里看桌面、平板、手机三种尺寸的效果。",
-      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。单页 HTML 文件也可以直接下载,不用登录,而且不消耗免费解锁次数。`,
+      `这个样板无需注册:直接复制「设计提示词」和源码,或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明,看完点「打开」,再粘贴并发送。打开它不消耗免费解锁次数。`,
       "让 AI 按提示词生成页面,再换成你自己的文案、图片和品牌色。",
+    ],
+    // 有单页 HTML 的模板用 howHtml / howFreeHtml:先说下载 HTML 只改内容,详细步骤在下面的 goLive
+    howHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "用邮箱免费注册并解锁模板，再下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
+    ],
+    howFreeHtml: [
+      "在上方预览里看桌面、平板、手机三种尺寸的效果。",
+      "这个样板无需注册，也不消耗免费解锁次数：直接下载做好的 HTML 文件，只改内容。这样最接近预览，步骤见下面的「从模板到顾客能打开的网址」。",
+      `想大改版式，就让 AI 重做整页：复制「设计提示词」和源码，或在「交给 AI 构建」里选 ${toolList("zh")}。网站会先复制构建包并弹出说明，看完点「打开」，再粘贴并发送。`,
     ],
     goLiveTitle: "从模板到顾客能打开的网址",
     goLiveIntro:
       "第一次做，推荐用 Claude 生成页面，再用 Netlify Drop 发布。两家都有免费方案，各要注册一个账号。请在电脑上操作。",
-    goLive: [
+    goLiveIntroHtml:
+      "这个模板有做好的 HTML 文件。第一次做，推荐下载它，请 Claude 只改内容，再用 Netlify Drop 发布，这样最接近预览。两家都有免费方案，各要注册一个账号。请在电脑上操作。",
+    goLiveUnlock: "先用本页上方的「解锁提示词与源码」解锁这个模板。解锁后，那个位置会换成「交给 AI 构建」。",
+    goLiveSample: "不想注册，可以先用免费样板",
+    // 有单页 HTML 的模板先走 goLiveDirect 再接 goLivePublish,重做放在后面;没有的走 goLiveBuild 再接 goLivePublish
+    goLiveDirect: [
+      "在本页上方的「HTML」标签里点「下载」，把下载的文件改名为 index.html。如果电脑上看不到文件名末尾的 .html，只改成 index 就行。",
+      "打开 Claude，上传 index.html，再发这段话：「请只改这个文件里的店名、地址、电话、营业时间、商品、价格和照片，其他版式和样式不要动。页面有几种语言，就每种都改。没有地方写地址和营业时间的话，在页脚前面加一块，样式写普通 CSS。我没提供的信息先问我，不要自己编。改好后给我完整的 index.html 下载。」把你的信息和照片的文件名写在后面。会改代码的话，也可以自己用文本编辑器改；文件开头写了改法的，照着做。",
+    ],
+    goLiveRebuildTitle: "另一种做法：让 AI 重做整页",
+    goLiveRebuildIntro: "想大改版式时用这个做法。做出来的细节可能和预览有些差别。做完下面几步，再从上面「新建一个文件夹」那步接着做。",
+    goLiveBuild: [
       "在本页的「交给 AI 构建」里选 Claude，把内容粘贴进去，发送。免费方案有用量限制，用完了要等额度恢复。",
       "页面出来后，把你的店名、地址、电话、营业时间、商品和价格发给它，让它换掉模板里的内容。告诉它没提供的信息不要自己编。",
       "再发这句话：「请把整个页面做成一个 HTML 文件，文件名 index.html，样式和脚本都写在文件里，不用安装或构建，双击就能打开。做好后给我下载。」要用自己的照片，就把照片的文件名也告诉它。",
-      "新建一个文件夹，放进 index.html 和照片。双击 index.html，检查文字、价格和图片都对。",
+    ],
+    goLivePublish: [
+      "新建一个文件夹，放进 index.html 和照片。双击 index.html，检查文字、价格和图片都对，再把按钮和链接都点一遍。能切换语言的，每种语言都看一遍。最后把窗口拉窄，看看手机上的样子。",
       "注册并登录 Netlify，打开 app.netlify.com/drop，把文件夹拖进去，就会得到一个以 netlify.app 结尾的网址。",
       "新账号发布的网站默认只有你自己能看。在 Netlify 的项目里选「Make public」设为公开，再用没登录 Netlify 的手机打开网址。能打开，就可以发给顾客了。",
-      "以后要改内容，让 Claude 改好文件，再把整个文件夹拖到这个项目的「Production deploys」区域，网址不变。",
+      "以后要改内容，自己改或让 Claude 改好 index.html，再把整个文件夹拖到这个项目的「Production deploys」区域，网址不变。",
       "可选：想用自己的域名，先买一个（另外付费，一般按年续费），再到项目的「Domain management」里添加，并按提示修改域名的 DNS 设置。不绑定也能用 netlify.app 网址。",
+    ],
+    // 第三方工具的说法都按官方文档写,出处见 docs/changelog.md(2026-12-23);改之前先重新查
+    goLiveHelp: [
+      {
+        q: "按钮、菜单或链接点了没反应怎么办？",
+        a: "有些模板里它们只是样子，要自己接。把没反应的告诉 Claude，并说清楚要做什么：页内链接跳到哪一块，社交图标打开你的哪个主页，手机上的菜单按钮要能展开。订阅框也要接上你自己的邮件服务，才能收到别人留的邮箱。",
+      },
+      {
+        q: "图片和字体可以商用吗？",
+        a: "要自己核对。照片和字体有各自的许可，不包含在模板的使用授权里。发布或交给客户之前，请查清每张照片和每种字体的来源和许可。查不到的，换成你自己的。",
+      },
+      {
+        q: "图片和字体以后会不会显示不出来？",
+        a: "有可能。它们可能是从别人的服务器加载的，对方撤下或者连不上时，页面上就没有了。许可允许的话，建议把照片下载下来，和 index.html 放在同一个文件夹，再让 Claude 把图片地址换成文件名。字体文件也可以这样处理。",
+      },
+      {
+        q: "顾客填的表单，我能收到吗？",
+        a: "默认收不到。订位、下单、联系表单只是样子，填了不会发给你。最简单的办法是让 Claude 把表单换成你的电话、邮箱或聊天软件链接。想保留表单，可以用 Netlify 的表单功能：让 Claude 把表单直接写在 HTML 里，并在 <form> 标签上加 name 和 data-netlify=\"true\"；在 Netlify 项目的「Forms」里点「Enable form detection」，再把文件夹重新拖上去；然后到「Submission notifications」设置邮件通知。最后自己填一次，确认能收到。",
+      },
+      {
+        q: "AI 做得不对，或者没做完怎么办？",
+        a: "告诉它哪里不对、要改成什么，一次说一两处，也可以附上截图。没做完就说：「页面还没做完，请补完整，再给我完整的 index.html。」如果提示对话太长，就新开一个对话，把已有的 index.html 传上去，再说要改什么。",
+      },
+      {
+        q: "内容太长，贴不进去怎么办？",
+        a: "回到本页，在「设计提示词」里点「复制提示词」，只贴这一段，不贴源码。提示词里已经写了页面的样子，做出来的细节可能和预览有些差别。",
+      },
+      {
+        q: "我只有手机怎么办？",
+        a: "挑模板、让 Claude 做页面和改内容，都可以在手机上做。发布要把文件夹拖进 Netlify，它的说明没有提到手机怎么做，所以这一步请借一台电脑：登录同一个 Claude 账号，打开原来的对话下载文件，再从「新建一个文件夹」那步接着做。",
+      },
+    ],
+    goLiveHelpHtml: [
+      {
+        q: "改了一句英文，中文页面上怎么也变成英文了？",
+        a: "有些模板靠英文原文去找对应的中文，只改英文就找不到了。让 Claude 把两种语言一起改。如果只需要一种语言，就让它去掉另一种和切换按钮。",
+      },
+      {
+        q: "自己加的内容怎么没有样式？",
+        a: "下载的 HTML 里通常只带了页面已经用到的 Tailwind 样式，新写的类名多半不起作用。请写普通 CSS；让 Claude 加内容时，也告诉它样式写普通 CSS。",
+      },
     ],
     goLiveNote:
       `Netlify 免费方案每月有 300 点额度，每次发布用 15 点，顾客访问也会用。额度用完后网站会暂停，要等下个计费周期或升级付费。规则可能调整，以 Netlify 当前说明为准。备选：Claude 和 ChatGPT 只在部分国家和地区提供，用不了可以选 DeepSeek；发布也可以用 Cloudflare Drop。${toolName("cursor", "zh")}是给开发者用的编程工具，新手不用选它。`,
@@ -136,8 +207,9 @@ const zh = {
         a: "打开模板详情页,在「交给 AI 构建」里选一个工具。网站会先把提示词和源码打包成构建包,复制到剪贴板,再弹出说明,告诉你怎么粘贴、需要什么账号。看完点「打开」,才会在新窗口打开这个工具。把构建包粘贴到输入框并发送,AI 就会生成页面。内容较短时,输入框里可能已经填好,检查后发送即可。",
       },
       {
+        id: "go-live",
         q: "生成好的页面怎么变成顾客能打开的网址？",
-        a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。先让 Claude 把页面做成一个能双击打开的 index.html，下载后放进文件夹。再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
+        a: "推荐新手在电脑上用 Claude 加 Netlify Drop，两家都有免费方案。有单页 HTML 的模板，在「HTML」标签里点「下载」（没解锁的要先解锁），把文件改名为 index.html，再让 Claude 只改内容，不用重做整页。没有的，就让 Claude 把页面做成一个能双击打开的 index.html 并下载。把 index.html 放进文件夹，再注册并登录 Netlify，把文件夹拖到 app.netlify.com/drop，就会得到一个以 netlify.app 结尾的网址。新账号的网站默认只有自己能看，要在项目里选「Make public」设为公开，顾客才能打开。自己的域名可以以后再绑定，域名要另外付费。完整步骤在每个模板详情页的「从模板到顾客能打开的网址」。",
       },
       {
         q: "功能区模板、行业整站模板和内页模板有什么区别?",
@@ -157,6 +229,7 @@ const zh = {
     download: "下载",
     model: "3D 模型",
     none: "这个模板没有预览,可以直接查看提示词和源码。",
+    noneLocked: "这个模板没有预览，解锁后可以查看提示词和源码。",
     frameTitle: "预览",
     draftOnly: "这是草稿，完整预览只在后台打开。",
     draftOpen: "去后台预览",
@@ -173,6 +246,7 @@ const zh = {
       copying: "正在复制构建包…",
       copied: "构建包已复制到剪贴板。内容很长，大部分是写给 AI 看的英文说明，不用自己读。",
       copyFailed: "没能自动复制。请先点「取消」，再点「下载 .md」，把下载的文件内容交给 AI。",
+      model: "这个模板带 3D 模型，AI 工具没有你的登录状态，下载不了。请先关掉这个窗口，点预览上方的「3D 模型」下载，再自己放进项目。",
       paste: (name: string) => `打开 ${name} 后，要自己粘贴到输入框再发送。手机上长按输入框，选「粘贴」。`,
       prefilled: (name: string) => `打开 ${name} 后，内容可能已经填好。如果输入框是空的，就自己粘贴（手机上长按输入框，选「粘贴」），再发送。`,
       cursorPaste: `这次内容太长，不能自动填好，会打开 ${TOOLS.cursor.name} 官网。请在 ${TOOLS.cursor.name} 应用里打开你的项目，把内容粘贴到对话框再发送。`,
@@ -192,8 +266,22 @@ const zh = {
     placeholder: "搜索模板标题、标签、分类…",
     none: "没有匹配的模板",
     noneTryCategories: "没有匹配的模板,看看这些分类",
-    more: (n: number) => `还有 ${n} 个结果`,
+    searching: "搜索中…",
+    failed: {
+      offline: "连不上网络,这次没有搜。请检查网络后重试。",
+      server: "搜索暂时出错了,不是没有模板。请稍后重试。",
+    } satisfies Record<SearchFailure, string>,
+    retry: "重试",
+    showRest: (n: number) => `显示其余 ${n} 个结果`,
     viewCategory: (category: string) => `去「${category}」分类看全部`,
+    nearMiss: ({ section, industry, lists }: NearMiss) =>
+      `还没有「${industry}」类的「${section}」。${
+        {
+          both: `下面不是完全匹配：先列其他「${section}」，再列「${industry}」类的整站。`,
+          section: `下面不是完全匹配，是其他「${section}」。`,
+          site: `下面不是完全匹配，是「${industry}」类的整站。`,
+        }[lists]
+      }`,
   },
   login: {
     title: "登录 / 注册",
@@ -224,7 +312,7 @@ const zh = {
     existsAccountLink: "「我的账号」设置。",
     existsIgnored: "邀请码和邮件通知的选择只对新账号有效，这次没有使用。",
     existsContinue: "继续",
-    marketing: "有新模板时发邮件通知我(随时可以取消)",
+    marketing: "同意以后接收新模板的通知邮件（可随时在「我的账号」关闭）",
     agree: "继续即表示你已阅读",
     privacy: "隐私说明",
     and: "和",
@@ -247,7 +335,7 @@ const zh = {
     guest: "用邮箱免费注册,就能免费解锁 1 个模板;邀请 1 位朋友注册,永久解锁全部模板。另有一个样板无需注册,打开就能用,也不占这次免费机会。",
     signUp: "免费注册解锁",
     trySample: "先看免费样板(无需注册)",
-    free: "你有 1 次免费解锁。用在这个模板上后永久有效,不能更换。",
+    free: "你有 1 次免费解锁。用在这个模板上后不能更换；只要模板没有下架，就一直能用。",
     useFree: "用免费次数解锁",
     confirm: "确认,就用在这个模板",
     used: "你的免费次数已经用在另一个模板上。",
@@ -268,6 +356,7 @@ const zh = {
     status: "解锁状态",
     statusAll: "已解锁全部模板",
     statusFree: "已免费解锁 1 个模板",
+    statusFreeWithdrawn: "免费次数已用，但那个模板已下架",
     statusNone: "还没有解锁模板",
     inviteTitle: "邀请朋友,解锁全部模板",
     inviteBody: "把下面的链接发给朋友。TA 用新邮箱注册成功后,你就永久解锁全部模板。朋友也可以在注册时手动填写你的邀请码。",
@@ -275,9 +364,10 @@ const zh = {
     invited: (n: number) => `已成功邀请 ${n} 人`,
     freeTitle: "免费解锁",
     freeUnused: "还没用。免费样板不占这次机会;打开其他模板的详情页就可以用。",
+    freeDeleted: "已用在一个已下架的模板上。",
     freeUsed: "已用在:",
     freeWithdrawn: "（已下架）",
-    marketing: "有新模板时发邮件通知我",
+    marketing: "同意以后接收新模板的通知邮件",
     saved: "已保存",
     passwordTitle: "登录密码",
     passwordSet: "已设置。想换的话在下面输入新密码。",
@@ -304,11 +394,11 @@ const zh = {
   },
   privacy: {
     title: "隐私说明",
-    updated: "更新于 2026-11-22",
+    updated: "更新于 2026-12-23",
     sections: [
       { h: "我们收集什么", p: "注册时只收集你的邮箱地址;另外记录注册时间、注册时的 IP 地址(用于防止刷号)、邀请关系、解锁状态,以及你是否愿意接收新模板通知邮件。" },
       { h: "用来做什么", p: "邮箱用于发送登录验证码和识别你的账号;只有你主动勾选同意后,我们才会给你发新模板通知邮件。我们不出售、不出租你的信息。" },
-      { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件;以后的每封通知邮件里也会有退订链接。" },
+      { h: "随时可以取消", p: "在「我的账号」页面可以随时关闭新模板通知邮件。" },
       { h: "保存与删除", p: "数据保存在我们使用的云数据库中。你可以随时在「我的账号」页面底部(或 iOS App 的「我的」页面)删除账号,邮箱、密码、邀请链接和解锁记录会立即清除。" },
       { h: "Cookie", p: "我们只使用必要的 cookie:登录状态、界面语言,以及你通过邀请链接打开网站时记下的邀请码(30 天)。没有广告 cookie。访问统计不使用 cookie,见下一节。" },
       { h: "访问统计", p: "我们使用 Vercel Web Analytics 统计页面访问,以及少量操作(注册、解锁模板、复制提示词、点击「交给 AI 构建」、下载源码或 3D 模型)。它不使用 cookie,也不收集邮箱、提示词、源码正文或邀请码;事件里只带模板编号、界面语言和所点工具的名称。数据由 Vercel 按其自身政策保存。除此之外没有别的跟踪。" },
@@ -662,11 +752,14 @@ const en: Messages = {
   navShort: { explore: "Explore", sections: "Sections", sites: "Industries", inner: "Inner Pages" },
   scope: { section: "Section Templates", site: "Industry Sites", inner: "Inner Pages" },
   landing: {
-    tag: "Prompts + Source · Ready for AI",
+    tag: "Ready-made web page templates",
     titleA: "Great design,",
-    titleB: "rebuilt by AI in one click",
-    body: `Every template comes with a design prompt and React source. Copy it in one click, then paste it into ${toolList("en")} to get your page.`,
+    titleB: "rebuilt by AI",
+    body: `Pick a template, copy it and paste it into an AI tool like ${toolName("claude", "en")}. The AI builds a page from it.`,
     cta: "Get started",
+    unlock: "Sign up free to unlock 1 template. Get 1 friend to sign up and unlock them all.",
+    publish: "To publish, use a computer. We suggest free Claude and Netlify accounts.",
+    steps: "See the steps",
   },
   explore: {
     title: "Choose a template type",
@@ -678,6 +771,8 @@ const en: Messages = {
     },
     count: (n: number) => `${n} ${n === 1 ? "template" : "templates"}`,
     browse: "Browse",
+    unlockRule: "Previews need no account. To take a template with you, unlock it first: sign up to unlock 1 for free, or get 1 friend to sign up and unlock them all. A lock marks the ones you haven't unlocked.",
+    trySample: (title: string) => `Try the free sample, no sign-up: ${title}`,
     latestSites: "Latest industry sites",
     empty: "The library is still empty",
   },
@@ -700,7 +795,7 @@ const en: Messages = {
     empty: "No templates here yet",
     comingSoon: "New templates are on the way, check back soon",
   },
-  card: { featured: "Featured", prompt: "Prompt", source: "Source", copied: "Copied" },
+  card: { featured: "Featured", prompt: "Prompt", source: "Source", copied: "Copied", locked: "Locked" },
   detail: {
     draft: "Draft · admin only",
     views: (n: number) => `${n} ${n === 1 ? "view" : "views"}`,
@@ -740,21 +835,83 @@ const en: Messages = {
     ],
     howFree: [
       "Check the preview above at desktop, tablet and mobile sizes.",
-      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. The single-page HTML file also downloads without an account, and opening this page does not use a free unlock.`,
+      `This sample needs no sign-up: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it. Opening this page does not use a free unlock.`,
       "Let the AI generate the page from the prompt, then swap in your own copy, images and brand colors.",
+    ],
+    howHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "Sign up free with your email and unlock the template. Then download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
+    ],
+    howFreeHtml: [
+      "Check the preview above at desktop, tablet and mobile sizes.",
+      "This sample needs no sign-up and does not use a free unlock. Download the finished HTML file and change only the content. That stays closest to the preview. The steps are under \"From template to a web address customers can open\" below.",
+      `Want a very different layout? Have AI rebuild the whole page: copy the design prompt and source, or pick ${toolList("en")} under "Build with AI". Design Vault copies the build package and shows a short note first. Read it, click "Open", then paste the package and send it.`,
     ],
     goLiveTitle: "From template to a web address customers can open",
     goLiveIntro:
       "First time? Use Claude to make the page and Netlify Drop to publish it. Both have a free plan, and you need an account with each. Do this on a computer.",
-    goLive: [
+    goLiveIntroHtml:
+      "This template comes with a finished HTML file. First time? Download it, have Claude change only the content and publish it with Netlify Drop. That stays closest to the preview. Both have a free plan, and you need an account with each. Do this on a computer.",
+    goLiveUnlock: "First unlock this template with \"Unlock prompt & source\" higher up on this page. \"Build with AI\" then appears in its place.",
+    goLiveSample: "Rather not sign up? Use the free sample",
+    goLiveDirect: [
+      "Under the \"HTML\" tab higher up on this page, choose \"Download\" and rename the file to index.html. If your computer doesn't show the .html at the end of file names, rename it to just index.",
+      "Open Claude, upload index.html and send this: \"Change only the shop name, address, phone number, opening hours, products, prices and photos in this file. Leave the rest of the layout and styles alone. If the page has more than one language, change every one. If there is nowhere to put the address and opening hours, add a section before the footer and style it with plain CSS. Ask me for anything I haven't given you and don't make it up. Then give me the whole index.html to download.\" Add your details and the file names of your photos below it. If you can edit code, you can also change the file yourself in a text editor. If the file starts with notes on how to edit it, follow them.",
+    ],
+    goLiveRebuildTitle: "Another way: have AI rebuild the whole page",
+    goLiveRebuildIntro: "Use this if you want a very different layout. Small details may differ from the preview. Do the steps below, then carry on from the \"Make a new folder\" step above.",
+    goLiveBuild: [
       "In \"Build with AI\" on this page, pick Claude, paste the content and send it. The free plan has a usage limit. If you reach it, wait for it to reset.",
       "When the page appears, send Claude your shop name, address, phone number, opening hours, products and prices, and ask it to replace the template's content. Tell it not to make up anything you haven't given it.",
       "Then send this: \"Turn the whole page into one HTML file named index.html, with all styles and scripts inside it. It must open with a double-click, with nothing to install or build. Give me the file to download.\" If you want your own photos, tell it their file names too.",
-      "Make a new folder and put index.html and your photos in it. Double-click index.html and check the text, prices and pictures.",
+    ],
+    goLivePublish: [
+      "Make a new folder and put index.html and your photos in it. Double-click index.html, check the text, prices and pictures, then click every button and link. If the page can switch languages, check each one. Last, make the window narrow to see how it looks on a phone.",
       "Sign up for Netlify and log in, open app.netlify.com/drop and drag the folder in. You get a web address ending in netlify.app.",
       "On a new account, only you can see the site at first. In your Netlify project, choose \"Make public\", then open the address on a phone that isn't logged in to Netlify. If it opens, send it to your customers.",
-      "To change something later, have Claude update the file, then drag the whole folder onto the \"Production deploys\" area of the same project. The address stays the same.",
+      "To change something later, update index.html yourself or have Claude do it, then drag the whole folder onto the \"Production deploys\" area of the same project. The address stays the same.",
       "Optional: to use your own domain, buy one (a separate cost, usually renewed yearly) and add it under \"Domain management\" in the project, then update the domain's DNS settings as instructed. The netlify.app address works without it.",
+    ],
+    goLiveHelp: [
+      {
+        q: "What if a button, menu or link does nothing?",
+        a: "In some templates they only look real, and you need to connect them. Tell Claude which ones do nothing and what each should do: which section a link jumps to, which of your pages a social icon opens, and that the phone menu button should open the menu. A newsletter box also needs your own email service before you receive any addresses.",
+      },
+      {
+        q: "Can I use the photos and fonts commercially?",
+        a: "Check this yourself. Photos and fonts have their own licenses and aren't covered by the permission to use the template. Before you publish or hand the site to a client, find the source and license of every photo and font. If you can't find one, use your own instead.",
+      },
+      {
+        q: "Could the photos and fonts stop showing later?",
+        a: "Yes. They may load from someone else's server, and they disappear if that server removes them or can't be reached. If the license allows it, download the photos into the same folder as index.html and ask Claude to replace the image addresses with the file names. You can do the same with the font files.",
+      },
+      {
+        q: "Will I receive what customers type into a form?",
+        a: "Not by default. Booking, order and contact forms only look real, and nothing is sent to you. The simplest fix is to ask Claude to replace the form with your phone number, email or a messaging link. To keep the form, you can use Netlify's form feature. Ask Claude to write the form directly in the HTML and add name and data-netlify=\"true\" to the <form> tag. In your Netlify project, open \"Forms\" and choose \"Enable form detection\", then drag the folder in again. Set up email under \"Submission notifications\". Then fill in the form yourself to check that it reaches you.",
+      },
+      {
+        q: "What if the AI gets it wrong or doesn't finish?",
+        a: "Tell it what is wrong and what you want instead, one or two things at a time. You can attach a screenshot. If the page is unfinished, send: \"The page isn't finished. Please complete it and give me the whole index.html.\" If it says the chat is too long, start a new chat, upload the index.html you have and say what to change.",
+      },
+      {
+        q: "What if the content is too long to paste?",
+        a: "Come back to this page, choose \"Copy prompt\" under \"Design prompt\" and paste only that, without the source. The prompt already describes the page. Small details may differ from the preview.",
+      },
+      {
+        q: "What if I only have a phone?",
+        a: "You can pick a template, have Claude make the page and change its content on a phone. Publishing means dragging a folder into Netlify, and its guide doesn't cover phones, so borrow a computer for that part. Log in to the same Claude account, open your chat, download the file and carry on from the \"Make a new folder\" step.",
+      },
+    ],
+    goLiveHelpHtml: [
+      {
+        q: "I changed an English sentence. Why does the Chinese page now show English there?",
+        a: "Some templates look up the Chinese text by the original English, so changing only the English breaks the match. Ask Claude to change both languages together. If you need only one, ask it to remove the other and the language switch.",
+      },
+      {
+        q: "Why does the section I added have no styling?",
+        a: "The downloaded HTML usually includes only the Tailwind styles the page already uses, so new class names mostly do nothing. Write plain CSS, and tell Claude to do the same when it adds something.",
+      },
     ],
     goLiveNote:
       `Netlify's free plan includes 300 credits a month. Each publish uses 15, and customer visits use some too. If they run out, the site pauses until the next billing cycle or until you upgrade. These rules can change, so check Netlify's current terms. Other options: Claude and ChatGPT are only offered in some countries and regions, so try DeepSeek if you can't use them. You can also publish with Cloudflare Drop. ${toolName("cursor", "en")} is a coding tool for developers, so beginners can skip it.`,
@@ -775,8 +932,9 @@ const en: Messages = {
         a: "Open a template and pick a tool under \"Build with AI\". Design Vault first bundles the prompt and source into a build package and copies it to your clipboard. A note then explains how to paste it and which account you need. The tool opens in a new window only when you click \"Open\". Paste the package into the message box and send it, and the AI generates the page. If the package is short, the box may already be filled in, so check it and send.",
       },
       {
+        id: "go-live",
         q: "How do I turn the generated page into a web address customers can open?",
-        a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. Ask Claude to turn the page into one index.html file that opens with a double-click, download it and put it in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
+        a: "For beginners we suggest Claude plus Netlify Drop, on a computer. Both have a free plan. If the template has a single-page HTML file, unlock it if it is locked, choose \"Download\" under the \"HTML\" tab, rename the file to index.html and have Claude change only the content, with no need to rebuild the page. If it doesn't, ask Claude to turn the page into one index.html file that opens with a double-click, and download it. Put index.html in a folder. Then sign up for Netlify, log in and drag the folder onto app.netlify.com/drop. You get an address ending in netlify.app. On a new account only you can see the site at first, so choose \"Make public\" in the project before you share it. You can add your own domain later, and the domain costs extra. Every template page has the full steps under \"From template to a web address customers can open\".",
       },
       {
         q: "What is the difference between section, industry site and inner page templates?",
@@ -796,13 +954,14 @@ const en: Messages = {
     download: "Download",
     model: "3D model",
     none: "This template has no preview. You can still view its prompt and source below.",
+    noneLocked: "This template has no preview. Unlock it to view its prompt and source.",
     frameTitle: "Preview",
     draftOnly: "This is a draft. The full preview only opens in the admin.",
     draftOpen: "Preview in admin",
   },
   handoff: {
     title: "Build with AI",
-    body: "Bundles the prompt and source into a build task, with instructions tailored to each tool.",
+    body: "Bundles the prompt and source into a build task, with instructions tailored to each tool. Pick a tool, copy the package first, then paste it there and send.",
     copy: "Copy package",
     downloadMd: "Download .md",
     copied: "Build package copied",
@@ -812,6 +971,7 @@ const en: Messages = {
       copying: "Copying the build package…",
       copied: "The build package is on your clipboard. It is long and mostly technical notes for the AI, so you don't need to read it.",
       copyFailed: "Copying didn't work. Choose \"Cancel\", then \"Download .md\", and give the contents of that file to the AI.",
+      model: "This template comes with a 3D model. The AI tool isn't signed in as you, so it can't download the file. Close this window, download it with the \"3D model\" button above the preview, then add it to your project yourself.",
       paste: (name: string) => `After ${name} opens, paste it into the message box yourself and send it. On a phone, press and hold the box, then choose Paste.`,
       prefilled: (name: string) => `After ${name} opens, the message may already be filled in. If the box is empty, paste it yourself (on a phone, press and hold the box, then choose Paste). Then send it.`,
       cursorPaste: `This package is too long to fill in for you, so the ${TOOLS.cursor.name} website will open. Open your project in the ${TOOLS.cursor.name} app, paste the package into the chat and send it.`,
@@ -831,8 +991,20 @@ const en: Messages = {
     placeholder: "Search titles, tags, categories…",
     none: "No matching templates",
     noneTryCategories: "No matching templates. Try these categories",
-    more: (n: number) => `${n} more ${n === 1 ? "result" : "results"}`,
+    searching: "Searching…",
+    failed: {
+      offline: "Can't connect, so nothing was searched. Check your connection and try again.",
+      server: "Search isn't working right now. That doesn't mean there are no templates. Please try again shortly.",
+    },
+    retry: "Try again",
+    showRest: (n: number) => `Show ${n} more ${n === 1 ? "result" : "results"}`,
     viewCategory: (category: string) => `See all in ${category}`,
+    nearMiss: ({ section, industry, lists }: NearMiss) => {
+      const [sections, sites] = [`“${categoryLabel(section, "en")}” sections`, `“${categoryLabel(industry, "en")}” sites`];
+      return `No “${categoryLabel(section, "en")}” section for “${categoryLabel(industry, "en")}” yet. These aren't exact matches${
+        { both: `: other ${sections} first, then ${sites}.`, section: `, just other ${sections}.`, site: `, just ${sites}.` }[lists]
+      }`;
+    },
   },
   login: {
     title: "Sign in / Sign up",
@@ -863,7 +1035,7 @@ const en: Messages = {
     existsAccountLink: "go to My account.",
     existsIgnored: "Invite codes and the email choice only apply to new accounts, so they weren't used this time.",
     existsContinue: "Continue",
-    marketing: "Email me when new templates arrive (unsubscribe anytime)",
+    marketing: "I agree to receive emails about new templates in the future (turn this off anytime in My account)",
     agree: "By continuing you confirm you've read the",
     privacy: "privacy notice",
     and: " and the ",
@@ -886,7 +1058,7 @@ const en: Messages = {
     guest: "Sign up free with your email to unlock 1 template. Invite 1 friend to sign up and unlock every template for good. One sample is open with no sign-up and does not use your free unlock.",
     signUp: "Sign up free to unlock",
     trySample: "Open the free sample (no sign-up)",
-    free: "You have 1 free unlock. Once used on this template it's permanent and can't be moved.",
+    free: "You have 1 free unlock. Once used on this template it can't be moved, and it keeps working for as long as the template stays on the site.",
     useFree: "Use my free unlock",
     confirm: "Confirm, unlock this one",
     used: "Your free unlock is already used on another template.",
@@ -907,6 +1079,7 @@ const en: Messages = {
     status: "Access",
     statusAll: "All templates unlocked",
     statusFree: "1 template unlocked for free",
+    statusFreeWithdrawn: "Free unlock used, but that template has been taken down",
     statusNone: "No templates unlocked yet",
     inviteTitle: "Invite a friend, unlock everything",
     inviteBody: "Send this link to a friend. Once they sign up with a new email, every template is unlocked for you for good. They can also type your invite code when signing up.",
@@ -914,9 +1087,10 @@ const en: Messages = {
     invited: (n: number) => `${n} ${n === 1 ? "friend" : "friends"} signed up`,
     freeTitle: "Free unlock",
     freeUnused: "Not used yet. The free sample doesn't use it. Open any other template page to use it.",
+    freeDeleted: "Used on a template that has been taken down.",
     freeUsed: "Used on:",
     freeWithdrawn: "(taken down)",
-    marketing: "Email me when new templates arrive",
+    marketing: "I agree to receive emails about new templates in the future",
     saved: "Saved",
     passwordTitle: "Password",
     passwordSet: "A password is set. Enter a new one below to change it.",
@@ -943,11 +1117,11 @@ const en: Messages = {
   },
   privacy: {
     title: "Privacy notice",
-    updated: "Updated 2026-11-22",
+    updated: "Updated 2026-12-23",
     sections: [
       { h: "What we collect", p: "When you sign up we only collect your email address. We also record when you signed up, the IP address used (to prevent fake accounts), who invited you, what you've unlocked, and whether you agreed to receive new-template emails." },
       { h: "How we use it", p: "Your email is used to send sign-in codes and identify your account. We only send new-template emails if you opted in. We never sell or rent your information." },
-      { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time, and every such email will include an unsubscribe link." },
+      { h: "Opt out anytime", p: "You can turn off new-template emails on the My account page at any time." },
       { h: "Storage and deletion", p: "Data is stored in the cloud database we use. You can delete your account at any time at the bottom of the My account page (or the Profile tab in the iOS app); your email, password, invite link and unlocks are removed right away." },
       { h: "Cookies", p: "We only use necessary cookies: your sign-in session, your interface language, and the invite code remembered for 30 days when you open an invite link. No advertising cookies. Visit statistics do not use cookies; see the next section." },
       { h: "Analytics", p: "We use Vercel Web Analytics to count page views and a few actions (sign-up, unlocking a template, copying a prompt, clicking Build with AI, and downloading source or a 3D model). It does not use cookies, and it does not collect your email, prompt text, source code or invite code. An event carries only a template id, the interface language and the name of the tool you clicked. Vercel stores that data under its own policy. No other tracking is used." },

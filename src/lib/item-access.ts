@@ -1,4 +1,20 @@
+import { isFreeItem } from "./site-config.ts";
 import type { VaultItem } from "./types";
+
+/** 判断能不能用一个模板,只需要访客的这两项;null 是没登录 */
+export type Viewer = {
+  unlockedAll: boolean;
+  /** 用免费次数解锁的模板 */
+  freeItemId: string | null;
+};
+
+/**
+ * 能不能拿走这个模板的提示词、源码和下载。服务端放行和卡片上的锁都用它,两边不会说得不一样。
+ * 免费样板对未登录访客也开放,并且不要求、不消耗免费解锁次数。
+ */
+export function canAccess(viewer: Viewer | null, itemId: string): boolean {
+  return isFreeItem(itemId) || Boolean(viewer && (viewer.unlockedAll || viewer.freeItemId === itemId));
+}
 
 export type ItemForViewer =
   | (VaultItem & { locked: false })

@@ -4,7 +4,8 @@ import { type Target, toolList, toolName } from "./tool-names.ts";
 
 type Text = Record<Locale, string>;
 
-const sendTo = (target: Target): Text => ({ zh: `交给 ${toolName(target, "zh")}`, en: `Send to ${toolName(target, "en")}` });
+/** 页脚只是打开官网,不带模板内容,所以不能写成「交给」 */
+const openTool = (target: Target): Text => ({ zh: `打开 ${toolName(target, "zh")}`, en: `Open ${toolName(target, "en")}` });
 
 export const siteConfig = {
   name: "designvault",
@@ -13,12 +14,12 @@ export const siteConfig = {
     en: "Design Vault · Front-end Templates",
   } as Text,
   description: {
-    zh: `按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,一键交给 ${toolList("zh")} 构建。`,
+    zh: `按功能区和行业整理的前端模板,每个都附设计提示词与 React 源码,可以交给 ${toolList("zh")} 构建。`,
     en: `Front-end templates organized by page section and industry, each with a design prompt and React source, ready to hand to ${toolList("en")}.`,
   } as Text,
   footerBlurb: {
-    zh: "收集成熟的页面区块与行业网站模板,提示词与源码开放复制,帮你更快搭出好看的网站。",
-    en: "A collection of proven page sections and industry website templates, with prompts and source code free to copy, so you can build good-looking sites faster.",
+    zh: "收集成熟的页面区块与行业网站模板，帮你更快搭出好看的网站。预览免费开放，免费样板可以直接复制，其他模板注册并解锁后可以复制提示词与源码。",
+    en: "A collection of proven page sections and industry website templates, so you can build good-looking sites faster. Previews are open to everyone. Free samples can be copied right away. For other templates, sign up and unlock to copy the prompt and source code.",
   } as Text,
   /**
    * 背景视频。当前是主题提示词自带的第三方外链,公开上线前请换成你有版权的视频,
@@ -44,9 +45,9 @@ export const siteConfig = {
     {
       title: { zh: "使用", en: "Use" },
       links: [
-        { label: sendTo("claude"), href: "https://claude.ai" },
-        { label: sendTo("cursor"), href: "https://cursor.com" },
-        { label: sendTo("deepseek"), href: "https://chat.deepseek.com" },
+        { label: openTool("claude"), href: "https://claude.ai" },
+        { label: openTool("cursor"), href: "https://cursor.com" },
+        { label: openTool("deepseek"), href: "https://chat.deepseek.com" },
       ],
     },
     {

@@ -122,6 +122,9 @@ export function hasBilingualText(i: { title: string; titleZh?: string; descripti
   return titles && descriptions && tags;
 }
 
+/** 单页 HTML 下载后的文件名。预览栏和「HTML」标签两个下载按钮共用,不要各写各的 */
+export const htmlFilename = (item: Pick<VaultItem, "title">) => `${item.title}.html`;
+
 /** 条目内文件的访问地址;base 是站长预览草稿用的签名前缀(auth.ts 的 draftFilesBase) */
 export function fileUrl(id: string, rel: string, base = `/files/${id}`) {
   return `${base}/${rel.split("/").map(encodeURIComponent).join("/")}`;
@@ -170,13 +173,18 @@ export function categoryPath({ scope, category }: CategoryRef) {
   return `${SCOPE_PATH[scope]}?cat=${encodeURIComponent(category)}`;
 }
 
+/** 访客搜「行业 + 区块」、但没有两样都符合的模板时:认出的两个分类(按中文存储),和实际列出了哪几组替代 */
+export type NearMiss = { section: string; industry: string; lists: "both" | "section" | "site" };
+
 /** GET /api/search 的响应 */
 export type SearchResult = {
   items: SearchHit[];
   /** 命中总数,可能比 items 多 */
   total: number;
-  /** 结果没列全、且超过一半在同一个分类时才有 */
+  /** 结果没列全时可以去看全部的分类:超过一半结果所在的那个;nearMiss 时是没列全的那一组 */
   mainCategory?: CategoryRef;
+  /** 有它就表示结果都不是完全匹配:界面要说明,按回车不打开 */
+  nearMiss?: NearMiss;
   /** 没有结果时推荐的分类 */
   suggestions: CategoryRef[];
 };

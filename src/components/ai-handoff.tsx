@@ -4,7 +4,7 @@ import { Check, Download, ExternalLink, Package } from "lucide-react";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { copyText, type CopyResult } from "@/lib/clipboard";
-import { buildPackage, handoffNotes, handoffUrl } from "@/lib/handoff";
+import { buildPackage, handoffNotes, handoffUrl, modelNote } from "@/lib/handoff";
 import { formerNote, type Target, toolName, TOOLS } from "@/lib/tool-names";
 import type { VaultItem } from "@/lib/types";
 import { CopyFailed } from "./copy";
@@ -110,21 +110,22 @@ export function AiHandoff({ item }: { item: VaultItem }) {
         describedBy="handoff-notes"
         className="w-[min(440px,calc(100vw-32px))]"
       >
-        {pending && <HandoffConfirm pending={pending} itemId={item.id} onClose={() => setPending(null)} />}
+        {pending && <HandoffConfirm pending={pending} item={item} onClose={() => setPending(null)} />}
       </Modal>
     </section>
   );
 }
 
 /** 打开目标工具之前的说明;用真正的链接打开新窗口,不会被浏览器当弹窗拦截 */
-function HandoffConfirm({ pending, itemId, onClose }: { pending: Pending; itemId: string; onClose: () => void }) {
+function HandoffConfirm({ pending, item, onClose }: { pending: Pending; item: VaultItem; onClose: () => void }) {
   const { locale, t } = useT();
   const c = t.handoff.confirm;
   const { target, url, prefilled, copy } = pending;
   const notes = handoffNotes(target, prefilled, locale);
+  const model = modelNote(item, locale);
 
   function opened() {
-    trackEvent("build_with_ai", { item: itemId, target, lang: locale });
+    trackEvent("build_with_ai", { item: item.id, target, lang: locale });
     onClose();
   }
 
@@ -137,6 +138,7 @@ function HandoffConfirm({ pending, itemId, onClose }: { pending: Pending; itemId
         <li className={copy === "copyFailed" ? "text-amber-300" : undefined}>
           <span role="status">{c[copy]}</span>
         </li>
+        {model && <li>{model}</li>}
         <li>{notes.next}</li>
         <li>{notes.account}</li>
       </ol>

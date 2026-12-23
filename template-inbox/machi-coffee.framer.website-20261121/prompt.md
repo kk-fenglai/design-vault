@@ -134,8 +134,8 @@ Full-bleed sections (Hero, Story band, Photo CTA) span the viewport. Inside them
 
 ## 9. Photo CTA (`<section>`)
 - Container: `relative h-[560px] md:h-[640px] min-[1470px]:h-[820px] overflow-hidden bg-accent`
-- Photo: `<img class="absolute inset-0 size-full object-cover" loading="lazy">`, alt "Iced drink with a striped straw on a sunny garden table". URL for the sample: `https://images.unsplash.com/photo-1633379207988-01066ba8a55d?w=1920&q=80&auto=format&fit=crop`
-- Scrim: `absolute inset-0` with `background: linear-gradient(160deg, rgba(12,14,15,0.5) 0%, rgba(12,14,15,0.18) 35%, rgba(12,14,15,0) 60%)`.
+- Photo: `<img class="absolute inset-0 size-full object-cover object-[50%_73%]" loading="lazy">`, alt "Iced milk coffee with a straw on a sunlit wooden table outdoors". URL for the sample: `https://images.pexels.com/photos/34710476/pexels-photo-34710476.jpeg?auto=compress&cs=tinysrgb&w=1920`
+- Scrim, dark behind the text and clear over the glass: `absolute inset-0` with `background: linear-gradient(160deg, rgba(12,14,15,0.5) 0%, rgba(12,14,15,0.36) 38%, rgba(12,14,15,0) 58%)`.
 - Copy: `relative mx-auto w-full max-w-[1414px] px-5 pt-12 md:px-8 md:pt-14 min-[1470px]:pt-[72px]`, scroll reveal `initial={{ opacity: 0, y: 80 }}` (same whileInView / viewport / transition as section 7).
   - `<h2>` (`max-w-[560px] min-[1470px]:max-w-[640px] text-[32px] md:text-[40px] min-[1470px]:text-[48px] font-semibold leading-[1.1] tracking-[-0.025em] text-white`): "Clear ice. Honest beans." `<br />` "A better cold brew."
   - Button: "Find a cafe" → `#visit`, `BTN_LIGHT` plus `mt-8`.
@@ -277,7 +277,7 @@ const CONTENT = {
     ],
   },
   cta: {
-    photoAlt: { en: "Iced drink with a striped straw on a sunny garden table", zh: "阳光花园桌上插着条纹吸管的冰饮" },
+    photoAlt: { en: "Iced milk coffee with a straw on a sunlit wooden table outdoors", zh: "户外木桌上插着吸管的冰奶咖啡，阳光斜照" },
     title1: { en: "Clear ice. Honest beans.", zh: "透亮冰块，诚实好豆，" },
     title2: { en: "A better cold brew.", zh: "一杯更好的冷萃。" },
   },

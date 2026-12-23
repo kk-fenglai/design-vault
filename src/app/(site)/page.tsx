@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Landing() {
   const t = (await getMessages()).landing;
   return (
-    <section className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
+    <section className="flex flex-1 flex-col items-center justify-center pb-4 text-center sm:pb-16">
       <span className="liquid-glass animate-fade-up rounded-full px-3.5 py-1.5 text-[10px] uppercase leading-none tracking-widest text-white/80">
         {t.tag}
       </span>
@@ -39,6 +39,18 @@ export default async function Landing() {
       >
         {t.cta} <ArrowRight className="size-5" />
       </Link>
+      <div
+        className="mt-6 max-w-xl animate-fade-up space-y-2 text-sm leading-[22px] text-white/80 [text-shadow:0_1px_12px_rgb(0_0_0/0.6)]"
+        style={{ animationDelay: "320ms" }}
+      >
+        <p>{t.unlock}</p>
+        <p>
+          {t.publish}{" "}
+          <Link href="/explore#go-live" className="whitespace-nowrap text-white underline underline-offset-4">
+            {t.steps}
+          </Link>
+        </p>
+      </div>
     </section>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
-import { FileCode2, Film, FolderArchive, Globe, Star } from "lucide-react";
+import { FileCode2, Film, FolderArchive, Globe, Lock, Star } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { categoryLabel, itemText } from "@/lib/i18n";
-import { isFreeItem } from "@/lib/site-config";
+import { isFreeItem, licenseException } from "@/lib/site-config";
 import type { ItemKind, ItemSummary } from "@/lib/types";
 import { ItemPreview } from "./item-preview";
 import { useT } from "./locale";
+import { useCanAccess } from "./viewer";
 
 export const KIND_ICON: Record<ItemKind, typeof Globe> = {
   html: Globe,
@@ -20,6 +21,8 @@ export function ItemCard({ item, index }: { item: ItemSummary; index: number }) 
   const [hover, setHover] = useState(false);
   const { locale, t } = useT();
   const Icon = KIND_ICON[item.kind];
+  const locked = !useCanAccess(item.id);
+  const license = licenseException(item.id);
 
   return (
     <Link
@@ -54,7 +57,15 @@ export function ItemCard({ item, index }: { item: ItemSummary; index: number }) 
           {categoryLabel(item.category, locale)}
           {itemText(item, locale).tags.length > 0 && ` · ${itemText(item, locale).tags.slice(0, 3).join(" / ")}`}
         </p>
-        {isFreeItem(item.id) && <p className="mt-1 text-[11px] font-medium leading-snug text-emerald-300">{t.freeSample}</p>}
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] font-medium leading-snug">
+          {isFreeItem(item.id) && <span className="text-emerald-300">{t.freeSample}</span>}
+          {locked && (
+            <span className="inline-flex items-center gap-1 text-white/75">
+              <Lock className="size-3" aria-hidden /> {t.card.locked}
+            </span>
+          )}
+          {license && <span className="text-amber-200">{license.restriction[locale]}</span>}
+        </p>
       </div>
     </Link>
   );
