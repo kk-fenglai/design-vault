@@ -53,3 +53,4 @@
 - preview.html 外部请求：fonts.googleapis.com、fonts.gstatic.com、images.unsplash.com
 - 禁用词计数：0；域名命中：仅本文件
 - 品味检查：字体 Bodoni Moda / Inter（原站同款），照片 4 张 Unsplash，无占位
+

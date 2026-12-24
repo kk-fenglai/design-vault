@@ -100,3 +100,4 @@
 - 上传方式:在用户的 Chrome 里走后台 /admin/upload(站长已登录):HTML 文件选 preview.html,封面 cover.webp,提示词和源码从 prompt.md / App.tsx 读入后点 Publish(发布会触发 Discord 通知)
 - 上传前重新打分:开场改成跟随滚轮上滑后,compare.js --pinned 100 / 100(46 / 46,量化达标,没用 --map;原站钉屏探针要等完整加载,否则会漏掉 8476px 那一幕);i18n-check 1440 / 390 × en / zh 全部通过(放行名单同上);自定义光标按用户要求保留
 - 验证(不登录):详情页 200,封面 200,预览 200;线上预览已包含上滑和动画修复的代码;`GET /api/items` 查到 status=published
+

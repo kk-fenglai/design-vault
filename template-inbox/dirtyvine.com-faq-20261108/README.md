@@ -89,3 +89,4 @@
 - 2026-11-13:用户看过预览后要求上传。上传前发现右栏照片走 picsum.photos,在本机和用户的 Chrome 里都加载超时,改成 images.unsplash.com 上的同一张照片(Maja Petric),封面重新生成后再传
 - Chrome 里已登录的线上后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published,会发 Discord 通知),id `dcdae74633ae`;上传前查重无同名条目
 - 验证(不登录):中英详情页、预览、封面都是 200,预览 22048 字节、封面 43834 字节,与本地一致;`GET /api/items` 里 status=published,提示词和源码都有;线上共 96 个条目
+

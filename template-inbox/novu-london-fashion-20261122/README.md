@@ -56,3 +56,4 @@ EOF
 - 减少动态效果:显示静态图,`document.getAnimations()` 为 0
 - 封面:make-cover.mjs 截 1440×900 首屏(视频第一帧淡入后)→ 1200×750 webp
 - 没有 compare.js 分数:不是从网址抽取的,没有原站数据
+
