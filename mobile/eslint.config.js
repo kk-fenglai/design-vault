@@ -1,10 +1,29 @@
 // https://docs.expo.dev/guides/using-eslint/
+const fs = require('node:fs');
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+
+// Requests return a Result instead of throwing, so a call whose result is dropped would treat a failure as success.
+const api = fs.readFileSync(require.resolve('./src/lib/api.ts'), 'utf8');
+const requests = [...api.matchAll(/^export function (\w+)\(.*Promise<Result</gm)].map((m) => m[1]);
+if (!requests.length) throw new Error('eslint.config.js found no request functions in src/lib/api.ts');
+const call = `CallExpression[callee.name=/^(${requests.join('|')})$/]`;
 
 module.exports = defineConfig([
   expoConfig,
   {
     ignores: ['dist/*'],
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: `ExpressionStatement > ${call}, ExpressionStatement > AwaitExpression > ${call}`,
+          message: 'Check .ok on the result of this request, or write "void" in front when a failure really does not matter.',
+        },
+      ],
+    },
   },
 ]);

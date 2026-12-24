@@ -5,10 +5,15 @@ import { setApiLang } from '@/lib/api';
 import { messages, type Locale, type MessageKey } from '@/lib/i18n';
 import { KEYS, storage } from '@/lib/storage';
 
-function initialLocale(): Locale {
+function storedLocale(): Locale {
   const saved = storage.get(KEYS.lang);
   if (saved === 'en' || saved === 'zh') return saved;
   return getLocales()[0]?.languageCode === 'zh' ? 'zh' : 'en';
+}
+
+/** For notices raised outside React; screens use useT(). */
+export function currentMessage(key: MessageKey): string {
+  return messages[storedLocale()][key];
 }
 
 type LocaleValue = { locale: Locale; t: (key: MessageKey) => string; setLocale: (l: Locale) => void };
@@ -16,7 +21,7 @@ type LocaleValue = { locale: Locale; t: (key: MessageKey) => string; setLocale: 
 const LocaleContext = createContext<LocaleValue | null>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setState] = useState(initialLocale);
+  const [locale, setState] = useState(storedLocale);
   // Server error texts come back in this language.
   setApiLang(locale);
   const value: LocaleValue = {

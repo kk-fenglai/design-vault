@@ -1,7 +1,10 @@
 import type { ItemForViewer } from '@site/item-access';
-import { fileUrl, type ItemSummary } from '@site/types';
+import type { ItemSummary } from '@site/types';
+
+import { fileUrl } from '../../../src/lib/types.ts';
 
 import type { Locale } from './i18n';
+import { isItem, isItemList } from './items-data.ts';
 import type { Session } from './session';
 
 export const API_BASE = (process.env.EXPO_PUBLIC_API_BASE || 'https://design-vault-chi.vercel.app').replace(/\/+$/, '');
@@ -12,15 +15,16 @@ export const SITE_URL = 'https://design-vault-chi.vercel.app';
 /** A phone on a network that cannot reach the API would otherwise wait on iOS's 60 s default before showing anything. */
 const TIMEOUT_MS = 15_000;
 
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    /** The server's error text, already in the app's language (sent as x-lang). */
-    readonly serverMessage: string | null = null,
-  ) {
-    super(serverMessage ?? `HTTP ${status}`);
-  }
-}
+export type Failure =
+  /** The server answered and said no. message is its own text, already in the app's language (sent as x-lang). */
+  | { kind: 'refused'; status: number; message: string | null }
+  /** No usable answer: offline, timed out, cut off half way, or something that is not our JSON (a Wi-Fi login page). */
+  | { kind: 'unreachable' }
+  /** The server no longer accepts the token this request carried; onSessionEnded has already been told. */
+  | { kind: 'signedOut' };
+
+/** Requests never throw: data can only be read after checking ok, and eslint.config.js rejects a call whose result is dropped. */
+export type Result<T> = { ok: true; data: T } | { ok: false; failure: Failure };
 
 /** GET /api/account */
 export type Account = {
@@ -46,9 +50,24 @@ export function setApiLang(lang: Locale) {
   context.lang = lang;
 }
 
-async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+let sessionEnded: (token: string) => void = () => {};
+
+/** Called with the token the server refused, so a late answer to an old login cannot end a newer one. */
+export function onSessionEnded(handler: (token: string) => void) {
+  sessionEnded = handler;
+}
+
+type RequestInit = {
+  method?: string;
+  body?: unknown;
+  /** Signing in is never done as the current user, so its 401 (wrong password) says nothing about the session. */
+  anonymous?: boolean;
+};
+
+async function request<T>(path: string, valid: (data: unknown) => data is T, init: RequestInit = {}): Promise<Result<T>> {
+  const token = init.anonymous ? null : context.token;
   const headers: Record<string, string> = { accept: 'application/json', 'x-lang': context.lang };
-  if (context.token) headers.authorization = `Bearer ${context.token}`;
+  if (token) headers.authorization = `Bearer ${token}`;
   if (init.body !== undefined) headers['content-type'] = 'application/json';
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
@@ -61,61 +80,82 @@ async function request<T>(path: string, init: { method?: string; body?: unknown 
       // Sign-in responses also set the website's session cookie; the app authenticates by token only, so logging out really logs out.
       credentials: 'omit',
     });
-    const data = (await res.json().catch(() => null)) as (T & { error?: unknown }) | null;
-    if (!res.ok) throw new ApiError(res.status, typeof data?.error === 'string' ? data.error : null);
-    return data as T;
+    if (res.ok) {
+      // expo/fetch resolves once the headers are in, so a dropped connection first shows up here.
+      const data: unknown = await res.json();
+      return valid(data) ? { ok: true, data } : { ok: false, failure: { kind: 'unreachable' } };
+    }
+    if (res.status === 401 && token) {
+      sessionEnded(token);
+      return { ok: false, failure: { kind: 'signedOut' } };
+    }
+    const error: unknown = await res.json().then((body) => body?.error, () => null);
+    return { ok: false, failure: { kind: 'refused', status: res.status, message: typeof error === 'string' ? error : null } };
+  } catch {
+    return { ok: false, failure: { kind: 'unreachable' } };
   } finally {
     clearTimeout(timer);
   }
 }
 
-export function fetchItems(): Promise<ItemSummary[]> {
+const isObject = (data: unknown): data is Record<string, unknown> => typeof data === 'object' && data !== null && !Array.isArray(data);
+
+export function isAccount(data: unknown): data is Account {
+  return isObject(data) && typeof data.email === 'string' && typeof data.inviteCode === 'string';
+}
+
+function isSession(data: unknown): data is Session {
+  return isObject(data) && typeof data.token === 'string' && typeof data.expiresAt === 'string';
+}
+
+export function fetchItems(): Promise<Result<ItemSummary[]>> {
   // The server leaves inner pages out unless asked, so builds that predate them never see one.
-  return request<ItemSummary[]>('/api/items?scopes=inner');
+  return request('/api/items?scopes=inner', isItemList);
 }
 
-export function fetchItem(id: string): Promise<ItemForViewer> {
-  return request<ItemForViewer>(`/api/items/${encodeURIComponent(id)}`);
+export function fetchItem(id: string): Promise<Result<ItemForViewer>> {
+  return request(`/api/items/${encodeURIComponent(id)}`, (data): data is ItemForViewer => isItem(data) && 'locked' in data);
 }
 
-export function countView(id: string): Promise<unknown> {
-  return request(`/api/items/${encodeURIComponent(id)}/view`, { method: 'POST' });
+export function countView(id: string): Promise<Result<object>> {
+  return request(`/api/items/${encodeURIComponent(id)}/view`, isObject, { method: 'POST' });
 }
 
-export function sendCode(email: string): Promise<unknown> {
-  return request('/api/auth/code', { method: 'POST', body: { email } });
+export function sendCode(email: string): Promise<Result<object>> {
+  return request('/api/auth/code', isObject, { method: 'POST', body: { email }, anonymous: true });
 }
 
-export function verifyCode(body: { email: string; code: string; invite?: string; marketing?: boolean; password?: string }): Promise<Session & { isNew: boolean }> {
-  return request('/api/auth/verify', { method: 'POST', body: { ...body, client: 'app' } });
+export function verifyCode(body: { email: string; code: string; invite?: string; marketing?: boolean; password?: string }): Promise<Result<Session & { isNew: boolean }>> {
+  const valid = (data: unknown): data is Session & { isNew: boolean } => isSession(data) && 'isNew' in data;
+  return request('/api/auth/verify', valid, { method: 'POST', body: { ...body, client: 'app' }, anonymous: true });
 }
 
-export function passwordLogin(email: string, password: string): Promise<Session & { isAdmin: boolean }> {
-  return request('/api/auth/login', { method: 'POST', body: { email, password, client: 'app' } });
+export function passwordLogin(email: string, password: string): Promise<Result<Session>> {
+  return request('/api/auth/login', isSession, { method: 'POST', body: { email, password, client: 'app' }, anonymous: true });
 }
 
-export function fetchAccount(): Promise<Account> {
-  return request<Account>('/api/account');
+export function fetchAccount(): Promise<Result<Account>> {
+  return request('/api/account', isAccount);
 }
 
-export function updateAccount(change: { marketing: boolean } | { password: string }): Promise<unknown> {
-  return request('/api/account', { method: 'PATCH', body: change });
+export function updateAccount(change: { marketing: boolean } | { password: string }): Promise<Result<object>> {
+  return request('/api/account', isObject, { method: 'PATCH', body: change });
 }
 
-export function deleteAccount(): Promise<unknown> {
-  return request('/api/account', { method: 'DELETE' });
+export function deleteAccount(): Promise<Result<object>> {
+  return request('/api/account', isObject, { method: 'DELETE' });
 }
 
-export function unlockItem(itemId: string): Promise<unknown> {
-  return request('/api/unlock', { method: 'POST', body: { itemId } });
+export function unlockItem(itemId: string): Promise<Result<object>> {
+  return request('/api/unlock', isObject, { method: 'POST', body: { itemId } });
 }
 
-export function registerPush(token: string, locale: Locale): Promise<unknown> {
-  return request('/api/push', { method: 'POST', body: { token, locale } });
+export function registerPush(token: string, locale: Locale): Promise<Result<object>> {
+  return request('/api/push', isObject, { method: 'POST', body: { token, locale } });
 }
 
-export function unregisterPush(token: string): Promise<unknown> {
-  return request('/api/push', { method: 'DELETE', body: { token } });
+export function unregisterPush(token: string): Promise<Result<object>> {
+  return request('/api/push', isObject, { method: 'DELETE', body: { token } });
 }
 
 /** Video covers are not shown yet; every live template has an image cover today. */

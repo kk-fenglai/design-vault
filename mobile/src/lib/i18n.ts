@@ -212,6 +212,8 @@ const en = {
   loggedOut: "Logged out",
   copied: "Copied",
   networkError: "Could not reach the server. Check your connection and try again.",
+  sessionEnded: "You are no longer logged in. Please log in again.",
+  crashed: "Something went wrong in the app. Try again. If it keeps happening, close the app and open it again.",
   apiHost: "Server",
 };
 
@@ -369,6 +371,8 @@ const zh: Record<MessageKey, string> = {
   loggedOut: "已退出登录",
   copied: "已复制",
   networkError: "连不上服务器。请检查网络后重试。",
+  sessionEnded: "登录已失效，请重新登录。",
+  crashed: "App 出错了。请重试；还是不行的话，关掉 App 再打开。",
   apiHost: "服务器",
 };
 

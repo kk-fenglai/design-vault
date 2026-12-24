@@ -14,7 +14,7 @@ export default function SavedScreen() {
   const { feed } = useItems();
   const saved = savedStore.useValue();
   const items = savedItems(saved, feed.status === 'ready' ? feed.items : []);
-  const takenDown = takenDownIds(saved, feed.status === 'ready' && !feed.offline ? feed.items : null);
+  const takenDown = takenDownIds(saved, feed.status === 'ready' && feed.freshness === 'fresh' ? feed.items : null);
   return (
     <View style={styles.screen}>
       <PageHead title={t('saved')} subtitle={t('savedSubtitle')} />

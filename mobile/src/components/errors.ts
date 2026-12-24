@@ -1,8 +1,14 @@
-import { ApiError } from '@/lib/api';
+import type { Failure } from '@/lib/api';
 import type { MessageKey } from '@/lib/i18n';
 
-/** The server's own message when it sent one (already translated), otherwise a network hint. */
-export function errorMessage(e: unknown, t: (key: MessageKey) => string): string {
-  if (e instanceof ApiError) return e.serverMessage ?? t('loadFailed');
-  return t('networkError');
+/** The server's own message when it sent one (already translated), otherwise what went wrong on the way. */
+export function errorMessage(failure: Failure, t: (key: MessageKey) => string): string {
+  switch (failure.kind) {
+    case 'refused':
+      return failure.message ?? t('loadFailed');
+    case 'unreachable':
+      return t('networkError');
+    case 'signedOut':
+      return t('sessionEnded');
+  }
 }

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
+import { ErrorState } from '@/components/states';
 import { color } from '@/theme';
 
 export function LiveFrame({ uri, title }: { uri: string; title: string }) {
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState<'loading' | 'shown' | 'failed'>('loading');
+  if (state === 'failed') return <ErrorState onRetry={() => setState('loading')} />;
   return (
     <View style={{ flex: 1 }}>
       <WebView
@@ -14,9 +16,11 @@ export function LiveFrame({ uri, title }: { uri: string; title: string }) {
         accessibilityLabel={title}
         allowsInlineMediaPlayback
         mediaPlaybackRequiresUserAction={false}
-        onLoadEnd={() => setLoading(false)}
+        onLoad={() => setState((s) => (s === 'loading' ? 'shown' : s))}
+        onError={() => setState('failed')}
+        onHttpError={() => setState('failed')}
       />
-      {loading ? <ActivityIndicator color={color.accent} style={StyleSheet.absoluteFill} /> : null}
+      {state === 'loading' ? <ActivityIndicator color={color.accent} style={StyleSheet.absoluteFill} /> : null}
     </View>
   );
 }
