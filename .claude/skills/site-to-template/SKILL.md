@@ -119,7 +119,7 @@ touch "<scratchpad>/.s2t-run-{domain}"
 - **区块角色看图定**:`roleGuess` 只是规则的猜测,逐个打开 `section-<index>.jpeg` 判断它是什么(nav / hero / features / grid / stats / testimonials / pricing / faq / cta / content / footer),`tooTall` 的块按图上的分界拆成几块,图上看不出是独立区块的合并掉
 - **先找模式再写 map**(来自 taste):列 5–8 条贯穿全站的重复规律(「所有卡片 1px 描边 + 16px 圆角、没有阴影」「只有一种强调色」「标题只用 600 字重」),写进 `patterns[]`
 - **写出取舍**(来自 taste):3–4 条「触发 → 决策 → 理由 → 证据」,至少一条是**克制项**——这个站刻意不做什么。写进 `principles[]`,提示词末尾会变成 Design Constraints 禁令
-- 颜色写 hex/rgba;字体按映射表换成 Google Fonts 可用的替代并记下「原站用 X,这里用 Y」。**选字体前读 `references/taste.md` 第 1 节**:Work Sans、Open Sans、Montserrat 这类默认模板感的字不能当主字体(用户 2026-11-13 定)
+- 颜色写 hex/rgba;字体按 `references/taste.md` 第 1 节的表换成 Google Fonts 可用的替代并记下「原站用 X,这里用 Y」。**选字体前先读那一节**:Work Sans、Open Sans、Montserrat 这类默认模板感的字不能当主字体(用户 2026-11-13 定)
 - 每个区块只留骨架(角色、布局、元素种类与数量、文案长度、图片比例);**动效按 scrollData 和 interactions 填**:哪些区块有滚动揭示、初始位移多少、过渡多久;主次按钮和卡片的悬停变化是什么。没采到的不要编
 - 所有文案在这一步就换成自己写的原创文案
 
@@ -214,7 +214,7 @@ PYTHONUTF8=1 python "C:/Users/davin/.claude/skills/site-to-template/scripts/clea
 
 - 页面要登录、被 Cloudflare 拦、或 3 秒 + 3 秒后仍是骨架屏:告诉用户,请他提供截图或换一个公开页面;不要绕过验证
 - 页面是无限滚动的信息流:只采首屏到第一次加载更多之前的区块
-- 原站字体是商业字体(Söhne、GT America、Inter Display 付费版等):按映射表和 `taste.md` 第 1 节替换,README 里写明
+- 原站字体是商业字体(Söhne、GT America、Inter Display 付费版等):按 `references/taste.md` 第 1 节的表替换,README 里写明
 - 3D 分支走不通(探针读不到参数又没有截图可依、三轮审核仍不到 85 分且用户不想继续):3D 部分退回「同色系渐变 + 轻微动画」占位,README 写明原因
 - 原站依赖背景视频:当成一个 `kind: video` 的素材槽位,按 `references/assets.md` 问用户(Pexels 视频 `pexels.mjs --video` / 用户自己的视频 / 渐变 + 轻微动画占位)
 - 用户给的是截图而不是网址:跳过第 1 步的 extract.js,只凭截图做第 2 步,颜色和字号写「约」,README 里注明「来自截图,数值为估计」

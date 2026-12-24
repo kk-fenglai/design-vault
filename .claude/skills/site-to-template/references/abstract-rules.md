@@ -51,7 +51,7 @@
 | 原站的 | 做法 |
 |---|---|
 | 颜色 | 保留。全部写成 hex 或 rgba;按用途命名(background / surface / text / muted / accent / border)。占页面面积 < 5% 的颜色是装饰色,只在用到它的区块里出现 |
-| 字体 | 保留「字体气质」,替换「字体文件」。按下面的映射表换成 Google Fonts;字重、字距照原值,字号、行高换完字体要重新量(见「换完字体重新量」) |
+| 字体 | 保留「字体气质」,替换「字体文件」。按 `taste.md` 第 1 节的表换成 Google Fonts;字重、字距照原值,字号、行高换完字体要重新量(见「换完字体重新量」) |
 | 字号阶梯 | 保留层级。h1/h2/h3/body/small/button 的 size / weight / lineHeight / letterSpacing,换过字体的写重新量之后的值 |
 | 间距 | 保留。容器 max-width、左右内边距、区块上下内边距、网格 gap。换算成最接近的 Tailwind 类(`py-24`、`gap-6`、`max-w-7xl`),算不出整数的用任意值 `py-[88px]` |
 | 圆角、阴影、边框 | 保留。写成 Tailwind 类或任意值 |
@@ -74,24 +74,9 @@
 - **clip-path 揭示**:from / to / 时长 / 延迟原样记,作用在哪类元素(按钮、整块区块)
 - 没有探到的交互一律不写,和滚动揭示同一规矩
 
-## 字体映射表(原站 → Google Fonts)
+## 换字体
 
-| 原站字体 | 用这个 | 备注 |
-|---|---|---|
-| Inter、Inter Display、SF Pro、-apple-system | Inter(大标题可用 Inter Tight) | 原站就是 Inter 时照用 |
-| Geist | Geist | 本身就在 Google Fonts |
-| Söhne、Suisse、Helvetica Now、Haas、GT America、Aeonik、Neue Montreal | Geist | 中性 grotesk 首选;备选 Schibsted Grotesk、Hanken Grotesk、Instrument Sans。**不要用 Work Sans**(用户 2026-11-13 嫌廉价) |
-| Satoshi、General Sans | Manrope | 几何感 |
-| Graphik、Circular、Gilroy、Proxima Nova、Avenir | Plus Jakarta Sans | 圆润几何 |
-| Roboto、Open Sans、Segoe UI | Roboto / Open Sans | 本身就在 Google Fonts |
-| Space Grotesk、Space Mono、JetBrains Mono、IBM Plex | 同名 | 本身就在 Google Fonts |
-| Tiempos、Canela、GT Super、Editorial New、Reckless、PP Editorial | Instrument Serif、Fraunces 或 Playfair Display | 编辑感衬线 |
-| Playfair、Cormorant、Libre Baskerville、Newsreader | 同名 | 本身就在 Google Fonts |
-| Clash Display、Cabinet Grotesk、Monument Extended、PP Mori | Bricolage Grotesque、Syne 或 Unbounded | 宽体展示字 |
-| 思源黑体、PingFang、苹方、微软雅黑 | Noto Sans SC | 中文站 |
-| 等宽(SF Mono、Menlo、Berkeley Mono、Söhne Mono) | Geist Mono 或 JetBrains Mono | |
-
-禁用字体、排版规则和拿不准时怎么比,见 `taste.md` 第 1 节。表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 和 README 都要记,格式见 `taste.md` 第 1 节末尾。
+原站字体换成哪款 Google Fonts,只查 `taste.md` 第 1 节的表,这里不另列。
 
 ### 换完字体重新量
 
