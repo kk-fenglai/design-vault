@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { launch, servePackage } from "./browser.mjs";
+import { allowedFor, checkEntries, NEAR_LINE, parseAllow } from "./finish-allow.mjs";
 import { LEVELS, LIMITS } from "./limits.mjs";
 
 // Would a designer see unfinished spots at first glance? What each check means and why it blocks or warns: references/gate.md.
@@ -16,6 +17,9 @@ export const VIEWS = [
 ];
 /** Below this the text looks stuck to the window's side at any width: common gutters start at 16. */
 export const MIN_MARGIN = 12;
+const viewName = (width, lang) => `${width}-${lang}`;
+/** What the owner lets through, read once: a mistake in the list stops every check. */
+export const ALLOW = parseAllow(JSON.parse(await readFile(new URL("./finish-allow.json", import.meta.url), "utf8")), { views: VIEWS.flatMap((v) => v.langs.map((l) => viewName(v.width, l))), maxMargin: MIN_MARGIN });
 /** Only stops a page without an end. The longest of the 109 packages is 24.2 screens (huehaus.design at 1366, measured 2026-12-24). */
 export const MAX_SCREENS = 40;
 /** Suggested gap; some designs keep a narrow 14 or 18 on purpose, so between the two it is only a reminder. */
@@ -90,10 +94,11 @@ async function settle(page) {
 }
 
 /** Scrolls through the page once and returns what stays wrong after everything has come to rest. */
-async function sweep(page, { width, wait, onFinding }) {
+async function sweep(page, { width, wait, onFinding, entries }) {
   const confirmed = new Map();
   const restless = new Set(); // marquees and loops: never still, not looked at again
-  const probe = (atTop) => page.evaluate((o) => window.__finishProbe(o), { minMargin: minMargin(width), atTop });
+  const probe = (atTop) => page.evaluate((o) => window.__finishProbe(o), { minMargin: minMargin(width), atTop, slack: entries.length ? NEAR_LINE : 0 });
+  const selectors = entries.map((e) => e.element ?? null);
   const { height, view } = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, view: innerHeight }));
   const last = Math.min(Math.max(0, height - view), (MAX_SCREENS - 1) * view);
   const count = Math.ceil(last / (view * 0.8)) + 1;
@@ -117,18 +122,27 @@ async function sweep(page, { width, wait, onFinding }) {
     const passing = asked.length ? await page.evaluate((keys) => window.__finishPassing(keys), asked) : [];
     for (const f of still) {
       if (passing.includes(f.key)) continue;
-      confirmed.set(f.key, f);
-      await onFinding?.(page, f);
+      // Asked at once: a page may draw its rows anew while it scrolls.
+      const inside = entries.length ? await page.evaluate(([key, all]) => all.flatMap((s, i) => {
+        const hits = s ? document.querySelectorAll(s) : [];
+        return hits.length === 1 && hits[0].contains(window.__finishFound.get(key).node) ? [i] : [];
+      }), [f.key, selectors]) : [];
+      const allowed = allowedFor(entries, { ...f, inside }, { maxMargin: MIN_MARGIN });
+      confirmed.set(f.key, { ...f, inside, allowed });
+      if (!f.near && !allowed) await onFinding?.(page, f);
     }
   }
-  return { findings: [...confirmed.values()], truncated: height > MAX_SCREENS * view };
+  const counts = entries.length ? await page.evaluate((all) => all.map((s) => (s ? document.querySelectorAll(s).length : 0)), selectors) : [];
+  const found = [...confirmed.values()];
+  return { findings: [...found.filter((f) => !f.near), ...checkEntries(entries, counts, found, { maxMargin: MIN_MARGIN })], truncated: height > MAX_SCREENS * view };
 }
 
 /**
  * Opens the package at every width and language. Returns { findings: [{ type, width, lang, text, amount }], weight, views }.
+ * What finish-allow.json lets through carries `allowed`, the reason. Entries belong to a folder name, so a copy under another name gets none.
  * If the page breaks off half way, `error` is set and the findings so far are kept. Needs only the preview files: no meta.json, no README.
  */
-export async function scanFinish(dir, { views = VIEWS, browser: shared, onFinding } = {}) {
+export async function scanFinish(dir, { views = VIEWS, browser: shared, onFinding, allow = ALLOW } = {}) {
   const served = await servePackage(dir);
   const browser = shared ?? (await launch());
   const context = await browser.newContext({ reducedMotion: "no-preference" });
@@ -140,6 +154,7 @@ export async function scanFinish(dir, { views = VIEWS, browser: shared, onFindin
       for (const draw of ["drawArrays", "drawElements", "drawArraysInstanced", "drawElementsInstanced", "drawRangeElements"]) if (gl?.prototype[draw]) gl.prototype[draw] = () => {};
     }
   });
+  const listed = allow.filter((e) => e.template === path.basename(path.resolve(dir)));
   const findings = [], done = [], truncated = [];
   const weight = { total: 0 };
   let error;
@@ -164,10 +179,10 @@ export async function scanFinish(dir, { views = VIEWS, browser: shared, onFindin
           await page.waitForTimeout(600);
           await page.evaluate(() => document.fonts.ready.then(() => {}));
         }
-        const run = await sweep(page, { width, wait: 300, onFinding: onFinding && ((p, f) => onFinding(p, { ...f, width, lang })) });
-        findings.push(...run.findings.map(({ type, text, amount, size, extra, by }) => ({ type, width, lang, text, amount, size, by, side: type === "text-cut" ? extra.replace(/\d+$/, "") : undefined })));
-        done.push(`${width}-${lang}`);
-        if (run.truncated) truncated.push(`${width}-${lang}`);
+        const run = await sweep(page, { width, wait: 300, entries: listed.filter((e) => e.at.includes(viewName(width, lang))), onFinding: onFinding && ((p, f) => onFinding(p, { ...f, width, lang })) });
+        findings.push(...run.findings.map(({ type, text, amount, size, extra, by, allowed, check }) => ({ type, width, lang, text, amount, size, by, allowed, check, side: type === "text-cut" ? extra.replace(/\d+$/, "") : undefined })));
+        done.push(viewName(width, lang));
+        if (run.truncated) truncated.push(viewName(width, lang));
       }
       await Promise.all(pending);
       await page.close();
@@ -187,6 +202,9 @@ const SAY = {
   "edge-gap": (f) => `「${f.text}」离屏幕边 ${f.amount}px,${f.amount < MIN_MARGIN ? `至少 ${MIN_MARGIN}px` : `建议 ${minMargin(f.width)}px`}`,
   "control-overlap": (f) => `「${f.by}」压住了「${f.text}」`,
   "label-wrap": (f) => `「${f.text}」断成 ${f.amount} 行`,
+  "allow-lost": (f) => `放行名单里的元素要刚好找到一个,找到 ${f.amount} 个:${f.text}`,
+  "allow-unused": (f) => `放行名单里这条用不上了(没有这样的问题,或者文字变了),要删掉:${f.text}`,
+  "allow-near": (f) => `放行名单里这条这次刚好没过线,先留着:${f.text}`,
 };
 const SAY_PLACEHOLDER = {
   "placeholder-text": (f) => `占位文字没换:「${f.text}」`,
@@ -203,21 +221,36 @@ const result = (id, name, details, { serious = details.length > 0, metrics } = {
 };
 const MB = 1024 * 1024;
 
+const blocks = (f) => !f.allowed && f.type !== "allow-near" && !(f.type === "edge-gap" && f.amount >= MIN_MARGIN);
+
 /** The gate's checks 16 to 21. */
 export async function finishChecks(dir, options) {
   const scan = await scanFinish(dir, options);
   const unfinished = scan.error ?? (scan.truncated.length ? `页面超过 ${MAX_SCREENS} 屏,只查了前面(${scan.truncated.join("、")})` : null);
   if (unfinished) throw new Error(`完成度检查没跑完:${unfinished}`);
-  const of = (type) => {
-    const where = new Map();
-    for (const f of scan.findings.filter((x) => x.type === type)) where.set(SAY[type](f), [...(where.get(SAY[type](f)) ?? []), `${f.width}px${f.lang === "zh" ? " 中文" : ""}`]);
-    return [...where].map(([line, at]) => `${at.join("、")} ${line}`);
+  const allowed = (type) => {
+    const by = Map.groupBy(scan.findings.filter((f) => f.type === type && f.allowed), (f) => f.allowed);
+    return [...by].map(([reason, list]) => {
+      const words = [...new Set(list.map((f) => f.text))];
+      return `${[...new Set(list.map((f) => f.width))].join("、")}px 已放行 ${list.length} 处(${words.slice(0, 3).map((w) => `「${w}」`).join("")}${words.length > 3 ? "等" : ""}):${reason}`;
+    });
   };
+  const of = (type) => {
+    const say = (list) => {
+      const where = new Map();
+      for (const f of list) where.set(SAY[f.type](f), [...(where.get(SAY[f.type](f)) ?? []), `${f.width}px${f.lang === "zh" ? " 中文" : ""}`]);
+      return [...where].map(([line, at]) => `${at.join("、")} ${line}`);
+    };
+    const mine = scan.findings.filter((f) => (f.type === type || f.check === type) && !f.allowed);
+    // What blocks comes first: a long list is cut off when printed.
+    return [...say(mine.filter(blocks)), ...allowed(type), ...say(mine.filter((f) => !blocks(f)))];
+  };
+  const serious = (type) => scan.findings.some((f) => (f.type === type || f.check === type) && blocks(f));
   const heavy = scan.weight.total > LIMITS.pageWeightWarnBytes ? [`1440px 页面总传输 ${(scan.weight.total / MB).toFixed(1)} MB,建议不超过 ${LIMITS.pageWeightWarnBytes / MB} MB`] : [];
   const words = await placeholders(dir);
   return [
-    result(16, "text-cut", of("text-cut")),
-    result(17, "edge-gap", of("edge-gap"), { serious: scan.findings.some((f) => f.type === "edge-gap" && f.amount < MIN_MARGIN) }),
+    result(16, "text-cut", of("text-cut"), { serious: serious("text-cut") }),
+    result(17, "edge-gap", of("edge-gap"), { serious: serious("edge-gap") }),
     result(18, "control-overlap", of("control-overlap")),
     result(19, "label-wrap", of("label-wrap")),
     result(20, "placeholder", words.map((f) => SAY_PLACEHOLDER[f.kind](f)), { serious: words.some((f) => f.kind === "placeholder-text") }),
