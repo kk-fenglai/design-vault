@@ -70,6 +70,8 @@ node $G status   $D                                  # 看现在第几轮、还�
 - **`placeholder`:没有歧义的占位句不通过,其余提醒。** 不用开浏览器。不通过的只有 lorem ipsum、dolor sit amet、Small description in here、这里是一句简短说明,而且整句就是它才算。「Your title here」这类可能是输入框的提示,只提醒;`placeholder` 属性和注释不算。空简介网站允许,全小写的一个词可能真是品牌名,重复的说明可能是规格表,也只提醒。没有 `meta.json` 时只查文字。
 - **`page-weight` 只提醒。** 提醒线在 `limits.mjs` 的 `pageWeightWarnBytes`,不通过线由站长定。
 
+打开页面后先等文件都下载完(最多 15 秒)再看:有加载遮罩的模板,标题在 3D 模型下完后才升上来,看早了等于没查。
+
 跑马灯、自动滚动的行一直在动,不会被报。随滚动才动的文字,停下时看着是静止的,所以报 `text-cut` 或 `edge-gap` 之前会小幅往前往后滚一下再量(量完滚回原处):
 
 - `edge-gap`:往哪边滚,文字的水平位置都在变,就是正在经过,不报。
@@ -80,6 +82,26 @@ node $G status   $D                                  # 看现在第几轮、还�
 16–21 让每个模板的检查多花约 50 秒(2026-12-23 在 aws-paris 上量了 35 个模板,中位 49 秒,最长 243 秒,是 3D 的 Melli)。往前往后滚再量(2026-12-23 加)只在有 `text-cut` 或 `edge-gap` 候选时才做,60 个有问题的「模板×宽度」中位多 1.1 秒,最多 31 秒(整页都贴边的 House of Honey)。
 
 全部模板批量跑:`node scripts/quality-scan.mjs <放模板包的目录> --out scan.ndjson [--shots <目录>] [--only 名字] [--limit 15] [--bare]`。每个模板每个宽度写一行,带规则版本 `rules`,中断后重跑会接着来;只要目录里有能打开的网页就行,不需要 `meta.json` 和 README;`--bare` 只输出模板、宽度、语言和问题类型,不带文案。
+
+### 在哪里跑
+
+| 时候 | 跑什么 | 在哪里 |
+|---|---|---|
+| PR 改到 `template-inbox/` | 第 16–21 项,只查改到的模板,另存改前改后的整页截图 | 工作流「Template checks」(`template-checks.yml`),没有密钥 |
+| 上传模板 | 全部 21 项 | 工作流「Upload template」 |
+| 检查线上模板 | 第 16–21 项 | 手动工作流「Scan live templates」 |
+| 做模板时 | 全部 | 本机 |
+
+「Template checks」:
+
+- 第 16、17、20 项不通过就红,只提醒的打印出来不拦,级别照 `LEVELS`。没查完、出错、超时、页面太长只查了一部分、截图没截全,也都是红的。
+- 页面太长指超过约 20 屏,现有 3 个会这样:`huehaus.design`、`monument.tv`、`wearewoodid.com`。改到它们的 PR 会红,要由人看过再定。
+- 没有中文切换按钮的模板只查英文,会提醒。
+- 一次最多 20 个,超过就报错,要分成几个 PR。每 5 个一路,最多 4 路同时跑。删掉的模板和 `_scout` 这类目录不查,会打印出来。
+- 附件 `template-checks-<第几路>` 保留 7 天:`report.md` 是结论,每个模板一个目录,`<宽度>-<语言>-before.jpg`、`-after.jpg` 是改前改后,`problems/` 是有问题处的截图。整页截图一屏一屏地截,从上到下、再从左到右排,每 4 屏一列。
+- `daily-snapshot` 分支不跑,每日 PR 里的模板没有经过这项检查。
+- 用 GitHub 机器上的 Chrome,和上传关卡一样。本机的 headless shell 算字宽不取整,两边会差 1px 左右,贴着线的字可能一边报一边不报。换成同一种浏览器后逐条相同(2026-12-24 对过 3 个模板)。
+- 分钟数:没有 3D 的模板一个约 0.5 到 3 分钟,3D 的更久(Melli 约 7 分钟,大半是截图)。每路另加约 0.5 分钟准备,分路的 job 1 分钟。附件一个模板 0.7 到 15 MB,试过的 6 个平均 5.6 MB。
 
 目录里允许的文件:`preview.html`、`preview.zip`、`App.tsx` / `App.html`、`prompt.md`、`cover.webp`、`meta.json`、`design-map.json`、`README.md`、`verdict.json`、`assets/`。
 
