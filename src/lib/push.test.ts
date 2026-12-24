@@ -3,9 +3,10 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import type postgres from "postgres";
+import { setStatus } from "./publish.ts";
 import { isExpoPushToken, notifyPublished, pushMessages, sendPush, type PushMessage } from "./push.ts";
 
-const item = { id: "abc123def456", scope: "section" as const, title: "Aurora Hero", titleZh: "极光首屏", description: "Gradient hero", descriptionZh: "渐变首屏" };
+const item = { id: "abc123def456", title: "Aurora Hero", titleZh: "极光首屏", description: "Gradient hero", descriptionZh: "渐变首屏" };
 const token = (n: number) => `ExponentPushToken[t${n}]`;
 
 /** Fake Expo endpoint: records each batch; tokens listed in `dead` get a DeviceNotRegistered ticket; /hang never answers. */
@@ -99,13 +100,15 @@ test("notifyPublished sends to every stored device and deletes the unregistered 
   assert.deepEqual(db.deleted, [[token(2)]]);
 });
 
-test("notifyPublished leaves inner pages out, so old app builds never open one", async () => {
+test("an inner page is pushed when first published, once per device in its language, and not again after a takedown", async () => {
   reset();
-  const db = fakeSql([{ token: token(1), locale: "en" }]);
-  await notifyPublished([{ ...item, id: "inner0000001", scope: "inner" }], db.sql);
-  assert.equal(batches.length, 0);
-  await notifyPublished([{ ...item, id: "inner0000001", scope: "inner" }, item], db.sql);
-  assert.deepEqual(batches.flat().map((m) => m.data.id), [item.id]);
+  const db = fakeSql([{ token: token(1), locale: "en" }, { token: token(2), locale: "zh" }]);
+  const inner = { ...item, id: "inner0000001", scope: "inner" as const, status: "draft" as const, createdAt: "2026-12-01T00:00:00.000Z" };
+  for (const status of ["published", "draft", "published"] as const) if (setStatus(inner, status)) await notifyPublished([inner], db.sql);
+  assert.deepEqual(batches.flat().map((m) => [m.to, m.title, m.data.id]), [
+    [token(1), "New template · Aurora Hero", inner.id],
+    [token(2), "新模板 · 极光首屏", inner.id],
+  ]);
 });
 
 test("notifyPublished skips quietly before the table exists", async () => {
