@@ -22,6 +22,7 @@ const world = {
   cookies: new Map<string, string>(),
   mail: [] as { to: string; subject: string; text: string }[],
   mailDown: false,
+  paste: null as { into: string; text: string } | null,
   sql: Object.assign(query, { begin: (fn: (tx: unknown) => unknown) => fn(query) }),
 };
 (globalThis as Record<string, unknown>).__signup = world;
@@ -112,6 +113,13 @@ const STUBS: Record<string, string> = {
   db: `export const sql = globalThis.__signup.sql;`,
   nodemailer: `const w = globalThis.__signup;
     export default { createTransport: () => ({ sendMail: async ({ to, subject, text }) => { if (w.mailDown) throw new Error("smtp down"); w.mail.push({ to, subject, text }); } }) };`,
+  // 模拟在输入框里粘贴:和浏览器一样先按 maxLength 截断,再触发 onChange
+  "react/jsx-runtime": `import * as real from "react/jsx-runtime"; const w = globalThis.__signup;
+    export const jsx = (type, props, key) => {
+      if (type === "input" && w.paste && props.placeholder === w.paste.into) { const { text } = w.paste; w.paste = null; props.onChange({ target: { value: text.slice(0, props.maxLength) } }); }
+      return real.jsx(type, props, key);
+    };
+    export const { jsxs, Fragment } = real;`,
   store: `export class StoreError extends Error {}
     export const getItem = async (id) => (/^tpl/.test(id) ? { id, title: id, status: "published", scope: "section", category: "FAQ", createdAt: "2026-11-01T00:00:00.000Z", prompt: "PROMPT" } : null);
     export const updateItem = async () => null; export const deleteItems = updateItem;`,
@@ -175,7 +183,7 @@ const loginPage = async () => renderToStaticMarkup(await LoginPage({ searchParam
 const fillSignupQuota = () => ["q1", "q2", "q3"].forEach((n) => addUser(`${n}@example.com`, { signup_ip: IP }));
 
 beforeEach(() => {
-  Object.assign(world, { now: 1_800_000_000_000, users: [], codes: new Map(), sends: [], failures: new Map(), cookies: new Map(), mail: [], mailDown: false });
+  Object.assign(world, { now: 1_800_000_000_000, users: [], codes: new Map(), sends: [], failures: new Map(), cookies: new Map(), mail: [], mailDown: false, paste: null });
   addUser("friend@example.com", { id: "friend", invite_code: "GDFRND22" });
 });
 
@@ -567,5 +575,14 @@ test("the code login says it creates an account for an address that has none; th
     const sentence = messages[locale].login.codeCreatesAccount;
     assert.ok(form("code").includes(sentence), locale);
     assert.ok(!form("signin").includes(sentence), locale);
+  }
+});
+
+test("pasting a whole invite link into the invite box leaves the 8-character code", async () => {
+  for (const text of ["https://design-vault.example/?ref=GDFRND22", "Join me: https://design-vault.example/?lang=en&ref=gdfrnd22", " gdfrnd22 "]) {
+    world.paste = { into: T.invite, text };
+    const html = await loginPage();
+    assert.equal(world.paste, null, "the box is on the page");
+    assert.match(html, /<input[^>]* value="GDFRND22"/, text);
   }
 });

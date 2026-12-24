@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { inviteFrom } from "@/lib/invite";
 import { canReuseCode, RESEND_COOLDOWN_S, type SentCode } from "@/lib/login-code";
 import type { LoginMode as Mode } from "@/lib/login-params";
 import { PASSWORD_MIN } from "@/lib/password-rules";
@@ -178,8 +179,7 @@ export function LoginForm({ next, initialMode, inviteLink }: { next: string; ini
                   {inviteLink === "invalid" && <p className="mt-3 text-xs leading-relaxed text-amber-200">{t.login.inviteLinkDead}</p>}
                   <input
                     value={invite}
-                    onChange={(e) => setInvite(e.target.value.toUpperCase())}
-                    maxLength={8}
+                    onChange={(e) => setInvite(inviteFrom(e.target.value))}
                     placeholder={t.login.invite}
                     className={`${input} mt-3 font-mono tracking-widest placeholder:font-sans placeholder:tracking-normal`}
                   />
