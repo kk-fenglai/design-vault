@@ -68,7 +68,7 @@ export default function HomeScreen() {
             <Icon name="sliders" size={26} />
           </Pressable>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipsScroll} contentContainerStyle={styles.chips} accessibilityRole="tablist">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.chipsScroll} contentContainerStyle={styles.chips} accessibilityRole="tablist">
           {TYPE_FILTERS.map((type) => {
             const on = browse.type === type;
             return (
@@ -80,7 +80,7 @@ export default function HomeScreen() {
             );
           })}
         </ScrollView>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catsScroll} contentContainerStyle={styles.cats}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.catsScroll} contentContainerStyle={styles.cats}>
           {tabs.map((c) => {
             const on = browse.category === c;
             return (
@@ -106,6 +106,7 @@ export default function HomeScreen() {
           keyExtractor={(i) => i.id}
           renderItem={({ item }) => <TemplateCard item={item} />}
           contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.accent} />}
           ListHeaderComponent={nearMiss ? <Text style={styles.nearMiss}>{site.search.nearMiss(nearMiss)}</Text> : undefined}

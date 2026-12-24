@@ -1,16 +1,17 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { Animated, Platform, StyleSheet } from 'react-native';
+import { Animated, Keyboard, Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { announce } from '@/components/announce';
 import { Text } from '@/components/text';
 import { color, radius } from '@/theme';
 
-let current: { id: number; message: string } | null = null;
+let current: { id: number; message: string; keyboard: number } | null = null;
 const listeners = new Set<() => void>();
 
 export function toast(message: string) {
-  current = { id: (current?.id ?? 0) + 1, message };
+  // The web version of Keyboard has no metrics().
+  current = { id: (current?.id ?? 0) + 1, message, keyboard: Keyboard.metrics?.()?.height ?? 0 };
   listeners.forEach((l) => l());
   announce(message);
 }
@@ -44,7 +45,7 @@ export function ToastHost() {
       pointerEvents="none"
       accessibilityLiveRegion="polite"
       role="status"
-      style={[styles.toast, { bottom: insets.bottom + 110, opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }]}>
+      style={[styles.toast, { bottom: Math.max(insets.bottom + 110, shown.keyboard + 16), opacity: fade, transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }]}>
       <Text weight="medium" style={styles.text}>
         {shown.message}
       </Text>

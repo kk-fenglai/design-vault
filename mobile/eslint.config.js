@@ -28,6 +28,10 @@ module.exports = defineConfig([
           message: 'React Native ignores aria-pressed on phones. Say the state in accessibilityLabel.',
         },
         {
+          selector: 'Program:has(JSXIdentifier[name=/^(TextInput|Field|KeyboardAvoidingView)$/]) JSXOpeningElement[name.name=/^(ScrollView|FlatList)$/]:not(:has(JSXAttribute[name.name="keyboardShouldPersistTaps"]))',
+          message: 'This screen has a text field: set keyboardShouldPersistTaps="handled", or the first tap only closes the keyboard.',
+        },
+        {
           // A <Link asChild> gives its Pressable the link role.
           selector: 'JSXOpeningElement[name.name="Pressable"]:not(:has(JSXAttribute[name.name="accessibilityRole"])):not(JSXElement[openingElement.name.name="Link"] > JSXElement > JSXOpeningElement)',
           message: 'Give this Pressable an accessibilityRole, or VoiceOver does not say it can be tapped.',

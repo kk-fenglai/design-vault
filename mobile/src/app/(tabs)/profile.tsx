@@ -55,7 +55,7 @@ export default function ProfileScreen() {
   return (
     <View style={styles.screen}>
       <PageHead title={t('profile')} />
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
         {!auth.session ? <GuestCard /> : auth.account ? <MemberCard account={auth.account} /> : <NoAccountYet failed={auth.load === 'failed'} />}
         {session && account ? <MemberGroups account={account} /> : null}
         <Group label="settings">
