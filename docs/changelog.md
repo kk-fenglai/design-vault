@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-12-24 · 做模板换字体只查一张表
+
+- 字体映射表原来抄了两份,后来只改了一份,Graphik、Circular、Gilroy、Avenir 会查到两个答案。现在只留 `references/taste.md` 第 1 节那张,这几款换成 Manrope
+- 只在旧表里有的并过来:Proxima Nova 换成 Manrope,SF Pro、Segoe UI 等系统字体换成 Inter,Menlo 换成 Geist Mono。中文字体照 `SKILL.md`「双语」的表选,不再一律用 Noto Sans SC
+- `abstract-rules.md` 的旧表删掉,`SKILL.md`、skill 的 `README.md` 一起改成指向 `taste.md`。`scripts/skill-docs.test.mjs` 改读这张表,样例要和表里的首选一致
+- 只改说明和测试,没有改模板
+
 ## 2026-12-24 · 做模板的说明去掉过时步骤:上传、清理时间、提示词分节、字体样例
 
 - 上传只写一条路:「Upload template」工作流。README 模板、交接、批量功能区、`site-scout`、`CLAUDE.md`、`docs/deploy-vercel.md` 里的旧说法一起改,补上必填的 `track`。后台 `/admin/upload` 没变,站长自己照样能用

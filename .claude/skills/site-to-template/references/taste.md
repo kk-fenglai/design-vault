@@ -12,13 +12,18 @@ Work Sans、Open Sans、Roboto、Lato、Montserrat、Poppins、Raleway、Nunito�
 
 | 原站气质(常见商业字体) | 首选 | 备选 |
 |---|---|---|
+| 系统字体和 Inter(Inter、Inter Display、SF Pro、-apple-system、Segoe UI) | **Inter** | Inter Tight(大标题) |
 | 中性 grotesk(Neue Montreal、Söhne、Suisse、GT America、Aeonik、Helvetica Now、Haas) | **Geist** | Inter Tight(大标题)、Schibsted Grotesk、Hanken Grotesk、Instrument Sans |
-| 几何无衬线(Graphik、Circular、Gilroy、Avenir、Satoshi、General Sans) | **Manrope** | Plus Jakarta Sans、Sora、Outfit |
+| 几何无衬线(Graphik、Circular、Gilroy、Proxima Nova、Avenir、Satoshi、General Sans) | **Manrope** | Plus Jakarta Sans、Sora、Outfit |
 | 编辑感衬线(Tiempos、Canela、GT Super、Editorial New、Reckless、PP Editorial) | **Instrument Serif** | Fraunces、Newsreader、Playfair Display、Cormorant Garamond、DM Serif Display |
 | 宽体 / 展示字(Clash Display、Cabinet Grotesk、Monument Extended、PP Mori) | **Bricolage Grotesque** | Syne、Unbounded、Familjen Grotesk |
-| 等宽(SF Mono、Berkeley Mono、Söhne Mono) | **Geist Mono** | JetBrains Mono、IBM Plex Mono、Fragment Mono |
+| 等宽(SF Mono、Menlo、Berkeley Mono、Söhne Mono) | **Geist Mono** | JetBrains Mono、IBM Plex Mono、Fragment Mono |
 
 原站字体本身在 Google Fonts(Inter、Playfair、Fragment Mono、Space Grotesk 等)就用同名,不换。
+
+原站是思源黑体、PingFang、苹方、微软雅黑等中文字体的,照 `SKILL.md`「双语」的中文字体表选。
+
+表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。
 
 ### 排版规则
 
