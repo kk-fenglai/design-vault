@@ -96,7 +96,7 @@ export default function HomeScreen() {
           })}
         </ScrollView>
       </View>
-      {feed.status === 'ready' && feed.offline ? <OfflineBanner /> : null}
+      {feed.status === 'ready' && feed.freshness === 'offline' ? <OfflineBanner /> : null}
       {feed.status === 'loading' ? <ActivityIndicator color={color.accent} style={styles.loading} testID="home-loading" /> : null}
       {feed.status === 'error' ? <ErrorState onRetry={refresh} busy={refreshing} /> : null}
       {feed.status === 'ready' ? (

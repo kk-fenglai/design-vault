@@ -38,26 +38,23 @@ export default function VerifyScreen() {
     if (value.length !== CODE_LENGTH || busy) return;
     setBusy(true);
     setError(null);
-    try {
-      const res = await verifyCode({ email: draft.email, code: value, invite: draft.invite, marketing: draft.marketing, password: draft.password });
-      signupDraft.set(null);
-      await signIn(res);
-      if (router.canDismiss()) router.dismissAll();
-      router.replace(isSignup && res.isNew ? '/onboarding' : '/');
-    } catch (e) {
-      setError(errorMessage(e, t));
+    const res = await verifyCode({ email: draft.email, code: value, invite: draft.invite, marketing: draft.marketing, password: draft.password });
+    if (!res.ok) {
+      setError(errorMessage(res.failure, t));
       setBusy(false);
+      return;
     }
+    signupDraft.set(null);
+    await signIn(res.data);
+    if (router.canDismiss()) router.dismissAll();
+    router.replace(isSignup && res.data.isNew ? '/onboarding' : '/');
   };
 
   const resend = async () => {
-    try {
-      await sendCode(draft.email);
-      setLeft(RESEND_AFTER);
-      toast(t('codeSentAgain'));
-    } catch (e) {
-      setError(errorMessage(e, t));
-    }
+    const sent = await sendCode(draft.email);
+    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    setLeft(RESEND_AFTER);
+    toast(t('codeSentAgain'));
   };
 
   return (

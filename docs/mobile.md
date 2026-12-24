@@ -69,17 +69,25 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | `mobile/src/app/t/[id].tsx` | 模板详情 |
 | `mobile/src/app/preview/[id].tsx` | 全屏在线预览。`components/live-frame.tsx` 在 iOS 上用 `react-native-webview`,`live-frame.web.tsx` 在浏览器里用 iframe(sandbox 和网站一致) |
 | `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:开关状态(存在手机上)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
-| `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时 |
+| `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时。请求不抛异常,返回 `Result`:成功 / 服务器拒绝 / 连不上(断网、超时、正文没收完、不是我们的 JSON)/ 登录失效,先判断 `.ok` 才能读数据,规则见下面「请求失败」 |
 | `mobile/src/lib/session.ts`、`token-store(.native).ts` | 登录令牌:iPhone 存钥匙串,读出时过期就当未登录 |
-| `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount`;接口返回 401 就退出 |
+| `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount`;任何带令牌的请求收到 401 就退出并提示 |
 | `mobile/src/lib/favorites.ts`、`components/saved.ts` | 收藏:每条存一份卡片数据,收藏时把封面下载到磁盘缓存,所以断网也能看。联网取到的新列表里没有的收藏算已下架,卡片只显示说明和移除按钮,不能点开;离线时不判断。另存注册引导里选的兴趣分类,首页「精选」排序把它们排在前面 |
 | `mobile/src/app/welcome.tsx`、`signup.tsx`、`verify.tsx`、`login.tsx`、`onboarding.tsx` | 欢迎页、注册、验证码(注册和验证码登录共用)、登录、注册后引导(选兴趣 → 挑模板 → 推荐 6 个 → 邀请) |
 | `mobile/scripts/make-icons.mjs` | 用网站的 V logo 生成 App 图标、启动图、favicon、安卓图标层(需要 playwright-core 和 Chromium,用法见文件开头) |
 | `mobile/src/lib/browse.ts` | 首页的筛选、排序、搜索和「动态」未读数,纯函数,有单元测试 |
 | `mobile/src/lib/i18n.ts` | 中英文案、分类英文名、`itemText()`(和网站同一规则:中文界面优先中文字段,没填就退回英文) |
 | `mobile/src/lib/storage.ts` | 本地存储。用 `expo-sqlite/localStorage/install`,原生端是同步的 localStorage,web 端就是浏览器的 |
-| `mobile/src/components/items.tsx` | 全 App 共用的模板列表:启动时拉一次,下拉刷新,断网时用上次成功的缓存并显示「离线」 |
+| `mobile/src/components/items.tsx`、`lib/feed.ts` | 全 App 共用的模板列表:先显示手机上存的上次列表,后台更新;下拉刷新。更新失败不动缓存,显示「离线」 |
+| `mobile/src/lib/detail.ts`、`components/use-detail.ts` | 详情页和预览页显示什么:加载中、失败(可重试)、已下架、有内容;解锁状态另分加载中和失败 |
 | `mobile/src/theme.ts` | 颜色、圆角、字体、毛玻璃、阴影。只有浅色 |
+
+### 请求失败
+
+- 新接口写进 `api.ts`,用 `request()` 并给一个检查返回内容的函数。丢掉请求结果会被 `eslint.config.js` 拦下;失败真的无所谓时写 `void countView(id)`。
+- 登录、发验证码、校验验证码用 `anonymous: true`:不带令牌,密码错误的 401 只算「被拒绝」,不会退出登录。
+- 页面渲染出错时,根布局导出的 `ErrorBoundary` 显示「App 出错了」和「重试」。
+- 测试在 `mobile/src/lib/api.test.ts`(假的 `fetch`:正文中断、超时、断网、401、坏缓存)和 `detail.test.ts`。GitHub 不检查 `mobile/`,改完要在本机跑下面「检查」里的三条命令。
 
 ### 和网站共用的类型
 

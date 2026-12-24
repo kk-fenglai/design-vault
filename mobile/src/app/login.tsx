@@ -20,29 +20,26 @@ export default function LoginScreen() {
     if (!validEmail(email) || !password || busy) return;
     setBusy('password');
     setError(null);
-    try {
-      await signIn(await passwordLogin(email.trim(), password));
-      if (router.canDismiss()) router.dismissAll();
-      router.replace('/');
-    } catch (e) {
-      setError(errorMessage(e, t));
+    const res = await passwordLogin(email.trim(), password);
+    if (!res.ok) {
+      setError(errorMessage(res.failure, t));
       setBusy(null);
+      return;
     }
+    await signIn(res.data);
+    if (router.canDismiss()) router.dismissAll();
+    router.replace('/');
   };
 
   const codeLogin = async () => {
     if (!validEmail(email)) return setError(t('enterEmailFirst'));
     setBusy('code');
     setError(null);
-    try {
-      await sendCode(email.trim());
-      signupDraft.set({ email: email.trim() });
-      router.push('/verify');
-    } catch (e) {
-      setError(errorMessage(e, t));
-    } finally {
-      setBusy(null);
-    }
+    const sent = await sendCode(email.trim());
+    setBusy(null);
+    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    signupDraft.set({ email: email.trim() });
+    router.push('/verify');
   };
 
   return (

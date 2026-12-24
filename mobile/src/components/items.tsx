@@ -1,13 +1,9 @@
 import type { ItemSummary } from '@site/types';
-import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
+import { createContext, use, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import { fetchItems } from '@/lib/api';
+import { createFeed, type Feed } from '@/lib/feed';
 import { KEYS, storage } from '@/lib/storage';
-
-export type Feed =
-  | { status: 'loading' }
-  | { status: 'ready'; items: ItemSummary[]; offline: boolean }
-  | { status: 'error' };
 
 type FeedValue = {
   feed: Feed;
@@ -20,45 +16,21 @@ type FeedValue = {
 
 const ItemsContext = createContext<FeedValue | null>(null);
 
-function cachedItems(): ItemSummary[] | null {
-  try {
-    const raw = storage.get(KEYS.itemsCache);
-    return raw ? (JSON.parse(raw) as ItemSummary[]) : null;
-  } catch {
-    return null;
-  }
-}
-
-/** GET /api/items, falling back to the last good list when the network fails. */
-async function loadFeed(): Promise<Feed> {
-  try {
-    const items = await fetchItems();
-    storage.set(KEYS.itemsCache, JSON.stringify(items));
-    return { status: 'ready', items, offline: false };
-  } catch {
-    const cached = cachedItems();
-    return cached ? { status: 'ready', items: cached, offline: true } : { status: 'error' };
-  }
-}
-
 export function ItemsProvider({ children }: { children: ReactNode }) {
-  const [feed, setFeed] = useState<Feed>({ status: 'loading' });
+  const [store] = useState(() => createFeed(fetchItems, { get: () => storage.get(KEYS.itemsCache), set: (raw) => storage.set(KEYS.itemsCache, raw) }));
+  const feed = useSyncExternalStore(store.subscribe, store.get, store.get);
   const [refreshing, setRefreshing] = useState(false);
   const [lastSeen, setLastSeen] = useState(() => storage.get(KEYS.lastSeen));
 
   useEffect(() => {
-    let live = true;
-    loadFeed().then((f) => live && setFeed(f));
-    return () => {
-      live = false;
-    };
-  }, []);
+    store.refresh();
+  }, [store]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
-    setFeed(await loadFeed());
+    await store.refresh();
     setRefreshing(false);
-  }, []);
+  }, [store]);
 
   const markSeen = useCallback((createdAt: string) => {
     storage.set(KEYS.lastSeen, createdAt);

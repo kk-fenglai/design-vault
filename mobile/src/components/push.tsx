@@ -26,13 +26,11 @@ function syncPush(pref: PushPref, locale: Locale) {
     if (pref === 'on') {
       const token = await devicePushToken();
       if (!token) return;
-      await registerPush(token, locale);
-      storage.set(KEYS.pushToken, token);
+      if ((await registerPush(token, locale)).ok) storage.set(KEYS.pushToken, token);
     } else if (pref === 'off') {
       const token = storage.get(KEYS.pushToken);
       if (!token) return;
-      await unregisterPush(token);
-      storage.set(KEYS.pushToken, '');
+      if ((await unregisterPush(token)).ok) storage.set(KEYS.pushToken, '');
     }
   }).catch(() => {});
 }

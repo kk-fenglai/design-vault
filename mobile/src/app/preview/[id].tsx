@@ -36,8 +36,10 @@ export default function PreviewScreen() {
           <ActivityIndicator color={color.accent} style={{ flex: 1 }} />
         ) : uri && item ? (
           <LiveFrame uri={uri} title={itemText(item, locale).title} />
+        ) : load.status === 'error' ? (
+          <ErrorState onRetry={load.reload} />
         ) : (
-          <ErrorState message={load.status === 'error' ? 'loadFailed' : load.status === 'missing' ? 'notFound' : 'noPreview'} />
+          <ErrorState message={load.status === 'missing' ? 'notFound' : 'noPreview'} />
         )}
       </View>
     </View>

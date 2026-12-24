@@ -186,17 +186,13 @@ function PasswordRow({ account }: { account: Account }) {
   const save = async () => {
     setBusy(true);
     setError(null);
-    try {
-      await updateAccount({ password });
-      patchAccount({ hasPassword: true });
-      setOpen(false);
-      setPassword('');
-      toast(t('passwordSaved'));
-    } catch (e) {
-      setError(errorMessage(e, t));
-    } finally {
-      setBusy(false);
-    }
+    const saved = await updateAccount({ password });
+    setBusy(false);
+    if (!saved.ok) return setError(errorMessage(saved.failure, t));
+    patchAccount({ hasPassword: true });
+    setOpen(false);
+    setPassword('');
+    toast(t('passwordSaved'));
   };
   return (
     <View style={[styles.item, open && { flexDirection: 'column', alignItems: 'stretch' }]}>
@@ -220,12 +216,10 @@ function EmailsRow({ account }: { account: Account }) {
   const set = async (marketing: boolean) => {
     if (marketing === account.marketing) return;
     patchAccount({ marketing });
-    try {
-      await updateAccount({ marketing });
-    } catch (e) {
-      patchAccount({ marketing: !marketing });
-      toast(errorMessage(e, t));
-    }
+    const saved = await updateAccount({ marketing });
+    if (saved.ok) return;
+    patchAccount({ marketing: !marketing });
+    toast(errorMessage(saved.failure, t));
   };
   return (
     <View style={styles.item}>
@@ -289,16 +283,16 @@ function AccountGroup({ canDelete, onConfirmShown }: { canDelete: boolean; onCon
   }, [confirm, onConfirmShown]);
   const remove = async () => {
     setBusy(true);
-    try {
-      await deleteAccount();
-      signOut();
-      welcomed.set(false);
-      toast(t('accountDeleted'));
-      router.replace('/welcome');
-    } catch (e) {
-      toast(errorMessage(e, t));
+    const deleted = await deleteAccount();
+    if (!deleted.ok) {
+      toast(errorMessage(deleted.failure, t));
       setBusy(false);
+      return;
     }
+    signOut();
+    welcomed.set(false);
+    toast(t('accountDeleted'));
+    router.replace('/welcome');
   };
   return (
     <Group label="account">

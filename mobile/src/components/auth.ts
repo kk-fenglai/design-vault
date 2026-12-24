@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react';
 
-import { ApiError, fetchAccount, setApiToken, type Account } from '@/lib/api';
+import { currentMessage } from '@/components/locale';
+import { toast } from '@/components/toast';
+import { fetchAccount, isAccount, onSessionEnded, setApiToken, type Account } from '@/lib/api';
 import { parseSession, serializeSession, type Session } from '@/lib/session';
 import { KEYS, storage } from '@/lib/storage';
 import { stored } from '@/lib/stored';
@@ -12,7 +14,8 @@ export type Auth = { session: null; account: null } | { session: Session; accoun
 function cachedAccount(): Account | null {
   try {
     const raw = storage.get(KEYS.account);
-    return raw ? (JSON.parse(raw) as Account) : null;
+    const account: unknown = raw ? JSON.parse(raw) : null;
+    return isAccount(account) ? account : null;
   } catch {
     return null;
   }
@@ -60,16 +63,19 @@ export function signOut() {
   publish({ session: null, account: null });
 }
 
-/** A 401 means the token no longer works (expired, or the account was deleted elsewhere); offline keeps the cached account. */
+/** The token stopped working (expired, or the account was deleted elsewhere). Every request reports it here, so no screen keeps showing a login that is gone. */
+onSessionEnded((token) => {
+  if (auth.session?.token !== token) return;
+  signOut();
+  toast(currentMessage('sessionEnded'));
+});
+
+/** Offline keeps the cached account. */
 export async function refreshAccount() {
   const session = auth.session;
   if (!session) return;
-  try {
-    const account = await fetchAccount();
-    if (auth.session === session) publish({ session, account });
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 401 && auth.session === session) signOut();
-  }
+  const account = await fetchAccount();
+  if (account.ok && auth.session === session) publish({ session, account: account.data });
 }
 
 export function patchAccount(change: Partial<Account>) {

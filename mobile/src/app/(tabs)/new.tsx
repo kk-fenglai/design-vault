@@ -23,16 +23,18 @@ export default function NewScreen() {
   // Dots compare against the last-seen date from before this visit, so they stay visible while the list is open.
   const [seenBefore, setSeenBefore] = useState<string | null | undefined>(undefined);
   const newest = newestDate(items);
+  const updating = feed.status === 'ready' && feed.freshness === 'updating';
   const askPush = pushPref.useValue() === null && pushSupported;
 
   useFocusEffect(
     useCallback(() => {
-      if (!newest) return;
+      // Wait for the first update: marking the saved list as seen would drop its dots when the new one lands a moment later.
+      if (!newest || updating) return;
       setSeenBefore(lastSeen);
       if (newest !== lastSeen) markSeen(newest);
       // Re-running when lastSeen changes would overwrite seenBefore with the value just written and hide the dots.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [newest]),
+    }, [newest, updating]),
   );
 
   if (feed.status === 'error') return <ErrorState onRetry={refresh} busy={refreshing} />;
@@ -42,7 +44,7 @@ export default function NewScreen() {
   return (
     <View style={styles.screen}>
       <PageHead title={t('new')} subtitle={t('newSubtitle')} />
-      {feed.status === 'ready' && feed.offline ? <OfflineBanner /> : null}
+      {feed.status === 'ready' && feed.freshness === 'offline' ? <OfflineBanner /> : null}
       {feed.status === 'loading' ? (
         <ActivityIndicator color={color.accent} style={{ marginTop: 40 }} />
       ) : (

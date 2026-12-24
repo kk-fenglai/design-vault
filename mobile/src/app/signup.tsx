@@ -31,15 +31,11 @@ export default function SignupScreen() {
     if (!valid || busy) return;
     setBusy(true);
     setError(null);
-    try {
-      await sendCode(email.trim());
-      signupDraft.set({ email: email.trim(), password, invite: invite.trim() || undefined, marketing });
-      router.push('/verify');
-    } catch (e) {
-      setError(errorMessage(e, t));
-    } finally {
-      setBusy(false);
-    }
+    const sent = await sendCode(email.trim());
+    setBusy(false);
+    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    signupDraft.set({ email: email.trim(), password, invite: invite.trim() || undefined, marketing });
+    router.push('/verify');
   };
 
   return (

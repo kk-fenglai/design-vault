@@ -9,7 +9,7 @@ import { refreshAccount, useAuth } from '@/components/auth';
 import { Confetti } from '@/components/confetti';
 import { Cover } from '@/components/cover';
 import { errorMessage } from '@/components/errors';
-import { Button } from '@/components/form';
+import { Button, ErrorText } from '@/components/form';
 import { Icon, iconFor } from '@/components/icon';
 import { useReadyItems } from '@/components/items';
 import { useT } from '@/components/locale';
@@ -18,8 +18,9 @@ import { ErrorState } from '@/components/states';
 import { HeartButton } from '@/components/template-card';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
-import { useDetail, type Access } from '@/components/use-detail';
+import { useDetail } from '@/components/use-detail';
 import { countView, unlockItem } from '@/lib/api';
+import type { Access } from '@/lib/detail';
 import { categoryLabel, formatDate, formatViews, itemText } from '@/lib/i18n';
 import { color, glass, radius, shadow } from '@/theme';
 
@@ -32,7 +33,7 @@ export default function DetailScreen() {
   const [burst, setBurst] = useState(0);
 
   useEffect(() => {
-    countView(id).catch(() => {});
+    void countView(id);
   }, [id]);
 
   const back = (
@@ -44,7 +45,9 @@ export default function DetailScreen() {
   if (load.status !== 'ready') {
     return (
       <View style={styles.screen}>
-        {load.status === 'loading' ? <ActivityIndicator color={color.accent} style={{ flex: 1 }} /> : <ErrorState message={load.status === 'missing' ? 'notFound' : 'loadFailed'} />}
+        {load.status === 'loading' ? <ActivityIndicator color={color.accent} style={{ flex: 1 }} /> : null}
+        {load.status === 'missing' ? <ErrorState message="notFound" /> : null}
+        {load.status === 'error' ? <ErrorState onRetry={load.reload} /> : null}
         {back}
       </View>
     );
@@ -53,7 +56,7 @@ export default function DetailScreen() {
   const item = load.item;
   const access = load.access;
   const text = itemText(item, locale);
-  const unlockedStamp = access?.locked === false && !isFreeItem(item.id);
+  const unlockedStamp = access.status === 'open' && !isFreeItem(item.id);
   const similar = all.filter((x) => x.category === item.category && x.id !== item.id).slice(0, 8);
 
   return (
@@ -97,7 +100,7 @@ export default function DetailScreen() {
           )}
           <Take id={item.id} access={access} reload={load.reload} onUnlocked={() => setBurst((n) => n + 1)} />
           {text.description ? <Text style={styles.desc}>{text.description}</Text> : null}
-          {access?.locked === false && access.prompt ? <PromptBox prompt={access.prompt} /> : null}
+          {access.status === 'open' && access.prompt ? <PromptBox prompt={access.prompt} /> : null}
           {similar.length ? (
             <>
               <View style={styles.sec}>
@@ -136,14 +139,23 @@ export default function DetailScreen() {
   );
 }
 
-function Take({ id, access, reload, onUnlocked }: { id: string; access: Access | null; reload: () => void; onUnlocked: () => void }) {
+function Take({ id, access, reload, onUnlocked }: { id: string; access: Access; reload: () => void; onUnlocked: () => void }) {
   const { t } = useT();
   const { session, account } = useAuth();
   const [busy, setBusy] = useState(false);
 
-  if (!access) return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
+  if (access.status === 'loading') return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
 
-  if (!access.locked) {
+  if (access.status === 'failed') {
+    return (
+      <>
+        <ErrorText message={errorMessage(access.failure, t)} />
+        <Button label={t('retry')} tone="soft" onPress={reload} testID="access-retry" />
+      </>
+    );
+  }
+
+  if (access.status === 'open') {
     return (
       <>
         {access.prompt ? <Button label={t('copyPrompt')} icon="copy" tone="soft" onPress={() => copyText(access.prompt!, t('promptCopied'))} testID="copy-prompt" /> : null}
@@ -159,17 +171,13 @@ function Take({ id, access, reload, onUnlocked }: { id: string; access: Access |
       return;
     }
     setBusy(true);
-    try {
-      await unlockItem(id);
-      onUnlocked();
-      toast(t('unlockedToast'));
-      reload();
-      refreshAccount();
-    } catch (e) {
-      toast(errorMessage(e, t));
-    } finally {
-      setBusy(false);
-    }
+    const unlocked = await unlockItem(id);
+    setBusy(false);
+    if (!unlocked.ok) return toast(errorMessage(unlocked.failure, t));
+    onUnlocked();
+    toast(t('unlockedToast'));
+    reload();
+    refreshAccount();
   };
   const used = Boolean(account?.freeItemId && account.freeItemId !== id);
   return (

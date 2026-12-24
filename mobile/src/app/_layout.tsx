@@ -3,7 +3,7 @@ import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { useFonts } from '@expo-google-fonts/inter/useFonts';
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -12,10 +12,20 @@ import { refreshAccount } from '@/components/auth';
 import { ItemsProvider } from '@/components/items';
 import { LocaleProvider } from '@/components/locale';
 import { PushBridge } from '@/components/push';
+import { ErrorState } from '@/components/states';
 import { ToastHost } from '@/components/toast';
 import { color } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
+
+/** expo-router shows this in place of the whole app when a screen throws while rendering; it sits outside the providers below. */
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return (
+    <LocaleProvider>
+      <ErrorState message="crashed" onRetry={retry} />
+    </LocaleProvider>
+  );
+}
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold });
