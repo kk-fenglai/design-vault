@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
+import { registerHooks, syncBuiltinESMExports } from "node:module";
 import test, { beforeEach } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -8,7 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { messages } from "./i18n.ts";
 
-// 注册流程:跑真的发码、验证、登录接口和登录页;只换掉外部边界:数据库、发信、next 的请求上下文
+// 注册流程:跑真的发码、验证、登录接口和登录页;只换掉外部边界:数据库、SMTP、next 的请求上下文
 type Row = Record<string, unknown>;
 type User = { id: string; email: string; invite_code: string; invited_by: string | null; unlocked_at: Date | null; marketing: boolean; signup_ip: string | null; created: number; password_hash: string | null; free_item_id: string | null };
 type Code = { code_hash: string; attempts: number; created: number; expires: number };
@@ -19,7 +20,8 @@ const world = {
   sends: [] as { ip: string; at: number }[],
   failures: new Map<string, { count: number; until: number }>(),
   cookies: new Map<string, string>(),
-  mail: [] as { to: string; code: string }[],
+  mail: [] as { to: string; subject: string; text: string }[],
+  mailDown: false,
   sql: Object.assign(query, { begin: (fn: (tx: unknown) => unknown) => fn(query) }),
 };
 (globalThis as Record<string, unknown>).__signup = world;
@@ -73,6 +75,7 @@ async function query(strings: TemplateStringsArray, ...values: unknown[]): Promi
     return free;
   }
   if (is("select unlocked_at, free_item_id from users")) return world.users.filter((u) => u.id === v[0]);
+  if (is("insert into users") && text.includes("do update")) return [{ id: (world.users.find((u) => u.email === v[1]) ?? addUser(v[1], { id: v[0], invite_code: v[3], signup_ip: v[4] })).id }];
   if (is("insert into users")) {
     const u = addUser(v[1], { id: v[0], invite_code: v[3], invited_by: v[4], marketing: values[5] as boolean, signup_ip: v[7], password_hash: v[8] });
     return [{ id: u.id }];
@@ -107,7 +110,8 @@ const STUBS: Record<string, string> = {
     export const redirect = () => { throw new Error("redirect"); }; export const notFound = redirect;`,
   "@vercel/analytics": `export const track = () => {};`,
   db: `export const sql = globalThis.__signup.sql;`,
-  mail: `export const sendLoginCode = async (to, code) => { globalThis.__signup.mail.push({ to, code }); };`,
+  nodemailer: `const w = globalThis.__signup;
+    export default { createTransport: () => ({ sendMail: async ({ to, subject, text }) => { if (w.mailDown) throw new Error("smtp down"); w.mail.push({ to, subject, text }); } }) };`,
   store: `export class StoreError extends Error {}
     export const getItem = async (id) => (/^tpl/.test(id) ? { id, title: id, status: "published", scope: "section", category: "FAQ", createdAt: "2026-11-01T00:00:00.000Z", prompt: "PROMPT" } : null);
     export const updateItem = async () => null; export const deleteItems = updateItem;`,
@@ -136,7 +140,7 @@ registerHooks({
 });
 
 const ADMIN = "owner@example.com";
-Object.assign(process.env, { SESSION_SECRET: "signup-test-secret", ADMIN_EMAIL: ADMIN, ADMIN_PASSWORD: "admin-test-password" });
+Object.assign(process.env, { SESSION_SECRET: "signup-test-secret", ADMIN_EMAIL: ADMIN, ADMIN_PASSWORD: "admin-test-password", SMTP_USER: "mailer@example.com", SMTP_PASS: "smtp-test-password" });
 const load = (path: string) => import(new URL(path.split("/").map(encodeURIComponent).join("/"), SRC).href);
 const routes = {
   code: (await load("app/api/auth/code/route.ts")).POST,
@@ -153,9 +157,9 @@ const E = messages.en.errors;
 const T = messages.en.login;
 async function post(route: keyof typeof routes, body: object, ip = IP) {
   const res: Response = await routes[route](new Request(`http://x/api/auth/${route}`, { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
-  return { status: res.status, ...((await res.json()) as { error?: string; code?: string; isNew?: boolean }) };
+  return { status: res.status, ...((await res.json()) as { error?: string; code?: string; isNew?: boolean; isAdmin?: boolean }) };
 }
-const lastCode = () => world.mail.at(-1)!.code;
+const lastCode = () => /\d{6}/.exec(world.mail.at(-1)!.text)![0];
 const wrongCode = () => (lastCode() === "000000" ? "111111" : "000000");
 const user = (id: string) => world.users.find((u) => u.id === id)!;
 const canLogIn = async (email: string, password: string) => (await post("login", { email, password })).status === 200;
@@ -171,7 +175,7 @@ const loginPage = async () => renderToStaticMarkup(await LoginPage({ searchParam
 const fillSignupQuota = () => ["q1", "q2", "q3"].forEach((n) => addUser(`${n}@example.com`, { signup_ip: IP }));
 
 beforeEach(() => {
-  Object.assign(world, { now: 1_800_000_000_000, users: [], codes: new Map(), sends: [], failures: new Map(), cookies: new Map(), mail: [] });
+  Object.assign(world, { now: 1_800_000_000_000, users: [], codes: new Map(), sends: [], failures: new Map(), cookies: new Map(), mail: [], mailDown: false });
   addUser("friend@example.com", { id: "friend", invite_code: "GDFRND22" });
 });
 
@@ -335,7 +339,6 @@ test("the new sign-up checks answer the admin email like any other", async () =>
     const [member, admin] = [await post("code", { email: "friend@example.com", mode: "signup", ...extra }), await post("code", { email: ADMIN, mode: "signup", ...extra })];
     assert.deepEqual(admin, member, JSON.stringify(extra));
   }
-  assert.ok(!world.mail.some((m) => m.to === ADMIN));
 });
 
 test("guessing invite codes stops giving answers after 5 misses, without locking anyone out", async () => {
@@ -456,4 +459,103 @@ test("two unlock requests for one template at the same moment both succeed and s
   await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" });
   assert.deepEqual((await Promise.all([unlock("tplA"), unlock("tplA")])).map((r) => r.ok), [true, true]);
   assert.equal(world.users.at(-1)!.free_item_id, "tplA");
+});
+
+const REGISTERED = "friend@example.com";
+const NEW = "new@example.com";
+const ask = (email: string) => post("code", { email });
+const miss = (email: string, ip = IP) => post("verify", { email, code: "wrong" }, ip);
+async function times<T>(n: number, run: () => Promise<T>) {
+  const answers: T[] = [];
+  for (let i = 0; i < n; i++) answers.push(await run());
+  return answers;
+}
+const many = (n: number, code: string) => Array<string>(n).fill(code);
+
+/** 外人能对一个邮箱做的事,和每一步该得到的回答 */
+const PROBES: Record<string, { run: (email: string) => Promise<Awaited<ReturnType<typeof post>>[]>; expected: string[] }> = {
+  "asking for a code twice in a row": { run: (email) => times(2, () => ask(email)), expected: ["ok", "codeCooldown"] },
+  "asking every 61 seconds until the hourly limit": {
+    run: (email) => times(11, () => ((world.now += 61 * S), ask(email))),
+    expected: [...many(10, "ok"), "tooManyCodes"],
+  },
+  "one wrong code": { run: async (email) => [await ask(email), await miss(email)], expected: ["ok", "wrongCode"] },
+  "seven wrong codes, then one from another network": {
+    run: async (email) => [await ask(email), ...(await times(7, () => miss(email))), await miss(email, "10.0.0.2")],
+    expected: ["ok", ...many(5, "wrongCode"), ...many(2, "tooManyAttempts"), "codeExpired"],
+  },
+  "a wrong code after the code ran out": { run: async (email) => [await ask(email), ((world.now += 601 * S), await miss(email))], expected: ["ok", "codeExpired"] },
+  "submitting without asking for a code": { run: async (email) => [await miss(email)], expected: ["codeExpired"] },
+  "submitting a short password without asking for a code": {
+    run: async (email) => [await post("verify", { email, code: "123456", password: "short" })],
+    expected: ["passwordTooShort"],
+  },
+  "a wrong code with a wrong invite code": {
+    run: async (email) => [await ask(email), await post("verify", { email, code: "wrong", invite: "WRNGCDE2", password: "password-1" })],
+    expected: ["ok", "wrongCode"],
+  },
+  "the mail server failing, then asking and submitting again": {
+    run: async (email) => {
+      world.mailDown = true;
+      const failed = [await ask(email), await miss(email)];
+      world.mailDown = false;
+      return [...failed, await ask(email)];
+    },
+    expected: ["mailFailed", "codeExpired", "ok"],
+  },
+};
+for (const [name, { run, expected }] of Object.entries(PROBES)) {
+  test(`the owner's, a registered and a new address get the same answers: ${name}`, async (t) => {
+    t.mock.method(console, "error", () => {});
+    const start = { ...world };
+    const answers = [];
+    for (const email of [NEW, REGISTERED, ADMIN]) {
+      Object.assign(world, { ...start, users: [...start.users], codes: new Map(), sends: [], failures: new Map() });
+      answers.push(await run(email));
+    }
+    const [fresh, registered, owner] = answers;
+    assert.deepEqual(fresh.map((a) => a.code ?? "ok"), expected);
+    assert.deepEqual(registered, fresh);
+    assert.deepEqual(owner, fresh);
+  });
+}
+
+test("even the right code does not sign the owner in or create an account, and reads as a wrong one", async (t) => {
+  const random = t.mock.method(crypto, "randomInt", () => 123456);
+  syncBuiltinESMExports();
+  t.after(() => {
+    random.mock.restore();
+    syncBuiltinESMExports();
+  });
+  const enter = (email: string, extra = {}) => post("verify", { email, code: "123456", ...extra });
+  await ask(NEW);
+  assert.equal((await enter(NEW)).isNew, true, "123456 is the right code");
+  world.cookies.clear();
+
+  const refused = { status: 400, error: E.wrongCode, code: "wrongCode" };
+  await ask(ADMIN);
+  assert.deepEqual(await enter(ADMIN), refused);
+  assert.deepEqual(await enter(ADMIN, { invite: "WRNGCDE2", password: "password-1" }), refused);
+  assert.ok(!world.users.some((u) => u.email === ADMIN));
+  addUser(ADMIN);
+  assert.deepEqual(await enter(ADMIN, { client: "app" }), refused);
+  assert.equal(world.cookies.has("dv_session"), false);
+});
+
+test("someone else missing the owner's code on another network does not stop the owner's password login", async () => {
+  await ask(ADMIN);
+  const stranger = await times(7, () => miss(ADMIN, "10.0.0.9"));
+  assert.equal(stranger.at(-1)!.code, "tooManyAttempts");
+  assert.deepEqual(await post("login", { email: ADMIN, password: "admin-test-password" }), { status: 200, ok: true, isAdmin: true });
+  assert.ok(world.cookies.get("dv_session"));
+});
+
+test("the owner is told by email, in both languages and without a code, that someone asked for one", async () => {
+  await ask(ADMIN);
+  assert.equal(world.mail.length, 1);
+  const { to, subject, text } = world.mail[0];
+  assert.equal(to, ADMIN);
+  assert.doesNotMatch(subject + text, /\d/);
+  assert.match(subject, /^有人想用验证码登录.* \/ Someone tried to log in/);
+  assert.match(text, /^有人在登录页输入了这个邮箱[^]*请用密码登录[^]*Someone entered this email[^]*log in with your password/);
 });
