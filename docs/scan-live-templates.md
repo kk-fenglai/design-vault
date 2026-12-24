@@ -18,6 +18,21 @@ GitHub Actions 的「Scan live templates」从正式桶下载已发布模板的�
 
 不要点「Re-run failed jobs」。传文件用的 artifact 跑完就删了，要重新点 **Run workflow**。
 
+## 中文的结果要打开页面看一眼
+
+GitHub 的机器没有预装中文字体，[镜像的软件清单](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)里的字体包只有 `fonts-noto-color-emoji`（2026-12-24 查）。本机装了 Noto Sans CJK。模板没有自己加载中文网页字体时，GitHub 上的中文会显示成方块，字宽和字高都可能不同，结果也可能和本机不一样。
+
+所以表格里标了「中文」的问题，先打开线上页面的中文版看一眼，再决定修不修。中文没报问题，也不等于一定没有。
+
+## 传文件的空间不够时
+
+预览文件先打包成 artifact，再交给下一个 job。打包前最多下载约 400 MB，超出的模板留到下次，列在「还没查」里。
+
+[GitHub 的额度](https://docs.github.com/en/billing/concepts/product-billing/github-actions)是 Free 500 MB、Pro 1 GB，和 GitHub Packages 共用（2026-12-24 查）。这个账号是哪一档没有查到，可以在 GitHub 的 Settings → Billing and licensing 里看。
+
+- **会看到什么。** `fetch` 变红，停在上传那一步，报错里有 `Artifact storage quota has been hit`。后两个 job 不运行，没有表格，也没有打开任何模板。
+- **怎么办。** 看 `Download previews` 日志最后一行写的总大小，然后分批贴编号，例如每次 10 到 15 个，`limit` 选 `all`。别的 artifact 占着空间时，先删掉不用的。GitHub 每 6 到 12 小时才重新计算用量，刚删完可能还会失败，要等一等。
+
 ## 要多少分钟
 
 一个模板查 5 个宽度，平均约 62 秒。依据是本机扫过的 89 个模板，中位 51 秒，九成在 115 秒以内。同一组浏览器测试在 GitHub 上和本机一样快，所以直接用这个数。
