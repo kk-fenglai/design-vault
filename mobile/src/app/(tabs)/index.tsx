@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   cats: { gap: 22, paddingHorizontal: 20 },
   cat: { alignItems: 'center', gap: 6, paddingTop: 6, paddingBottom: 10 },
   catIcon: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: color.accentSoft },
-  catText: { fontSize: 13.5, color: color.sub },
+  catText: { maxWidth: 320, textAlign: 'center', fontSize: 13.5, color: color.sub },
   underline: { position: 'absolute', left: 0, right: 0, bottom: -1, height: 2.5, borderRadius: 2, backgroundColor: color.ink },
   list: { paddingTop: 18, paddingHorizontal: 20, paddingBottom: 180, gap: 28 },
   nearMiss: { fontSize: 14, lineHeight: 20, color: color.sub },
