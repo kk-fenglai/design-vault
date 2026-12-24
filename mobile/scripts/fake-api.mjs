@@ -36,6 +36,12 @@ export async function start(dist) {
     res.writeHead(status, { 'content-type': 'application/json' });
     res.end(JSON.stringify(body));
   };
+  /** Stops half way. Dropping the connection before any answer would make the browser send the request again by itself. */
+  const cutOff = (res) => {
+    res.writeHead(200, { 'content-type': 'application/json', 'content-length': 9999 });
+    res.write('[{"id":"a');
+    setTimeout(() => res.destroy(), 80);
+  };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const page = (res, pathname) => {
     const f = path.join(dist, pathname);
@@ -45,18 +51,17 @@ export async function start(dist) {
   };
   const server = http.createServer(async (req, res) => {
     const { pathname: p } = new URL(req.url, 'http://x');
-    if (p.startsWith('/files/')) return res.end('<h1>preview</h1>');
+    if (p.startsWith('/files/')) {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      return res.end('<h1>preview</h1>');
+    }
     if (!p.startsWith('/api/')) return page(res, p);
     let raw = '';
     for await (const c of req) raw += c;
     const body = raw ? JSON.parse(raw) : null;
     if (state.slow) await wait(state.slow);
     if (state.net === 'offline') return req.socket.destroy();
-    if (state.net === 'cut') {
-      res.writeHead(200, { 'content-type': 'application/json', 'content-length': 9999 });
-      res.write('[{"id":"a');
-      return setTimeout(() => res.destroy(), 80);
-    }
+    if (state.net === 'cut') return cutOff(res);
     state.calls.push({ path: p, method: req.method, body });
     const me = req.headers.authorization && !state.dead ? state.account : null;
     if (p === '/api/items') return json(res, 200, state.list);
@@ -76,7 +81,7 @@ export async function start(dist) {
       if (me.freeItemId && me.freeItemId !== body.itemId) return json(res, 409, { error: 'Your free unlock has already been used', code: 'freeUsed' });
       me.freeItemId = body.itemId;
       if (state.loseUnlock === 'andOffline') state.net = 'offline';
-      return state.loseUnlock ? req.socket.destroy() : json(res, 200, { ok: true });
+      return state.loseUnlock ? cutOff(res) : json(res, 200, { ok: true });
     }
     const id = p.match(/^\/api\/items\/(\w+)$/)?.[1];
     if (id) {

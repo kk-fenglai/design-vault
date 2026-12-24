@@ -114,7 +114,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(43 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(44 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓。
 

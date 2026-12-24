@@ -22,7 +22,7 @@ async function step(name, fn, { signedIn = false, welcomed = true, lang = 'en' }
   const t = Date.now();
   try {
     api.reset();
-    await page.goto(`${base}/favicon.ico`);
+    await page.goto(`${base}/files/blank`);
     await page.evaluate(([session, passed, lang]) => {
       localStorage.clear();
       localStorage.setItem('dv.lang', lang);
@@ -80,7 +80,7 @@ await step('08 old broken cache "null" does not crash', async () => { state.net 
 await step('09 wrong password stays on the form', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('nope-nope'); await tap('li-go'); await see('Wrong email or password'); });
 await step('10 login', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); await tap('li-go'); await see('Template aaa'); await tab(/Profile/); await shows('member-card'); });
 await step('11 dead login found by unlock: notice and guest profile', async () => { await open('/t/aaa'); await tap('unlock'); await shows('unlock-yes'); state.dead = true; await tap('unlock-yes'); await see('You are no longer logged in'); if (await page.evaluate(() => localStorage.getItem('dv.session'))) throw Error('session kept'); await page.getByLabel('Back').click(); await tab(/Profile/); await see('Guest'); }, { signedIn: true });
-await step('13 a render error shows the fallback, retry returns to Home', async () => { state.poison = true; await open('/t/aaa'); await see('Something went wrong in the app'); state.poison = false; await text('Try again').click(); await see('Surprise me'); await see('Template aaa'); await gone('Something went wrong'); });
+await step('13 a render error shows the fallback, retry returns to Home', async () => { state.poison = true; await open('/t/aaa'); await see('Something went wrong in the app'); state.poison = false; await page.getByText('Try again', { exact: true }).click(); await see('Surprise me'); await see('Template aaa'); await gone('Something went wrong'); });
 await step('14 fallback in Chinese', async () => { state.poison = true; await open('/t/aaa'); await see('App 出错了'); }, { lang: 'zh' });
 
 await step('15 two taps on confirm send one request', async () => { await open('/t/aaa'); await tap('unlock'); await shows('unlock-yes'); state.slow = 500; await id('unlock-yes').evaluate((b) => { b.click(); b.click(); }); await shows('copy-prompt'); same(calls('/api/unlock').length, 1, 'unlock requests'); }, { signedIn: true });
@@ -112,7 +112,7 @@ await step('35 a wrong invite code is reported before a code is sent', async () 
 await step('36 going back to change something keeps the code that was sent', async () => { await open('/signup'); await fillSignup(); await tap('su-go'); await see('6-digit code we sent to'); await button('Change it'); await id('su-invite').fill('GOODCODE'); await tap('su-go'); await see('The code we already sent to test@gmail.com still works'); same(calls('/api/auth/code').map((c) => c.body.haveCode ?? false), [false, true], 'haveCode'); });
 await step('37 signing up with an address that has an account says so, then goes on', async () => { state.isNew = false; await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await see('This email already has an account'); await see("the one you just entered wasn't saved"); await tap('exists-continue'); await see('Surprise me'); });
 await step('38 from that notice to Profile, or back to the template', async () => { state.isNew = false; await fromTemplate('Sign up with email'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-continue'); await backOnTemplate(); await page.evaluate(() => localStorage.removeItem('dv.session')); await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-profile'); await shows('member-card'); });
-const opens = async (label) => { const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).first().click()]); const url = popup.url(); await popup.close(); return url.replace('https://design-vault-chi.vercel.app', ''); };
+const opens = async (label) => { const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).first().click()]); await popup.waitForURL(/^https/); const url = popup.url(); await popup.close(); return url.replace('https://design-vault-chi.vercel.app', ''); };
 await step('39 code login says it creates an account, with terms and privacy in the language of the app', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await text('忘记密码').click(); await see('如果这个邮箱还没注册过，验证通过后会直接创建账号。'); await see('继续即表示你已阅读'); same([await opens('隐私说明'), await opens('使用条款')], ['/privacy?lang=zh', '/terms?lang=zh'], 'links'); }, { lang: 'zh' });
 
 let clockOn = false;
@@ -122,6 +122,7 @@ await step('41 a friend signed up while the app was in the background', async ()
 await step('42 opening Profile again asks again', async () => { await clock(); await open('/profile'); await shows('member-card'); Object.assign(state.account, { unlockedAll: true, invited: 1 }); await tab(/Home/); await page.clock.fastForward(31_000); await tab(/Profile/); await see('A friend signed up. Everything is unlocked.'); }, { signedIn: true });
 await step('43 a license exception is shown and goes along with everything copied', async () => { state.list = [item(LICENSED, '05'), ...state.list]; state.account.unlockedAll = true; await open(`/t/${LICENSED}`); await shows('license'); await see('Personal & learning use only'); await see('Sen Zheng'); await tap('copy-prompt'); await see('Prompt copied'); const prompt = await copied(); await tap('copy-source'); await see('Source code copied'); for (const got of [prompt, await copied(), await id('prompt-text').innerText()]) if (!got.includes('Personal & learning use only')) throw Error(`copied without the restriction: ${got}`); }, { signedIn: true });
 await step('44 downloads are pointed to the website, only where there are any', async () => { state.list = [item(SAMPLE, '05'), ...state.list]; await open('/t/aaa'); await see('log in to the website with the same account'); await open(`/t/${SAMPLE}`); await see('go to the website.'); await open('/t/snip'); await see('Sign up free with your email'); same(await text('To download files').count(), 0, 'download note'); });
+await step('45 the welcome screen gives way to Home once signed in', async () => { await open('/welcome'); await see('Surprise me'); await at('/'); }, { signedIn: true });
 
 await browser.close();
 api.close();

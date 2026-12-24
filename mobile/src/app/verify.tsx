@@ -65,6 +65,7 @@ export default function VerifyScreen() {
 
   const resend = async () => {
     const asked = await emailCode.request(draft.email, { signup: isSignup ? { invite: draft.invite } : undefined, fresh: true });
+    if (!asked.enterCode) return setError(errorMessage(asked.failure, t));
     if (asked.failure) return setError(errorMessage(asked.failure, t));
     setEarlier(null);
     setLeft(asked.ready.resendInS);
@@ -114,7 +115,9 @@ export default function VerifyScreen() {
       </View>
       {isSignup ? null : (
         <Hint style={{ textAlign: 'center' }}>
-          {site.login.codeCreatesAccount} {site.login.agree} <InlineLink onPress={() => openPage(sitePage('/privacy', locale))}>{site.login.privacy}</InlineLink>
+          {site.login.codeCreatesAccount}
+          {locale === 'zh' ? '' : ' '}
+          {site.login.agree} <InlineLink onPress={() => openPage(sitePage('/privacy', locale))}>{site.login.privacy}</InlineLink>
           {site.login.and}
           <InlineLink onPress={() => openPage(sitePage('/terms', locale))}>{site.login.terms}</InlineLink>
           {locale === 'zh' ? '。' : '.'}
