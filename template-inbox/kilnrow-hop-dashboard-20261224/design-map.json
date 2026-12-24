@@ -1,0 +1,23 @@
+{
+  "source": "see README",
+  "viewport": [1440, 900],
+  "patterns": ["An aerial photo is the page background and the main object", "Every surface is brown glass with a 1px cream line", "One amber for active, chosen and measured", "Pills for controls, 20px radius for cards", "Charts drawn from thin lines, ticks and arcs", "Titles 21px / 500, figures 21 to 26px / 500, text 12.5 to 15px"],
+  "principles": [
+    {"trigger": "five cards compete with a photo", "decision": "all cards share one brown glass", "reason": "the gold field stays the brightest area", "evidence": "cards rgba(31,20,10,.8)", "restraint": true},
+    {"trigger": "status usually brings red and green", "decision": "amber and cream only", "reason": "the palette comes from the photo", "evidence": "chips #f2b25c", "restraint": true},
+    {"trigger": "dashboards usually have a title bar", "decision": "logo, search and account float on the photo", "reason": "the map runs edge to edge", "evidence": "header height 0", "restraint": true},
+    {"trigger": "text over a photo", "decision": "each label has its own dark pill", "reason": "readable on any part of the photo", "evidence": "pins, layer buttons, rail", "restraint": false}
+  ],
+  "tokens": {
+    "colors": {"page": "#1a0f06", "card": "rgba(31,20,10,.8)", "tile": "rgba(255,232,200,.045)", "text": "#f6ead8", "muted": "#c0ab91", "accent": "#f2b25c", "accentDeep": "#c98a3a", "ink": "#2b1a06"},
+    "fonts": {"en": "Inter 400/500/600", "original": "Inter", "zh": {"title": "Noto Sans SC 500", "body": "Noto Sans SC 400", "reason": "neutral sans for a data screen"}},
+    "radius": {"card": 20, "tile": 14, "icon": 11, "pill": "half height"}
+  },
+  "sections": [{"role": "map"}, {"role": "rail"}, {"role": "header"}, {"role": "harvest"}, {"role": "job"}, {"role": "messages"}, {"role": "hops"}, {"role": "orders"}],
+  "motion": {"cards": "rise 14px, blur 6px, 450ms, 120 to 290ms delay", "outline": "draw 900ms after 650ms", "bars": "scaleY 600ms, 30ms apart, after 700ms", "count": "800ms ease-out"},
+  "assets": [
+    {"slot": "farm", "credit": "Pexels 31953699, Ben Young"},
+    {"slot": "cones", "credit": "Pexels 41279853"},
+    {"slot": "portraits", "credit": "Pexels 33087038, 34719253, 36116893, 39206931"}
+  ]
+}

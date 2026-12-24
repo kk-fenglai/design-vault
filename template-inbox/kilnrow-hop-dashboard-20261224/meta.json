@@ -1,0 +1,13 @@
+{
+  "title": "Kilnrow · Aerial Map Hop Farm Dashboard",
+  "titleZh": "Kilnrow · 航拍地图酒花农场仪表盘",
+  "scope": "inner",
+  "category": "仪表盘",
+  "tags": ["Aerial map", "Brown glass cards", "Amber charts", "Map pins", "One screen", "Bilingual EN/ZH"],
+  "tagsZh": ["航拍地图", "棕色玻璃卡片", "琥珀色图表", "地图标记", "单屏", "中英双语"],
+  "description": "Operations dashboard for a hop farm on one screen: a dusk-toned aerial photo fills the window, the field ready for cutting glows gold inside its outline, and dark glass cards show the week's harvest, the current job, crew messages, planted varieties and brewery orders. Open a yard from its pin and start cutting to update the whole screen, switch to a full map with crop readings, filter orders by variety, search, and open the daily log. All charts are drawn in code; phones get a scrolling layout with the map on top.",
+  "descriptionZh": "酒花农场的单屏运营仪表盘：暮色航拍照片铺满窗口，可以采收的地块在描边里发出金色，深棕玻璃卡片显示本周采收、当前作业、班组消息、种植品种和啤酒厂订单。点开地图标记可以开始采收，整屏数据随之更新；还能切换到全屏地图看作物读数、按品种筛选订单、搜索、打开每日记录。图表全部用代码绘制，手机上改为地图在上的滚动布局。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Kilnrow", "Nora K.", "Abel R.", "Signe L.", "Tomas W."]
+}

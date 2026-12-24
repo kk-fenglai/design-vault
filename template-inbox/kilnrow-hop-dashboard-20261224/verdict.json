@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "9d9adb06f00935ac71ba8b5902281426cf7adccc17dffd7dc52353402f656a39",
+      "files": {
+        "preview.html": "e8493f3f349ccd3ee85c83cb31ce2d0c37cf2bbff7ccb28073b0655659f8cad2",
+        "App.tsx": "1dd3a3a3f6e921bf815c218d00dc6b5e6ace259a9161cb3970cce8c1728e1840",
+        "prompt.md": "c0efb4250f77174a524a71f1197fcb688914c89044e98d86109fe93c689b0403",
+        "cover.webp": "e981c966824180cb66992c81247dc9ada67355e2a82ce25f2f4cf00b28066982",
+        "meta.json": "35fce1edadf82939da2c4f62f4ce0ca512c71d760e2368046dcef03a5b82d060"
+      },
+      "startedAt": "2026-12-24T22:40:34.641Z",
+      "selfTest": {
+        "at": "2026-12-24T22:40:34.634Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 290585,
+              "preview.zip": null,
+              "cover.webp": 138232
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 512,
+              "pageWeightBytes": 1313786
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Kilnrow",
+                "Nora K.",
+                "Abel R.",
+                "Signe L.",
+                "Tomas W."
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1220478
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-24T22:40:54.389Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h1 字号(原站没读到)",
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-24T22:41:24.786Z",
+        "files": {
+          "first-1440.png": "1933939e7234bc1ea601adf22407761168e18d0bd272e6096fe709fa0715970e",
+          "full-1440.png": "f5c7b9fbefb0fb43c074a83c053c22e2501988cf0792ea4d294e6091a9691913",
+          "dense-1440.png": "e7e97ad3290e15a03357efbc41581df15af819de220fbd2ef3cf81797d42a91d",
+          "zh-full-1440.png": "e7cb96aab4a9b8dab1fa94d54253fb62e03c4b0fc7ec306aaf71b4de24d12290",
+          "first-390.png": "4fe1906d602338380cba879eb2b97ca1a99b2cf49d8cffa3cdb4d90be5c6147d",
+          "full-390.png": "0133455ca9865b4834dc18a8b2e863c82e1d7b5e9bbcbb37d46ebfdb4f8a3ada",
+          "dense-390.png": "b81cc28c857e6b19efff197b04331c15bad78f9668a21f504f8f2d3700d484dd",
+          "zh-full-390.png": "a8606d1b752b74493a90855cace1f5582e80f625f56ca2c1b5b0bb4819066053"
+        }
+      },
+      "review": {
+        "at": "2026-12-24T22:44:06.941Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "Brewery orders 图表的纵轴刻度和月份、Hops planted 圆环中心的 hectares",
+                "why": "辅助文字约 11px，和标题、数字相比过小，手机上读起来吃力"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "Yard 5 标签左端与 This week's harvest 面板右边缘之间（约 x=500，y=159）",
+                "why": "标签几乎贴住面板，只剩约 3px，而面板之间的间距约 15px，看起来像要撞上"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Crew messages 第三行 Tomas W. 的头像，以及右上角 Nora K. 的头像",
+                "why": "Tomas 头像背景偏浅绿、Nora 头像高光发白，和 Abel、Signe 的深色暖调头像及整页琥珀色不统一"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "Job K-218 卡片里 Abel R. 右侧的 i 按钮（约 x=170，y=936）",
+                "why": "按钮停在卡片中间，没有靠右对齐到其他卡片操作按钮所在的右边线，右侧空着一大段，像换行后掉下来的；zh-full-390.png 里位置还会随文字变化"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "Hops planted 圆环图",
+                "why": "弧长和数字对不上：48% 的 Cascade 占了轨道约四分之三，31% 的 Fuggle 约占一半，图表读数会误导"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 3,
+        "pass": true
+      }
+    },
+    {
+      "round": 2,
+      "digest": "5b1e632f1289a989c4c2df51785c3fb715811dc4c39b083171e13221665959f8",
+      "files": {
+        "preview.html": "8a2c3fe62188a6ef7064946639c3825367fb447f538fd586229c6d38ba815f0c",
+        "App.tsx": "6fcdf84cde9c3a6005049ff74848949d107a0e33975b5291e49e4c190c4376bb",
+        "prompt.md": "7aae405c12faaae031793b33d69f70ebb91634073f83286f3da1f14b308db218",
+        "cover.webp": "67768ed7b927b97e5ec9f82902caf5bdcd53568004c17a6a97ba0fdd2a0a802d",
+        "meta.json": "35fce1edadf82939da2c4f62f4ce0ca512c71d760e2368046dcef03a5b82d060"
+      },
+      "startedAt": "2026-12-24T22:49:47.438Z",
+      "selfTest": {
+        "at": "2026-12-24T22:49:47.432Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 290912,
+              "preview.zip": null,
+              "cover.webp": 137348
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 384,
+              "pageWeightBytes": 1314122
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Kilnrow",
+                "Nora K.",
+                "Abel R.",
+                "Signe L.",
+                "Tomas W."
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1220803
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-24T22:50:05.457Z",
+        "score": 100,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h1 字号(原站没读到)",
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-24T22:50:36.541Z",
+        "files": {
+          "first-1440.png": "0f9d9518d2858ec934c39e801657d869c63232f69b261f809d6314c76d529bc6",
+          "full-1440.png": "e5f1f8fbe5c2e8777f936ceb8d2d6ab18c83843cb9b8008b90efd0f27ed8c252",
+          "dense-1440.png": "825808469496a8523e608e32abfa8e31a7252cac0cf466e3d99dced2e2c43ce2",
+          "zh-full-1440.png": "a7d7a840d8f86b94baacefbb5ec4d311f12f62e8124ba2034a7a764a836f57be",
+          "first-390.png": "cc897c82f8733b46618ecd4f44cdfb02e99ea01d1db6fe5331b038bc5b79cea6",
+          "full-390.png": "0a570dc66ab167b6027fe5e5c03fc8d97b396ffdff5bbb97f19d6408b31f7a87",
+          "dense-390.png": "fe271051d245e10486c30346be2d938d063d8d129553925ffe30aa4fbf30edb9",
+          "zh-full-390.png": "c537eb9655f80a555e219e5dac4835817b683d829bffdd71a1e84298124abee8"
+        }
+      },
+      "review": {
+        "at": "2026-12-24T22:53:38.561Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "各卡片的副标题、消息正文、时间和图表刻度",
+                "why": "辅助文字普遍只有 12–13px 左右,又是暗棕底上的灰褐色,和 20px 以上的标题、数字落差大,读起来偏小偏弱"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "顶栏左侧,Kilnrow 标志(x≈417)",
+                "why": "标志悬在左栏卡片上方偏右处,既不对齐左栏左边(x≈28)也不对齐右边(x≈497),左上角空出约 390px,顶栏重心偏右"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "右上角 Nora K. 头像和消息列表里的 Tomas W. 头像",
+                "why": "这两张偏亮、偏黄绿,Abel 和 Signe 的头像偏暗偏暖,四张头像的明暗色温不统一"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "右侧竖向导航条、个人信息胶囊和两个图层按钮的右边缘",
+                "why": "导航条右边在 x≈1425,个人信息胶囊和订单卡片在 x≈1417,图层按钮在 x≈1393 和 1381,右边缘没有对到同一条线"
+              },
+              {
+                "shot": "first-390.png",
+                "where": "顶部 Yard 5 标签和 Kilnrow 标志之间",
+                "why": "标签离标志只有十几像素,地图标注和顶栏挤在一起"
+              }
+            ]
+          }
+        },
+        "total": 21,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
