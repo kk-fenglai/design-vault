@@ -148,7 +148,7 @@ const routes = {
   login: (await load("app/api/auth/login/route.ts")).POST,
 };
 const account = await load("app/api/account/route.ts");
-const { AccountExists } = await load("components/login-form.tsx");
+const { AccountExists, LoginForm } = await load("components/login-form.tsx");
 const { LocaleProvider } = await load("components/locale.tsx");
 const LoginPage = (await load("app/(site)/login/page.tsx")).default;
 
@@ -558,4 +558,14 @@ test("the owner is told by email, in both languages and without a code, that som
   assert.doesNotMatch(subject + text, /\d/);
   assert.match(subject, /^有人想用验证码登录.* \/ Someone tried to log in/);
   assert.match(text, /^有人在登录页输入了这个邮箱[^]*请用密码登录[^]*Someone entered this email[^]*log in with your password/);
+});
+
+test("the code login says it creates an account for an address that has none; the password login does not", () => {
+  for (const locale of ["en", "zh"] as const) {
+    const form = (initialMode: "code" | "signin") =>
+      renderToStaticMarkup(createElement(LocaleProvider, { locale }, createElement(LoginForm, { next: "/account", initialMode, inviteLink: null }))).replaceAll("&#x27;", "'");
+    const sentence = messages[locale].login.codeCreatesAccount;
+    assert.ok(form("code").includes(sentence), locale);
+    assert.ok(!form("signin").includes(sentence), locale);
+  }
 });
