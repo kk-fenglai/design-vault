@@ -469,11 +469,11 @@ function Boing() {
 function SampleList() {
   const t = useT();
   return (
-    <div data-tone="dark" className="relative bg-white pt-8">
+    <div data-tone="dark" className="relative bg-white">
       <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
         <Art svg={ART.jack} className="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]" />
       </div>
-      <div className="relative overflow-hidden px-4 pb-8 md:px-6">
+      <div className="relative overflow-hidden px-4 pb-8 pt-8 md:px-6">
         {ROWS.map(([text, w, it]) => (
           <div key={text} className="row" style={{ fontWeight: w, fontStyle: it ? "italic" : "normal" }}>{t(text)}</div>
         ))}

@@ -145,12 +145,12 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
   <img src="https://images.unsplash.com/photo-1594352482403-21fa735068ce?w=2600&amp;h=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="band-photo band-photo--wide">
   ```
 
-14. Green sample list (`<div data-tone="dark" class="relative bg-white pt-8">`), two children:
+14. Green sample list (`<div data-tone="dark" class="relative bg-white">`), two children:
 - Track: `pointer-events-none absolute inset-0 z-10` (`aria-hidden`) holding `<div class="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]">` with this exact photo of a wooden clown toy (static, it stays in view while the list scrolls under it):
   ```html
   <img src="https://images.unsplash.com/photo-1585826728922-fe44c53a2f59?w=800&amp;h=1120&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="jack-photo">
   ```
-- List: `relative overflow-hidden px-4 pb-8 md:px-6`, fourteen `<div class="row">` lines (color, size and spacing from `.row`), each with inline weight / style:
+- List: `relative overflow-hidden px-4 pb-8 pt-8 md:px-6` (the top padding belongs on this clipped box, not on its parent: the letters stand taller than their 0.62 line boxes, and without it the first line loses its tops), fourteen `<div class="row">` lines (color, size and spacing from `.row`), each with inline weight / style:
   1. "Lighthouse Keeper" — `font-weight: 300`
   2. "Raspberry ripple" — `font-weight: 300`, italic
   3. "Seventh Heaven" — `font-weight: 400`
