@@ -653,11 +653,11 @@ function Setup() {
         <div className="mt-12 flex items-center justify-center gap-4 border-y border-line py-7 text-[15px] text-paper/60"><span className="font-mono text-blue">{">_"}</span><span>{t("Need feedback outside an agent session? Developers can also start a check straight from the CLI.")}</span></div>
         <div className="mt-12 text-center">
           <h3 className="text-base font-medium">{t("Works with your stack.")}</h3>
-          <div className="mt-10 grid grid-cols-4 gap-8 max-md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-4 gap-8 max-md:grid-cols-2 max-md:gap-x-4">
             {STACK.map((g) => (
               <div key={g.group}>
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40">{t(g.group)}</div>
-                <div className="mt-6 flex justify-center gap-8">
+                <div className="mt-6 flex justify-center gap-8 max-md:gap-3">
                   {g.items.map(([Icon, label]) => (
                     <div key={label} className="flex flex-col items-center"><Icon size={24} className="text-paper/70 transition-colors duration-300 hover:text-paper" /><span className="mt-2 text-[11px] text-paper/50">{t(label)}</span></div>
                   ))}
