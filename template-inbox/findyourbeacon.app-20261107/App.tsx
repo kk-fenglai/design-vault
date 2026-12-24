@@ -1,5 +1,5 @@
 /* index.css
-Google Fonts: https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@300;400;600&display=swap
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@300;400;600&display=swap");
 
 @import "tailwindcss";
 @theme inline {
