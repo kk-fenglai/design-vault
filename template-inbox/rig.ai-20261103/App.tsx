@@ -460,7 +460,7 @@ function Intro() {
                 <div className="flex h-full items-center gap-3 border-t-2 border-signal bg-panelalt px-6"><span>×</span><span>routes/search.ts</span></div>
                 <div className="flex h-full items-center justify-end pr-5"><span>{t("modified")}</span></div>
               </div>
-              <pre className="px-6 py-6 font-mono text-[12.5px] leading-[1.9] text-paper/80">
+              <pre className="px-6 py-6 font-mono text-[12.5px] leading-[1.9] text-paper/80 max-md:overflow-x-auto max-md:px-4 max-md:text-[11px]">
                 {CODE.map(([n, line]) => (<span key={n}><span className="text-paper/35">{n}</span>{"    "}{line}{"\n"}</span>))}
               </pre>
               <div className="px-6 pb-6 font-mono text-[11px] text-mint/80">{t("+ Search endpoint added")}</div>
