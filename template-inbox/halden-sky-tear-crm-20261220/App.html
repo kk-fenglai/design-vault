@@ -77,9 +77,8 @@
   .proof .div { width: 1px; height: 16px; background: var(--line); }
   .proof .txt { font-size: 17px; color: var(--muted); white-space: nowrap; }
   .h-intro { margin-top: 26px; font-size: clamp(40px, 4.7vw, 68px); line-height: .92; letter-spacing: -0.045em; }
-  .mask { display: block; overflow: hidden; padding: .12em 0 .2em; margin: -.12em 0 -.13em; }
-  .mask + .mask { margin-top: -.25em; }
-  .mask > span { display: block; transform: translateY(140%); transition: transform 1s var(--ease); }
+  .mask { display: block; overflow: hidden; padding-bottom: .07em; }
+  .mask > span { display: block; transform: translateY(110%); transition: transform 1s var(--ease); }
   .mask + .mask > span { transition-delay: .09s; }
   .in .mask > span { transform: none; }
 
@@ -246,10 +245,10 @@
       <h2 class="f-heading serif swap rv" id="f-heading"></h2>
       <p class="f-para swap rv" id="f-para"></p>
       <div class="f-list" id="f-list">
-        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b></b><p></p></div>
-        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><b></b><p></p></div>
-        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg><b></b><p></p></div>
-        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><b></b><p></p></div>
+        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><b></b><p data-t>Small description in here</p></div>
+        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><b></b><p data-t>Small description in here</p></div>
+        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg><b></b><p data-t>Small description in here</p></div>
+        <div class="f-item rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2 2 3.5 2s2.6-.7 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><b></b><p data-t>Small description in here</p></div>
       </div>
     </div>
     <div class="f-visual rv" id="f-visual">
@@ -307,6 +306,7 @@
     "Automation": "自动化",
     "Analytics": "分析",
     "Integrations": "集成",
+    "Small description in here": "这里是一句简短说明",
     "Classical sandstone statues under a cloudy sky": "云天下的砂岩古典雕像",
     "Mon": "周一", "Tue": "周二", "Wed": "周三", "Thu": "周四", "Fri": "周五", "Sat": "周六", "Sun": "周日",
     "Daytime sky torn away to a starry night": "白天的天空被撕开，露出星空",
@@ -318,14 +318,6 @@
     "Status": "运行状态",
     "Enhanced your team productivity": "提升团队的工作效率",
     "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
-    "Trends worth acting on": "值得跟进的趋势", "Who replies, who goes quiet": "谁在回应，谁没了消息",
-    "Results for every rep": "每位销售的成绩", "How customers feel": "客户的真实感受",
-    "Follow-ups sent on time": "跟进消息按时发出", "A nudge before it's late": "到期之前先提醒",
-    "Each lead to the right rep": "线索分给合适的销售", "Notes move with the deal": "备注跟着交易走",
-    "What is likely to close": "哪些交易有望成交", "Every deal on one screen": "一屏看完所有交易",
-    "Where deals are won or lost": "在哪一步赢单或丢单", "Customers grouped by type": "按类型给客户分组",
-    "Meetings land on the deal": "会议自动记到交易里", "Emails filed by contact": "邮件按联系人归档",
-    "Calls logged as you talk": "通话自动留下记录", "Invoices beside each deal": "账单就在交易旁边",
     "Insights": "洞察", "Engagement": "投入度", "Performance": "业绩", "Satisfaction": "满意度", "Interactions": "互动次数",
     "Automate the busywork away": "把琐碎的事交给自动化",
     "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers.": "跟进序列、提醒和交接都会自动运行，销售可以把一整天都用在和客户沟通上。",
@@ -338,10 +330,10 @@
     "Calendar": "日历", "Inbox": "邮箱", "Telephony": "电话", "Billing": "账单", "Syncs": "同步次数"
   };
   const TABS = [
-    { h: "Enhanced your team productivity", p: "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.", items: [["Insights", "Trends worth acting on"], ["Engagement", "Who replies, who goes quiet"], ["Performance", "Results for every rep"], ["Satisfaction", "How customers feel"]], tag: "Interactions", bars: [14, 56, 74, 100, 74, 56, 56], hi: 2, line: 60 },
-    { h: "Automate the busywork away", p: "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers.", items: [["Sequences", "Follow-ups sent on time"], ["Reminders", "A nudge before it's late"], ["Routing", "Each lead to the right rep"], ["Hand-offs", "Notes move with the deal"]], tag: "Tasks saved", bars: [40, 48, 62, 70, 96, 30, 22], hi: 4, line: 38 },
-    { h: "See the whole pipeline clearly", p: "Live dashboards show where every deal stands and which ones need attention before the week is out.", items: [["Forecasts", "What is likely to close"], ["Dashboards", "Every deal on one screen"], ["Win rates", "Where deals are won or lost"], ["Cohorts", "Customers grouped by type"]], tag: "Pipeline", bars: [30, 44, 58, 88, 72, 90, 64], hi: 3, line: 50 },
-    { h: "Plug into the tools you use", p: "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet.", items: [["Calendar", "Meetings land on the deal"], ["Inbox", "Emails filed by contact"], ["Telephony", "Calls logged as you talk"], ["Billing", "Invoices beside each deal"]], tag: "Syncs", bars: [52, 92, 66, 60, 78, 36, 44], hi: 1, line: 30 }
+    { h: "Enhanced your team productivity", p: "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.", items: ["Insights", "Engagement", "Performance", "Satisfaction"], tag: "Interactions", bars: [14, 56, 74, 100, 74, 56, 56], hi: 2, line: 60 },
+    { h: "Automate the busywork away", p: "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers.", items: ["Sequences", "Reminders", "Routing", "Hand-offs"], tag: "Tasks saved", bars: [40, 48, 62, 70, 96, 30, 22], hi: 4, line: 38 },
+    { h: "See the whole pipeline clearly", p: "Live dashboards show where every deal stands and which ones need attention before the week is out.", items: ["Forecasts", "Dashboards", "Win rates", "Cohorts"], tag: "Pipeline", bars: [30, 44, 58, 88, 72, 90, 64], hi: 3, line: 50 },
+    { h: "Plug into the tools you use", p: "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet.", items: ["Calendar", "Inbox", "Telephony", "Billing"], tag: "Syncs", bars: [52, 92, 66, 60, 78, 36, 44], hi: 1, line: 30 }
   ];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lang = "en";
@@ -382,13 +374,13 @@
   const tabs = [...document.querySelectorAll(".tab")];
   const slab = document.getElementById("tab-slab"), prog = document.getElementById("tab-progress"), progBar = prog.firstElementChild;
   const heading = document.getElementById("f-heading"), para = document.getElementById("f-para");
-  const items = [...document.querySelectorAll(".f-item")];
+  const items = [...document.querySelectorAll(".f-item b")];
   const bars = [...document.querySelectorAll(".bar")], guide = document.getElementById("guide"), guideTag = document.getElementById("guide-tag");
   let active = 0, auto = true, paused = false, elapsed = 0, swapTimer = 0;
   function fillText(d) {
     heading.textContent = tr(d.h);
     para.textContent = tr(d.p);
-    items.forEach((el, i) => { const [label, line] = d.items[i]; el.querySelector("b").textContent = tr(label); el.querySelector("p").textContent = tr(line); });
+    items.forEach((b, i) => { b.textContent = tr(d.items[i]); });
     guideTag.textContent = tr(d.tag);
   }
   function renderTab(i, instant) {
