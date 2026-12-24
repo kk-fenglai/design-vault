@@ -43,6 +43,12 @@ The "scene" CSS (every scene is a 100vh block pinned inside a taller scroll trac
 .track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
 .scene { position: sticky; top: 0; height: calc(100vh / var(--z, 1)); width: 100%; overflow: hidden; }
 .rail-h { height: calc(100vh / var(--z, 1) - 30px); }
+/* type under 16px keeps its real size when the layout is scaled down */
+:root { --keep: max(1, 1 / var(--z, 1)); }
+html [class~="text-[10.5px]"] { font-size: calc(10.5px * var(--keep)); }
+html [class~="text-[12px]"] { font-size: calc(12px * var(--keep)); }
+html [class~="text-[13px]"] { font-size: calc(13px * var(--keep)); }
+html [class~="text-[15px]"] { font-size: calc(15px * var(--keep)); }
 html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
@@ -153,7 +159,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 
 14. Responsive Notes:
 - Below `md`: no scene is pinned (`.scene` becomes `position: relative; height: auto`), every track's height is `auto`, every clip-path and transform written by the scroll loop is cleared, headlines drop to 72px, the left rail is replaced by the 60px top bar, the right rail is hidden, and scenes stack with `px-6 py-16`.
-- From 1024px up the whole 1440×900 layout scales to fit the window, down as well as up; without it a laptop screen cuts the bottom of the headlines and the role column. On load and on resize set `k = width >= 1024 ? max(0.7, min(width / 1440, height / 900)) : 1`, then `document.documentElement.style.zoom = k` and `--z: k` on the same element (`.scene` and `.rail-h` divide `100vh` by `--z` so they still fill the viewport). At 1366×768 k = 0.853, at 1280×800 k = 0.889, at 1440×900 k = 1, at 1920×1080 k = 1.2 (headline 216px), at 2560×1440 k = 1.6 (headline 288px).
+- From 1024px up the whole 1440×900 layout scales to fit the window, down as well as up; without it a laptop screen cuts the bottom of the headlines and the role column. On load and on resize set `k = width >= 1024 ? max(0.7, min(width / 1440, height / 900)) : 1`, then `document.documentElement.style.zoom = k` and `--z: k` on the same element (`.scene` and `.rail-h` divide `100vh` by `--z` so they still fill the viewport). Type under 16px (10.5, 12, 13 and 15px) must not shrink with it: the one `--keep` rule in the CSS above divides the zoom back out while k is below 1 and does nothing at k ≥ 1. Give any other size under 16px a line in that rule. At 1366×768 k = 0.853, at 1280×800 k = 0.889, at 1440×900 k = 1, at 1920×1080 k = 1.2 (headline 216px), at 2560×1440 k = 1.6 (headline 288px).
 - Respect `prefers-reduced-motion`: the menu overlay opens without the clip animation (`duration: 0`) and the video keeps its poster (`autoPlay` is not set).
 
 15. Language (EN / 中文):

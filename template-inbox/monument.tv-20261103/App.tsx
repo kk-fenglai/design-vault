@@ -28,6 +28,12 @@ html[lang="zh-CN"] .font-serif { line-height: 1.3; }
 .track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
 .scene { position: sticky; top: 0; height: calc(100vh / var(--z, 1)); width: 100%; overflow: hidden; }
 .rail-h { height: calc(100vh / var(--z, 1) - 30px); }
+/* type under 16px keeps its real size when the layout is scaled down * /
+:root { --keep: max(1, 1 / var(--z, 1)); }
+html [class~="text-[10.5px]"] { font-size: calc(10.5px * var(--keep)); }
+html [class~="text-[12px]"] { font-size: calc(12px * var(--keep)); }
+html [class~="text-[13px]"] { font-size: calc(13px * var(--keep)); }
+html [class~="text-[15px]"] { font-size: calc(15px * var(--keep)); }
 html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
