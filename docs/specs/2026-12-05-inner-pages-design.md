@@ -57,7 +57,7 @@ export function parseScope(value: unknown): Scope | undefined;  // 接口和上�
 ## 旧版 App 的门槛
 
 - `GET /api/items` 默认**不返回** `scope: "inner"`;带 `?scopes=inner`(新版 App 发这个)才返回。网站不走这个接口(服务端直接 `listItems()`),不受影响
-- 推送没有这个门槛:内页模板第一次发布时和其他模板一样推送。2026-12-24 起放开,当时没有发给外人的旧版 App
+- 推送没有这个门槛:内页模板第一次发布时和其他模板一样推送。2026-12-24 起放开:仓库里查不到有正式版本发给外人,按没有旧版处理
 
 ## 分期
 
