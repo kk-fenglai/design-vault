@@ -42,6 +42,14 @@ for (const [label, css] of [
   });
 }
 
+test("reduced motion: text that is already transparent is not also reported as covered", async () => {
+  const dir = await copyFixture();
+  await edit(dir, "preview.html", curtain(".curtain { display: none; z-index: 1; } header, footer { position: relative; z-index: 2; } @media (prefers-reduced-motion: reduce) { .curtain { display: block; } .reveal { animation: none; opacity: 0; } }"));
+  const { details } = (await browserChecks(dir, { domain: "source-site.example", measure: false })).find((r) => r.name === "reduced-motion");
+  assert.notEqual(details.length, 0);
+  assert.deepEqual(details.filter((d) => !d.includes("看不见")), []);
+});
+
 test("preview.zip is served instead of preview.html", async () => {
   const { zipSync, strToU8 } = await import("fflate");
   const { readFile, writeFile, rm } = await import("node:fs/promises");
