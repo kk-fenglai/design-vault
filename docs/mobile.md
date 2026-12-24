@@ -102,7 +102,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 - `Pressable` 要写 `accessibilityRole`(`<Link asChild>` 里的不用)。不用 `aria-pressed`,React Native 不认,状态写进 `accessibilityLabel`。
 - 有输入框的页面,滚动区要设 `keyboardShouldPersistTaps`,不然键盘开着时第一下只收键盘。
 
-自己冒出来的提示要用 `announce()` 或 `useAnnounce()`:React Native 的 `accessibilityLiveRegion` 在 iPhone 上不起作用。
+自己冒出来的提示用 `announce()`,留在页面上的提示用 `useAnnounce()`(只有正在看的页面会念,标签页打开过就一直挂着,不这样会念两遍;它要在路由里面用,崩溃页在外面,用 `announce()`):React Native 的 `accessibilityLiveRegion` 在 iPhone 上不起作用。
 
 组件测试用 `mobile/scripts/render.mjs` 加载真的组件(react-native 换成 react-native-web,不开浏览器),例子见 `screen-reader.test.ts`。
 
@@ -127,7 +127,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(57 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样、搜索、收藏按钮的名字、「动态」的圆点、放大 3.1 倍后按钮装得下字)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(65 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样、搜索、收藏按钮的名字、「动态」的圆点、长标题、设置行不换行、放大 3.1 倍后按钮装得下字)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓、读屏和键盘。放大字号那几步是把网页字号乘 3.1,只能查出不会长高的按钮,不等于 iPhone 的排版。
 

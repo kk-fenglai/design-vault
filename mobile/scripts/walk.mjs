@@ -10,8 +10,9 @@ const [dist, out, only] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const api = await start(dist);
 const { base, state, calls } = api;
+const PHONE = { width: 390, height: 844 };
 const browser = await launch();
-const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', permissions: ['clipboard-read', 'clipboard-write'] });
+const context = await browser.newContext({ viewport: PHONE, locale: 'en-US', permissions: ['clipboard-read', 'clipboard-write'] });
 await stayLocal(context);
 const page = await context.newPage();
 page.setDefaultTimeout(8000);
@@ -23,6 +24,7 @@ async function step(name, fn, { signedIn = false, welcomed = true, lang = 'en' }
   const t = Date.now();
   try {
     api.reset();
+    await page.setViewportSize(PHONE);
     await page.goto(`${base}/files/blank`);
     await page.evaluate(([session, passed, lang]) => {
       localStorage.clear();
@@ -36,8 +38,14 @@ async function step(name, fn, { signedIn = false, welcomed = true, lang = 'en' }
     failed++;
     console.log('FAIL', name, e.message.split('\n')[0]);
   }
-  await page.screenshot({ path: `${out}/${name.split(' ')[0]}.png` }).catch(() => {});
+  await shot(name.split(' ')[0]).catch(() => {});
 }
+const shot = (file) => page.screenshot({ path: `${out}/${file}.png` });
+/** The screens scroll inside themselves, so a full-page screenshot needs a window as tall as the longest of them. */
+const showWhole = async () => {
+  const height = await page.evaluate(() => Math.max(...[...document.querySelectorAll('#root *')].filter((el) => el.clientHeight && getComputedStyle(el).overflowY === 'auto').map((el) => el.scrollHeight + innerHeight - el.clientHeight), innerHeight));
+  await page.setViewportSize({ width: PHONE.width, height: Math.min(height, 9000) });
+};
 const open = (p) => page.goto(base + p);
 const text = (s) => page.getByText(s, { exact: false }).filter({ visible: true }).first();
 const id = (s) => page.getByTestId(s).filter({ visible: true }).first();
@@ -135,7 +143,7 @@ await step('45 the welcome screen gives way to Home once signed in', async () =>
 
 const search = (q) => page.getByLabel('Search templates…').filter({ visible: true }).fill(q);
 await step('50 search finds words that stand apart, and words of the description', async () => { state.list = [...state.list, item('ddd', '04', { title: 'Coffee, dark roast', titleZh: '深烘咖啡', scope: 'site', category: '餐饮' }), item('eee', '05', { description: 'Warm paper lanterns' })]; await open('/'); await search('dark coffee'); await see('Coffee, dark roast'); await gone('Template aaa'); await search('lanterns'); await see('Template eee'); await gone('Coffee, dark roast'); });
-await step('51 a search with no exact match says what is listed instead; one with no match suggests a category', async () => { state.list = [item('fff', '06', { title: 'Plans', category: '价格表' }), item('ggg', '07', { title: 'Candles', scope: 'site', category: '电商' })]; await open('/'); await search('e-commerce pricing'); await see('exact matches'); await see('Plans'); await see('Candles'); await search('florist'); await see('No matching templates. Try these categories'); await button('E-commerce'); await see('Candles'); await gone('Plans'); });
+await step('51 a search with no exact match says what is listed instead; one with no match suggests a category', async () => { state.list = [item('fff', '06', { title: 'Plans', category: '价格表' }), item('ggg', '07', { title: 'Candles', scope: 'site', category: '电商' })]; await open('/'); await search('e-commerce pricing'); await see('exact matches'); await see('Plans'); await see('Candles'); await shot('51-no-exact-match'); await search('florist'); await see('No matching templates. Try these categories'); await shot('51-no-match'); await button('E-commerce'); await see('Candles'); await gone('Plans'); });
 
 await step('52 the heart is named after its state', async () => { await open('/t/aaa'); await button('Save'); await see('Saved to this phone'); await button('Saved'); await see('Removed from saved'); await page.getByRole('button', { name: 'Save', exact: true }).waitFor(); });
 
@@ -155,13 +163,17 @@ const enlarge = () => page.evaluate(() => {
     return b && box !== el && t.height && (t.top < b.top - 1 || t.bottom > b.bottom + 1) ? [`${el.textContent} ${Math.round(t.height)} in ${Math.round(b.height)}`] : [];
   });
 });
-for (const [n, lang, path, ready, options] of [
-  ['53', 'en', '/', () => see('Template aaa')],
-  ['54', 'zh', '/profile', () => shows('member-card'), { signedIn: true }],
-  ['55', 'en', '/t/aaa', () => shows('unlock'), { signedIn: true }],
-  ['56', 'zh', '/signup', () => shows('su-go')],
-  ['57', 'en', '/onboarding', () => see('What do you build most?'), { signedIn: true }],
-]) await step(`${n} the largest text size fits its buttons on ${path}, ${lang}`, async () => { await open(path); await ready(); same(await enlarge(), [], 'cut off'); }, { lang, ...options });
+for (const [n, path, ready, options] of [
+  ['53', '/', () => text('aaa').waitFor()],
+  ['54', '/profile', () => shows('member-card'), { signedIn: true }],
+  ['55', '/t/aaa', () => shows('unlock'), { signedIn: true }],
+  ['56', '/signup', () => shows('su-go')],
+  ['57', '/onboarding', () => shows('ob-next'), { signedIn: true }],
+]) for (const lang of ['en', 'zh']) await step(`${n}-${lang} the largest text size fits its buttons on ${path}`, async () => { await open(path); await ready(); const cut = await enlarge(); await showWhole(); same(cut, [], 'cut off'); }, { lang, ...options });
+
+const LONG = { title: 'Treadwell · Colour-Block Photo Archive with Looping Stair Columns', titleZh: 'Treadwell · 循环阶梯列的撞色摄影档案馆整站' };
+await step('59 long titles are shown whole on New and under similar templates', async () => { state.list = [item('aaa', '01'), item('long', '05', LONG), item('ccc', '04')]; await open('/new'); await see(LONG.title); await shot('59-new'); await open('/t/aaa'); await see(LONG.title); const cut = await page.getByText(LONG.title).filter({ visible: true }).evaluateAll((all) => all.filter((el) => el.scrollHeight > el.clientHeight + 1).length); same(cut, 0, 'cut titles'); await text(LONG.title).evaluate((el) => el.scrollIntoView({ block: 'center' })); });
+for (const lang of ['en', 'zh']) await step(`60-${lang} settings stay on one line at the normal text size`, async () => { await open('/profile'); await shows('member-card'); for (const row of ['emails', 'push-alerts', 'lang']) { const height = await id(row).evaluate((el) => el.parentElement.getBoundingClientRect().height); if (height > 70) throw Error(`${row} is ${height} high`); } await showWhole(); }, { signedIn: true, lang });
 
 await browser.close();
 api.close();
