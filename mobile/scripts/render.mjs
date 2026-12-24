@@ -19,7 +19,7 @@ registerHooks({
     return url ? { url, shortCircuit: true } : next(name, context);
   },
   load(url, context, next) {
-    if (url === EMPTY) return { format: 'commonjs', shortCircuit: true, source: 'const nothing = () => null; module.exports = new Proxy({}, { get: (_, key) => (key === "__esModule" ? true : key === "useSafeAreaInsets" ? () => ({ top: 0, bottom: 0, left: 0, right: 0 }) : key === "getLocales" ? () => [] : nothing) });' };
+    if (url === EMPTY) return { format: 'commonjs', shortCircuit: true, source: 'const nothing = () => null; module.exports = new Proxy({}, { get: (set, key) => (key in set ? set[key] : key === "__esModule" ? true : key === "useSafeAreaInsets" ? () => ({ top: 0, bottom: 0, left: 0, right: 0 }) : key === "getLocales" ? () => [] : nothing) });' };
     if (!url.startsWith(src) && !url.startsWith(site)) return next(url, context);
     const { outputText } = ts.transpileModule(fs.readFileSync(fileURLToPath(url), 'utf8'), { fileName: fileURLToPath(url), compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } });
     return { format: 'commonjs', shortCircuit: true, source: outputText };
@@ -27,5 +27,5 @@ registerHooks({
 });
 
 const require = createRequire(import.meta.url);
-/** load('components/form') gives that module; other names are packages, the same copies the components get. */
-export const load = (name) => require(find(src + name) ? fileURLToPath(find(src + name)) : name);
+/** load('components/form') gives that module, load('../x.js') a file next to src; other names are packages, the same copies the components get. */
+export const load = (name) => require(name.startsWith('../') ? fileURLToPath(new URL(name, src)) : find(src + name) ? fileURLToPath(find(src + name)) : name);

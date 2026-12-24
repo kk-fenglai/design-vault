@@ -1,16 +1,32 @@
+import { useEffect } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
-import { useAnnounce } from '@/components/announce';
+import { announce, useAnnounce } from '@/components/announce';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
 import { API_BASE } from '@/lib/api';
 import type { MessageKey } from '@/lib/i18n';
 import { color, radius } from '@/theme';
 
-export function ErrorState({ onRetry, busy, message = 'loadFailed' }: { onRetry?: () => void; busy?: boolean; message?: MessageKey }) {
+type ErrorProps = { onRetry?: () => void; busy?: boolean; message?: MessageKey };
+
+export function ErrorState({ message = 'loadFailed', ...props }: ErrorProps) {
   const { t } = useT();
   // Silent while busy, so a retry that fails again is said again.
-  useAnnounce(busy ? null : t(message));
+  useAnnounce(props.busy ? null : t(message));
+  return <ErrorBody {...props} message={message} />;
+}
+
+/** Shown in place of the whole app, outside any route, so it is always the screen being looked at. */
+export function CrashState({ onRetry }: { onRetry: () => void }) {
+  const { t } = useT();
+  const text = t('crashed');
+  useEffect(() => announce(text), [text]);
+  return <ErrorBody message="crashed" onRetry={onRetry} />;
+}
+
+function ErrorBody({ onRetry, busy, message }: ErrorProps & { message: MessageKey }) {
+  const { t } = useT();
   return (
     <View style={styles.center}>
       <Text style={styles.message}>{t(message)}</Text>

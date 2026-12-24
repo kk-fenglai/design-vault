@@ -9,21 +9,28 @@ const { AccessibilityInfo, Platform } = load('react-native');
 const { renderToStaticMarkup } = load('react-dom/server');
 const { LocaleProvider } = load('components/locale');
 const { Button, ErrorText } = load('components/form');
-const { ErrorState, OfflineBanner } = load('components/states');
+const { CrashState, ErrorState, OfflineBanner } = load('components/states');
 const { HeartButton } = load('components/template-card');
 const { savedStore } = load('components/saved');
 const { toast } = load('components/toast');
+
+// The app's own router decides what is focused, and throws outside a route.
+const focus = load('../node_modules/expo-router/build/react-navigation/core/useIsFocused.js');
+load('expo-router').useIsFocused = focus.useIsFocused;
 
 let said: [string, unknown][] = [];
 AccessibilityInfo.announceForAccessibilityWithOptions = (message: string, options: unknown) => said.push([message, options]);
 // Rendering to a string skips effects; here they run at once, which is all an announcement needs.
 React.useEffect = (effect: () => void) => effect();
+React.useEffectEvent = (event: unknown) => event;
 beforeEach(() => {
   said = [];
   Platform.OS = 'ios';
 });
 
-const render = (component: unknown, props: object = {}): string => renderToStaticMarkup(React.createElement(LocaleProvider, null, React.createElement(component, props)));
+const screen = (focused: boolean, component: unknown, props: object = {}) => React.createElement(focus.IsFocusedContext.Provider, { value: focused }, React.createElement(component, props));
+const page = (...children: unknown[]): string => renderToStaticMarkup(React.createElement(LocaleProvider, null, ...children));
+const render = (component: unknown, props: object = {}) => page(screen(true, component, props));
 const labels = (html: string) => [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
 const texts = () => said.map(([message]) => message);
 
@@ -39,6 +46,20 @@ test('errors and the offline notice are read out when they appear', () => {
   render(ErrorState);
   render(ErrorState, { busy: true });
   assert.deepEqual(texts(), ['Wrong code', 'Offline. Showing the templates saved from your last visit.', 'Could not load templates.']);
+});
+
+test('two tabs showing the same message say it once', () => {
+  page(screen(true, OfflineBanner), screen(false, OfflineBanner));
+  page(screen(false, ErrorState), screen(true, ErrorState));
+  page(screen(true, ErrorText, { message: 'No account' }), screen(false, ErrorText, { message: 'No account' }));
+  assert.deepEqual(texts(), ['Offline. Showing the templates saved from your last visit.', 'Could not load templates.', 'No account']);
+});
+
+test('the crash screen, which is outside every route, still shows and is read out', () => {
+  assert.throws(() => page(React.createElement(OfflineBanner)), /focus context/);
+  assert.match(page(React.createElement(CrashState, { onRetry: () => {} })), /Try again/);
+  assert.equal(texts().length, 1);
+  assert.match(texts()[0], /Something went wrong in the app/);
 });
 
 test('elsewhere the live region of the toast does it, so nothing is said twice', () => {
