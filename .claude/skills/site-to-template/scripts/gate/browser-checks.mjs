@@ -143,8 +143,10 @@ export async function browserChecks(dir, { domain = null, measure = true } = {})
       d.overflow.push(...normal.offscreen.map((e) => `${at} 超出屏幕被裁掉:${e}`));
       d.axe.push(...normal.axe.map((v) => `${at} ${v}`));
       for (const [key, n] of Object.entries(normal.textMap)) {
-        if (n.visible && reduced.textMap[key] && !reduced.textMap[key].visible) d.motion.push(`${at} 减少动效后看不见:「${n.text}」`);
-        if (n.visible && !n.cover && reduced.textMap[key]?.cover) d.motion.push(`${at} 减少动效后整屏被盖住:${reduced.textMap[key].cover}`);
+        const r = reduced.textMap[key];
+        if (!n.visible || !r) continue;
+        if (!r.visible) d.motion.push(`${at} 减少动效后看不见:「${n.text}」`);
+        else if (r.cover && !n.cover) d.motion.push(`${at} 减少动效后整屏被盖住:${r.cover}`);
       }
       if (normal.loadMs !== undefined) Object.assign(metrics, { loadMs: normal.loadMs, pageWeightBytes: normal.weight });
     }
