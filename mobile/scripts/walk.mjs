@@ -54,6 +54,8 @@ const shows = (s) => id(s).waitFor();
 const gone = (s) => text(s).waitFor({ state: 'hidden' });
 const tap = (s) => id(s).click();
 const button = (s) => page.getByRole('button', { name: s, exact: true }).filter({ visible: true }).first().click();
+/** The page underneath stays in the document, so a name both pages use needs the last one. */
+const topButton = (s) => page.getByRole('button', { name: s, exact: true }).filter({ visible: true }).last().click();
 const tab = (name) => page.getByRole('tab', { name }).click();
 const cache = () => page.evaluate(() => localStorage.getItem('dv.itemsCache'));
 const copied = () => page.evaluate(() => navigator.clipboard.readText());
@@ -112,7 +114,7 @@ await step('27 password login returns to the template, and Back from there goes 
 await step('28 code login returns to the template', async () => { state.isNew = false; await fromTemplate('Log in with email'); await id('li-email').fill('test@gmail.com'); await text('Forgot password?').click(); await typeCode(); await backOnTemplate(); });
 await step('29 sign-up returns to the template without onboarding', async () => { await fromTemplate('Sign up with email'); await fillSignup(); await tap('su-go'); await typeCode(); await backOnTemplate(); });
 await step('30 an address in the login link is ignored', async () => { for (const bad of ['https://evil.example', '//evil.example', '/profile']) { await page.evaluate(() => localStorage.removeItem('dv.session')); await open(`/login?item=${encodeURIComponent(bad)}`); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); await tap('li-go'); await see('Surprise me'); same(new URL(page.url()).href, `${base}/`, bad); } });
-await step('31 welcome opened from a template goes back to it', async () => { for (const leave of ['Back', 'Browse first']) { await open('/'); await text('Template aaa').click(); await tap('unlock'); await button(leave); await at('/t/aaa'); await shows('unlock'); } });
+await step('31 welcome opened from a template goes back to it', async () => { for (const leave of ['Back', 'Browse first']) { await open('/'); await text('Template aaa').click(); await tap('unlock'); await see('Browse first'); await topButton(leave); await at('/t/aaa'); await shows('unlock'); } });
 await step('32 the first welcome screen has no way back', async () => { await open('/'); await see('Browse first'); same(await page.getByLabel('Back').filter({ visible: true }).count(), 0, 'back buttons'); await button('Browse first'); await see('Surprise me'); }, { welcomed: false });
 
 await step('33 template emails are off unless ticked', async () => { await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await see('What do you build most?'); same(calls('/api/auth/verify')[0].body.marketing, false, 'untouched'); await page.evaluate(() => localStorage.removeItem('dv.session')); await open('/signup'); await fillSignup(); await tap('su-mail'); await tap('su-go'); await typeCode(); await see('What do you build most?'); same(calls('/api/auth/verify')[1].body.marketing, true, 'ticked'); });
@@ -148,8 +150,8 @@ await step('51 a search with no exact match says what is listed instead; one wit
 await step('52 the heart is named after its state', async () => { await open('/t/aaa'); await button('Save'); await see('Saved to this phone'); await button('Saved'); await see('Removed from saved'); await page.getByRole('button', { name: 'Save', exact: true }).waitFor(); });
 
 const dots = () => page.getByLabel('new', { exact: true }).filter({ visible: true }).count();
-const dotsAre = async (n, when) => { await page.waitForTimeout(300); same(await dots(), n, `dots ${when}`); };
-await step('58 dots on New stay after opening a template, and are gone after another tab', async () => { await page.evaluate(() => localStorage.setItem('dv.newLastSeen', '2026-11-01T00:00:00.000Z')); state.list = [item('aaa', '01'), item('bbb', '02'), item('ccc', '03')]; await open('/'); await see('Template ccc'); await tab(/New/); await dotsAre(2, 'on the first visit'); await page.waitForTimeout(300); await text('Template ccc').click(); await at('/t/ccc'); await page.getByLabel('Back').filter({ visible: true }).click(); await at('/new'); await dotsAre(2, 'back from a template'); await tab(/Home/); await tab(/New/); await dotsAre(0, 'back from another tab'); state.list = [...state.list, item('ddd', '04')]; await open('/new'); await see('Template ddd'); await dotsAre(1, 'for a later template'); });
+const dotsAre = async (n, when) => { await see('Every template as it is published.'); await page.waitForTimeout(300); same(await dots(), n, `dots ${when}`); };
+await step('58 dots on New stay after opening a template, and are gone after another tab', async () => { await page.evaluate(() => localStorage.setItem('dv.newLastSeen', '2026-11-01T00:00:00.000Z')); state.list = [item('aaa', '01'), item('bbb', '02'), item('ccc', '03')]; await open('/'); await see('Template ccc'); await tab(/New/); await dotsAre(2, 'on the first visit'); await text('Template ccc').click(); await at('/t/ccc'); await page.getByLabel('Back').filter({ visible: true }).click(); await at('/new'); await dotsAre(2, 'back from a template'); await tab(/Home/); await tab(/New/); await dotsAre(0, 'back from another tab'); state.list = [...state.list, item('ddd', '04')]; await open('/new'); await see('Template ddd'); await dotsAre(1, 'for a later template'); });
 
 /** Browsers have no text size setting, so this multiplies every font size by the iPhone's largest (3.1). It shows boxes that do not grow, not how iOS lays them out. */
 const enlarge = () => page.evaluate(() => {
@@ -163,13 +165,15 @@ const enlarge = () => page.evaluate(() => {
     return b && box !== el && t.height && (t.top < b.top - 1 || t.bottom > b.bottom + 1) ? [`${el.textContent} ${Math.round(t.height)} in ${Math.round(b.height)}`] : [];
   });
 });
+/** Text wider than the box it belongs to runs over its neighbour or off the card. */
+const wide = (boxes) => page.evaluate((boxes) => [...document.querySelectorAll(boxes)].flatMap((box) => [...box.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > box.getBoundingClientRect().right + 1 || el.getBoundingClientRect().left < box.getBoundingClientRect().left - 1).map((el) => el.textContent)), boxes);
 for (const [n, path, ready, options] of [
   ['53', '/', () => text('aaa').waitFor()],
   ['54', '/profile', () => shows('member-card'), { signedIn: true }],
   ['55', '/t/aaa', () => shows('unlock'), { signedIn: true }],
   ['56', '/signup', () => shows('su-go')],
   ['57', '/onboarding', () => shows('ob-next'), { signedIn: true }],
-]) for (const lang of ['en', 'zh']) await step(`${n}-${lang} the largest text size fits its buttons on ${path}`, async () => { await open(path); await ready(); const cut = await enlarge(); await showWhole(); same(cut, [], 'cut off'); }, { lang, ...options });
+]) for (const lang of ['en', 'zh']) await step(`${n}-${lang} the largest text size fits its buttons on ${path}`, async () => { await open(path); await ready(); const cut = await enlarge(); const over = await wide('[data-testid^="stat-"], [data-testid="copy-invite"]'); await showWhole(); same(cut, [], 'cut off'); same(over, [], 'wider than its box'); }, { lang, ...options });
 
 const LONG = { title: 'Treadwell · Colour-Block Photo Archive with Looping Stair Columns', titleZh: 'Treadwell · 循环阶梯列的撞色摄影档案馆整站' };
 await step('59 long titles are shown whole on New and under similar templates', async () => { state.list = [item('aaa', '01'), item('long', '05', LONG), item('ccc', '04')]; await open('/new'); await see(LONG.title); await shot('59-new'); await open('/t/aaa'); await see(LONG.title); const cut = await page.getByText(LONG.title).filter({ visible: true }).evaluateAll((all) => all.filter((el) => el.scrollHeight > el.clientHeight + 1).length); same(cut, 0, 'cut titles'); await text(LONG.title).evaluate((el) => el.scrollIntoView({ block: 'center' })); });
