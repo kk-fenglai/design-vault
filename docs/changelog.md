@@ -1,5 +1,16 @@
 # 更改记录
 
+## 2026-12-24 · 改做模板的说明:换字体要重新量,六个宽度都要安排
+
+- 起因:修第 1 批模板时发现,几处说明本身会教出标题被切、正文贴边的模板
+- 换了字体,字号和行高要用新字体重新量,不再照原值。见 `references/abstract-rules.md`「换完字体重新量」
+- 裁切框和渐变字的留空写法补全,只写在 `references/prompt-template.md`「会切字的框」。以前的写法会让第二行往下掉,动画开始前也可能露出字头
+- 提示词要写 390、768、1024、1280、1366、1440 六个宽度,规则只写在 `docs/design-prompt-spec.md` 的 Responsive。人工检查加看 768、1024、1280、1366
+- 「占位文案」全部改叫「原创文案」。最小边距的数值以 `gate/finish-checks.mjs` 的 `MIN_MARGIN` 为准
+- 通读了 site-to-template 的全部说明和提示词规范,旧说法一起改掉:不再允许占位按钮;用户评价写具体的事;语言一律照 `SKILL.md`「双语」;头像放真人照片
+- 3D 分支的源文件和审核截图改放 `template-inbox/_3d/`,不放进模板包,质量关卡不允许包里有这个目录
+- 只改说明,没有改检查规则、脚本和模板
+
 ## 2026-12-24 · 修第 1 批 11 个模板:标题不缺笔画,正文不贴边,没有占位句
 
 - 起因:完成度检查扫出 20 个模板有真问题,先修 Halden、Halbfett、Pogo、Melli、Treadwell、Vistareel、Perigee、Quell、Helm North、Lanternloop、Plover

@@ -51,8 +51,8 @@
 | 原站的 | 做法 |
 |---|---|
 | 颜色 | 保留。全部写成 hex 或 rgba;按用途命名(background / surface / text / muted / accent / border)。占页面面积 < 5% 的颜色是装饰色,只在用到它的区块里出现 |
-| 字体 | 保留「字体气质」,替换「字体文件」。按下面的映射表换成 Google Fonts;字重、字号、行高、字距照原值 |
-| 字号阶梯 | 保留。h1/h2/h3/body/small/button 的 size / weight / lineHeight / letterSpacing |
+| 字体 | 保留「字体气质」,替换「字体文件」。按下面的映射表换成 Google Fonts;字重、字距照原值,字号、行高换完字体要重新量(见「换完字体重新量」) |
+| 字号阶梯 | 保留层级。h1/h2/h3/body/small/button 的 size / weight / lineHeight / letterSpacing,换过字体的写重新量之后的值 |
 | 间距 | 保留。容器 max-width、左右内边距、区块上下内边距、网格 gap。换算成最接近的 Tailwind 类(`py-24`、`gap-6`、`max-w-7xl`),算不出整数的用任意值 `py-[88px]` |
 | 圆角、阴影、边框 | 保留。写成 Tailwind 类或任意值 |
 | 区块顺序与骨架 | 保留。每块的角色、布局(几列、对齐)、元素种类和数量 |
@@ -60,7 +60,7 @@
 | 特殊效果(玻璃、渐变描边、发光、噪点) | 保留参数,**自己重写 CSS**,类名自己起 |
 | 按钮形态 | 保留高度、内边距、圆角、主次按钮的颜色关系 |
 | 响应式 | 保留行为:导航折叠方式、网格列数变化、标题缩放 |
-| 文案 | **全部丢掉**,换成自己写的占位文案,长度 ±30% |
+| 文案 | **全部丢掉**,换成自己写的原创文案,长度 ±30% |
 | 图片 / 视频 / 插画 | **原图全部丢掉**,记比例、位置和氛围,作为素材槽位写进 design-map 的 `assets[]`;新素材来源按 `references/assets.md` 问用户 |
 | logo | **丢掉**,自己画一个:圆角方块 + 字母,或两个几何形的组合,完整 SVG |
 | 类名、HTML 结构、CSS 原文 | **丢掉**,不进 design-map |
@@ -93,7 +93,17 @@
 
 禁用字体、排版规则和拿不准时怎么比,见 `taste.md` 第 1 节。表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 里都记 `{"original": "Söhne", "replacement": "Inter", "reason": "商业字体"}`,README 里也要写。
 
-## 占位文案怎么写
+### 换完字体重新量
+
+原站的字号和行高是配原字体的。换了字体,或者中文用了另一款字体,字宽和笔画高度都会变。写 design-map 之前,用新字体、自己写的中英文文案,在 390 和 1440 宽各排一次大标题和卡片里的大字:
+
+- **字比框宽**:按最宽的那个词、最粗最宽的那档字重算,字最多占框宽的 96%。超了就减小字号
+- **字顶字尾超出框**:裁切框、渐变字先照 `prompt-template.md`「会切字的框」留空。框高定死、没法留空的,减小字号;两行笔画相碰的,加大行高
+- **中文单独定**:中文大字的字号和行高另写一条 `html[lang="zh-CN"]` 规则,不跟着英文走
+
+design-map 的 `type` 记调整后的值,README 写明原值和原因。调完超出 compare.js 的 ±12% 时,照 `verify.md` 第 7 节报给用户,不要为了分数改回去。
+
+## 原创文案怎么写
 
 - 按第 0 步定的行业写,**不能**是原站的业务。原站是 AI 写作工具,你就写「团队协作白板」之类同类但不同的产品;原站是某品牌电商,你就写一个虚构品牌
 - 长度参考 `textLengths`:h1 原来 38 个字符,你写 30–50 个字符
@@ -101,17 +111,17 @@
 - 按钮:Get started / Start free trial / Book a demo / Learn more / Subscribe
 - 版权行:`© 2026 Acme Inc. All rights reserved.`
 - 数字类(stats):随便编但要合理:`12k+`、`99.9%`、`4.8/5`
-- 用户评价:虚构人名 + 虚构公司 + 泛泛的一句话
-- 语言跟原站:原站英文就写英文,中文就写中文
+- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」)
+- 语言照 `SKILL.md`「双语」一节
 
 ## 图片占位怎么写
 
-用户在素材来源里选了「先用渐变占位」的槽位,以及头像、logo 墙、图标这些本来就不找图的位置,提示词里要写明占位方式,不能留给 AI 猜:
+头像、团队、评价人放真人照片,见 `taste.md` 第 2 节。用户在素材来源里选了「先用渐变占位」的槽位,以及 logo 墙、图标这些本来就不找图的位置,提示词里要写明占位方式,不能留给 AI 猜:
 
 | 原图角色 | 占位 |
 |---|---|
 | Hero 产品截图 / 大图 | `rounded-2xl` 容器 + 从 `{accent}` 到 `{background}` 的 135° 线性渐变 + 内部 2–3 个半透明白色圆角矩形模拟界面 |
-| 头像 | `size-10 rounded-full` + 两色渐变 |
+| 头像(只在用户选了「先用渐变占位」时) | `size-10 rounded-full` + 两色渐变 |
 | 功能卡图标 | lucide 图标,写出组件名和尺寸(`Sparkles size={20}`) |
 | 客户 logo 墙 | 6 个灰色文字 wordmark:`font-semibold text-white/40` |
 | 装饰性背景图 / 视频 | 两层径向渐变 + 可选 `@keyframes` 缓慢漂移 |
@@ -163,7 +173,7 @@
       "padding": "pt-32 pb-24", "background": "page", "align": "left",
       "elements": [
         { "kind": "eyebrow", "copy": "New · Workflow 2.0", "tw": "…" },
-        { "kind": "h1", "copy": "…占位标题…", "tw": "…" },
+        { "kind": "h1", "copy": "…原创标题…", "tw": "…" },
         { "kind": "p", "copy": "…", "tw": "…" },
         { "kind": "buttons", "items": ["Get started", "Book a demo"] },
         { "kind": "image", "ratio": "1.6:1", "placeholder": "gradient-mock-ui" }
@@ -171,7 +181,7 @@
       "motion": { "enter": true, "scrollReveal": false, "hover": "buttons" }
     }
   ],
-  "responsive": { "nav": "collapses to a Menu button below md", "grids": "3 → 1 column below md, 2 at md", "h1": "64px → 40px" },
+  "responsive": { "nav": "collapses to a Menu button below md", "grids": "3 → 1 column below md, 2 at md", "h1": "64px → 40px", "widths": "1366/1280 …;1024 …;768 …;390 …" },
   "substitutions": [ { "what": "font", "original": "Söhne", "replacement": "Inter" }, { "what": "hero video", "replacement": "animated radial gradient" } ]
 }
 ```

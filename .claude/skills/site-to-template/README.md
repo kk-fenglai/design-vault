@@ -45,7 +45,7 @@ claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --isolated
 | `references/extract.js` | 在页面里跑的 DOM 提取器:tokens、导航、区块骨架、按钮、样式表里的 `:hover` 规则。支持 oklab / oklch / lab 颜色 |
 | `references/scroll-probe.js` | 边滚动边记录滚动揭示动画、吸顶、走马灯、视差线索 |
 | `references/hover-probe.js` | 样式表跨域读不到时的悬停兜底 |
-| `references/abstract-rules.md` | 保留 / 丢弃清单、字体映射表、占位文案与图片写法、模式与取舍、design-map 结构 |
+| `references/abstract-rules.md` | 保留 / 丢弃清单、字体映射表、原创文案与图片写法、模式与取舍、design-map 结构 |
 | `references/prompt-template.md` | 提示词骨架与自检 |
 | `references/preview-recipe.md` | `App.tsx` 与 `preview.html` 写法、motion → CSS 对照 |
 | `references/verify.md` | 量化验收流程 |

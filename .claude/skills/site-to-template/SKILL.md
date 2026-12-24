@@ -16,7 +16,7 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 
 原站的**像素级视觉语言**是可以学的:颜色、字体选择、字号阶梯、间距节奏、圆角阴影、布局骨架、动效参数、按钮形态。以下**一律不碰**:
 - 不复制对方的 HTML 结构、类名、CSS 原文(效果用自己的 CSS 重写,参数可以一样)
-- 不复制任何文案:标题、按钮、导航项、页脚链接、版权行全部换成自己按行业写的占位文案,长度和原文相近即可
+- 不复制任何文案:标题、按钮、导航项、页脚链接、版权行全部换成自己按行业写的原创文案,长度和原文相近即可
 - 不下载、不引用对方的图片、视频、logo、字体文件。图片和视频换成新素材,来源在第 2 步问用户(网上图库 / 用户自己的文件 / 渐变占位,见 `references/assets.md`);logo 自己画一个简单 SVG
 - 原站截图只存在会话 scratchpad 里做对照,第 6 步最终打分达标后用 `scripts/cleanup-temp.py` 删除,**输出目录里不能有原站截图**
 - 输出目录里对方域名只允许出现在 README 的「来源」一行
@@ -25,7 +25,7 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 ## 双语(每个模板都要,用户 2026-10-24 最终定的)
 
 网页**默认英文**,同时写一版**中文**,同一页面里切换,不另出文件;**交给 Design Vault 的提示词和设置用英文**:
-- 原站是中文也一样:占位文案先写英文版,再写中文版
+- 原站是中文也一样:原创文案先写英文版,再写中文版
 - 导航栏右侧放一个 `EN / 中文` 切换(两个 `<button data-lang="en|zh">`,包在 `role="group"` 里,样式跟随该站按钮),手机端也要露出来,放不下就把导航里重复的 CTA 在手机端藏掉;功能区模板里没有导航时,开关放在这一块的右上角(`absolute`),样式同上;默认 `en`,选择存 `localStorage.lang`(读写包 try/catch),切换时同步 `<html lang>`(`en` / `zh-CN`)
 - 中文字体:**按该站气质选,不再一律用思源黑体**(用户 2026-10-30 定)。第 2 步看该站英文标题和整体气质,按下表定中文标题字和正文字,写进 design-map 的 `tokens.fonts.zh`(字体、字重、选择理由),并在 README 写明:
 
@@ -50,7 +50,7 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 - App.tsx:同一份 `CONTENT`,`LangContext` 存 `{ lang, setLang }`,`useT()` 返回接收 `{ en, zh }` 的函数,文案都过 `t()`。参考实现:`template-inbox/machi-coffee.framer.website-20261121/`(App.tsx 和 preview.html)
 - 旧模板用的是 `scripts/i18n-runtime.js` 加英文原文当键的字典,照样能用,但关卡会提醒(第 15 项),新模板不再这样写
 - **链接和菜单要能用**:每个链接指到页内区块、`tel:` / `mailto:` 或真实网址,不写 `href="#"`;手机菜单能打开、能用 Escape 关、点了链接就收起;表单没接服务时如实说没有发送,不装作成功(关卡第 13、14 项)
-- **不留没做完的地方**(关卡第 16–21 项):逐行升起的标题,裁切框上下都留空(`padding: .12em 0 .2em; margin: -.12em 0 -.2em`),不然字顶或 g、y、j 的尾巴会被切平;容器在每个宽度都有左右内边距,不要到某个断点就归零;语言开关不压字、不断行(`white-space: nowrap`);每条说明都写真实文案
+- **不留没做完的地方**(关卡第 16–21 项):裁切框和渐变字照 `references/prompt-template.md`「会切字的框」留空;390 到 1440 的六个宽度照 spec 的「Responsive」逐个安排,左右边距不归零;语言开关不压字、不断行(`white-space: nowrap`);每条说明各写各的原创文案
 - prompt.md:**只写英文**,不另写中文版;但必须写明网页有中英切换:开场一句提到 EN / 中文 switch,导航段写开关位置,加一节 **Language (EN / 中文)**,写明开关样式、默认语言、`localStorage.lang`、`?lang=`、`t()` 的规则,并用代码块给出完整的 `CONTENT`;写明用户给了自己的店铺信息和照片时以用户的为准
 - meta.json:标题、简介、标签**中英两版都要写**(design-vault/CLAUDE.md「上传规则」:网站强制标题中英都填、简介和标签填了就要成对;模板交付时三项都写两版):`title` / `description` / `tags` 写英文(标签加 `Bilingual EN/ZH`),`titleZh` / `descriptionZh` / `tagsZh` 写中文(标签加 `中英双语`);Design Vault 按访客语言显示。`category` 照旧用 `INDUSTRIES` / `SECTION_TYPES` 的原值(中文存储,网站按语言显示)。README 照旧用中文
 - 中文按中文习惯重写,不逐词直译;标点用全角(，？：);长度和英文相近,避免撑破卡片和按钮
@@ -107,7 +107,7 @@ touch "<scratchpad>/.s2t-run-{domain}"
 - **写出取舍**(来自 taste):3–4 条「触发 → 决策 → 理由 → 证据」,至少一条是**克制项**——这个站刻意不做什么。写进 `principles[]`,提示词末尾会变成 Design Constraints 禁令
 - 颜色写 hex/rgba;字体按映射表换成 Google Fonts 可用的替代并记下「原站用 X,这里用 Y」。**选字体前读 `references/taste.md` 第 1 节**:Work Sans、Open Sans、Montserrat 这类默认模板感的字不能当主字体(用户 2026-11-13 定)
 - 每个区块只留骨架(角色、布局、元素种类与数量、文案长度、图片比例);**动效按 scrollData 和 interactions 填**:哪些区块有滚动揭示、初始位移多少、过渡多久;主次按钮和卡片的悬停变化是什么。没采到的不要编
-- 所有文案在这一步就换成自己写的占位文案
+- 所有文案在这一步就换成自己写的原创文案
 
 「截图是真相」:domData 里的数值和截图冲突时以截图为准;占页面面积不到 5% 的颜色当作装饰色,不进主色板。
 
@@ -115,7 +115,7 @@ touch "<scratchpad>/.s2t-run-{domain}"
 
 ### 第 3 步 · 写提示词
 
-读 `references/prompt-template.md`。严格按 spec 的标准结构写 `prompt.md`(复刻提示词格式,2026-11-29 起):全文英文,Markdown 二级标题分节。开场一段写清做什么(虚构品牌)、第一眼看到什么、技术栈和版本(React、Tailwind CSS v4、motion/react、lucide-react,其他库点名)、素材政策、字体;然后 `Scene and scale`(参考视口、容器、缩放基准)、`Global styles`、每个区块一节(Layout / Style / Content / Motion 四项,每个文字元素写原文、字号、字重、字距、行高、颜色)、`Interaction`、`Load`(入场时间线写到毫秒)、`Responsive`、`Reduced motion / fallback`、`Design constraints`(把 `principles[]` 里的克制项写成禁令)、`Acceptance check`(1440×900 和 390×844 下肉眼可查的 4–8 条)。数值全部从 design-map 抄,没有的回去量,不要估;素材按 `assets[]` 写完整地址("must be exactly this URL")或占位方式。
+读 `references/prompt-template.md`。严格按 spec 的标准结构写 `prompt.md`(复刻提示词格式,2026-11-29 起):全文英文,Markdown 二级标题分节。开场一段写清做什么(虚构品牌)、第一眼看到什么、技术栈和版本(React、Tailwind CSS v4、motion/react、lucide-react,其他库点名)、素材政策、字体;然后 `Scene and scale`(参考视口、容器、缩放基准)、`Global styles`、每个区块一节(Layout / Style / Content / Motion 四项,每个文字元素写原文、字号、字重、字距、行高、颜色)、`Interaction`、`Load`(入场时间线写到毫秒)、`Responsive`、`Reduced motion / fallback`、`Design constraints`(把 `principles[]` 里的克制项写成禁令)、`Acceptance check`(1440×900 和 390×844 下肉眼可查的 4–8 条)。数值全部从 design-map 抄,没有的回去量,不要估(768 到 1366 宽例外,见 prompt-template.md);素材按 `assets[]` 写完整地址("must be exactly this URL")或占位方式。
 
 写完必须跑检查(prompt-template.md 末尾的完整自检还要查节数、必有的三节和没写数值的节),不过就改到过为止:
 

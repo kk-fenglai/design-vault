@@ -20,7 +20,7 @@
 | 3 | **素材给地址** | 视频、图片、字体给可直接访问的 URL,写 "must be exactly this URL";没有素材就写清占位方式(如「从 #0f172a 到 #4c1d95 的渐变」)或写明 "no images: everything is drawn in code" |
 | 4 | **文案逐字给出** | 标题、按钮、导航、链接、版权行、按钮里的箭头全部写出原文,AI 不需要编任何内容 |
 | 5 | **一节只管一件事** | 按 Markdown 二级标题分节,每节只写一个区块或一个系统(舞台、材质、交互……),不交织 |
-| 6 | **先定尺度基准** | 写明参考视口和缩放方式(`S = containerWidth / 1440`、`k = W / 1918`、`clamp()`),后文尺寸一律写成参考值 × 基准,换屏幕不走样 |
+| 6 | **先定尺度基准** | 写明参考视口和缩放方式(`S = containerWidth / 1440`、`k = W / 1918`、`clamp()`),后文尺寸一律写成参考值 × 基准;窄于参考视口时怎么排,见第三节的 Responsive |
 | 7 | **点名关键实现手法** | 有多种做法、做法不同效果就不同的地方,写死用哪种(`ExtrudeGeometry`、`onBeforeCompile`、`backdrop-filter`、`mask-image`、`position: sticky` 还是 JS 钉屏)。这是 AI 最容易自己挑、也最容易跑偏的地方 |
 | 8 | **验收写进提示词** | 末尾给出固定视口下肉眼可查的结果清单,等于这份提示词的测试用例 |
 | 9 | **可独立运行** | 不引用「上面那个」「类似之前的」「像 Apple 官网」,一份提示词自成一体 |
@@ -95,7 +95,7 @@
 ### Scene and scale
 
 - 背景色(hex)、背景层(视频 / 渐变 / 画布)
-- 参考视口(如 1440×900),内容容器的宽度和边距(px 或百分比)
+- 参考视口(如 1440×900),内容容器的最大宽度,和窗口变窄时两侧至少留多少(px 或百分比)
 - 缩放基准:`Layout scale: S = blockWidth / 1440; every size below written as n·S.` 或说明用 `clamp()`
 - WebGL:相机 fov 和位置、`1 world unit = 1 CSS px at z = 0` 之类的换算、色调映射、DPR 上限、环境光和主光
 
@@ -157,7 +157,17 @@
 
 ### Responsive
 
-参考手机视口(390×844)下:哪些元素换位置、字号变成多少、网格变几列、导航怎么折叠、竖屏时图形怎么转置。
+六个宽度都要交代,每个写数值。相邻的宽度排法相同就并成一条,写明从多少到多少:
+
+| 宽度 | 写什么 |
+|---|---|
+| 1440 | 参考视口,其余各节的数值就是它的 |
+| 1366、1280 | 沿用 1440 的排法,容器跟着窗口变窄:`width: calc(100% - 2 × 边距)` 加 `max-width`,不写死宽度。整屏固定的布局按 `min(宽 / 1440, 高 / 900)` 整体缩放,笔记本屏也矮,只按宽度算会切掉底部;16px 以下的字不跟着缩 |
+| 1024 | 写明沿用桌面排法还是平板排法。整体缩放最多用到这里,正文缩到约 12px 已是下限 |
+| 768 | 单独写平板排法:列数、标题字号、谁换到谁下面。不把桌面整屏直接缩到这么窄 |
+| 390(×844) | 哪些元素换位置、字号变成多少、网格变几列、导航怎么折叠、竖屏时图形怎么转置。大标题按屏宽定字号,最长的一行两侧都留边;写死 px 的位移和间距改成随屏宽变;放不下的代码行在自己的框里横向滚动 |
+
+左右边距在每个宽度都有,左右都要写,不在某个断点归零。最小值和建议值跟自动检查用同一份,见 `.claude/skills/site-to-template/references/gate.md` 的 `edge-gap`。
 
 ### Reduced motion / fallback
 
@@ -189,7 +199,7 @@
 **要写的:**
 - 所有颜色:`#1a40ff`、`rgba(255,255,255,.45)`、`55 % white`
 - 所有尺寸:`96px`、`7.8 % of panel width`、`n·S`、`text-[10px]`、`rounded-3xl`
-- 所有文案:包括版权行、占位提示、按钮箭头符号
+- 所有文案:包括版权行、输入框里的提示、按钮箭头符号
 - 层级关系:背景 / 内容 / 浮层分别在哪一层(`z-0` / `z-10` / `z-40`)
 - 关键实现手法:用哪个 API / 哪种 CSS 特性
 
@@ -199,8 +209,7 @@
 - 选择题:「可以用 A 或 B」,只给一个答案
 - 文件结构建议:「建议拆成组件」(除了点名 `App.tsx`、`index.css` 或单个 `index.html`)
 
-**占位的写法:**
-- 允许占位的地方显式声明:`an upper CTA (you can use a placeholder for the CTA)`
+**没有图片素材时的写法:**
 - 无素材时写清替代:`no external images; use a gradient from #0f172a to #4c1d95 as placeholder`
 
 ---
@@ -216,7 +225,7 @@
 - [ ] 每个动效都有触发条件、时长、延迟、缓动,多个元素时写了顺序和错开
 - [ ] 所有图标都写了组件名和尺寸;logo 是完整 SVG 或几何构成
 - [ ] 有多种做法的地方都点名了实现手法
-- [ ] 写了 Responsive 和 Reduced motion / fallback
+- [ ] Responsive 六个宽度(390、768、1024、1280、1366、1440)都有交代,每个宽度左右都有边距;写了 Reduced motion / fallback
 - [ ] 内页模板写了 States and data:数据结构和样例、空 / 加载 / 输出 / 出错 / 大量数据五种状态、主流程脚本
 - [ ] Design constraints 至少三条禁令
 - [ ] Acceptance check 给了视口,4~8 条,最后一条是没有真实品牌
@@ -241,8 +250,9 @@ With an EN / 中文 switch (English by default).
 
 ## Scene and scale
 - Background #08090b with one radial glow: `radial-gradient(60% 50% at 70% 40%, rgba(80,120,255,.18), transparent)`.
-- Reference viewport 1440×900. Content container 1200px wide (max-w-[1200px]), 120px from the top.
-- Sizes below are at 1440px and scale with `clamp()` as noted.
+- Reference viewport 1440×900. Content container at most 1200px wide and never closer than
+  24px to either side of the window (`mx-auto w-[calc(100%-48px)] max-w-[1200px]`), 120px from the top.
+- Sizes below are at 1440px; the headline is `clamp(56px, 8.33vw, 120px)`.
 
 ## Global styles
 ```css
@@ -272,7 +282,10 @@ With an EN / 中文 switch (English by default).
   420ms card (scale .96 → 1, 700ms cubic-bezier(.2,.8,.2,1)); 900ms the log starts typing at 28 ms per character.
 
 ## Responsive
-- Below 768px: card moves under the headline at 100 % width; headline 56px.
+- 1366 and 1280: same two columns; the container keeps its 1200px, 83px and 40px from the sides; headline 114px and 107px.
+- 1024: same two columns, container 976px, headline 85px.
+- 768: one column, card under the headline at 100 % width; container 720px, headline 64px.
+- 390: headline 56px, card 342px wide, 24px on both sides.
 
 ## Reduced motion / fallback
 - No tilt, no typing: the full log is shown at once.
