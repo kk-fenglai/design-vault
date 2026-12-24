@@ -20,7 +20,7 @@ const TIMEOUT_MS = Number(option("--timeout") ?? 120) * 1000;
 if (!root || !out) throw new Error("用法见文件头");
 
 // Which version of the rules a line comes from, so results of old and new rules are never mixed unnoticed.
-const rules = createHash("sha256").update(await readFile(new URL("./gate/finish-probe.js", import.meta.url))).digest("hex").slice(0, 8);
+const rules = createHash("sha256").update(await readFile(new URL("./gate/finish-probe.js", import.meta.url))).update(await readFile(new URL("./gate/finish-allow.json", import.meta.url))).digest("hex").slice(0, 8);
 const id = (name, width) => `${name} ${width}`;
 const done = new Set((await readFile(out, "utf8").catch(() => "")).split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((r) => id(r.name, r.width)));
 const names = (await readdir(root, { withFileTypes: true })).filter((e) => (e.isDirectory() || e.isSymbolicLink()) && !/^[._]/.test(e.name) && only.some((o) => e.name.includes(o))).map((e) => e.name).sort();

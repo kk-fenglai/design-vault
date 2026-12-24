@@ -19,6 +19,11 @@ export const PROBLEMS = new Map([
   ["css-missing", { label: "App.tsx 里没有给用户复制的样式,或者取不出来", blocks: true }],
   ["css-text", { label: "给用户复制的样式里夹着普通文字", blocks: true }],
   ["css-known-fixed", { label: "样式已修好,要从 copied-css-known.mjs 的名单里删掉", blocks: true }],
+  ["allow-lost", { label: "放行名单里的元素要刚好找到一个", blocks: true }],
+  ["allow-unused", { label: "放行名单里有用不上的条目,要删掉", blocks: true }],
+  ["text-cut-allowed", { label: "标题被切,主人同意放行", blocks: false }],
+  ["edge-gap-allowed", { label: "正文贴边,主人同意放行", blocks: false }],
+  ["allow-near", { label: "放行名单里的条目这次刚好没过线", blocks: false }],
   ["edge-gap-narrow", { label: "正文离屏幕边偏窄", blocks: false }],
   ["control-overlap", { label: "按钮压字", blocks: false }],
   ["label-wrap", { label: "短标签断行", blocks: false }],
@@ -40,7 +45,7 @@ export const UNFINISHED = new Map([
   ["download-failed", "没有下载成功"],
 ]);
 
-export const problemOf = (f) => (f.type === "edge-gap" && !(f.amount < MIN_MARGIN) ? "edge-gap-narrow" : f.type);
+export const problemOf = (f) => (f.allowed ? `${f.type}-allowed` : f.type === "edge-gap" && !(f.amount < MIN_MARGIN) ? "edge-gap-narrow" : f.type);
 
 export const parse = (line) => {
   try {

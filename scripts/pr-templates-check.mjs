@@ -24,13 +24,15 @@ const passes = (type) => PROBLEMS.get(type)?.blocks === false || type === "zh-no
 const labelOf = (type) => PROBLEMS.get(type)?.label ?? UNFINISHED.get(type) ?? NOTES.get(type) ?? type;
 const oneLine = (text) => String(text ?? "").replace(/[\s|`<>]+/g, " ").trim();
 
+const amountOf = (f) => ({ "label-wrap": `${f.amount} 行`, "allow-lost": `找到 ${f.amount} 个`, "allow-unused": "", "allow-near": "" })[f.type] ?? `${f.amount}px`;
+
 /** 原始结果里每条问题的原话,按类型分组 */
 function examples(raw) {
   const found = new Map();
   const add = (type, line) => found.set(type, [...(found.get(type) ?? []), line]);
   for (const row of raw.split("\n").filter(Boolean).map(parse)) {
     if (row.error) add(/^超时/.test(row.error) ? "timeout" : "error", `${row.width} ${oneLine(row.error)}`);
-    for (const f of row.findings ?? []) add(problemOf(f), `${f.width}${f.lang === "zh" ? " 中文" : ""}「${oneLine(f.text)}」${f.amount}${f.type === "label-wrap" ? " 行" : "px"}`);
+    for (const f of row.findings ?? []) add(problemOf(f), `${f.width}${f.lang === "zh" ? " 中文" : ""}「${oneLine(f.text)}」${amountOf(f)}${f.allowed ? `(${oneLine(f.allowed)})` : ""}`);
     for (const f of row.placeholders ?? []) add(f.kind, `「${oneLine(f.text)}」`);
     for (const f of row.styles ?? []) add(f.kind, `App.tsx 第 ${f.line} 行「${oneLine(f.text)}」`);
     if (row.weight) add("page-weight", `${(row.weight.total / 1024 / 1024).toFixed(1)} MB`);

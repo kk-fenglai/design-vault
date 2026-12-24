@@ -1,6 +1,7 @@
 // Runs in the page (injected by finish-checks.mjs). Looks only at what is inside the window right now and returns
 // candidates; finish-checks.mjs keeps the ones that stay put, so moving text (marquees, reveals) drops out.
-window.__finishProbe = ({ minMargin, atTop, follow }) => {
+// `slack` (px) also returns text just short of the line, marked `near`: evidence for finish-allow.mjs, never a finding.
+window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   const out = [];
   const W = innerWidth, H = innerHeight;
   const ctx = document.createElement("canvas").getContext("2d");
@@ -140,12 +141,12 @@ window.__finishProbe = ({ minMargin, atTop, follow }) => {
     texts.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
   }
 
-  const add = (type, t, r, amount, extra = "", by, line = 0) => {
-    const key = `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}`;
+  const add = (type, t, r, amount, { extra = "", by, line = 0, near = false } = {}) => {
+    const key = `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}${near ? "|near" : ""}`;
     (window.__finishFound ??= new Map()).set(key, { node: t.node, line });
     out.push({
       type, key, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
-      amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by,
+      amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by, near,
       rect: { x: r.left, y: r.top, width: r.right - r.left, height: (r.bottom ?? r.top + r.height) - r.top },
     });
   };
@@ -161,14 +162,17 @@ window.__finishProbe = ({ minMargin, atTop, follow }) => {
       // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
       if (cy < 0 || cy > H || clips.some((c) => (c.y && (cy < c.top || cy > c.bottom)) || (c.x && (cx < c.left || cx > c.right)))) return;
       if (hiddenByLayer(t.el, cx, cy)) return;
-      for (const c of clips) {
-        const [side, amount] = Object.entries(overflow(ink, c)).sort((a, b) => b[1] - a[1])[0];
-        if (amount <= allowed(side, t.size)) continue;
-        // Sliding rows cut their items at the sides by nature.
-        if ((side === "left" || side === "right") && (c.el.scrollWidth > c.el.clientWidth * 1.3 || c.left <= 1 || c.right >= W - 1)) continue;
-        add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, amount, `${side}${i}`, undefined, i);
-        break;
-      }
+      const cutBy = (more) => {
+        for (const c of clips) {
+          const [side, amount] = Object.entries(overflow(ink, c)).sort((a, b) => b[1] - a[1])[0];
+          if (amount <= allowed(side, t.size) - more) continue;
+          // Sliding rows cut their items at the sides by nature.
+          if ((side === "left" || side === "right") && (c.el.scrollWidth > c.el.clientWidth * 1.3 || c.left <= 1 || c.right >= W - 1)) continue;
+          return { side, amount, near: more > 0 };
+        }
+      };
+      const cut = cutBy(0) ?? (slack ? cutBy(slack) : undefined);
+      if (cut) add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, cut.amount, { extra: `${cut.side}${i}`, line: i, near: cut.near });
     });
   }
 
@@ -178,10 +182,14 @@ window.__finishProbe = ({ minMargin, atTop, follow }) => {
     if (t.sideways || decorative(t.el) || pinned(t.el) || slides(t.el)) continue;
     const word = t.node.nodeValue.trim();
     if (t.size >= W * 0.12 && !/\s/.test(word)) continue;
-    const near = t.rects.map((r) => ({ r, gap: Math.min(r.left, W - r.right) })).filter(({ r }) => r.left >= -2 && r.right <= W + 2 && r.bottom > 0 && r.top < H
-      // Cropped by its own frame: a product shot or slide running off on purpose.
-      && !clippers(t.el).some((c) => c.x && (r.left < c.left - 1 || r.right > c.right + 1))).sort((a, b) => a.gap - b.gap)[0];
-    if (near && near.gap < minMargin - 0.5 && !hiddenByLayer(t.el, (near.r.left + near.r.right) / 2, (near.r.top + near.r.bottom) / 2)) add("edge-gap", t, near.r, near.gap);
+    const closest = (more) => {
+      const at = t.rects.map((r) => ({ r, gap: Math.min(r.left, W - r.right) })).filter(({ r }) => r.left >= -2 - more && r.right <= W + 2 + more && r.bottom > 0 && r.top < H
+        // Cropped by its own frame: a product shot or slide running off on purpose.
+        && !clippers(t.el).some((c) => c.x && (r.left < c.left - 1 - more || r.right > c.right + 1 + more))).sort((a, b) => a.gap - b.gap)[0];
+      return at && at.gap < minMargin - 0.5 + more && !hiddenByLayer(t.el, (at.r.left + at.r.right) / 2, (at.r.top + at.r.bottom) / 2) ? { ...at, near: more > 0 } : undefined;
+    };
+    const edge = closest(0) ?? (slack ? closest(slack) : undefined);
+    if (edge) add("edge-gap", t, edge.r, edge.gap, { near: edge.near });
   }
 
   // control-overlap. Hidden from screen readers or not, covered type looks broken, so decoration counts here.
@@ -215,7 +223,7 @@ window.__finishProbe = ({ minMargin, atTop, follow }) => {
           const b = box(a);
           if ((alpha(style(a).backgroundColor) > 0.6 || style(a).backgroundImage !== "none") && b.left <= x && b.right >= x && b.top <= y && b.bottom >= y) panel = true;
         }
-        if (!panel) add("control-overlap", t, hit, Math.min(hit.right - hit.left, hit.bottom - hit.top), path(el), (el.getAttribute("aria-label") || el.textContent).trim().replace(/\s+/g, " ").slice(0, 30));
+        if (!panel) add("control-overlap", t, hit, Math.min(hit.right - hit.left, hit.bottom - hit.top), { extra: path(el), by: (el.getAttribute("aria-label") || el.textContent).trim().replace(/\s+/g, " ").slice(0, 30) });
         break;
       }
     }
