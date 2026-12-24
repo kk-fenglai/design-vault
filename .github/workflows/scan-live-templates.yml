@@ -1,0 +1,134 @@
+name: Scan live templates
+
+# 手动运行,只读:用质量关卡第 16–21 项检查线上已发布的模板。步骤、分钟数和安全边界见 docs/scan-live-templates.md
+# 绿色 = 选中的模板都查完了(有没有问题看运行页面的表格);红色 = 有没查完的,或没有开始
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "模板编号,可一次贴很多个(空格、逗号、换行都行)。留空 = 全部已发布模板,新的在前"
+        required: false
+        type: string
+        default: ""
+      limit:
+        description: "先查前 5 个,看结果没问题再选 all"
+        required: true
+        type: choice
+        default: "5"
+        options:
+          - "5"
+          - all
+
+permissions: {}
+
+concurrency:
+  group: scan-live-templates
+  cancel-in-progress: false
+
+jobs:
+  # 有密钥,只下载,不打开任何页面
+  fetch:
+    runs-on: ubuntu-latest
+    environment: Vercel Production
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Only main
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::只能从 main 运行:在 Run workflow 里把分支选成 main。没有读取密钥,什么都没下载"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 编号从事件文件里读,不放进 env:env 的值会显示在日志里,贴进来的可能有草稿的编号
+      - name: Download previews
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          S3_ENDPOINT: ${{ secrets.S3_ENDPOINT }}
+          S3_REGION: ${{ secrets.S3_REGION }}
+          S3_BUCKET: ${{ secrets.S3_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          NODE_NO_WARNINGS: "1"
+        run: node scripts/live-scan-fetch.mjs "$RUNNER_TEMP/input"
+      # 检查代码一起打包:下一个 job 的 GITHUB_TOKEN 没有权限,拉不了仓库
+      - name: Pack
+        run: |
+          git archive -o "$RUNNER_TEMP/input.tar" HEAD scripts/live-scan-check.mjs scripts/live-scan-report.mjs src/lib/zip-entry.ts src/lib/mime.ts .claude/skills/site-to-template/scripts
+          tar -rf "$RUNNER_TEMP/input.tar" -C "$RUNNER_TEMP" input
+      - id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-scan-input
+          path: ${{ runner.temp }}/input.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  # 打开页面。没有 environment、没有 secrets、GITHUB_TOKEN 没有权限
+  scan:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: live-scan-input
+          path: ${{ runner.temp }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Prepare
+        run: |
+          sudo install -d -o "$(id -un)" /srv/live-scan
+          tar -xf "$RUNNER_TEMP/input.tar" -C /srv/live-scan
+          rm "$RUNNER_TEMP/input.tar"
+          (cd /srv/live-scan/.claude/skills/site-to-template/scripts && npm ci --ignore-scripts --no-audit --no-fund)
+          sudo useradd --system --shell /usr/sbin/nologin livescan
+          sudo install -d -o livescan /srv/live-scan/out /srv/live-scan/home
+          chmod o-rwx "$HOME"
+          sudo iptables -I OUTPUT -m owner --uid-owner livescan -d 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,168.63.129.16/32 -j REJECT
+          echo "0.0.0.0 design-vault-chi.vercel.app" | sudo tee -a /etc/hosts > /dev/null
+      # 换成没有 sudo 的系统用户、清空环境变量再开浏览器
+      - name: Scan
+        run: |
+          cd /srv/live-scan
+          sudo -u livescan env -i PATH="$PATH" HOME=/srv/live-scan/home NODE_NO_WARNINGS=1 \
+            node scripts/live-scan-check.mjs input out --minutes 100
+      - name: Report
+        if: always()
+        run: node /srv/live-scan/scripts/live-scan-report.mjs /srv/live-scan/input /srv/live-scan/out "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-scan-result
+          path: ${{ runner.temp }}/result
+          retention-days: 14
+
+  # 删掉传文件用的 artifact(里面有模板页面)。只有这个 job 有删除权限,它不下载、不打开任何东西
+  cleanup:
+    needs: [fetch, scan]
+    if: always() && needs.fetch.outputs.artifact-id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Delete previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.fetch.outputs.artifact-id }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
