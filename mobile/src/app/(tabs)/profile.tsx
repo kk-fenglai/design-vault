@@ -12,7 +12,7 @@ import { Button, ErrorText, Field, LinkButton } from '@/components/form';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { PageHead } from '@/components/page-head';
-import { pushPref, turnOffPush, turnOnPush } from '@/components/push';
+import { turnOffPush, turnOnPush, useAlertsOn } from '@/components/push';
 import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
 import { openPage } from '@/components/site-link';
@@ -250,12 +250,12 @@ function EmailsRow({ account }: { account: Account }) {
 
 function AlertsRow() {
   const { t } = useT();
-  const on = pushPref.useValue() === 'on';
+  const on = useAlertsOn();
   const set = async (next: boolean) => {
     if (next === on) return;
     if (!next) return turnOffPush();
-    const result = await turnOnPush();
-    if (result !== 'pushOn') toast(t(result));
+    const result = await turnOnPush(t);
+    if (result && result !== 'pushOn') toast(t(result));
   };
   return (
     <View style={styles.item}>

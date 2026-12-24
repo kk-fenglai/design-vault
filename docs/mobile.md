@@ -39,7 +39,8 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 
 ## 推送通知
 
-- 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,用户拒绝过的话再点「开」会提示去 iPhone「设置」里打开。
+- 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,以前拒绝过的话再点「打开」或「开」会弹出说明,按「打开设置」直接到 iPhone 的系统设置,回来时系统已允许就自动算打开;按「以后再说」什么都不变,卡片也还在。
+- 开关显示的是真实状态:用户想开(存在手机上)并且系统允许,才显示「开」。规则是 `src/lib/push-state.ts` 的 `alertsOn()`,界面一律用 `useAlertsOn()`,不要直接拿 `pushPref` 当开关状态。系统权限不存,`PushBridge` 在启动时和每次从别处回到 App 时重新读。测试 `push.test.ts`。
 - 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出都再提交一次,让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
 - 点通知:App 在前台时通知照样以横幅显示;点开(App 在运行或从冷启动)都进入 `t/<id>`(`src/components/push-device.native.ts`)。
 - 需要 `expo-notifications` 插件(`app.json` 里已加),它给 iOS 加上 `aps-environment` 权限。
@@ -68,7 +69,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | `mobile/src/app/(tabs)/` | 底部悬浮标签栏(`_layout.tsx`,没登录又没点过「先逛逛」时先去欢迎页)和 4 个 tab:首页 `index.tsx`、收藏 `saved.tsx`、动态 `new.tsx`、我的 `profile.tsx` |
 | `mobile/src/app/t/[id].tsx` | 模板详情 |
 | `mobile/src/app/preview/[id].tsx` | 全屏在线预览。`components/live-frame.tsx` 在 iOS 上用 `react-native-webview`,`live-frame.web.tsx` 在浏览器里用 iframe(sandbox 和网站一致) |
-| `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:开关状态(存在手机上)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
+| `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:用户想不想开(存在手机上)、系统权限(每次回到 App 重新读)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
 | `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时。请求不抛异常,返回 `Result`:成功 / 服务器拒绝 / 连不上(断网、超时、正文没收完、不是我们的 JSON)/ 登录失效,先判断 `.ok` 才能读数据,规则见下面「请求失败」 |
 | `mobile/src/lib/session.ts`、`token-store(.native).ts` | 登录令牌:iPhone 存钥匙串,读出时过期就当未登录 |
 | `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount` / `reloadAccount`(服务器上刚改过时用,不接受改之前发出的请求)。规则在 `mobile/src/lib/account-store.ts`(纯函数,有测试):`signIn` 不等账号读完就返回,读账号失败不影响登录;任何带令牌的请求收到 401 就退出并提示 |

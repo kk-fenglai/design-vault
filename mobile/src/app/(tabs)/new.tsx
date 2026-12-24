@@ -88,7 +88,10 @@ export default function NewScreen() {
 /** Asked here rather than at launch: this tab is the list the notifications feed, so the value is on screen when the prompt appears. */
 function PushCard() {
   const { t } = useT();
-  const turnOn = async () => toast(t(await turnOnPush()));
+  const turnOn = async () => {
+    const result = await turnOnPush(t);
+    if (result) toast(t(result));
+  };
   return (
     <View style={styles.card} testID="push-card">
       <Text weight="semibold" style={styles.cardTitle}>
