@@ -72,6 +72,18 @@ test("a tight line box, a roomy mask, moving or decorative type are not cut titl
   assert.deepEqual(texts(scan, "text-cut"), []);
 });
 
+test("a title drawn narrower or wider than its letters is judged by what is drawn", async () => {
+  // Zestwell: a condensed title in a mask as wide as the drawn text. The first letters fill the mask, so the plain width would stick out at the right.
+  const title = (id, transform, room, parent = "") => `<section><div style="transform-origin:0 0;${parent}"><h2 id="${id}" style="width:max-content;transform-origin:0 0;transform:${transform}">CITRUS ${id}</h2></div></section>
+    <script>{ const t = document.getElementById("${id}"), box = t.closest("section"); const w = t.getBoundingClientRect().width; box.style.cssText = "padding:0;overflow:hidden;margin:24px 100px;height:120px;width:" + (w + ${room}) + "px"; }</script>`;
+  const scan = await scanFinish(await page(`
+    ${title("narrow", "scaleX(.7)", 4)}${title("inherited", "none", 4, "transform:scaleX(.7);")}${title("property", "none", 4, "scale:.7 1;")}${title("even", "scale(.7)", 4)}
+    ${title("undone", "scaleX(.5)", 4, "transform:scaleX(2);")}${title("wide", "scaleX(1.4)", 4)}
+    ${title("cutnarrow", "scaleX(.7)", -40)}${title("cutwide", "scaleX(1.4)", -40)}${title("cutinherited", "none", -40, "transform:scaleX(.7);")}
+    <section style="margin:24px 100px;padding:0;overflow:hidden;width:max-content"><h2><span style="transform:scaleX(1.4)">CITRUS inline</span></h2></section>`), { views: [VIEW] });
+  assert.deepEqual(scan.findings.filter((f) => f.type === "text-cut").map((f) => [f.text, f.side]).sort(), [["CITRUS cutinherited", "right"], ["CITRUS cutnarrow", "right"], ["CITRUS cutwide", "right"]]);
+});
+
 test("text at the window edge is found at the width where it happens; sliders, pictures and wordmarks are not", async () => {
   const scan = await scanFinish(await page(`
     <!-- Kumo before 2026-12-23: max-width 1350 with its side padding removed from 1280 up -->

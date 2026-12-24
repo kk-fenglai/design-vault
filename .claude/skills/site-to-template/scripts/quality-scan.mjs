@@ -4,12 +4,12 @@
 //   node quality-scan.mjs <folder with packages> --out scan.ndjson [--shots <dir>] [--only <name part>[,<name part>]] [--limit <number of package-widths>] [--first <file with package names>] [--bare]
 // --bare leaves the templates' text out: package, width, language, type.
 // Stops when less than 800 MB of memory is left; run it again to go on.
-import { createHash } from "node:crypto";
 import { appendFile, mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { launch } from "./gate/browser.mjs";
 import { copiedCss } from "./gate/copied-css.mjs";
 import { placeholders, scanFinish, VIEWS } from "./gate/finish-checks.mjs";
+import { rulesVersion } from "./gate/rules-version.mjs";
 
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -19,10 +19,12 @@ const limit = Number(option("--limit") ?? Infinity);
 const TIMEOUT_MS = Number(option("--timeout") ?? 120) * 1000;
 if (!root || !out) throw new Error("用法见文件头");
 
-// Which version of the rules a line comes from, so results of old and new rules are never mixed unnoticed.
-const rules = createHash("sha256").update(await readFile(new URL("./gate/finish-probe.js", import.meta.url))).update(await readFile(new URL("./gate/finish-allow.json", import.meta.url))).digest("hex").slice(0, 8);
+// Which version of the rules a line comes from. Old and new results never share a file: what is in there counts as done.
+const rules = await rulesVersion(import.meta.url);
 const id = (name, width) => `${name} ${width}`;
-const done = new Set((await readFile(out, "utf8").catch(() => "")).split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((r) => id(r.name, r.width)));
+const rows = (await readFile(out, "utf8").catch(() => "")).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+if (rows.some((r) => r.rules !== rules)) throw new Error(`${out} 里有别的规则版本的结果,换一个 --out 从头扫(现在的版本是 ${rules})`);
+const done = new Set(rows.map((r) => id(r.name, r.width)));
 const names = (await readdir(root, { withFileTypes: true })).filter((e) => (e.isDirectory() || e.isSymbolicLink()) && !/^[._]/.test(e.name) && only.some((o) => e.name.includes(o))).map((e) => e.name).sort();
 const first = option("--first") ? (await readFile(option("--first"), "utf8")).split("\n").filter(Boolean) : [];
 const rank = (name) => (first.includes(name) ? first.indexOf(name) : first.length);
