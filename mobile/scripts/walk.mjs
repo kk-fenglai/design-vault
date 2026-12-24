@@ -153,10 +153,10 @@ const dots = () => page.getByLabel('new', { exact: true }).filter({ visible: tru
 const dotsAre = async (n, when) => { await see('Every template as it is published.'); await page.waitForTimeout(300); same(await dots(), n, `dots ${when}`); };
 await step('58 dots on New stay after opening a template, and are gone after another tab', async () => { await page.evaluate(() => localStorage.setItem('dv.newLastSeen', '2026-11-01T00:00:00.000Z')); state.list = [item('aaa', '01'), item('bbb', '02'), item('ccc', '03')]; await open('/'); await see('Template ccc'); await tab(/New/); await dotsAre(2, 'on the first visit'); await text('Template ccc').click(); await at('/t/ccc'); await page.getByLabel('Back').filter({ visible: true }).click(); await at('/new'); await dotsAre(2, 'back from a template'); await tab(/Home/); await tab(/New/); await dotsAre(0, 'back from another tab'); state.list = [...state.list, item('ddd', '04')]; await open('/new'); await see('Template ddd'); await dotsAre(1, 'for a later template'); });
 
-/** Browsers have no text size setting, so this multiplies every font size by the iPhone's largest (3.1). It shows boxes that do not grow, not how iOS lays them out. */
+/** Browsers have no text size setting, so this multiplies every font size that follows it by the iPhone's largest (3.1). It shows boxes that do not grow, not how iOS lays them out. */
 const enlarge = () => page.evaluate(() => {
   const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-  const texts = [...document.querySelectorAll('#root *')].filter((el) => (own(el) || el.tagName === 'INPUT') && !el.closest('[role="tab"]'));
+  const texts = [...document.querySelectorAll('#root *')].filter((el) => (own(el) || el.tagName === 'INPUT') && !el.closest('[role="tab"], [data-testid="avatar-initial"]'));
   const sizes = texts.map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
   for (const [el, size, line] of sizes) Object.assign(el.style, { fontSize: `${size * 3.1}px`, ...(line && { lineHeight: `${line * 3.1}px` }) });
   return texts.flatMap((el) => {
@@ -167,13 +167,14 @@ const enlarge = () => page.evaluate(() => {
 });
 /** Text wider than the box it belongs to runs over its neighbour or off the card. */
 const wide = (boxes) => page.evaluate((boxes) => [...document.querySelectorAll(boxes)].flatMap((box) => [...box.querySelectorAll('*')].filter((el) => el.getBoundingClientRect().right > box.getBoundingClientRect().right + 1 || el.getBoundingClientRect().left < box.getBoundingClientRect().left - 1).map((el) => el.textContent)), boxes);
+const squeezed = () => page.evaluate(() => [...document.querySelectorAll('#root svg[width]')].filter((el) => el.clientWidth && Math.abs(parseFloat(getComputedStyle(el).width) - Number(el.getAttribute('width'))) > 0.5).map((el) => `${getComputedStyle(el).width} of ${el.getAttribute('width')}`));
 for (const [n, path, ready, options] of [
   ['53', '/', () => text('aaa').waitFor()],
   ['54', '/profile', () => shows('member-card'), { signedIn: true }],
   ['55', '/t/aaa', () => shows('unlock'), { signedIn: true }],
   ['56', '/signup', () => shows('su-go')],
   ['57', '/onboarding', () => shows('ob-next'), { signedIn: true }],
-]) for (const lang of ['en', 'zh']) await step(`${n}-${lang} the largest text size fits its buttons on ${path}`, async () => { await open(path); await ready(); const cut = await enlarge(); const over = await wide('[data-testid^="stat-"], [data-testid="copy-invite"]'); await showWhole(); same(cut, [], 'cut off'); same(over, [], 'wider than its box'); }, { lang, ...options });
+]) for (const lang of ['en', 'zh']) await step(`${n}-${lang} the largest text size fits its buttons on ${path}`, async () => { await open(path); await ready(); const cut = await enlarge(); const over = await wide('[data-testid^="stat-"], [data-testid="copy-invite"]'); const thin = await squeezed(); await showWhole(); same(cut, [], 'cut off'); same(thin, [], 'squeezed icons'); same(over, [], 'wider than its box'); }, { lang, ...options });
 
 const LONG = { title: 'Treadwell · Colour-Block Photo Archive with Looping Stair Columns', titleZh: 'Treadwell · 循环阶梯列的撞色摄影档案馆整站' };
 await step('59 long titles are shown whole on New and under similar templates', async () => { state.list = [item('aaa', '01'), item('long', '05', LONG), item('ccc', '04')]; await open('/new'); await see(LONG.title); await shot('59-new'); await open('/t/aaa'); await see(LONG.title); const cut = await page.getByText(LONG.title).filter({ visible: true }).evaluateAll((all) => all.filter((el) => el.scrollHeight > el.clientHeight + 1).length); same(cut, 0, 'cut titles'); await text(LONG.title).evaluate((el) => el.scrollIntoView({ block: 'center' })); });

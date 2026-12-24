@@ -132,7 +132,8 @@ function MemberCard({ account }: { account: Account }) {
       <View style={styles.top}>
         <View style={styles.avatar} aria-hidden>
           <SvgXml xml={AVATAR_BG} width={58} height={58} style={StyleSheet.absoluteFill} />
-          <Text weight="bold" style={styles.initial}>
+          {/* eslint-disable-next-line no-restricted-syntax -- a decoration in a round picture of a fixed size, not read out; the email is next to it */}
+          <Text weight="bold" allowFontScaling={false} style={styles.initial} testID="avatar-initial">
             {account.email.trim().charAt(0).toUpperCase()}
           </Text>
         </View>
