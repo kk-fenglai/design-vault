@@ -1,0 +1,51 @@
+name: Temp template fix 1
+
+# 第 1 批模板修复的临时检查,这个 PR 里就会退掉。没有密钥,只读仓库
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/tmp-fix-1.mjs"
+      - ".github/workflows/tmp-fix-1.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tmp-fix-1
+  cancel-in-progress: true
+
+jobs:
+  run:
+    if: github.head_ref == 'kk-fenglai/dv-template-fix-1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ["gate 1", "gate 2", "gate 3", "red", "look"]
+    env:
+      NODE_NO_WARNINGS: "1"
+      JOB: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .claude/skills/site-to-template/scripts/package-lock.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+      - run: npm ci --no-audit --no-fund
+        working-directory: .claude/skills/site-to-template/scripts
+      - run: git worktree add --quiet --detach "$RUNNER_TEMP/base" HEAD^1
+      - run: node scripts/tmp-fix-1.mjs $JOB "$RUNNER_TEMP/base" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tmp-${{ matrix.job }}
+          path: ${{ runner.temp }}/result
+          retention-days: 7
+          compression-level: 0
