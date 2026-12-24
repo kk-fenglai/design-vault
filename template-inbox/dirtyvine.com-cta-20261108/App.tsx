@@ -25,7 +25,6 @@ html[lang="zh-CN"] p { text-wrap: pretty; }
 .bc-art { display: flex; gap: 18px; aspect-ratio: 384 / 179; }
 .bc-art img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; border-radius: 50% 50% 12px 12px / 32.4% 32.4% 12px 12px; }
 @media (max-width: 1023px) { .bc-art { gap: 10px; } }
-(The `.bc-art` fade from the prompt is done with motion `whileInView` below.)
 */
 import { createContext, useContext, useEffect, useState } from "react";
 import { motion } from "motion/react";

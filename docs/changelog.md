@@ -1,5 +1,12 @@
 # 更改记录
 
+## 2026-12-24 · 又有 5 个模板的样式原样复制就能用
+
+- milamend、seedlipdrinks、speakeasy、supaste 的 `Google Fonts: 网址` 换成 `@import url("网址");`,放在所有样式最前面,网址照抄
+- `dirtyvine.com-cta-20261108` 夹的是一句动画说明,字体早已导入,直接删掉那行
+- 改后用 Tailwind v4 的 PostCSS、Vite 两种用法编译都不报错,规则一条不少。预览没动,线上的模板没有替换
+- 放行名单 `gate/copied-css-known.mjs` 从 17 个减到 12 个,剩下的和平板布局一起修
+
 ## 2026-12-24 · 17 个模板的样式原样复制就能用
 
 - 免费样板 Kumo 和另外 16 个模板,`App.tsx` 里给用户复制的样式夹着一行 `Google Fonts: 网址`。它不是 CSS,原样贴进 Tailwind v4 会报错,或者 Tailwind、字体没有真的导入
