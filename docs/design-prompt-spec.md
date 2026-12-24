@@ -95,7 +95,7 @@
 ### Scene and scale
 
 - 背景色(hex)、背景层(视频 / 渐变 / 画布)
-- 参考视口(如 1440×900),内容容器的宽度和边距(px 或百分比)
+- 参考视口(如 1440×900),内容容器的最大宽度,和窗口变窄时两侧至少留多少(px 或百分比)
 - 缩放基准:`Layout scale: S = blockWidth / 1440; every size below written as n·S.` 或说明用 `clamp()`
 - WebGL:相机 fov 和位置、`1 world unit = 1 CSS px at z = 0` 之类的换算、色调映射、DPR 上限、环境光和主光
 
@@ -157,7 +157,17 @@
 
 ### Responsive
 
-参考手机视口(390×844)下:哪些元素换位置、字号变成多少、网格变几列、导航怎么折叠、竖屏时图形怎么转置。
+六个宽度都要交代,每个写数值。相邻的宽度排法相同就并成一条,写明从多少到多少:
+
+| 宽度 | 写什么 |
+|---|---|
+| 1440 | 参考视口,其余各节的数值就是它的 |
+| 1366、1280 | 沿用 1440 的排法,容器跟着窗口变窄:`width: calc(100% - 2 × 边距)` 加 `max-width`,不写死宽度。整屏固定的布局按 `min(宽 / 1440, 高 / 900)` 整体缩放,笔记本屏也矮,只按宽度算会切掉底部;16px 以下的字不跟着缩 |
+| 1024 | 写明沿用桌面排法还是平板排法。整体缩放最多用到这里,正文缩到约 12px 已是下限 |
+| 768 | 单独写平板排法:列数、标题字号、谁换到谁下面。不把桌面整屏直接缩到这么窄 |
+| 390(×844) | 哪些元素换位置、字号变成多少、网格变几列、导航怎么折叠、竖屏时图形怎么转置。大标题按屏宽定字号,最长的一行两侧都留边;写死 px 的位移和间距改成随屏宽变;放不下的代码行在自己的框里横向滚动 |
+
+左右边距在每个宽度都有,左右都要写,不在某个断点归零。最小值和建议值跟自动检查用同一份,见 `.claude/skills/site-to-template/references/gate.md` 的 `edge-gap`。
 
 ### Reduced motion / fallback
 
@@ -216,7 +226,7 @@
 - [ ] 每个动效都有触发条件、时长、延迟、缓动,多个元素时写了顺序和错开
 - [ ] 所有图标都写了组件名和尺寸;logo 是完整 SVG 或几何构成
 - [ ] 有多种做法的地方都点名了实现手法
-- [ ] 写了 Responsive 和 Reduced motion / fallback
+- [ ] Responsive 六个宽度(390、768、1024、1280、1366、1440)都有交代,每个宽度左右都有边距;写了 Reduced motion / fallback
 - [ ] 内页模板写了 States and data:数据结构和样例、空 / 加载 / 输出 / 出错 / 大量数据五种状态、主流程脚本
 - [ ] Design constraints 至少三条禁令
 - [ ] Acceptance check 给了视口,4~8 条,最后一条是没有真实品牌
@@ -241,8 +251,9 @@ With an EN / 中文 switch (English by default).
 
 ## Scene and scale
 - Background #08090b with one radial glow: `radial-gradient(60% 50% at 70% 40%, rgba(80,120,255,.18), transparent)`.
-- Reference viewport 1440×900. Content container 1200px wide (max-w-[1200px]), 120px from the top.
-- Sizes below are at 1440px and scale with `clamp()` as noted.
+- Reference viewport 1440×900. Content container at most 1200px wide and never closer than
+  24px to either side of the window (`mx-auto w-[calc(100%-48px)] max-w-[1200px]`), 120px from the top.
+- Sizes below are at 1440px; the headline is `clamp(56px, 8.33vw, 120px)`.
 
 ## Global styles
 ```css
@@ -272,7 +283,10 @@ With an EN / 中文 switch (English by default).
   420ms card (scale .96 → 1, 700ms cubic-bezier(.2,.8,.2,1)); 900ms the log starts typing at 28 ms per character.
 
 ## Responsive
-- Below 768px: card moves under the headline at 100 % width; headline 56px.
+- 1366 and 1280: same two columns; the container keeps its 1200px, 83px and 40px from the sides; headline 114px and 107px.
+- 1024: same two columns, container 976px, headline 85px.
+- 768: one column, card under the headline at 100 % width; container 720px, headline 64px.
+- 390: headline 56px, card 342px wide, 24px on both sides.
 
 ## Reduced motion / fallback
 - No tilt, no typing: the full log is shown at once.
