@@ -51,7 +51,7 @@ html, body { font-family: "Inter", "Noto Sans SC", system-ui, sans-serif; -webki
 .pr-mark { position: relative; width: 100%; max-width: 1100px; margin-top: 40px; text-align: center; z-index: 2; }
 .pr-mark-main { display: flex; flex-direction: column; align-items: center; font-size: 9rem; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; }
 .pr-mark-1 { color: #fff; }
-.pr-mark-2 { background: linear-gradient(to right, #091020 0%, #0B2551 25%, #A4F4FD 65%, #00d2ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.pr-mark-2 { padding-bottom: .2em; margin-bottom: -.2em; background: linear-gradient(to right, #091020 0%, #0B2551 25%, #A4F4FD 65%, #00d2ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .pr-grid { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1100px; margin-top: 60px; }
 .pr-card { position: relative; display: flex; flex-direction: column; min-height: 580px; padding: 50px 24px; border: 1px solid #fff; border-radius: 44px; overflow: hidden;
   background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4)); backdrop-filter: blur(14px) brightness(0.91); -webkit-backdrop-filter: blur(14px) brightness(0.91);
@@ -176,7 +176,7 @@ html[lang="zh-CN"] .h2-title { line-height: 1.3; }
 ## Pricing
 - **Layout:** `<section class="pr-section">`, centered column.
 - **Content:**
-  - Watermark `.pr-mark > .pr-mark-main`: "Your inbox." (`.pr-mark-1`, white) over "Untangled" (`.pr-mark-2`, gradient), 144px / 800 / −0.05em at desktop.
+  - Watermark `.pr-mark > .pr-mark-main`: "Your inbox." (`.pr-mark-1`, white) over "Untangled" (`.pr-mark-2`, gradient), 144px / 800 / −0.05em at desktop. A clipped gradient only paints inside its own box, so `.pr-mark-2` carries .2em of bottom padding for the tail of the g and takes it back with a negative margin.
   - Grid `.pr-grid` with three `article.pr-card` (the third also `.pr-card-top`), each: `.pr-tier`, `.pr-price`, `.pr-desc`, `ul.pr-list` of five rows (each row a `.pr-check` circle holding a white lucide `Check` 14 with stroke 3, then the text), then `button.pr-btn` "Choose plan".
     1. Starter · "Free" · "For one person getting a handle on a single busy inbox." · One account / Smart folders and search / Daily digest of what you missed / Remind me later / Mac and iPhone apps
     2. Plus · monthly "$8/mo", yearly "$80/yr" · "For freelancers and founders juggling several inboxes and clients." · Up to 5 accounts / AI summaries on every thread / Drafts in your own voice / Shared labels with one teammate / Priority support

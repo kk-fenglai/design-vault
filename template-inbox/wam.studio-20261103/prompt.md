@@ -64,7 +64,7 @@ Add this exact CSS. `.bar` places a colour bar on a CSS grid from CSS variables 
 - Every bar below is a `<div>` with class `bar` plus its colour class `bg-{token}` and an inline `style` holding the CSS variables listed for it. A bar list written as `token c / r` means `style={{ "--c": "c", "--r": "r" }}`; `| mc / mr` adds `"--mc"` and `"--mr"`.
 
 4. Content Wrapper:
-Every section uses the same inner container: `mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]` (1370px wide at 1440px, centred; from 1536px up it widens to the full width minus 35px gutters). No section has a background colour other than white; no borders and no dividers between sections.
+Every section uses the same inner container: `mx-auto w-full max-w-[1370px] px-4 md:w-[calc(100%-70px)] md:px-0 min-[1536px]:max-w-[calc(100%-70px)]` (1370px wide at 1440px, centred; from 768px up it is never closer than 35px to either side of the window, and from 1536px up it widens to the full width minus those 35px gutters). No section has a background colour other than white; no borders and no dividers between sections.
 
 5. The Navigation (`<header>`):
 - Container: `fixed inset-x-0 top-0 z-50 h-16 bg-background`
@@ -282,7 +282,7 @@ Every section uses the same inner container: `mx-auto w-full max-w-[1370px] px-4
 
 25. Responsive Notes:
 - Below 768px: the header keeps logo, language switch, search and index button; the Practice Label, Colour Stair, Projects Label, Colour Lintel and Colour Ticks sections are hidden; the overlapping layers of Practice and Feature One stack (art above text); the Hero Mark keeps its 30-column grid with 40px rows; the h1 is 30px; the Practice art switches to 8 columns and the Feature One art to 14 columns.
-- From 768px up every value is the desktop value given above; the container is 1370px up to 1535px and `calc(100% - 70px)` from 1536px up.
+- From 768px up every value is the desktop value given above; the container is the full width minus 35px gutters, at most 1370px, up to 1535px and `calc(100% - 70px)` from 1536px up.
 - Respect `prefers-reduced-motion` with the CSS block in section 2.
 
 26. Design Constraints (do not deviate):

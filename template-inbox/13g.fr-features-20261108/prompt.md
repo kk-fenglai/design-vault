@@ -110,7 +110,7 @@ Inside `<main>` place one `<section>` (the features section below) at full width
     - Capsule: a `<button type="button">` with `className="capsule {mint|citron|iris|orchid}"`, `aria-pressed={open === i}` and `aria-label="Show {label} clients"` (for example "Show SaaS clients"). Inside, five discs:
       - Arrow disc: `<span className="disc arrow">` with lucide `ArrowUp` (`size={36} strokeWidth={2}`).
       - Four mark discs: `<span className="disc" aria-hidden="true">` each holding one 40×40 inline SVG mark, `stroke="#ffffff" stroke-width="2.5" fill="none"`, in this order for every capsule: ring `<circle cx="20" cy="20" r="13"/>`; triangle `<path d="M20 7 L33 31 H7 Z"/>`; plus `<path d="M20 6 V34 M6 20 H34"/>`; stacked bars `<path d="M8 12 H32 M8 20 H26 M8 28 H20"/>`.
-    - Label (`mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]`; `t-label` is the 24px Instrument Serif rule from section 1): "SaaS", "Start-ups", "Agencies", "Impact firms" (the last one wraps to two lines).
+    - Label (`mt-[33px] w-24 -translate-x-[min(40px,calc(25vw-60px))] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]`; `t-label` is the 24px Instrument Serif rule from section 1; the `min()` shift keeps the labels on the same 12px left edge as the text on phones): "SaaS", "Start-ups", "Agencies", "Impact firms" (the last one wraps to two lines).
     - Colors in order: mint, citron, iris, orchid.
 
 6. Language (EN / 中文):

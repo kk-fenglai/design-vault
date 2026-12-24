@@ -393,7 +393,7 @@ function Row1() {
         <FreeCaption cols={[["Halbfett", "Elsewhere"], ["Follow us", { link: "On Instagram" }], ["Follow us", { link: "On Are.na" }]]} />
       </div>
       <div className={HALF}>
-        <a href="#" className="spec h-[27.6cqw] ff-wide font-[800] text-[length:24.6cqw] leading-[0.8] tracking-[-0.03em]">
+        <a href="#" className="spec h-[27.6cqw] ff-wide font-[800] text-[length:23.6cqw] leading-[0.8] tracking-[-0.03em]">
           Verbund
         </a>
         <TypeCaption name="HF Verbund" sets="14 styles, 9 sets" single={60} family={420} />
@@ -403,7 +403,7 @@ function Row1() {
 }
 
 function Row2() {
-  const bloc = useSteps("spec h-[38.2cqw] ff-wide text-[length:44cqw] leading-[0.8] tracking-[-0.02em]", [
+  const bloc = useSteps("spec h-[38.2cqw] ff-wide text-[length:32cqw] leading-[0.8] tracking-[-0.02em]", [
     "font-[900] [font-stretch:125%]",
     "font-[700] [font-stretch:100%]",
   ]);
@@ -428,7 +428,7 @@ function Row2() {
 
 function Row3() {
   const t = useT();
-  const muse = useSteps("spec h-[37.2cqw] ff-serif font-[600] text-[length:40cqw] leading-[0.9] tracking-[-0.03em]", ["italic", "not-italic"]);
+  const muse = useSteps("spec h-[37.2cqw] ff-serif font-[600] text-[length:38.6cqw] leading-[0.9] tracking-[-0.03em]", ["italic", "not-italic"]);
   return (
     <div className={ROW}>
       <div className={HALF}>
@@ -562,7 +562,7 @@ function Row8() {
   return (
     <div className={ROW}>
       <div className={HALF}>
-        <a href="#" className="spec h-[37.9cqw] ff-geo font-[700] text-[length:38cqw] leading-[0.82] tracking-[-0.03em]">
+        <a href="#" className="spec h-[37.9cqw] ff-geo font-[700] text-[length:32cqw] leading-[0.82] tracking-[-0.03em]">
           Kamm
         </a>
         <TypeCaption name="HF Kamm" sets="16 styles, 11 sets" single={60} family={480} />

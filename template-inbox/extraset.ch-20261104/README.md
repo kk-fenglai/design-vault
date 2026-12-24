@@ -18,7 +18,7 @@
 |---|---|---|
 | 0 | 满宽:Courier Prime 粗体 /L/o/f/t/ /M/o/n/o/(竖线隔字),右上红色 NEW 圆角标 | — |
 | 1 | 6px 黑描边框「HF Social」+ 自绘四箭头汇聚图标 | Verbund(Archivo 800) |
-| 2 | Bloc(Archivo 900 宽 125%,被框裁切) | Akte Cond / Std / Wide(Archivo 宽 62 / 100 / 125%) |
+| 2 | Bloc(Archivo 900 宽 125%;2026-12-24 起完整放进卡片,不再被框裁切) | Akte Cond / Std / Wide(Archivo 宽 62 / 100 / 125%) |
 | 3 | Muse(Fraunces 600 斜体) | 50% 黑描边正圆 + Schools 黑底米字胶囊 |
 | 4 | 黑底「HF」方块 + 描边框里自绘礼盒和「Gifts」 | Ruhig / Grotesk(Inter Tight 500) |
 | 5 | Ruhig / Тихо / Ήσυχα / Grotesk / Polyglot 多语种错位排 | 两张叠放:Ruhig Grotesk Mono、Ruhig Kurrent Mono(Space Mono) |

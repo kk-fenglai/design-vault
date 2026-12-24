@@ -67,7 +67,7 @@ html[lang="zh-CN"] .zh-tight { line-height: 1.12; }
 - Cycling specimens: a single global tick advances every 2000ms (`setInterval`, cleared on unmount; do not start it when `useReducedMotion()` is true). An element with a `steps` list renders `className={base + " " + steps[tick % steps.length]}`. The switch is a hard cut: no transition, no fade. All cycling elements share the same tick.
 - Header border: listen to `scroll`; when `window.scrollY > 0` the header gets `border-black`, otherwise `border-transparent`.
 - Every row is a direct child of `<main>`. A standard row container is exactly `flex flex-wrap gap-x-[14px] gap-y-[24px] px-[14px] pb-[36px]`, holding two halves. A half is `card w-full md:w-[calc(50%-7px)]` (or a column `flex w-full flex-col gap-[20px] md:w-[calc(50%-7px)]` that holds two `card w-full`).
-- A card is: a specimen link `<a href="#" class="spec …">` (height fixed in `cqw`, type touching the top edge, overflow hidden) followed by a Caption.
+- A card is: a specimen link `<a href="#" class="spec …">` (height fixed in `cqw`, type touching the top edge, overflow hidden) followed by a Caption. Every specimen word fits its card in every step: the card clips, so the widest weight and width in the `steps` list decides the size, and the word ends at 96% of the card width or less.
 - Caption: `<div class="mt-[10px] grid grid-cols-3 gap-x-[14px] text-[10px] leading-[1.1] md:mt-[20px] md:text-[14px]">` with three column `<div>`s; every line is its own `<p>`; a link line is `<p><a href="#" class="underline underline-offset-[2px]">…</a></p>`.
   - "Type caption" `(name, sets, single, family, note = "Full family")`: column 1 = `name`, `sets`; column 2 = `<div class="grid grid-cols-[auto_1fr] gap-x-[12px]">` with `<p>Single</p><p>CHF {single}</p><p>Family</p><p>CHF {family}</p>`; column 3 = `note`, link "Explore". `family` may be the dash "–", rendered as "CHF –".
 - No headings inside the grid (no h2/h3 in rows); specimen names are plain text inside the link.
@@ -98,14 +98,14 @@ No max-width wrapper: the grid is full-bleed with 14px outer padding (`px-[14px]
 <svg viewBox="0 0 120 120" fill="none" stroke="#000" stroke-width="7" aria-hidden="true"><circle cx="60" cy="60" r="10" fill="#000" stroke="none"/><path d="M60 4v36M47 27l13 13 13-13M60 116V80M47 93l13-13 13 13M4 60h36M27 47l13 13-13 13M116 60H80M93 47L80 60l13 13"/></svg>
 ```
   Caption columns: ["Halbfett", "Elsewhere"], ["Follow us", link "On Instagram"], ["Follow us", link "On Are.na"].
-- Right card: specimen `<a href="#" class="spec h-[27.6cqw] ff-wide font-[800] text-[length:24.6cqw] leading-[0.8] tracking-[-0.03em]">Verbund</a>`; type caption ("HF Verbund", "14 styles, 9 sets", 60, 420).
+- Right card: specimen `<a href="#" class="spec h-[27.6cqw] ff-wide font-[800] text-[length:23.6cqw] leading-[0.8] tracking-[-0.03em]">Verbund</a>`; type caption ("HF Verbund", "14 styles, 9 sets", 60, 420).
 
 8. Row 2 (standard row):
-- Left: `<a href="#" class="spec h-[38.2cqw] ff-wide text-[length:44cqw] leading-[0.8] tracking-[-0.02em]">Bloc</a>` with steps `["font-[900] [font-stretch:125%]", "font-[700] [font-stretch:100%]"]`; type caption ("HF Bloc", "8 styles, 12 sets", 60, 300).
+- Left: `<a href="#" class="spec h-[38.2cqw] ff-wide text-[length:32cqw] leading-[0.8] tracking-[-0.02em]">Bloc</a>` with steps `["font-[900] [font-stretch:125%]", "font-[700] [font-stretch:100%]"]`; type caption ("HF Bloc", "8 styles, 12 sets", 60, 300).
 - Right: `<a href="#" class="spec h-[38.2cqw] ff-wide text-[length:15cqw] leading-[0.86] tracking-[-0.02em]">` with steps `["font-[600]", "font-[800]"]` and three lines `<span class="block [font-stretch:62%]">Akte Cond</span>`, `<span class="block [font-stretch:100%]">Akte Std</span>`, `<span class="block [font-stretch:125%]">Akte Wide</span>`; type caption ("HF Akte", "48 styles, 6 sets", 60, 940).
 
 9. Row 3 (standard row):
-- Left: `<a href="#" class="spec h-[37.2cqw] ff-serif font-[600] text-[length:40cqw] leading-[0.9] tracking-[-0.03em]">Muse</a>` with steps `["italic", "not-italic"]`; type caption ("HF Muse", "20 styles, 4 sets", 60, 640).
+- Left: `<a href="#" class="spec h-[37.2cqw] ff-serif font-[600] text-[length:38.6cqw] leading-[0.9] tracking-[-0.03em]">Muse</a>` with steps `["italic", "not-italic"]`; type caption ("HF Muse", "20 styles, 4 sets", 60, 640).
 - Right: a `<div class="card w-full md:w-[calc(50%-7px)]">` whose first child is `<a href="#" class="flex h-[37.2cqw] items-center gap-[2cqw]">` holding `<span class="grid size-[37cqw] shrink-0 place-items-center rounded-full border-[0.86cqw] border-black ff-grot font-[500] text-[length:11cqw]">50%</span>` and `<span class="grid h-[35.4cqw] flex-1 place-items-center rounded-[6cqw] bg-black text-background ff-grot font-[500] text-[length:11cqw]">Schools</span>` (each span holds only its text). Caption columns: ["Back to class!"], ["Every family at", "half price for students"], ["Show your card", link "Details"].
 
 10. Row 4 (standard row):
@@ -137,7 +137,7 @@ No max-width wrapper: the grid is full-bleed with 14px outer padding (`px-[14px]
   Type caption ("HF Hain", "16 styles, 4 sets", 60, 480).
 
 14. Row 8 (standard row):
-- Left: `<a href="#" class="spec h-[37.9cqw] ff-geo font-[700] text-[length:38cqw] leading-[0.82] tracking-[-0.03em]">Kamm</a>`; type caption ("HF Kamm", "16 styles, 11 sets", 60, 480).
+- Left: `<a href="#" class="spec h-[37.9cqw] ff-geo font-[700] text-[length:32cqw] leading-[0.82] tracking-[-0.03em]">Kamm</a>`; type caption ("HF Kamm", "16 styles, 11 sets", 60, 480).
 - Right: `<a href="#" class="spec h-[37.9cqw] ff-serif italic font-[900] text-[length:36cqw] leading-[0.86] pl-[2cqw]">Opal</a>` plus, inside the link at `absolute left-[30cqw] top-[2cqw] w-[66cqw]`, this exact SVG (a swash stroke):
 ```html
 <svg viewBox="0 0 300 120" fill="none" aria-hidden="true"><path d="M6 108C70 30 170 4 294 26" stroke="#000" stroke-width="9" stroke-linecap="round"/></svg>

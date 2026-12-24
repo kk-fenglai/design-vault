@@ -1,5 +1,14 @@
 # 更改记录
 
+## 2026-12-24 · 修第 1 批 11 个模板:标题不缺笔画,正文不贴边,没有占位句
+
+- 起因:完成度检查扫出 20 个模板有真问题,先修 Halden、Halbfett、Pogo、Melli、Treadwell、Vistareel、Perigee、Quell、Helm North、Lanternloop、Plover
+- 标题被切:裁切框按实际笔画留空,或者把字收进框里。Halbfett 四张卡片的字最宽只到卡片的 96%,Vistareel 在 1024 到 1439 宽按窗口缩放整屏
+- 正文贴边:Helm North 从 768 宽起两侧至少留 35px,其余只改手机。Lanternloop 另修了一行冲出屏幕的代码
+- Halden 的占位句换成 16 句中英文说明
+- 每个模板的 `App`、`preview.html`、`prompt.md` 一起改。Halbfett 重做了封面
+- 线上没有替换,要站长另外同意。Treadwell 改过后 `verdict.json` 对不上,再上传要重新走评审
+
 ## 2026-12-24 · 改模板、改 App 的 PR 自动检查成品
 
 - 起因:PR 改模板或改 App 时 GitHub 上没有检查,本机内存又常常不够跑

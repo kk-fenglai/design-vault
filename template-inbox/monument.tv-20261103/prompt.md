@@ -43,6 +43,11 @@ The "scene" CSS (every scene is a 100vh block pinned inside a taller scroll trac
 .track:nth-of-type(3) { z-index: 2; } .track:nth-of-type(4) { z-index: 3; } .track:nth-of-type(5) { z-index: 4; } .track:nth-of-type(6) { z-index: 5; } .track:nth-of-type(7) { z-index: 6; } .track + footer.track { z-index: 6; }
 .scene { position: sticky; top: 0; height: calc(100vh / var(--z, 1)); width: 100%; overflow: hidden; }
 .rail-h { height: calc(100vh / var(--z, 1) - 30px); }
+:root { --keep: max(1, 1 / var(--z, 1)); }
+html [class~="text-[10.5px]"] { font-size: calc(10.5px * var(--keep)); }
+html [class~="text-[12px]"] { font-size: calc(12px * var(--keep)); }
+html [class~="text-[13px]"] { font-size: calc(13px * var(--keep)); }
+html [class~="text-[15px]"] { font-size: calc(15px * var(--keep)); }
 html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
 @media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
@@ -140,7 +145,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
   1. `bg-oxblood text-orange` — "Contact" — "Get in touch with us" — "Send a note"
   2. `bg-teal text-cream` — "Pitch us" — "Your ideas are welcome" — "Pitch an idea"
   3. `bg-amber text-rust` — "Casting" — "Want to be on television?" — "Apply to cast"
-- Inside each band: a `relative h-[300px]` header row with the line-1 `<h2>` at `absolute left-[102px] top-[60px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:text-[72px]` and the 140×136 arrow SVG from section 7 (`fill="currentColor"`) at `absolute right-[102px] top-[82px] max-md:hidden`; under it, the expanded content `pl-[102px] pb-[60px] max-md:pl-6`: line 2 as `<h3 className="font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] w-[1058px] max-md:w-auto max-md:text-[56px]">` and the black-variant button with the band's button label (`mt-10`).
+- Inside each band: a `relative h-[300px] max-md:h-auto max-md:px-6` header row with the line-1 `<h2>` at `absolute left-[102px] top-[60px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:text-[72px]` and the 140×136 arrow SVG from section 7 (`fill="currentColor"`) at `absolute right-[102px] top-[82px] max-md:hidden`; under it, the expanded content `pl-[102px] pb-[60px] max-md:px-6`: line 2 as `<h3 className="font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] w-[1058px] max-md:w-auto max-md:text-[56px]">` and the black-variant button with the band's button label (`mt-10`).
 
 13. The Footer (`<footer className="track">`, track height 2025px, `margin-top: -2025px`):
 - Scene container: `scene bg-black pinstripe-cream text-cream text-[12px]` (12px is the footer base size; every child sets its own) with `clip-path: polygon(0 G0, 33% G1, 66% G2, 100% G3, 100% 100%, 0 100%)` (a 6-vertex shape whose top edge is a polyline through four x positions) where each G goes 100%→0%: G1 over progress 0.4–0.95, G0 over 0.45–1, G3 over 0.45–1, G2 over 0.5–1 (linear each). Everything inside the scene except the right rail sits in one `absolute inset-0` content block that gets `transform: translateY(G0 × 14.4px)` (G0 as the 0–100 number), so the content hangs below the rising edge and settles into place at progress 1. The four labels Address, Explore, Follow us, Say hello are `<h3>` elements (`font-sans text-[16.5px] font-normal`).
@@ -153,7 +158,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 
 14. Responsive Notes:
 - Below `md`: no scene is pinned (`.scene` becomes `position: relative; height: auto`), every track's height is `auto`, every clip-path and transform written by the scroll loop is cleared, headlines drop to 72px, the left rail is replaced by the 60px top bar, the right rail is hidden, and scenes stack with `px-6 py-16`.
-- Wider than 1440px: the whole 1440×900 layout scales up. On load and on resize set `k = width > 1440 ? max(1, min(width / 1440, height / 900)) : 1`, then `document.documentElement.style.zoom = k` and `--z: k` on the same element (`.scene` and `.rail-h` divide `100vh` by `--z` so they still fill the viewport). At 1920×1080 k = 1.2 (headline 216px), at 2560×1440 k = 1.6 (headline 288px).
+- From 1024px up the whole 1440×900 layout scales to fit the window, down as well as up; without it a laptop screen cuts the bottom of the headlines and the role column. On load and on resize set `k = width >= 1024 ? max(0.7, min(width / 1440, height / 900)) : 1`, then `document.documentElement.style.zoom = k` and `--z: k` on the same element (`.scene` and `.rail-h` divide `100vh` by `--z` so they still fill the viewport). Type under 16px (10.5, 12, 13 and 15px) must not shrink with it: the one `--keep` rule in the CSS above divides the zoom back out while k is below 1 and does nothing at k ≥ 1. Give any other size under 16px a line in that rule. At 1366×768 k = 0.853, at 1280×800 k = 0.889, at 1440×900 k = 1, at 1920×1080 k = 1.2 (headline 216px), at 2560×1440 k = 1.6 (headline 288px).
 - Respect `prefers-reduced-motion`: the menu overlay opens without the clip animation (`duration: 0`) and the video keeps its poster (`autoPlay` is not set).
 
 15. Language (EN / 中文):

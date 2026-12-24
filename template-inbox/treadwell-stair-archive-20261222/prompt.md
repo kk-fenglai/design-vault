@@ -168,7 +168,7 @@ html[lang="zh-CN"] .card .say, html[lang="zh-CN"] .panel a { letter-spacing: 0; 
   .menu-btn[aria-expanded="true"] .bars i:nth-child(1) { transform: translateY(calc(7 * var(--u) - 1px)) rotate(45deg); }
   .menu-btn[aria-expanded="true"] .bars i:nth-child(3) { transform: translateY(calc(-7 * var(--u) + 1px)) rotate(-45deg); }
   .hero { position: relative; left: 0; top: 0; width: 100%; padding: calc(84 * var(--u)) 18px 18px; }
-  h1 { font-size: min(14.8vw, 9svh); }
+  h1 { font-size: min(14.3vw, 9svh); }
   html[lang="zh-CN"] h1 { font-size: min(15.7vw, 9svh); }
   .hero p { margin-top: calc(18 * var(--u)); max-width: 560px; font-size: calc(15.5 * var(--u)); line-height: 1.42; }
   .acts { margin-top: calc(18 * var(--u)); }
@@ -278,7 +278,7 @@ html[lang="zh-CN"] .card .say, html[lang="zh-CN"] .panel a { letter-spacing: 0; 
 - 0ms header drops; 100ms columns slide in 160px (odd ones from above, even ones from below) and fade over 1600ms; 300–555ms headline lines; 720ms paragraph; 840ms buttons.
 
 ## Responsive
-- Portrait windows (390×844 reference): `--u` becomes `100vw / 390`, at most 1.5px. The header shrinks to 60px, 12px from the sides, and keeps the wordmark, the switch and "Menu". The copy sits on top with 18px side padding, headline min(14.8vw, 9svh) (58px at 390), paragraph 15.5px. The three columns fill the rest of the screen, at least 34 % of the window tall, tile radius 16px, captions 9.6cqw.
+- Portrait windows (390×844 reference): `--u` becomes `100vw / 390`, at most 1.5px. The header shrinks to 60px, 12px from the sides, and keeps the wordmark, the switch and "Menu". The copy sits on top with 18px side padding, headline min(14.3vw, 9svh) (56px at 390, so "Every step" keeps the same 18px on the right), paragraph 15.5px. The three columns fill the rest of the screen, at least 34 % of the window tall, tile radius 16px, captions 9.6cqw.
 - Landscape phones under 560px tall: the utility row, main links and header buttons hide; the header is 60px.
 
 ## Reduced motion / fallback

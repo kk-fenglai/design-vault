@@ -135,7 +135,7 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
   ```html
   <img src="https://images.unsplash.com/photo-1543346242-2b8e41fb91ca?w=2400&amp;h=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="band-photo">
   ```
-- Sample classes `sample mt-6 max-h-[9.6em] overflow-hidden font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]`, defaults weight `400`, align left, text: "DAYTON, OHIO. — “I bounce a little higher every morning. By next summer I will clear the garden fence.” So said Lou Pemberton, nine years old and the newest hope of the neighbourhood pogo league. He practises behind the bakery on Elm Street, where the pavement is smooth and the baker keeps score on a chalkboard."
+- Sample classes `sample mt-6 -mr-[0.12em] max-h-[9.6em] overflow-hidden pr-[0.12em] font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]`, defaults weight `400`, align left, text: "DAYTON, OHIO. — “I bounce a little higher every morning. By next summer I will clear the garden fence.” So said Lou Pemberton, nine years old and the newest hope of the neighbourhood pogo league. He practises behind the bakery on Elm Street, where the pavement is smooth and the baker keeps score on a chalkboard."
 - Toolbar in `<div class="mt-auto pt-8 text-center">`, justify `justify-center`.
 
 13. BOING block (`<section data-tone="dark" class="overflow-hidden bg-lemon px-4 pb-12 pt-10 md:min-h-[720px]">`):
@@ -145,12 +145,12 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
   <img src="https://images.unsplash.com/photo-1594352482403-21fa735068ce?w=2600&amp;h=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="band-photo band-photo--wide">
   ```
 
-14. Green sample list (`<div data-tone="dark" class="relative bg-white pt-8">`), two children:
+14. Green sample list (`<div data-tone="dark" class="relative bg-white">`), two children:
 - Track: `pointer-events-none absolute inset-0 z-10` (`aria-hidden`) holding `<div class="sticky top-[16vh] ml-auto mr-2 w-[24vw] max-w-[420px] md:mr-[14vw] md:w-[24vw]">` with this exact photo of a wooden clown toy (static, it stays in view while the list scrolls under it):
   ```html
   <img src="https://images.unsplash.com/photo-1585826728922-fe44c53a2f59?w=800&amp;h=1120&amp;q=80&amp;auto=format&amp;fit=crop" alt="" class="jack-photo">
   ```
-- List: `relative overflow-hidden px-4 pb-8 md:px-6`, fourteen `<div class="row">` lines (color, size and spacing from `.row`), each with inline weight / style:
+- List: `relative overflow-hidden px-4 pb-8 pt-8 md:px-6` (the top padding belongs on this clipped box, not on its parent: the letters stand taller than their 0.62 line boxes, and without it the first line loses its tops), fourteen `<div class="row">` lines (color, size and spacing from `.row`), each with inline weight / style:
   1. "Lighthouse Keeper" — `font-weight: 300`
   2. "Raspberry ripple" — `font-weight: 300`, italic
   3. "Seventh Heaven" — `font-weight: 400`
@@ -174,7 +174,7 @@ Blocks are full-bleed (no centered page container). Only the weights list uses `
   - `y*` "Doors open 7" `y:` "30 PM"
 
 16. Ad tester 1 (`<section data-tone="dark" class="grid grid-cols-1 gap-4 bg-white p-4 md:min-h-[680px] md:grid-cols-12 md:gap-8">`):
-- Left `flex flex-col md:col-span-7`: toolbar first (justify `justify-start`), then sample `sample mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]`, defaults weight `600i`, align left, text: "Jump Higher… In Just 7 Days! Send For Our 2 Free Spring Secrets Today — Only $1 For The Booklet, $5 For The Full Kit"
+- Left `flex flex-col md:col-span-7`: toolbar first (justify `justify-start`), then sample `sample mt-6 -mr-[0.12em] max-h-[6.9em] overflow-hidden pr-[0.12em] font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]`, defaults weight `600i`, align left (the 0.12em right padding, taken back by the negative margin, leaves room for the slant of italic letters at the end of a line; the box would cut it otherwise), text: "Jump Higher… In Just 7 Days! Send For Our 2 Free Spring Secrets Today — Only $1 For The Booklet, $5 For The Full Kit"
 - Right `flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:col-span-5` with this exact photo of a jumping child:
   ```html
   <img src="https://images.unsplash.com/photo-1611596534346-94839c5622ab?w=800&amp;h=800&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=faces" alt="" class="ad-photo">

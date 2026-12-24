@@ -62,7 +62,7 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 ## 4. Intro and logo strip
 
 - Intro padding `clamp(56px, 7vw, 104px) 20px clamp(48px, 5.6vw, 84px)`, centred. A row with hairlines fading out to both sides (220 px gradients from transparent to `#e6e7ea`): four 22 px circular avatars overlapping by 6 px (the four quadrants of the avatar sheet via `background-size: 200% 200%`, white 2 px ring, popping in from scale 0 over 0.5 s, 80 ms apart, when the intro enters view), a 1 × 16 px hairline divider, and **"Used by 1,000+ sales teams"** (17 px, grey), 14 px gaps.
-- Headline, serif, `clamp(40px, 4.7vw, 68px)`, line-height 0.92, letter-spacing −0.045em, 26 px below the row, two lines: **"All-in-One CRM"** / **"for Sales Teams"**. Each line is a mask (`overflow: hidden`, 0.07em bottom padding) whose inner span slides up from `translateY(110%)` over 1 s, the second 90 ms later.
+- Headline, serif, `clamp(40px, 4.7vw, 68px)`, line-height 0.92, letter-spacing −0.045em, 26 px below the row, two lines: **"All-in-One CRM"** / **"for Sales Teams"**. Each line is a mask (`overflow: hidden; padding: .12em 0 .2em; margin: -.12em 0 -.13em`, the second line `margin-top: -.25em`) whose inner span slides up from `translateY(140%)` over 1 s, the second 90 ms later. The line-height is tighter than the letters, so the mask needs that room above and below or it shaves the tops of the capitals; the negative margins keep the lines where they are.
 - Logo strip: full-bleed row (`margin: 0 −6px`) between two hairlines, `overflow: hidden`; cells 224.5 × 67 px separated by right hairlines; the track holds three copies of the set and scrolls left endlessly (`translateX(−33.333%)` over 26 s, linear). Seven invented wordmarks in `#a3a6ae`, glyph and word 8 px apart: "Orbita" (ring-and-dot glyph, 21 px / 400), "Quillhub" (filled disc with a white compass needle, 19 px / 600, −0.04em), "Bascule" (circle with a rising line, 19 px / 500), "tessera" (serif 24 px, lowercase), "MONOROW" (16 px / 600 caps, .06em), "INTERLOCK" (11.5 px / 500 caps, .32em, with a barcode square), "clove" (chain-link glyph, 21 px / 500, −0.05em). Hovering a cell turns it ink on `#f6f6f7` (0.3 s).
 
 ## 5. Features
@@ -71,12 +71,12 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 
 - **Tab bar**: a solid blue bar `width: 100%; max-width: 580px; height: 52px; padding: 6px` with four equal tabs ("Outreach", "Automation", "Analytics", "Integrations", white 14 px / 500). A white slab sits under the active tab and slides with `translateX(i·100%)` over 0.55 s; the active label turns ink. A 2 px white progress line sits 2 px from the bottom of the bar under the active tab and fills (`scaleX` 0 → 1) over 4.2 s, then the next tab activates automatically; hovering the bar pauses it, and clicking any tab stops the auto-advance for good.
 - **Heading** (serif, `clamp(34px, 3.75vw, 54px)`, line-height 1.02, −0.04em, max 8.7em, `clamp(34px, 4vw, 56px)` below the tabs) and **paragraph** (17.5 px grey, max 27.5em, 20 px below). On tab change both take `opacity 0; translateY(14px); filter: blur(6px)` over 0.35 s, swap text, and return.
-- **Four feature items** in a 2 × 2 grid (gap 30 px 28 px) pinned to the bottom of the column (`margin-top: auto`, at least 44 px above): a 20 px blue line icon (sparkle burst, two people, bar chart, smiley; 1.6 stroke), a 16.5 px / 500 label 12 px below and the grey line "Small description in here" (14.5 px).
-- Content per tab (heading · paragraph · four labels · chart tag · bar heights Mon–Sun in % · highlighted day · dashed-line height):
-  1. "Enhanced your team productivity" · "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction." · Insights, Engagement, Performance, Satisfaction · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
-  2. "Automate the busywork away" · "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers." · Sequences, Reminders, Routing, Hand-offs · "Tasks saved" · 40, 48, 62, 70, 96, 30, 22 · Fri · 38 %
-  3. "See the whole pipeline clearly" · "Live dashboards show where every deal stands and which ones need attention before the week is out." · Forecasts, Dashboards, Win rates, Cohorts · "Pipeline" · 30, 44, 58, 88, 72, 90, 64 · Thu · 50 %
-  4. "Plug into the tools you use" · "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet." · Calendar, Inbox, Telephony, Billing · "Syncs" · 52, 92, 66, 60, 78, 36, 44 · Tue · 30 %
+- **Four feature items** in a 2 × 2 grid (gap 30 px 28 px) pinned to the bottom of the column (`margin-top: auto`, at least 44 px above): a 20 px blue line icon (sparkle burst, two people, bar chart, smiley; 1.6 stroke), a 16.5 px / 500 label 12 px below and a short grey line (14.5 px). Label and grey line both change with the tab.
+- Content per tab (heading · paragraph · four labels, each with its grey line · chart tag · bar heights Mon–Sun in % · highlighted day · dashed-line height):
+  1. "Enhanced your team productivity" · "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction." · Insights ("Trends worth acting on"), Engagement ("Who replies, who goes quiet"), Performance ("Results for every rep"), Satisfaction ("How customers feel") · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
+  2. "Automate the busywork away" · "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers." · Sequences ("Follow-ups sent on time"), Reminders ("A nudge before it's late"), Routing ("Each lead to the right rep"), Hand-offs ("Notes move with the deal") · "Tasks saved" · 40, 48, 62, 70, 96, 30, 22 · Fri · 38 %
+  3. "See the whole pipeline clearly" · "Live dashboards show where every deal stands and which ones need attention before the week is out." · Forecasts ("What is likely to close"), Dashboards ("Every deal on one screen"), Win rates ("Where deals are won or lost"), Cohorts ("Customers grouped by type") · "Pipeline" · 30, 44, 58, 88, 72, 90, 64 · Thu · 50 %
+  4. "Plug into the tools you use" · "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet." · Calendar ("Meetings land on the deal"), Inbox ("Emails filed by contact"), Telephony ("Calls logged as you talk"), Billing ("Invoices beside each deal") · "Syncs" · 52, 92, 66, 60, 78, 36, 44 · Tue · 30 %
 - **Image card**: the statues collage, `min-height: clamp(340px, 37.5vw, 540px)`, `overflow: hidden`, drawn on an inner layer with `inset: −12px` so it can shift up to 10 px against the pointer (0.9 s transition). Over its top-right corner (inset `clamp(14px, 2vw, 28px)`) floats a **glass chart card** (54 % wide, max 340 px, `perspective: 900px`): a frosted frame (7 px padding, `rgba(255,255,255,.34)`, `backdrop-filter: blur(14px)`, 10 px radius, `0 18px 40px rgba(20,22,28,.16)`) around a white panel (6 px radius, padding 18 px 14 px 10 px) with seven bars (`clamp(120px, 11vw, 160px)` tall area, 8 px gaps, 6 px radius, `#eceef1`; the highlighted day blue with a 6 px white dot 7 px from its top and a 10 × 1.5 px white dash 18 px from its top), a 1.5 px dashed white guide line across the bars with a blue pill tag (10.5 px / 500 white, 3 px 8 px padding) at its left end, and weekday labels beneath (10.5 px grey). Bars animate to new heights over 0.9 s with a 45 ms stagger; the guide line moves with them. With the pointer over the features section the card moves up to 14 px with the pointer and tilts up to 5° (`rotateY(nx·5deg) rotateX(−ny·5deg)`); on leave everything returns.
 - Every element marked for reveal (tab bar, heading, paragraph, the four items, the image card) fades and rises 26 px into place over 0.9 s when scrolled into view (IntersectionObserver, bottom margin −60 px), staggered 70 ms apart.
 
@@ -111,7 +111,6 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
   "Automation": "自动化",
   "Analytics": "分析",
   "Integrations": "集成",
-  "Small description in here": "这里是一句简短说明",
   "Classical sandstone statues under a cloudy sky": "云天下的砂岩古典雕像",
   "Mon": "周一",
   "Tue": "周二",
@@ -129,6 +128,22 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
   "Status": "运行状态",
   "Enhanced your team productivity": "提升团队的工作效率",
   "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
+  "Trends worth acting on": "值得跟进的趋势",
+  "Who replies, who goes quiet": "谁在回应，谁没了消息",
+  "Results for every rep": "每位销售的成绩",
+  "How customers feel": "客户的真实感受",
+  "Follow-ups sent on time": "跟进消息按时发出",
+  "A nudge before it's late": "到期之前先提醒",
+  "Each lead to the right rep": "线索分给合适的销售",
+  "Notes move with the deal": "备注跟着交易走",
+  "What is likely to close": "哪些交易有望成交",
+  "Every deal on one screen": "一屏看完所有交易",
+  "Where deals are won or lost": "在哪一步赢单或丢单",
+  "Customers grouped by type": "按类型给客户分组",
+  "Meetings land on the deal": "会议自动记到交易里",
+  "Emails filed by contact": "邮件按联系人归档",
+  "Calls logged as you talk": "通话自动留下记录",
+  "Invoices beside each deal": "账单就在交易旁边",
   "Insights": "洞察",
   "Engagement": "投入度",
   "Performance": "业绩",
