@@ -133,6 +133,10 @@ await step('43 a license exception is shown and goes along with everything copie
 await step('44 downloads are pointed to the website, only where there are any', async () => { state.list = [item(SAMPLE, '05'), ...state.list]; await open('/t/aaa'); await see('log in to the website with the same account'); await open(`/t/${SAMPLE}`); await see('go to the website.'); await open('/t/snip'); await see('Sign up free with your email'); same(await text('To download files').count(), 0, 'download note'); });
 await step('45 the welcome screen gives way to Home once signed in', async () => { await open('/welcome'); await see('Surprise me'); await at('/'); }, { signedIn: true });
 
+const search = (q) => page.getByLabel('Search templates…').filter({ visible: true }).fill(q);
+await step('50 search finds words that stand apart, and words of the description', async () => { state.list = [...state.list, item('ddd', '04', { title: 'Coffee, dark roast', titleZh: '深烘咖啡', scope: 'site', category: '餐饮' }), item('eee', '05', { description: 'Warm paper lanterns' })]; await open('/'); await search('dark coffee'); await see('Coffee, dark roast'); await gone('Template aaa'); await search('lanterns'); await see('Template eee'); await gone('Coffee, dark roast'); });
+await step('51 a search with no exact match says what is listed instead; one with no match suggests a category', async () => { state.list = [item('fff', '06', { title: 'Plans', category: '价格表' }), item('ggg', '07', { title: 'Candles', scope: 'site', category: '电商' })]; await open('/'); await search('e-commerce pricing'); await see('exact matches'); await see('Plans'); await see('Candles'); await search('florist'); await see('No matching templates. Try these categories'); await button('E-commerce'); await see('Candles'); await gone('Plans'); });
+
 await browser.close();
 api.close();
 console.log(failed ? `${failed} FAILED` : 'ALL OK');

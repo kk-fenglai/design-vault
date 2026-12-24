@@ -13,6 +13,8 @@ on:
       - "src/lib/login-code.ts"
       - "src/lib/password-rules.ts"
       - "src/lib/search-state.ts"
+      - "src/lib/search-words.ts"
+      - "src/lib/search.ts"
       - "src/lib/site-config.ts"
       - "src/lib/tool-names.ts"
       - "src/lib/types.ts"
