@@ -110,8 +110,8 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
 - 导航项、页脚链接写通用词:Product / Pricing / Docs / Blog / Changelog / Careers / Privacy
 - 按钮:Get started / Start free trial / Book a demo / Learn more / Subscribe
 - 版权行:`© 2026 Acme Inc. All rights reserved.`
-- 数字类(stats):随便编但要合理:`12k+`、`99.9%`、`4.8/5`
-- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」)
+- 数字类(stats):证明产品好的数字不编,比如客户数、评分、可用率、增长率。原站那个位置是这类大数字时,格数和字号照旧,改放产品能做的具体事情,比如「导出 PDF 和 CSV」「改过的地方能退回」。界面演示里的数据可以编,比如图表、价格、订单数。只管新模板,2026-12-24 以前的模板不用回头改
+- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」),不写数字和成绩
 - 语言照 `SKILL.md`「双语」一节
 
 ## 图片占位怎么写
