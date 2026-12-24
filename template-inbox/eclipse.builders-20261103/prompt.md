@@ -60,8 +60,8 @@ Add this exact custom CSS for the two scrolling text bands:
 ```css
 .giant-news { font-family: var(--font-serif); font-style: italic; font-weight: 100; font-size: 560px; line-height: .77; letter-spacing: -.04em;
   background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-style: normal; font-weight: 400; font-size: 440px; line-height: .98; }
-@media (max-width: 767px) { .giant-news { font-size: 150px; } html[lang="zh-CN"] .giant-news { font-size: 118px; } }
+html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-style: normal; font-weight: 400; font-size: 432px; line-height: 1; }
+@media (max-width: 767px) { .giant-news { font-size: 150px; } html[lang="zh-CN"] .giant-news { font-size: 116px; } }
 ```
 
 2d. The "focus-cycle" CSS (investor names drift in and out of focus, no JS):
