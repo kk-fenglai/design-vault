@@ -625,7 +625,7 @@ function Award() {
         <p className="display relative mt-6 text-[28px] leading-[32px] md:absolute md:left-[5%] md:top-[630px] md:mt-0 md:max-w-[1100px] md:text-[55px] md:leading-[60px]">
           {t("Named one of the ten most inventive studios in the region by Studio Quarterly.")}
         </p>
-        <a href="#harbour-pavilion" className="group mt-10 block md:absolute md:right-0 md:top-0 md:mt-0 md:w-[480px]">
+        <a href="#harbour-pavilion" className="group mt-10 block md:absolute md:right-0 md:top-0 md:mt-0 md:w-[min(480px,65.6%_-_12px)]">
           <div className="overflow-hidden aspect-[16/9] md:aspect-[480/360] bg-mist">
             <img className="fade h-full w-full object-cover" src="https://picsum.photos/id/1054/960/720" alt={t("Weathered concrete facade with windows")} loading="lazy" />
           </div>
