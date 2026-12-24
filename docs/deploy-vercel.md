@@ -138,4 +138,4 @@
 
 1. 数据库:`pg_dump "<Neon 正式连接串>" > dv.sql`,导入 RDS 或 Lightsail 上的 Postgres,改 `DATABASE_URL`
 2. 文件:`rclone sync r2:design-vault s3:<新桶>`;S3 桶配同样的 CORS;改 `S3_*`(`S3_ENDPOINT` 留空、`S3_REGION` 填真实区域)
-3. 应用:留在 Vercel,或按 `docs/deploy-aws.md` 在 Lightsail 上 `pnpm build && pnpm start`(不再需要 `STORAGE_DIR`)
+3. 应用:留在 Vercel,或按 `docs/deploy-aws.md` 在 Lightsail 上 `pnpm build && pnpm start`(不再需要 `STORAGE_DIR`)。前面的服务器必须覆盖访客带来的 `X-Forwarded-For`,写法见 `docs/deploy.md` 第 4 节

@@ -64,7 +64,7 @@ server {
         proxy_pass http://127.0.0.1:3000;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
@@ -75,7 +75,9 @@ sudo ln -s /etc/nginx/sites-available/design-vault /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-> `X-Forwarded-For` 必须由 nginx 设置:登录失败锁定按这个 IP 计数。不要让 3000 端口直接暴露到公网(安全组只开 80/443)。
+> **`X-Forwarded-For` 必须由最前面的服务器覆盖,不能追加。** 登录失败锁定、发码上限和注册名额都按这个头里的第一个地址算。nginx 写 `$remote_addr`,不要写 `$proxy_add_x_forwarded_for`:它把真实地址追加在访客自己带来的值后面,按网络地址的锁就可以被伪造。Caddy 的 `reverse_proxy` 默认会覆盖。不要让 3000 端口直接暴露到公网(安全组只开 80/443)。
+>
+> 前提:这份示例是 nginx 直接面对访客。前面再加 CDN 或负载均衡时,`$remote_addr` 会变成那一层的地址,所有访客会共用一把锁,要另外配置。
 
 ### 让 nginx 直接托管模板文件(模板多了以后建议开)
 
