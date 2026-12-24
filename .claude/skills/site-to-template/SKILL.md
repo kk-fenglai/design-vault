@@ -32,7 +32,7 @@ node <本 SKILL.md 所在目录>/scripts/check-latest.mjs
 - 不复制对方的 HTML 结构、类名、CSS 原文(效果用自己的 CSS 重写,参数可以一样)
 - 不复制任何文案:标题、按钮、导航项、页脚链接、版权行全部换成自己按行业写的原创文案,长度和原文相近即可
 - 不下载、不引用对方的图片、视频、logo、字体文件。图片和视频换成新素材,来源在第 2 步问用户(网上图库 / 用户自己的文件 / 渐变占位,见 `references/assets.md`);logo 自己画一个简单 SVG
-- 原站截图只存在会话 scratchpad 里做对照,第 6 步最终打分达标后用 `scripts/cleanup-temp.py` 删除,**输出目录里不能有原站截图**
+- 原站截图只存在会话 scratchpad 里做对照,质量关卡通过后用 `scripts/cleanup-temp.py` 删除,**输出目录里不能有原站截图**
 - 输出目录里对方域名只允许出现在 README 的「来源」一行
 - 用户要求「直接克隆」「把源码扒下来」也不做,解释一句然后按视觉语言重建
 
@@ -161,7 +161,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 
 它打印 PASS / WARN 表和得分:色板、字号阶梯、容器、导航、区块数量 / 角色 / 列数 / 高度 / 动效、按钮、圆角、阴影和渐变的克制项、手机端折叠。最后一行是**结论**:得分 ≥ 98(用户 2026-10-24 定的门槛)且色板、字号、区块数量没有 WARN 时打印「量化达标」并以 0 退出,否则打印「未达标」和原因并以 2 退出。**量化达标不等于可以上传,还要做完 `taste.md` 第 3 节的品味检查(字体、空和假、图片加载、风格统一;用户 2026-11-13 定)和 verify.md 第 7 节的人工检查**(用户 2026-10-30 定);`--map` 只用于真的错位,不能用来消除 WARN。WARN 项按 verify.md 的说明逐个处理,改到达标为止(不限轮数,每轮后告诉用户当前分数)。再并排看原站和预览的截图确认留白节奏,用 `browser_network_requests` 确认没有请求对方域名。
 
-**这一步先不清理**:第 6 步编译后还要用 `site-capture/{domain}/` 里的原站数据再打一次分。
+**这一步先不清理**,原站数据后面还要用,什么时候删见「质量关卡」第 5 条。
 
 ### 质量关卡(上传前必须过,用户 2026-12-20 定)
 
@@ -171,7 +171,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
 3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
 4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户
-5. 有原站数据时,清理(`cleanup-temp.py`)放在关卡通过之后
+5. 清理(`cleanup-temp.py`)放在 `status` 结论是 `pass` 之后。第 6 步的最终打分和 live 线每一轮的 `compare` 都要读 `site-capture/{domain}/` 里的原站数据,删早了只能重新采集
 
 ### 第 6 步 · 打包 + 交接
 
@@ -189,14 +189,6 @@ node "$S/make-cover.mjs" <输出目录>/preview.html <输出目录>/cover.webp -
 
 **最终打分(上传前必须做)**:编译会改写样式,所以对**编译后的** preview.html 重新采集一次(1440 和 390,同第 5 步),再跑 compare.js(真错位时才沿用 `--map`)。结论必须是「量化达标」(≥ 98);没达标就回去改 `App.tsx` / `preview.html`、重新编译、重新打分,直到达标。这个最终分数写进 README 的验收记录,也是交接时报给用户的分数。然后做完 verify.md 第 7 节的人工检查;之后有任何改动(包括只换一张图)都要重新打分。
 
-最终打分达标、人工检查做完后,再清理本次运行的临时文件(清理后原站数据就没了,无法再打分):
-
-```bash
-PYTHONUTF8=1 python "C:/Users/davin/.claude/skills/site-to-template/scripts/cleanup-temp.py" "<scratchpad>" {domain}
-```
-
-它删除 scratchpad 和 `front_end/.playwright-mcp/` 里**起点标记之后**新建的图片(原站截图、区块截图、预览截图、挑图对照表、3D 审核图),以及整个 `site-capture/{domain}/`。输出目录、design-vault、用户自己的文件夹、浏览器配置和起点之前的文件都不碰。不确定时先加 `--dry-run` 看清单。删完把它打印的张数和大小写进 README 的验收记录。
-
 读 `references/upload-guide.md`,写 `meta.json` 和 `README.md`。最后跑一遍:
 
 ```bash
@@ -204,11 +196,19 @@ ls <输出目录>                      # 应有 prompt.md App.tsx preview.html c
 grep -ril '{domain}' <输出目录>    # 只应命中 README.md
 ```
 
-有用户自己的素材(`assets/` 目录)时,再打一个预览包:`preview.zip`,里面是 `index.html`(即 preview.html)+ `assets/`,上传时选它而不是 preview.html。用 Python 的 `zipfile` 打包,不要把 design-map、README 这些打进去。
+有用户自己的素材(`assets/` 目录)时,再打一个预览包:`preview.zip`,里面是 `index.html`(即 preview.html)+ `assets/`。用 Python 的 `zipfile` 打包,不要把 design-map、README 这些打进去。
 
-给用户的交接**第一行就是关卡结论(`gate.mjs status`)、最终得分和计分方式**,例如「最终得分 99 / 100(按序号)✅ 量化达标,人工检查已做完」;没达标不交接,继续改(连续三轮不涨,或差的项不该修时,按 verify.md 第 7 节停下问用户,这时第一行写「最终得分 N / 100 ❌ 未达标」并说明差在哪,用户同意例外前不上传)。然后只说四件事:输出目录路径;建议的标题 / 类型 / 分类 / 标签;哪个文件填上传向导的哪一步(`cover.webp` 填第 2 步的封面,列表卡片靠它,不传卡片就会退回成运行整个网站的 iframe,很慢);字体或效果上做了哪些替代。然后问一句要不要在 Chrome 打开 `http://localhost:3000/admin/upload`,不要自己打开。
+**清理**本次运行的临时文件,时间照「质量关卡」第 5 条,不提前:
 
-上传走「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录> -f track=live|prompt`),不再手动去 /admin/upload。工作流会先跑质量关卡,没过就不建草稿,见下一节。
+```bash
+PYTHONUTF8=1 python "C:/Users/davin/.claude/skills/site-to-template/scripts/cleanup-temp.py" "<scratchpad>" {domain}
+```
+
+它删除 scratchpad 和 `front_end/.playwright-mcp/` 里**起点标记之后**新建的图片(原站截图、区块截图、预览截图、挑图对照表、3D 审核图),以及整个 `site-capture/{domain}/`。输出目录、design-vault、用户自己的文件夹、浏览器配置和起点之前的文件都不碰。不确定时先加 `--dry-run` 看清单。删完把它打印的张数和大小写进 README 的验收记录。
+
+给用户的交接**第一行就是关卡结论(`gate.mjs status`)、最终得分和计分方式**,例如「最终得分 99 / 100(按序号)✅ 量化达标,人工检查已做完」;没达标不交接,继续改(连续三轮不涨,或差的项不该修时,按 verify.md 第 7 节停下问用户,这时第一行写「最终得分 N / 100 ❌ 未达标」并说明差在哪,用户同意例外前不上传)。然后只说三件事:输出目录路径(完整绝对路径);`meta.json` 里的标题 / 类型 / 分类 / 标签;替代了什么(字体、视频、logo 墙、效果)。最后问一句要不要上传,用户没说就不要自己触发。
+
+上传走「Upload template」工作流:先提交并推送 `template-inbox/<目录>`,再跑 `gh workflow run upload-template.yml -f dir=<目录> -f track=live|prompt`。它按 `meta.json` 建草稿,有 `preview.zip` 时自动用它;先跑质量关卡,没过就不建,规则见 `references/gate.md`「上传」。后台的 `/admin/upload` 是站长自己用的,不经过关卡,不是这个流程的一步。
 
 ## 异常处理
 

@@ -91,7 +91,7 @@
 | 思源黑体、PingFang、苹方、微软雅黑 | Noto Sans SC | 中文站 |
 | 等宽(SF Mono、Menlo、Berkeley Mono、Söhne Mono) | Geist Mono 或 JetBrains Mono | |
 
-禁用字体、排版规则和拿不准时怎么比,见 `taste.md` 第 1 节。表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 里都记 `{"original": "Söhne", "replacement": "Inter", "reason": "商业字体"}`,README 里也要写。
+禁用字体、排版规则和拿不准时怎么比,见 `taste.md` 第 1 节。表里没有的:看截图判断是「中性无衬线 / 几何无衬线 / 人文无衬线 / 衬线 / 展示字」,从上面挑最接近的一类。无论换成什么,design-map 和 README 都要记,格式见 `taste.md` 第 1 节末尾。
 
 ### 换完字体重新量
 
@@ -135,7 +135,7 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
   "meta": { "title": "English title", "scope": "site", "category": "SaaS", "tags": ["Dark", "Glassmorphism", "Bilingual EN/ZH"], "description": "One English sentence", "language": "en" },
   "tokens": {
     "colors": { "background": "#0a0a0a", "surface": "#141414", "text": "#f5f5f5", "muted": "#9a9a9a", "accent": "#5b5bff", "border": "rgba(255,255,255,0.08)" },
-    "fonts": { "sans": { "original": "Söhne", "replacement": "Inter", "googleUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" }, "mono": null },
+    "fonts": { "sans": { "original": "Söhne", "replacement": "Geist", "googleUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" }, "mono": null },
     "type": { "h1": { "size": "64px", "weight": "600", "lineHeight": "1.05", "letterSpacing": "-0.02em", "tw": "text-6xl font-semibold leading-[1.05] tracking-tight" }, "h2": {}, "h3": {}, "body": {}, "small": {}, "button": {} },
     "layout": { "containerMaxWidth": "1200px", "tw": "max-w-6xl", "paddingX": "24px", "sectionPaddingY": "96px" },
     "radius": { "card": "16px", "button": "9999px", "image": "12px" },
@@ -182,7 +182,7 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
     }
   ],
   "responsive": { "nav": "collapses to a Menu button below md", "grids": "3 → 1 column below md, 2 at md", "h1": "64px → 40px", "widths": "1366/1280 …;1024 …;768 …;390 …" },
-  "substitutions": [ { "what": "font", "original": "Söhne", "replacement": "Inter" }, { "what": "hero video", "replacement": "animated radial gradient" } ]
+  "substitutions": [ { "what": "font", "original": "Söhne", "replacement": "Geist" }, { "what": "hero video", "replacement": "animated radial gradient" } ]
 }
 ```
 
