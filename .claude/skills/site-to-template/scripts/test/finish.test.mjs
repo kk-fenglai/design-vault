@@ -98,6 +98,42 @@ test("text at the window edge is found at the width where it happens; sliders, p
   assert.deepEqual(scan.findings.filter((f) => f.type === "edge-gap").map((f) => [f.width, f.text, f.amount]), [[1280, "Four cold cups made to share", 0]]);
 });
 
+const cutAtWindow = (scan) => scan.findings.filter((f) => f.type === "text-cut").map((f) => [f.text, f.side]).sort();
+const LINE = "white-space:nowrap;width:max-content";
+
+test("text of any size that runs out at the window's side is cut", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Vistareel on a tablet: a pinned scene as wide as the window, laid out for a wider one; the title lies there twice, in two colours -->
+    <div style="height:1600px"><div style="position:sticky;top:0;height:800px;overflow:hidden">
+      ${'<h2 style="position:absolute;left:100px;top:15px;width:1250px;font-size:180px;line-height:1;white-space:nowrap">Ready for TV that</h2>'.repeat(2)}
+      <p style="position:absolute;left:1500px;top:400px;width:300px">Parked far outside</p></div></div>
+    <!-- Perigee: no box at all, only the page itself cuts -->
+    <section><h2 style="margin-left:1100px">Liquidity</h2></section>
+    <!-- Sunmere: a footer column in small type -->
+    <section><p style="margin-left:1220px;font-size:14px;${LINE}">Member login</p></section>
+    <!-- Plumbline: a centred row wider than the window -->
+    <section><p style="margin-left:-60px;${LINE}">Ledger Review</p></section>
+    <section><h2 style="position:relative;left:50%;transform:translateX(-50%);${LINE}">Centred by half its own width and far too long</h2></section>
+    <!-- West Coast: equal columns that fit, one with a word that does not -->
+    <section style="padding:0;display:flex">${["Trails", "Water", "Makers and the lookouts"].map((t) => `<div style="width:420px;flex:none"><p style="margin-left:320px;${LINE}">${t}</p></div>`).join("")}</section>`), { views: [VIEW] });
+  assert.deepEqual(cutAtWindow(scan), [["Centred by half its own width and far too long", "right"], ["Ledger Review", "left"], ["Liquidity", "right"], ["Makers and the lookouts", "right"], ["Member login", "right"], ["Ready for TV that", "right"], ["Ready for TV that", "right"]]);
+});
+
+test("rows to swipe, carousels, canvases to drag, marquees and slides waiting outside are not cut by the window", async () => {
+  const cards = (n, width = 400) => Array.from({ length: n }, (_, i) => `<div style="width:${width}px;flex:none"><h2 style="font-size:40px;${LINE}">Card number ${i}</h2><p>Planning the next launch with care</p></div>`).join("");
+  const row = (style, inner) => `<div style="overflow:hidden;margin-bottom:40px"><div style="display:flex;gap:20px;${style}">${inner}</div></div>`;
+  const scan = await scanFinish(await page(`
+    ${row("", cards(6))}${row("transform:translateX(-300px)", cards(6))}${row("translate:-300px", cards(6))}
+    ${row("width:max-content;animation:run 9s linear infinite", cards(8))}<style>@keyframes run { to { transform: translateX(-50%); } }</style>
+    <div style="overflow-x:auto;white-space:nowrap"><span style="display:inline-block;margin-left:1200px">Swipe this row along</span></div>
+    <!-- Veilcast: pictures of different sizes on a canvas to drag -->
+    <div style="overflow:hidden;height:300px;position:relative"><div style="position:absolute;width:2400px;height:300px;transform:translate(-470px,-20px)"><p style="position:absolute;left:1700px;top:80px;${LINE}">Petal Haze, Coral</p><p style="position:absolute;left:440px;top:80px;${LINE}">Moss Ghost, Fern</p></div></div>
+    <!-- one slide per screen, the next one waits -->
+    ${row("gap:0", ["First slide", "Second slide"].map((t) => `<div style="width:1280px;flex:none"><h2 style="padding:0 100px">${t}</h2></div>`).join(""))}
+    <section><p aria-hidden="true" style="margin-left:1200px;${LINE}">Texture that bleeds</p><p data-bleed style="margin-left:1200px;${LINE}">Meant to bleed</p></section>`), { views: [VIEW] });
+  assert.deepEqual(cutAtWindow(scan), []);
+});
+
 // `data-move` holds a function from scroll position to transform, run on every scroll like the templates' own effects.
 const MOVE = `<script>const run = () => document.querySelectorAll("[data-move]").forEach((e) => { e.style.transform = eval(e.dataset.move)(scrollY); }); addEventListener("scroll", run); run();</script>`;
 
@@ -106,6 +142,7 @@ test("a band that slides with the scroll is not text at the window edge", async 
   const scan = await scanFinish(await page(`<div class="mask"><div style="width:max-content;font-size:44px" data-move="(y) => 'translateX(' + (-(y * 0.085) % 250) + 'px)'">${'<span style="display:inline-block;width:250px">SHOP NOW</span>'.repeat(14)}</div></div>
     <div style="height:4000px"></div>${MOVE}`), { views: [VIEW] });
   assert.deepEqual(texts(scan, "edge-gap"), []);
+  assert.deepEqual(texts(scan, "text-cut"), []);
 });
 
 test("a title that a scroll effect carries out of its frame is not cut", async () => {
