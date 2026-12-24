@@ -22,7 +22,6 @@ export const KNOWN_CSS_TEXT = [
   "lanternloop-chat-20261205",
   "lepuzz.com-footer-20261106",
   "lorenzodaldosso.it-hero-20261106",
-  "machi-coffee.framer.website-20261121",
   "menudurable.ca-20261103",
   "milamend.com-20261107",
   "monument.tv-20261103",

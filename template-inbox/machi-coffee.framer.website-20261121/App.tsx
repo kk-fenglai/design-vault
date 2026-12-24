@@ -6,7 +6,7 @@
   4. Yours to connect: newsletterUrl and social. Until then Subscribe says that nothing was sent.
 
   index.css
-Google Fonts: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 
 @import "tailwindcss";
 @theme inline {
