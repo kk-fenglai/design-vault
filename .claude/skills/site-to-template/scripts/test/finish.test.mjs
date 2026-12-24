@@ -134,6 +134,32 @@ test("rows to swipe, carousels, canvases to drag, marquees and slides waiting ou
   assert.deepEqual(cutAtWindow(scan), []);
 });
 
+test("a line longer than the box it slides in is cut; lines that fit are not", async () => {
+  const box = (width, inner) => `<section><div style="width:${width}px;overflow-x:auto;display:flex;gap:36px">${inner}</div></section>`;
+  const card = (text) => `<div style="width:440px;flex:none"><p style="font-size:27px;${LINE}">${text}</p></div>`;
+  const scan = await scanFinish(await page(`
+    <!-- Vistareel on a tablet: cards of 439px slide in the 213px left beside the heading -->
+    ${box(213, card("Host Ada Lin on the season") + card("Out this fall"))}
+    ${box(500, `<p style="width:200px;flex:none">Now</p>${card("Stand Tall earns a nomination")}`)}
+    <!-- every line fits, the paragraph as a whole does not -->
+    ${box(500, `<p style="width:460px;flex:none;font-size:20px">News, press and stories from behind the scenes that are worth talking about, told by the people who were there</p><p style="width:460px;flex:none">Next</p>`)}`), { views: [VIEW] });
+  assert.deepEqual(cutAtWindow(scan), [["Host Ada Lin on the season", "right"]]);
+});
+
+test("letters a heading hides from screen readers are its text when it carries the label; decoration is not", async () => {
+  const split = (word) => `<span aria-hidden="true">${[...word].map((c) => `<span style="display:inline-block">${c}</span>`).join("")}</span>`;
+  const title = (attrs, inner) => `<section><div style="margin-left:-44px"><h2 ${attrs}>${inner}</h2></div></section>`;
+  const scan = await scanFinish(await page(`
+    <!-- Marula: letters that rise one by one, read out through the label -->
+    ${title('aria-label="Giraffe"', split("GIRAFFE"))}
+    <section><div style="margin-left:-44px"><div role="heading" aria-level="2" aria-label="Zebra" style="font-size:60px">${split("ZEBRA")}</div></div></section>
+    ${title("", `${split("No label")}`)}
+    ${title('aria-label="Bleeds" data-bleed', split("Bleeds"))}
+    <div aria-hidden="true">${title('aria-label="Backdrop"', split("Backdrop"))}</div>
+    <section aria-label="Gallery"><p aria-hidden="true" style="margin-left:1200px;${LINE}">Texture that bleeds</p></section>`), { views: [VIEW] });
+  assert.deepEqual(cutAtWindow(scan), [["G", "left"], ["Z", "left"]]);
+});
+
 // `data-move` holds a function from scroll position to transform, run on every scroll like the templates' own effects.
 const MOVE = `<script>const run = () => document.querySelectorAll("[data-move]").forEach((e) => { e.style.transform = eval(e.dataset.move)(scrollY); }); addEventListener("scroll", run); run();</script>`;
 

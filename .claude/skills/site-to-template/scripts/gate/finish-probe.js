@@ -21,7 +21,13 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   const opacity = cached((el) => (!el || el === document.documentElement ? 1 : Number(style(el).opacity) * opacity(el.parentElement)));
   const pinned = cached((el) => Boolean(el && el !== document.documentElement && (/fixed|sticky/.test(style(el).position) || pinned(el.parentElement))));
   // Decoration opts out: aria-hidden, or data-bleed on type that is cut or runs to the edge on purpose.
-  const decorative = (el) => Boolean(el.closest("[aria-hidden=true], [data-bleed]"));
+  // A heading with an aria-label hides its letters only because the label reads them out: they are the heading itself.
+  const unread = (el) => {
+    const hidden = el?.closest("[aria-hidden=true]");
+    const title = hidden?.parentElement?.closest(":is(h1, h2, h3, h4, h5, h6, [role=heading])[aria-label]");
+    return Boolean(hidden) && (!title || unread(title));
+  };
+  const decorative = (el) => Boolean(el.closest("[data-bleed]")) || unread(el);
   const path = (el) => { let key = ""; for (let n = el; n && n !== document.body; n = n.parentElement) key = `${n.tagName}${[...n.parentElement.children].indexOf(n)}>${key}`; return key; };
   const isPositioned = (cs) => cs.position !== "static" || cs.transform !== "none" || cs.filter !== "none" || cs.perspective !== "none";
 
@@ -163,7 +169,8 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     });
   };
 
-  const slides = cached((el) => Boolean(el && el !== document.body && ((/auto|scroll/.test(style(el).overflowX) && el.scrollWidth > el.clientWidth + 1) || slides(el.parentElement))));
+  // The closest box that scrolls sideways.
+  const slides = cached((el) => (!el || el === document.body ? null : /auto|scroll/.test(style(el).overflowX) && el.scrollWidth > el.clientWidth + 1 ? el : slides(el.parentElement)));
   // Pushed aside by a transform: carousels and canvases to drag. Moving by half its own width only centres something.
   const shifted = cached((el) => {
     if (!el || el === document.body) return false;
@@ -186,8 +193,9 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     if (t.sideways || decorative(t.el)) continue;
     const clips = clippers(t.el);
     const framed = t.size >= 20 && clips.length > 0;
-    const runsOut = t.rects.some((r) => r.left < slack || r.right > W - slack) && !slides(t.el) && !shifted(t.el) && !inRow(t.el);
-    if (!framed && !runsOut) continue;
+    const slide = slides(t.el);
+    const runsOut = t.rects.some((r) => r.left < slack || r.right > W - slack) && !slide && !shifted(t.el) && !inRow(t.el);
+    if (!framed && !runsOut && !slide) continue;
     linesOf(t.node, t.rects).forEach((line, i) => {
       const ink = inkOf(line, t.el);
       const cx = (ink.left + ink.right) / 2, cy = (ink.top + ink.bottom) / 2;
@@ -213,7 +221,14 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
         if (hiddenByLayer(t.el, (Math.max(left, 0) + Math.min(right, W)) / 2, cy)) return;
         return { side, amount, near: more > 0, atWindow: true };
       };
-      const cut = cutByBox(0) ?? cutByWindow(0) ?? (slack ? cutByBox(slack) ?? cutByWindow(slack) : undefined);
+      // Scrolling brings any part of a row into view, but never the whole of a line longer than the box is wide.
+      const cutBySlide = (more) => {
+        if (!slide) return;
+        const b = box(slide), amount = ink.right - ink.left - Math.min(b.width, W);
+        if (amount <= allowed("right", t.size) - more || hiddenByLayer(t.el, (Math.max(ink.left, b.left, 0) + Math.min(ink.right, b.right, W)) / 2, cy)) return;
+        return { side: "right", amount, near: more > 0, atWindow: true };
+      };
+      const cut = cutByBox(0) ?? cutByWindow(0) ?? cutBySlide(0) ?? (slack ? cutByBox(slack) ?? cutByWindow(slack) ?? cutBySlide(slack) : undefined);
       if (cut) add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, cut.amount, { extra: `${cut.side}${i}`, line: i, near: cut.near, atWindow: cut.atWindow });
     });
   }
