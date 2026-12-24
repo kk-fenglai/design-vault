@@ -9,8 +9,8 @@ import type { Session } from './session';
 
 export const API_BASE = (process.env.EXPO_PUBLIC_API_BASE || 'https://design-vault-chi.vercel.app').replace(/\/+$/, '');
 
-/** Public website address, used for share links even when the API points at a local proxy. */
-export const SITE_URL = 'https://design-vault-chi.vercel.app';
+/** Public website address, used for links even when the API points at a local proxy. Not exported: screens open its pages through sitePage(). */
+const SITE_URL = 'https://design-vault-chi.vercel.app';
 
 /** A phone on a network that cannot reach the API would otherwise wait on iOS's 60 s default before showing anything. */
 const TIMEOUT_MS = 15_000;
@@ -165,6 +165,11 @@ export function coverUrl(item: Pick<ItemSummary, 'id' | 'cover' | 'coverType'>):
 
 export function previewUrl(item: Pick<ItemSummary, 'id' | 'entry'>): string | null {
   return item.entry ? API_BASE + fileUrl(item.id, item.entry) : null;
+}
+
+/** A website page opened from the app. Without lang the website would guess from the phone, which can differ from the app's own setting. */
+export function sitePage(path: '/explore' | '/privacy' | '/terms', locale: Locale): string {
+  return `${SITE_URL}${path}?lang=${locale}`;
 }
 
 export function shareUrl(id: string): string {

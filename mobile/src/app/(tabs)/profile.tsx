@@ -17,15 +17,15 @@ import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
-import { deleteAccount, inviteUrl, SITE_URL, updateAccount, type Account } from '@/lib/api';
+import { deleteAccount, inviteUrl, sitePage, updateAccount, type Account } from '@/lib/api';
 import { validPassword } from '@/lib/forms';
 import { formatLongDate, type Locale, type MessageKey } from '@/lib/i18n';
 import { color, radius } from '@/theme';
 
-const LINKS: { label: MessageKey; url: string }[] = [
-  { label: 'aboutDv', url: `${SITE_URL}/explore` },
-  { label: 'privacy', url: `${SITE_URL}/privacy` },
-  { label: 'terms', url: `${SITE_URL}/terms` },
+const links = (locale: Locale): { label: MessageKey; url: string }[] => [
+  { label: 'aboutDv', url: sitePage('/explore', locale) },
+  { label: 'privacy', url: sitePage('/privacy', locale) },
+  { label: 'terms', url: sitePage('/terms', locale) },
   // Hidden when the website has no invite configured, same rule as the website footer.
   ...(siteConfig.discordInvite ? [{ label: 'discord' as const, url: siteConfig.discordInvite }] : []),
 ];
@@ -40,7 +40,7 @@ const AVATAR_BG =
   '<svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#b18cff"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="29" cy="29" r="29" fill="url(#av)"/></svg>';
 
 export default function ProfileScreen() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { session, account } = useAuth();
   const scroll = useRef<ScrollViewInstance>(null);
   return (
@@ -56,7 +56,7 @@ export default function ProfileScreen() {
           <LanguageRow />
         </Group>
         <Group label="about">
-          {LINKS.map((link) => (
+          {links(locale).map((link) => (
             <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(link.url)}>
               <Text style={styles.itemText}>{t(link.label)}</Text>
               <Icon name="external" size={16} tint={color.sub} />

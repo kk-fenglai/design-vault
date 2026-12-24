@@ -26,7 +26,7 @@ export default function LoginScreen() {
       setBusy(null);
       return;
     }
-    await signIn(res.data);
+    signIn(res.data);
     if (router.canDismiss()) router.dismissAll();
     router.replace('/');
   };

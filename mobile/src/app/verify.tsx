@@ -45,7 +45,7 @@ export default function VerifyScreen() {
       return;
     }
     signupDraft.set(null);
-    await signIn(res.data);
+    signIn(res.data);
     if (router.canDismiss()) router.dismissAll();
     router.replace(isSignup && res.data.isNew ? '/onboarding' : '/');
   };

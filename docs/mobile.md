@@ -58,7 +58,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_BASE` | `https://design-vault-chi.vercel.app` | 接口和文件的根地址。构建时写进包里,不是密钥 |
 
-分享链接固定指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。
+分享链接固定指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。App 里打开网站页面(关于、隐私、条款)一律用同一文件的 `sitePage()`,它带上 `?lang=`,页面语言跟 App 的设置一致;`SITE_URL` 不导出,页面里不要自己拼地址。
 
 ## 代码在哪
 
@@ -71,7 +71,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:开关状态(存在手机上)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
 | `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时。请求不抛异常,返回 `Result`:成功 / 服务器拒绝 / 连不上(断网、超时、正文没收完、不是我们的 JSON)/ 登录失效,先判断 `.ok` 才能读数据,规则见下面「请求失败」 |
 | `mobile/src/lib/session.ts`、`token-store(.native).ts` | 登录令牌:iPhone 存钥匙串,读出时过期就当未登录 |
-| `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount`;任何带令牌的请求收到 401 就退出并提示 |
+| `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount` / `reloadAccount`(服务器上刚改过时用,不接受改之前发出的请求)。规则在 `mobile/src/lib/account-store.ts`(纯函数,有测试):`signIn` 不等账号读完就返回,读账号失败不影响登录;任何带令牌的请求收到 401 就退出并提示 |
 | `mobile/src/lib/favorites.ts`、`components/saved.ts` | 收藏:每条存一份卡片数据,收藏时把封面下载到磁盘缓存,所以断网也能看。联网取到的新列表里没有的收藏算已下架,卡片只显示说明和移除按钮,不能点开;离线时不判断。另存注册引导里选的兴趣分类,首页「精选」排序把它们排在前面 |
 | `mobile/src/app/welcome.tsx`、`signup.tsx`、`verify.tsx`、`login.tsx`、`onboarding.tsx` | 欢迎页、注册、验证码(注册和验证码登录共用)、登录、注册后引导(选兴趣 → 挑模板 → 推荐 6 个 → 邀请) |
 | `mobile/scripts/make-icons.mjs` | 用网站的 V logo 生成 App 图标、启动图、favicon、安卓图标层(需要 playwright-core 和 Chromium,用法见文件开头) |
@@ -110,7 +110,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(14 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错)。走查用脚本里的假接口,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(17 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册)。走查用脚本里的假接口,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓。
 

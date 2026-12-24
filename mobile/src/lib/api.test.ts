@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, mock, test } from 'node:test';
 
-import { fetchAccount, fetchItem, fetchItems, onSessionEnded, passwordLogin, setApiToken, unlockItem, verifyCode, type Result } from './api.ts';
+import { fetchAccount, fetchItem, fetchItems, onSessionEnded, passwordLogin, setApiToken, sitePage, unlockItem, verifyCode, type Result } from './api.ts';
 import { createFeed } from './feed.ts';
 
 const item = { id: 'a', title: 'A', scope: 'section', category: 'FAQ', createdAt: '2026-11-01T00:00:00.000Z' };
@@ -171,4 +171,9 @@ test('a pull to refresh during the first load joins it, and the next one asks ag
   assert.equal(calls, 1);
   await feed.refresh();
   assert.equal(calls, 2);
+});
+
+test('website pages open in the language of the app', () => {
+  assert.equal(sitePage('/terms', 'zh'), 'https://design-vault-chi.vercel.app/terms?lang=zh');
+  assert.equal(sitePage('/privacy', 'en'), 'https://design-vault-chi.vercel.app/privacy?lang=en');
 });

@@ -1,11 +1,11 @@
 import { isFreeItem } from '@site/site-config';
 import type { ItemSummary } from '@site/types';
 import { Link, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { refreshAccount, useAuth } from '@/components/auth';
+import { reloadAccount, useAuth } from '@/components/auth';
 import { Confetti } from '@/components/confetti';
 import { Cover } from '@/components/cover';
 import { errorMessage } from '@/components/errors';
@@ -143,6 +143,8 @@ function Take({ id, access, reload, onUnlocked }: { id: string; access: Access; 
   const { t } = useT();
   const { session, account } = useAuth();
   const [busy, setBusy] = useState(false);
+  // Two taps can arrive before busy has disabled the button.
+  const sending = useRef(false);
 
   if (access.status === 'loading') return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
 
@@ -170,14 +172,17 @@ function Take({ id, access, reload, onUnlocked }: { id: string; access: Access; 
       router.push('/welcome');
       return;
     }
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     const unlocked = await unlockItem(id);
+    sending.current = false;
     setBusy(false);
     if (!unlocked.ok) return toast(errorMessage(unlocked.failure, t));
     onUnlocked();
     toast(t('unlockedToast'));
     reload();
-    refreshAccount();
+    reloadAccount();
   };
   const used = Boolean(account?.freeItemId && account.freeItemId !== id);
   return (

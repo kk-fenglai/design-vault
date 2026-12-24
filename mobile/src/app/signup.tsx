@@ -10,7 +10,7 @@ import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
 import { errorMessage } from '@/components/errors';
-import { sendCode, SITE_URL } from '@/lib/api';
+import { sendCode, sitePage } from '@/lib/api';
 import { PASSWORD_MAX, passwordStrength, validEmail, validPassword } from '@/lib/forms';
 import { color } from '@/theme';
 
@@ -64,13 +64,13 @@ export default function SignupScreen() {
       <Text style={styles.terms}>
         {t('agreePrefix')}
         {gap}
-        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/terms`)}>
+        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(sitePage('/terms', locale))}>
           {t('termsShort')}
         </Text>
         {gap}
         {t('and')}
         {gap}
-        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(`${SITE_URL}/privacy`)}>
+        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(sitePage('/privacy', locale))}>
           {t('privacy')}
         </Text>
         {locale === 'zh' ? '。' : '.'}
