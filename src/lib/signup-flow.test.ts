@@ -383,3 +383,24 @@ test("an error answer names the error in code, next to the unchanged text and st
   world.cookies.set("lang", "zh");
   assert.deepEqual((await raw({ email: "new@example.com" })).body, { error: messages.zh.errors.codeCooldown, code: "codeCooldown" });
 });
+
+test("the iOS app reads real answers right: it opens the code page during the cooldown, but not once the code is dead", async () => {
+  // 用变量路径动态导入:mobile/ 不在网站的类型检查里
+  const { createCodeRequest } = await import(new URL("../mobile/src/lib/code-request.ts", SRC).href);
+  const failure = ({ status, error, code }: Awaited<ReturnType<typeof post>>) => ({ kind: "refused", status, message: error ?? null, code: code ?? null });
+  const email = "new@example.com";
+  const app = createCodeRequest(async () => {
+    const answer = await post("code", { email });
+    return answer.status === 200 ? { ok: true, data: {} } : { ok: false, failure: failure(answer) };
+  });
+  const askAgain = async () => (await app.request(email)).enterCode;
+  const miss = async () => app.answered(email, failure(await post("verify", { email, code: wrongCode() })));
+
+  assert.equal(await askAgain(), true);
+  assert.equal(await askAgain(), true);
+  for (let i = 0; i < 6; i++) await miss();
+  assert.equal(await askAgain(), false);
+  world.now += 61 * S;
+  assert.equal(await askAgain(), true, "a new code was sent");
+  assert.equal(await askAgain(), true, "and the cooldown after it leads to the code page again");
+});

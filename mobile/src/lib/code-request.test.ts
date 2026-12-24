@@ -47,16 +47,18 @@ test('every other failure stays on the form', async () => {
 });
 
 test('during the cooldown an address whose code was reported dead stays on the form until a new code is sent', async () => {
-  const { codes, fail, succeed } = setup();
-  codes.answered('A@b.co ', refused('codeExpired', 400));
-  fail(cooldown);
-  assert.equal((await codes.request('a@b.co')).enterCode, false);
-  assert.equal((await codes.request('other@b.co')).enterCode, true);
-  assert.equal((await codes.request('a@b.co')).enterCode, false);
-  succeed();
-  await codes.request('a@b.co');
-  fail(cooldown);
-  assert.equal((await codes.request('a@b.co')).enterCode, true);
+  for (const dead of [refused('codeExpired', 400), refused('tooManyAttempts')]) {
+    const { codes, fail, succeed } = setup();
+    codes.answered('A@b.co ', dead);
+    fail(cooldown);
+    assert.equal((await codes.request('a@b.co')).enterCode, false);
+    assert.equal((await codes.request('other@b.co')).enterCode, true);
+    assert.equal((await codes.request('a@b.co')).enterCode, false);
+    succeed();
+    await codes.request('a@b.co');
+    fail(cooldown);
+    assert.equal((await codes.request('a@b.co')).enterCode, true);
+  }
 });
 
 test('a wrong code does not count as dead', async () => {
