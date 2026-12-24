@@ -38,15 +38,34 @@ AppState.addEventListener = (_type: string, listener: typeof onAppState) => {
   onAppState = listener;
   return { remove() {} };
 };
-// Rendering to a string skips effects; here they run at once.
-React.useEffect = (effect: () => void) => effect();
+// Rendering to a string skips effects; here they run at once, and in the bridge again only when something they depend on changed.
+let ran: unknown[][] = [];
+let next = 0;
+React.useEffect = (effect: () => void, deps: unknown[] = [{}]) => {
+  const before = ran[next];
+  ran[next++] = deps;
+  if (!before || deps.some((dep, i) => !Object.is(dep, before[i]))) effect();
+};
 
 const settle = () => new Promise((done) => setTimeout(done, 0));
 const page = (component: unknown): string => renderToStaticMarkup(React.createElement(LocaleProvider, null, React.createElement(component)));
-const shown = () => page(() => (useAlertsOn() ? 'on' : 'off'));
-const launch = async () => {
+const shown = () => {
+  const bridge = ran;
+  ran = [];
+  next = 0;
+  const html = page(() => (useAlertsOn() ? 'on' : 'off'));
+  ran = bridge;
+  return html;
+};
+const rerender = async () => {
+  next = 0;
   page(PushBridge);
   await settle();
+};
+const launch = async () => {
+  ran = [];
+  await rerender();
+  await rerender();
 };
 const comeBack = async (permission: Permission) => {
   onAppState('background');
@@ -56,6 +75,12 @@ const comeBack = async (permission: Permission) => {
 };
 const en = (key: string) => messages.en[key];
 
+// Measured before anything else ran, while no permission has been read yet.
+pushPref.set('on');
+phone = 'allowed';
+await launch();
+const registeredAtLaunch = tokensAsked;
+
 beforeEach(async () => {
   turnOffPush();
   pushPref.set(null);
@@ -64,6 +89,8 @@ beforeEach(async () => {
   prompts = settingsOpened = tokensAsked = 0;
   dialogs = [];
 });
+
+test('a launch registers once', () => assert.equal(registeredAtLaunch, 1));
 
 test('the switch says On only when the user wants alerts and the phone allows them', () => {
   assert.equal(alertsOn('on', 'allowed'), true);
@@ -122,8 +149,20 @@ test('refused earlier: Open Settings goes there, and On shows and registers once
   assert.deepEqual([pushPref.get(), shown()], [null, 'off']);
   await comeBack('allowed');
   assert.deepEqual([pushPref.get(), shown()], ['on', 'on']);
-  page(PushBridge);
-  await settle();
+  await rerender();
+  assert.equal(tokensAsked, 1);
+});
+
+test('allowed again in Settings while the choice stayed On: this phone registers again', async () => {
+  pushPref.set('on');
+  phone = 'denied';
+  await launch();
+  tokensAsked = 0;
+  await comeBack('allowed');
+  await rerender();
+  assert.equal(tokensAsked, 1);
+  await comeBack('allowed');
+  await rerender();
   assert.equal(tokensAsked, 1);
 });
 

@@ -58,8 +58,10 @@ function setPermission(next: Permission) {
 /** A failed read keeps the last known answer. */
 const rereadPermission = () => readPermission().then(setPermission, () => {});
 
+const usePermission = () => useSyncExternalStore(subscribe, getPermission, getPermission);
+
 export function useAlertsOn(): boolean {
-  return alertsOn(pushPref.useValue(), useSyncExternalStore(subscribe, getPermission, getPermission));
+  return alertsOn(pushPref.useValue(), usePermission());
 }
 
 function offerSettings(t: (key: MessageKey) => string) {
@@ -101,15 +103,18 @@ export function turnOffPush() {
 
 const openTemplate = (id: string) => router.push(`/t/${id}`);
 
-/** Mounted once in the root layout: re-registers on launch, language change, sign-in and sign-out, reads the permission again whenever the app comes back, and routes notification taps. */
+/** Mounted once in the root layout: re-registers on launch, language change, sign-in, sign-out and a change of the permission, reads the permission again whenever the app comes back, and routes notification taps. */
 export function PushBridge() {
   const { locale } = useT();
   const { session } = useAuth();
   const pref = pushPref.useValue();
   const token = session?.token ?? null;
+  const phone = usePermission();
+  // Waiting for the first read keeps a launch to one registration.
+  const ready = pref !== 'on' || phone !== null;
   useEffect(() => {
-    if (pushSupported) syncPush(pref, locale);
-  }, [pref, locale, token]);
+    if (pushSupported && ready) syncPush(pref, locale);
+  }, [pref, locale, token, phone, ready]);
   useEffect(() => {
     if (!pushSupported) return;
     void rereadPermission();

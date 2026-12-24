@@ -41,7 +41,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 
 - 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,以前拒绝过的话再点「打开」或「开」会弹出说明,按「打开设置」直接到 iPhone 的系统设置,回来时系统已允许就自动算打开;按「以后再说」什么都不变,卡片也还在。
 - 开关显示的是真实状态:用户想开(存在手机上)并且系统允许,才显示「开」。规则是 `src/lib/push-state.ts` 的 `alertsOn()`,界面一律用 `useAlertsOn()`,不要直接拿 `pushPref` 当开关状态。系统权限不存,`PushBridge` 在启动时和每次从别处回到 App 时重新读。测试 `push.test.ts`。
-- 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出都再提交一次,让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
+- 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出、系统权限变化都再提交一次(启动时等权限读到再提交,只提交一次),让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
 - 点通知:App 在前台时通知照样以横幅显示;点开(App 在运行或从冷启动)都进入 `t/<id>`(`src/components/push-device.native.ts`)。
 - 需要 `expo-notifications` 插件(`app.json` 里已加),它给 iOS 加上 `aps-environment` 权限。
 
@@ -128,7 +128,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(65 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样、搜索、收藏按钮的名字、「动态」的圆点、长标题、设置行不换行、放大 3.1 倍后按钮装得下字)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(65 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样、搜索、收藏按钮的名字、「动态」的圆点、长标题、设置行不换行、放大 3.1 倍后按钮装得下字、图标不被压窄)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓、读屏和键盘。放大字号那几步是把网页字号乘 3.1,只能查出不会长高的按钮,不等于 iPhone 的排版。
 
