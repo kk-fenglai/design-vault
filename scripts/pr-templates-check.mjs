@@ -43,7 +43,7 @@ export function judge(name, raw, shotsOk, sparse) {
   const types = [...new Set(lines.map((l) => l.type))];
   const describe = (type) => {
     const all = said.get(type) ?? lines.filter((l) => l.type === type && l.width).map((l) => String(l.width));
-    return `${labelOf(type)}:${all.slice(0, SHOWN).join(",")}${all.length > SHOWN ? `,共 ${all.length} 处,全部在附件的 result.ndjson 里` : ""}`;
+    return `${labelOf(type)}${all.length ? ":" : ""}${all.slice(0, SHOWN).join(",")}${all.length > SHOWN ? `,共 ${all.length} 处,全部在附件的 result.ndjson 里` : ""}`;
   };
   return {
     name,
