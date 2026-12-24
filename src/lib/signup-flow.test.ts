@@ -145,7 +145,7 @@ const E = messages.en.errors;
 const T = messages.en.login;
 async function post(route: keyof typeof routes, body: object, ip = IP) {
   const res: Response = await routes[route](new Request(`http://x/api/auth/${route}`, { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
-  return { status: res.status, ...((await res.json()) as { error?: string; isNew?: boolean }) };
+  return { status: res.status, ...((await res.json()) as { error?: string; code?: string; isNew?: boolean }) };
 }
 const lastCode = () => world.mail.at(-1)!.code;
 const wrongCode = () => (lastCode() === "000000" ? "111111" : "000000");
@@ -168,7 +168,7 @@ beforeEach(() => {
 });
 
 test("a mistyped invite code is reported before any code is sent, and fixing it works at once", async () => {
-  assert.deepEqual(await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" }), { status: 400, error: E.invalidInvite });
+  assert.deepEqual(await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" }), { status: 400, error: E.invalidInvite, code: "invalidInvite" });
   assert.equal(world.mail.length, 0);
   assert.equal((await post("code", { email: "new@example.com", mode: "signup", invite: " gdfrnd22 " })).status, 200);
   const done = await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" });
@@ -193,14 +193,14 @@ test("the final step still rejects a bad invite code and leaves the emailed code
 
 test("requests from the published iOS app behave as before", async () => {
   assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 200, ok: true });
-  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 429, error: E.codeCooldown });
-  assert.deepEqual(await post("code", { email: "new@example.com", haveCode: true }), { status: 429, error: E.codeCooldown });
+  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 429, error: E.codeCooldown, code: "codeCooldown" });
+  assert.deepEqual(await post("code", { email: "new@example.com", haveCode: true }), { status: 429, error: E.codeCooldown, code: "codeCooldown" });
 });
 
 test("a full signup quota is announced before sending, in the same words for every address", async () => {
   fillSignupQuota();
   for (const email of ["new@example.com", "friend@example.com", ADMIN]) {
-    assert.deepEqual(await post("code", { email, mode: "signup" }), { status: 429, error: E.signupLimitEarly }, email);
+    assert.deepEqual(await post("code", { email, mode: "signup" }), { status: 429, error: E.signupLimitEarly, code: "signupLimitEarly" }, email);
   }
   assert.equal(world.mail.length, 0);
 });
@@ -216,7 +216,7 @@ test("hitting the quota at the final step does not use up the code", async () =>
   await post("code", { email: "new@example.com", mode: "signup" });
   fillSignupQuota();
   const body = { email: "new@example.com", code: lastCode(), password: "password-1" };
-  assert.deepEqual(await post("verify", body), { status: 429, error: E.signupLimit });
+  assert.deepEqual(await post("verify", body), { status: 429, error: E.signupLimit, code: "signupLimit" });
   world.users = world.users.filter((u) => u.signup_ip !== IP);
   assert.equal((await post("verify", body)).isNew, true);
 });
@@ -277,23 +277,23 @@ test("the account-exists notice says the typed password was not saved and links 
 test("with a wrong emailed code, a right and a wrong invite code get the same answer and the miss counts", async () => {
   await post("code", { email: "new@example.com" });
   const attempt = (invite: string, code = wrongCode()) => post("verify", { email: "new@example.com", code, invite, password: "password-1" });
-  assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.wrongCode });
-  assert.deepEqual(await attempt("GDFRND22"), { status: 400, error: E.wrongCode });
+  assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.wrongCode, code: "wrongCode" });
+  assert.deepEqual(await attempt("GDFRND22"), { status: 400, error: E.wrongCode, code: "wrongCode" });
   for (let i = 0; i < 3; i++) await attempt("WRNGCDE2");
-  assert.deepEqual(await attempt("WRNGCDE2", lastCode()), { status: 429, error: E.tooManyAttempts });
-  assert.deepEqual(await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" }, "10.0.0.2"), { status: 400, error: E.codeExpired });
+  assert.deepEqual(await attempt("WRNGCDE2", lastCode()), { status: 429, error: E.tooManyAttempts, code: "tooManyAttempts" });
+  assert.deepEqual(await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" }, "10.0.0.2"), { status: 400, error: E.codeExpired, code: "codeExpired" });
 });
 
 test("without any emailed code, a right and a wrong invite code get the same answer", async () => {
   for (const invite of ["WRNGCDE2", "GDFRND22"]) {
-    assert.deepEqual(await post("verify", { email: "new@example.com", code: "123456", invite, password: "password-1" }), { status: 400, error: E.codeExpired }, invite);
+    assert.deepEqual(await post("verify", { email: "new@example.com", code: "123456", invite, password: "password-1" }), { status: 400, error: E.codeExpired, code: "codeExpired" }, invite);
   }
 });
 
 test("a bad invite code at the final step does not count as a wrong emailed code", async () => {
   await post("code", { email: "new@example.com" });
   const attempt = (invite: string) => post("verify", { email: "new@example.com", code: lastCode(), invite, password: "password-1" });
-  for (let i = 0; i < 4; i++) assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.invalidInvite });
+  for (let i = 0; i < 4; i++) assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.invalidInvite, code: "invalidInvite" });
   assert.equal(world.codes.get("new@example.com")!.attempts, 0);
   assert.equal((await attempt("GDFRND22")).isNew, true);
   assert.ok(user("friend").unlocked_at);
@@ -370,4 +370,16 @@ test("a dead invite link does not stop sign-up, and a typed code wins over it", 
   world.cookies.set("dv_ref", "DEADCDE2");
   await post("code", { email: "other@example.com", mode: "signup" });
   assert.equal((await post("verify", { email: "other@example.com", code: lastCode(), password: "password-1" })).isNew, true);
+});
+
+test("an error answer names the error in code, next to the unchanged text and status", async () => {
+  const raw = async (body: object) => {
+    const res: Response = await routes.code(new Request("http://x/api/auth/code", { method: "POST", headers: { "x-forwarded-for": IP }, body: JSON.stringify(body) }));
+    return { status: res.status, cache: res.headers.get("cache-control"), body: await res.json() };
+  };
+  await raw({ email: "new@example.com" });
+  assert.deepEqual(await raw({ email: "new@example.com" }), { status: 429, cache: "private, no-store", body: { error: E.codeCooldown, code: "codeCooldown" } });
+  assert.deepEqual(await raw({ email: "nope" }), { status: 400, cache: "private, no-store", body: { error: E.invalidEmail, code: "invalidEmail" } });
+  world.cookies.set("lang", "zh");
+  assert.deepEqual((await raw({ email: "new@example.com" })).body, { error: messages.zh.errors.codeCooldown, code: "codeCooldown" });
 });

@@ -3,14 +3,14 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { signupDraft } from '@/components/auth';
+import { emailCode, signupDraft } from '@/components/auth';
 import { Button, ErrorText, Field, Hint, Label } from '@/components/form';
 import { FormScreen } from '@/components/form-screen';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
 import { errorMessage } from '@/components/errors';
-import { sendCode, sitePage } from '@/lib/api';
+import { sitePage } from '@/lib/api';
 import { PASSWORD_MAX, passwordStrength, validEmail, validPassword } from '@/lib/forms';
 import { color } from '@/theme';
 
@@ -31,9 +31,9 @@ export default function SignupScreen() {
     if (!valid || busy) return;
     setBusy(true);
     setError(null);
-    const sent = await sendCode(email.trim());
+    const asked = await emailCode.request(email.trim());
     setBusy(false);
-    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    if (!asked.enterCode) return setError(errorMessage(asked.failure, t));
     signupDraft.set({ email: email.trim(), password, invite: invite.trim() || undefined, marketing });
     router.push('/verify');
   };

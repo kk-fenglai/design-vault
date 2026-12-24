@@ -2,14 +2,14 @@ import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { signIn, signupDraft } from '@/components/auth';
+import { emailCode, signIn, signupDraft } from '@/components/auth';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText, Hint, LinkButton } from '@/components/form';
 import { FormScreen, goBackOr } from '@/components/form-screen';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
-import { sendCode, verifyCode } from '@/lib/api';
+import { verifyCode } from '@/lib/api';
 import { CODE_LENGTH, cleanCode } from '@/lib/forms';
 import { color, font } from '@/theme';
 
@@ -40,6 +40,7 @@ export default function VerifyScreen() {
     setError(null);
     const res = await verifyCode({ email: draft.email, code: value, invite: draft.invite, marketing: draft.marketing, password: draft.password });
     if (!res.ok) {
+      emailCode.answered(draft.email, res.failure);
       setError(errorMessage(res.failure, t));
       setBusy(false);
       return;
@@ -51,8 +52,8 @@ export default function VerifyScreen() {
   };
 
   const resend = async () => {
-    const sent = await sendCode(draft.email);
-    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    const { failure } = await emailCode.request(draft.email);
+    if (failure) return setError(errorMessage(failure, t));
     setLeft(RESEND_AFTER);
     toast(t('codeSentAgain'));
   };

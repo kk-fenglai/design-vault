@@ -2,8 +2,9 @@ import { useSyncExternalStore } from 'react';
 
 import { currentMessage } from '@/components/locale';
 import { toast } from '@/components/toast';
-import { fetchAccount, isAccount, onSessionEnded, setApiToken, type Account } from '@/lib/api';
+import { fetchAccount, isAccount, onSessionEnded, sendCode, setApiToken, type Account } from '@/lib/api';
 import { createAuth, type Auth } from '@/lib/account-store';
+import { createCodeRequest } from '@/lib/code-request';
 import { parseSession, serializeSession, type Session } from '@/lib/session';
 import { KEYS, storage } from '@/lib/storage';
 import { stored } from '@/lib/stored';
@@ -60,6 +61,8 @@ onSessionEnded((token) => {
 export const refreshAccount = auth.refresh;
 export const reloadAccount = auth.reload;
 export const patchAccount = auth.patch;
+
+export const emailCode = createCodeRequest(sendCode);
 
 /** Sign-up fields carried from the form to the code screen; kept in memory only, never stored. */
 export type SignupDraft = { email: string; password?: string; invite?: string; marketing?: boolean };

@@ -17,7 +17,13 @@ const TIMEOUT_MS = 15_000;
 
 export type Failure =
   /** The server answered and said no. message is its own text, already in the app's language (sent as x-lang). */
-  | { kind: 'refused'; status: number; message: string | null }
+  | {
+      kind: 'refused';
+      status: number;
+      message: string | null;
+      /** The name of the error (ErrorKey in src/lib/i18n.ts), or null when the website is older than this field. */
+      code: string | null;
+    }
   /** No usable answer: offline, timed out, cut off half way, or something that is not our JSON (a Wi-Fi login page). */
   | { kind: 'unreachable' }
   /** The server no longer accepts the token this request carried; onSessionEnded has already been told. */
@@ -89,8 +95,9 @@ async function request<T>(path: string, valid: (data: unknown) => data is T, ini
       sessionEnded(token);
       return { ok: false, failure: { kind: 'signedOut' } };
     }
-    const error: unknown = await res.json().then((body) => body?.error, () => null);
-    return { ok: false, failure: { kind: 'refused', status: res.status, message: typeof error === 'string' ? error : null } };
+    const body: unknown = await res.json().catch(() => null);
+    const text = (key: string) => (isObject(body) && typeof body[key] === 'string' ? body[key] : null);
+    return { ok: false, failure: { kind: 'refused', status: res.status, message: text('error'), code: text('code') } };
   } catch {
     return { ok: false, failure: { kind: 'unreachable' } };
   } finally {

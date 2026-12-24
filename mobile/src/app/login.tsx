@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 
-import { signIn, signupDraft } from '@/components/auth';
+import { emailCode, signIn, signupDraft } from '@/components/auth';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText, Field, Label, LinkButton } from '@/components/form';
 import { FormScreen } from '@/components/form-screen';
 import { useT } from '@/components/locale';
-import { passwordLogin, sendCode } from '@/lib/api';
+import { passwordLogin } from '@/lib/api';
 import { validEmail } from '@/lib/forms';
 
 export default function LoginScreen() {
@@ -35,9 +35,9 @@ export default function LoginScreen() {
     if (!validEmail(email)) return setError(t('enterEmailFirst'));
     setBusy('code');
     setError(null);
-    const sent = await sendCode(email.trim());
+    const asked = await emailCode.request(email.trim());
     setBusy(null);
-    if (!sent.ok) return setError(errorMessage(sent.failure, t));
+    if (!asked.enterCode) return setError(errorMessage(asked.failure, t));
     signupDraft.set({ email: email.trim() });
     router.push('/verify');
   };

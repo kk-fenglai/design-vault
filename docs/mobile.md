@@ -85,6 +85,8 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 ### 请求失败
 
 - 新接口写进 `api.ts`,用 `request()` 并给一个检查返回内容的函数。丢掉请求结果会被 `eslint.config.js` 拦下;失败真的无所谓时写 `void countView(id)`。
+- 要分清是哪种错误时看 `failure.code`(网站 `i18n.ts` 里 `errors` 的键),不要比对文字。网站版本较旧时没有这个字段,值是 `null`,照旧显示错误文字。
+- 发验证码一律用 `emailCode.request()`(`lib/code-request.ts`):60 秒冷却说明验证码已经发过,直接带去填码页;那个邮箱的验证码已被告知失效时例外,留在原页显示错误。冷却也可能是邮件还在发或服务端中途断掉,用户在填码页最多等 60 秒就能重发。
 - 登录、发验证码、校验验证码用 `anonymous: true`:不带令牌,密码错误的 401 只算「被拒绝」,不会退出登录。
 - 页面渲染出错时,根布局导出的 `ErrorBoundary` 显示「App 出错了」和「重试」。
 - 测试在 `mobile/src/lib/api.test.ts`(假的 `fetch`:正文中断、超时、断网、401、坏缓存)和 `detail.test.ts`。改 `mobile/` 的 PR 由 GitHub 自动检查,见下面「检查」。
@@ -110,7 +112,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(17 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册)。走查用脚本里的假接口,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(20 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却)。走查用脚本里的假接口,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓。
 
