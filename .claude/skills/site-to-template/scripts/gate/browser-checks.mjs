@@ -30,8 +30,29 @@ async function settle(page) {
 }
 
 // Visible text-bearing elements, keyed by DOM path, after the page has been scrolled through.
-const visibleTextMap = () =>
-  [...document.body.querySelectorAll("*")].reduce((map, el) => {
+// `cover` names a fixed, opaque, full-screen element painted over the text. An intro curtain often has pointer-events: none,
+// which hides it from elementsFromPoint, so hit testing is switched on for everything while we look.
+const visibleTextMap = () => {
+  const hitAll = document.head.appendChild(document.createElement("style"));
+  hitAll.textContent = "*, *::before, *::after { pointer-events: auto !important; }";
+  const covers = (b) => {
+    const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+    const w = Math.min(r.right, innerWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    if (w <= 0 || h <= 0 || w * h < innerWidth * innerHeight * 0.95 || cs.mixBlendMode !== "normal") return false;
+    let alpha = /^rgba|\//.test(cs.backgroundColor) ? parseFloat(cs.backgroundColor.split(/[,/]/).at(-1)) : 1, fixed = false;
+    for (let a = b; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      alpha *= Number(s.opacity);
+      fixed ||= s.position === "fixed";
+    }
+    return fixed && alpha >= 0.95;
+  };
+  const coverOf = (el, r) => {
+    const stack = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const over = stack.slice(0, Math.max(0, stack.indexOf(el))).find((b) => !b.contains(el) && covers(b));
+    return over && [over.tagName.toLowerCase(), ...over.classList].slice(0, 3).join(".");
+  };
+  const texts = [...document.body.querySelectorAll("*")].reduce((map, el) => {
     if (!/\S/.test([...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(""))) return map;
     if (el.closest("script,style,noscript,[aria-hidden=true]")) return map;
     let key = "", n = el;
@@ -45,9 +66,12 @@ const visibleTextMap = () =>
     }
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
-    map[key] = { text: el.textContent.trim().slice(0, 50), visible: shown && cs.visibility !== "hidden" && opacity >= 0.05 && r.width > 0 && r.height > 0 };
+    map[key] = { text: el.textContent.trim().slice(0, 50), visible: shown && cs.visibility !== "hidden" && opacity >= 0.05 && r.width > 0 && r.height > 0, cover: coverOf(el, r) };
     return map;
   }, {});
+  hitAll.remove();
+  return texts;
+};
 
 async function visit(browser, url, { width, height, reducedMotion, domain, measure }) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
@@ -120,6 +144,7 @@ export async function browserChecks(dir, { domain = null, measure = true } = {})
       d.axe.push(...normal.axe.map((v) => `${at} ${v}`));
       for (const [key, n] of Object.entries(normal.textMap)) {
         if (n.visible && reduced.textMap[key] && !reduced.textMap[key].visible) d.motion.push(`${at} 减少动效后看不见:「${n.text}」`);
+        if (n.visible && !n.cover && reduced.textMap[key]?.cover) d.motion.push(`${at} 减少动效后整屏被盖住:${reduced.textMap[key].cover}`);
       }
       if (normal.loadMs !== undefined) Object.assign(metrics, { loadMs: normal.loadMs, pageWeightBytes: normal.weight });
     }
