@@ -39,8 +39,9 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 
 ## 推送通知
 
-- 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,用户拒绝过的话再点「开」会提示去 iPhone「设置」里打开。
-- 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出都再提交一次,让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
+- 什么时候问权限:不在第一次启动时问。「动态」tab 顶部有一张卡片「有新模板时告诉你」,点「打开」才弹 iOS 的系统权限框;点「以后再说」卡片就不再出现。之后在「我的 → 设置 → 新模板通知」随时开关。iOS 只让 App 弹一次系统框,以前拒绝过的话再点「打开」或「开」会弹出说明,按「打开设置」直接到 iPhone 的系统设置,回来时系统已允许就自动算打开;按「以后再说」什么都不变,卡片也还在。
+- 开关显示的是真实状态:用户想开(存在手机上)并且系统允许,才显示「开」。规则是 `src/lib/push-state.ts` 的 `alertsOn()`,界面一律用 `useAlertsOn()`,不要直接拿 `pushPref` 当开关状态。系统权限不存,`PushBridge` 在启动时和每次从别处回到 App 时重新读。测试 `push.test.ts`。
+- 打开后(`src/components/push.tsx` 的 `PushBridge`,挂在根布局里):取 Expo push token,`POST /api/push { token, locale }`;每次启动、切换语言、登录、退出、系统权限变化都再提交一次(启动时等权限读到再提交,只提交一次),让服务器上的语言和 `user_id` 跟着变。关闭时 `DELETE /api/push`,失败的话下次启动再删。没权限、断网都静默跳过。
 - 点通知:App 在前台时通知照样以横幅显示;点开(App 在运行或从冷启动)都进入 `t/<id>`(`src/components/push-device.native.ts`)。
 - 需要 `expo-notifications` 插件(`app.json` 里已加),它给 iOS 加上 `aps-environment` 权限。
 
@@ -68,14 +69,15 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | `mobile/src/app/(tabs)/` | 底部悬浮标签栏(`_layout.tsx`,没登录又没点过「先逛逛」时先去欢迎页)和 4 个 tab:首页 `index.tsx`、收藏 `saved.tsx`、动态 `new.tsx`、我的 `profile.tsx` |
 | `mobile/src/app/t/[id].tsx` | 模板详情 |
 | `mobile/src/app/preview/[id].tsx` | 全屏在线预览。`components/live-frame.tsx` 在 iOS 上用 `react-native-webview`,`live-frame.web.tsx` 在浏览器里用 iframe(sandbox 和网站一致) |
-| `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:开关状态(存在手机上)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
+| `mobile/src/components/push.tsx`、`push-device(.native).ts` | 推送:用户想不想开(存在手机上)、系统权限(每次回到 App 重新读)、登记和注销令牌、点通知打开详情;`push-device.ts` 是 web 版的空实现 |
 | `mobile/src/lib/api.ts` | 接口客户端:模板列表和详情、浏览计数、发验证码、验证码登录 / 注册、密码登录、账号(读、改、删)、解锁、推送令牌登记 / 注销。每个请求带 `x-lang`(服务端错误提示按 App 语言返回)和登录后的 `Authorization: Bearer`,不带 cookie,15 秒超时。请求不抛异常,返回 `Result`:成功 / 服务器拒绝 / 连不上(断网、超时、正文没收完、不是我们的 JSON)/ 登录失效,先判断 `.ok` 才能读数据,规则见下面「请求失败」 |
 | `mobile/src/lib/session.ts`、`token-store(.native).ts` | 登录令牌:iPhone 存钥匙串,读出时过期就当未登录 |
 | `mobile/src/components/auth.ts` | 登录状态(令牌 + `GET /api/account` 的账号数据,账号数据缓存在本机),`signIn` / `signOut` / `refreshAccount` / `reloadAccount`(服务器上刚改过时用,不接受改之前发出的请求)。规则在 `mobile/src/lib/account-store.ts`(纯函数,有测试):`signIn` 不等账号读完就返回,读账号失败不影响登录;任何带令牌的请求收到 401 就退出并提示 |
 | `mobile/src/lib/favorites.ts`、`components/saved.ts` | 收藏:每条存一份卡片数据,收藏时把封面下载到磁盘缓存,所以断网也能看。联网取到的新列表里没有的收藏算已下架,卡片只显示说明和移除按钮,不能点开;离线时不判断。另存注册引导里选的兴趣分类,首页「精选」排序把它们排在前面 |
 | `mobile/src/app/welcome.tsx`、`signup.tsx`、`verify.tsx`、`login.tsx`、`onboarding.tsx` | 欢迎页、注册、验证码(注册和验证码登录共用)、登录、注册后引导(选兴趣 → 挑模板 → 推荐 6 个 → 邀请) |
 | `mobile/scripts/make-icons.mjs` | 用网站的 V logo 生成 App 图标、启动图、favicon、安卓图标层(需要 playwright-core 和 Chromium,用法见文件开头) |
-| `mobile/src/lib/browse.ts` | 首页的筛选、排序、搜索和「动态」未读数,纯函数,有单元测试 |
+| `mobile/src/lib/browse.ts` | 首页的筛选、排序、搜索和「动态」未读数、圆点,纯函数,有单元测试。搜索直接用网站的 `src/lib/search.ts`:先按类型和分类筛,再交给 `searchTemplates()`;同样接近的按用户选的排序排。规则只改网站那一份 |
+| `mobile/src/components/announce.ts` | 让 iPhone 的读屏读出自己冒出来的文字(浮层、错误、离线提示) |
 | `mobile/src/lib/i18n.ts` | 中英文案、分类英文名、`itemText()`(和网站同一规则:中文界面优先中文字段,没填就退回英文) |
 | `mobile/src/lib/storage.ts` | 本地存储。用 `expo-sqlite/localStorage/install`,原生端是同步的 localStorage,web 端就是浏览器的 |
 | `mobile/src/components/items.tsx`、`lib/feed.ts` | 全 App 共用的模板列表:先显示手机上存的上次列表,后台更新;下拉刷新。更新失败不动缓存,显示「离线」 |
@@ -92,6 +94,18 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 - 登录后去哪里由 `lib/after-login.ts` 的 `afterLogin()` 决定。页面之间只传模板编号 `item`,不传地址,所以去不了 App 外面。
 - 页面渲染出错时,根布局导出的 `ErrorBoundary` 显示「App 出错了」和「重试」。
 - 测试在 `mobile/src/lib/api.test.ts`(假的 `fetch`:正文中断、超时、断网、401、坏缓存)和 `detail.test.ts`。改 `mobile/` 的 PR 由 GitHub 自动检查,见下面「检查」。
+
+### 大字号、读屏、键盘
+
+`eslint.config.js` 管着,违反时 lint 报错并写明怎么改:
+
+- 装文字的框用 `minHeight`,不写死 `height`。文字不设放大上限,只有底部标签栏例外(`TAB_TEXT_LIMIT`):四格平分屏宽,最大字号时一个词就比一格宽。
+- `Pressable` 要写 `accessibilityRole`(`<Link asChild>` 里的不用)。不用 `aria-pressed`,React Native 不认,状态写进 `accessibilityLabel`。
+- 有输入框的页面,滚动区要设 `keyboardShouldPersistTaps`,不然键盘开着时第一下只收键盘。
+
+自己冒出来的提示用 `announce()`,留在页面上的提示用 `useAnnounce()`(只有正在看的页面会念,标签页打开过就一直挂着,不这样会念两遍;它要在路由里面用,崩溃页在外面,用 `announce()`):React Native 的 `accessibilityLiveRegion` 在 iPhone 上不起作用。
+
+组件测试用 `mobile/scripts/render.mjs` 加载真的组件(react-native 换成 react-native-web,不开浏览器),例子见 `screen-reader.test.ts`。
 
 ### 和网站共用的类型
 
@@ -114,8 +128,8 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(48 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(65 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样、搜索、收藏按钮的名字、「动态」的圆点、长标题、设置行不换行、放大 3.1 倍后按钮装得下字、图标不被压窄)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
-走查查不到的:真机、推送、钥匙串、安卓。
+走查查不到的:真机、推送、钥匙串、安卓、读屏和键盘。放大字号那几步是把网页字号乘 3.1,只能查出不会长高的按钮,不等于 iPhone 的排版。
 
 `src/lib/` 里的纯函数文件要能被 `node --test` 直接加载,所以从网站导入运行时代码时写相对路径加 `.ts`(如 `../../../src/lib/password-rules.ts`),只导入类型时才用 `@site/`。

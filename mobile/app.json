@@ -36,7 +36,12 @@
       ],
       "expo-localization",
       "expo-sqlite",
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ],
       "expo-notifications"
     ],
     "experiments": {

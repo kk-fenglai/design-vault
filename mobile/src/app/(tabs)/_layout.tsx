@@ -46,18 +46,24 @@ export default function TabsLayout() {
   );
 }
 
+/**
+ * The only text with a limit on enlarging: four tabs share the width of the screen, and at the largest text sizes
+ * the single word "Profile" would be wider than its tab, however tall the bar gets.
+ */
+const TAB_TEXT_LIMIT = 1.5;
+
 function TabButton({ icon, label, badge, isFocused, ...props }: Omit<TabTriggerSlotProps, 'ref'> & { icon: IconName; label: MessageKey; badge: number }) {
   const { t } = useT();
   const tint = isFocused ? color.accent : color.chipInk;
   return (
     <Pressable {...props} style={[styles.tab, isFocused && styles.tabOn]} accessibilityRole="tab" aria-selected={isFocused}>
       <Icon name={icon} tint={tint} />
-      <Text weight="medium" style={[styles.label, { color: tint }]}>
+      <Text weight="medium" maxFontSizeMultiplier={TAB_TEXT_LIMIT} style={[styles.label, { color: tint }]}>
         {t(label)}
       </Text>
       {badge > 0 ? (
         <View style={styles.dot} testID="new-badge">
-          <Text weight="bold" style={styles.dotText}>
+          <Text weight="bold" maxFontSizeMultiplier={TAB_TEXT_LIMIT} style={styles.dotText}>
             {badge > 9 ? '9+' : badge}
           </Text>
         </View>
@@ -67,10 +73,10 @@ function TabButton({ icon, label, badge, isFocused, ...props }: Omit<TabTriggerS
 }
 
 const styles = StyleSheet.create({
-  bar: { position: 'absolute', left: 14, right: 14, height: 72, borderRadius: 36, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6 },
-  tab: { flex: 1, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', gap: 3 },
+  bar: { position: 'absolute', left: 14, right: 14, minHeight: 72, borderRadius: 36, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6 },
+  tab: { flex: 1, minHeight: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center', gap: 3 },
   tabOn: { backgroundColor: 'rgba(124,92,255,0.08)' },
   label: { fontSize: 12 },
-  dot: { position: 'absolute', top: 4, left: '50%', marginLeft: 6, minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: 10, backgroundColor: color.danger, alignItems: 'center', justifyContent: 'center' },
+  dot: { position: 'absolute', top: 4, left: '50%', marginLeft: 6, minWidth: 20, minHeight: 20, paddingHorizontal: 6, borderRadius: 10, backgroundColor: color.danger, alignItems: 'center', justifyContent: 'center' },
   dotText: { color: '#fff', fontSize: 11 },
 });

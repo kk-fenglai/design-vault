@@ -38,8 +38,7 @@ export function HeartButton({ item, size = 38 }: { item: ItemSummary; size?: num
     <Pressable
       style={[styles.act, glass, { width: size, height: size, borderRadius: size / 2 }]}
       accessibilityRole="button"
-      accessibilityLabel={t('saveAction')}
-      aria-pressed={saved}
+      accessibilityLabel={t(saved ? 'savedState' : 'saveAction')}
       onPress={() => toggleSave(item, { saved: t('savedToast'), removed: t('removedToast') })}>
       <Icon name={saved ? 'heartFill' : 'heart'} tint={saved ? color.danger : color.ink} />
     </Pressable>
@@ -123,8 +122,8 @@ const styles = StyleSheet.create({
   badges: { flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 },
   views: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   viewsText: { fontSize: 13.5, fontVariant: ['tabular-nums'] },
-  badge: { height: 24, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  badge: { minHeight: 24, paddingVertical: 2, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, flexDirection: 'row', alignItems: 'center', gap: 4 },
   badgeFree: { backgroundColor: color.accentSoft },
   badgeOk: { backgroundColor: '#e4f6ea' },
-  badgeText: { fontSize: 12, color: color.badgeInk },
+  badgeText: { flexShrink: 1, fontSize: 12, color: color.badgeInk },
 });

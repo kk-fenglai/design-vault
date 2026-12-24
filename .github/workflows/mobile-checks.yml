@@ -13,6 +13,8 @@ on:
       - "src/lib/login-code.ts"
       - "src/lib/password-rules.ts"
       - "src/lib/search-state.ts"
+      - "src/lib/search-words.ts"
+      - "src/lib/search.ts"
       - "src/lib/site-config.ts"
       - "src/lib/tool-names.ts"
       - "src/lib/types.ts"
@@ -65,6 +67,10 @@ jobs:
         run: npx expo export --platform web
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: .claude/skills/site-to-template/scripts
+      - name: Install Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
       - name: Walk through the web version
         run: node scripts/walk.mjs dist "$RUNNER_TEMP/walk"
       - uses: actions/upload-artifact@v4

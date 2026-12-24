@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { Link, useFocusEffect, useNavigation, useRoute } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { Button, LinkButton } from '@/components/form';
@@ -12,7 +12,7 @@ import { ErrorState, OfflineBanner } from '@/components/states';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
 import { coverUrl } from '@/lib/api';
-import { newestDate } from '@/lib/browse';
+import { isUnseen, newestDate, startVisit, type Visit } from '@/lib/browse';
 import { categoryLabel, formatDate, itemText } from '@/lib/i18n';
 import { color, radius } from '@/theme';
 
@@ -20,8 +20,9 @@ export default function NewScreen() {
   const { t, locale } = useT();
   const { feed, refreshing, refresh, lastSeen, markSeen } = useItems();
   const items = feed.status === 'ready' ? [...feed.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 30) : [];
-  // Dots compare against the last-seen date from before this visit, so they stay visible while the list is open.
-  const [seenBefore, setSeenBefore] = useState<string | null | undefined>(undefined);
+  const [visit, setVisit] = useState<Visit | null>(null);
+  const navigation = useNavigation();
+  const { key } = useRoute();
   const newest = newestDate(items);
   const updating = feed.status === 'ready' && feed.freshness === 'updating';
   const askPush = pushPref.useValue() === null && pushSupported;
@@ -30,16 +31,21 @@ export default function NewScreen() {
     useCallback(() => {
       // Wait for the first update: marking the saved list as seen would drop its dots when the new one lands a moment later.
       if (!newest || updating) return;
-      setSeenBefore(lastSeen);
+      setVisit((current) => startVisit(current, lastSeen));
       if (newest !== lastSeen) markSeen(newest);
-      // Re-running when lastSeen changes would overwrite seenBefore with the value just written and hide the dots.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [newest, updating]),
+    }, [newest, updating, lastSeen, markSeen, setVisit]),
+  );
+
+  // Losing focus is not enough to end the visit: a template opened from this list covers it, and going back should show the other dots.
+  useEffect(
+    () =>
+      navigation.addListener('state', ({ data: { state } }) => {
+        if (state.routes[state.index]?.key !== key) setVisit(null);
+      }),
+    [navigation, key],
   );
 
   if (feed.status === 'error') return <ErrorState onRetry={refresh} busy={refreshing} />;
-
-  const isNew = (createdAt: string, index: number) => (seenBefore === undefined ? false : seenBefore ? createdAt > seenBefore : index < 5);
 
   return (
     <View style={styles.screen}>
@@ -61,14 +67,14 @@ export default function NewScreen() {
                 <Pressable style={styles.row}>
                   <View style={styles.thumb}>{uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
                   <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text weight="semibold" style={styles.title} numberOfLines={2}>
+                    <Text weight="semibold" style={styles.title}>
                       {itemText(item, locale).title}
                     </Text>
                     <Text style={styles.sub}>
                       {categoryLabel(item.category, locale)} · {formatDate(item.createdAt, locale)}
                     </Text>
                   </View>
-                  {isNew(item.createdAt, index) ? <View style={styles.dot} accessibilityLabel={t('newDot')} /> : null}
+                  {isUnseen(item, index, visit) ? <View style={styles.dot} accessibilityLabel={t('newDot')} /> : null}
                 </Pressable>
               </Link>
             );
@@ -82,7 +88,10 @@ export default function NewScreen() {
 /** Asked here rather than at launch: this tab is the list the notifications feed, so the value is on screen when the prompt appears. */
 function PushCard() {
   const { t } = useT();
-  const turnOn = async () => toast(t(await turnOnPush()));
+  const turnOn = async () => {
+    const result = await turnOnPush(t);
+    if (result) toast(t(result));
+  };
   return (
     <View style={styles.card} testID="push-card">
       <Text weight="semibold" style={styles.cardTitle}>
@@ -90,7 +99,7 @@ function PushCard() {
       </Text>
       <Text style={styles.cardBody}>{t('pushCardBody')}</Text>
       <View style={styles.cardActions}>
-        <Button label={t('pushTurnOn')} onPress={turnOn} icon="bell" style={{ flex: 1, height: 44 }} testID="push-on" />
+        <Button label={t('pushTurnOn')} onPress={turnOn} icon="bell" style={{ flex: 1, minHeight: 44 }} testID="push-on" />
         <LinkButton label={t('pushNotNow')} onPress={turnOffPush} tint={color.sub} />
       </View>
     </View>

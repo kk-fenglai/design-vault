@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 
+import { useAnnounce } from '@/components/announce';
 import { Icon, type IconName } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
@@ -17,6 +18,7 @@ export function Button({ label, onPress, tone = 'dark', icon, disabled, busy, st
       onPress={onPress}
       disabled={off}
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: off, busy }}
       style={({ pressed }) => [styles.btn, TONES[tone].box, off && !busy && styles.btnOff, pressed && { transform: [{ scale: 0.98 }] }, style]}>
       {busy ? (
@@ -78,6 +80,7 @@ export function Field({ secure, ...props }: TextInputProps & { secure?: boolean 
 }
 
 export function ErrorText({ message }: { message: string | null }) {
+  useAnnounce(message);
   return message ? (
     <Text style={styles.error} accessibilityRole="alert">
       {message}
@@ -86,15 +89,15 @@ export function ErrorText({ message }: { message: string | null }) {
 }
 
 const styles = StyleSheet.create({
-  btn: { height: 54, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch' },
+  btn: { minHeight: 54, paddingVertical: 10, paddingHorizontal: 20, borderRadius: radius.pill, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch' },
   btnOff: { backgroundColor: '#ececea', borderWidth: 0 },
-  btnText: { fontSize: 16 },
+  btnText: { flexShrink: 1, fontSize: 16, textAlign: 'center' },
   link: { alignSelf: 'center', paddingVertical: 6 },
-  linkText: { fontSize: 15, textDecorationLine: 'underline', textDecorationColor: color.line },
+  linkText: { fontSize: 15, textAlign: 'center', textDecorationLine: 'underline', textDecorationColor: color.line },
   label: { fontSize: 15, marginTop: 12 },
   hint: { fontSize: 13.5, color: color.sub, lineHeight: 19.5 },
   field: { justifyContent: 'center' },
-  input: { height: 54, borderRadius: radius.pill, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff', paddingHorizontal: 20, fontSize: 16, fontFamily: font.regular, color: color.ink },
+  input: { minHeight: 54, borderRadius: radius.pill, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff', paddingHorizontal: 20, fontSize: 16, fontFamily: font.regular, color: color.ink },
   eye: { position: 'absolute', right: 6, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   error: { marginTop: 10, fontSize: 14, lineHeight: 20, color: color.danger },
 });

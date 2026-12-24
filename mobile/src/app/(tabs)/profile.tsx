@@ -12,7 +12,7 @@ import { Button, ErrorText, Field, LinkButton } from '@/components/form';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { PageHead } from '@/components/page-head';
-import { pushPref, turnOffPush, turnOnPush } from '@/components/push';
+import { turnOffPush, turnOnPush, useAlertsOn } from '@/components/push';
 import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
 import { openPage } from '@/components/site-link';
@@ -55,7 +55,7 @@ export default function ProfileScreen() {
   return (
     <View style={styles.screen}>
       <PageHead title={t('profile')} />
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
         {!auth.session ? <GuestCard /> : auth.account ? <MemberCard account={auth.account} /> : <NoAccountYet failed={auth.load === 'failed'} />}
         {session && account ? <MemberGroups account={account} /> : null}
         <Group label="settings">
@@ -66,7 +66,7 @@ export default function ProfileScreen() {
         </Group>
         <Group label="about">
           {links.map((link) => (
-            <Pressable key={link.url} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
+            <Pressable key={link.url} style={[styles.item, { flexWrap: 'nowrap' }]} accessibilityRole="link" onPress={() => openPage(link.url)}>
               <Text style={styles.itemText}>{link.label}</Text>
               <Icon name="external" size={16} tint={color.sub} />
             </Pressable>
@@ -132,7 +132,8 @@ function MemberCard({ account }: { account: Account }) {
       <View style={styles.top}>
         <View style={styles.avatar} aria-hidden>
           <SvgXml xml={AVATAR_BG} width={58} height={58} style={StyleSheet.absoluteFill} />
-          <Text weight="bold" style={styles.initial}>
+          {/* eslint-disable-next-line no-restricted-syntax -- a decoration in a round picture of a fixed size, not read out; the email is next to it */}
+          <Text weight="bold" allowFontScaling={false} style={styles.initial} testID="avatar-initial">
             {account.email.trim().charAt(0).toUpperCase()}
           </Text>
         </View>
@@ -184,7 +185,7 @@ function MemberGroups({ account }: { account: Account }) {
           <Icon name="copy" size={18} tint={color.sub} />
         </View>
       </Pressable>
-      <View style={[styles.item, { flexDirection: 'column', alignItems: 'stretch', gap: 4 }]}>
+      <View style={[styles.item, styles.itemStacked, { gap: 4 }]}>
         <Text style={styles.itemText}>{t('invites')}</Text>
         <Text style={styles.hint}>{account.isAdmin ? t('adminAll') : done ? t('invitesDone') : t('invitesNeeded')}</Text>
         <View style={styles.progress}>
@@ -213,7 +214,7 @@ function PasswordRow({ account }: { account: Account }) {
     toast(t('passwordSaved'));
   };
   return (
-    <View style={[styles.item, open && { flexDirection: 'column', alignItems: 'stretch' }]}>
+    <View style={[styles.item, open && styles.itemStacked]}>
       <Pressable style={styles.rowPress} onPress={() => setOpen((o) => !o)} accessibilityRole="button" aria-expanded={open} testID="set-password">
         <Text style={styles.itemText}>{t(account.hasPassword ? 'changePassword' : 'setPassword')}</Text>
         <Icon name="chev" size={18} tint={color.sub} />
@@ -250,12 +251,12 @@ function EmailsRow({ account }: { account: Account }) {
 
 function AlertsRow() {
   const { t } = useT();
-  const on = pushPref.useValue() === 'on';
+  const on = useAlertsOn();
   const set = async (next: boolean) => {
     if (next === on) return;
     if (!next) return turnOffPush();
-    const result = await turnOnPush();
-    if (result !== 'pushOn') toast(t(result));
+    const result = await turnOnPush(t);
+    if (result && result !== 'pushOn') toast(t(result));
   };
   return (
     <View style={styles.item}>
@@ -333,7 +334,7 @@ function AccountGroup({ canDelete, onConfirmShown }: { canDelete: boolean; onCon
       {confirm ? (
         <View style={styles.confirm}>
           <Text style={styles.confirmText}>{t('deleteWarn')}</Text>
-          <Button label={t('deleteConfirm')} tone="danger" onPress={remove} busy={busy} style={{ height: 44 }} testID="delete-yes" />
+          <Button label={t('deleteConfirm')} tone="danger" onPress={remove} busy={busy} style={{ minHeight: 44 }} testID="delete-yes" />
           <LinkButton label={t('cancel')} onPress={() => setConfirm(false)} />
         </View>
       ) : null}
@@ -352,14 +353,15 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: 8 },
   stat: { flex: 1, backgroundColor: '#fff', borderWidth: 1, borderColor: color.line, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 6, alignItems: 'center' },
   statNum: { fontSize: 20, letterSpacing: -0.4, fontVariant: ['tabular-nums'] },
-  statLabel: { fontSize: 12, color: color.sub },
+  statLabel: { maxWidth: '100%', fontSize: 12, color: color.sub, textAlign: 'center' },
   groupLabel: { marginTop: 20, marginHorizontal: 32, fontSize: 12, letterSpacing: 0.7, textTransform: 'uppercase', color: color.sub },
   group: { marginTop: 8, marginHorizontal: 20, backgroundColor: color.card, borderWidth: 1, borderColor: color.line, borderRadius: 22, overflow: 'hidden' },
-  item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 15, paddingHorizontal: 16, minHeight: 52, borderTopWidth: 1, borderTopColor: color.line, marginTop: -1 },
+  item: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 15, paddingHorizontal: 16, minHeight: 52, borderTopWidth: 1, borderTopColor: color.line, marginTop: -1 },
   rowPress: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flex: 1, alignSelf: 'stretch' },
-  itemText: { fontSize: 15.5 },
-  value: { fontSize: 14.5, color: color.sub },
-  valueRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  itemStacked: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
+  itemText: { flexShrink: 1, fontSize: 15.5 },
+  value: { flexShrink: 1, minWidth: 0, fontSize: 14.5, color: color.sub },
+  valueRow: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
   hint: { fontSize: 13.5, color: color.sub, lineHeight: 19.5 },
   progress: { height: 8, borderRadius: 4, backgroundColor: '#eeeeec', overflow: 'hidden', marginTop: 6 },
   progressFill: { height: '100%', borderRadius: 4, backgroundColor: color.accent },
