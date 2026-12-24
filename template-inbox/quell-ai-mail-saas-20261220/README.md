@@ -69,4 +69,3 @@
 - [x] Design constraints 7 条禁令
 - [x] Acceptance check 7 条,最后一条是没有真实品牌
 - [x] 形容词计数 0;对方域名计数 0
-
