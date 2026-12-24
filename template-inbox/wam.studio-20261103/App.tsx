@@ -135,7 +135,7 @@ const useT = (): T => {
 };
 
 // ---------- shared ----------
-const C = "mx-auto w-full max-w-[1370px] px-4 md:px-0 min-[1536px]:max-w-[calc(100%-70px)]";
+const C = "mx-auto w-full max-w-[1370px] px-4 md:w-[calc(100%-70px)] md:px-0 min-[1536px]:max-w-[calc(100%-70px)]";
 const LINK = "text-muted hover:text-ink transition-colors duration-300";
 const TITLE = "display relative mt-6 text-[24px] leading-[28px] md:text-[55px] md:leading-[60px]";
 const MORE = "mt-2 block text-[18px] leading-6 md:text-[20px] md:leading-[30px] text-muted group-hover:text-ink transition-colors duration-300";
