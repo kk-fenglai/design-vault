@@ -18,16 +18,6 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     const own = cs.rotate === "none" ? 0 : /^-?[\d.]+deg$/.test(cs.rotate) ? parseFloat(cs.rotate) : NaN;
     return own + (m ? (Math.atan2(m.m12, m.m11) * 180) / Math.PI : 0) + turn(el.parentElement);
   });
-  // The element's x and y axis as drawn, all transforms up to the page combined; zoom is left out, it treats both alike.
-  const drawn = cached((el) => {
-    if (!el || el === document.documentElement) return new DOMMatrix();
-    const cs = style(el);
-    if (cs.display === "inline") return drawn(el.parentElement); // transforms do nothing there
-    const own = [cs.rotate === "none" ? "" : `rotate(${cs.rotate})`, cs.scale === "none" ? "" : `scale(${cs.scale.trim().split(/\s+/).slice(0, 2).join(",")})`, cs.transform === "none" ? "" : cs.transform].join(" ").trim();
-    return own ? drawn(el.parentElement).multiply(new DOMMatrix(own)) : drawn(el.parentElement);
-  });
-  /** How much wider than tall a letter is drawn: 0.855 under scaleX(0.855), 1 when both sides are scaled alike. */
-  const squeeze = cached((el) => { const m = drawn(el); return Math.hypot(m.a, m.b) / Math.hypot(m.c, m.d) || 1; });
   const opacity = cached((el) => (!el || el === document.documentElement ? 1 : Number(style(el).opacity) * opacity(el.parentElement)));
   const pinned = cached((el) => Boolean(el && el !== document.documentElement && (/fixed|sticky/.test(style(el).position) || pinned(el.parentElement))));
   // Decoration opts out: aria-hidden, or data-bleed on type that is cut or runs to the edge on purpose.
@@ -68,13 +58,14 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     return cs.textTransform === "capitalize" ? t.replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : t;
   };
   // Where the glyphs really paint: the inline box starts one font ascent above the baseline, the canvas knows the ink around it.
-  const inkOf = (text, el, r) => {
+  // Sideways the page's own width counts: the canvas knows nothing of scaleX, font-stretch or word-spacing.
+  const inkOf = (r, el) => {
     const cs = style(el);
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
-    const m = ctx.measureText(shownAs(text, cs).trim());
+    const m = ctx.measureText(shownAs(r.text, cs).trim());
     const k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
-    const kx = k * squeeze(el);
+    const kx = m.width ? (r.right - r.left) / m.width : k;
     const base = r.top + m.fontBoundingBoxAscent * k;
     return { top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k, left: r.left - m.actualBoundingBoxLeft * kx, right: r.left + m.actualBoundingBoxRight * kx };
   };
@@ -87,9 +78,10 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
       const r = range.getClientRects()[0];
       if (!r || !r.width) continue;
       const last = lines.at(-1);
+      if (!node.nodeValue[i].trim()) { if (last) last.text += node.nodeValue[i]; continue; }
       if (last && Math.abs(last.top - r.top) < r.height * 0.5) { last.text += node.nodeValue[i]; last.right = Math.max(last.right, r.right); last.left = Math.min(last.left, r.left); } else lines.push({ text: node.nodeValue[i], left: r.left, right: r.right, top: r.top, height: r.height });
     }
-    return lines.filter((l) => l.text.trim());
+    return lines;
   };
 
   // Closed menus are often hidden with clip-path; hit testing knows what is really on screen.
@@ -98,7 +90,15 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     return style(el).pointerEvents === "none" || document.elementsFromPoint(x, y).some((e) => el.contains(e));
   };
 
-  const linesOf = (node, rects) => (rects.length === 1 ? [{ text: node.nodeValue, left: rects[0].left, right: rects[0].right, top: rects[0].top, height: rects[0].height }] : splitLines(node));
+  // Each line runs from its first letter to its last; spaces at the ends may or may not be drawn.
+  const linesOf = (node, rects) => {
+    if (rects.length !== 1) return splitLines(node);
+    const text = node.nodeValue, range = document.createRange();
+    range.setStart(node, text.search(/\S/));
+    range.setEnd(node, text.trimEnd().length);
+    const { left, right, top, height } = range.getBoundingClientRect();
+    return [{ text, left, right, top, height }];
+  };
   // Glyph bounds come rounded to whole pixels; at the sides tight letter-spacing adds a few more nobody can see.
   const allowed = (side, size) => (side === "left" || side === "right" ? Math.max(3, size * 0.05) : Math.max(1.5, size * 0.025));
   const overflow = (ink, c) => ({ top: c.y ? c.top - ink.top : 0, bottom: c.y ? ink.bottom - c.bottom : 0, left: c.x ? c.left - ink.left : 0, right: c.x ? ink.right - c.right : 0 });
@@ -121,7 +121,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
     const line = rects.length ? linesOf(node, rects)[n] : null;
     if (!line) return null;
-    const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line.text, el, line);
+    const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line, el);
     return {
       left: rects[0].left,
       offsets: clips.flatMap((c) => [ink.left - c.left, ink.top - c.top]),
@@ -169,7 +169,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     const clips = clippers(t.el);
     if (!clips.length) continue;
     linesOf(t.node, t.rects).forEach((line, i) => {
-      const ink = inkOf(line.text, t.el, line);
+      const ink = inkOf(line, t.el);
       const cx = (ink.left + ink.right) / 2, cy = (ink.top + ink.bottom) / 2;
       // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
       if (cy < 0 || cy > H || clips.some((c) => (c.y && (cy < c.top || cy > c.bottom)) || (c.x && (cx < c.left || cx > c.right)))) return;
@@ -213,7 +213,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   // Line boxes of tightly set links overlap although their letters do not, so compare letters.
   const letters = (t, r) => {
     if (t.sideways) return { left: r.left + r.width * 0.2, right: r.right - r.width * 0.2, top: r.top, bottom: r.bottom };
-    if (t.size >= 20 && t.rects.length === 1) return inkOf(t.node.nodeValue, t.el, r);
+    if (t.size >= 20 && t.rects.length === 1) return inkOf(linesOf(t.node, t.rects)[0], t.el);
     return { left: r.left, right: r.right, top: r.top + r.height * 0.2, bottom: r.bottom - r.height * 0.2 };
   };
   for (const el of controls) {

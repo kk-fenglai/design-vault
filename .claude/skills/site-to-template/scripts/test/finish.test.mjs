@@ -80,8 +80,11 @@ test("a title drawn narrower or wider than its letters is judged by what is draw
     ${title("narrow", "scaleX(.7)", 4)}${title("inherited", "none", 4, "transform:scaleX(.7);")}${title("property", "none", 4, "scale:.7 1;")}${title("even", "scale(.7)", 4)}
     ${title("undone", "scaleX(.5)", 4, "transform:scaleX(2);")}${title("wide", "scaleX(1.4)", 4)}
     ${title("cutnarrow", "scaleX(.7)", -40)}${title("cutwide", "scaleX(1.4)", -40)}${title("cutinherited", "none", -40, "transform:scaleX(.7);")}
-    <section style="margin:24px 100px;padding:0;overflow:hidden;width:max-content"><h2><span style="transform:scaleX(1.4)">CITRUS inline</span></h2></section>`), { views: [VIEW] });
-  assert.deepEqual(scan.findings.filter((f) => f.type === "text-cut").map((f) => [f.text, f.side]).sort(), [["CITRUS cutinherited", "right"], ["CITRUS cutnarrow", "right"], ["CITRUS cutwide", "right"]]);
+    <section style="margin:24px 100px;padding:0;overflow:hidden;width:max-content"><h2><span style="transform:scaleX(1.4)">CITRUS inline</span></h2></section>
+    <!-- Extraset: a font-stretch the canvas does not know; word-spacing is another such style and needs no special font -->
+    <section style="margin:24px 100px;padding:0;overflow:hidden;width:max-content"><h2 style="word-spacing:-.25em">SET A LOT TIGHTER</h2></section>
+    <section style="margin:24px 100px;padding:0;overflow:hidden;width:500px"><h2 style="word-spacing:.6em;width:max-content"> SET FAR WIDER </h2></section>`), { views: [VIEW] });
+  assert.deepEqual(scan.findings.filter((f) => f.type === "text-cut").map((f) => [f.text, f.side]).sort(), [["CITRUS cutinherited", "right"], ["CITRUS cutnarrow", "right"], ["CITRUS cutwide", "right"], ["SET FAR WIDER", "right"]]);
 });
 
 test("text at the window edge is found at the width where it happens; sliders, pictures and wordmarks are not", async () => {
