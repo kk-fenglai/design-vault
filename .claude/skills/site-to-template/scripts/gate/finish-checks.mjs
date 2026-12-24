@@ -108,7 +108,10 @@ async function sweep(page, { width, wait, onFinding }) {
       if (still.length === now.length) break;
     }
     for (const f of before) if (!still.includes(f)) restless.add(f.key);
+    const asked = still.filter((f) => f.type === "text-cut" || f.type === "edge-gap").map((f) => f.key);
+    const passing = asked.length ? await page.evaluate((keys) => window.__finishPassing(keys), asked) : [];
     for (const f of still) {
+      if (passing.includes(f.key)) continue;
       confirmed.set(f.key, f);
       await onFinding?.(page, f);
     }

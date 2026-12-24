@@ -1,6 +1,6 @@
 // Runs in the page (injected by finish-checks.mjs). Looks only at what is inside the window right now and returns
 // candidates; finish-checks.mjs keeps the ones that stay put, so moving text (marquees, reveals) drops out.
-window.__finishProbe = ({ minMargin, atTop }) => {
+window.__finishProbe = ({ minMargin, atTop, follow }) => {
   const out = [];
   const W = innerWidth, H = innerHeight;
   const ctx = document.createElement("canvas").getContext("2d");
@@ -85,6 +85,40 @@ window.__finishProbe = ({ minMargin, atTop }) => {
     return style(el).pointerEvents === "none" || document.elementsFromPoint(x, y).some((e) => el.contains(e));
   };
 
+  const linesOf = (node, rects) => (rects.length === 1 ? [{ text: node.nodeValue, left: rects[0].left, right: rects[0].right, top: rects[0].top, height: rects[0].height }] : splitLines(node));
+  // Glyph bounds come rounded to whole pixels; at the sides tight letter-spacing adds a few more nobody can see.
+  const allowed = (side, size) => (side === "left" || side === "right" ? Math.max(3, size * 0.05) : Math.max(1.5, size * 0.025));
+  const overflow = (ink, c) => ({ top: c.y ? c.top - ink.top : 0, bottom: c.y ? ink.bottom - c.bottom : 0, left: c.x ? c.left - ink.left : 0, right: c.x ? ink.right - c.right : 0 });
+
+  const hiddenByLayer = (el, x, y) => {
+    if (x < 0 || y < 0 || x >= W || y >= H || style(el).pointerEvents === "none") return false;
+    const top = document.elementFromPoint(x, y);
+    if (!top || top.contains(el) || el.contains(top)) return false;
+    // Cut-out pictures are see-through in places, so only photo formats count as solid.
+    return alpha(style(top).backgroundColor) > 0.9 || top.tagName === "VIDEO" || (top.tagName === "IMG" && /\.jpe?g|images\.(pexels|unsplash)\.com/i.test(top.currentSrc));
+  };
+
+  // Where texts found earlier are now: against the window, against the boxes that cut them, and whether every stroke shows.
+  if (follow) return follow.map((key) => {
+    const { node, line: n } = window.__finishFound.get(key);
+    const el = node.parentElement;
+    if (!el?.isConnected) return null;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+    const line = rects.length ? linesOf(node, rects)[n] : null;
+    if (!line) return null;
+    const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line.text, cs, line);
+    return {
+      left: rects[0].left,
+      offsets: clips.flatMap((c) => [ink.left - c.left, ink.top - c.top]),
+      gone: clips.some((c) => c.bottom <= 0 || c.top >= H),
+      whole: ink.top >= 0 && ink.bottom <= H && ink.left >= 0 && ink.right <= W && opacity(el) >= 0.3
+        && clips.every((c) => Object.entries(overflow(ink, c)).every(([side, amount]) => amount <= allowed(side, size)))
+        && !hiddenByLayer(el, (ink.left + ink.right) / 2, (ink.top + ink.bottom) / 2),
+    };
+  });
+
   const texts = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode()); ) {
@@ -106,18 +140,14 @@ window.__finishProbe = ({ minMargin, atTop }) => {
     texts.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
   }
 
-  const add = (type, t, r, amount, extra = "", by) => out.push({
-    type, key: `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}`, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
-    amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by,
-    rect: { x: r.left, y: r.top, width: r.right - r.left, height: (r.bottom ?? r.top + r.height) - r.top },
-  });
-
-  const hiddenByLayer = (el, x, y) => {
-    if (x < 0 || y < 0 || x >= W || y >= H || style(el).pointerEvents === "none") return false;
-    const top = document.elementFromPoint(x, y);
-    if (!top || top.contains(el) || el.contains(top)) return false;
-    // Cut-out pictures are see-through in places, so only photo formats count as solid.
-    return alpha(style(top).backgroundColor) > 0.9 || top.tagName === "VIDEO" || (top.tagName === "IMG" && /\.jpe?g|images\.(pexels|unsplash)\.com/i.test(top.currentSrc));
+  const add = (type, t, r, amount, extra = "", by, line = 0) => {
+    const key = `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}`;
+    (window.__finishFound ??= new Map()).set(key, { node: t.node, line });
+    out.push({
+      type, key, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
+      amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by,
+      rect: { x: r.left, y: r.top, width: r.right - r.left, height: (r.bottom ?? r.top + r.height) - r.top },
+    });
   };
 
   // text-cut
@@ -125,22 +155,18 @@ window.__finishProbe = ({ minMargin, atTop }) => {
     if (t.size < 20 || t.sideways || decorative(t.el)) continue;
     const clips = clippers(t.el);
     if (!clips.length) continue;
-    const lines = t.rects.length === 1 ? [{ text: t.node.nodeValue, left: t.rects[0].left, right: t.rects[0].right, top: t.rects[0].top, height: t.rects[0].height }] : splitLines(t.node);
-    lines.forEach((line, i) => {
+    linesOf(t.node, t.rects).forEach((line, i) => {
       const ink = inkOf(line.text, t.cs, line);
       const cx = (ink.left + ink.right) / 2, cy = (ink.top + ink.bottom) / 2;
       // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
       if (cy < 0 || cy > H || clips.some((c) => (c.y && (cy < c.top || cy > c.bottom)) || (c.x && (cx < c.left || cx > c.right)))) return;
       if (hiddenByLayer(t.el, cx, cy)) return;
-      // Glyph bounds come rounded to whole pixels; at the sides tight letter-spacing adds a few more nobody can see.
-      const limit = (side) => (side === "left" || side === "right" ? Math.max(3, t.size * 0.05) : Math.max(1.5, t.size * 0.025));
       for (const c of clips) {
-        const over = { top: c.y ? c.top - ink.top : 0, bottom: c.y ? ink.bottom - c.bottom : 0, left: c.x ? c.left - ink.left : 0, right: c.x ? ink.right - c.right : 0 };
-        const [side, amount] = Object.entries(over).sort((a, b) => b[1] - a[1])[0];
-        if (amount <= limit(side)) continue;
+        const [side, amount] = Object.entries(overflow(ink, c)).sort((a, b) => b[1] - a[1])[0];
+        if (amount <= allowed(side, t.size)) continue;
         // Sliding rows cut their items at the sides by nature.
         if ((side === "left" || side === "right") && (c.el.scrollWidth > c.el.clientWidth * 1.3 || c.left <= 1 || c.right >= W - 1)) continue;
-        add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, amount, `${side}${i}`);
+        add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, amount, `${side}${i}`, undefined, i);
         break;
       }
     });
@@ -206,4 +232,33 @@ window.__finishProbe = ({ minMargin, atTop }) => {
     if (short && tops.size >= 2) add("label-wrap", t, { left: Math.min(...t.rects.map((r) => r.left)), right: Math.max(...t.rects.map((r) => r.right)), top: Math.min(...t.rects.map((r) => r.top)), bottom: Math.max(...t.rects.map((r) => r.bottom)) }, tops.size);
   }
   return out;
+};
+
+// Which of these findings are only on their way past: text that a scroll effect carries across a clipping box or the window's side.
+// It has to move whichever way the page scrolls; text that has come to rest cut or at the edge does not. A cut title must also show
+// whole at some scroll position, and at the top of the page nothing excuses it: that is what people see first. Leaves the page where it was.
+window.__finishPassing = async (keys) => {
+  const home = scrollY, last = document.documentElement.scrollHeight - innerHeight, nudge = innerHeight * 0.08;
+  const go = async (y, rest) => {
+    scrollTo({ top: y, behavior: "instant" });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, rest))));
+  };
+  const look = (follow) => window.__finishProbe({ follow });
+  const start = look(keys), nearby = [];
+  for (const y of [home - nudge, home + nudge]) if (y >= 0 && y <= last) { await go(y, 60); nearby.push(look(keys)); }
+  const moves = (i, by) => nearby.length > 0 && nearby.every((at) => at[i] && start[i] && by(at[i], start[i]));
+  const passing = keys.filter((key, i) => key.startsWith("edge-gap") && moves(i, (a, b) => Math.abs(a.left - b.left) > 1));
+  let cut = keys.filter((key, i) => key.startsWith("text-cut") && home >= nudge && moves(i, (a, b) => a.offsets.some((v, n) => Math.abs(v - b.offsets[n]) > 1)));
+  for (const step of [-innerHeight / 10, innerHeight / 10]) {
+    let left = cut;
+    for (let y = home + step, n = 0; left.length && y >= 0 && y <= last && n < 150; y += step, n++) {
+      await go(y, 0);
+      const at = look(left);
+      passing.push(...left.filter((_, i) => at[i]?.whole));
+      left = left.filter((_, i) => at[i] && !at[i].whole && !at[i].gone);
+    }
+    cut = cut.filter((key) => !passing.includes(key));
+  }
+  await go(home, 200);
+  return passing;
 };
