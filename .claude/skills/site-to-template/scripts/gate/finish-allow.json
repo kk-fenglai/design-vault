@@ -10,7 +10,7 @@
     {"template": "wearewoodid.com-20261107", "check": "edge-gap", "element": "[data-carousel][data-step=\"325\"]", "at": ["1280-zh", "390-zh"], "reason": "评价轮播，两边各露出半张卡片，提示还能翻", "approved": "主人，2026-12-24"},
     {"template": "pryzm.design-20261104", "check": "edge-gap", "element": "#wall", "at": ["768-en"], "reason": "首屏可以拖动的图片画布，图片和说明出画是有意的", "approved": "主人，2026-12-24"},
     {"template": "peppasauce.love-20261104", "check": "text-cut", "element": "main > .frame:has(> h2.zh-title) > .fd-bottom", "text": "辣从何来", "at": ["1280-zh"], "reason": "框边滚动的装饰带，字从圆角后面穿过去是有意的", "approved": "主人，2026-12-24"},
-    {"template": "zestwell-citrus-gallery-20261128", "check": "text-cut", "element": "h1.hl", "text": "CITRUS SEASON", "at": ["1440-en", "1366-en", "1280-en"], "reason": "误报：标题是完整的。它用 scaleX(0.855) 横向压窄，检查按没压窄的宽度算，才以为右边被切", "approved": "主人，2026-12-24"},
-    {"template": "zestwell-gallery-hero-20261128", "check": "text-cut", "element": "h1.hl", "text": "CITRUS SEASON", "at": ["1440-en", "1366-en", "1280-en"], "reason": "误报：标题是完整的。它用 scaleX(0.855) 横向压窄，检查按没压窄的宽度算，才以为右边被切", "approved": "主人，2026-12-24"}
+    {"template": "zestwell-citrus-gallery-20261128", "check": "text-cut", "element": "h1.hl", "text": "CITRUS SEASON", "at": ["1440-en", "1366-en", "1280-en"], "reason": "检查误报，没算 scaleX，第 2 批修规则后删掉。标题是完整的，用 scaleX(0.855) 横向压窄，检查按没压窄的宽度算，才以为右边被切", "approved": "主人，2026-12-24"},
+    {"template": "zestwell-gallery-hero-20261128", "check": "text-cut", "element": "h1.hl", "text": "CITRUS SEASON", "at": ["1440-en", "1366-en", "1280-en"], "reason": "检查误报，没算 scaleX，第 2 批修规则后删掉。标题是完整的，用 scaleX(0.855) 横向压窄，检查按没压窄的宽度算，才以为右边被切", "approved": "主人，2026-12-24"}
   ]
 }

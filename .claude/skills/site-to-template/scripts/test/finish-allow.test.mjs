@@ -130,7 +130,7 @@ test("text just short of the line is measured in the page too, on either side of
 
 test("text that is just short of the line at one stop and over it at the next still blocks", async () => {
   const body = `<div id="box" style="height:80px"><p style="margin:40px 4px">In the slider</p></div><p id="late" style="margin:380px 13px">Comes closer</p><div style="height:2000px"></div>
-    <script>addEventListener("scroll", () => { if (scrollY > 100) document.getElementById("late").style.marginLeft = "4px"; });</script>`;
+    <script>addEventListener("scroll", () => { document.getElementById("late").style.marginLeft = scrollY > 100 ? "4px" : "13px"; });</script>`;
   const { edge: gap } = await check(body, [{ ...box, at: ["390-en"] }], [{ width: 390, height: 600, langs: ["en"] }]);
   assert.equal(gap.pass, false);
   assert.match(gap.details[0], /Comes closer/);
