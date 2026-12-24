@@ -92,6 +92,8 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,再到 `/admin/upload` 手动上传。只借视觉语言,不复制对方代码、文案、素材。
 
+做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,协调方通知负责主目录的会话,在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
+
 ## 进行中的工作
 
 **功能区第 9 批(2026-11-05 暂停,用户要求全部跑完再汇总,不中途问):**
