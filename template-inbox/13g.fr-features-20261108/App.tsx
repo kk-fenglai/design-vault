@@ -258,7 +258,7 @@ function Features() {
                     </span>
                   ))}
                 </button>
-                <div className="mt-[33px] w-24 -translate-x-[40px] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">
+                <div className="mt-[33px] w-24 -translate-x-[min(40px,calc(25vw-60px))] border-t border-graphite pt-[10px] t-label leading-[1] text-white lg:-translate-x-[52px]">
                   {c.label}
                 </div>
               </div>
