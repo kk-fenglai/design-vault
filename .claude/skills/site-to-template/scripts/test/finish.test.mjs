@@ -55,6 +55,46 @@ test("text at the window edge is found at the width where it happens; sliders, p
   assert.deepEqual(scan.findings.filter((f) => f.type === "edge-gap").map((f) => [f.width, f.text, f.amount]), [[1280, "Four cold cups made to share", 0]]);
 });
 
+// `data-move` holds a function from scroll position to transform, run on every scroll like the templates' own effects.
+const MOVE = `<script>const run = () => document.querySelectorAll("[data-move]").forEach((e) => { e.style.transform = eval(e.dataset.move)(scrollY); }); addEventListener("scroll", run); run();</script>`;
+
+test("a band that slides with the scroll is not text at the window edge", async () => {
+  // Peppasauce: moves only while the page scrolls, so it looks still to anyone who waits
+  const scan = await scanFinish(await page(`<div class="mask"><div style="width:max-content;font-size:44px" data-move="(y) => 'translateX(' + (-(y * 0.085) % 250) + 'px)'">${'<span style="display:inline-block;width:250px">SHOP NOW</span>'.repeat(14)}</div></div>
+    <div style="height:4000px"></div>${MOVE}`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "edge-gap"), []);
+});
+
+test("a title that a scroll effect carries out of its frame is not cut", async () => {
+  // Monument: headline leaves a pinned scene at the top, client names cross a frame sideways
+  const scan = await scanFinish(await page(`<div style="height:6000px"><div style="position:sticky;top:0;height:100vh;overflow:hidden">
+    <h2 style="position:absolute;left:100px;top:15px;font-size:180px;line-height:1" data-move="(y) => 'translateY(' + -y * 0.1 + 'px)'">Ready for TV</h2>
+    <div class="mask" style="position:absolute;left:100px;top:500px;width:900px;height:200px"><h2 style="width:max-content" data-move="(y) => 'translateX(' + (1000 - y * 0.3) + 'px)'">OPEN AIR</h2></div>
+    <!-- at the end of the page there is only one way to scroll -->
+    <h2 style="position:absolute;right:100px;top:300px;font-size:100px;line-height:1" data-move="(y) => 'translateY(' + (-Math.max(0, y - 3000) * 0.15) + 'px)'">Pitch us</h2></div></div>${MOVE}`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "text-cut"), []);
+});
+
+test("a page with scroll effects still blocks what is really cut or stuck to the edge", async () => {
+  const scan = await scanFinish(await page(`
+    <div class="mask" style="height:60px;margin:0 100px"><h2 style="line-height:1" data-move="(y) => 'translateY(' + Math.min(0, y * 0.3 - 25) + 'px)'">Cut on arrival</h2></div>
+    <div class="mask"><div style="width:max-content" data-move="(y) => 'translateX(' + -y * 0.085 + 'px)'">${'<span style="display:inline-block;width:250px">Band</span>'.repeat(14)}</div></div>
+    <section><h2 style="line-height:.55"><span class="mask" style="padding-bottom:.4em">Still and cut</span></h2></section>
+    <p style="margin:40px 4px">Still at the edge</p>
+    <div style="height:4000px;position:relative">
+      <div style="height:100vh;overflow:hidden;position:relative" data-move="(y) => 'translateY(' + Math.min(3200, Math.max(0, y - 300)) + 'px)'"><p style="position:absolute;left:4px;top:300px">Held in a pinned scene</p></div>
+    </div>
+    <section style="height:1600px">
+      <h2 style="line-height:.55" data-move="(y) => 'translateX(' + (300 + y * 0.05) + 'px)'"><span class="mask" style="padding-bottom:.4em;width:max-content">Moves with its tight mask</span></h2>
+      <div class="mask" style="height:44px;margin-top:300px"><h2 style="line-height:1" data-move="(y) => 'translateY(' + (-6 - y * 0.0005) + 'px)'">Hardly moves</h2></div>
+      <div class="mask" style="height:36px;margin-top:300px"><h2 style="line-height:1" data-move="(y) => 'translateY(' + (125 - y * 0.03) + 'px)'">Taller than its frame</h2></div>
+    </section>
+    <div style="height:3000px"><div style="position:sticky;top:0;height:100vh;overflow:hidden"><h2 style="position:absolute;left:100px;top:0;font-size:120px;line-height:1" data-move="(y) => 'translateY(' + Math.max(-40, 300 - Math.max(0, y - 6000)) + 'px)'">Comes to rest cut</h2></div></div>
+    ${MOVE}`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "text-cut"), ["Comes to rest cut", "Cut on arrival", "Hardly moves", "Moves with its tight mask", "Still and cut", "Taller than its frame"]);
+  assert.deepEqual(texts(scan, "edge-gap"), ["Held in a pinned scene", "Still at the edge"]);
+});
+
 test("a control on top of other text is found; sticky bars and controls inside a panel are not", async () => {
   const scan = await scanFinish(await page(`
     <!-- Mondo on a phone: language switch over the turned wordmark -->
