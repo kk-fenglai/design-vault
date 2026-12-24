@@ -5,7 +5,7 @@
 ## App.tsx
 
 - 单文件,`export default function App()`,顶部 `import { motion } from "motion/react"` 和 `import { … } from "lucide-react"`
-- 提示词第 1、2 段的 CSS 放在文件顶部的注释块里,第一行 `/* index.css`,下一行起全是 CSS,最后一行 `*/`,这样访客复制源码时一并拿到。这段里不写注释(大注释里的注释关不上,后面的规则会丢),也不写 `Google Fonts: …` 这类说明文字,字体用 `@import url("…");`。关卡第 22 项检查
+- 提示词 `Global styles` 一节的 CSS 放在文件顶部的注释块里,第一行 `/* index.css`,下一行起全是 CSS,最后一行 `*/`,这样访客复制源码时一并拿到。这段里不写注释(大注释里的注释关不上,后面的规则会丢),也不写 `Google Fonts: …` 这类说明文字,字体用 `@import url("…");`。关卡第 22 项检查
 - 区块顺序、文案、类名和提示词一一对应;每个区块一个函数组件(`Nav`、`Hero`、`Features`……),都在同一个文件里
 - 文案和数据(导航项、功能卡、价格档)放进文件顶部的 `CONTENT`,中英文挨着(SKILL.md「双语」),方便访客改
 - 不引入提示词没提到的库;不请求任何网络资源(字体由 index.css 的 `@import`/`<link>` 负责)
@@ -58,7 +58,7 @@ tailwind.config = { theme: { extend: {
 </script>
 <style>
   html { background: {hex}; color: {hex}; -webkit-font-smoothing: antialiased; }
-  /* 提示词第 2 段的特效 CSS 原样放这里 */
+  /* 提示词 Global styles 里的特效 CSS 原样放这里 */
   /* 动画对照表里的 keyframes */
 </style>
 </head>

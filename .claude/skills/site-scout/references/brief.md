@@ -23,7 +23,7 @@
 - 分数不到 98 时**不要停下来问**:连续三轮不涨就停止修改,照常打包(README 的验收记录写清分数、剩余 WARN 逐条解释、哪些是脚本判定假象、哪些是有意替代),交接里标「未达标」
 - 不绕过人机验证;页面打不开就直接报告「失败」和原因,不换站
 - 不要 git commit / push(由主流程统一做)
-- 做完后用 cleanup-temp.py 删原站截图;输出目录里不能有原站截图、域名只出现在 README 来源行
+- 质量关卡 `status` 是 `pass` 才用 cleanup-temp.py 清理;没过就留着原站数据,在 `notes` 里写明路径和关卡卡在哪几项。输出目录里不能有原站截图、域名只出现在 README 来源行
 
 最后只回复一段 JSON(不要别的内容):
 {"url":"…","domain":"…","dir":"template-inbox/…","scope":"site|section","category":"…","title":"…","titleZh":"…","score":99,"mode":"按序号|钉屏模式|--map","status":"达标|未达标|失败","warns":["…"],"substitutions":["字体 … → …","视频 → Mixkit 2385"],"notes":"一句话"}
@@ -71,7 +71,7 @@
 - 不要用 AskUserQuestion;几块共用一个虚构品牌名(不能和库里已有的重复:{used})和同一套文案口吻
 - 每块分数不到 98 时不要停:连续三轮不涨就停止修改,照常打包,交接里标「未达标」;一块卡住不影响其他块
 - 不绕过人机验证;打不开就报「失败」
-- 不要 git commit / push;不要用 cleanup-temp.py,做完只 rm -rf <scratchpad>/site-capture/{domain};输出目录里不能有原站截图、域名只出现在 README 来源行
+- 不要 git commit / push;不要用 cleanup-temp.py;全部块的关卡都是 `pass` 后,只 rm -rf <scratchpad>/site-capture/{domain};没过就留着,在 `notes` 里写明路径和关卡卡在哪几项。输出目录里不能有原站截图、域名只出现在 README 来源行
 - 每块的 meta.json:`scope: "section"`、`category` 是分类表里的中文,六个双语字段写齐
 
 最后只回复一段 JSON(不要别的内容):

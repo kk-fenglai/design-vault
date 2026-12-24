@@ -1,6 +1,6 @@
 # site-to-template
 
-Claude Code skill:把一个你觉得好看的网站(给网址)抽象成 [Design Vault](https://github.com/kk-fenglai) 模板——设计提示词 + 原创 React/Tailwind 源码 + 可独立打开的 `preview.html`,打包成一个文件夹,再手动到后台上传。
+Claude Code skill:把一个你觉得好看的网站(给网址)抽象成 [Design Vault](https://github.com/kk-fenglai) 模板——设计提示词 + 原创 React/Tailwind 源码 + 可独立打开的 `preview.html`,打包成一个文件夹,过质量关卡后用「Upload template」工作流建草稿。
 
 **只借视觉语言,不搬内容。** 颜色、字体、字号阶梯、间距、圆角阴影、区块骨架、动效参数、按钮形态可以学;对方的 HTML、CSS、文案、图片、logo、截图一律不进产物。
 
@@ -31,8 +31,8 @@ claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --isolated
 ├── App.tsx            React + Tailwind v4 + motion/react + lucide-react
 ├── preview.html       单文件预览(Tailwind Play CDN,无外部图片)
 ├── design-map.json    中间产物
-├── meta.json          上传时要填的标题 / 类型 / 分类 / 标签
-└── README.md          上传步骤、检查清单、替代说明、验收记录
+├── meta.json          标题 / 类型 / 分类 / 标签,上传工作流读它
+└── README.md          上传命令、检查清单、替代说明、验收记录
 ```
 
 ## 文件
@@ -49,7 +49,7 @@ claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --isolated
 | `references/prompt-template.md` | 提示词骨架与自检 |
 | `references/preview-recipe.md` | `App.tsx` 与 `preview.html` 写法、motion → CSS 对照 |
 | `references/verify.md` | 量化验收流程 |
-| `references/upload-guide.md` | `meta.json`、README 模板、上传向导对应关系 |
+| `references/upload-guide.md` | 输出目录、`meta.json`、README 模板 |
 | `scripts/compare.js` | 对比原站和预览两份提取结果,打印 PASS / WARN 表、得分和「达标 / 未达标」结论(门槛 ≥ 98,未达标退出码 2) |
 
 脚本里的本地路径(`C:\Users\davin\...`)是作者自己的 Design Vault 工程位置,换环境时改 `SKILL.md` 第 0 步的输出目录和项目路径即可。

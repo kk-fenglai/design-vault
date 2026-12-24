@@ -94,7 +94,7 @@ PYTHONUTF8=1 python scripts/sheet.py <review>/turn.png <review>/az0_el15.png:fro
 
 ### 第 6 步 · 交付
 
-读 `references/handoff.md`。把 3D 文件放进 `template-inbox/_3d/{domain}-{yyyymmdd}/`,和模板包并排,不放进包里;把提示词段落、App.tsx 组件、preview.html 片段交回 site-to-template 的第 3、4 步。最后删掉 scratchpad 里的 `3d-capture/{domain}/`(审核截图先复制到 `_3d/{domain}-{yyyymmdd}/review/`)和 `.playwright-mcp` 里的临时脚本。`3d-cmp-{domain}.png` 留在 scratchpad,把完整路径告诉用户看,不放进模板包和 `_3d/`;它会在 site-to-template 第 5 步验收后随其他临时图片一起被 `cleanup-temp.py` 删除,所以要在那之前给用户看。
+读 `references/handoff.md`。把 3D 文件放进 `template-inbox/_3d/{domain}-{yyyymmdd}/`,和模板包并排,不放进包里;把提示词段落、App.tsx 组件、preview.html 片段交回 site-to-template 的第 3、4 步。最后删掉 scratchpad 里的 `3d-capture/{domain}/`(审核截图先复制到 `_3d/{domain}-{yyyymmdd}/review/`)和 `.playwright-mcp` 里的临时脚本。`3d-cmp-{domain}.png` 留在 scratchpad,把完整路径告诉用户看,不放进模板包和 `_3d/`;site-to-template 最后清理时,`cleanup-temp.py` 会把它和其他临时图片一起删除,所以要在那之前给用户看。
 
 ## 异常处理
 

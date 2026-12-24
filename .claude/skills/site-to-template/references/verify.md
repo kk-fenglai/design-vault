@@ -55,7 +55,7 @@ node compare.js desktop.json preview-desktop.json --mobile mobile.json preview-m
 - **色板 / 字号 WARN**:回第 3 步改提示词里的数值,再改第 4 步两个文件。这类错误说明 design-map 抄错了或提示词没写全
 - **区块角色 WARN**:规则猜的,看 `section-<i>.jpeg` 和 `preview-full.jpeg` 两张图确认;图上一致时可以判断它不是真问题,但这一项仍然算在分数里,不能靠 `--map` 去掉。因此分数不到 98 时按第 7 节的「例外」处理
 - **区块高度 WARN**:看是不是文案长度差太多(原创文案太短 / 太长),或者少了一个元素
-- **动效 WARN**:原站有揭示动画预览没有,说明提示词的 Animation 行没写或 preview.html 的 `.reveal` 没加
+- **动效 WARN**:原站有揭示动画预览没有,说明提示词里这个区块的 **Motion** 没写或 preview.html 的 `.reveal` 没加
 - **阴影 / 渐变 WARN**:原站没有的预览有了——这是「克制项」被破坏,回提示词的 Design constraints 节加禁令
 
 对比 `scrollData.reveals` 和 `previewScroll.reveals`:原站有几组揭示动画,预览也该有差不多几组;原站 `sticky` 有吸顶栏,预览也要有。
@@ -74,7 +74,7 @@ node compare.js desktop.json preview-desktop.json --mobile mobile.json preview-m
 - `smoothScroll.lib` 一样
 - `clipReveals` 条数和 from / to 一样(时长 ±0.1s)
 
-不一致的回第 3 步改提示词的 Animation 行,再改两个文件。
+不一致的回第 3 步改提示词里这个区块的 **Motion**,再改两个文件。
 
 ## 5. 外部请求检查
 
@@ -86,7 +86,7 @@ preview.html 只允许请求 `cdn.tailwindcss.com`、`fonts.googleapis.com`、`f
 
 ## 6. 清理
 
-第 6 步最终打分达标后才跑 `scripts/cleanup-temp.py <scratchpad> {domain}`(第 5 步不清理,编译后要再用原站数据打分):删除本次运行新建的临时图片(scratchpad 和 `front_end/.playwright-mcp/` 里,按第 1 步的起点标记 `.s2t-run-{domain}` 判断)和整个 `site-capture/{domain}/` 目录。把 compare.js 的得分和 WARN 项摘要写进 README 的「验收记录」。
+这一步不清理,什么时候删见 SKILL.md「质量关卡」第 5 条。把 compare.js 的得分和 WARN 项摘要写进 README 的「验收记录」。
 
 ## 7. 上传前的硬规则(用户 2026-10-30 定)
 

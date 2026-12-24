@@ -83,7 +83,7 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 - 仓库里没有源文件的线上模板用 Actions →「Scan live templates」检查(`scripts/live-scan-{fetch,check,report}.mjs`,步骤、分钟数和安全边界见 `docs/scan-live-templates.md`)。打开页面的 job 不能加 `environment`、`secrets` 或任何权限;`finish-checks.mjs` 新增问题类型时,在 `live-scan-report.mjs` 的 `PROBLEMS` 也加一条,否则结果里不会出现。由 `live-scan.test.mjs` 检查
 - 免费样板 Kumo(`eb0afc7c2317`)的源文件在 `template-inbox/machi-coffee.framer.website-20261121/`:`App.tsx`、`preview.html`、`prompt.md` 三份里的 `CONTENT` 必须逐字相同,`scripts/kumo-template.test.mjs` 检查。改完在后台编辑页替换,编号不能变;不能重新走上传工作流,那会建出新编号的模板
 - 暂时没有自动翻译:两种语言都由上传的人(或 Claude)写好再提交
-- 代传到线上:提交 `template-inbox/<目录>` 后运行 GitHub Actions 的「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录>`;用户说直接发布时加 `-f publish=true`,建成已发布,但绕过网站发布接口,**不发 Discord 通知**,iOS App 推送照发),它跑 `scripts/upload-template.mjs` 建草稿(有 `preview.zip` 时按整站 zip 上传:存成 `source-<t>.zip` 供下载、解压到 `site-<t>/` 做预览,等同后台选 zip),密钥在 Environment `Vercel Production` 的 secrets 里(见 `docs/deploy-vercel.md`);本机没有生产库和正式桶的密钥,不要索要
+- 代传到线上:提交 `template-inbox/<目录>` 后运行 GitHub Actions 的「Upload template」工作流(`gh workflow run upload-template.yml -f dir=<目录> -f track=<live 或 prompt>`,两项都必填;用户说直接发布时加 `-f publish=true`,建成已发布,但绕过网站发布接口,**不发 Discord 通知**,iOS App 推送照发),它跑 `scripts/upload-template.mjs` 建草稿(有 `preview.zip` 时按整站 zip 上传:存成 `source-<t>.zip` 供下载、解压到 `site-<t>/` 做预览,等同后台选 zip),密钥在 Environment `Vercel Production` 的 secrets 里(见 `docs/deploy-vercel.md`);本机没有生产库和正式桶的密钥,不要索要
 
 ## 设计提示词
 
@@ -91,7 +91,7 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 批量找站用 `/site-scout`(`.claude/skills/site-scout/`):按仓库缺口去画廊找候选、初筛,再逐个起子代理跑 site-to-template,台账在 `template-inbox/_scout/ledger.json`;一批 3 个,不达标不停、最后汇总给用户定。「补功能区」走它的功能区模式:`scout.mjs --section` 从 navbar.gallery / footer.design / saaslandingpage 分类页找,`screen.mjs --sections` 逐块截图打分,每块一个功能区模板;导航栏模板的预览是舞台式(整页铺 Hero 底色、导航居中、下接填充区看吸顶)。
 
-从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,再到 `/admin/upload` 手动上传。只借视觉语言,不复制对方代码、文案、素材。
+从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,过质量关卡后用「Upload template」工作流上传(见「上传规则」)。只借视觉语言,不复制对方代码、文案、素材。
 
 做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,协调方通知负责主目录的会话,在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
 

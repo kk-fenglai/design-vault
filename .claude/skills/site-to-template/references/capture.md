@@ -2,7 +2,7 @@
 
 全部用 Playwright MCP。任何一步出错就停下来报告,不要带着残缺数据往下走。三个脚本都是裸函数表达式(不带末尾分号),把整个文件内容作为 `function` 参数传给 `browser_evaluate`,工具会把它包成 `( … )()` 调用;**不要**在前面加 `return`、不要改成 `function` 声明。
 
-采集产物全部放 `<scratchpad>/site-capture/{domain}/`。开始前先 `touch <scratchpad>/.s2t-run-{domain}` 建起点标记;第 5 步验收后由 `scripts/cleanup-temp.py` 删除整个目录和本次运行的其他临时图片。
+采集产物全部放 `<scratchpad>/site-capture/{domain}/`。开始前先 `touch <scratchpad>/.s2t-run-{domain}` 建起点标记;整个目录和本次运行的其他临时图片由 `scripts/cleanup-temp.py` 删除,什么时候删见 SKILL.md「质量关卡」第 5 条。
 
 ## 桌面采集(1440×900)
 
