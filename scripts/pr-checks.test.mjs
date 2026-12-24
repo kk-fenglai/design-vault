@@ -138,6 +138,22 @@ test("第 16、17、20、22 项不通过是红的,写出是哪句字", async () 
   }
 });
 
+test("主人同意放行的是绿的,写出原因;条目用不上或找不到元素是红的", async () => {
+  const listed = { ...edge(8), allowed: "整站统一留 8px" };
+  const ok = await check({ scan: () => rows({ 390: { findings: [listed, { type: "allow-near", check: "edge-gap", width: 390, lang: "en", text: "#box" }] } }) });
+  assert.equal(ok.code, 0, ok.report);
+  for (const words of ["- 提醒 正文贴边,主人同意放行:390「Hi」8px(整站统一留 8px)", "- 提醒 放行名单里的条目这次刚好没过线:390「#box」"]) assert.ok(ok.report.includes(words), ok.report);
+  assert.equal((await check({ scan: () => rows({ 390: { findings: [listed, edge(7)] } }) })).code, 1, "同一页里没放行的照样不通过");
+  for (const [f, words] of [
+    [{ type: "allow-lost", amount: 2 }, "放行名单里的元素要刚好找到一个:390「#box」找到 2 个"],
+    [{ type: "allow-unused" }, "放行名单里有用不上的条目,要删掉:390「#box」"],
+  ]) {
+    const { code, report } = await check({ scan: () => rows({ 390: { findings: [{ check: "edge-gap", width: 390, lang: "en", text: "#box", ...f }] } }) });
+    assert.equal(code, 1);
+    assert.ok(report.includes(`**不通过** ${words}`), report);
+  }
+});
+
 test("没有结果、少一个宽度、出错、超时、没扫完、截图失败都是红的", async () => {
   const bad = {
     "没有结果": { scan: () => null },

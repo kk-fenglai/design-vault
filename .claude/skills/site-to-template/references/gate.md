@@ -24,7 +24,7 @@ node $G review   $D <评审写的 review.json>              # 记录独立评审
 node $G status   $D                                  # 看现在第几轮、还差什么、结论
 ```
 
-本机没有 Chrome 时设 `S2T_CHROME=<Chromium 可执行文件>`。每次跑浏览器都套 `systemd-run --user --scope -q -p MemoryMax=1500M -p MemorySwapMax=256M -p CPUWeight=30`。
+本机没有 Chrome 时设 `S2T_CHROME=<Chromium 可执行文件>`,用完整版(Playwright 的 `chromium-*/chrome-linux64/chrome`),不用 headless shell:两者折行可能不同,见「在哪里跑」。每次跑浏览器都套 `systemd-run --user --scope -q -p MemoryMax=1500M -p MemorySwapMax=256M -p CPUWeight=30`。
 
 ## 自动测试(第二层,22 项;1–12 在 390 / 1440 / 1920 三个宽度,16–19 见下)
 
@@ -88,6 +88,30 @@ node $G status   $D                                  # 看现在第几轮、还�
 
 故意出血、故意切掉的装饰大字:装饰用途的加 `aria-hidden="true"`;要给读屏软件读的加 `data-bleed`。只在确实是设计意图时加,不能用来压掉真问题,README 里写一句。
 
+### 放行名单
+
+`gate/finish-allow.json`(2026-12-24 加,规则在 `gate/finish-allow.mjs`)放行主人看过、同意留下的 `text-cut` 和 `edge-gap`。**以后每加一条、每放宽一条,都要主人先同意。** 条目总数写死在 `test/finish-allow.test.mjs`,加一条就要改测试。
+
+| 字段 | 写什么 |
+|---|---|
+| `template` | 模板目录名 |
+| `check` | `text-cut` 或 `edge-gap`,写别的报错 |
+| `element` | CSS 选择器,在页面上要刚好找到一个,只管它里面的字。轮播、画布指向那个框 |
+| `margin` | 整站统一窄边用它代替 `element`,只管 `edge-gap`,写完整版 Chrome 量到的边距 |
+| `text` | 只有 `text-cut` 写,也必须写:是哪段文字。英文和中文是两段,各写一条 |
+| `at` | 宽度和语言,如 `["390-en", "390-zh"]` |
+| `reason` | 原因,会打印出来 |
+| `approved` | `主人，年-月-日`,不写姓名和邮箱 |
+
+- 缺一样就报错,所有检查都停下。
+- 放行的内容仍打印成提醒,带原因。名单以外的贴边和被切照样不通过,同一个模板里也一样。
+- 元素找到零个或多个:不放行,并且不通过。
+- 边距条目:比写明的数更近就不通过,只留 0.5px 的小数误差。
+- **用不上的条目不通过,要删掉。** 只在扫到那个模板、那个宽度和语言时判断。
+- **贴着线的只提醒。** 元素和文字都还在,只是离拦截线不到 2px,说明不了模板改过,条目先留着。依据:同一行字在完整版 Chrome 和 headless shell 里最多差 1.91px(2026-12-24 量 Burlwood 的评价轮播)。边距条目同理:最近的字比写明的数远 2px 以上,就算用不上。
+- 两条 Zestwell(整站和 Hero)是临时放行:检查误报,没算 `scaleX`,第 2 批修规则后删掉。
+- 按目录名对条目,换了目录名就对不上。「Scan live templates」用 12 位编号当目录名,所以名单在那里不起作用:名单里的模板照旧报出来,也不会误报用不上。上传关卡和「Template checks」用原目录名,名单有效。
+
 16–21 让每个模板的检查多花约 50 秒(2026-12-23 在 aws-paris 上量了 35 个模板,中位 49 秒,最长 243 秒,是 3D 的 Melli)。往前往后滚再量(2026-12-23 加)只在有 `text-cut` 或 `edge-gap` 候选时才做,60 个有问题的「模板×宽度」中位多 1.1 秒,最多 31 秒(整页都贴边的 House of Honey)。
 
 全部模板批量跑:`node scripts/quality-scan.mjs <放模板包的目录> --out scan.ndjson [--shots <目录>] [--only 名字] [--limit 15] [--bare]`。每个模板每个宽度写一行,带规则版本 `rules`,中断后重跑会接着来;只要目录里有能打开的网页就行,不需要 `meta.json` 和 README;`--bare` 只输出模板、宽度、语言和问题类型,不带文案。
@@ -110,7 +134,7 @@ node $G status   $D                                  # 看现在第几轮、还�
 - 一次最多 20 个,超过就报错,要分成几个 PR。每 5 个一路,最多 4 路同时跑。删掉的模板和 `_scout` 这类目录不查,会打印出来。
 - 附件 `template-checks-<第几路>` 保留 7 天:`report.md` 是结论,每个模板一个目录,`<宽度>-<语言>-before.jpg`、`-after.jpg` 是改前改后,`problems/` 是有问题处的截图。整页截图一屏一屏地截,从上到下、再从左到右排,每 4 屏一列。
 - `daily-snapshot` 分支不跑,每日 PR 里的模板没有经过这项检查。
-- 用 GitHub 机器上的 Chrome,和上传关卡一样。本机的 headless shell 算字宽不取整,两边会差 1px 左右,贴着线的字可能一边报一边不报。换成同一种浏览器后逐条相同(2026-12-24 对过 3 个模板)。
+- 用 GitHub 机器上的 Chrome,和上传关卡一样。headless shell 把每个字宽取整,完整版 Chrome 不取整:单行会差 1 到 2px,长段落还可能折行不同,一边报一边不报(Burlwood 的评价第三行,headless shell 里宽 125px、离边 8px,Chrome 里宽 171px、冲出屏幕)。所以本机也用完整版,放行名单以它为准。
 - 时间线够用(2026-12-24 在 GitHub 上量):最慢的一个宽度 38 秒,上限 120 秒;5 个模板一路最慢 13.5 分钟,上限 45 分钟。上传关卡整个工作流原来约 1 到 2 分钟,现在最多再多约 1 到 2 分钟,上限 25 分钟。
 - 分钟数:没有 3D 的模板一个约 0.5 到 3 分钟,3D 的更久(Melli 约 7 分钟,大半是截图)。每路另加约 0.5 分钟准备,分路的 job 1 分钟。附件一个模板 0.7 到 16 MB,试过的 6 个平均约 7 MB。
 
