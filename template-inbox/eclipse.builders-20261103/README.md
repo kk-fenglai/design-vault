@@ -73,3 +73,4 @@
 - App.tsx:仓库没装 node_modules,用 react / motion / lucide 的类型 shim 跑 `tsc --strict`,0 错误
 - 封面:make-cover 按 1440×900 → 1200×750 webp 截首屏(顶栏 + 日冕 + 三行大标题 + 按钮 + 云团),首屏没有照片,忠于设计
 - 临时文件清理:没有用 cleanup-temp.py(会误删 scratchpad/scout),直接 `rm -rf` 了 scratchpad 下的 本站的 `site-capture/<域名>/` 目录(原站截图、区块截图、探针 JSON,共约 4.5MB)和本次的预览截图 / 对照数据目录(约 3MB);输出目录里没有任何原站截图
+
