@@ -12,7 +12,7 @@ export const ZH_WIDTHS = [1280, 390];
 export const MIN_MARGIN = 12;
 
 export const PROBLEMS = new Map([
-  ["text-cut", { label: "标题被切", blocks: true }],
+  ["text-cut", { label: "文字被切", blocks: true }],
   ["edge-gap", { label: `正文贴边(小于 ${MIN_MARGIN}px)`, blocks: true }],
   ["placeholder-text", { label: "占位句没换", blocks: true }],
   ["css-cut", { label: "给用户复制的样式里注释没关好", blocks: true }],
@@ -21,7 +21,7 @@ export const PROBLEMS = new Map([
   ["css-known-fixed", { label: "样式已修好,要从 copied-css-known.mjs 的名单里删掉", blocks: true }],
   ["allow-lost", { label: "放行名单里的元素要刚好找到一个", blocks: true }],
   ["allow-unused", { label: "放行名单里有用不上的条目,要删掉", blocks: true }],
-  ["text-cut-allowed", { label: "标题被切,主人同意放行", blocks: false }],
+  ["text-cut-allowed", { label: "文字被切,主人同意放行", blocks: false }],
   ["edge-gap-allowed", { label: "正文贴边,主人同意放行", blocks: false }],
   ["allow-near", { label: "放行名单里的条目这次刚好没过线", blocks: false }],
   ["edge-gap-narrow", { label: "正文离屏幕边偏窄", blocks: false }],

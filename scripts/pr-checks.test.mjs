@@ -124,7 +124,7 @@ test("隔着截的整页截图逐张写在报告里,不算不通过", async () =
 
 test("第 16、17、20、22 项不通过是红的,写出是哪句字", async () => {
   for (const [change, words] of [
-    [{ 1280: { findings: [cut] } }, "标题被切:1280 中文「新闻」58.8px"],
+    [{ 1280: { findings: [cut] } }, "文字被切:1280 中文「新闻」58.8px"],
     [{ 390: { findings: [edge(11.9)] } }, "正文贴边(小于 12px):390「Hi」11.9px"],
     [{ 1440: { placeholders: [{ kind: "placeholder-text", text: "Lorem ipsum" }] } }, "占位句没换:「Lorem ipsum」"],
     [{ 1440: { styles: [{ kind: "css-cut", line: 21, text: "/* nav * /" }] } }, "给用户复制的样式里注释没关好:App.tsx 第 21 行「/* nav * /」"],

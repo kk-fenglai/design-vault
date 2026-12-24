@@ -21,7 +21,13 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   const opacity = cached((el) => (!el || el === document.documentElement ? 1 : Number(style(el).opacity) * opacity(el.parentElement)));
   const pinned = cached((el) => Boolean(el && el !== document.documentElement && (/fixed|sticky/.test(style(el).position) || pinned(el.parentElement))));
   // Decoration opts out: aria-hidden, or data-bleed on type that is cut or runs to the edge on purpose.
-  const decorative = (el) => Boolean(el.closest("[aria-hidden=true], [data-bleed]"));
+  // A heading with an aria-label hides its letters only because the label reads them out: they are the heading itself.
+  const unread = (el) => {
+    const hidden = el?.closest("[aria-hidden=true]");
+    const title = hidden?.parentElement?.closest(":is(h1, h2, h3, h4, h5, h6, [role=heading])[aria-label]");
+    return Boolean(hidden) && (!title || unread(title));
+  };
+  const decorative = (el) => Boolean(el.closest("[data-bleed]")) || unread(el);
   const path = (el) => { let key = ""; for (let n = el; n && n !== document.body; n = n.parentElement) key = `${n.tagName}${[...n.parentElement.children].indexOf(n)}>${key}`; return key; };
   const isPositioned = (cs) => cs.position !== "static" || cs.transform !== "none" || cs.filter !== "none" || cs.perspective !== "none";
 
@@ -58,13 +64,16 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     return cs.textTransform === "capitalize" ? t.replace(/(^|\s)\S/g, (c) => c.toUpperCase()) : t;
   };
   // Where the glyphs really paint: the inline box starts one font ascent above the baseline, the canvas knows the ink around it.
-  const inkOf = (text, cs, r) => {
+  // Sideways the page's own width counts: the canvas knows nothing of scaleX, font-stretch or word-spacing.
+  const inkOf = (r, el) => {
+    const cs = style(el);
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
-    const m = ctx.measureText(shownAs(text, cs).trim());
+    const m = ctx.measureText(shownAs(r.text, cs).trim());
     const k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+    const kx = m.width ? (r.right - r.left) / m.width : k;
     const base = r.top + m.fontBoundingBoxAscent * k;
-    return { top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k, left: r.left - m.actualBoundingBoxLeft * k, right: r.left + m.actualBoundingBoxRight * k };
+    return { top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k, left: r.left - m.actualBoundingBoxLeft * kx, right: r.left + m.actualBoundingBoxRight * kx };
   };
   const splitLines = (node) => {
     const range = document.createRange();
@@ -75,9 +84,10 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
       const r = range.getClientRects()[0];
       if (!r || !r.width) continue;
       const last = lines.at(-1);
+      if (!node.nodeValue[i].trim()) { if (last) last.text += node.nodeValue[i]; continue; }
       if (last && Math.abs(last.top - r.top) < r.height * 0.5) { last.text += node.nodeValue[i]; last.right = Math.max(last.right, r.right); last.left = Math.min(last.left, r.left); } else lines.push({ text: node.nodeValue[i], left: r.left, right: r.right, top: r.top, height: r.height });
     }
-    return lines.filter((l) => l.text.trim());
+    return lines;
   };
 
   // Closed menus are often hidden with clip-path; hit testing knows what is really on screen.
@@ -86,7 +96,15 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     return style(el).pointerEvents === "none" || document.elementsFromPoint(x, y).some((e) => el.contains(e));
   };
 
-  const linesOf = (node, rects) => (rects.length === 1 ? [{ text: node.nodeValue, left: rects[0].left, right: rects[0].right, top: rects[0].top, height: rects[0].height }] : splitLines(node));
+  // Each line runs from its first letter to its last; spaces at the ends may or may not be drawn.
+  const linesOf = (node, rects) => {
+    if (rects.length !== 1) return splitLines(node);
+    const text = node.nodeValue, range = document.createRange();
+    range.setStart(node, text.search(/\S/));
+    range.setEnd(node, text.trimEnd().length);
+    const { left, right, top, height } = range.getBoundingClientRect();
+    return [{ text, left, right, top, height }];
+  };
   // Glyph bounds come rounded to whole pixels; at the sides tight letter-spacing adds a few more nobody can see.
   const allowed = (side, size) => (side === "left" || side === "right" ? Math.max(3, size * 0.05) : Math.max(1.5, size * 0.025));
   const overflow = (ink, c) => ({ top: c.y ? c.top - ink.top : 0, bottom: c.y ? ink.bottom - c.bottom : 0, left: c.x ? c.left - ink.left : 0, right: c.x ? ink.right - c.right : 0 });
@@ -109,7 +127,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
     const line = rects.length ? linesOf(node, rects)[n] : null;
     if (!line) return null;
-    const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line.text, cs, line);
+    const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line, el);
     return {
       left: rects[0].left,
       offsets: clips.flatMap((c) => [ink.left - c.left, ink.top - c.top]),
@@ -141,9 +159,9 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     texts.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
   }
 
-  const add = (type, t, r, amount, { extra = "", by, line = 0, near = false } = {}) => {
+  const add = (type, t, r, amount, { extra = "", by, line = 0, near = false, atWindow = false } = {}) => {
     const key = `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}${near ? "|near" : ""}`;
-    (window.__finishFound ??= new Map()).set(key, { node: t.node, line });
+    (window.__finishFound ??= new Map()).set(key, { node: t.node, line, atWindow });
     out.push({
       type, key, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
       amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by, near,
@@ -151,33 +169,71 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     });
   };
 
+  // The closest box that scrolls sideways.
+  const slides = cached((el) => (!el || el === document.body ? null : /auto|scroll/.test(style(el).overflowX) && el.scrollWidth > el.clientWidth + 1 ? el : slides(el.parentElement)));
+  // Pushed aside by a transform: carousels and canvases to drag. Moving by half its own width only centres something.
+  const shifted = cached((el) => {
+    if (!el || el === document.body) return false;
+    const cs = style(el);
+    const [move] = cs.translate === "none" ? ["0"] : cs.translate.split(" ");
+    const x = (move.endsWith("%") ? (parseFloat(move) / 100) * el.offsetWidth : parseFloat(move)) + (cs.transform === "none" ? 0 : new DOMMatrix(cs.transform).m41);
+    return (cs.display !== "inline" && Math.abs(x) > 1 && Math.abs(Math.abs(x) - el.offsetWidth / 2) > 1) || shifted(el.parentElement);
+  });
+  // One of several equally wide things side by side that need more room than the window has: cards to swipe through.
+  const inRow = cached((el) => {
+    if (!el || el === document.body) return false;
+    const b = box(el);
+    const beside = [...el.parentElement.children].filter((s) => s.tagName === el.tagName).map(box).filter((r) => r.width > 1 && Math.abs(r.width - b.width) < 2
+      && (r.left >= b.right - 2 || r.right <= b.left + 2) && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > Math.min(r.height, b.height) * 0.5);
+    return (beside.length > 0 && Math.max(b.right, ...beside.map((r) => r.right)) - Math.min(b.left, ...beside.map((r) => r.left)) > W) || inRow(el.parentElement);
+  });
+
   // text-cut
   for (const t of texts) {
-    if (t.size < 20 || t.sideways || decorative(t.el)) continue;
+    if (t.sideways || decorative(t.el)) continue;
     const clips = clippers(t.el);
-    if (!clips.length) continue;
+    const framed = t.size >= 20 && clips.length > 0;
+    const slide = slides(t.el);
+    const runsOut = t.rects.some((r) => r.left < slack || r.right > W - slack) && !slide && !shifted(t.el) && !inRow(t.el);
+    if (!framed && !runsOut && !slide) continue;
     linesOf(t.node, t.rects).forEach((line, i) => {
-      const ink = inkOf(line.text, t.cs, line);
+      const ink = inkOf(line, t.el);
       const cx = (ink.left + ink.right) / 2, cy = (ink.top + ink.bottom) / 2;
-      // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
-      if (cy < 0 || cy > H || clips.some((c) => (c.y && (cy < c.top || cy > c.bottom)) || (c.x && (cx < c.left || cx > c.right)))) return;
-      if (hiddenByLayer(t.el, cx, cy)) return;
-      const cutBy = (more) => {
+      if (cy < 0 || cy > H || clips.some((c) => c.y && (cy < c.top || cy > c.bottom))) return;
+      const cutByBox = (more) => {
+        // Mostly outside a clipping box means parked there (next slide, rolled-up word), not cut.
+        if (!framed || clips.some((c) => c.x && (cx < c.left || cx > c.right)) || hiddenByLayer(t.el, cx, cy)) return;
         for (const c of clips) {
           const [side, amount] = Object.entries(overflow(ink, c)).sort((a, b) => b[1] - a[1])[0];
           if (amount <= allowed(side, t.size) - more) continue;
-          // Sliding rows cut their items at the sides by nature.
+          // Sliding rows cut their items at the sides by nature. A box that ends at the window's side is left to cutByWindow.
           if ((side === "left" || side === "right") && (c.el.scrollWidth > c.el.clientWidth * 1.3 || c.left <= 1 || c.right >= W - 1)) continue;
           return { side, amount, near: more > 0 };
         }
       };
-      const cut = cutBy(0) ?? (slack ? cutBy(slack) : undefined);
-      if (cut) add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, cut.amount, { extra: `${cut.side}${i}`, line: i, near: cut.near });
+      // The window's sides cut type of any size, and nobody can scroll there. Only what the text's own boxes let through counts.
+      const cutByWindow = (more) => {
+        if (!runsOut) return;
+        const left = Math.max(ink.left, ...clips.filter((c) => c.x && Math.abs(c.left) > 1).map((c) => c.left));
+        const right = Math.min(ink.right, ...clips.filter((c) => c.x && Math.abs(c.right - W) > 1).map((c) => c.right));
+        const [side, amount] = -left > right - W ? ["left", -left] : ["right", right - W];
+        if (right <= Math.max(left, 0) || left >= W || amount <= allowed(side, t.size) - more) return;
+        if (hiddenByLayer(t.el, (Math.max(left, 0) + Math.min(right, W)) / 2, cy)) return;
+        return { side, amount, near: more > 0, atWindow: true };
+      };
+      // Scrolling brings any part of a row into view, but never the whole of a line longer than the box is wide.
+      const cutBySlide = (more) => {
+        if (!slide) return;
+        const b = box(slide), amount = ink.right - ink.left - Math.min(b.width, W);
+        if (amount <= allowed("right", t.size) - more || hiddenByLayer(t.el, (Math.max(ink.left, b.left, 0) + Math.min(ink.right, b.right, W)) / 2, cy)) return;
+        return { side: "right", amount, near: more > 0, atWindow: true };
+      };
+      const cut = cutByBox(0) ?? cutByWindow(0) ?? cutBySlide(0) ?? (slack ? cutByBox(slack) ?? cutByWindow(slack) ?? cutBySlide(slack) : undefined);
+      if (cut) add("text-cut", t, { left: ink.left, right: ink.right, top: ink.top, bottom: ink.bottom }, cut.amount, { extra: `${cut.side}${i}`, line: i, near: cut.near, atWindow: cut.atWindow });
     });
   }
 
   // edge-gap
-  const slides = cached((el) => Boolean(el && el !== document.body && ((/auto|scroll/.test(style(el).overflowX) && el.scrollWidth > el.clientWidth + 1) || slides(el.parentElement))));
   for (const t of texts) {
     if (t.sideways || decorative(t.el) || pinned(t.el) || slides(t.el)) continue;
     const word = t.node.nodeValue.trim();
@@ -201,7 +257,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   // Line boxes of tightly set links overlap although their letters do not, so compare letters.
   const letters = (t, r) => {
     if (t.sideways) return { left: r.left + r.width * 0.2, right: r.right - r.width * 0.2, top: r.top, bottom: r.bottom };
-    if (t.size >= 20 && t.rects.length === 1) return inkOf(t.node.nodeValue, t.cs, r);
+    if (t.size >= 20 && t.rects.length === 1) return inkOf(linesOf(t.node, t.rects)[0], t.el);
     return { left: r.left, right: r.right, top: r.top + r.height * 0.2, bottom: r.bottom - r.height * 0.2 };
   };
   for (const el of controls) {
@@ -255,8 +311,9 @@ window.__finishPassing = async (keys) => {
   const start = look(keys), nearby = [];
   for (const y of [home - nudge, home + nudge]) if (y >= 0 && y <= last) { await go(y, 60); nearby.push(look(keys)); }
   const moves = (i, by) => nearby.length > 0 && nearby.every((at) => at[i] && start[i] && by(at[i], start[i]));
-  const passing = keys.filter((key, i) => key.startsWith("edge-gap") && moves(i, (a, b) => Math.abs(a.left - b.left) > 1));
-  let cut = keys.filter((key, i) => key.startsWith("text-cut") && home >= nudge && moves(i, (a, b) => a.offsets.some((v, n) => Math.abs(v - b.offsets[n]) > 1)));
+  const atSide = (key) => key.startsWith("edge-gap") || window.__finishFound.get(key).atWindow;
+  const passing = keys.filter((key, i) => atSide(key) && moves(i, (a, b) => Math.abs(a.left - b.left) > 1));
+  let cut = keys.filter((key, i) => !atSide(key) && home >= nudge && moves(i, (a, b) => a.offsets.some((v, n) => Math.abs(v - b.offsets[n]) > 1)));
   for (const step of [-innerHeight / 10, innerHeight / 10]) {
     let left = cut;
     for (let y = home + step, n = 0; left.length && y >= 0 && y <= last && n < 150; y += step, n++) {
