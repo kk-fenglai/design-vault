@@ -119,4 +119,3 @@
 
 - 2026-11-13 用户验收换图后的版本,要求发布。Chrome 已登录后台,`POST /api/uploads` → PUT R2 → `POST /api/items`(status published),id `195bc9f927cf`,https://design-vault-chi.vercel.app/t/195bc9f927cf ;上传前按品牌名查重,没有重复
 - 验证(不登录):中英详情页、预览、封面都是 200,预览 144056 字节、封面 45634 字节,与本地一致;线上预览里图片都是 images.unsplash.com,没有 picsum;`GET /api/items` 里 status=published,中文标题、标签、简介都在;线上共 95 个条目
-

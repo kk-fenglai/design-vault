@@ -98,4 +98,3 @@ Unsplash 和 Pexels、Pixabay 都拦截云端浏览器,Coverr 的 CDN 不允许�
 ## 上传记录
 
 - 2026-11-05 已发布:id `3fc01148d465`,https://design-vault-chi.vercel.app/t/3fc01148d465 (Chrome 扩展未连上,沿用当天用户同意的直接写库:R2 `items/3fc01148d465/index-mw3c9voa.html` + `cover-mw3c9voa.webp`,Neon 插入 items;没有发 Discord 通知)
-
