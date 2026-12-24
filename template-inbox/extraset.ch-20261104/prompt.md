@@ -98,14 +98,14 @@ No max-width wrapper: the grid is full-bleed with 14px outer padding (`px-[14px]
 <svg viewBox="0 0 120 120" fill="none" stroke="#000" stroke-width="7" aria-hidden="true"><circle cx="60" cy="60" r="10" fill="#000" stroke="none"/><path d="M60 4v36M47 27l13 13 13-13M60 116V80M47 93l13-13 13 13M4 60h36M27 47l13 13-13 13M116 60H80M93 47L80 60l13 13"/></svg>
 ```
   Caption columns: ["Halbfett", "Elsewhere"], ["Follow us", link "On Instagram"], ["Follow us", link "On Are.na"].
-- Right card: specimen `<a href="#" class="spec h-[27.6cqw] ff-wide font-[800] text-[length:24.6cqw] leading-[0.8] tracking-[-0.03em]">Verbund</a>`; type caption ("HF Verbund", "14 styles, 9 sets", 60, 420).
+- Right card: specimen `<a href="#" class="spec h-[27.6cqw] ff-wide font-[800] text-[length:23.6cqw] leading-[0.8] tracking-[-0.03em]">Verbund</a>`; type caption ("HF Verbund", "14 styles, 9 sets", 60, 420).
 
 8. Row 2 (standard row):
 - Left: `<a href="#" class="spec h-[38.2cqw] ff-wide text-[length:32cqw] leading-[0.8] tracking-[-0.02em]">Bloc</a>` with steps `["font-[900] [font-stretch:125%]", "font-[700] [font-stretch:100%]"]`; type caption ("HF Bloc", "8 styles, 12 sets", 60, 300).
 - Right: `<a href="#" class="spec h-[38.2cqw] ff-wide text-[length:15cqw] leading-[0.86] tracking-[-0.02em]">` with steps `["font-[600]", "font-[800]"]` and three lines `<span class="block [font-stretch:62%]">Akte Cond</span>`, `<span class="block [font-stretch:100%]">Akte Std</span>`, `<span class="block [font-stretch:125%]">Akte Wide</span>`; type caption ("HF Akte", "48 styles, 6 sets", 60, 940).
 
 9. Row 3 (standard row):
-- Left: `<a href="#" class="spec h-[37.2cqw] ff-serif font-[600] text-[length:40cqw] leading-[0.9] tracking-[-0.03em]">Muse</a>` with steps `["italic", "not-italic"]`; type caption ("HF Muse", "20 styles, 4 sets", 60, 640).
+- Left: `<a href="#" class="spec h-[37.2cqw] ff-serif font-[600] text-[length:38.6cqw] leading-[0.9] tracking-[-0.03em]">Muse</a>` with steps `["italic", "not-italic"]`; type caption ("HF Muse", "20 styles, 4 sets", 60, 640).
 - Right: a `<div class="card w-full md:w-[calc(50%-7px)]">` whose first child is `<a href="#" class="flex h-[37.2cqw] items-center gap-[2cqw]">` holding `<span class="grid size-[37cqw] shrink-0 place-items-center rounded-full border-[0.86cqw] border-black ff-grot font-[500] text-[length:11cqw]">50%</span>` and `<span class="grid h-[35.4cqw] flex-1 place-items-center rounded-[6cqw] bg-black text-background ff-grot font-[500] text-[length:11cqw]">Schools</span>` (each span holds only its text). Caption columns: ["Back to class!"], ["Every family at", "half price for students"], ["Show your card", link "Details"].
 
 10. Row 4 (standard row):

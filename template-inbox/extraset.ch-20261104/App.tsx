@@ -393,7 +393,7 @@ function Row1() {
         <FreeCaption cols={[["Halbfett", "Elsewhere"], ["Follow us", { link: "On Instagram" }], ["Follow us", { link: "On Are.na" }]]} />
       </div>
       <div className={HALF}>
-        <a href="#" className="spec h-[27.6cqw] ff-wide font-[800] text-[length:24.6cqw] leading-[0.8] tracking-[-0.03em]">
+        <a href="#" className="spec h-[27.6cqw] ff-wide font-[800] text-[length:23.6cqw] leading-[0.8] tracking-[-0.03em]">
           Verbund
         </a>
         <TypeCaption name="HF Verbund" sets="14 styles, 9 sets" single={60} family={420} />
@@ -428,7 +428,7 @@ function Row2() {
 
 function Row3() {
   const t = useT();
-  const muse = useSteps("spec h-[37.2cqw] ff-serif font-[600] text-[length:40cqw] leading-[0.9] tracking-[-0.03em]", ["italic", "not-italic"]);
+  const muse = useSteps("spec h-[37.2cqw] ff-serif font-[600] text-[length:38.6cqw] leading-[0.9] tracking-[-0.03em]", ["italic", "not-italic"]);
   return (
     <div className={ROW}>
       <div className={HALF}>
