@@ -38,7 +38,7 @@ test('a login whose account cannot be read says so, and a retry fixes it', async
   await answer(down);
   assert.deepEqual(auth.get(), { session, account: null, load: 'failed' });
   auth.refresh();
-  assert.equal(auth.get().load, 'loading');
+  assert.deepEqual(auth.get(), { session, account: null, load: 'loading' });
   await answer(ok(account()));
   assert.deepEqual(auth.get(), { session, account: account(), load: 'ready' });
 });

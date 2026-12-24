@@ -28,8 +28,8 @@ test('with nothing to show (opened from a notification) loading and failed are d
 });
 
 test('only a 404 means the template is gone', () => {
-  assert.deepEqual(detailLoad({ ok: false, failure: { kind: 'refused', status: 404, message: null } }, null, listed), { status: 'missing' });
-  assert.equal(access(detailLoad({ ok: false, failure: { kind: 'refused', status: 503, message: null } }, null, listed))?.status, 'failed');
+  assert.deepEqual(detailLoad({ ok: false, failure: { kind: 'refused', status: 404, message: null, code: null } }, null, listed), { status: 'missing' });
+  assert.equal(access(detailLoad({ ok: false, failure: { kind: 'refused', status: 503, message: null, code: null } }, null, listed))?.status, 'failed');
 });
 
 test('a refetch keeps what was shown while it runs, but a failed one no longer offers the old Unlock', () => {
