@@ -1,3 +1,8 @@
+/* index.css
+@import "tailwindcss";
+@theme inline { --font-sans: "Inter", "Noto Sans SC", sans-serif; }
+html { background: #ffffff; color: #111111; }
+*/
 import { createContext, useContext, useState } from "react";
 
 type Lang = "en" | "zh";

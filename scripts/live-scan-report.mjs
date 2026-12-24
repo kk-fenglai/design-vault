@@ -15,6 +15,10 @@ export const PROBLEMS = new Map([
   ["text-cut", { label: "标题被切", blocks: true }],
   ["edge-gap", { label: `正文贴边(小于 ${MIN_MARGIN}px)`, blocks: true }],
   ["placeholder-text", { label: "占位句没换", blocks: true }],
+  ["css-cut", { label: "给用户复制的样式里注释没关好", blocks: true }],
+  ["css-missing", { label: "App.tsx 里没有给用户复制的样式,或者取不出来", blocks: true }],
+  ["css-text", { label: "给用户复制的样式里夹着普通文字", blocks: true }],
+  ["css-known-fixed", { label: "样式已修好,要从 copied-css-known.mjs 的名单里删掉", blocks: true }],
   ["edge-gap-narrow", { label: "正文离屏幕边偏窄", blocks: false }],
   ["control-overlap", { label: "按钮压字", blocks: false }],
   ["label-wrap", { label: "短标签断行", blocks: false }],
@@ -23,6 +27,7 @@ export const PROBLEMS = new Map([
   ["page-weight", { label: "页面太大", blocks: false }],
   ["empty-description", { label: "简介没写全(中英文都要)", blocks: false }],
   ["internal-title", { label: "标题像内部名字", blocks: false }],
+  ["css-text-known", { label: "给用户复制的样式里夹着普通文字(旧模板放行)", blocks: false }],
 ]);
 export const NOTES = new Map([
   ["too-long", "页面超过 40 屏,只查了前面"],
@@ -64,7 +69,7 @@ export function clean(id, text) {
       const type = problemOf(f);
       if (PROBLEMS.has(type)) add(width, f.lang === "zh" ? "zh" : "en", type);
     }
-    for (const f of array(row.placeholders)) if (PROBLEMS.has(f.kind)) add(null, null, f.kind);
+    for (const f of [...array(row.placeholders), ...array(row.styles)]) if (PROBLEMS.has(f.kind)) add(null, null, f.kind);
     if (row.weight?.total > LIMITS.pageWeightWarnBytes) add(null, null, "page-weight");
     if (array(row.truncated).length) add(width, null, "too-long");
     if (!row.error && ZH_WIDTHS.includes(width) && !array(row.views).includes(`${width}-zh`)) add(null, null, "zh-not-checked");

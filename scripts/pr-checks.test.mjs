@@ -106,12 +106,12 @@ async function check({ templates = ["one"], scan = () => rows(), shots = 0, spar
 test("没有问题和只有提醒的是绿的,提醒会写出来", async () => {
   assert.equal((await check()).code, 0);
   const { code, report } = await check({ scan: () => rows({
-    1440: { placeholders: [{ kind: "maybe-placeholder", text: "Your title here" }, { kind: "empty-description", text: "" }] },
+    1440: { placeholders: [{ kind: "maybe-placeholder", text: "Your title here" }, { kind: "empty-description", text: "" }], styles: [{ kind: "css-text-known", line: 2, text: "Load: x" }] },
     1280: { views: ["1280-en"], findings: [{ type: "label-wrap", width: 1280, lang: "en", text: "Log in", amount: 2 }, { type: "control-overlap", width: 1280, lang: "en", text: "A", amount: 9 }] },
     390: { findings: [edge(14)] },
   }) });
   assert.equal(code, 0, report);
-  for (const words of ["短标签断行:1280「Log in」2 行", "按钮压字", "偏窄:390「Hi」14px", "像是占位句", "简介没写全", "只查了英文"]) assert.ok(report.includes(words), `${words}\n${report}`);
+  for (const words of ["短标签断行:1280「Log in」2 行", "按钮压字", "偏窄:390「Hi」14px", "像是占位句", "简介没写全", "夹着普通文字(旧模板放行):App.tsx 第 2 行「Load: x」", "只查了英文"]) assert.ok(report.includes(words), `${words}\n${report}`);
   assert.doesNotMatch(report, /不通过/);
 });
 
@@ -122,11 +122,15 @@ test("隔着截的整页截图逐张写在报告里,不算不通过", async () =
   assert.doesNotMatch((await check()).report, /隔着截/);
 });
 
-test("第 16、17、20 项不通过是红的,写出是哪句字", async () => {
+test("第 16、17、20、22 项不通过是红的,写出是哪句字", async () => {
   for (const [change, words] of [
     [{ 1280: { findings: [cut] } }, "标题被切:1280 中文「新闻」58.8px"],
     [{ 390: { findings: [edge(11.9)] } }, "正文贴边(小于 12px):390「Hi」11.9px"],
     [{ 1440: { placeholders: [{ kind: "placeholder-text", text: "Lorem ipsum" }] } }, "占位句没换:「Lorem ipsum」"],
+    [{ 1440: { styles: [{ kind: "css-cut", line: 21, text: "/* nav * /" }] } }, "给用户复制的样式里注释没关好:App.tsx 第 21 行「/* nav * /」"],
+    [{ 1440: { styles: [{ kind: "css-text", line: 2, text: "Load: x" }] } }, "给用户复制的样式里夹着普通文字:App.tsx 第 2 行「Load: x」"],
+    [{ 1440: { styles: [{ kind: "css-known-fixed", line: 1, text: "" }] } }, "样式已修好,要从 copied-css-known.mjs 的名单里删掉"],
+    [{ 1440: { styles: [{ kind: "css-missing", line: 1, text: "" }] } }, "App.tsx 里没有给用户复制的样式,或者取不出来:App.tsx 第 1 行"],
   ]) {
     const { code, report } = await check({ scan: () => rows(change) });
     assert.equal(code, 1);

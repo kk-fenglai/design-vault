@@ -2,8 +2,9 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync } from "fflate";
 import { hasBilingualText, SCOPE_CATEGORIES } from "../../../../../src/lib/types.ts";
+import { copiedCss } from "./copied-css.mjs";
 import { DELIVERED } from "./fingerprint.mjs";
-import { LIMITS } from "./limits.mjs";
+import { LEVELS, LIMITS } from "./limits.mjs";
 
 const ALLOWED_FILES = new Set([...DELIVERED, "README.md", "design-map.json", "verdict.json"]);
 const ALLOWED_DIRS = new Set(["assets"]);
@@ -104,6 +105,22 @@ function promptCheck(prompt, domain) {
   return result(10, "prompt", details);
 }
 
+const SAY_CSS = {
+  "css-cut": (f) => `App.tsx 第 ${f.line} 行:注释没有正常关上,用户复制后从这里起的样式会丢:「${f.text}」`,
+  "css-missing": () => "App.tsx 里没有给用户复制的样式,或者取不出来:开头要有一段标题是 index.css 的注释,或者用 <style>{css}</style>",
+  "css-text": (f) => `App.tsx 第 ${f.line} 行:样式里夹着不是 CSS 的文字,旁边的规则可能失效:「${f.text}」`,
+  "css-text-known": (f) => `旧模板放行:App.tsx 第 ${f.line} 行,样式里夹着不是 CSS 的文字:「${f.text}」`,
+  "css-known-fixed": () => "样式里已经没有普通文字了,请把这个模板从 gate/copied-css-known.mjs 的名单里删掉",
+};
+
+async function copiedCssCheck(dir) {
+  const source = await read(dir, "App.tsx");
+  if (source === null) return { ...result(22, "copied-css", []), skip: true, details: ["没有 App.tsx,没查。App.html 的样式在页面自己的 <style> 里,不用另外复制"] };
+  const { from, findings } = await copiedCss(source, path.basename(path.resolve(dir)));
+  const pass = LEVELS["copied-css"] !== "block" || findings.every((f) => f.kind === "css-text-known");
+  return { id: 22, name: "copied-css", pass, warn: pass && findings.length > 0, details: findings.map((f) => SAY_CSS[f.kind](f)), metrics: { from } };
+}
+
 async function filesWithDomain(dir, domain) {
   if (!domain) return [];
   const hits = [];
@@ -134,5 +151,6 @@ export async function staticChecks(dir) {
     result(6, "size", over, sizes),
     promptCheck(await read(dir, "prompt.md"), domain),
     await packageCheck(dir),
+    await copiedCssCheck(dir),
   ];
 }
