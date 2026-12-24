@@ -37,7 +37,7 @@ function examples(raw) {
   return found;
 }
 
-export function judge(name, raw, shotsOk) {
+export function judge(name, raw, shotsOk, sparse) {
   const lines = clean(name, raw);
   const said = examples(raw);
   const types = [...new Set(lines.map((l) => l.type))];
@@ -49,14 +49,16 @@ export function judge(name, raw, shotsOk) {
     name,
     failed: [...types.filter((t) => !passes(t)).map(describe), ...(shotsOk ? [] : ["整页截图没截全,原因在日志里"])],
     reminders: types.filter(passes).map(describe),
+    notes: sparse.length ? [`隔着截的整页截图,中间有没截到的地方:${sparse.join(",")}`] : [],
   };
 }
 
-export const toMarkdown = (results) => results.map(({ name, failed, reminders }) => [
+export const toMarkdown = (results) => results.map(({ name, failed, reminders, notes }) => [
   `### ${failed.length ? "❌" : "✅"} ${name}`,
   "",
   ...failed.map((l) => `- **不通过** ${l}`),
   ...reminders.map((l) => `- 提醒 ${l}`),
+  ...notes.map((l) => `- 说明 ${l}`),
   ...(failed.length || reminders.length ? [] : ["- 没有问题"]),
   "",
 ].join("\n")).join("\n");
@@ -85,7 +87,8 @@ export async function run({ names, inbox, baseInbox, out, work, log, env = {}, r
     const scanned = Date.now();
     const shotsOk = runNode([SHOTS, path.join(baseInbox, name), path.join(inbox, name), result], SHOTS_MS) === 0;
     log(`${name}:检查 ${Math.round((scanned - started) / 1000)} 秒,截图 ${Math.round((Date.now() - scanned) / 1000)} 秒`);
-    results.push(judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk));
+    const sparse = JSON.parse(await readFile(path.join(result, "sparse.json"), "utf8").catch(() => "[]"));
+    results.push(judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk, sparse));
   }
   const text = toMarkdown(results);
   await writeFile(path.join(out, "report.md"), text);

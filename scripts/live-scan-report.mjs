@@ -25,7 +25,7 @@ export const PROBLEMS = new Map([
   ["internal-title", { label: "标题像内部名字", blocks: false }],
 ]);
 export const NOTES = new Map([
-  ["too-long", "页面太长,只查了一部分"],
+  ["too-long", "页面超过 40 屏,只查了前面"],
   ["zh-not-checked", "没有找到中文切换按钮,只查了英文"],
 ]);
 export const UNFINISHED = new Map([

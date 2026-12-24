@@ -77,12 +77,15 @@ const cut = { type: "text-cut", width: 1280, lang: "zh", text: "新闻", amount:
 const edge = (amount) => ({ type: "edge-gap", width: 390, lang: "en", text: "Hi", amount });
 
 /** 用假的扫描和截图跑一遍,返回退出码和报告 */
-async function check({ templates = ["one"], scan = () => rows(), shots = 0, fonts = 0, self = true } = {}) {
+async function check({ templates = ["one"], scan = () => rows(), shots = 0, sparse, fonts = 0, self = true } = {}) {
   const dir = await newDir();
   const opened = [], log = [];
   const runNode = (args) => {
     if (args[1] === "--fonts") return fonts;
-    if (/shots\.mjs$/.test(args[0])) return shots;
+    if (/shots\.mjs$/.test(args[0])) {
+      if (sparse) writeFileSync(path.join(args[3], "sparse.json"), JSON.stringify(sparse));
+      return shots;
+    }
     const out = args[args.indexOf("--out") + 1];
     const folder = path.basename(args[1]);
     if (folder === "self") {
@@ -112,6 +115,13 @@ test("没有问题和只有提醒的是绿的,提醒会写出来", async () => {
   assert.doesNotMatch(report, /不通过/);
 });
 
+test("隔着截的整页截图逐张写在报告里,不算不通过", async () => {
+  const { code, report } = await check({ sparse: ["1366-en-after.jpg(整页 25 屏,截了 24 屏)"] });
+  assert.equal(code, 0);
+  assert.match(report, /- 说明 隔着截的整页截图,中间有没截到的地方:1366-en-after\.jpg\(整页 25 屏,截了 24 屏\)/);
+  assert.doesNotMatch((await check()).report, /隔着截/);
+});
+
 test("第 16、17、20 项不通过是红的,写出是哪句字", async () => {
   for (const [change, words] of [
     [{ 1280: { findings: [cut] } }, "标题被切:1280 中文「新闻」58.8px"],
@@ -130,7 +140,7 @@ test("没有结果、少一个宽度、出错、超时、没扫完、截图失�
     "没有结果:390": { scan: () => rows().filter((r) => r.width !== 390) },
     "检查出错:768 页面崩了": { scan: () => rows({ 768: { error: "页面崩了" } }) },
     "打开超时:768 超时 120s": { scan: () => rows({ 768: { error: "超时 120s" } }) },
-    "页面太长": { scan: () => rows({ 1366: { truncated: ["1366-en"] } }) },
+    "页面超过 40 屏": { scan: () => rows({ 1366: { truncated: ["1366-en"] } }) },
     "整页截图没截全": { shots: 1 },
   };
   for (const [words, options] of Object.entries(bad)) {

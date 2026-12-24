@@ -73,10 +73,10 @@ async function screensOf(page, height) {
     await page.waitForTimeout(450);
     shots.push(await page.screenshot({ type: "jpeg", quality: 85, timeout: 60_000 }));
   }
-  return { shots, note: full > MAX_SCREENS ? `,整页 ${full} 屏,隔着截` : "" };
+  return { shots, full };
 }
 
-async function shootSide(browser, dir, side, out) {
+async function shootSide(browser, dir, side, out, sparse) {
   const served = await servePackage(dir);
   try {
     for (const { width, height, langs } of VIEWS) {
@@ -104,11 +104,13 @@ async function shootSide(browser, dir, side, out) {
           await page.waitForTimeout(800);
           await page.evaluate(() => document.fonts.ready.then(() => {}));
         }
-        const { shots, note } = await screensOf(page, height);
+        const { shots, full } = await screensOf(page, height);
         const image = await sheet(browser, shots, { width, height });
-        await writeFile(path.join(out, `${width}-${lang}-${side}.jpg`), image);
+        const file = `${width}-${lang}-${side}.jpg`;
+        await writeFile(path.join(out, file), image);
+        if (full > shots.length) sparse.push(`${file}(整页 ${full} 屏,截了 ${shots.length} 屏)`);
         const fonts = lang === "zh" ? `,中文字体 ${(await chineseFonts(page)).join("、")}` : "";
-        console.log(`${side} ${width}-${lang}:${shots.length} 屏,${Math.round(image.length / 1024)} KB${note}${fonts}`);
+        console.log(`${side} ${width}-${lang}:${shots.length} 屏,${Math.round(image.length / 1024)} KB${fonts}`);
       }
       await context.close();
     }
@@ -120,11 +122,13 @@ async function shootSide(browser, dir, side, out) {
 async function shoot(before, after, out) {
   await mkdir(out, { recursive: true });
   const browser = await launch();
+  const sparse = [];
   try {
     const [was, now] = await Promise.allSettled([
-      existsSync(before) ? shootSide(browser, before, "before", out) : console.log("新模板,没有改前"),
-      shootSide(browser, after, "after", out),
+      existsSync(before) ? shootSide(browser, before, "before", out, sparse) : console.log("新模板,没有改前"),
+      shootSide(browser, after, "after", out, sparse),
     ]);
+    if (sparse.length) await writeFile(path.join(out, "sparse.json"), JSON.stringify(sparse));
     // 改前的页面可能本来就是坏的,不拦这次修改
     if (was.status === "rejected") console.log(`改前没截全:${was.reason.message.split("\n")[0]}`);
     if (now.status === "rejected") console.log(`改后没截全:${now.reason.message.split("\n")[0]}`);

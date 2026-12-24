@@ -16,6 +16,8 @@ export const VIEWS = [
 ];
 /** Below this the text looks stuck to the window's side at any width: common gutters start at 16. */
 export const MIN_MARGIN = 12;
+/** Only stops a page without an end. The longest of the 109 packages is 24.2 screens (huehaus.design at 1366, measured 2026-12-24). */
+export const MAX_SCREENS = 40;
 /** Suggested gap; some designs keep a narrow 14 or 18 on purpose, so between the two it is only a reminder. */
 export const minMargin = (width) => (width < 640 ? 12 : width < 1024 ? 16 : 20);
 
@@ -75,15 +77,15 @@ export const allLoaded = (page) => page.waitForLoadState("networkidle", { timeou
 
 /** One quick trip to the bottom and back, so every entrance animation has been set off before anything is judged. */
 async function settle(page) {
-  await page.evaluate(async () => {
-    const steps = Math.min(40, Math.ceil(document.documentElement.scrollHeight / (innerHeight * 0.7)));
-    for (let i = 0; i <= steps; i++) {
-      scrollTo({ top: (document.documentElement.scrollHeight * i) / steps, behavior: "instant" });
+  await page.evaluate(async (screens) => {
+    // The height is read again every time: pages grow while they load.
+    for (let y = 0; y < Math.min(document.documentElement.scrollHeight, screens * innerHeight); y += innerHeight * 0.7) {
+      scrollTo({ top: y, behavior: "instant" });
       // Two frames: observers report on frames, and a heavy page draws few of them.
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60))));
     }
     scrollTo({ top: 0, behavior: "instant" });
-  });
+  }, MAX_SCREENS);
   await page.waitForTimeout(1200);
 }
 
@@ -93,8 +95,8 @@ async function sweep(page, { width, wait, onFinding }) {
   const restless = new Set(); // marquees and loops: never still, not looked at again
   const probe = (atTop) => page.evaluate((o) => window.__finishProbe(o), { minMargin: minMargin(width), atTop });
   const { height, view } = await page.evaluate(() => ({ height: document.documentElement.scrollHeight, view: innerHeight }));
-  const last = Math.max(0, height - view);
-  const count = Math.min(24, Math.ceil(last / (view * 0.8)) + 1);
+  const last = Math.min(Math.max(0, height - view), (MAX_SCREENS - 1) * view);
+  const count = Math.ceil(last / (view * 0.8)) + 1;
   for (let i = 0; i < count; i++) {
     const y = count === 1 ? 0 : Math.round((last * i) / (count - 1));
     await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
@@ -119,7 +121,7 @@ async function sweep(page, { width, wait, onFinding }) {
       await onFinding?.(page, f);
     }
   }
-  return { findings: [...confirmed.values()], truncated: last > view * 0.8 * 24 };
+  return { findings: [...confirmed.values()], truncated: height > MAX_SCREENS * view };
 }
 
 /**
@@ -204,7 +206,8 @@ const MB = 1024 * 1024;
 /** The gate's checks 16 to 21. */
 export async function finishChecks(dir, options) {
   const scan = await scanFinish(dir, options);
-  if (scan.error) throw new Error(`完成度检查没跑完:${scan.error}`);
+  const unfinished = scan.error ?? (scan.truncated.length ? `页面超过 ${MAX_SCREENS} 屏,只查了前面(${scan.truncated.join("、")})` : null);
+  if (unfinished) throw new Error(`完成度检查没跑完:${unfinished}`);
   const of = (type) => {
     const where = new Map();
     for (const f of scan.findings.filter((x) => x.type === type)) where.set(SAY[type](f), [...(where.get(SAY[type](f)) ?? []), `${f.width}px${f.lang === "zh" ? " 中文" : ""}`]);
