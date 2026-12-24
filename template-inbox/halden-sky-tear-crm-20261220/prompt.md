@@ -35,8 +35,8 @@ All textures load with `crossOrigin = "anonymous"` (the host sends `access-contr
 ## 3. Hero
 
 - Height: exactly one screen, `height: 100vh; height: 100svh; min-height: 440px`, full window width (`margin: 0 −6px`), `overflow: hidden`, background the sky placeholder (`center / cover`), `touch-action: pan-y`. A full-size `<canvas>` fills it (`cursor: crosshair`); UI sits on top (z-index 3).
-- **Nav** (`top: 16px; left: 14px; right: 14px`, flex, space-between): left, a white box `width: min(344px, 56vw); height: 52px; flex: none` with 16 px left padding containing a 22 px logo glyph (this exact SVG: `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 19A16 16 0 0 1 19 3" fill="none" stroke="#14161c" stroke-width="2.4"/><circle cx="17.5" cy="17.5" r="2.6" fill="#2b8bf2"/></svg>`), a 10 px gap and the word **"Halden"** (22 px, weight 500, −0.03em); flush right inside it (3 px inset) a 46 px blue square menu button (`aria-label="Menu"`) with two 1.5 px white lines 6 px apart that spread to 11 px apart on hover and while open (0.45 s). The button toggles a white dropdown directly under the box, as wide as the box, with three 15 px / 500 rows separated by hairlines: "Features" (→ `#features`), "Sign In", "Contact Sales" (→ `#contact`); hover turns a row blue.
-- Nav right (gap 22 px): the language switch (see Language), a white **"Sign In"** text link (16 px / 500, text-shadow `0 1px 8px rgba(20,22,28,.35)`, hover opacity .75) and a blue **"Contact Sales"** button (52 px tall, 32 px side padding, 16 px weight 500, hover `#1f78dc`).
+- **Nav** (`top: 16px; left: 14px; right: 14px`, flex, space-between): left, a white box `width: min(344px, 56vw); height: 52px; flex: none` with 16 px left padding containing a 22 px logo glyph (this exact SVG: `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 19A16 16 0 0 1 19 3" fill="none" stroke="#14161c" stroke-width="2.4"/><circle cx="17.5" cy="17.5" r="2.6" fill="#2b8bf2"/></svg>`), a 10 px gap and the word **"Halden"** (22 px, weight 500, −0.03em); flush right inside it (3 px inset) a 46 px blue square menu button (`aria-label="Menu"`) with two 1.5 px white lines 6 px apart that spread to 11 px apart on hover and while open (0.45 s). The button toggles a white dropdown directly under the box, as wide as the box, with two 15 px / 500 rows separated by hairlines: "Features" (→ `#features`), "Contact Sales" (→ `#contact`); hover turns a row blue.
+- Nav right (gap 22 px): the language switch (see Language) and a blue **"Contact Sales"** button (→ `#contact`, 52 px tall, 32 px side padding, 16 px weight 500, hover `#1f78dc`).
 - Bottom centre, 18 px from the bottom: a tiny uppercase hint "Move to tear the sky" (11 px, letter-spacing .14em, white, text-shadow `0 1px 10px rgba(20,22,28,.45)`) that fades out over 0.8 s on the first pointer move over the hero (hidden from the start with reduced motion).
 
 ### 3.1 The torn-paper shader
@@ -73,7 +73,7 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 - **Heading** (serif, `clamp(34px, 3.75vw, 54px)`, line-height 1.02, −0.04em, max 8.7em, `clamp(34px, 4vw, 56px)` below the tabs) and **paragraph** (17.5 px grey, max 27.5em, 20 px below). On tab change both take `opacity 0; translateY(14px); filter: blur(6px)` over 0.35 s, swap text, and return.
 - **Four feature items** in a 2 × 2 grid (gap 30 px 28 px) pinned to the bottom of the column (`margin-top: auto`, at least 44 px above): a 20 px blue line icon (sparkle burst, two people, bar chart, smiley; 1.6 stroke), a 16.5 px / 500 label 12 px below and a short grey line (14.5 px). Label and grey line both change with the tab.
 - Content per tab (heading · paragraph · four labels, each with its grey line · chart tag · bar heights Mon–Sun in % · highlighted day · dashed-line height):
-  1. "Enhanced your team productivity" · "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction." · Insights ("Trends worth acting on"), Engagement ("Who replies, who goes quiet"), Performance ("Results for every rep"), Satisfaction ("How customers feel") · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
+  1. "Enhanced your team productivity" · "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction." · Insights ("Trends worth acting on"), Engagement ("Who replies, who goes quiet"), Performance ("Results for every rep"), Satisfaction ("How customers feel") · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
   2. "Automate the busywork away" · "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers." · Sequences ("Follow-ups sent on time"), Reminders ("A nudge before it's late"), Routing ("Each lead to the right rep"), Hand-offs ("Notes move with the deal") · "Tasks saved" · 40, 48, 62, 70, 96, 30, 22 · Fri · 38 %
   3. "See the whole pipeline clearly" · "Live dashboards show where every deal stands and which ones need attention before the week is out." · Forecasts ("What is likely to close"), Dashboards ("Every deal on one screen"), Win rates ("Where deals are won or lost"), Cohorts ("Customers grouped by type") · "Pipeline" · 30, 44, 58, 88, 72, 90, 64 · Thu · 50 %
   4. "Plug into the tools you use" · "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet." · Calendar ("Meetings land on the deal"), Inbox ("Emails filed by contact"), Telephony ("Calls logged as you talk"), Billing ("Invoices beside each deal") · "Syncs" · 52, 92, 66, 60, 78, 36, 44 · Tue · 30 %
@@ -83,12 +83,12 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 ## 6. Night band
 
 - `id="contact"`. A band `clamp(300px, 31vw, 460px)` tall inside the sheet padding, `overflow: hidden`, background the sky placeholder, `touch-action: pan-y`, running the same shader in mode 1: sky on top, the starry sky underneath, no base hole, no hand. Instead the paper is torn away along a ragged slanted vertical line: `f = p.x − (split + 0.07·p.y + 0.17·fbm((2.4·p.y, 3.1)))`, so the left is daytime clouds and the right is stars, with the same white torn edge and lip. `split` settles at `0.1·aspect` (60 % across) and sweeps in from `0.5·aspect + 0.4` (off the right edge) over 1.6 s with the quartic ease-out, 0.35 s after its textures load. Cursor tears work here too and last 3.6 s.
-- Over it in white (padding `clamp(22px, 3.2vw, 46px)`, pointer-events only on the button): serif headline **"Turn Data Into"** / **"Decisions"** (`clamp(36px, 4.4vw, 64px)`, line-height 0.98, −0.045em, text-shadow `0 2px 24px rgba(20,22,28,.25)`) top-left with the same line reveal; bottom-left the sentence "Every call, email and deal in one place, so the next move is always obvious." (16 px, max 25em); bottom-right a white **"Contact Sales"** button (52 px tall, 32 px padding, ink 16 px / 500) that turns blue with white text on hover.
-- Footer row (padding 22 px 8px 16px): "© 2026 Halden Labs" left, "Privacy · Terms · Status" right (each word a link, hover ink), 13.5 px grey.
+- Over it in white (padding `clamp(22px, 3.2vw, 46px)`, pointer-events only on the button): serif headline **"Turn Data Into"** / **"Decisions"** (`clamp(36px, 4.4vw, 64px)`, line-height 0.98, −0.045em, text-shadow `0 2px 24px rgba(20,22,28,.25)`) top-left with the same line reveal; bottom-left the sentence "Every call, email and deal in one place, so the next move is always obvious." (16 px, max 25em); bottom-right a white **"Contact Sales"** button (→ `mailto:sales@halden.example`, a placeholder address to replace with your own; 52 px tall, 32 px padding, ink 16 px / 500) that turns blue with white text on hover.
+- Footer row (padding 22 px 8px 16px): "© 2026 Halden Labs", 13.5 px grey.
 
 ## 7. Language (EN / 中文)
 
-- In the nav, before "Sign In": `<div role="group" aria-label="Language">` with two buttons `data-lang="en"` "EN" and `data-lang="zh"` "中文", separated by a 1 × 11 px `rgba(255,255,255,.6)` bar; white 12.5 px / 500 with the nav text-shadow; inactive buttons at opacity .65, the active one (`aria-pressed="true"`) and hover at 1.
+- In the nav, before "Contact Sales": `<div role="group" aria-label="Language">` with two buttons `data-lang="en"` "EN" and `data-lang="zh"` "中文", separated by a 1 × 11 px `rgba(255,255,255,.6)` bar; white 12.5 px / 500 with the nav text-shadow; inactive buttons at opacity .65, the active one (`aria-pressed="true"`) and hover at 1.
 - Default English. The choice is saved in `localStorage.lang` (wrapped in try/catch) and sets `<html lang>` to `en` or `zh-CN`. Every visible string, `aria-label` and the document title go through `tr(s) = lang === "zh" ? ZH[s] ?? s : s`; tab content is re-rendered in the current language. Brand names (Halden, Halden Labs, the seven wordmarks), "CRM" and numbers stay as they are.
 - Chinese headings use Noto Serif SC 400 through the serif stack with letter-spacing 0 and line-height 1.2; the feature heading gets `max-width: 10em; text-wrap: balance` and the paragraph `text-wrap: pretty`; the hint uses letter-spacing .3em.
 - The dictionary must be exactly this:
@@ -99,7 +99,6 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
   "A paper sky torn open onto an oil painting of an eye": "被撕开的纸质天空，露出一幅眼睛的油画",
   "Menu": "菜单",
   "Features": "功能",
-  "Sign In": "登录",
   "Contact Sales": "联系销售",
   "Language": "语言",
   "Move to tear the sky": "移动鼠标，撕开天空",
@@ -123,11 +122,8 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
   "Turn Data Into": "把数据",
   "Decisions": "变成决策",
   "Every call, email and deal in one place, so the next move is always obvious.": "每一通电话、每一封邮件、每一笔交易都在同一个地方，下一步该做什么一目了然。",
-  "Privacy": "隐私",
-  "Terms": "条款",
-  "Status": "运行状态",
   "Enhanced your team productivity": "提升团队的工作效率",
-  "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
+  "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
   "Trends worth acting on": "值得跟进的趋势",
   "Who replies, who goes quiet": "谁在回应，谁没了消息",
   "Results for every rep": "每位销售的成绩",
@@ -175,7 +171,7 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 
 ## 8. Responsive
 
-- Below 860 px: hide "Sign In" in the nav (it stays in the menu), shrink the nav box and the Contact Sales button to 46 px tall (button 20 px padding, 15 px), the menu button to 40 px, stack the features with the image first, narrow logo cells to 170 px, nav-right gap 14 px.
+- Below 860 px: shrink the nav box and the Contact Sales button to 46 px tall (button 20 px padding, 15 px), the menu button to 40 px, stack the features with the image first, narrow logo cells to 170 px, nav-right gap 14 px.
 - Below 480 px: nav insets 10 px; the nav-right column stacks Contact Sales (16 px padding, 14 px) above the language switch, right-aligned, 10 px apart; single-column feature list; wider chart card (66 %); the night band's sentence and button stack; the proof-row hairlines hide; "Halden" 20 px.
 - The shader always works in aspect-corrected units, so the hole, hand and tears keep their proportions at any size. Touch: horizontal drags tear the paper the same way; vertical drags still scroll the page (`touch-action: pan-y`), and a tap drops a big tear.
 

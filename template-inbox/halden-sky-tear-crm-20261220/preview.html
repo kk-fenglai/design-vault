@@ -53,8 +53,6 @@
   .lang button { padding: 4px 3px; opacity: .65; transition: opacity .3s var(--ease); }
   .lang button[aria-pressed="true"], .lang button:hover { opacity: 1; }
   .lang span { width: 1px; height: 11px; background: rgba(255, 255, 255, .6); }
-  .sign-in { color: #fff; font-size: 16px; font-weight: 500; text-shadow: 0 1px 8px rgba(20, 22, 28, .35); transition: opacity .3s var(--ease); }
-  .sign-in:hover { opacity: .75; }
   .btn-blue { display: inline-flex; align-items: center; height: 52px; padding: 0 32px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease); }
   .btn-blue:hover { background: var(--blue-hover); }
   .hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3; color: #fff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 1px 10px rgba(20, 22, 28, .45); pointer-events: none; transition: opacity .8s var(--ease); }
@@ -143,9 +141,7 @@
   .btn-white { pointer-events: auto; display: inline-flex; align-items: center; height: 52px; padding: 0 32px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 500; white-space: nowrap; transition: background .3s var(--ease), color .3s var(--ease); }
   .btn-white:hover { background: var(--blue); color: #fff; }
 
-  .foot { display: flex; justify-content: space-between; gap: 16px; padding: 22px 8px 16px; font-size: 13.5px; color: var(--muted); }
-  .foot a { transition: color .3s var(--ease); }
-  .foot a:hover { color: var(--ink); }
+  .foot { padding: 22px 8px 16px; font-size: 13.5px; color: var(--muted); }
 
   html[lang="zh-CN"] .h-intro, html[lang="zh-CN"] .h-night, html[lang="zh-CN"] .f-heading { letter-spacing: 0; line-height: 1.2; font-weight: 400; }
   html[lang="zh-CN"] .hint { letter-spacing: .3em; }
@@ -153,7 +149,6 @@
   html[lang="zh-CN"] .f-para { text-wrap: pretty; }
 
   @media (max-width: 860px) {
-    .sign-in { display: none; }
     .brand-box { height: 46px; }
     .menu-btn { width: 40px; height: 40px; }
     .menu { top: 52px; }
@@ -192,7 +187,6 @@
         <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
         <div class="menu" id="menu">
           <a href="#features">Features</a>
-          <a href="#">Sign In</a>
           <a href="#contact">Contact Sales</a>
         </div>
       </div>
@@ -200,7 +194,6 @@
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en">EN</button><span></span><button type="button" data-lang="zh">中文</button>
         </div>
-        <a class="sign-in" href="#">Sign In</a>
         <a class="btn-blue" href="#contact">Contact Sales</a>
       </div>
     </nav>
@@ -277,14 +270,13 @@
       </h2>
       <div class="night-foot">
         <p data-t>Every call, email and deal in one place, so the next move is always obvious.</p>
-        <a class="btn-white" href="#" data-t>Contact Sales</a>
+        <a class="btn-white" href="mailto:sales@halden.example" data-t>Contact Sales</a>
       </div>
     </div>
   </section>
 
   <footer class="foot">
     <span>© 2026 Halden Labs</span>
-    <span><a href="#" data-t>Privacy</a> · <a href="#" data-t>Terms</a> · <a href="#" data-t>Status</a></span>
   </footer>
 </div>
 
@@ -295,7 +287,6 @@
     "A paper sky torn open onto an oil painting of an eye": "被撕开的纸质天空，露出一幅眼睛的油画",
     "Menu": "菜单",
     "Features": "功能",
-    "Sign In": "登录",
     "Contact Sales": "联系销售",
     "Language": "语言",
     "Move to tear the sky": "移动鼠标，撕开天空",
@@ -313,11 +304,8 @@
     "Turn Data Into": "把数据",
     "Decisions": "变成决策",
     "Every call, email and deal in one place, so the next move is always obvious.": "每一通电话、每一封邮件、每一笔交易都在同一个地方，下一步该做什么一目了然。",
-    "Privacy": "隐私",
-    "Terms": "条款",
-    "Status": "运行状态",
     "Enhanced your team productivity": "提升团队的工作效率",
-    "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
+    "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
     "Trends worth acting on": "值得跟进的趋势", "Who replies, who goes quiet": "谁在回应，谁没了消息",
     "Results for every rep": "每位销售的成绩", "How customers feel": "客户的真实感受",
     "Follow-ups sent on time": "跟进消息按时发出", "A nudge before it's late": "到期之前先提醒",
@@ -338,7 +326,7 @@
     "Calendar": "日历", "Inbox": "邮箱", "Telephony": "电话", "Billing": "账单", "Syncs": "同步次数"
   };
   const TABS = [
-    { h: "Enhanced your team productivity", p: "Halden is an advanced analytics tools provide insights into team performance, engagement, and satisfaction.", items: [["Insights", "Trends worth acting on"], ["Engagement", "Who replies, who goes quiet"], ["Performance", "Results for every rep"], ["Satisfaction", "How customers feel"]], tag: "Interactions", bars: [14, 56, 74, 100, 74, 56, 56], hi: 2, line: 60 },
+    { h: "Enhanced your team productivity", p: "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction.", items: [["Insights", "Trends worth acting on"], ["Engagement", "Who replies, who goes quiet"], ["Performance", "Results for every rep"], ["Satisfaction", "How customers feel"]], tag: "Interactions", bars: [14, 56, 74, 100, 74, 56, 56], hi: 2, line: 60 },
     { h: "Automate the busywork away", p: "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers.", items: [["Sequences", "Follow-ups sent on time"], ["Reminders", "A nudge before it's late"], ["Routing", "Each lead to the right rep"], ["Hand-offs", "Notes move with the deal"]], tag: "Tasks saved", bars: [40, 48, 62, 70, 96, 30, 22], hi: 4, line: 38 },
     { h: "See the whole pipeline clearly", p: "Live dashboards show where every deal stands and which ones need attention before the week is out.", items: [["Forecasts", "What is likely to close"], ["Dashboards", "Every deal on one screen"], ["Win rates", "Where deals are won or lost"], ["Cohorts", "Customers grouped by type"]], tag: "Pipeline", bars: [30, 44, 58, 88, 72, 90, 64], hi: 3, line: 50 },
     { h: "Plug into the tools you use", p: "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet.", items: [["Calendar", "Meetings land on the deal"], ["Inbox", "Emails filed by contact"], ["Telephony", "Calls logged as you talk"], ["Billing", "Invoices beside each deal"]], tag: "Syncs", bars: [52, 92, 66, 60, 78, 36, 44], hi: 1, line: 30 }
