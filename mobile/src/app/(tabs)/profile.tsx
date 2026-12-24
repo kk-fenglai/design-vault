@@ -23,14 +23,6 @@ import { validPassword } from '@/lib/forms';
 import { formatLongDate, type Locale, type MessageKey } from '@/lib/i18n';
 import { color, radius } from '@/theme';
 
-const links = (locale: Locale): { label: MessageKey; url: string }[] => [
-  { label: 'aboutDv', url: sitePage('/explore', locale) },
-  { label: 'privacy', url: sitePage('/privacy', locale) },
-  { label: 'terms', url: sitePage('/terms', locale) },
-  // Hidden when the website has no invite configured, same rule as the website footer.
-  ...(siteConfig.discordInvite ? [{ label: 'discord' as const, url: siteConfig.discordInvite }] : []),
-];
-
 const LANGS: { value: Locale; label: string }[] = [
   { value: 'en', label: 'EN' },
   { value: 'zh', label: '中文' },
@@ -41,7 +33,14 @@ const AVATAR_BG =
   '<svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#b18cff"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="29" cy="29" r="29" fill="url(#av)"/></svg>';
 
 export default function ProfileScreen() {
-  const { t, locale } = useT();
+  const { t, site, locale } = useT();
+  const links = [
+    { label: t('aboutDv'), url: sitePage('/explore', locale) },
+    { label: site.privacy.title, url: sitePage('/privacy', locale) },
+    { label: site.terms.title, url: sitePage('/terms', locale) },
+    // Hidden when the website has no invite configured, same rule as the website footer.
+    ...(siteConfig.discordInvite ? [{ label: t('discord'), url: siteConfig.discordInvite }] : []),
+  ];
   const auth = useAuth();
   const { session, account } = auth;
   const scroll = useRef<ScrollViewInstance>(null);
@@ -66,9 +65,9 @@ export default function ProfileScreen() {
           <LanguageRow />
         </Group>
         <Group label="about">
-          {links(locale).map((link) => (
-            <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
-              <Text style={styles.itemText}>{t(link.label)}</Text>
+          {links.map((link) => (
+            <Pressable key={link.url} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
+              <Text style={styles.itemText}>{link.label}</Text>
               <Icon name="external" size={16} tint={color.sub} />
             </Pressable>
           ))}

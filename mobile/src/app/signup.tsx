@@ -17,7 +17,7 @@ import { PASSWORD_MAX, passwordStrength, validEmail, validPassword } from '@/lib
 import { color } from '@/theme';
 
 export default function SignupScreen() {
-  const { t, locale } = useT();
+  const { t, site, locale } = useT();
   const gap = locale === 'zh' ? '' : ' ';
   const item = useLoginItem();
   const prior = signupDraft.get();
@@ -67,11 +67,11 @@ export default function SignupScreen() {
       <Text style={styles.terms}>
         {t('agreePrefix')}
         {gap}
-        <InlineLink onPress={() => openPage(sitePage('/terms', locale))}>{t('termsShort')}</InlineLink>
+        <InlineLink onPress={() => openPage(sitePage('/terms', locale))}>{site.login.terms}</InlineLink>
         {gap}
         {t('and')}
         {gap}
-        <InlineLink onPress={() => openPage(sitePage('/privacy', locale))}>{t('privacy')}</InlineLink>
+        <InlineLink onPress={() => openPage(sitePage('/privacy', locale))}>{site.login.privacy}</InlineLink>
         {locale === 'zh' ? '。' : '.'}
       </Text>
     </FormScreen>
