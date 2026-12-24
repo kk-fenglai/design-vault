@@ -120,4 +120,4 @@ const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: STYLE.palett
 
 ## 用现成网格(实验)
 
-只在主体是写实/有机形态、凸包和圆角盒都做不像时才考虑:用图片转 3D 服务生成 GLB,然后在 `buildSubject` 里用 `GLTFLoader` 加载并**整体换成风格卡的材质**(`mesh.material = facet(...)` 或 `clay(...)`),再 `SimplifyModifier` 减面。GLB 文件要和模板一起交付,preview.html 就不再是纯单文件,所以这是例外路径,交接时要告诉用户。可用的免费服务和调用方式见 `mesh-route.md`(如果还没有这个文件,说明这条路还没验证通过,不要走)。
+只在主体是写实/有机形态、凸包和圆角盒都做不像时才考虑:用图片转 3D 服务生成 GLB,然后在 `buildSubject` 里用 `GLTFLoader` 加载并**整体换成风格卡的材质**(`mesh.material = facet(...)` 或 `clay(...)`),再 `SimplifyModifier` 减面。GLB 文件要放进模板包的 `assets/`,预览打成 `preview.zip`,preview.html 就不再是纯单文件,所以这是例外路径,交接时要告诉用户。可用的免费服务和调用方式见 `mesh-route.md`(如果还没有这个文件,说明这条路还没验证通过,不要走)。

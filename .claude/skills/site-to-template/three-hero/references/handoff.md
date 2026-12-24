@@ -1,11 +1,11 @@
 # 第 6 步 · 交付
 
-## `3d/` 子目录里放什么
+## `_3d/` 目录里放什么
 
-放在 site-to-template 的输出目录下(`template-inbox/{domain}-{yyyymmdd}/3d/`):
+放在 `template-inbox/_3d/{domain}-{yyyymmdd}/`,和模板包并排。不放进模板包:质量关卡第 11 项只允许包里有 `assets/` 一个目录。
 
 ```
-3d/
+_3d/{domain}-{yyyymmdd}/
   hero.js            唯一源文件(createHero)
   viewer.html        bundle.mjs 打出来的单文件,file:// 直接能看
   style-card.json    风格卡
@@ -14,11 +14,11 @@
   README.md          来源、风格类型、新主体、帧率、审核打分和扣分理由、做了哪些简化、克制项
 ```
 
-原站截图(`t0.png` 等)和 `scene.json` 只留在 scratchpad,**不进输出目录**,交付后删掉。site-to-template 最后交接给用户时,顺带说一句 3D 的分数、`3d/viewer.html` 可以直接双击看、换主体只要改 `buildSubject()`。
+原站截图(`t0.png` 等)和 `scene.json` 只留在 scratchpad,**不进模板包和 `_3d/`**,交付后删掉。site-to-template 最后交接给用户时,顺带说一句 3D 的分数、`template-inbox/_3d/{domain}-{yyyymmdd}/viewer.html` 可以直接双击看(写完整路径)、换主体只要改 `buildSubject()`。
 
 ## 交回 site-to-template 的三样东西
 
-由 site-to-template 放进它自己的产物:
+由 site-to-template 放进它自己的产物。`prompt.md`、`App.tsx`、`preview.html` 不能引用包外的文件(包括 `_3d/`):代码整段贴进去,用到的素材放进包里的 `assets/`,预览再打成 `preview.zip`(见 `references/upload-guide.md`)。
 
 **1. prompt.md 里的 3D 一节**(英文,如 `## Hero 3D scene`,和其他区块同格式)。开场技术栈加上 `three` 和版本号。这一节要写:
 

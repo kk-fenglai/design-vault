@@ -10,8 +10,8 @@
 
 - 只借风格参数(颜色、粗糙度、灯光、相机、动效节奏)。**不取**对方的模型文件(.glb/.gltf/.splinecode)、贴图、着色器源码、顶点数据。探针只读参数和 uniform 数值,本来就不碰这些
 - 原站主体有辨识度(品牌吉祥物、知名角色、logo 造型)时,**必须换主体**,不能「照原样」,换个性别或颜色不算换
-- 原站截图只放 scratchpad 做对照,不进输出目录;对方域名只在风格卡 `source` 和 README「来源」一行出现
-- Pexels 照片只当造型参考,不贴进场景、不放进输出目录;来源记进 `refs/sources.json`
+- 原站截图只放 scratchpad 做对照,不进模板包和 `_3d/`;对方域名只在风格卡 `source` 和 README「来源」一行出现
+- Pexels 照片只当造型参考,不贴进场景、不放进模板包和 `_3d/`;来源记进 `refs/sources.json`
 
 ## 前置条件
 
@@ -74,7 +74,7 @@ node scripts/bundle.mjs <工作目录>/hero.js <工作目录>/viewer.html
 读 `references/review-capture.js` 顶部注释,三个占位符:`__VIEWER__` 填 `file:///<工作目录>/viewer.html`,`__OUT__` 填 `<工作目录>/review`,`__ANGLES__` 填 `[[0,15],[90,15],[180,15],[270,15]]`(az 相对正式机位:0 正面、90 侧面、180 背面)。它会出四个角度 + 正式机位 `hero.png`,并返回帧率、`visibility` 和控制台错误;`visibility` 不是 `visible` 时帧率不可信,重跑一次。diorama 这类只做了两面墙的场景,背面看到墙背是正常的,只检查有没有破面和穿模。然后拼两张图并打开看:
 
 ```bash
-# cmp 含原站截图,放 scratchpad 根目录,不进工作目录和输出目录
+# cmp 含原站截图,放 scratchpad 根目录,不进工作目录、模板包和 `_3d/`
 PYTHONUTF8=1 python scripts/sheet.py <scratchpad>/3d-cmp-{domain}.png <t0.png>:original <review>/hero.png:rebuild
 PYTHONUTF8=1 python scripts/sheet.py <review>/turn.png <review>/az0_el15.png:front <review>/az90_el15.png:side <review>/az180_el15.png:back <review>/az270_el15.png:side2 --height 300
 ```
@@ -94,7 +94,7 @@ PYTHONUTF8=1 python scripts/sheet.py <review>/turn.png <review>/az0_el15.png:fro
 
 ### 第 6 步 · 交付
 
-读 `references/handoff.md`。把 3D 文件放进 site-to-template 输出目录的 `3d/` 子目录,把提示词段落、App.tsx 组件、preview.html 片段交回 site-to-template 的第 3、4 步。最后删掉 scratchpad 里的 `3d-capture/{domain}/`(审核截图先复制到输出目录的 `review/`)和 `.playwright-mcp` 里的临时脚本。`3d-cmp-{domain}.png` 留在 scratchpad,把完整路径告诉用户看,不放进输出目录;它会在 site-to-template 第 5 步验收后随其他临时图片一起被 `cleanup-temp.py` 删除,所以要在那之前给用户看。
+读 `references/handoff.md`。把 3D 文件放进 `template-inbox/_3d/{domain}-{yyyymmdd}/`,和模板包并排,不放进包里;把提示词段落、App.tsx 组件、preview.html 片段交回 site-to-template 的第 3、4 步。最后删掉 scratchpad 里的 `3d-capture/{domain}/`(审核截图先复制到 `_3d/{domain}-{yyyymmdd}/review/`)和 `.playwright-mcp` 里的临时脚本。`3d-cmp-{domain}.png` 留在 scratchpad,把完整路径告诉用户看,不放进模板包和 `_3d/`;它会在 site-to-template 第 5 步验收后随其他临时图片一起被 `cleanup-temp.py` 删除,所以要在那之前给用户看。
 
 ## 异常处理
 

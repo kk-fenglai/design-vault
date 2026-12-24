@@ -111,7 +111,7 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
 - 按钮:Get started / Start free trial / Book a demo / Learn more / Subscribe
 - 版权行:`© 2026 Acme Inc. All rights reserved.`
 - 数字类(stats):随便编但要合理:`12k+`、`99.9%`、`4.8/5`
-- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」),不编数字和成绩
+- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」)
 - 语言照 `SKILL.md`「双语」一节
 
 ## 图片占位怎么写
