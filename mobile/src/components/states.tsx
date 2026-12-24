@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, backgroundColor: color.bg },
   message: { fontSize: 16, color: color.body, textAlign: 'center' },
   host: { marginTop: -8, fontSize: 13, color: color.sub, textAlign: 'center' },
-  button: { height: 48, minWidth: 140, paddingHorizontal: 24, borderRadius: radius.pill, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
+  button: { minHeight: 48, minWidth: 140, paddingVertical: 8, paddingHorizontal: 24, borderRadius: radius.pill, backgroundColor: color.ink, alignItems: 'center', justifyContent: 'center' },
   buttonText: { color: '#fff', fontSize: 16 },
   banner: { marginHorizontal: 20, marginTop: 12, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 14, backgroundColor: color.accentSoft },
   bannerText: { fontSize: 13.5, color: color.accentInk },

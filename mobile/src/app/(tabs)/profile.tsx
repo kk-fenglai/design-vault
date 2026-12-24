@@ -66,7 +66,7 @@ export default function ProfileScreen() {
         </Group>
         <Group label="about">
           {links.map((link) => (
-            <Pressable key={link.url} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
+            <Pressable key={link.url} style={[styles.item, { flexWrap: 'nowrap' }]} accessibilityRole="link" onPress={() => openPage(link.url)}>
               <Text style={styles.itemText}>{link.label}</Text>
               <Icon name="external" size={16} tint={color.sub} />
             </Pressable>
@@ -184,7 +184,7 @@ function MemberGroups({ account }: { account: Account }) {
           <Icon name="copy" size={18} tint={color.sub} />
         </View>
       </Pressable>
-      <View style={[styles.item, { flexDirection: 'column', alignItems: 'stretch', gap: 4 }]}>
+      <View style={[styles.item, styles.itemStacked, { gap: 4 }]}>
         <Text style={styles.itemText}>{t('invites')}</Text>
         <Text style={styles.hint}>{account.isAdmin ? t('adminAll') : done ? t('invitesDone') : t('invitesNeeded')}</Text>
         <View style={styles.progress}>
@@ -213,7 +213,7 @@ function PasswordRow({ account }: { account: Account }) {
     toast(t('passwordSaved'));
   };
   return (
-    <View style={[styles.item, open && { flexDirection: 'column', alignItems: 'stretch' }]}>
+    <View style={[styles.item, open && styles.itemStacked]}>
       <Pressable style={styles.rowPress} onPress={() => setOpen((o) => !o)} accessibilityRole="button" aria-expanded={open} testID="set-password">
         <Text style={styles.itemText}>{t(account.hasPassword ? 'changePassword' : 'setPassword')}</Text>
         <Icon name="chev" size={18} tint={color.sub} />
@@ -333,7 +333,7 @@ function AccountGroup({ canDelete, onConfirmShown }: { canDelete: boolean; onCon
       {confirm ? (
         <View style={styles.confirm}>
           <Text style={styles.confirmText}>{t('deleteWarn')}</Text>
-          <Button label={t('deleteConfirm')} tone="danger" onPress={remove} busy={busy} style={{ height: 44 }} testID="delete-yes" />
+          <Button label={t('deleteConfirm')} tone="danger" onPress={remove} busy={busy} style={{ minHeight: 44 }} testID="delete-yes" />
           <LinkButton label={t('cancel')} onPress={() => setConfirm(false)} />
         </View>
       ) : null}
@@ -355,9 +355,10 @@ const styles = StyleSheet.create({
   statLabel: { fontSize: 12, color: color.sub },
   groupLabel: { marginTop: 20, marginHorizontal: 32, fontSize: 12, letterSpacing: 0.7, textTransform: 'uppercase', color: color.sub },
   group: { marginTop: 8, marginHorizontal: 20, backgroundColor: color.card, borderWidth: 1, borderColor: color.line, borderRadius: 22, overflow: 'hidden' },
-  item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 15, paddingHorizontal: 16, minHeight: 52, borderTopWidth: 1, borderTopColor: color.line, marginTop: -1 },
+  item: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingVertical: 15, paddingHorizontal: 16, minHeight: 52, borderTopWidth: 1, borderTopColor: color.line, marginTop: -1 },
   rowPress: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flex: 1, alignSelf: 'stretch' },
-  itemText: { fontSize: 15.5 },
+  itemStacked: { flexDirection: 'column', flexWrap: 'nowrap', alignItems: 'stretch' },
+  itemText: { flexShrink: 1, fontSize: 15.5 },
   value: { fontSize: 14.5, color: color.sub },
   valueRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   hint: { fontSize: 13.5, color: color.sub, lineHeight: 19.5 },

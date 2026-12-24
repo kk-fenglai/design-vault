@@ -1,6 +1,6 @@
 import { Redirect, router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { leaveLogin, useLoginItem } from '@/components/after-login';
 import { emailCode, signIn, signupDraft } from '@/components/auth';
@@ -144,7 +144,7 @@ function AccountExists({ onContinue }: { onContinue: () => void }) {
     router.replace('/profile');
   };
   return (
-    <View style={styles.exists} testID="account-exists">
+    <ScrollView style={{ backgroundColor: color.bg }} contentContainerStyle={styles.exists} keyboardShouldPersistTaps="handled" testID="account-exists">
       {/* Behind this is the filled-in form, which has nothing left to do. */}
       <Stack.Screen options={{ gestureEnabled: false }} />
       <Text weight="bold" style={styles.existsTitle} accessibilityRole="header">
@@ -159,19 +159,19 @@ function AccountExists({ onContinue }: { onContinue: () => void }) {
       </Text>
       <Text style={[styles.existsText, { color: color.sub }]}>{site.login.existsIgnored}</Text>
       <Button label={site.login.existsContinue} onPress={onContinue} style={{ marginTop: 12 }} testID="exists-continue" />
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  exists: { flex: 1, justifyContent: 'center', gap: 12, padding: 24, backgroundColor: color.bg },
+  exists: { flexGrow: 1, justifyContent: 'center', gap: 12, padding: 24 },
   existsTitle: { fontSize: 28, letterSpacing: -0.84, lineHeight: 34 },
   existsText: { fontSize: 16, lineHeight: 24, color: color.body },
   code: { flexDirection: 'row', gap: 8, marginTop: 8, marginBottom: 10 },
-  digit: { flex: 1, height: 58, borderRadius: 16, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  digit: { flex: 1, minHeight: 58, borderRadius: 16, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   digitOn: { borderColor: color.accent },
   digitText: { fontSize: 22 },
   hiddenInput: { ...StyleSheet.absoluteFill, opacity: 0.02, color: 'transparent', backgroundColor: 'transparent', borderWidth: 0, fontFamily: font.regular },
-  row: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 6 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: 6 },
   sub: { fontSize: 14, color: color.sub },
 });

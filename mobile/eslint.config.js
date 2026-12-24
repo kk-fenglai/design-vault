@@ -32,6 +32,15 @@ module.exports = defineConfig([
           message: 'This screen has a text field: set keyboardShouldPersistTaps="handled", or the first tap only closes the keyboard.',
         },
         {
+          // Icons, covers and circles also set a width; bars and progress lines are lower than any text.
+          selector: 'ObjectExpression:not(:has(> Property[key.name="width"])) > Property[key.name="height"][value.value>=16]',
+          message: 'Use minHeight: at a large text size a fixed height cuts the text off.',
+        },
+        {
+          selector: 'JSXAttribute[name.name=/^(allowFontScaling|maxFontSizeMultiplier)$/]:not([value.expression.name="TAB_TEXT_LIMIT"])',
+          message: 'Text must follow the text size set on the phone. Let the box grow instead.',
+        },
+        {
           // A <Link asChild> gives its Pressable the link role.
           selector: 'JSXOpeningElement[name.name="Pressable"]:not(:has(JSXAttribute[name.name="accessibilityRole"])):not(JSXElement[openingElement.name.name="Link"] > JSXElement > JSXOpeningElement)',
           message: 'Give this Pressable an accessibilityRole, or VoiceOver does not say it can be tapped.',

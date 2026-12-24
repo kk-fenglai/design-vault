@@ -122,8 +122,8 @@ const styles = StyleSheet.create({
   badges: { flexDirection: 'row', gap: 6, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 },
   views: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   viewsText: { fontSize: 13.5, fontVariant: ['tabular-nums'] },
-  badge: { height: 24, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  badge: { minHeight: 24, paddingVertical: 2, paddingHorizontal: 9, borderRadius: radius.pill, backgroundColor: color.badgeBg, flexDirection: 'row', alignItems: 'center', gap: 4 },
   badgeFree: { backgroundColor: color.accentSoft },
   badgeOk: { backgroundColor: '#e4f6ea' },
-  badgeText: { fontSize: 12, color: color.badgeInk },
+  badgeText: { flexShrink: 1, fontSize: 12, color: color.badgeInk },
 });

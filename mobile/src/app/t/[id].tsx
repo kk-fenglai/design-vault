@@ -127,7 +127,7 @@ export default function DetailScreen() {
                   <Link key={s.id} href={`/t/${s.id}`} asChild push>
                     <Pressable style={styles.mini}>
                       <Cover item={s} radius={radius.mini} />
-                      <Text weight="semibold" style={styles.miniTitle} numberOfLines={2}>
+                      <Text weight="semibold" style={styles.miniTitle}>
                         {itemText(s, locale).title}
                       </Text>
                     </Pressable>
@@ -328,17 +328,17 @@ const styles = StyleSheet.create({
   back: { position: 'absolute', left: 20, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   hero: { paddingHorizontal: 26, paddingBottom: 10, backgroundImage: `linear-gradient(180deg, ${color.accentSoft}, ${color.bg})` },
   tilt: { transform: [{ rotate: '-2.5deg' }], borderRadius: 26, borderWidth: 4, borderColor: '#fff', backgroundColor: '#ddd' },
-  stamp: { position: 'absolute', left: 10, bottom: 10, flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingLeft: 8, paddingRight: 14, borderRadius: radius.pill, backgroundColor: '#fff', transform: [{ rotate: '-3deg' }], boxShadow: '0 4px 12px rgba(0,0,0,0.12)' },
+  stamp: { position: 'absolute', left: 10, bottom: 10, flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingLeft: 8, paddingRight: 14, borderRadius: radius.pill, backgroundColor: '#fff', transform: [{ rotate: '-3deg' }], boxShadow: '0 4px 12px rgba(0,0,0,0.12)' },
   stampIcon: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: color.accent },
   body: { paddingTop: 18, paddingHorizontal: 22, gap: 14 },
   title: { fontSize: 28, letterSpacing: -0.84, lineHeight: 32 },
   rows: { gap: 12, marginTop: 2, marginBottom: 6 },
   row: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   rowText: { flex: 1, fontSize: 15.5, lineHeight: 21.7, color: color.ink2 },
-  primary: { height: 54, borderRadius: radius.pill, backgroundColor: color.ink, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  primaryText: { color: '#fff', fontSize: 16 },
+  primary: { minHeight: 54, paddingVertical: 10, paddingHorizontal: 20, borderRadius: radius.pill, backgroundColor: color.ink, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  primaryText: { flexShrink: 1, color: '#fff', fontSize: 16, textAlign: 'center' },
   desc: { fontSize: 15, lineHeight: 24, color: color.body },
-  sec: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 14 },
+  sec: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 14 },
   secTitle: { fontSize: 19, letterSpacing: -0.38 },
   seeAll: { color: color.accent, fontSize: 15 },
   hscroll: { marginHorizontal: -22 },

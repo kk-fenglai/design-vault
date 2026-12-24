@@ -139,6 +139,26 @@ await step('51 a search with no exact match says what is listed instead; one wit
 
 await step('52 the heart is named after its state', async () => { await open('/t/aaa'); await button('Save'); await see('Saved to this phone'); await button('Saved'); await see('Removed from saved'); await page.getByRole('button', { name: 'Save', exact: true }).waitFor(); });
 
+/** Browsers have no text size setting, so this multiplies every font size by the iPhone's largest (3.1). It shows boxes that do not grow, not how iOS lays them out. */
+const enlarge = () => page.evaluate(() => {
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const texts = [...document.querySelectorAll('#root *')].filter((el) => (own(el) || el.tagName === 'INPUT') && !el.closest('[role="tab"]'));
+  const sizes = texts.map((el) => [el, parseFloat(getComputedStyle(el).fontSize), parseFloat(getComputedStyle(el).lineHeight)]);
+  for (const [el, size, line] of sizes) Object.assign(el.style, { fontSize: `${size * 3.1}px`, ...(line && { lineHeight: `${line * 3.1}px` }) });
+  return texts.flatMap((el) => {
+    const box = el.closest('[role="button"], [role="checkbox"], [role="radio"], [role="link"], button, a');
+    const [t, b] = [el.getBoundingClientRect(), box?.getBoundingClientRect()];
+    return b && box !== el && t.height && (t.top < b.top - 1 || t.bottom > b.bottom + 1) ? [`${el.textContent} ${Math.round(t.height)} in ${Math.round(b.height)}`] : [];
+  });
+});
+for (const [n, lang, path, ready, options] of [
+  ['53', 'en', '/', () => see('Template aaa')],
+  ['54', 'zh', '/profile', () => shows('member-card'), { signedIn: true }],
+  ['55', 'en', '/t/aaa', () => shows('unlock'), { signedIn: true }],
+  ['56', 'zh', '/signup', () => shows('su-go')],
+  ['57', 'en', '/onboarding', () => see('What do you build most?'), { signedIn: true }],
+]) await step(`${n} the largest text size fits its buttons on ${path}, ${lang}`, async () => { await open(path); await ready(); same(await enlarge(), [], 'cut off'); }, { lang, ...options });
+
 await browser.close();
 api.close();
 console.log(failed ? `${failed} FAILED` : 'ALL OK');

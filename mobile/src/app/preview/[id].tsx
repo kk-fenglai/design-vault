@@ -48,7 +48,7 @@ export default function PreviewScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#fff' },
-  bar: { height: 56, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  bar: { minHeight: 56, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f0f0ee' },
   title: { flex: 1, textAlign: 'center', fontSize: 15, marginHorizontal: 8 },
   frame: { flex: 1, borderTopWidth: 1, borderTopColor: color.line },

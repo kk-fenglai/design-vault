@@ -180,7 +180,7 @@ function Pick({ item }: { item: ItemSummary }) {
     <View style={styles.pick}>
       <View style={styles.pickImg}>{uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text weight="semibold" style={{ fontSize: 14.5, lineHeight: 19 }} numberOfLines={2}>
+        <Text weight="semibold" style={{ fontSize: 14.5, lineHeight: 19 }}>
           {itemText(item, locale).title}
         </Text>
         <Text style={{ fontSize: 12.5, color: color.sub, marginTop: 3 }}>{categoryLabel(item.category, locale)}</Text>
@@ -249,16 +249,16 @@ const styles = StyleSheet.create({
   p: { color: color.sub, fontSize: 15, lineHeight: 22.5 },
   grp: { marginTop: 14, fontSize: 15 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
-  tag: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff' },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingVertical: 6, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff' },
   tagOn: { backgroundColor: color.accent, borderColor: color.accent },
-  tagText: { fontSize: 14 },
+  tagText: { flexShrink: 1, fontSize: 14 },
   foot: { paddingHorizontal: 24, paddingTop: 12, paddingBottom: 26 },
   prep: { flex: 1, justifyContent: 'center', gap: 14, paddingHorizontal: 30 },
   prepLine: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   tick: { width: 22, height: 22, borderRadius: 11, backgroundColor: color.accent, alignItems: 'center', justifyContent: 'center' },
   pick: { flexDirection: 'row', gap: 12, alignItems: 'center', padding: 10, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff', borderRadius: 20 },
   pickImg: { width: 92, aspectRatio: 16 / 10, borderRadius: 12, overflow: 'hidden', backgroundColor: '#ddd' },
-  sv: { height: 34, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.accentSoft, justifyContent: 'center' },
+  sv: { minHeight: 34, paddingVertical: 6, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: color.accentSoft, justifyContent: 'center' },
   svOn: { backgroundColor: color.badgeBg },
   svText: { fontSize: 13.5, color: color.accentInk },
   inviteCard: { marginTop: 10, backgroundColor: '#fff', borderWidth: 1, borderColor: color.line, borderRadius: 22, padding: 16, gap: 10 },

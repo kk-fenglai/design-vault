@@ -61,7 +61,7 @@ export default function NewScreen() {
                 <Pressable style={styles.row}>
                   <View style={styles.thumb}>{uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}</View>
                   <View style={{ flex: 1, minWidth: 0 }}>
-                    <Text weight="semibold" style={styles.title} numberOfLines={2}>
+                    <Text weight="semibold" style={styles.title}>
                       {itemText(item, locale).title}
                     </Text>
                     <Text style={styles.sub}>
@@ -90,7 +90,7 @@ function PushCard() {
       </Text>
       <Text style={styles.cardBody}>{t('pushCardBody')}</Text>
       <View style={styles.cardActions}>
-        <Button label={t('pushTurnOn')} onPress={turnOn} icon="bell" style={{ flex: 1, height: 44 }} testID="push-on" />
+        <Button label={t('pushTurnOn')} onPress={turnOn} icon="bell" style={{ flex: 1, minHeight: 44 }} testID="push-on" />
         <LinkButton label={t('pushNotNow')} onPress={turnOffPush} tint={color.sub} />
       </View>
     </View>
