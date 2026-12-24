@@ -1,6 +1,6 @@
 /* index.css
 
-Google Fonts: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 
 @import "tailwindcss";
 @theme inline {

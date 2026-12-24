@@ -1,5 +1,6 @@
 /* index.css
 
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+SC:wght@400&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -33,8 +34,6 @@ html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
     linear-gradient(to top, rgba(23, 21, 15, 0.09) 0%, rgba(23, 21, 15, 0) 38%),
     radial-gradient(120% 90% at 50% 0%, rgba(23, 21, 15, 0) 60%, rgba(23, 21, 15, 0.06) 100%);
 }
-
-Fonts: https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+SC:wght@400&display=swap
 */
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";

@@ -1,5 +1,6 @@
 /* index.css
 
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-display: "Plus Jakarta Sans", "Noto Sans SC", ui-sans-serif, sans-serif;
@@ -17,7 +18,6 @@
   --color-line: rgba(224, 220, 209, 0.18);
   --color-linedim: rgba(224, 220, 209, 0.14);
 }
-Google Fonts: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Instrument+Sans:wght@400;500;600&family=Chivo+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap
 
 html { background: #151e1d; color: #e0dcd1; -webkit-font-smoothing: antialiased; }
 html, body { overflow-x: clip; }

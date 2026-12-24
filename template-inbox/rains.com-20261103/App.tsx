@@ -1,4 +1,5 @@
 /* index.css
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -13,8 +14,6 @@ html { background: #ffffff; color: #10100f; -webkit-font-smoothing: antialiased;
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .scene-title { font-weight: 700; line-height: 1.15; }
 html[lang="zh-CN"] .scene-sub, html[lang="zh-CN"] .panel-label { font-weight: 700; }
-
-Google Fonts: https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap
 
 .pin-track { position: relative; height: 177.78vw; }
 @media (min-width: 1024px) { .pin-track { height: 200vh; } }
