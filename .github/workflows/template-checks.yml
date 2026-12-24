@@ -1,0 +1,78 @@
+name: Template checks
+
+# PR 改到的模板,用质量关卡第 16–21 项检查成品,并存改前改后的整页截图。说明见 .claude/skills/site-to-template/references/gate.md「在哪里跑」
+# 红色 = 有不通过的,或者没查完。没有密钥,只读仓库
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "template-inbox/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    if: github.head_ref != 'daily-snapshot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lanes: ${{ steps.plan.outputs.lanes }}
+    steps:
+      # 默认拉的是 PR 和目标分支合并后的提交,第一个父提交就是目标分支
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: node scripts/pr-templates-plan.mjs
+
+  # 每 5 个模板一路,最多 4 路。模板名不经过工作流变量,每一路自己从 git 里读
+  check:
+    needs: plan
+    if: needs.plan.outputs.lanes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(needs.plan.outputs.lanes) }}
+    env:
+      NODE_NO_WARNINGS: "1"
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .claude/skills/site-to-template/scripts/package-lock.json
+      - name: Install Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          fc-list ":lang=zh" family | sort -u
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: .claude/skills/site-to-template/scripts
+      - name: Get the target branch
+        run: git worktree add --quiet --detach "$RUNNER_TEMP/base" HEAD^1
+      - name: Check
+        run: node scripts/pr-templates-check.mjs "$LANE" "$RUNNER_TEMP/base" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: template-checks-${{ matrix.lane }}
+          path: ${{ runner.temp }}/result
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error

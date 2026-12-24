@@ -21,19 +21,23 @@ export const PROBLEMS = new Map([
   ["maybe-placeholder", { label: "像是占位句", blocks: false }],
   ["repeated-text", { label: "同一句重复 3 次以上", blocks: false }],
   ["page-weight", { label: "页面太大", blocks: false }],
+  ["empty-description", { label: "简介没写全(中英文都要)", blocks: false }],
+  ["internal-title", { label: "标题像内部名字", blocks: false }],
 ]);
-const NOTES = new Map([
+export const NOTES = new Map([
   ["too-long", "页面太长,只查了一部分"],
   ["zh-not-checked", "没有找到中文切换按钮,只查了英文"],
 ]);
-const UNFINISHED = new Map([
+export const UNFINISHED = new Map([
   ["timeout", "打开超时"],
   ["error", "检查出错"],
   ["not-checked", "没有结果"],
   ["download-failed", "没有下载成功"],
 ]);
 
-const parse = (line) => {
+export const problemOf = (f) => (f.type === "edge-gap" && !(f.amount < MIN_MARGIN) ? "edge-gap-narrow" : f.type);
+
+export const parse = (line) => {
   try {
     return JSON.parse(line) ?? {};
   } catch {
@@ -57,7 +61,7 @@ export function clean(id, text) {
     }
     if (row.error) add(width, null, /^超时|Timeout \d+ms exceeded/.test(row.error) ? "timeout" : "error");
     for (const f of array(row.findings)) {
-      const type = f.type === "edge-gap" && !(f.amount < MIN_MARGIN) ? "edge-gap-narrow" : f.type;
+      const type = problemOf(f);
       if (PROBLEMS.has(type)) add(width, f.lang === "zh" ? "zh" : "en", type);
     }
     for (const f of array(row.placeholders)) if (PROBLEMS.has(f.kind)) add(null, null, f.kind);
