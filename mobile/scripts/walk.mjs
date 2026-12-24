@@ -139,6 +139,10 @@ await step('51 a search with no exact match says what is listed instead; one wit
 
 await step('52 the heart is named after its state', async () => { await open('/t/aaa'); await button('Save'); await see('Saved to this phone'); await button('Saved'); await see('Removed from saved'); await page.getByRole('button', { name: 'Save', exact: true }).waitFor(); });
 
+const dots = () => page.getByLabel('new', { exact: true }).filter({ visible: true }).count();
+const dotsAre = async (n, when) => { await page.waitForTimeout(300); same(await dots(), n, `dots ${when}`); };
+await step('58 dots on New stay after opening a template, and are gone after another tab', async () => { await page.evaluate(() => localStorage.setItem('dv.newLastSeen', '2026-11-01T00:00:00.000Z')); state.list = [item('aaa', '01'), item('bbb', '02'), item('ccc', '03')]; await open('/'); await see('Template ccc'); await tab(/New/); await dotsAre(2, 'on the first visit'); await page.waitForTimeout(300); await text('Template ccc').click(); await at('/t/ccc'); await page.getByLabel('Back').filter({ visible: true }).click(); await at('/new'); await dotsAre(2, 'back from a template'); await tab(/Home/); await tab(/New/); await dotsAre(0, 'back from another tab'); state.list = [...state.list, item('ddd', '04')]; await open('/new'); await see('Template ddd'); await dotsAre(1, 'for a later template'); });
+
 /** Browsers have no text size setting, so this multiplies every font size by the iPhone's largest (3.1). It shows boxes that do not grow, not how iOS lays them out. */
 const enlarge = () => page.evaluate(() => {
   const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());

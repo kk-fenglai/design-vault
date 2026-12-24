@@ -6,7 +6,7 @@ import type { ItemSummary } from '@site/types';
 
 import { searchTemplates } from '../../../src/lib/search.ts';
 
-import { categoryTabs, newestDate, pickTemplates, unseenCount, visibleItems, type Browse } from './browse.ts';
+import { categoryTabs, isUnseen, newestDate, pickTemplates, startVisit, unseenCount, visibleItems, type Browse } from './browse.ts';
 import { itemText } from './i18n.ts';
 
 function item(over: Partial<ItemSummary> & Pick<ItemSummary, 'id'>): ItemSummary {
@@ -117,6 +117,15 @@ test('unseen count follows the stored last-seen date', () => {
   assert.equal(unseenCount(items, null), 4);
   assert.equal(unseenCount(items, '2026-11-05T00:00:00.000Z'), 3);
   assert.equal(unseenCount(items, newestDate(items)), 0);
+});
+
+test('dots last for one visit to the New tab', () => {
+  const dots = (visit: Parameters<typeof startVisit>[0]) => items.filter((i, k) => isUnseen(i, k, visit)).map((i) => i.id);
+  const first = startVisit(null, '2026-11-12T00:00:00.000Z');
+  assert.deepEqual(dots(first), ['shop', 'chat']);
+  assert.deepEqual(dots(startVisit(first, newestDate(items))), ['shop', 'chat'], 'back from a template');
+  assert.deepEqual(dots(startVisit(null, newestDate(items))), [], 'back from another tab');
+  assert.equal(dots(startVisit(null, null)).length, 4, 'the first visit ever');
 });
 
 test('item text falls back to English when Chinese is missing', () => {

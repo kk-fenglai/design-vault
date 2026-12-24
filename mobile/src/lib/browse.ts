@@ -71,6 +71,19 @@ export function unseenCount(items: Pick<ItemSummary, 'createdAt'>[], lastSeen: s
   return items.filter((i) => i.createdAt > lastSeen).length;
 }
 
+/** One stay on the New tab, until another tab is chosen. Its dots compare against the last-seen date from before it began. */
+export type Visit = { seenBefore: string | null };
+
+/** Coming back from a template, or a refresh, goes on with the same visit. */
+export function startVisit(current: Visit | null, lastSeen: string | null): Visit {
+  return current ?? { seenBefore: lastSeen };
+}
+
+export function isUnseen(item: Pick<ItemSummary, 'createdAt'>, index: number, visit: Visit | null): boolean {
+  if (!visit) return false;
+  return visit.seenBefore ? item.createdAt > visit.seenBefore : index < 5;
+}
+
 export function newestDate(items: Pick<ItemSummary, 'createdAt'>[]): string | null {
   return items.reduce<string | null>((max, i) => (max && max > i.createdAt ? max : i.createdAt), null);
 }
