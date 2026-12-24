@@ -56,7 +56,7 @@
 ## 上传步骤(Design Vault 后台 /admin/upload → 单个模板)
 
 1. 第 1 步「网站来源」选 **HTML 文件**,选 `preview.html`(或选「粘贴代码」把 preview.html 内容贴进去,能实时预览)。**有 `preview.zip` 时选它**(里面带你自己的素材,后台会自动解压)
-2. 第 2 步「基本信息」按 `meta.json` 填:类型 {功能区模板 / 行业整站模板},分类 {category},标题 {title},标签 {tags},简介 {description};封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
+2. 第 2 步「基本信息」按 `meta.json` 填:类型 {功能区模板 / 行业整站模板},分类 {category},标题 {title} / {titleZh},标签 {tags} / {tagsZh},简介 {description} / {descriptionZh};封面选 `cover.webp`(列表卡片是 16:10 等大网格,不传封面卡片会退回运行整个网站的 iframe,很慢)
 3. 第 3 步「提示词与源码」:把 `prompt.md` 贴进「设计提示词」,`App.tsx` 贴进「源码」,语言选 tsx;点 **存为草稿**
 4. 到 /admin/templates 打开草稿,看预览、提示词、源码三个标签页都正常再发布
 

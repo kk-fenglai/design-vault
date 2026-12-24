@@ -7,7 +7,7 @@
 - 单文件,`export default function App()`,顶部 `import { motion } from "motion/react"` 和 `import { … } from "lucide-react"`
 - 提示词第 1、2 段的 CSS 放在文件顶部的注释块里,标题 `/* index.css */`,这样访客复制源码时一并拿到
 - 区块顺序、文案、类名和提示词一一对应;每个区块一个函数组件(`Nav`、`Hero`、`Features`……),都在同一个文件里
-- 数据(导航项、功能卡、价格档)写成文件顶部的常量数组,方便访客改
+- 文案和数据(导航项、功能卡、价格档)放进文件顶部的 `CONTENT`,中英文挨着(SKILL.md「双语」),方便访客改
 - 不引入提示词没提到的库;不请求任何网络资源(字体由 index.css 的 `@import`/`<link>` 负责)
 - 写完用 `npx tsc --noEmit --jsx react-jsx --esModuleInterop --skipLibCheck --target es2022 --moduleResolution bundler --module esnext App.tsx` 粗检一下语法(在 design-vault 目录下跑,它有 react 类型;motion/lucide 的类型也在那里)。报 `Cannot find module` 以外的错才需要修
 
@@ -42,7 +42,7 @@
 
 ```html
 <!doctype html>
-<html lang="{language}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -80,5 +80,5 @@ tailwind.config = { theme: { extend: {
 
 - Tailwind Play CDN 不支持 v4 的 `@theme`,所以预览里的主题用 `tailwind.config` 声明;App.tsx 里才用 `@theme inline`。两边的颜色名要一样
 - 任意值类名(`py-[88px]`、`grid-cols-[1.2fr_1fr]`)Play CDN 支持,放心用
-- sandbox iframe 里没有 `allow-same-origin`,不要用 `localStorage`、不要 `fetch`
+- sandbox iframe 里没有 `allow-same-origin`,不要 `fetch`;`localStorage` 只用来记语言,读写都包 try/catch
 - 文件开头不要有 BOM,保存为 UTF-8

@@ -61,6 +61,9 @@ html { background: var(--color-background); color: var(--color-foreground); -web
 - **Content:** brand column (logo + "{blurb}"); link columns with these exact headings and items: {Product}: {…}; {Company}: {…}; bottom bar "© 2026 {Brand} Inc. All rights reserved." ({n}px, {color}) and icons `lucide Github, Twitter, Linkedin 16`.
 - **Motion:** {none | 参数}.
 
+## Language (EN / 中文)
+- {开关位置、字号 {n}px 和样式、默认语言、`localStorage.lang`、`?lang=`、`t()` 的规则、完整的 `CONTENT` 代码块,照 SKILL.md「双语」}
+
 ## Interaction
 - {每个跨区块交互一条:触发 → 哪个属性从多少到多少 → 时长 / 缓动 / 弹簧 / 平滑系数 → 顺序和错开;能写公式就写公式}
 - {滚动揭示:`initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: "easeOut" }}`,写清用在哪些区块}
@@ -113,6 +116,7 @@ html { background: var(--color-background); color: var(--color-foreground); -web
 .line + .line { margin-top: -.32em; }
 .line > span { display: block; transform: translateY(140%); }   /* 升起后回到 0 */
 .gradient-text { padding-bottom: .2em; margin-bottom: -.2em; }
+@media (prefers-reduced-motion: reduce) { .line > span { transform: none; } }   /* 只关动画的话,标题会一直停在框外 */
 ```
 
 - **内边距写在裁切框自己身上**,写在父元素上没有用。负外边距把它抵掉,行距和版面不变

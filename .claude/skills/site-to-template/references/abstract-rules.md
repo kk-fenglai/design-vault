@@ -111,8 +111,8 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
 - 按钮:Get started / Start free trial / Book a demo / Learn more / Subscribe
 - 版权行:`© 2026 Acme Inc. All rights reserved.`
 - 数字类(stats):随便编但要合理:`12k+`、`99.9%`、`4.8/5`
-- 用户评价:虚构人名 + 虚构公司 + 泛泛的一句话
-- 语言跟原站:原站英文就写英文,中文就写中文
+- 用户评价:虚构人名 + 虚构公司 + 一件具体的事(如「交接备注不用再抄两遍」),不编数字和成绩
+- 语言照 `SKILL.md`「双语」一节
 
 ## 图片占位怎么写
 
@@ -181,7 +181,7 @@ design-map 的 `type` 记调整后的值,README 写明原值和原因。调完�
       "motion": { "enter": true, "scrollReveal": false, "hover": "buttons" }
     }
   ],
-  "responsive": { "nav": "collapses to a Menu button below md", "grids": "3 → 1 column below md, 2 at md", "h1": "64px → 40px" },
+  "responsive": { "nav": "collapses to a Menu button below md", "grids": "3 → 1 column below md, 2 at md", "h1": "64px → 40px", "widths": "1366/1280 …;1024 …;768 …;390 …" },
   "substitutions": [ { "what": "font", "original": "Söhne", "replacement": "Inter" }, { "what": "hero video", "replacement": "animated radial gradient" } ]
 }
 ```
