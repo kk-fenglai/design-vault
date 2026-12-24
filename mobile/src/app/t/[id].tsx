@@ -43,7 +43,7 @@ export default function DetailScreen() {
   }, [id]);
 
   const back = (
-    <Pressable style={[styles.back, glass, { top: insets.top + 12 }]} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityLabel={t('back')}>
+    <Pressable style={[styles.back, glass, { top: insets.top + 12 }]} onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} accessibilityRole="button" accessibilityLabel={t('back')}>
       <Icon name="back" />
     </Pressable>
   );

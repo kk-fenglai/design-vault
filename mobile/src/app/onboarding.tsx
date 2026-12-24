@@ -188,8 +188,7 @@ function Pick({ item }: { item: ItemSummary }) {
       <Pressable
         style={[styles.sv, on && styles.svOn]}
         onPress={() => toggleSave(item, { saved: t('savedToast'), removed: t('removedToast') })}
-        accessibilityRole="button"
-        aria-pressed={on}>
+        accessibilityRole="button">
         <Text weight="semibold" style={[styles.svText, on && { color: color.badgeInk }]}>
           {on ? t('savedState') : t('saveAction')}
         </Text>

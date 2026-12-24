@@ -23,7 +23,7 @@ export default function PreviewScreen() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.bar}>
-        <Pressable style={styles.round} onPress={() => (router.canGoBack() ? router.back() : router.replace(`/t/${id}`))} accessibilityLabel={t('close')}>
+        <Pressable style={styles.round} onPress={() => (router.canGoBack() ? router.back() : router.replace(`/t/${id}`))} accessibilityRole="button" accessibilityLabel={t('close')}>
           <Icon name="close" />
         </Pressable>
         <Text weight="semibold" style={styles.title} numberOfLines={1}>

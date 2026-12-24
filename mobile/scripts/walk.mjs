@@ -137,6 +137,8 @@ const search = (q) => page.getByLabel('Search templates…').filter({ visible: t
 await step('50 search finds words that stand apart, and words of the description', async () => { state.list = [...state.list, item('ddd', '04', { title: 'Coffee, dark roast', titleZh: '深烘咖啡', scope: 'site', category: '餐饮' }), item('eee', '05', { description: 'Warm paper lanterns' })]; await open('/'); await search('dark coffee'); await see('Coffee, dark roast'); await gone('Template aaa'); await search('lanterns'); await see('Template eee'); await gone('Coffee, dark roast'); });
 await step('51 a search with no exact match says what is listed instead; one with no match suggests a category', async () => { state.list = [item('fff', '06', { title: 'Plans', category: '价格表' }), item('ggg', '07', { title: 'Candles', scope: 'site', category: '电商' })]; await open('/'); await search('e-commerce pricing'); await see('exact matches'); await see('Plans'); await see('Candles'); await search('florist'); await see('No matching templates. Try these categories'); await button('E-commerce'); await see('Candles'); await gone('Plans'); });
 
+await step('52 the heart is named after its state', async () => { await open('/t/aaa'); await button('Save'); await see('Saved to this phone'); await button('Saved'); await see('Removed from saved'); await page.getByRole('button', { name: 'Save', exact: true }).waitFor(); });
+
 await browser.close();
 api.close();
 console.log(failed ? `${failed} FAILED` : 'ALL OK');

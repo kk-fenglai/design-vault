@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 
+import { useAnnounce } from '@/components/announce';
 import { Icon, type IconName } from '@/components/icon';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
@@ -17,6 +18,7 @@ export function Button({ label, onPress, tone = 'dark', icon, disabled, busy, st
       onPress={onPress}
       disabled={off}
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: off, busy }}
       style={({ pressed }) => [styles.btn, TONES[tone].box, off && !busy && styles.btnOff, pressed && { transform: [{ scale: 0.98 }] }, style]}>
       {busy ? (
@@ -78,6 +80,7 @@ export function Field({ secure, ...props }: TextInputProps & { secure?: boolean 
 }
 
 export function ErrorText({ message }: { message: string | null }) {
+  useAnnounce(message);
   return message ? (
     <Text style={styles.error} accessibilityRole="alert">
       {message}

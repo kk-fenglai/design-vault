@@ -1,5 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { useAnnounce } from '@/components/announce';
 import { useT } from '@/components/locale';
 import { Text } from '@/components/text';
 import { API_BASE } from '@/lib/api';
@@ -8,6 +9,8 @@ import { color, radius } from '@/theme';
 
 export function ErrorState({ onRetry, busy, message = 'loadFailed' }: { onRetry?: () => void; busy?: boolean; message?: MessageKey }) {
   const { t } = useT();
+  // Silent while busy, so a retry that fails again is said again.
+  useAnnounce(busy ? null : t(message));
   return (
     <View style={styles.center}>
       <Text style={styles.message}>{t(message)}</Text>
@@ -18,7 +21,7 @@ export function ErrorState({ onRetry, busy, message = 'loadFailed' }: { onRetry?
         </Text>
       ) : null}
       {onRetry ? (
-        <Pressable style={styles.button} onPress={onRetry} disabled={busy}>
+        <Pressable style={styles.button} onPress={onRetry} disabled={busy} accessibilityRole="button" accessibilityLabel={t('retry')} accessibilityState={{ disabled: busy, busy }}>
           {busy ? <ActivityIndicator color="#fff" /> : <Text weight="semibold" style={styles.buttonText}>{t('retry')}</Text>}
         </Pressable>
       ) : null}
@@ -28,6 +31,7 @@ export function ErrorState({ onRetry, busy, message = 'loadFailed' }: { onRetry?
 
 export function OfflineBanner() {
   const { t } = useT();
+  useAnnounce(t('offline'));
   return (
     <View style={styles.banner} accessibilityRole="alert">
       <Text weight="medium" style={styles.bannerText}>

@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Animated, Platform, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { announce } from '@/components/announce';
 import { Text } from '@/components/text';
 import { color, radius } from '@/theme';
 
@@ -11,6 +12,7 @@ const listeners = new Set<() => void>();
 export function toast(message: string) {
   current = { id: (current?.id ?? 0) + 1, message };
   listeners.forEach((l) => l());
+  announce(message);
 }
 
 export function ToastHost() {

@@ -38,8 +38,7 @@ export function HeartButton({ item, size = 38 }: { item: ItemSummary; size?: num
     <Pressable
       style={[styles.act, glass, { width: size, height: size, borderRadius: size / 2 }]}
       accessibilityRole="button"
-      accessibilityLabel={t('saveAction')}
-      aria-pressed={saved}
+      accessibilityLabel={t(saved ? 'savedState' : 'saveAction')}
       onPress={() => toggleSave(item, { saved: t('savedToast'), removed: t('removedToast') })}>
       <Icon name={saved ? 'heartFill' : 'heart'} tint={saved ? color.danger : color.ink} />
     </Pressable>

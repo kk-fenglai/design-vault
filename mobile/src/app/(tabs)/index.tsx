@@ -64,7 +64,7 @@ export default function HomeScreen() {
               accessibilityLabel={t('searchPlaceholder')}
             />
           </View>
-          <Pressable style={styles.round} onPress={() => setSortOpen(true)} accessibilityLabel={t('sort')}>
+          <Pressable style={styles.round} onPress={() => setSortOpen(true)} accessibilityRole="button" accessibilityLabel={t('sort')}>
             <Icon name="sliders" size={26} />
           </Pressable>
         </View>
@@ -119,7 +119,7 @@ export default function HomeScreen() {
           }
         />
       ) : null}
-      <Pressable style={[styles.fab, shadow.fab, { bottom: Math.max(insets.bottom - 10, 16) + 88 }]} onPress={() => openAny(visible)}>
+      <Pressable style={[styles.fab, shadow.fab, { bottom: Math.max(insets.bottom - 10, 16) + 88 }]} onPress={() => openAny(visible)} accessibilityRole="button">
         <Icon name="shuffle" tint="#fff" />
         <Text weight="semibold" style={styles.fabText}>
           {t('surprise')}

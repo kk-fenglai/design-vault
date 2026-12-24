@@ -23,6 +23,15 @@ module.exports = defineConfig([
           selector: `ExpressionStatement > ${call}, ExpressionStatement > AwaitExpression > ${call}`,
           message: 'Check .ok on the result of this request, or write "void" in front when a failure really does not matter.',
         },
+        {
+          selector: 'JSXAttribute[name.name="aria-pressed"]',
+          message: 'React Native ignores aria-pressed on phones. Say the state in accessibilityLabel.',
+        },
+        {
+          // A <Link asChild> gives its Pressable the link role.
+          selector: 'JSXOpeningElement[name.name="Pressable"]:not(:has(JSXAttribute[name.name="accessibilityRole"])):not(JSXElement[openingElement.name.name="Link"] > JSXElement > JSXOpeningElement)',
+          message: 'Give this Pressable an accessibilityRole, or VoiceOver does not say it can be tapped.',
+        },
       ],
     },
   },
