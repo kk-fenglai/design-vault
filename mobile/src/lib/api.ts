@@ -3,21 +3,28 @@ import type { ItemSummary } from '@site/types';
 
 import { fileUrl } from '../../../src/lib/types.ts';
 
+import type { SignupCheck } from './code-request';
 import type { Locale } from './i18n';
 import { isItem, isItemList } from './items-data.ts';
 import type { Session } from './session';
 
 export const API_BASE = (process.env.EXPO_PUBLIC_API_BASE || 'https://design-vault-chi.vercel.app').replace(/\/+$/, '');
 
-/** Public website address, used for share links even when the API points at a local proxy. */
-export const SITE_URL = 'https://design-vault-chi.vercel.app';
+/** Public website address, used for links even when the API points at a local proxy. Not exported: screens open its pages through sitePage(). */
+const SITE_URL = 'https://design-vault-chi.vercel.app';
 
 /** A phone on a network that cannot reach the API would otherwise wait on iOS's 60 s default before showing anything. */
 const TIMEOUT_MS = 15_000;
 
 export type Failure =
   /** The server answered and said no. message is its own text, already in the app's language (sent as x-lang). */
-  | { kind: 'refused'; status: number; message: string | null }
+  | {
+      kind: 'refused';
+      status: number;
+      message: string | null;
+      /** The name of the error (ErrorKey in src/lib/i18n.ts), or null when the website is older than this field. */
+      code: string | null;
+    }
   /** No usable answer: offline, timed out, cut off half way, or something that is not our JSON (a Wi-Fi login page). */
   | { kind: 'unreachable' }
   /** The server no longer accepts the token this request carried; onSessionEnded has already been told. */
@@ -89,8 +96,9 @@ async function request<T>(path: string, valid: (data: unknown) => data is T, ini
       sessionEnded(token);
       return { ok: false, failure: { kind: 'signedOut' } };
     }
-    const error: unknown = await res.json().then((body) => body?.error, () => null);
-    return { ok: false, failure: { kind: 'refused', status: res.status, message: typeof error === 'string' ? error : null } };
+    const body: unknown = await res.json().catch(() => null);
+    const text = (key: string) => (isObject(body) && typeof body[key] === 'string' ? body[key] : null);
+    return { ok: false, failure: { kind: 'refused', status: res.status, message: text('error'), code: text('code') } };
   } catch {
     return { ok: false, failure: { kind: 'unreachable' } };
   } finally {
@@ -121,8 +129,9 @@ export function countView(id: string): Promise<Result<object>> {
   return request(`/api/items/${encodeURIComponent(id)}/view`, isObject, { method: 'POST' });
 }
 
-export function sendCode(email: string): Promise<Result<object>> {
-  return request('/api/auth/code', isObject, { method: 'POST', body: { email }, anonymous: true });
+/** signup makes the server check the sign-up limit and the invite code before anything is sent. */
+export function sendCode(email: string, signup?: SignupCheck): Promise<Result<object>> {
+  return request('/api/auth/code', isObject, { method: 'POST', body: signup ? { email, mode: 'signup', ...signup } : { email }, anonymous: true });
 }
 
 export function verifyCode(body: { email: string; code: string; invite?: string; marketing?: boolean; password?: string }): Promise<Result<Session & { isNew: boolean }>> {
@@ -165,6 +174,11 @@ export function coverUrl(item: Pick<ItemSummary, 'id' | 'cover' | 'coverType'>):
 
 export function previewUrl(item: Pick<ItemSummary, 'id' | 'entry'>): string | null {
   return item.entry ? API_BASE + fileUrl(item.id, item.entry) : null;
+}
+
+/** A website page opened from the app. Without lang the website would guess from the phone, which can differ from the app's own setting. */
+export function sitePage(path: '/explore' | '/privacy' | '/terms', locale: Locale, section?: 'license-exceptions'): string {
+  return `${SITE_URL}${path}?lang=${locale}${section ? `#${section}` : ''}`;
 }
 
 export function shareUrl(id: string): string {

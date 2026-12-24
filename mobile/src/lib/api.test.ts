@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, beforeEach, mock, test } from 'node:test';
 
-import { fetchAccount, fetchItem, fetchItems, onSessionEnded, passwordLogin, setApiToken, unlockItem, verifyCode, type Result } from './api.ts';
+import { fetchAccount, fetchItem, fetchItems, onSessionEnded, passwordLogin, sendCode, setApiToken, sitePage, unlockItem, verifyCode, type Result } from './api.ts';
 import { createFeed } from './feed.ts';
 
 const item = { id: 'a', title: 'A', scope: 'section', category: 'FAQ', createdAt: '2026-11-01T00:00:00.000Z' };
@@ -88,11 +88,11 @@ test('no answer within 15 seconds is a failure, whether the headers or the body 
 
 test('a refusal keeps the status and the server message', async () => {
   json({ error: 'Already used' }, 409);
-  assert.deepEqual(await unlockItem('a'), { ok: false, failure: { kind: 'refused', status: 409, message: 'Already used' } });
+  assert.deepEqual(await unlockItem('a'), { ok: false, failure: { kind: 'refused', status: 409, message: 'Already used', code: null } });
   answer(async () => new Response('<html>Bad gateway</html>', { status: 502 }));
-  assert.deepEqual(await fetchItems(), { ok: false, failure: { kind: 'refused', status: 502, message: null } });
+  assert.deepEqual(await fetchItems(), { ok: false, failure: { kind: 'refused', status: 502, message: null, code: null } });
   halfBody(404, 'drop');
-  assert.deepEqual(await fetchItem('a'), { ok: false, failure: { kind: 'refused', status: 404, message: null } });
+  assert.deepEqual(await fetchItem('a'), { ok: false, failure: { kind: 'refused', status: 404, message: null, code: null } });
 });
 
 test('a 401 on any request made with the login ends that login', async () => {
@@ -117,7 +117,7 @@ test('a late 401 names the login it was sent with, not the current one', async (
 test('a wrong password or code is a refusal and leaves the login alone', async () => {
   setApiToken('t1');
   json({ error: 'Wrong email or password' }, 401);
-  const refused = { ok: false, failure: { kind: 'refused', status: 401, message: 'Wrong email or password' } };
+  const refused = { ok: false, failure: { kind: 'refused', status: 401, message: 'Wrong email or password', code: null } };
   assert.deepEqual(await passwordLogin('a@b.co', 'nope'), refused);
   assert.equal(sent.get('authorization'), null);
   assert.deepEqual(await verifyCode({ email: 'a@b.co', code: '000000' }), refused);
@@ -171,4 +171,15 @@ test('a pull to refresh during the first load joins it, and the next one asks ag
   assert.equal(calls, 1);
   await feed.refresh();
   assert.equal(calls, 2);
+});
+
+test('website pages open in the language of the app', () => {
+  assert.equal(sitePage('/terms', 'zh'), 'https://design-vault-chi.vercel.app/terms?lang=zh');
+  assert.equal(sitePage('/privacy', 'en'), 'https://design-vault-chi.vercel.app/privacy?lang=en');
+  assert.equal(sitePage('/terms', 'zh', 'license-exceptions'), 'https://design-vault-chi.vercel.app/terms?lang=zh#license-exceptions');
+});
+
+test('a refusal carries the name of the error when the server sends one', async () => {
+  json({ error: 'A code was just sent', code: 'codeCooldown' }, 429);
+  assert.deepEqual(await sendCode('a@b.co'), { ok: false, failure: { kind: 'refused', status: 429, message: 'A code was just sent', code: 'codeCooldown' } });
 });

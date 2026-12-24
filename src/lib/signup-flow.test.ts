@@ -10,7 +10,7 @@ import { messages } from "./i18n.ts";
 
 // 注册流程:跑真的发码、验证、登录接口和登录页;只换掉外部边界:数据库、发信、next 的请求上下文
 type Row = Record<string, unknown>;
-type User = { id: string; email: string; invite_code: string; invited_by: string | null; unlocked_at: Date | null; marketing: boolean; signup_ip: string | null; created: number; password_hash: string | null };
+type User = { id: string; email: string; invite_code: string; invited_by: string | null; unlocked_at: Date | null; marketing: boolean; signup_ip: string | null; created: number; password_hash: string | null; free_item_id: string | null };
 type Code = { code_hash: string; attempts: number; created: number; expires: number };
 const world = {
   now: 0,
@@ -67,6 +67,12 @@ async function query(strings: TemplateStringsArray, ...values: unknown[]): Promi
     for (const u of world.users) if (u.id === v[0]) u.unlocked_at ??= new Date();
     return [];
   }
+  if (is("update users set free_item_id")) {
+    const free = world.users.filter((u) => u.id === v[1] && u.free_item_id === null && u.unlocked_at === null);
+    for (const u of free) u.free_item_id = v[0];
+    return free;
+  }
+  if (is("select unlocked_at, free_item_id from users")) return world.users.filter((u) => u.id === v[0]);
   if (is("insert into users")) {
     const u = addUser(v[1], { id: v[0], invite_code: v[3], invited_by: v[4], marketing: values[5] as boolean, signup_ip: v[7], password_hash: v[8] });
     return [{ id: u.id }];
@@ -87,7 +93,7 @@ async function query(strings: TemplateStringsArray, ...values: unknown[]): Promi
 }
 
 function addUser(email: string, over: Partial<User> = {}) {
-  const u: User = { id: `u${world.users.length}`, email, invite_code: "NNNNNNNN", invited_by: null, unlocked_at: null, marketing: false, signup_ip: null, created: world.now, password_hash: null, ...over };
+  const u: User = { id: `u${world.users.length}`, email, invite_code: "NNNNNNNN", invited_by: null, unlocked_at: null, marketing: false, signup_ip: null, created: world.now, password_hash: null, free_item_id: null, ...over };
   world.users.push(u);
   return u;
 }
@@ -102,7 +108,9 @@ const STUBS: Record<string, string> = {
   "@vercel/analytics": `export const track = () => {};`,
   db: `export const sql = globalThis.__signup.sql;`,
   mail: `export const sendLoginCode = async (to, code) => { globalThis.__signup.mail.push({ to, code }); };`,
-  store: `export class StoreError extends Error {}`,
+  store: `export class StoreError extends Error {}
+    export const getItem = async (id) => (/^tpl/.test(id) ? { id, title: id, status: "published", scope: "section", category: "FAQ", createdAt: "2026-11-01T00:00:00.000Z", prompt: "PROMPT" } : null);
+    export const updateItem = async () => null; export const deleteItems = updateItem;`,
 };
 const SRC = new URL("../", import.meta.url);
 registerHooks({
@@ -145,7 +153,7 @@ const E = messages.en.errors;
 const T = messages.en.login;
 async function post(route: keyof typeof routes, body: object, ip = IP) {
   const res: Response = await routes[route](new Request(`http://x/api/auth/${route}`, { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
-  return { status: res.status, ...((await res.json()) as { error?: string; isNew?: boolean }) };
+  return { status: res.status, ...((await res.json()) as { error?: string; code?: string; isNew?: boolean }) };
 }
 const lastCode = () => world.mail.at(-1)!.code;
 const wrongCode = () => (lastCode() === "000000" ? "111111" : "000000");
@@ -168,7 +176,7 @@ beforeEach(() => {
 });
 
 test("a mistyped invite code is reported before any code is sent, and fixing it works at once", async () => {
-  assert.deepEqual(await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" }), { status: 400, error: E.invalidInvite });
+  assert.deepEqual(await post("code", { email: "new@example.com", mode: "signup", invite: "WRNGCDE2" }), { status: 400, error: E.invalidInvite, code: "invalidInvite" });
   assert.equal(world.mail.length, 0);
   assert.equal((await post("code", { email: "new@example.com", mode: "signup", invite: " gdfrnd22 " })).status, 200);
   const done = await post("verify", { email: "new@example.com", code: lastCode(), invite: "GDFRND22", password: "password-1" });
@@ -193,14 +201,14 @@ test("the final step still rejects a bad invite code and leaves the emailed code
 
 test("requests from the published iOS app behave as before", async () => {
   assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 200, ok: true });
-  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 429, error: E.codeCooldown });
-  assert.deepEqual(await post("code", { email: "new@example.com", haveCode: true }), { status: 429, error: E.codeCooldown });
+  assert.deepEqual(await post("code", { email: "new@example.com" }), { status: 429, error: E.codeCooldown, code: "codeCooldown" });
+  assert.deepEqual(await post("code", { email: "new@example.com", haveCode: true }), { status: 429, error: E.codeCooldown, code: "codeCooldown" });
 });
 
 test("a full signup quota is announced before sending, in the same words for every address", async () => {
   fillSignupQuota();
   for (const email of ["new@example.com", "friend@example.com", ADMIN]) {
-    assert.deepEqual(await post("code", { email, mode: "signup" }), { status: 429, error: E.signupLimitEarly }, email);
+    assert.deepEqual(await post("code", { email, mode: "signup" }), { status: 429, error: E.signupLimitEarly, code: "signupLimitEarly" }, email);
   }
   assert.equal(world.mail.length, 0);
 });
@@ -216,7 +224,7 @@ test("hitting the quota at the final step does not use up the code", async () =>
   await post("code", { email: "new@example.com", mode: "signup" });
   fillSignupQuota();
   const body = { email: "new@example.com", code: lastCode(), password: "password-1" };
-  assert.deepEqual(await post("verify", body), { status: 429, error: E.signupLimit });
+  assert.deepEqual(await post("verify", body), { status: 429, error: E.signupLimit, code: "signupLimit" });
   world.users = world.users.filter((u) => u.signup_ip !== IP);
   assert.equal((await post("verify", body)).isNew, true);
 });
@@ -277,23 +285,23 @@ test("the account-exists notice says the typed password was not saved and links 
 test("with a wrong emailed code, a right and a wrong invite code get the same answer and the miss counts", async () => {
   await post("code", { email: "new@example.com" });
   const attempt = (invite: string, code = wrongCode()) => post("verify", { email: "new@example.com", code, invite, password: "password-1" });
-  assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.wrongCode });
-  assert.deepEqual(await attempt("GDFRND22"), { status: 400, error: E.wrongCode });
+  assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.wrongCode, code: "wrongCode" });
+  assert.deepEqual(await attempt("GDFRND22"), { status: 400, error: E.wrongCode, code: "wrongCode" });
   for (let i = 0; i < 3; i++) await attempt("WRNGCDE2");
-  assert.deepEqual(await attempt("WRNGCDE2", lastCode()), { status: 429, error: E.tooManyAttempts });
-  assert.deepEqual(await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" }, "10.0.0.2"), { status: 400, error: E.codeExpired });
+  assert.deepEqual(await attempt("WRNGCDE2", lastCode()), { status: 429, error: E.tooManyAttempts, code: "tooManyAttempts" });
+  assert.deepEqual(await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" }, "10.0.0.2"), { status: 400, error: E.codeExpired, code: "codeExpired" });
 });
 
 test("without any emailed code, a right and a wrong invite code get the same answer", async () => {
   for (const invite of ["WRNGCDE2", "GDFRND22"]) {
-    assert.deepEqual(await post("verify", { email: "new@example.com", code: "123456", invite, password: "password-1" }), { status: 400, error: E.codeExpired }, invite);
+    assert.deepEqual(await post("verify", { email: "new@example.com", code: "123456", invite, password: "password-1" }), { status: 400, error: E.codeExpired, code: "codeExpired" }, invite);
   }
 });
 
 test("a bad invite code at the final step does not count as a wrong emailed code", async () => {
   await post("code", { email: "new@example.com" });
   const attempt = (invite: string) => post("verify", { email: "new@example.com", code: lastCode(), invite, password: "password-1" });
-  for (let i = 0; i < 4; i++) assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.invalidInvite });
+  for (let i = 0; i < 4; i++) assert.deepEqual(await attempt("WRNGCDE2"), { status: 400, error: E.invalidInvite, code: "invalidInvite" });
   assert.equal(world.codes.get("new@example.com")!.attempts, 0);
   assert.equal((await attempt("GDFRND22")).isNew, true);
   assert.ok(user("friend").unlocked_at);
@@ -370,4 +378,82 @@ test("a dead invite link does not stop sign-up, and a typed code wins over it", 
   world.cookies.set("dv_ref", "DEADCDE2");
   await post("code", { email: "other@example.com", mode: "signup" });
   assert.equal((await post("verify", { email: "other@example.com", code: lastCode(), password: "password-1" })).isNew, true);
+});
+
+test("an error answer names the error in code, next to the unchanged text and status", async () => {
+  const raw = async (body: object) => {
+    const res: Response = await routes.code(new Request("http://x/api/auth/code", { method: "POST", headers: { "x-forwarded-for": IP }, body: JSON.stringify(body) }));
+    return { status: res.status, cache: res.headers.get("cache-control"), body: await res.json() };
+  };
+  await raw({ email: "new@example.com" });
+  assert.deepEqual(await raw({ email: "new@example.com" }), { status: 429, cache: "private, no-store", body: { error: E.codeCooldown, code: "codeCooldown" } });
+  assert.deepEqual(await raw({ email: "nope" }), { status: 400, cache: "private, no-store", body: { error: E.invalidEmail, code: "invalidEmail" } });
+  world.cookies.set("lang", "zh");
+  assert.deepEqual((await raw({ email: "new@example.com" })).body, { error: messages.zh.errors.codeCooldown, code: "codeCooldown" });
+});
+
+test("the iOS app reads real answers right: it opens the code page during the cooldown, but not once the code is dead", async () => {
+  // 用变量路径动态导入:mobile/ 不在网站的类型检查里
+  const { createCodeRequest } = await import(new URL("../mobile/src/lib/code-request.ts", SRC).href);
+  const failure = ({ status, error, code }: Awaited<ReturnType<typeof post>>) => ({ kind: "refused", status, message: error ?? null, code: code ?? null });
+  const email = "new@example.com";
+  const app = createCodeRequest(async () => {
+    const answer = await post("code", { email });
+    return answer.status === 200 ? { ok: true, data: {} } : { ok: false, failure: failure(answer) };
+  });
+  const askAgain = async () => (await app.request(email)).enterCode;
+  const miss = async () => app.answered(email, failure(await post("verify", { email, code: wrongCode() })));
+
+  assert.equal(await askAgain(), true);
+  assert.equal(await askAgain(), true);
+  for (let i = 0; i < 6; i++) await miss();
+  assert.equal(await askAgain(), false);
+  world.now += 61 * S;
+  assert.equal(await askAgain(), true, "a new code was sent");
+  assert.equal(await askAgain(), true, "and the cooldown after it leads to the code page again");
+});
+
+/** App 自己的请求函数接到真实的解锁和详情接口上;loseAnswer 让接口照常执行,但 App 收不到回答 */
+async function appWithRealRoutes() {
+  const api = await import(new URL("../mobile/src/lib/api.ts", SRC).href);
+  const { detailLoad } = await import(new URL("../mobile/src/lib/detail.ts", SRC).href);
+  const unlockRoute = await load("app/api/unlock/route.ts");
+  const itemRoute = await load("app/api/items/[id]/route.ts");
+  const net = { loseAnswer: false };
+  const fetchRoutes = async (url: string | URL | Request, init?: RequestInit) => {
+    const { pathname } = new URL(String(url));
+    const req = new Request(`http://x${pathname}`, { method: init?.method, body: init?.body });
+    const res: Response = pathname === "/api/unlock" ? await unlockRoute.POST(req) : await itemRoute.GET(req, { params: Promise.resolve({ id: pathname.split("/").at(-1) }) });
+    if (net.loseAnswer) throw new TypeError("connection lost");
+    return res;
+  };
+  const access = async (id: string) => detailLoad(await api.fetchItem(id), null, undefined).access?.status;
+  return { net, fetchRoutes, unlock: api.unlockItem as (id: string) => Promise<{ ok: boolean; failure?: { kind: string; code?: string } }>, access };
+}
+
+test("an unlock whose answer got lost: the app shows it as unlocked, and tapping again spends nothing more", async (t) => {
+  const { net, fetchRoutes, unlock, access } = await appWithRealRoutes();
+  t.mock.method(globalThis, "fetch", fetchRoutes);
+  await post("code", { email: "new@example.com" });
+  await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" });
+  const me = world.users.at(-1)!;
+  assert.equal(await access("tplA"), "locked");
+  net.loseAnswer = true;
+  assert.equal((await unlock("tplA")).failure?.kind, "unreachable");
+  assert.equal(me.free_item_id, "tplA", "the server did spend it");
+  net.loseAnswer = false;
+  assert.equal(await access("tplA"), "open");
+  assert.equal((await unlock("tplA")).ok, true);
+  assert.equal(me.free_item_id, "tplA");
+  assert.equal((await unlock("tplB")).failure?.code, "freeUsed");
+  assert.equal(await access("tplB"), "locked");
+});
+
+test("two unlock requests for one template at the same moment both succeed and spend one", async (t) => {
+  const { fetchRoutes, unlock } = await appWithRealRoutes();
+  t.mock.method(globalThis, "fetch", fetchRoutes);
+  await post("code", { email: "new@example.com" });
+  await post("verify", { email: "new@example.com", code: lastCode(), password: "password-1" });
+  assert.deepEqual((await Promise.all([unlock("tplA"), unlock("tplA")])).map((r) => r.ok), [true, true]);
+  assert.equal(world.users.at(-1)!.free_item_id, "tplA");
 });

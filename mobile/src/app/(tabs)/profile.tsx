@@ -1,12 +1,12 @@
 import { siteConfig } from '@site/site-config';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { patchAccount, signOut, useAuth, welcomed } from '@/components/auth';
+import { AccountFailed } from '@/components/account-failed';
+import { patchAccount, refreshAccount, refreshAccountIfStale, signOut, useAuth, welcomed } from '@/components/auth';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText, Field, LinkButton } from '@/components/form';
 import { Icon } from '@/components/icon';
@@ -15,17 +15,18 @@ import { PageHead } from '@/components/page-head';
 import { pushPref, turnOffPush, turnOnPush } from '@/components/push';
 import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
+import { openPage } from '@/components/site-link';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
-import { deleteAccount, inviteUrl, SITE_URL, updateAccount, type Account } from '@/lib/api';
+import { deleteAccount, inviteUrl, sitePage, updateAccount, type Account } from '@/lib/api';
 import { validPassword } from '@/lib/forms';
 import { formatLongDate, type Locale, type MessageKey } from '@/lib/i18n';
 import { color, radius } from '@/theme';
 
-const LINKS: { label: MessageKey; url: string }[] = [
-  { label: 'aboutDv', url: `${SITE_URL}/explore` },
-  { label: 'privacy', url: `${SITE_URL}/privacy` },
-  { label: 'terms', url: `${SITE_URL}/terms` },
+const links = (locale: Locale): { label: MessageKey; url: string }[] => [
+  { label: 'aboutDv', url: sitePage('/explore', locale) },
+  { label: 'privacy', url: sitePage('/privacy', locale) },
+  { label: 'terms', url: sitePage('/terms', locale) },
   // Hidden when the website has no invite configured, same rule as the website footer.
   ...(siteConfig.discordInvite ? [{ label: 'discord' as const, url: siteConfig.discordInvite }] : []),
 ];
@@ -40,14 +41,23 @@ const AVATAR_BG =
   '<svg viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset=".5" stop-color="#b18cff"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><circle cx="29" cy="29" r="29" fill="url(#av)"/></svg>';
 
 export default function ProfileScreen() {
-  const { t } = useT();
-  const { session, account } = useAuth();
+  const { t, locale } = useT();
+  const auth = useAuth();
+  const { session, account } = auth;
   const scroll = useRef<ScrollViewInstance>(null);
+  const [pulling, setPulling] = useState(false);
+  useFocusEffect(useCallback(() => refreshAccountIfStale(), []));
+  const pull = async () => {
+    setPulling(true);
+    const asked = await refreshAccount();
+    setPulling(false);
+    if (asked && !asked.ok) toast(errorMessage(asked.failure, t));
+  };
   return (
     <View style={styles.screen}>
       <PageHead title={t('profile')} />
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }}>
-        {!session ? <GuestCard /> : account ? <MemberCard account={account} /> : <ActivityIndicator color={color.accent} style={{ marginTop: 30 }} />}
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
+        {!auth.session ? <GuestCard /> : auth.account ? <MemberCard account={auth.account} /> : <NoAccountYet failed={auth.load === 'failed'} />}
         {session && account ? <MemberGroups account={account} /> : null}
         <Group label="settings">
           {session && account && !account.isAdmin ? <PasswordRow account={account} /> : null}
@@ -56,8 +66,8 @@ export default function ProfileScreen() {
           <LanguageRow />
         </Group>
         <Group label="about">
-          {LINKS.map((link) => (
-            <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(link.url)}>
+          {links(locale).map((link) => (
+            <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
               <Text style={styles.itemText}>{t(link.label)}</Text>
               <Icon name="external" size={16} tint={color.sub} />
             </Pressable>
@@ -80,6 +90,15 @@ function Group({ label, children }: { label: MessageKey; children: ReactNode }) 
       <Text style={styles.groupLabel}>{t(label)}</Text>
       <View style={styles.group}>{children}</View>
     </>
+  );
+}
+
+function NoAccountYet({ failed }: { failed: boolean }) {
+  if (!failed) return <ActivityIndicator color={color.accent} style={{ marginTop: 30 }} />;
+  return (
+    <View style={styles.card}>
+      <AccountFailed />
+    </View>
   );
 }
 
@@ -217,7 +236,8 @@ function EmailsRow({ account }: { account: Account }) {
     if (marketing === account.marketing) return;
     patchAccount({ marketing });
     const saved = await updateAccount({ marketing });
-    if (saved.ok) return;
+    // Said again, so an account answer from before the change cannot put the old choice back.
+    if (saved.ok) return patchAccount({ marketing });
     patchAccount({ marketing: !marketing });
     toast(errorMessage(saved.failure, t));
   };

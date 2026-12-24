@@ -7,7 +7,10 @@ on:
     paths:
       - "mobile/**"
       - "src/lib/i18n.ts"
+      - "src/lib/invite.ts"
       - "src/lib/item-access.ts"
+      - "src/lib/license.ts"
+      - "src/lib/login-code.ts"
       - "src/lib/password-rules.ts"
       - "src/lib/search-state.ts"
       - "src/lib/site-config.ts"

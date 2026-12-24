@@ -1,4 +1,4 @@
-import type { ItemForViewer } from '@site/item-access';
+import { canAccess, type ItemForViewer } from '@site/item-access';
 import { useCallback, useEffect, useState } from 'react';
 
 import { useAuth } from '@/components/auth';
@@ -8,13 +8,16 @@ import { detailLoad, readyDetail, type DetailLoad, type ReadyDetail } from '@/li
 
 /**
  * The list already holds everything the header shows; the detail endpoint adds prompt and source for this viewer.
- * It refetches when the signed-in token changes and when reload() is called (after an unlock, or to retry).
+ * It refetches when the signed-in token or what the account opens changes, and when reload() is called (after an unlock, or to retry).
  */
 export function useDetail(id: string): DetailLoad & { reload: () => void } {
   const listed = useReadyItems().find((i) => i.id === id);
-  const token = useAuth().session?.token ?? null;
+  const { session, account } = useAuth();
+  const token = session?.token ?? null;
+  // Turns true when a friend signs up or the free unlock lands here, which changes the answer.
+  const mine = canAccess(account, id);
   const [nonce, setNonce] = useState(0);
-  const key = `${id}|${token}|${nonce}`;
+  const key = `${id}|${token}|${mine}|${nonce}`;
   const [fetched, setFetched] = useState<{ key: string; result: Result<ItemForViewer> } | null>(null);
   const [last, setLast] = useState<({ id: string } & ReadyDetail) | null>(null);
 

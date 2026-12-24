@@ -18,9 +18,9 @@ export async function errorText(key: ErrorKey, param = "") {
   return (await getMessages()).errors[key].replace("{0}", param);
 }
 
-/** 内容随语言变,而 404 没写缓存头时公共缓存可以自己保存,所以写明不能存 */
+/** code 是错误名,给 App 判断是哪种错误;error 是给人看的文字。内容随语言变,而 404 没写缓存头时公共缓存可以自己保存,所以写明不能存 */
 export async function apiError(key: ErrorKey, status: number, param?: string) {
-  return NextResponse.json({ error: await errorText(key, param) }, { status, headers: { "cache-control": "private, no-store" } });
+  return NextResponse.json({ error: await errorText(key, param), code: key }, { status, headers: { "cache-control": "private, no-store" } });
 }
 
 /** 上传/替换失败:存储层的 StoreError 按语言翻译,其他异常用通用提示 */
