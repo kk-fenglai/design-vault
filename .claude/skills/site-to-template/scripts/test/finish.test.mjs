@@ -113,7 +113,7 @@ test("text of any size that runs out at the window's side is cut", async () => {
     <section><p style="margin-left:1220px;font-size:14px;${LINE}">Member login</p></section>
     <!-- Plumbline: a centred row wider than the window -->
     <section><p style="margin-left:-60px;${LINE}">Ledger Review</p></section>
-    <section><h2 style="position:relative;left:50%;transform:translateX(-50%);${LINE}">Centred by half its own width and far too long</h2></section>
+    <section><h2 style="position:relative;left:calc(50% + 40px);transform:translateX(-50%);${LINE}">Centred by half its own width and far too long</h2></section>
     <!-- West Coast: equal columns that fit, one with a word that does not -->
     <section style="padding:0;display:flex">${["Trails", "Water", "Makers and the lookouts"].map((t) => `<div style="width:420px;flex:none"><p style="margin-left:320px;${LINE}">${t}</p></div>`).join("")}</section>`), { views: [VIEW] });
   assert.deepEqual(cutAtWindow(scan), [["Centred by half its own width and far too long", "right"], ["Ledger Review", "left"], ["Liquidity", "right"], ["Makers and the lookouts", "right"], ["Member login", "right"], ["Ready for TV that", "right"], ["Ready for TV that", "right"]]);
@@ -126,8 +126,8 @@ test("rows to swipe, carousels, canvases to drag, marquees and slides waiting ou
     ${row("", cards(6))}${row("transform:translateX(-300px)", cards(6))}${row("translate:-300px", cards(6))}
     ${row("width:max-content;animation:run 9s linear infinite", cards(8))}<style>@keyframes run { to { transform: translateX(-50%); } }</style>
     <div style="overflow-x:auto;white-space:nowrap"><span style="display:inline-block;margin-left:1200px">Swipe this row along</span></div>
-    <!-- Veilcast: pictures of different sizes on a canvas to drag -->
-    <div style="overflow:hidden;height:300px;position:relative"><div style="position:absolute;width:2400px;height:300px;transform:translate(-470px,-20px)"><p style="position:absolute;left:1700px;top:80px;${LINE}">Petal Haze, Coral</p><p style="position:absolute;left:440px;top:80px;${LINE}">Moss Ghost, Fern</p></div></div>
+    <!-- Veilcast: pictures of different sizes on a canvas to drag; captions of different widths, so only the shifted canvas excuses them -->
+    <div style="overflow:hidden;height:300px;position:relative"><div style="position:absolute;width:2400px;height:300px;transform:translate(-470px,-20px)"><p style="position:absolute;left:1700px;top:80px;${LINE}">Petal Haze, Coral</p><p style="position:absolute;left:440px;top:80px;${LINE}">Moss Ghost, Fern and Slate</p></div></div>
     <!-- one slide per screen, the next one waits -->
     ${row("gap:0", ["First slide", "Second slide"].map((t) => `<div style="width:1280px;flex:none"><h2 style="padding:0 100px">${t}</h2></div>`).join(""))}
     <section><p aria-hidden="true" style="margin-left:1200px;${LINE}">Texture that bleeds</p><p data-bleed style="margin-left:1200px;${LINE}">Meant to bleed</p></section>`), { views: [VIEW] });
