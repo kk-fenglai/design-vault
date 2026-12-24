@@ -1,0 +1,73 @@
+name: Mobile checks
+
+# App 从网站的 src/lib 直接导入下面几个文件(含它们再导入的)。列表由 scripts/pr-checks.test.mjs 核对,漏了会报错
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - "src/lib/i18n.ts"
+      - "src/lib/item-access.ts"
+      - "src/lib/password-rules.ts"
+      - "src/lib/search-state.ts"
+      - "src/lib/site-config.ts"
+      - "src/lib/tool-names.ts"
+      - "src/lib/types.ts"
+      - ".github/workflows/mobile-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPO_NO_TELEMETRY: "1"
+      NODE_NO_WARNINGS: "1"
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            mobile/package-lock.json
+            .claude/skills/site-to-template/scripts/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        shell: bash
+        run: |
+          shopt -s failglob
+          node --test src/lib/*.test.ts
+      - name: Types
+        if: ${{ !cancelled() }}
+        run: npx tsc --noEmit
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      # 接口是脚本里的假接口,导出时指过去,不会请求正式站
+      - name: Build the web version
+        env:
+          EXPO_PUBLIC_API_BASE: http://127.0.0.1:4599
+        run: npx expo export --platform web
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: .claude/skills/site-to-template/scripts
+      - name: Walk through the web version
+        run: node scripts/walk.mjs dist "$RUNNER_TEMP/walk"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-walk
+          path: ${{ runner.temp }}/walk
+          retention-days: 7
+          if-no-files-found: ignore

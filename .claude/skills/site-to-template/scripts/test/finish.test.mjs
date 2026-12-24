@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
-import { finishChecks, MIN_MARGIN, minMargin, placeholderFindings, scanFinish } from "../gate/finish-checks.mjs";
+import { finishChecks, MAX_SCREENS, MIN_MARGIN, minMargin, placeholderFindings, scanFinish } from "../gate/finish-checks.mjs";
 import { byId, FIXTURE } from "./helpers.mjs";
 
 // Each block copies the CSS pattern of a template where the problem was seen (name in the comment above it), or of one that is fine.
@@ -31,6 +32,33 @@ test("titles whose strokes are cut are found, in both languages", async () => {
   assert.deepEqual(texts(scan, "text-cut"), ["Cut at the top", "Gradient type", "Imagine just your site", "一站式顶部"].sort());
   const side = Object.fromEntries(scan.findings.map((f) => [f.text, f.side]));
   assert.deepEqual([side["Cut at the top"], side["Imagine just your site"], side["一站式顶部"]], ["top", "bottom", "top"]);
+});
+
+test("a cut title that rises only after a slow file has loaded is found", async () => {
+  // Melli: a loader covers the page until the 3D model is in
+  const slow = createServer((_, res) => setTimeout(() => res.writeHead(200, { "access-control-allow-origin": "*" }).end("ok"), 4000));
+  await new Promise((done) => slow.listen(0, "127.0.0.1", done));
+  try {
+    const scan = await scanFinish(await page(`<section><h2 style="line-height:.9"><span class="mask"><span id="late" style="display:inline-block;transform:translateY(110%);transition:transform .6s">Imagine just your site</span></span></h2></section>
+      <script>fetch("http://127.0.0.1:${slow.address().port}/model").then(() => { document.getElementById("late").style.transform = "none"; });</script>`), { views: [VIEW] });
+    assert.deepEqual(texts(scan, "text-cut"), ["Imagine just your site"]);
+  } finally {
+    slow.close();
+  }
+});
+
+test("a page of 30 screens is looked at without gaps, up to a title in the middle that rises when it comes into view", async () => {
+  // 15020px lies between two stops when 30 screens are covered in 24 jumps
+  const scan = await scanFinish(await page(`<div style="height:${30 * VIEW.height}px;position:relative">
+    <h2 style="position:absolute;left:100px;top:14990px;line-height:.9"><span class="mask"><span id="mid" style="display:inline-block;transform:translateY(110%);transition:transform .6s">Imagine just your site</span></span></h2></div>
+    <script>new IntersectionObserver(([e]) => { if (e.isIntersecting) document.getElementById("mid").style.transform = "none"; }).observe(document.querySelector(".mask"));</script>`), { views: [VIEW] });
+  assert.deepEqual(texts(scan, "text-cut"), ["Imagine just your site"]);
+  assert.deepEqual(scan.truncated, []);
+});
+
+test("a page without an end stops the gate instead of passing half checked", async () => {
+  const dir = await page(`<div style="height:${(MAX_SCREENS + 1) * VIEW.height}px"></div>`);
+  await assert.rejects(finishChecks(dir, { views: [VIEW] }), /没跑完:页面超过 40 屏.*1280-en/);
 });
 
 test("a tight line box, a roomy mask, moving or decorative type are not cut titles", async () => {
