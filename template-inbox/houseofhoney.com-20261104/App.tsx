@@ -46,7 +46,6 @@ html[lang="zh-CN"] .font-serif { line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .reveal-fade { opacity: 1; transform: none; }
-  .intro { display: none; }
 }
 */
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -207,7 +206,7 @@ function Marquee({ word, dur }: { word: string; dur: string }) {
 
 function Intro() {
   return (
-    <div aria-hidden="true" className="intro fixed inset-0 z-[60] flex items-center justify-center bg-wine">
+    <div aria-hidden="true" className="intro fixed inset-0 z-[60] flex items-center justify-center bg-wine motion-reduce:hidden">
       <Monogram width={80} height={40} fill="#edccbe" />
     </div>
   );
@@ -492,7 +491,7 @@ function Footer() {
               </p>
               <a href="#" className="block text-blush/60">
                 <FadeItem i={9} className="inline-block max-w-full break-all">
-                  studio@roomsofrouge.com
+                  studio@roomsofrouge.example
                 </FadeItem>
               </a>
             </div>
