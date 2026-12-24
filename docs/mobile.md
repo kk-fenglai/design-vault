@@ -58,7 +58,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_BASE` | `https://design-vault-chi.vercel.app` | 接口和文件的根地址。构建时写进包里,不是密钥 |
 
-分享链接固定指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。App 里打开网站页面(关于、隐私、条款)一律用同一文件的 `sitePage()`,它带上 `?lang=`,页面语言跟 App 的设置一致;`SITE_URL` 不导出,页面里不要自己拼地址。
+分享链接固定指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。App 里打开网站页面(关于、隐私说明、使用条款)一律用同一文件的 `sitePage()`,它带上 `?lang=`,页面语言跟 App 的设置一致;`SITE_URL` 不导出,页面里不要自己拼地址。
 
 ## 代码在哪
 
@@ -95,7 +95,7 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 
 ### 和网站共用的类型
 
-`ItemSummary`、`VaultItem`、`SECTION_TYPES`、`INDUSTRIES`、`fileUrl()` 直接从网站的 `src/lib/types.ts` 导入,免费样板 `isFreeItem()` 和 Discord 链接从 `site-config.ts` 导入,密码长度规则从 `password-rules.ts` 导入,不复制。**解锁、邀请、验证码、许可例外的句子也只写在网站的 `src/lib/i18n.ts` 和 `license.ts`**,App 用 `useT()` 的 `site` 取,`mobile/src/lib/i18n.ts` 只放 App 自己才有的文字:`mobile/tsconfig.json` 里 `@site/*` 指向 `../src/lib/*`,`mobile/metro.config.js` 把 `src/lib` 加进 `watchFolders`。`types.ts` 和 `item-access.ts` 只有类型导入,App 只能从 `src/lib` 导入这类不依赖服务端代码的文件。
+`ItemSummary`、`VaultItem`、`SECTION_TYPES`、`INDUSTRIES`、`fileUrl()` 直接从网站的 `src/lib/types.ts` 导入,免费样板 `isFreeItem()` 和 Discord 链接从 `site-config.ts` 导入,密码长度规则从 `password-rules.ts` 导入,不复制。**解锁、邀请、验证码、许可例外的句子,还有「使用条款」「隐私说明」这两个名字,也只写在网站的 `src/lib/i18n.ts` 和 `license.ts`**,App 用 `useT()` 的 `site` 取,`mobile/src/lib/i18n.ts` 只放 App 自己才有的文字:`mobile/tsconfig.json` 里 `@site/*` 指向 `../src/lib/*`,`mobile/metro.config.js` 把 `src/lib` 加进 `watchFolders`。`types.ts` 和 `item-access.ts` 只有类型导入,App 只能从 `src/lib` 导入这类不依赖服务端代码的文件。
 
 分类英文名是例外:网站的 `CATEGORY_EN` 没有导出,App 在 `mobile/src/lib/i18n.ts` 里抄了一份 24 条,新增分类时两边一起改。
 
@@ -114,7 +114,7 @@ npx expo lint
 npm test            # node --test src/lib/*.test.ts
 ```
 
-PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(44 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
+PR 改到 `mobile/`,或改到 App 从网站 `src/lib` 导入的文件时,`.github/workflows/mobile-checks.yml` 自动跑这三条,再导出 web 版跑走查 `mobile/scripts/walk.mjs`(48 步:断网、正文中断、慢网、坏缓存、登录、登录失效、页面出错、连点解锁、账号读得慢时登录和注册、发码冷却、解锁确认和回答丢失、登录后回到模板、许可例外、条款和隐私说明的名字和网站一样)。走查用假接口 `mobile/scripts/fake-api.mjs`,不需要密钥,不请求线上站点;截图在附件 `mobile-walk` 里,保留 7 天。App 新导入一个网站文件时,要把它写进这个工作流的 `paths`,漏了 `scripts/pr-checks.test.mjs` 会失败。
 
 走查查不到的:真机、推送、钥匙串、安卓。
 
