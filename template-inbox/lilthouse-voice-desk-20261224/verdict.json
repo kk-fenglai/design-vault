@@ -1,0 +1,559 @@
+{
+  "version": 1,
+  "track": "prompt",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "8d7883c3b26135ea1b94d525bf1d476377af67b64371229fb173ae5fc5345d96",
+      "files": {
+        "preview.html": "bb5ec886fe6e7d13e74bb0a1ea8f582d11839c1a5aa8e22ae3ca09542ba0eece",
+        "App.tsx": "fc27ebf1dc86b5f030b0e269d1bd70268459eb8521e349a64a1ba83d247ace40",
+        "prompt.md": "fd1b1fa5a1f8a8db891216a7f9641b7665b512b2cbfcb652edb72f4fc296c3cd",
+        "cover.webp": "b5f86d80daf0cb9d9dc87e913d874fa16788d323c369d3ec26e78e139e044d91",
+        "meta.json": "ad558161385d3d649b0be6ac872107d638fd8a2cb1eaff7e20817732f6adfa40"
+      },
+      "startedAt": "2026-12-24T14:19:17.958Z",
+      "selfTest": {
+        "at": "2026-12-24T14:19:17.319Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": null
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 318849,
+              "preview.zip": null,
+              "cover.webp": 44508
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 338,
+              "pageWeightBytes": 677794
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Lilthouse",
+                "Contralto",
+                "Quick",
+                "Osric",
+                "Maren",
+                "Tobiah",
+                "Ysolde",
+                "Corvin",
+                "Philippa",
+                "Anselm",
+                "Wrenna"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": true,
+            "details": [
+              "1440px、1366px、1280px、768px 「Back 10 seconds」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1440px、1366px、1280px、768px、390px 「Play version 1」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1440px、1366px、1280px、768px 「Forward 10 seconds」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1280px 中文 「后退 10 秒」压住了「[轻声] 晚上好，这里是佩尔街图书馆。[停顿] 阅览室十五分钟后关门。[明快] 想把书带回家，请拿到前台，我们为您盖章借」",
+              "1280px 中文、390px 中文 「播放版本 1」压住了「[轻声] 晚上好，这里是佩尔街图书馆。[停顿] 阅览室十五分钟后关门。[明快] 想把书带回家，请拿到前台，我们为您盖章借」",
+              "1280px 中文 「前进 10 秒」压住了「[轻声] 晚上好，这里是佩尔街图书馆。[停顿] 阅览室十五分钟后关门。[明快] 想把书带回家，请拿到前台，我们为您盖章借」"
+            ]
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 584429
+            }
+          }
+        ]
+      },
+      "shots": {
+        "at": "2026-12-24T14:20:50.923Z",
+        "files": {
+          "first-1440.png": "7d5a7b7aaa80fc612b896d5e78a3dba1b9474ff9c80d39a891dafd7cbee099a4",
+          "full-1440.png": "f18455f1a28c4436ce734e0a7f9715504ca037130767b905472f4f654b10a1e7",
+          "dense-1440.png": "8f5588f6b757fe4790e2e5d6b1d6273ce2b55ca7f8297f46a9f5b1cee67d26e5",
+          "zh-full-1440.png": "bacb21476ca9e7bf7fd82a5df5d62c7d20b0687043534e2f540a0ba380a38a2f",
+          "first-390.png": "59d23e9b8699dd72727b8e21d51df66203842d0b8ea0ea638fe0b9a9ba1fb4f2",
+          "full-390.png": "bcf9fb1772c094a0be2279df98744d94fd8b14cea4df53e49fe5012bbfcaf7c6",
+          "dense-390.png": "bcf9fb1772c094a0be2279df98744d94fd8b14cea4df53e49fe5012bbfcaf7c6",
+          "zh-full-390.png": "9e924d955370e524de7ce89c71a98abdb005bae2c16414719919d0b717f633cf"
+        }
+      },
+      "review": {
+        "at": "2026-12-24T14:26:21.246Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "顶栏标题 Script to Voice 与侧栏、右侧设置栏",
+                "why": "页面标题和导航项、设置标签的字号字重几乎一样,全页集中在很窄的字号范围,层级偏平,字体气质接近通用后台界面"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "主区顶部,顶栏按钮上方(y 约 18–64)",
+                "why": "顶栏上方多出一条约 46px 的空白带,下方到分隔线只有约 8px,顶栏内容上下明显不均,看起来像缺了一条横幅"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "右侧 Voice 列表的 Osric、Maren、Tobiah、Ysolde 头像,以及右上角账号头像",
+                "why": "声音头像都是抽象渐变圆,账号头像是通用人形图标,没有真实照片,人物辨识度弱"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 5,
+            "deductions": []
+          },
+          "finish": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "侧栏左下角 Add a second pair of ears 卡片",
+                "why": "卡片下半截被底部账号栏盖住,正文停在 someone to listen before you 半句处,看不到结尾和卡片底边;中文版 zh-full-1440.png 同一位置的第二行也被淡出"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "底部播放条的进度条和 0:00 / 0:08(y 约 871)",
+                "why": "进度条离窗口底边只有约 11px,而播放按钮上方更宽松,时间文字几乎贴边,像被挤到底部"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 3,
+        "pass": true
+      }
+    },
+    {
+      "round": 2,
+      "digest": "07ba53ff04148fb2f28960d6899468e37fda3afb919964cebf3e94fbe10375dc",
+      "files": {
+        "preview.html": "d2a65e097942fb34d849f6824aa9c2cfe631084bdf2addf02eadf8f8cebe50ec",
+        "App.tsx": "76b8ab7d6fa70ab4cb821dac63348ba7232ca64f7873e1ab63516ad9ce0fd1c3",
+        "prompt.md": "c0ff8dcdb73bab47826f3f6b4b21b4d7bdc2fa0b22fdd02e5433a1e27e3220be",
+        "cover.webp": "766da77a2b98dd7fca7be3a20ced70929aca04ae1405bee08114dc072d3b946e",
+        "meta.json": "ad558161385d3d649b0be6ac872107d638fd8a2cb1eaff7e20817732f6adfa40"
+      },
+      "startedAt": "2026-12-24T14:50:51.874Z",
+      "selfTest": {
+        "at": "2026-12-24T14:50:51.861Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": null
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 318947,
+              "preview.zip": null,
+              "cover.webp": 44230
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 3925,
+              "pageWeightBytes": 677880
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Lilthouse",
+                "Contralto",
+                "Quick",
+                "Osric",
+                "Maren",
+                "Tobiah",
+                "Ysolde",
+                "Corvin",
+                "Philippa",
+                "Anselm",
+                "Wrenna"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": true,
+            "details": [
+              "1440px、1366px、1280px、768px 「Back 10 seconds」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1440px、1366px、1280px、768px、390px 「Play version 1」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1440px、1366px、1280px、768px 「Forward 10 seconds」压住了「[softly] Good evening from Pell Street Library. [short pause」",
+              "1280px 中文 「后退 10 秒」压住了「[轻声] 晚上好，这里是佩尔街图书馆。 [停顿] 阅览室十五分钟后关门。 [明快] 想把书带回家，请拿到前台，我们为您盖」",
+              "1280px 中文、390px 中文 「播放版本 1」压住了「[轻声] 晚上好，这里是佩尔街图书馆。 [停顿] 阅览室十五分钟后关门。 [明快] 想把书带回家，请拿到前台，我们为您盖」",
+              "1280px 中文 「前进 10 秒」压住了「[轻声] 晚上好，这里是佩尔街图书馆。 [停顿] 阅览室十五分钟后关门。 [明快] 想把书带回家，请拿到前台，我们为您盖」"
+            ]
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 584526
+            }
+          }
+        ]
+      },
+      "shots": {
+        "at": "2026-12-24T14:51:00.072Z",
+        "files": {
+          "first-1440.png": "710ae8c0f169dd1b7cf7e37eeb852055af5e39d030a9135c99e0c31d079967ef",
+          "full-1440.png": "e9874975723227c8718a1718c70e2bfe2ca07ac5c28060294d2e777639c47d4b",
+          "dense-1440.png": "fa4018c95f97ef2fc91c1866bd964d1f2c60e3d5ebb12ca409517130ab281805",
+          "zh-full-1440.png": "69157b88cc3b831437072c2f187755326440c28bf5726b41955502dca60e266c",
+          "first-390.png": "59d23e9b8699dd72727b8e21d51df66203842d0b8ea0ea638fe0b9a9ba1fb4f2",
+          "full-390.png": "bcf9fb1772c094a0be2279df98744d94fd8b14cea4df53e49fe5012bbfcaf7c6",
+          "dense-390.png": "bcf9fb1772c094a0be2279df98744d94fd8b14cea4df53e49fe5012bbfcaf7c6",
+          "zh-full-390.png": "dbd1dc30ddf7f921801acbf2e6009e6b691e35578d2552235f2980d9329e5fce"
+        }
+      },
+      "review": {
+        "at": "2026-12-24T14:53:44.372Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "顶栏标题 Script to Voice、右栏 Voice / Model / Steadiness 等小标题",
+                "why": "全页是 Inter 一类的通用界面字体,页面标题、区块标题和列表文字的字号、字重几乎一样,层级偏平,除左上角字标外缺少品牌气质"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "主区顶栏上方,y 约 18–64 的整条白带",
+                "why": "顶栏上面空出约 46px 没有内容的白条,标题、搜索框和按钮被压到下面,和左侧 Lilthouse 字标也不在一条线上,看起来像缺了一条横幅"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-1440.png",
+                "where": "右栏 Maren、Tobiah、Ysolde 的圆形头像,以及右上角账号头像",
+                "why": "声音头像是抽象渐变圆,账号头像是通用人形图标,没有真实照片;渐变有质感、不模糊,但 Tobiah 和 Ysolde 都偏绿,辨识度弱"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "底部 Regenerate speech 主按钮,对比旁边的圆形播放键",
+                "why": "主按钮是深灰,播放键是近黑,同为实心强调控件却用两种深色,主按钮发灰,有点像禁用状态"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "左侧栏底部「请同事一起听」卡片",
+                "why": "默认首屏里卡片被底部栏切掉,第二行「听一遍。」淡出到几乎看不清,卡片下边和操作都看不到;英文版 first-1440.png 同样"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "底部播放器的进度条,y 约 871",
+                "why": "进度条和时间离窗口下边只有约 11px,明显比播放器上方的留白紧,像贴着边"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}

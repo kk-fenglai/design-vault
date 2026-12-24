@@ -1,0 +1,13 @@
+{
+  "title": "Lilthouse · Script-to-Voice Desk",
+  "titleZh": "Lilthouse · 脚本配音工作台",
+  "scope": "inner",
+  "category": "编辑器/画布",
+  "tags": ["Text to speech", "Script editor", "Three-pane app", "Inline tags", "Waveform versions", "Bilingual EN/ZH"],
+  "tagsZh": ["文字转语音", "脚本编辑器", "三栏应用界面", "行内标签", "双版本波形", "中英双语"],
+  "description": "Text-to-speech app window on a dotted canvas: sidebar, script editor with purple inline tags, two versions side by side, a settings and history panel, and a player with a timeline. Edit the script, auto-add tags, pick voices, add a second speaker, simulate a run, compare versions and restore earlier scripts. Includes empty, generating, changed, blocked and finished states, keyboard control and a phone layout. Sound is a hum made in the browser, not speech.",
+  "descriptionZh": "放在点阵浅灰底上的文字转语音应用窗口：左侧导航，中间是带紫色行内标签的脚本编辑器和并排的两个版本，右侧是设置与历史，底部是带时间轴的播放器。可以改脚本、自动加标签、挑声音、添加第二个角色、模拟生成、对比版本并恢复以前的脚本。包含空白、生成中、已改动、受限和已完成等状态，支持键盘操作和手机布局。声音是浏览器合成的哼声，不是真人语音。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Lilthouse", "Contralto", "Quick", "Osric", "Maren", "Tobiah", "Ysolde", "Corvin", "Philippa", "Anselm", "Wrenna"]
+}
