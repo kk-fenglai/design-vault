@@ -37,5 +37,6 @@ export function detailLoad(result: Result<ItemForViewer> | null, last: ReadyDeta
   if (!item) return { status: result ? 'error' : 'loading' };
   // The request reruns after an unlock or a login change, so once it fails the earlier access may be wrong: say so instead of offering Unlock again.
   if (result) return { status: 'ready', item, access: { status: 'failed', failure: result.failure } };
-  return { status: 'ready', item, access: last?.access ?? { status: 'loading' } };
+  // Asked again because of an unlock or a login change: what was open stays readable, but "locked" may no longer be true.
+  return { status: 'ready', item, access: last?.access.status === 'open' ? last.access : { status: 'loading' } };
 }

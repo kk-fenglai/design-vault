@@ -5,6 +5,7 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from 'reac
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AccountFailed } from '@/components/account-failed';
 import { useAuth } from '@/components/auth';
 import { Button, LinkButton } from '@/components/form';
 import { Icon, iconFor } from '@/components/icon';
@@ -198,8 +199,9 @@ function Pick({ item }: { item: ItemSummary }) {
 }
 
 function Invite() {
-  const { t } = useT();
-  const { account } = useAuth();
+  const { t, site } = useT();
+  const auth = useAuth();
+  const { account } = auth;
   const url = account ? inviteUrl(account.inviteCode) : null;
   return (
     <>
@@ -218,13 +220,15 @@ function Invite() {
         <Text weight="bold" style={[styles.h2, { textAlign: 'center' }]} accessibilityRole="header">
           {t('inviteTitle')}
         </Text>
-        <Text style={[styles.p, { textAlign: 'center' }]}>{t('inviteSub')}</Text>
+        <Text style={[styles.p, { textAlign: 'center' }]}>{site.unlock.invite}</Text>
+        <Text style={[styles.p, { textAlign: 'center' }]}>{t('inviteFree')}</Text>
+        {auth.session && !account && auth.load === 'failed' ? <AccountFailed /> : null}
         <View style={styles.inviteCard}>
           <Text selectable style={styles.inviteUrl} testID="invite-url">
             {url ?? '…'}
           </Text>
-          <Button label={t('copyInvite')} icon="copy" disabled={!url} onPress={() => url && copyText(url, t('inviteCopied'))} />
-          <Button label={t('share')} icon="share" tone="soft" disabled={!url} onPress={() => url && shareLink({ url, title: 'Design Vault', copied: t('inviteCopied') })} />
+          <Button label={site.unlock.copyLink} icon="copy" disabled={!url} onPress={() => url && copyText(url, site.unlock.copied)} />
+          <Button label={t('share')} icon="share" tone="soft" disabled={!url} onPress={() => url && shareLink({ url, title: 'Design Vault', copied: site.unlock.copied })} />
         </View>
         <View style={{ marginTop: 14 }}>
           <LinkButton label={t('maybeLater')} onPress={finish} />

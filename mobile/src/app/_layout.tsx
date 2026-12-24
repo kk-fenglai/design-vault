@@ -7,8 +7,9 @@ import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
-import { refreshAccount } from '@/components/auth';
+import { refreshAccount, refreshAccountIfStale } from '@/components/auth';
 import { ItemsProvider } from '@/components/items';
 import { LocaleProvider } from '@/components/locale';
 import { PushBridge } from '@/components/push';
@@ -37,6 +38,11 @@ export default function RootLayout() {
 
   useEffect(() => {
     refreshAccount();
+    // A friend may have signed up while the app was in the background.
+    const watch = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refreshAccountIfStale();
+    });
+    return () => watch.remove();
   }, []);
 
   if (!ready) return null;
@@ -49,7 +55,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="t/[id]" />
           <Stack.Screen name="preview/[id]" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-          <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
+          <Stack.Screen name="welcome" options={({ route }) => ({ animation: 'fade', gestureEnabled: Boolean(route.params && 'item' in route.params) })} />
           <Stack.Screen name="signup" />
           <Stack.Screen name="verify" />
           <Stack.Screen name="login" />

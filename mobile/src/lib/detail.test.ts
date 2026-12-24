@@ -32,9 +32,10 @@ test('only a 404 means the template is gone', () => {
   assert.equal(access(detailLoad({ ok: false, failure: { kind: 'refused', status: 503, message: null, code: null } }, null, listed))?.status, 'failed');
 });
 
-test('a refetch keeps what was shown while it runs, but a failed one no longer offers the old Unlock', () => {
+test('a refetch keeps an open template readable, but never offers the old Unlock, while it runs or after it failed', () => {
+  assert.equal(access(detailLoad(null, readyDetail(open), listed))?.status, 'open');
   const last = readyDetail(locked);
-  assert.deepEqual(access(detailLoad(null, last, listed)), { status: 'locked' });
+  assert.deepEqual(access(detailLoad(null, last, listed)), { status: 'loading' });
   assert.equal(access(detailLoad(failed, last, listed))?.status, 'failed');
 });
 

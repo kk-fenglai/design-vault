@@ -1,3 +1,5 @@
+import type { Messages } from '@site/i18n';
+import { bilingualRestriction, codeWithLicense, creditLine, licenseException, promptWithLicense } from '@site/license';
 import { isFreeItem } from '@site/site-config';
 import type { ItemSummary } from '@site/types';
 import { Link, router, useLocalSearchParams } from 'expo-router';
@@ -5,23 +7,27 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AccountFailed } from '@/components/account-failed';
+import { loginHref } from '@/components/after-login';
 import { reloadAccount, useAuth } from '@/components/auth';
 import { Confetti } from '@/components/confetti';
 import { Cover } from '@/components/cover';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText } from '@/components/form';
 import { Icon, iconFor } from '@/components/icon';
-import { useReadyItems } from '@/components/items';
+import { useItems, useReadyItems } from '@/components/items';
 import { useT } from '@/components/locale';
 import { copyText } from '@/components/share';
+import { InlineLink, openPage } from '@/components/site-link';
 import { ErrorState } from '@/components/states';
 import { HeartButton } from '@/components/template-card';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
 import { useDetail } from '@/components/use-detail';
-import { countView, unlockItem } from '@/lib/api';
-import type { Access } from '@/lib/detail';
+import { countView, inviteUrl, sitePage, unlockItem } from '@/lib/api';
+import type { Access, Shown } from '@/lib/detail';
 import { categoryLabel, formatDate, formatViews, itemText } from '@/lib/i18n';
+import { unlockOffer } from '@/lib/unlock';
 import { color, glass, radius, shadow } from '@/theme';
 
 export default function DetailScreen() {
@@ -98,9 +104,11 @@ export default function DetailScreen() {
           ) : (
             <Text style={styles.desc}>{t('noPreview')}</Text>
           )}
-          <Take id={item.id} access={access} reload={load.reload} onUnlocked={() => setBurst((n) => n + 1)} />
+          <LicenseNotice id={item.id} />
+          <Take item={item} title={text.title} access={access} reload={load.reload} onUnlocked={() => setBurst((n) => n + 1)} />
+          {item.kind === 'html' || item.kind === 'site' || item.model ? <Text style={styles.note}>{t(isFreeItem(item.id) ? 'downloadsSample' : 'downloads')}</Text> : null}
           {text.description ? <Text style={styles.desc}>{text.description}</Text> : null}
-          {access.status === 'open' && access.prompt ? <PromptBox prompt={access.prompt} /> : null}
+          {access.status === 'open' && access.prompt ? <PromptBox prompt={promptWithLicense(item.id, access.prompt, locale)} /> : null}
           {similar.length ? (
             <>
               <View style={styles.sec}>
@@ -139,12 +147,8 @@ export default function DetailScreen() {
   );
 }
 
-function Take({ id, access, reload, onUnlocked }: { id: string; access: Access; reload: () => void; onUnlocked: () => void }) {
-  const { t } = useT();
-  const { session, account } = useAuth();
-  const [busy, setBusy] = useState(false);
-  // Two taps can arrive before busy has disabled the button.
-  const sending = useRef(false);
+function Take({ item, title, access, reload, onUnlocked }: { item: Shown; title: string; access: Access; reload: () => void; onUnlocked: () => void }) {
+  const { t, site, locale } = useT();
 
   if (access.status === 'loading') return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
 
@@ -158,38 +162,120 @@ function Take({ id, access, reload, onUnlocked }: { id: string; access: Access; 
   }
 
   if (access.status === 'open') {
+    const { prompt, source } = access;
     return (
       <>
-        {access.prompt ? <Button label={t('copyPrompt')} icon="copy" tone="soft" onPress={() => copyText(access.prompt!, t('promptCopied'))} testID="copy-prompt" /> : null}
-        {access.source ? <Button label={t('copySource')} icon="code" tone="light" onPress={() => copyText(access.source!.code, t('sourceCopied'))} testID="copy-source" /> : null}
+        {prompt ? <Button label={t('copyPrompt')} icon="copy" tone="soft" onPress={() => copyText(promptWithLicense(item.id, prompt, locale), t('promptCopied'))} testID="copy-prompt" /> : null}
+        {source ? <Button label={t('copySource')} icon="code" tone="light" onPress={() => copyText(codeWithLicense(item.id, source.code, source.lang), t('sourceCopied'))} testID="copy-source" /> : null}
       </>
     );
   }
 
+  return <Locked itemId={item.id} title={title} texts={site.unlock} reload={reload} onUnlocked={onUnlocked} />;
+}
+
+function Locked({ itemId, title, texts, reload, onUnlocked }: { itemId: string; title: string; texts: Messages['unlock']; reload: () => void; onUnlocked: () => void }) {
+  const { t } = useT();
+  const { feed } = useItems();
+  const auth = useAuth();
+  const offer = unlockOffer(auth, itemId);
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  // Two taps can arrive before busy has disabled the button.
+  const sending = useRef(false);
+
   const unlock = async () => {
-    if (!session) {
-      toast(t('loginToUnlock'));
-      router.push('/welcome');
-      return;
-    }
     if (sending.current) return;
     sending.current = true;
     setBusy(true);
-    const unlocked = await unlockItem(id);
+    const unlocked = await unlockItem(itemId);
     sending.current = false;
     setBusy(false);
-    if (!unlocked.ok) return toast(errorMessage(unlocked.failure, t));
-    onUnlocked();
-    toast(t('unlockedToast'));
+    if (unlocked.ok) {
+      onUnlocked();
+      toast(t('unlockedToast'));
+    } else {
+      toast(errorMessage(unlocked.failure, t));
+    }
+    // Also after a failure: the unlock may have gone through and only its answer got lost.
     reload();
     reloadAccount();
   };
-  const used = Boolean(account?.freeItemId && account.freeItemId !== id);
+
+  switch (offer.kind) {
+    case 'guest':
+      return (
+        <>
+          <Button
+            label={t('unlock')}
+            icon="lock"
+            tone="soft"
+            onPress={() => {
+              toast(t('loginToUnlock'));
+              router.push(loginHref('/welcome', itemId));
+            }}
+            testID="unlock"
+          />
+          <Text style={styles.note}>{texts.guest}</Text>
+        </>
+      );
+    case 'account':
+      return offer.load === 'failed' ? <AccountFailed /> : <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
+    case 'opening':
+      return <Button label={t('unlock')} tone="soft" busy onPress={() => {}} />;
+    case 'free':
+      return confirming ? (
+        <View style={styles.confirm} testID="unlock-confirm">
+          <Text weight="bold" style={styles.confirmTitle} accessibilityRole="header">
+            {t('useOn').replace('{title}', () => title)}
+          </Text>
+          <Text style={styles.confirmText}>{texts.free}</Text>
+          <Button label={texts.confirm} busy={busy} onPress={unlock} testID="unlock-yes" />
+          <Button label={t('cancel')} tone="light" disabled={busy} onPress={() => setConfirming(false)} testID="unlock-no" />
+        </View>
+      ) : (
+        <>
+          <Button label={texts.useFree} icon="lock" tone="soft" onPress={() => setConfirming(true)} testID="unlock" />
+          <Text style={styles.note}>{texts.free}</Text>
+          <Text style={styles.note}>{texts.invite}</Text>
+        </>
+      );
+    case 'used': {
+      const withdrawn = feed.status === 'ready' && feed.freshness === 'fresh' && !feed.items.some((i) => i.id === offer.itemId);
+      const code = auth.account?.inviteCode;
+      return (
+        <>
+          <Button label={texts.copyLink} icon="copy" tone="soft" onPress={() => code && copyText(inviteUrl(code), texts.copied)} testID="copy-invite" />
+          <Text style={styles.note}>
+            {texts.used} {withdrawn ? texts.usedWithdrawn : <InlineLink onPress={() => router.push(`/t/${offer.itemId}`)} testID="used-item">{texts.usedLink}</InlineLink>}
+          </Text>
+          <Text style={styles.note}>{texts.invite}</Text>
+        </>
+      );
+    }
+  }
+}
+
+function LicenseNotice({ id }: { id: string }) {
+  const { site, locale } = useT();
+  const exception = licenseException(id);
+  if (!exception) return null;
   return (
-    <>
-      <Button label={t('unlock')} icon="lock" tone="soft" busy={busy} onPress={unlock} testID="unlock" />
-      <Text style={styles.note}>{t(used ? 'lockedNoteUsed' : 'lockedNote')}</Text>
-    </>
+    <View style={styles.license} testID="license">
+      <Text weight="bold" style={styles.confirmTitle} accessibilityRole="header">
+        {site.license.title}
+      </Text>
+      <Text weight="semibold" style={styles.confirmText}>
+        {bilingualRestriction(exception)}
+      </Text>
+      <Text style={styles.confirmText}>
+        <InlineLink onPress={() => openPage(exception.sourceUrl)}>{creditLine(exception)}</InlineLink>
+      </Text>
+      <Text style={styles.confirmText}>{site.license.body}</Text>
+      <Text style={styles.confirmText}>
+        <InlineLink onPress={() => openPage(sitePage('/terms', locale, 'license-exceptions'))}>{site.license.terms}</InlineLink>
+      </Text>
+    </View>
   );
 }
 
@@ -233,6 +319,10 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
   heart: { position: 'absolute', right: 20 },
   note: { fontSize: 13.5, lineHeight: 19.5, color: color.sub, textAlign: 'center' },
+  confirm: { gap: 10, padding: 16, borderRadius: 22, borderWidth: 1, borderColor: color.line, backgroundColor: '#fff' },
+  confirmTitle: { fontSize: 17, lineHeight: 23 },
+  confirmText: { fontSize: 14.5, lineHeight: 21.5, color: color.body },
+  license: { gap: 6, padding: 16, borderRadius: 22, borderWidth: 1, borderColor: '#f0d9a8', backgroundColor: '#fff9ec' },
   prompt: { backgroundColor: '#fff', borderWidth: 1, borderColor: color.line, borderRadius: 18, paddingVertical: 14, paddingHorizontal: 16 },
   promptText: { fontSize: 14, lineHeight: 21.7, color: color.body },
   back: { position: 'absolute', left: 20, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },

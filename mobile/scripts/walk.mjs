@@ -1,74 +1,129 @@
 // Walks the web build of the app against a fake API whose failures can be switched on. No keys, no real server.
-//   EXPO_PUBLIC_API_BASE=http://127.0.0.1:4599 npx expo export --platform web && node scripts/walk.mjs dist <screenshot folder>
+//   EXPO_PUBLIC_API_BASE=http://127.0.0.1:4599 npx expo export --platform web && node scripts/walk.mjs dist <screenshot folder> [step numbers, like 21,22]
 // The browser comes from the template checks: run npm ci in .claude/skills/site-to-template/scripts first.
-import http from 'node:http';
 import fs from 'node:fs';
-import path from 'node:path';
 import { launch } from '../../.claude/skills/site-to-template/scripts/gate/launch.mjs';
+import { item, LICENSED, SAMPLE, SESSION, start, stayLocal } from './fake-api.mjs';
 
-const [dist, out] = process.argv.slice(2);
+const [dist, out, only] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
-const it = (id, day) => ({ id, title: `Template ${id}`, description: 'd', scope: 'section', category: 'FAQ', tags: ['x'], kind: 'html', status: 'published', featured: false, views: 1, createdAt: `2026-11-${day}T00:00:00.000Z`, hasPrompt: true, hasSource: true, entry: 'index.html' });
-let list = [it('aaa', '01'), it('bbb', '02')];
-let mode = 'ok', dead = false, slow = 0, slowAccount = 0, cooldown = null, verify = null, poison = false, unlocks = 0, verified = null;
-const json = (res, status, body) => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); };
-const server = http.createServer(async (req, res) => {
-  const u = new URL(req.url, 'http://x');
-  if (u.pathname.startsWith('/files/')) return res.end('<h1>preview</h1>');
-  if (!u.pathname.startsWith('/api/')) {
-    const f = path.join(dist, u.pathname);
-    const file = fs.existsSync(f) && fs.statSync(f).isFile() ? f : [`${f}.html`, path.join(dist, 'index.html'), path.join(dist, '+not-found.html')].find((x) => fs.existsSync(x));
-    res.writeHead(200, { 'content-type': file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : file.endsWith('.html') ? 'text/html' : 'application/octet-stream' });
-    return fs.createReadStream(file).pipe(res);
-  }
-  if (slow) await new Promise((r) => setTimeout(r, slow));
-  if (mode === 'offline') return req.socket.destroy();
-  if (mode === 'cut') { res.writeHead(200, { 'content-type': 'application/json', 'content-length': 9999 }); res.write('[{"id":"a'); return setTimeout(() => res.destroy(), 80); }
-  const signed = req.headers.authorization && !dead;
-  if (u.pathname === '/api/items') return json(res, 200, list);
-  if (u.pathname === '/api/auth/login') { let b = ''; for await (const c of req) b += c; return JSON.parse(b).password === 'right-pass' ? json(res, 200, { ok: true, token: 'tok', expiresAt: '2099-01-01T00:00:00.000Z' }) : json(res, 401, { error: 'Wrong email or password' }); }
-  if (u.pathname === '/api/auth/code' && cooldown) return json(res, 429, cooldown);
-  if (u.pathname === '/api/auth/verify') { let b = ''; for await (const c of req) b += c; if (verify) return json(res, 400, verify); verified = JSON.parse(b); }
-  if (u.pathname === '/api/auth/verify') return json(res, 200, { ok: true, token: 'tok', expiresAt: '2099-01-01T00:00:00.000Z', isNew: true });
-  if (u.pathname === '/api/unlock') unlocks++;
-  if (u.pathname === '/api/account' && slowAccount) await new Promise((r) => setTimeout(r, slowAccount));
-  if (u.pathname === '/api/account' || u.pathname === '/api/unlock') return signed ? json(res, 200, { ok: true, email: 'test@gmail.com', inviteCode: 'ABCDEFGH', invited: 0, unlockedAll: false, freeItemId: null, marketing: false, hasPassword: true, isAdmin: false, createdAt: null }) : json(res, 401, { error: 'Log in first' });
-  const m = u.pathname.match(/^\/api\/items\/(\w+)$/); const found = m && list.find((i) => i.id === m[1]);
-  if (m) return found ? json(res, 200, { ...found, tags: poison ? 'broken' : found.tags, locked: true }) : json(res, 404, { error: 'gone' });
-  json(res, 200, { ok: true });
-});
-await new Promise((r) => server.listen(4599, '127.0.0.1', r));
+const api = await start(dist);
+const { base, state, calls } = api;
 const browser = await launch();
-const base = 'http://127.0.0.1:4599'; let failed = 0;
-const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' })).newPage();
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US', permissions: ['clipboard-read', 'clipboard-write'] });
+await stayLocal(context);
+const page = await context.newPage();
 page.setDefaultTimeout(8000);
-const see = (text) => page.getByText(text, { exact: false }).filter({ visible: true }).first().waitFor();
-const gone = (text) => page.getByText(text, { exact: false }).filter({ visible: true }).first().waitFor({ state: 'hidden' });
-const step = async (name, fn) => { const t = Date.now(); try { await fn(); console.log('ok  ', name, `${Date.now() - t}ms`); } catch (e) { failed++; console.log('FAIL', name, e.message.split('\n')[0]); } await page.screenshot({ path: `${out}/${name.split(' ')[0]}.png` }).catch(() => {}); };
-const cache = () => page.evaluate(() => localStorage.getItem('dv.itemsCache'));
-await page.goto(base); await page.evaluate(() => { localStorage.setItem('dv.welcomed', 'true'); localStorage.setItem('dv.lang', 'en'); });
 
-await step('01 first load', async () => { await page.goto(base); await see('Template aaa'); });
-const good = await cache();
-await step('02 list cut off keeps cache and says offline', async () => { mode = 'cut'; await page.goto(base); await see('Offline.'); await see('Template aaa'); if ((await cache()) !== good) throw Error('cache changed'); });
-await step('03 slow network shows cache at once, then updates', async () => { mode = 'ok'; slow = 3000; list = [...list, it('ccc', '03')]; const t = Date.now(); await page.goto(base); await see('Template aaa'); if (Date.now() - t > 2900) throw Error('waited for network'); await see('Template ccc'); slow = 0; });
-await step('04 detail offline from list shows retry', async () => { mode = 'offline'; await page.goto(`${base}/t/aaa`); await see('Template aaa'); await see('Could not reach the server'); });
-await step('05 retry after network returns gives unlock', async () => { mode = 'ok'; await page.getByTestId('access-retry').click(); await page.getByTestId('unlock').waitFor(); });
-await step('06 detail with nothing cached shows retry, retry works', async () => { mode = 'offline'; await page.evaluate(() => localStorage.removeItem('dv.itemsCache')); await page.goto(`${base}/t/aaa`); await see('Could not load templates'); mode = 'ok'; await page.getByText('Try again', { exact: true }).click(); await page.getByTestId('unlock').waitFor(); });
-await step('07 preview with nothing cached shows retry, retry works', async () => { mode = 'offline'; await page.evaluate(() => localStorage.removeItem('dv.itemsCache')); await page.goto(`${base}/preview/aaa`); await see('Could not load templates'); mode = 'ok'; await page.getByText('Try again', { exact: true }).click(); await page.locator('iframe').waitFor(); });
-await step('08 old broken cache "null" does not crash', async () => { mode = 'offline'; await page.evaluate(() => localStorage.setItem('dv.itemsCache', 'null')); await page.goto(base); await see('Could not load templates'); mode = 'ok'; });
-await step('09 wrong password stays on the form', async () => { await page.goto(`${base}/login`); await page.getByTestId('li-email').fill('test@gmail.com'); await page.getByTestId('li-pass').fill('nope-nope'); await page.getByTestId('li-go').click(); await see('Wrong email or password'); });
-await step('10 login', async () => { await page.getByTestId('li-pass').fill('right-pass'); await page.getByTestId('li-go').click(); await see('Template aaa'); await page.getByText('Profile').click(); await page.getByTestId('member-card').waitFor(); });
-await step('11 dead login found by unlock: notice and guest profile', async () => { await page.goto(`${base}/t/aaa`); await page.getByTestId('unlock').waitFor(); await page.waitForTimeout(500); dead = true; await page.getByTestId('unlock').click(); await see('You are no longer logged in'); if (await page.evaluate(() => localStorage.getItem('dv.session'))) throw Error('session kept'); });
-await step('12 profile shows guest', async () => { await page.getByLabel('Back').click(); await page.getByText('Profile').click(); await see('Guest'); });
-await step('13 a render error shows the fallback, retry returns to Home', async () => { poison = true; await page.goto(`${base}/t/aaa`); await see('Something went wrong in the app'); poison = false; await page.getByText('Try again', { exact: true }).click(); await see('Surprise me'); await see('Template aaa'); await gone('Something went wrong'); });
-await step('14 fallback and failed access in Chinese', async () => { await page.evaluate(() => localStorage.setItem('dv.lang', 'zh')); poison = true; await page.goto(`${base}/t/aaa`); await see('App 出错了'); poison = false; });
-await step('15 two taps on unlock send one request', async () => { dead = false; await page.evaluate(() => { localStorage.setItem('dv.lang', 'en'); localStorage.setItem('dv.session', JSON.stringify({ token: 'tok', expiresAt: '2099-01-01T00:00:00.000Z' })); }); await page.goto(`${base}/t/aaa`); await page.getByTestId('unlock').waitFor(); slow = 500; unlocks = 0; await page.getByTestId('unlock').evaluate((b) => { b.click(); b.click(); }); await see('Unlocked with your free unlock'); slow = 0; if (unlocks !== 1) throw Error(`${unlocks} requests`); });
-await step('16 login leaves the form before the account is read', async () => { await page.evaluate(() => localStorage.removeItem('dv.session')); slowAccount = 6000; await page.goto(`${base}/login`); await page.getByTestId('li-email').fill('test@gmail.com'); await page.getByTestId('li-pass').fill('right-pass'); const t = Date.now(); await page.getByTestId('li-go').click(); await see('Surprise me'); if (Date.now() - t > 4000) throw Error('waited for the account'); });
-await step('17 a new account goes from the code straight to onboarding', async () => { await page.evaluate(() => localStorage.removeItem('dv.session')); await page.goto(`${base}/signup`); await page.getByTestId('su-email').fill('test@gmail.com'); await page.getByTestId('su-pass').fill('test1234'); await page.getByTestId('su-go').click(); const seen = []; page.on('framenavigated', (f) => seen.push(new URL(f.url()).pathname)); const t = Date.now(); await page.getByTestId('code-input').fill('123456'); await see('What do you build most?'); if (Date.now() - t > 4000 || seen.includes('/welcome')) throw Error(`waited, or passed through ${seen}`); slowAccount = 0; });
-const signUp = async (email) => { await page.evaluate(() => localStorage.removeItem('dv.session')); await page.goto(`${base}/signup`); await page.getByTestId('su-email').fill(email); await page.getByTestId('su-pass').fill('test1234'); await page.getByTestId('su-invite').fill('GOODCODE'); await page.getByTestId('su-go').click(); };
+let failed = 0;
+/** Every step starts with a fresh server and a fresh phone: welcome passed, English, signed in or not. */
+async function step(name, fn, { signedIn = false, welcomed = true, lang = 'en' } = {}) {
+  if (only && !only.split(',').includes(name.split(' ')[0])) return;
+  const t = Date.now();
+  try {
+    api.reset();
+    await page.goto(`${base}/favicon.ico`);
+    await page.evaluate(([session, passed, lang]) => {
+      localStorage.clear();
+      localStorage.setItem('dv.lang', lang);
+      if (passed) localStorage.setItem('dv.welcomed', 'true');
+      if (session) localStorage.setItem('dv.session', session);
+    }, [signedIn ? JSON.stringify(SESSION) : null, welcomed, lang]);
+    await fn();
+    console.log('ok  ', name, `${Date.now() - t}ms`);
+  } catch (e) {
+    failed++;
+    console.log('FAIL', name, e.message.split('\n')[0]);
+  }
+  await page.screenshot({ path: `${out}/${name.split(' ')[0]}.png` }).catch(() => {});
+}
+const open = (p) => page.goto(base + p);
+const text = (s) => page.getByText(s, { exact: false }).filter({ visible: true }).first();
+const id = (s) => page.getByTestId(s).filter({ visible: true }).first();
+const see = (s) => text(s).waitFor();
+const shows = (s) => id(s).waitFor();
+const gone = (s) => text(s).waitFor({ state: 'hidden' });
+const tap = (s) => id(s).click();
+const button = (s) => page.getByRole('button', { name: s, exact: true }).filter({ visible: true }).first().click();
+const tab = (name) => page.getByRole('tab', { name }).click();
+const cache = () => page.evaluate(() => localStorage.getItem('dv.itemsCache'));
+const copied = () => page.evaluate(() => navigator.clipboard.readText());
+const same = (got, want, what) => {
+  if (JSON.stringify(got) !== JSON.stringify(want)) throw Error(`${what}: ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+};
+const at = async (path) => {
+  await page.waitForURL((u) => u.pathname === path);
+};
+const onlyFromList = async (path) => {
+  await open('/');
+  await see('Template aaa');
+  state.net = 'offline';
+  await page.evaluate(() => localStorage.removeItem('dv.itemsCache'));
+  await open(path);
+};
+const fillSignup = async ({ invite = '', email = 'test@gmail.com' } = {}) => {
+  await id('su-email').fill(email);
+  await id('su-pass').fill('test1234');
+  if (invite) await id('su-invite').fill(invite);
+};
+const typeCode = () => id('code-input').fill('123456');
 const COOLDOWN = { error: 'A code was just sent.', code: 'codeCooldown' };
-await step('18 sign-up during the cooldown goes to the code page with everything filled in', async () => { cooldown = COOLDOWN; await signUp('test@gmail.com'); await page.getByTestId('code-input').fill('123456'); await see('What do you build most?'); const { email, password, invite, marketing, code } = verified; if (email !== 'test@gmail.com' || password !== 'test1234' || invite !== 'GOODCODE' || typeof marketing !== 'boolean' || code !== '123456') throw Error('fields lost'); });
-await step('19 a website without error names keeps the message on the form', async () => { cooldown = { error: COOLDOWN.error }; await signUp('test@gmail.com'); await see('A code was just sent.'); if (await page.getByTestId('code-input').isVisible()) throw Error('left the form'); });
-await step('20 after an expired code the cooldown keeps the message on the form', async () => { cooldown = COOLDOWN; verify = { error: 'This code has expired.', code: 'codeExpired' }; await signUp('test@gmail.com'); await page.getByTestId('code-input').fill('123456'); await see('This code has expired.'); await page.getByText('Change it').click(); await page.getByTestId('su-go').click(); await see('A code was just sent.'); if (await page.getByTestId('code-input').filter({ visible: true }).count()) throw Error('left the form'); cooldown = verify = null; });
-await browser.close(); server.close(); console.log(failed ? `${failed} FAILED` : 'ALL OK'); process.exit(failed ? 1 : 0);
+
+await step('01 first load', async () => { await open('/'); await see('Template aaa'); });
+await step('02 list cut off keeps cache and says offline', async () => { await open('/'); await see('Template aaa'); const good = await cache(); state.net = 'cut'; await open('/'); await see('Offline.'); await see('Template aaa'); same(await cache(), good, 'cache'); });
+await step('03 slow network shows cache at once, then updates', async () => { await open('/'); await see('Template aaa'); state.slow = 3000; state.list = [...state.list, item('ccc', '03')]; const t = Date.now(); await open('/'); await see('Template aaa'); if (Date.now() - t > 2900) throw Error('waited for network'); await see('Template ccc'); });
+await step('04 detail offline from list shows retry', async () => { await open('/'); await see('Template aaa'); state.net = 'offline'; await open('/t/aaa'); await see('Template aaa'); await see('Could not reach the server'); });
+await step('05 retry after network returns gives unlock', async () => { await open('/'); await see('Template aaa'); state.net = 'offline'; await open('/t/aaa'); await shows('access-retry'); state.net = 'ok'; await tap('access-retry'); await shows('unlock'); });
+await step('06 detail with nothing cached shows retry, retry works', async () => { await onlyFromList('/t/aaa'); await see('Could not load templates'); state.net = 'ok'; await text('Try again').click(); await shows('unlock'); });
+await step('07 preview with nothing cached shows retry, retry works', async () => { await onlyFromList('/preview/aaa'); await see('Could not load templates'); state.net = 'ok'; await text('Try again').click(); await page.locator('iframe').waitFor(); });
+await step('08 old broken cache "null" does not crash', async () => { state.net = 'offline'; await page.evaluate(() => localStorage.setItem('dv.itemsCache', 'null')); await open('/'); await see('Could not load templates'); });
+await step('09 wrong password stays on the form', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('nope-nope'); await tap('li-go'); await see('Wrong email or password'); });
+await step('10 login', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); await tap('li-go'); await see('Template aaa'); await tab(/Profile/); await shows('member-card'); });
+await step('11 dead login found by unlock: notice and guest profile', async () => { await open('/t/aaa'); await tap('unlock'); await shows('unlock-yes'); state.dead = true; await tap('unlock-yes'); await see('You are no longer logged in'); if (await page.evaluate(() => localStorage.getItem('dv.session'))) throw Error('session kept'); await page.getByLabel('Back').click(); await tab(/Profile/); await see('Guest'); }, { signedIn: true });
+await step('13 a render error shows the fallback, retry returns to Home', async () => { state.poison = true; await open('/t/aaa'); await see('Something went wrong in the app'); state.poison = false; await text('Try again').click(); await see('Surprise me'); await see('Template aaa'); await gone('Something went wrong'); });
+await step('14 fallback in Chinese', async () => { state.poison = true; await open('/t/aaa'); await see('App 出错了'); }, { lang: 'zh' });
+
+await step('15 two taps on confirm send one request', async () => { await open('/t/aaa'); await tap('unlock'); await shows('unlock-yes'); state.slow = 500; await id('unlock-yes').evaluate((b) => { b.click(); b.click(); }); await shows('copy-prompt'); same(calls('/api/unlock').length, 1, 'unlock requests'); }, { signedIn: true });
+await step('16 login leaves the form before the account is read', async () => { state.accountSlow = 6000; await open('/login'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); const t = Date.now(); await tap('li-go'); await see('Surprise me'); if (Date.now() - t > 4000) throw Error('waited for the account'); });
+await step('17 a new account from the first welcome screen goes from the code straight to onboarding', async () => { state.accountSlow = 6000; await open('/'); await button('Sign up with email'); await fillSignup(); await tap('su-go'); await shows('code-input'); const t = Date.now(); await typeCode(); await see('What do you build most?'); if (Date.now() - t > 4000) throw Error('waited for the account'); await page.waitForTimeout(500); await at('/onboarding'); }, { welcomed: false });
+await step('18 sign-up during the cooldown goes to the code page with everything filled in', async () => { state.codeError = COOLDOWN; await open('/signup'); await fillSignup({ invite: 'GOODCODE' }); await tap('su-go'); await see('The code we already sent to test@gmail.com still works'); await typeCode(); await see('What do you build most?'); const { email, password, invite, code } = calls('/api/auth/verify')[0].body; same({ email, password, invite, code }, { email: 'test@gmail.com', password: 'test1234', invite: 'GOODCODE', code: '123456' }, 'fields'); });
+await step('19 a website without error names keeps the message on the form', async () => { state.codeError = { error: COOLDOWN.error }; await open('/signup'); await fillSignup(); await tap('su-go'); await see(COOLDOWN.error); await at('/signup'); });
+await step('20 a dead code is not called working, and the cooldown then stays on the form', async () => { state.codeError = COOLDOWN; state.verifyError = { error: 'This code has expired.', code: 'codeExpired' }; await open('/signup'); await fillSignup(); await tap('su-go'); await see('still works'); await typeCode(); await see('This code has expired.'); await gone('still works'); await button('Change it'); await tap('su-go'); await see(COOLDOWN.error); await at('/signup'); });
+
+await step('21 unlocking asks first; cancel sends nothing and spends nothing', async () => { await open('/t/aaa'); await tap('unlock'); await see('Use it on "Template aaa"?'); await see("it can't be moved"); await tap('unlock-no'); await shows('unlock'); await page.waitForTimeout(300); same([calls('/api/unlock').length, state.account.freeItemId], [0, null], 'requests, spent on'); }, { signedIn: true });
+await step('22 an unlock whose answer got lost shows as unlocked', async () => { state.loseUnlock = true; await open('/t/aaa'); await tap('unlock'); await tap('unlock-yes'); await shows('copy-prompt'); await see('Unlocked'); await gone('already used on another'); same(calls('/api/unlock').length, 1, 'unlock requests'); }, { signedIn: true });
+await step('23 the same with the network still down: retry shows it unlocked and spends nothing more', async () => { state.loseUnlock = 'andOffline'; await open('/t/aaa'); await tap('unlock'); await tap('unlock-yes'); await shows('access-retry'); await gone('already used on another'); state.net = 'ok'; await tap('access-retry'); await shows('copy-prompt'); same([calls('/api/unlock').length, state.account.freeItemId], [1, 'aaa'], 'requests, spent on'); }, { signedIn: true });
+await step('24 with the free unlock spent there is an invite link instead of an unlock button', async () => { state.account.freeItemId = 'bbb'; await open('/t/aaa'); await see('already used on another template'); if (await id('unlock').isVisible()) throw Error('unlock still offered'); await tap('copy-invite'); await see('Invite link copied'); same(await copied(), 'https://design-vault-chi.vercel.app/?ref=ABCDEFGH', 'copied'); await tap('used-item'); await at('/t/bbb'); }, { signedIn: true });
+await step('25 the template the free unlock went to was taken down', async () => { state.account.freeItemId = 'gone'; await open('/t/aaa'); await see('That template has been taken down.'); }, { signedIn: true });
+await step('26 a phone that still believes it has the free unlock learns better', async () => { await open('/t/aaa'); await tap('unlock'); state.account.freeItemId = 'bbb'; await tap('unlock-yes'); await see('Your free unlock has already been used'); await shows('copy-invite'); }, { signedIn: true });
+
+const fromTemplate = async (how) => { await open('/'); await text('Template aaa').click(); await at('/t/aaa'); await tap('unlock'); await button(how); };
+const backOnTemplate = async () => { await at('/t/aaa'); await see('Use my free unlock'); await page.getByLabel('Back').filter({ visible: true }).click(); await see('Surprise me'); await at('/'); };
+await step('27 password login returns to the template, and Back from there goes Home', async () => { await fromTemplate('Log in with email'); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); await tap('li-go'); await backOnTemplate(); });
+await step('28 code login returns to the template', async () => { state.isNew = false; await fromTemplate('Log in with email'); await id('li-email').fill('test@gmail.com'); await text('Forgot password?').click(); await typeCode(); await backOnTemplate(); });
+await step('29 sign-up returns to the template without onboarding', async () => { await fromTemplate('Sign up with email'); await fillSignup(); await tap('su-go'); await typeCode(); await backOnTemplate(); });
+await step('30 an address in the login link is ignored', async () => { for (const bad of ['https://evil.example', '//evil.example', '/profile']) { await page.evaluate(() => localStorage.removeItem('dv.session')); await open(`/login?item=${encodeURIComponent(bad)}`); await id('li-email').fill('test@gmail.com'); await id('li-pass').fill('right-pass'); await tap('li-go'); await see('Surprise me'); same(new URL(page.url()).href, `${base}/`, bad); } });
+await step('31 welcome opened from a template goes back to it', async () => { for (const leave of ['Back', 'Browse first']) { await open('/'); await text('Template aaa').click(); await tap('unlock'); await button(leave); await at('/t/aaa'); await shows('unlock'); } });
+await step('32 the first welcome screen has no way back', async () => { await open('/'); await see('Browse first'); same(await page.getByLabel('Back').filter({ visible: true }).count(), 0, 'back buttons'); await button('Browse first'); await see('Surprise me'); }, { welcomed: false });
+
+await step('33 template emails are off unless ticked', async () => { await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await see('What do you build most?'); same(calls('/api/auth/verify')[0].body.marketing, false, 'untouched'); await page.evaluate(() => localStorage.removeItem('dv.session')); await open('/signup'); await fillSignup(); await tap('su-mail'); await tap('su-go'); await typeCode(); await see('What do you build most?'); same(calls('/api/auth/verify')[1].body.marketing, true, 'ticked'); });
+await step('34 a pasted invite link becomes its code', async () => { await open('/signup'); await fillSignup({ invite: 'https://design-vault-chi.vercel.app/?ref=GOODCODE&lang=zh' }); same(await id('su-invite').inputValue(), 'GOODCODE', 'field'); await tap('su-go'); await shows('code-input'); same(calls('/api/auth/code')[0].body, { email: 'test@gmail.com', mode: 'signup', invite: 'GOODCODE' }, 'sent'); });
+await step('35 a wrong invite code is reported before a code is sent', async () => { await open('/signup'); await fillSignup({ invite: 'BADCODE2' }); await tap('su-go'); await see("That invite code doesn't exist."); await at('/signup'); });
+await step('36 going back to change something keeps the code that was sent', async () => { await open('/signup'); await fillSignup(); await tap('su-go'); await see('6-digit code we sent to'); await button('Change it'); await id('su-invite').fill('GOODCODE'); await tap('su-go'); await see('The code we already sent to test@gmail.com still works'); same(calls('/api/auth/code').map((c) => c.body.haveCode ?? false), [false, true], 'haveCode'); });
+await step('37 signing up with an address that has an account says so, then goes on', async () => { state.isNew = false; await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await see('This email already has an account'); await see("the one you just entered wasn't saved"); await tap('exists-continue'); await see('Surprise me'); });
+await step('38 from that notice to Profile, or back to the template', async () => { state.isNew = false; await fromTemplate('Sign up with email'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-continue'); await backOnTemplate(); await page.evaluate(() => localStorage.removeItem('dv.session')); await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-profile'); await shows('member-card'); });
+const opens = async (label) => { const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).first().click()]); const url = popup.url(); await popup.close(); return url.replace('https://design-vault-chi.vercel.app', ''); };
+await step('39 code login says it creates an account, with terms and privacy in the language of the app', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await text('忘记密码').click(); await see('如果这个邮箱还没注册过，验证通过后会直接创建账号。'); await see('继续即表示你已阅读'); same([await opens('隐私说明'), await opens('使用条款')], ['/privacy?lang=zh', '/terms?lang=zh'], 'links'); }, { lang: 'zh' });
+
+let clockOn = false;
+const clock = async () => { if (!clockOn) await page.clock.install(); clockOn = true; };
+await step('40 an account that cannot be read says so on Profile and on a template, and retry works', async () => { state.accountDown = true; await open('/profile'); await see("Couldn't load your account"); state.accountDown = false; await tap('account-retry'); await shows('member-card'); await page.evaluate(() => localStorage.removeItem('dv.account')); state.accountDown = true; await open('/t/aaa'); await see("Couldn't load your account"); if (await id('unlock').isVisible()) throw Error('free unlock offered'); state.accountDown = false; await tap('account-retry'); await see('Use my free unlock'); }, { signedIn: true });
+await step('41 a friend signed up while the app was in the background', async () => { await clock(); await open('/profile'); await shows('member-card'); await see('1 of 1 signup needed'); Object.assign(state.account, { unlockedAll: true, invited: 1 }); const away = () => page.evaluate(() => { for (const v of ['hidden', 'visible']) { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); } }); const before = calls('/api/account').length; await away(); same(calls('/api/account').length, before, 'asked again at once'); await page.clock.fastForward(31_000); await away(); await see('A friend signed up. Everything is unlocked.'); }, { signedIn: true });
+await step('42 opening Profile again asks again', async () => { await clock(); await open('/profile'); await shows('member-card'); Object.assign(state.account, { unlockedAll: true, invited: 1 }); await tab(/Home/); await page.clock.fastForward(31_000); await tab(/Profile/); await see('A friend signed up. Everything is unlocked.'); }, { signedIn: true });
+await step('43 a license exception is shown and goes along with everything copied', async () => { state.list = [item(LICENSED, '05'), ...state.list]; state.account.unlockedAll = true; await open(`/t/${LICENSED}`); await shows('license'); await see('Personal & learning use only'); await see('Sen Zheng'); await tap('copy-prompt'); await see('Prompt copied'); const prompt = await copied(); await tap('copy-source'); await see('Source code copied'); for (const got of [prompt, await copied(), await id('prompt-text').innerText()]) if (!got.includes('Personal & learning use only')) throw Error(`copied without the restriction: ${got}`); }, { signedIn: true });
+await step('44 downloads are pointed to the website, only where there are any', async () => { state.list = [item(SAMPLE, '05'), ...state.list]; await open('/t/aaa'); await see('log in to the website with the same account'); await open(`/t/${SAMPLE}`); await see('go to the website.'); await open('/t/snip'); await see('Sign up free with your email'); same(await text('To download files').count(), 0, 'download note'); });
+
+await browser.close();
+api.close();
+console.log(failed ? `${failed} FAILED` : 'ALL OK');
+process.exit(failed ? 1 : 0);

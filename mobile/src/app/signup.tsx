@@ -1,13 +1,15 @@
+import { inviteFrom } from '@site/invite';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { loginHref, useLoginItem } from '@/components/after-login';
 import { emailCode, signupDraft } from '@/components/auth';
 import { Button, ErrorText, Field, Hint, Label } from '@/components/form';
 import { FormScreen } from '@/components/form-screen';
 import { Icon } from '@/components/icon';
 import { useT } from '@/components/locale';
+import { InlineLink, openPage } from '@/components/site-link';
 import { Text } from '@/components/text';
 import { errorMessage } from '@/components/errors';
 import { sitePage } from '@/lib/api';
@@ -17,11 +19,12 @@ import { color } from '@/theme';
 export default function SignupScreen() {
   const { t, locale } = useT();
   const gap = locale === 'zh' ? '' : ' ';
+  const item = useLoginItem();
   const prior = signupDraft.get();
   const [email, setEmail] = useState(prior?.email ?? '');
   const [password, setPassword] = useState(prior?.password ?? '');
   const [invite, setInvite] = useState(prior?.invite ?? '');
-  const [marketing, setMarketing] = useState(prior?.marketing ?? true);
+  const [marketing, setMarketing] = useState(prior?.marketing ?? false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const strength = passwordStrength(password);
@@ -31,11 +34,11 @@ export default function SignupScreen() {
     if (!valid || busy) return;
     setBusy(true);
     setError(null);
-    const asked = await emailCode.request(email.trim());
+    const asked = await emailCode.request(email.trim(), { signup: { invite: invite || undefined } });
     setBusy(false);
     if (!asked.enterCode) return setError(errorMessage(asked.failure, t));
-    signupDraft.set({ email: email.trim(), password, invite: invite.trim() || undefined, marketing });
-    router.push('/verify');
+    signupDraft.set({ email: email.trim(), ready: asked.ready, password, invite: invite || undefined, marketing });
+    router.push(loginHref('/verify', item));
   };
 
   return (
@@ -54,7 +57,7 @@ export default function SignupScreen() {
       <Label>
         {t('inviteCode')} <Text style={styles.optional}>{t('optional')}</Text>
       </Label>
-      <Field value={invite} onChangeText={(v) => setInvite(v.toUpperCase())} placeholder="K7Q2M9XD" autoCapitalize="characters" accessibilityLabel={t('inviteCode')} testID="su-invite" />
+      <Field value={invite} onChangeText={(v) => setInvite(inviteFrom(v))} placeholder="K7Q2M9XD" autoCapitalize="characters" accessibilityLabel={t('inviteCode')} testID="su-invite" />
       <Pressable style={styles.check} onPress={() => setMarketing((m) => !m)} accessibilityRole="checkbox" aria-checked={marketing} testID="su-mail">
         <View style={[styles.box, marketing && styles.boxOn]}>{marketing ? <Icon name="check" size={16} tint="#fff" strokeWidth={2.6} /> : null}</View>
         <Text style={styles.checkText}>{t('marketingOptIn')}</Text>
@@ -64,15 +67,11 @@ export default function SignupScreen() {
       <Text style={styles.terms}>
         {t('agreePrefix')}
         {gap}
-        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(sitePage('/terms', locale))}>
-          {t('termsShort')}
-        </Text>
+        <InlineLink onPress={() => openPage(sitePage('/terms', locale))}>{t('termsShort')}</InlineLink>
         {gap}
         {t('and')}
         {gap}
-        <Text weight="semibold" style={styles.termsLink} onPress={() => WebBrowser.openBrowserAsync(sitePage('/privacy', locale))}>
-          {t('privacy')}
-        </Text>
+        <InlineLink onPress={() => openPage(sitePage('/privacy', locale))}>{t('privacy')}</InlineLink>
         {locale === 'zh' ? '。' : '.'}
       </Text>
     </FormScreen>
@@ -89,5 +88,4 @@ const styles = StyleSheet.create({
   boxOn: { backgroundColor: color.accent, borderColor: color.accent },
   checkText: { flex: 1, fontSize: 14.5, lineHeight: 20 },
   terms: { marginTop: 12, fontSize: 13.5, color: color.sub, textAlign: 'center', lineHeight: 20 },
-  termsLink: { color: color.accent },
 });

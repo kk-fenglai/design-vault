@@ -1,17 +1,19 @@
 import type { ItemSummary } from '@site/types';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Redirect, router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { welcomed } from '@/components/auth';
+import { loginHref, useLoginItem } from '@/components/after-login';
+import { useAuth, welcomed } from '@/components/auth';
 import { Button, LinkButton } from '@/components/form';
+import { Icon } from '@/components/icon';
 import { useReadyItems } from '@/components/items';
 import { useT } from '@/components/locale';
 import { Logo } from '@/components/logo';
 import { Text } from '@/components/text';
 import { coverUrl } from '@/lib/api';
-import { color } from '@/theme';
+import { color, glass } from '@/theme';
 
 /** The prototype's three irregular blobs, laid out on a 390 pt wide stage and scaled to the screen. */
 const BLOBS: ViewStyle[] = [
@@ -26,18 +28,30 @@ function newestThree(items: ItemSummary[]): ItemSummary[] {
 
 export default function WelcomeScreen() {
   const { t } = useT();
+  const { session } = useAuth();
+  const item = useLoginItem();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const scale = Math.min(width, 430) / 390;
   const covers = newestThree(useReadyItems());
 
+  // Reached again by going back after a login that started from a notification.
+  if (session) return <Redirect href="/" />;
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace(item ? `/t/${item}` : '/'));
   const browse = () => {
     welcomed.set(true);
-    router.replace('/');
+    if (item) back();
+    else router.replace('/');
   };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: insets.top + 18, paddingBottom: insets.bottom + 24 }}>
+      {item ? (
+        <Pressable style={[styles.back, glass, { top: insets.top + 12 }]} onPress={back} accessibilityRole="button" accessibilityLabel={t('back')}>
+          <Icon name="back" />
+        </Pressable>
+      ) : null}
       <View style={styles.brand}>
         <Logo size={28} />
         <Text weight="bold" style={styles.brandText}>
@@ -63,8 +77,8 @@ export default function WelcomeScreen() {
           </Text>
           {t('welcomeC')}
         </Text>
-        <Button label={t('signUpEmail')} icon="mail" onPress={() => router.push('/signup')} />
-        <Button label={t('logInEmail')} tone="light" onPress={() => router.push('/login')} />
+        <Button label={t('signUpEmail')} icon="mail" onPress={() => router.push(loginHref('/signup', item))} />
+        <Button label={t('logInEmail')} tone="light" onPress={() => router.push(loginHref('/login', item))} />
         <LinkButton label={t('browseFirst')} onPress={browse} />
       </View>
     </ScrollView>
@@ -80,6 +94,7 @@ function scaleBlob(blob: ViewStyle, s: number): ViewStyle {
 }
 
 const styles = StyleSheet.create({
+  back: { position: 'absolute', left: 20, zIndex: 1, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   screen: { flex: 1, backgroundColor: color.bg },
   brand: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   brandText: { fontSize: 18, letterSpacing: -0.36 },

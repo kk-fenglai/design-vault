@@ -3,6 +3,7 @@ import type { ItemSummary } from '@site/types';
 
 import { fileUrl } from '../../../src/lib/types.ts';
 
+import type { SignupCheck } from './code-request';
 import type { Locale } from './i18n';
 import { isItem, isItemList } from './items-data.ts';
 import type { Session } from './session';
@@ -128,8 +129,9 @@ export function countView(id: string): Promise<Result<object>> {
   return request(`/api/items/${encodeURIComponent(id)}/view`, isObject, { method: 'POST' });
 }
 
-export function sendCode(email: string): Promise<Result<object>> {
-  return request('/api/auth/code', isObject, { method: 'POST', body: { email }, anonymous: true });
+/** signup makes the server check the sign-up limit and the invite code before anything is sent. */
+export function sendCode(email: string, signup?: SignupCheck): Promise<Result<object>> {
+  return request('/api/auth/code', isObject, { method: 'POST', body: signup ? { email, mode: 'signup', ...signup } : { email }, anonymous: true });
 }
 
 export function verifyCode(body: { email: string; code: string; invite?: string; marketing?: boolean; password?: string }): Promise<Result<Session & { isNew: boolean }>> {
@@ -175,8 +177,8 @@ export function previewUrl(item: Pick<ItemSummary, 'id' | 'entry'>): string | nu
 }
 
 /** A website page opened from the app. Without lang the website would guess from the phone, which can differ from the app's own setting. */
-export function sitePage(path: '/explore' | '/privacy' | '/terms', locale: Locale): string {
-  return `${SITE_URL}${path}?lang=${locale}`;
+export function sitePage(path: '/explore' | '/privacy' | '/terms', locale: Locale, section?: 'license-exceptions'): string {
+  return `${SITE_URL}${path}?lang=${locale}${section ? `#${section}` : ''}`;
 }
 
 export function shareUrl(id: string): string {

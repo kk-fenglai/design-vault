@@ -22,9 +22,3 @@ export const CODE_LENGTH = 6;
 export function cleanCode(input: string): string {
   return input.replace(/\D/g, '').slice(0, CODE_LENGTH);
 }
-
-/** The app hands out whole invite links, so that is what friends paste: take the code out, and leave anything else as typed. */
-export function inviteFrom(input: string): string {
-  const linked = /[?&]ref=([a-z0-9]{8})(?![a-z0-9])/i.exec(input)?.[1];
-  return (linked ?? input.trim()).toUpperCase();
-}

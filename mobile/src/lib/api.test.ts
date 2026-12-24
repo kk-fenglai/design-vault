@@ -176,6 +176,7 @@ test('a pull to refresh during the first load joins it, and the next one asks ag
 test('website pages open in the language of the app', () => {
   assert.equal(sitePage('/terms', 'zh'), 'https://design-vault-chi.vercel.app/terms?lang=zh');
   assert.equal(sitePage('/privacy', 'en'), 'https://design-vault-chi.vercel.app/privacy?lang=en');
+  assert.equal(sitePage('/terms', 'zh', 'license-exceptions'), 'https://design-vault-chi.vercel.app/terms?lang=zh#license-exceptions');
 });
 
 test('a refusal carries the name of the error when the server sends one', async () => {

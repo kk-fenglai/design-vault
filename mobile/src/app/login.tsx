@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 
+import { leaveLogin, loginHref, useLoginItem } from '@/components/after-login';
 import { emailCode, signIn, signupDraft } from '@/components/auth';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText, Field, Label, LinkButton } from '@/components/form';
@@ -11,6 +12,7 @@ import { validEmail } from '@/lib/forms';
 
 export default function LoginScreen() {
   const { t } = useT();
+  const item = useLoginItem();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState<'password' | 'code' | null>(null);
@@ -27,8 +29,7 @@ export default function LoginScreen() {
       return;
     }
     signIn(res.data);
-    if (router.canDismiss()) router.dismissAll();
-    router.replace('/');
+    leaveLogin(item);
   };
 
   const codeLogin = async () => {
@@ -38,8 +39,8 @@ export default function LoginScreen() {
     const asked = await emailCode.request(email.trim());
     setBusy(null);
     if (!asked.enterCode) return setError(errorMessage(asked.failure, t));
-    signupDraft.set({ email: email.trim() });
-    router.push('/verify');
+    signupDraft.set({ email: email.trim(), ready: asked.ready });
+    router.push(loginHref('/verify', item));
   };
 
   return (

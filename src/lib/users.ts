@@ -201,11 +201,13 @@ async function inviterOf(input: string) {
   return row?.id ?? null;
 }
 
-/** 用掉唯一一次免费解锁 */
+/** 用掉唯一一次免费解锁。重试时上一次请求可能刚好写完:已经用在这个模板上,或已全部解锁,都算成功 */
 export async function spendFreeUnlock(userId: string, itemId: string) {
   const [row] = await sql`update users set free_item_id = ${itemId}
     where id = ${userId} and free_item_id is null and unlocked_at is null returning id`;
-  if (!row) throw new AuthError("freeUsed");
+  if (row) return;
+  const [now] = await sql<{ unlocked_at: Date | null; free_item_id: string | null }[]>`select unlocked_at, free_item_id from users where id = ${userId}`;
+  if (!now?.unlocked_at && now?.free_item_id !== itemId) throw new AuthError("freeUsed");
 }
 
 export async function setMarketing(userId: string, optIn: boolean) {

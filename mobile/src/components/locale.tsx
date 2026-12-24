@@ -1,3 +1,4 @@
+import { messages as siteMessages, type Messages } from '@site/i18n';
 import { getLocales } from 'expo-localization';
 import { createContext, use, useState, type ReactNode } from 'react';
 
@@ -16,7 +17,13 @@ export function currentMessage(key: MessageKey): string {
   return messages[storedLocale()][key];
 }
 
-type LocaleValue = { locale: Locale; t: (key: MessageKey) => string; setLocale: (l: Locale) => void };
+type LocaleValue = {
+  locale: Locale;
+  t: (key: MessageKey) => string;
+  /** The website's own texts. Rules (unlocking, invites, codes, licenses) are only written there, so both say the same. */
+  site: Messages;
+  setLocale: (l: Locale) => void;
+};
 
 const LocaleContext = createContext<LocaleValue | null>(null);
 
@@ -27,6 +34,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const value: LocaleValue = {
     locale,
     t: (key) => messages[locale][key],
+    site: siteMessages[locale],
     setLocale: (l) => {
       storage.set(KEYS.lang, l);
       setState(l);

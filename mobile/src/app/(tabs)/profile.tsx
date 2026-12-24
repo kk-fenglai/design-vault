@@ -1,12 +1,12 @@
 import { siteConfig } from '@site/site-config';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { patchAccount, signOut, useAuth, welcomed } from '@/components/auth';
+import { AccountFailed } from '@/components/account-failed';
+import { patchAccount, refreshAccount, refreshAccountIfStale, signOut, useAuth, welcomed } from '@/components/auth';
 import { errorMessage } from '@/components/errors';
 import { Button, ErrorText, Field, LinkButton } from '@/components/form';
 import { Icon } from '@/components/icon';
@@ -15,6 +15,7 @@ import { PageHead } from '@/components/page-head';
 import { pushPref, turnOffPush, turnOnPush } from '@/components/push';
 import { savedStore } from '@/components/saved';
 import { copyText } from '@/components/share';
+import { openPage } from '@/components/site-link';
 import { Text } from '@/components/text';
 import { toast } from '@/components/toast';
 import { deleteAccount, inviteUrl, sitePage, updateAccount, type Account } from '@/lib/api';
@@ -41,13 +42,22 @@ const AVATAR_BG =
 
 export default function ProfileScreen() {
   const { t, locale } = useT();
-  const { session, account } = useAuth();
+  const auth = useAuth();
+  const { session, account } = auth;
   const scroll = useRef<ScrollViewInstance>(null);
+  const [pulling, setPulling] = useState(false);
+  useFocusEffect(useCallback(() => refreshAccountIfStale(), []));
+  const pull = async () => {
+    setPulling(true);
+    const asked = await refreshAccount();
+    setPulling(false);
+    if (asked && !asked.ok) toast(errorMessage(asked.failure, t));
+  };
   return (
     <View style={styles.screen}>
       <PageHead title={t('profile')} />
-      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }}>
-        {!session ? <GuestCard /> : account ? <MemberCard account={account} /> : <ActivityIndicator color={color.accent} style={{ marginTop: 30 }} />}
+      <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 140 }} refreshControl={session ? <RefreshControl refreshing={pulling} onRefresh={pull} tintColor={color.accent} /> : undefined}>
+        {!auth.session ? <GuestCard /> : auth.account ? <MemberCard account={auth.account} /> : <NoAccountYet failed={auth.load === 'failed'} />}
         {session && account ? <MemberGroups account={account} /> : null}
         <Group label="settings">
           {session && account && !account.isAdmin ? <PasswordRow account={account} /> : null}
@@ -57,7 +67,7 @@ export default function ProfileScreen() {
         </Group>
         <Group label="about">
           {links(locale).map((link) => (
-            <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => WebBrowser.openBrowserAsync(link.url)}>
+            <Pressable key={link.label} style={styles.item} accessibilityRole="link" onPress={() => openPage(link.url)}>
               <Text style={styles.itemText}>{t(link.label)}</Text>
               <Icon name="external" size={16} tint={color.sub} />
             </Pressable>
@@ -80,6 +90,15 @@ function Group({ label, children }: { label: MessageKey; children: ReactNode }) 
       <Text style={styles.groupLabel}>{t(label)}</Text>
       <View style={styles.group}>{children}</View>
     </>
+  );
+}
+
+function NoAccountYet({ failed }: { failed: boolean }) {
+  if (!failed) return <ActivityIndicator color={color.accent} style={{ marginTop: 30 }} />;
+  return (
+    <View style={styles.card}>
+      <AccountFailed />
+    </View>
   );
 }
 
@@ -217,7 +236,8 @@ function EmailsRow({ account }: { account: Account }) {
     if (marketing === account.marketing) return;
     patchAccount({ marketing });
     const saved = await updateAccount({ marketing });
-    if (saved.ok) return;
+    // Said again, so an account answer from before the change cannot put the old choice back.
+    if (saved.ok) return patchAccount({ marketing });
     patchAccount({ marketing: !marketing });
     toast(errorMessage(saved.failure, t));
   };
