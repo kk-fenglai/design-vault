@@ -1,0 +1,17 @@
+{
+  "source": "none, see README",
+  "patterns": ["Three flat colour planes: paper, lichen, bottle green", "The waveform is computed from the script text", "Marigold is speaker 1, periwinkle is speaker 2, everywhere", "Voices are material photos", "Serif for words that are spoken, sans for controls"],
+  "principles": [
+    {"trigger": "pickers usually show faces", "decision": "material photos", "reason": "a face would suggest a real person's voice", "restraint": true},
+    {"trigger": "panels next to an editor", "decision": "flat planes, no shadows or cards around the script", "reason": "the text stays the main object", "restraint": true},
+    {"trigger": "tags inside editable text", "decision": "textarea over a paint layer", "reason": "native editing and undo keep working", "restraint": false},
+    {"trigger": "no speech service in a template", "decision": "a synthesised hum, stated in the panel", "reason": "does not pretend to be speech", "restraint": true}
+  ],
+  "tokens": {
+    "colors": {"paper": "#fbfcfa", "lichen": "#e3e8e1", "ink": "#10241d", "muted": "#50625a", "deck": "#113a2d", "speaker1": "#ffc24d", "speaker2": "#b9c6ff"},
+    "fonts": {"script": "Brygada 1918 500/600", "ui": "Instrument Sans 400/500/600", "zh": {"script": "Noto Serif SC", "ui": "Noto Sans SC", "reason": "editorial serif script with neutral controls"}},
+    "radius": {"control": 6, "card": 9, "dialog": 14}
+  },
+  "sections": [{"role": "header"}, {"role": "script editor"}, {"role": "panel: settings / history"}, {"role": "player"}, {"role": "dialog: voice picker"}],
+  "assets": [28101611, 3707669, 30618181, 30823914, 19226249, 5909500, 3693293, 6843263]
+}

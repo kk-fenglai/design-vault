@@ -1,0 +1,13 @@
+{
+  "title": "Hushmill · Script-Shaped Waveform Voice Studio",
+  "titleZh": "Hushmill · 波形随脚本生成的配音工作室",
+  "scope": "inner",
+  "category": "编辑器/画布",
+  "tags": ["Text to speech", "Script editor", "Canvas waveform", "Material photos", "Flat colour planes", "Bilingual EN/ZH"],
+  "tagsZh": ["文字转语音", "脚本编辑器", "画布波形", "材质照片", "平涂色块", "中英双语"],
+  "description": "Text-to-speech studio screen: a centred serif script with inline stage directions, a settings and history panel, and a bottle-green player whose waveform is computed from the words. Edit lines, insert a beat or a whisper, pick voices named after materials, add a second speaker to make a dialogue, generate up to three simulated versions and compare them. Includes empty, generating, finished and too-long states, keyboard control and a phone layout. Sound is a hum made in the browser, not speech.",
+  "descriptionZh": "文字转语音工作室界面：居中的衬线体脚本里可以插入舞台提示，右侧是设置和历史面板，底部深绿播放器的波形由文字直接算出。可以改句子、插入停顿或低语、挑选以材质命名的声音、添加第二个角色变成对白，一次模拟生成最多三个版本并对比。包含空白、生成中、已完成、句子过长等状态，支持键盘操作和手机布局。声音是浏览器合成的哼声，不是真人语音。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Hushmill"]
+}
