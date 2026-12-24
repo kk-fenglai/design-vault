@@ -32,6 +32,7 @@ function examples(raw) {
     if (row.error) add(/^超时/.test(row.error) ? "timeout" : "error", `${row.width} ${oneLine(row.error)}`);
     for (const f of row.findings ?? []) add(problemOf(f), `${f.width}${f.lang === "zh" ? " 中文" : ""}「${oneLine(f.text)}」${f.amount}${f.type === "label-wrap" ? " 行" : "px"}`);
     for (const f of row.placeholders ?? []) add(f.kind, `「${oneLine(f.text)}」`);
+    for (const f of row.styles ?? []) add(f.kind, `App.tsx 第 ${f.line} 行「${oneLine(f.text)}」`);
     if (row.weight) add("page-weight", `${(row.weight.total / 1024 / 1024).toFixed(1)} MB`);
   }
   return found;

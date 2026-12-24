@@ -182,7 +182,7 @@ test("贴边分两档,和关卡的拦截线一致", async () => {
   assert.deepEqual(views.map((v) => v.width), reporter.WIDTHS);
   assert.deepEqual(views.filter((v) => v.zh).map((v) => v.width), reporter.ZH_WIDTHS);
   assert.equal(Number(finish.match(/MIN_MARGIN = (\d+)/)[1]), reporter.MIN_MARGIN);
-  for (const [type, level] of [["text-cut", "text-cut"], ["edge-gap", "edge-gap"], ["placeholder-text", "placeholder"], ["control-overlap", "control-overlap"], ["label-wrap", "label-wrap"], ["page-weight", "page-weight"]]) {
+  for (const [type, level] of [["text-cut", "text-cut"], ["edge-gap", "edge-gap"], ["placeholder-text", "placeholder"], ["control-overlap", "control-overlap"], ["label-wrap", "label-wrap"], ["page-weight", "page-weight"], ["css-cut", "copied-css"], ["css-missing", "copied-css"], ["css-text", "copied-css"], ["css-known-fixed", "copied-css"]]) {
     assert.equal(reporter.PROBLEMS.get(type).blocks, LEVELS[level] === "block", type);
   }
 });
@@ -239,4 +239,17 @@ test("工作流:只能手动、只从 main;打开页面的 job 没有密钥、en
   assert.match(cleanup, /permissions:\n {6}actions: write\n {4}\w/);
   assert.doesNotMatch(cleanup, /secrets|environment:|uses:/);
   assert.doesNotMatch(yml, /\$\{\{ *(inputs|github\.event)/);
+});
+
+test("工作流:检查代码用到的网站文件都打了包", async () => {
+  const packed = (await read("../.github/workflows/scan-live-templates.yml")).match(/git archive .* HEAD (.*)/)[1].split(" ");
+  const seen = new Set();
+  const visit = async (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    for (const [, target] of (await read(`../${file}`)).matchAll(/^import .*from "(\.[^"]+)";$/gm)) await visit(path.posix.join(path.posix.dirname(file), target));
+  };
+  for (const file of ["scripts/live-scan-check.mjs", "scripts/live-scan-report.mjs", ".claude/skills/site-to-template/scripts/quality-scan.mjs"]) await visit(file);
+  assert.ok(seen.has("src/lib/mime.ts"), [...seen].join(" "));
+  assert.deepEqual([...seen].filter((f) => !packed.some((p) => f === p || f.startsWith(`${p}/`))), []);
 });

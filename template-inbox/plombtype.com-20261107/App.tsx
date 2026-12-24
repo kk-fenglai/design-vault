@@ -18,14 +18,12 @@ html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
 html[lang="zh-CN"] .sample { line-height: 1.35; }
 html[lang="zh-CN"] .zh-loose { line-height: 1.3; }
 
-/* nav colour follows the block under it (data-tone set from JS) * /
 .site-nav { --nav-fg: #fffb73; --nav-bg: #6bbcff; color: var(--nav-fg); transition: color .3s ease; }
 .site-nav[data-tone="dark"] { --nav-fg: #01283f; --nav-bg: #ffffff; }
 .nav-link { transition: transform .2s, opacity .2s, color .1s; }
 .nav-link:hover { transform: scale(1.02); }
 .lang-btn { height: 22px; padding: 0 8px; border: 1px solid currentColor; border-radius: 9999px; font-size: 11px; line-height: 20px; }
 .lang-btn[aria-pressed="true"] { background: var(--nav-fg); color: var(--nav-bg); border-color: var(--nav-fg); }
-/* tilted sticker button with a sheen that slides on hover * /
 .sticker { display: inline-flex; height: 42px; align-items: center; padding: 0 10.8px; border-radius: 7.19px; background-color: #fffb73;
   background-image: linear-gradient(185deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 34%, rgba(255,255,255,0) 67%);
   background-size: 100% 300%; background-position: 0 0; background-repeat: no-repeat;
@@ -34,24 +32,20 @@ html[lang="zh-CN"] .zh-loose { line-height: 1.3; }
   transition: transform .3s ease-in-out, box-shadow .3s ease-in-out, background-position .6s ease-in-out; }
 .sticker:hover { background-position: 0 5rem; transform: rotate(-3.65deg) scale(1.06); box-shadow: 0 .25em .25em .05em rgba(0,0,0,.15); }
 .sticker-xl { height: auto; padding: .18em .3em; font-size: clamp(34px, 5.6vw, 80px); border-radius: .14em; }
-/* type tester controls * /
 .tb { display: inline-flex; }
 .tb-btn { display: inline-flex; height: 24px; min-width: 24px; align-items: center; justify-content: center; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-size: 13px; line-height: 1; }
 .tb-btn.is-on { background: #ff1f3d; border-color: #ff1f3d; color: #ffffff; }
 .sample { font-size: calc(var(--base) * var(--scale, 1)); outline: none; }
-/* green sample rows: line boxes shorter than the glyphs, spacing comes from the margin * /
 .row { font-family: Rubik, "ZCOOL KuaiLe", sans-serif; color: #19b846; white-space: nowrap; font-size: 7.8vw; line-height: .62; margin-bottom: 1.5em; }
 @media (min-width: 768px) { .row { margin-bottom: .85em; } }
 .row:last-child { margin-bottom: .3em; }
 .y { color: #fffb73; }
-/* glyph map cells * /
 .cell { height: 56px; border-radius: 10.4px; background: rgba(25,184,70,.12); font-family: Rubik, sans-serif; font-size: 28px; color: #000000; }
 .cell:hover { background: rgba(25,184,70,.3); }
 .cell.is-on { background: rgba(25,184,70,.7); }
 @media (min-width: 768px) { .cell { height: 78px; font-size: 40px; } }
 .acc[aria-expanded="false"] .chev { transform: rotate(0deg); }
 .acc[aria-expanded="true"] .chev { transform: rotate(180deg); }
-/* loops * /
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
 .toy-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 32px; }

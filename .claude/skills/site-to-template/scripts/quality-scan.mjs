@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { appendFile, mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { launch } from "./gate/browser.mjs";
+import { copiedCss } from "./gate/copied-css.mjs";
 import { placeholders, scanFinish, VIEWS } from "./gate/finish-checks.mjs";
 
 const args = process.argv.slice(2);
@@ -28,6 +29,9 @@ const rank = (name) => (first.includes(name) ? first.indexOf(name) : first.lengt
 names.sort((a, b) => rank(a) - rank(b));
 const jobs = names.flatMap((name) => VIEWS.map((view) => ({ name, view }))).filter((j) => !done.has(id(j.name, j.view.width))).slice(0, limit);
 const freeMb = async () => { const m = (await readFile("/proc/meminfo", "utf8").catch(() => "")).match(/MemAvailable:\s+(\d+)/); return m ? m[1] / 1024 : Infinity; };
+
+// Live packages come without App.tsx; there is nothing to look at then.
+const styles = async (dir) => { const source = await readFile(path.join(dir, "App.tsx"), "utf8").catch(() => null); return source === null ? [] : (await copiedCss(source, path.basename(dir))).findings; };
 
 let low = false;
 const watch = setInterval(async () => { if ((await freeMb()) < 800) low = true; }, 3000);
@@ -59,7 +63,7 @@ for (const { name, view } of jobs) {
     const { weight, ...scan } = await scanFinish(dir, { browser, views: [view], onFinding: shots && ((p, f) => shoot(name, seen, p, f)) });
     row = { ...row, ...scan };
     // The first width also carries what does not depend on the width.
-    if (view === VIEWS[0]) Object.assign(row, { weight, placeholders: await placeholders(dir) });
+    if (view === VIEWS[0]) Object.assign(row, { weight, placeholders: await placeholders(dir), styles: await styles(dir) });
   } catch (e) {
     row.error = e.message.slice(0, 200);
   } finally {
@@ -70,7 +74,7 @@ for (const { name, view } of jobs) {
   row.ms = Date.now() - started;
   if (low) { console.log(`内存不足 800 MB,${name} ${view.width}px 没跑完,不记录`); break; }
   if (row.error && row.ms >= TIMEOUT_MS) row.error = `超时 ${TIMEOUT_MS / 1000}s`;
-  if (bare) for (const f of [...(row.findings ?? []), ...(row.placeholders ?? [])]) { delete f.text; delete f.by; }
+  if (bare) for (const f of [...(row.findings ?? []), ...(row.placeholders ?? []), ...(row.styles ?? [])]) { delete f.text; delete f.by; }
   await appendFile(out, `${JSON.stringify(row)}\n`);
   const tally = {};
   for (const f of row.findings ?? []) tally[f.type] = (tally[f.type] ?? 0) + 1;

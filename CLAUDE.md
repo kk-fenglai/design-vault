@@ -77,8 +77,8 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 - **每次上传模板(包括用 API / 浏览器脚本代传),标题必须有中英文两个版本;简介、标签可以不填,填了就中英文都要填**(Claude 代传时简介和标签也照样两种语言都写):英文填 `title` / `description` / `tags`,中文填 `titleZh` / `descriptionZh` / `tagsZh`。中文按中文习惯写、用全角标点,不逐词直译;品牌名、人名保持英文。`template-inbox/<目录>/meta.json` 里也写这六个字段
 - 中文界面打开模板预览时,`types.ts` 的 `previewPageUrl()` 给模板页面地址带 `?lang=zh`(沙箱里读不到本站 cookie,只能靠地址传);下载的文件默认英文,由文件里的 `defaultLang` 决定
 - 新模板的文字放在一份 `const CONTENT` 里,中英文挨着(`content-runtime.js`,规则见 site-to-template 的 SKILL.md「双语」);每个链接要有去处,手机菜单要能打开。质量关卡第 13–15 项检查这些(`scripts/gate/usability-checks.mjs`):整站空链接、菜单没反应不通过,拿英文原文当中文键只提醒
-- 上架前的完成度检查是质量关卡第 16–21 项(`scripts/gate/finish-checks.mjs`,规则和理由见 `references/gate.md`):标题被切、正文贴边、占位句不通过;按钮压字、短标签断行、页面总大小只提醒。批量跑用 `scripts/quality-scan.mjs`,可断点续跑。后台手动上传不经过关卡
-- 改到 `template-inbox/` 的 PR 由 `.github/workflows/template-checks.yml` 自动查第 16–21 项,并把改前改后的整页截图存成附件(`scripts/pr-templates-{plan,check,shots}.mjs`,说明见 `references/gate.md`「在哪里跑」);判断是否不通过和线上扫描共用 `live-scan-report.mjs` 的 `PROBLEMS`。改到 `mobile/` 的 PR 由 `mobile-checks.yml` 查,App 新导入一个 `src/lib` 文件时要加进它的 `paths`。都由 `scripts/pr-checks.test.mjs` 检查
+- 上架前的完成度检查是质量关卡第 16–21 项(`scripts/gate/finish-checks.mjs`,规则和理由见 `references/gate.md`):标题被切、正文贴边、占位句不通过;按钮压字、短标签断行、页面总大小只提醒。第 22 项(`gate/copied-css.mjs`)查 `App.tsx` 里给用户复制的样式:注释没关上、找不到样式、夹着普通文字都不通过。34 个旧模板夹着普通文字先放行,名单在 `gate/copied-css-known.mjs`,只能变短,修好一个就删一个。批量跑用 `scripts/quality-scan.mjs`,可断点续跑。后台手动上传不经过关卡
+- 改到 `template-inbox/` 的 PR 由 `.github/workflows/template-checks.yml` 自动查第 16–22 项,并把改前改后的整页截图存成附件(`scripts/pr-templates-{plan,check,shots}.mjs`,说明见 `references/gate.md`「在哪里跑」);判断是否不通过和线上扫描共用 `live-scan-report.mjs` 的 `PROBLEMS`。改到 `mobile/` 的 PR 由 `mobile-checks.yml` 查,App 新导入一个 `src/lib` 文件时要加进它的 `paths`。都由 `scripts/pr-checks.test.mjs` 检查
 - 仓库里没有源文件的线上模板用 Actions →「Scan live templates」检查(`scripts/live-scan-{fetch,check,report}.mjs`,步骤、分钟数和安全边界见 `docs/scan-live-templates.md`)。打开页面的 job 不能加 `environment`、`secrets` 或任何权限;`finish-checks.mjs` 新增问题类型时,在 `live-scan-report.mjs` 的 `PROBLEMS` 也加一条,否则结果里不会出现。由 `live-scan.test.mjs` 检查
 - 免费样板 Kumo(`eb0afc7c2317`)的源文件在 `template-inbox/machi-coffee.framer.website-20261121/`:`App.tsx`、`preview.html`、`prompt.md` 三份里的 `CONTENT` 必须逐字相同,`scripts/kumo-template.test.mjs` 检查。改完在后台编辑页替换,编号不能变;不能重新走上传工作流,那会建出新编号的模板
 - 暂时没有自动翻译:两种语言都由上传的人(或 Claude)写好再提交
@@ -91,6 +91,8 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 批量找站用 `/site-scout`(`.claude/skills/site-scout/`):按仓库缺口去画廊找候选、初筛,再逐个起子代理跑 site-to-template,台账在 `template-inbox/_scout/ledger.json`;一批 3 个,不达标不停、最后汇总给用户定。「补功能区」走它的功能区模式:`scout.mjs --section` 从 navbar.gallery / footer.design / saaslandingpage 分类页找,`screen.mjs --sections` 逐块截图打分,每块一个功能区模板;导航栏模板的预览是舞台式(整页铺 Hero 底色、导航居中、下接填充区看吸顶)。
 
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,再到 `/admin/upload` 手动上传。只借视觉语言,不复制对方代码、文案、素材。
+
+做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,协调方通知负责主目录的会话,在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
 
 ## 进行中的工作
 

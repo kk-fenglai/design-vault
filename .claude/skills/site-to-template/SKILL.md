@@ -7,6 +7,20 @@ description: 把一个用户觉得好看的网站(给网址)抽象成 Design Vau
 
 目标:给一个网址,产出一个**模板文件夹**(提示词 + 源码 + 预览 + 元信息),过了质量关卡(`references/gate.md`)才能用 Upload template 工作流建成草稿。产物必须是**原创重建**:只有视觉语言来自原站,其余一切都是自己写的。
 
+## 第一步 · 先确认说明是最新的
+
+读下面任何内容之前,先跑这份 SKILL.md 旁边的脚本(通过链接打开的也一样):
+
+```bash
+node <本 SKILL.md 所在目录>/scripts/check-latest.mjs
+```
+
+- 退出码 0:这份说明和 `docs/design-prompt-spec.md` 跟 origin/main 完全一样,继续
+- 不是 0:**停下**,把它打印的原因和更新命令告诉用户,不用旧规则往下做,也不自己更新。更新后从头重读 SKILL.md。连不上 origin/main 也算没确认
+- 只有一种例外:正在改这个 skill 本身的分支,而且用户明确说可以,才继续
+
+## 项目背景
+
 项目背景在 `C:\Users\davin\OneDrive\Desktop\front_end\design-vault\`:
 - `docs/design-prompt-spec.md`:提示词的标准结构和交付前检查清单,第一次用时先读第三、四、五节
 - `src/lib/types.ts`:`SECTION_TYPES`(功能区分类)和 `INDUSTRIES`(行业分类),第 0 步问分类时直接列这两张表
@@ -153,7 +167,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 
 读 `references/gate.md`。没通过关卡的模板建不了草稿,标准由 `scripts/gate.mjs` 执行,不靠自述:
 
-1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(21 项自动测试)
+1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(22 项自动测试)
 2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
 3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
 4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户

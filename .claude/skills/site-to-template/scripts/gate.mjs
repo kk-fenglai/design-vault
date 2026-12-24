@@ -74,7 +74,7 @@ async function selfTest(dir, { ci, retries = 0, track }) {
   return { at: now(), ci: Boolean(ci), pass: checks.every((c) => c.pass), checks };
 }
 
-const grade = (c) => (!c.pass ? "FAIL" : c.warn ? "WARN" : "PASS");
+const grade = (c) => (!c.pass ? "FAIL" : c.skip ? "SKIP" : c.warn ? "WARN" : "PASS");
 
 function printChecks(selfTestResult) {
   for (const c of selfTestResult.checks) {

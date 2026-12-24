@@ -1,6 +1,6 @@
 name: Template checks
 
-# PR 改到的模板,用质量关卡第 16–21 项检查成品,并存改前改后的整页截图。说明见 .claude/skills/site-to-template/references/gate.md「在哪里跑」
+# PR 改到的模板,用质量关卡第 16–22 项检查成品,并存改前改后的整页截图。说明见 .claude/skills/site-to-template/references/gate.md「在哪里跑」
 # 红色 = 有不通过的,或者没查完。没有密钥,只读仓库
 on:
   pull_request:
