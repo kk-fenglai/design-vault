@@ -73,7 +73,7 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
 - **Heading** (serif, `clamp(34px, 3.75vw, 54px)`, line-height 1.02, −0.04em, max 8.7em, `clamp(34px, 4vw, 56px)` below the tabs) and **paragraph** (17.5 px grey, max 27.5em, 20 px below). On tab change both take `opacity 0; translateY(14px); filter: blur(6px)` over 0.35 s, swap text, and return.
 - **Four feature items** in a 2 × 2 grid (gap 30 px 28 px) pinned to the bottom of the column (`margin-top: auto`, at least 44 px above): a 20 px blue line icon (sparkle burst, two people, bar chart, smiley; 1.6 stroke), a 16.5 px / 500 label 12 px below and a short grey line (14.5 px). Label and grey line both change with the tab.
 - Content per tab (heading · paragraph · four labels, each with its grey line · chart tag · bar heights Mon–Sun in % · highlighted day · dashed-line height):
-  1. "Enhanced your team productivity" · "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction." · Insights ("Trends worth acting on"), Engagement ("Who replies, who goes quiet"), Performance ("Results for every rep"), Satisfaction ("How customers feel") · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
+  1. "Improve your team's productivity" · "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction." · Insights ("Trends worth acting on"), Engagement ("Who replies, who goes quiet"), Performance ("Results for every rep"), Satisfaction ("How customers feel") · "Interactions" · 14, 56, 74, 100, 74, 56, 56 · Wed · 60 %
   2. "Automate the busywork away" · "Sequences, reminders and hand-offs run on their own, so reps spend the day talking to customers." · Sequences ("Follow-ups sent on time"), Reminders ("A nudge before it's late"), Routing ("Each lead to the right rep"), Hand-offs ("Notes move with the deal") · "Tasks saved" · 40, 48, 62, 70, 96, 30, 22 · Fri · 38 %
   3. "See the whole pipeline clearly" · "Live dashboards show where every deal stands and which ones need attention before the week is out." · Forecasts ("What is likely to close"), Dashboards ("Every deal on one screen"), Win rates ("Where deals are won or lost"), Cohorts ("Customers grouped by type") · "Pipeline" · 30, 44, 58, 88, 72, 90, 64 · Thu · 50 %
   4. "Plug into the tools you use" · "Calendar, inbox, calls and billing connect in a click and stay in sync without a single spreadsheet." · Calendar ("Meetings land on the deal"), Inbox ("Emails filed by contact"), Telephony ("Calls logged as you talk"), Billing ("Invoices beside each deal") · "Syncs" · 52, 92, 66, 60, 78, 36, 44 · Tue · 30 %
@@ -122,7 +122,7 @@ Noise helpers: `hash(p)` = fract of `p·(123.34, 456.21)` folded with `dot(p, p 
   "Turn Data Into": "把数据",
   "Decisions": "变成决策",
   "Every call, email and deal in one place, so the next move is always obvious.": "每一通电话、每一封邮件、每一笔交易都在同一个地方，下一步该做什么一目了然。",
-  "Enhanced your team productivity": "提升团队的工作效率",
+  "Improve your team's productivity": "提升团队的工作效率",
   "Halden's advanced analytics tools give you a clear view of team performance, engagement, and satisfaction.": "Halden 的高级分析工具，让你看清团队的业绩、投入度和满意度。",
   "Trends worth acting on": "值得跟进的趋势",
   "Who replies, who goes quiet": "谁在回应，谁没了消息",

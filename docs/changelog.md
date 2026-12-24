@@ -2,7 +2,7 @@
 
 ## 2026-12-24 · Halden 的链接都有去处,Helm North 的标题不再压住色块
 
-- Halden:删掉没有去处的 Sign In(顶栏和菜单各一个)、Privacy、Terms、Status;夜空带的「Contact Sales」改为打开占位邮箱 `sales@halden.example`。功能区那句不通的英文改通顺,中文不变。封面重截
+- Halden:删掉没有去处的 Sign In(顶栏和菜单各一个)、Privacy、Terms、Status;夜空带的「Contact Sales」改为打开占位邮箱 `sales@halden.example`。功能区的英文标题和第一句改通顺,中文不变。封面重截
 - Helm North:新闻卡在 768 到 819 宽跟着变窄,和黄色色块隔开 12px;820 宽起和手机上不变
 - 线上的模板没有替换
 
