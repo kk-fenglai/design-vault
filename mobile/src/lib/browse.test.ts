@@ -4,8 +4,10 @@ import { test } from 'node:test';
 
 import type { ItemSummary } from '@site/types';
 
-import { categoryTabs, newestDate, pickTemplates, unseenCount, visibleItems, type Browse } from './browse.ts';
-import { categoryEn, itemText } from './i18n.ts';
+import { searchTemplates } from '../../../src/lib/search.ts';
+
+import { categoryTabs, isUnseen, newestDate, pickTemplates, startVisit, unseenCount, visibleItems, type Browse } from './browse.ts';
+import { itemText } from './i18n.ts';
 
 function item(over: Partial<ItemSummary> & Pick<ItemSummary, 'id'>): ItemSummary {
   return {
@@ -32,7 +34,7 @@ const items = [
   item({ id: 'chat', scope: 'inner', category: 'AI 对话', createdAt: '2026-11-15T00:00:00.000Z', views: 1, title: 'Lanternloop chat' }),
 ];
 const all: Browse = { type: 'all', category: null, sort: 'newest', query: '' };
-const ids = (b: Partial<Browse>) => visibleItems(items, { ...all, ...b }, categoryEn).map((i) => i.id);
+const ids = (b: Partial<Browse>) => visibleItems(items, { ...all, ...b }).items.map((i) => i.id);
 const categories = { section: ['Hero 首屏', '价格表', '页脚'], site: ['电商', 'AI', '其他'], inner: ['AI 对话', '仪表盘', '其他'] };
 
 test('type chips filter by scope and featured', () => {
@@ -56,8 +58,8 @@ test('sorts: featured first, newest, most viewed', () => {
 
 test('featured sort puts chosen interests after featured picks', () => {
   const liked = new Set(['Hero 首屏']);
-  assert.deepEqual(visibleItems(items, { ...all, sort: 'featured' }, categoryEn, liked).map((i) => i.id), ['pricing', 'hero-old', 'shop', 'chat']);
-  assert.deepEqual(visibleItems(items, { ...all, sort: 'newest' }, categoryEn, liked).map((i) => i.id), ['shop', 'chat', 'pricing', 'hero-old']);
+  assert.deepEqual(visibleItems(items, { ...all, sort: 'featured' }, liked).items.map((i) => i.id), ['pricing', 'hero-old', 'shop', 'chat']);
+  assert.deepEqual(visibleItems(items, { ...all, sort: 'newest' }, liked).items.map((i) => i.id), ['shop', 'chat', 'pricing', 'hero-old']);
 });
 
 test('onboarding picks come from chosen categories, or everything when none match', () => {
@@ -74,6 +76,37 @@ test('search matches English and Chinese titles, tags and category labels', () =
   assert.deepEqual(ids({ query: 'ai chat' }), ['chat']);
 });
 
+test('search finds and orders like the website', () => {
+  const newestFirst = [...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  for (const query of ['minimal nordic', 'store nordic', 'hero', '首屏', 'chat', '北欧 极简', 'e-commerce', 'pricng', '价格']) {
+    const site = searchTemplates(newestFirst, query, 99).items.map((i) => i.id);
+    assert.ok(site.length, query);
+    assert.deepEqual(ids({ query }), site, query);
+  }
+});
+
+test('words of a search need not stand together, and the description counts', () => {
+  assert.deepEqual(ids({ query: 'store minimal' }), ['shop']);
+  const described = [item({ id: 'lamp', description: 'Warm paper lanterns' })];
+  assert.deepEqual(visibleItems(described, { ...all, query: 'lanterns' }).items.map((i) => i.id), ['lamp']);
+});
+
+test('equally close matches follow the chosen sort, and the chips narrow what is searched', () => {
+  const heroes = [item({ id: 'viewed', views: 9 }), item({ id: 'new', createdAt: '2026-11-05T00:00:00.000Z' }), item({ id: 'picked', category: '页脚', title: 'Hero footer', featured: true })];
+  const found = (b: Partial<Browse>) => visibleItems(heroes, { ...all, query: 'hero', ...b }).items.map((i) => i.id);
+  assert.deepEqual(found({ sort: 'newest' }), ['new', 'viewed', 'picked']);
+  assert.deepEqual(found({ sort: 'popular' }), ['viewed', 'new', 'picked']);
+  assert.deepEqual(found({ type: 'featured' }), ['picked']);
+});
+
+test('a search without an exact match says so, and one without any match suggests categories', () => {
+  const near = visibleItems(items, { ...all, query: '电商价格表' });
+  assert.deepEqual([near.items.map((i) => i.id), near.nearMiss], [['pricing', 'shop'], { section: '价格表', industry: '电商', lists: 'both' }]);
+  assert.equal(visibleItems(items, { ...all, query: '电商价格表', type: 'section' }).nearMiss?.lists, 'section');
+  assert.deepEqual(visibleItems(items, { ...all, query: '花店' }), { items: [], nearMiss: undefined, suggestions: [{ scope: 'site', category: '电商' }] });
+  assert.deepEqual(visibleItems(items, all).suggestions, undefined);
+});
+
 test('category tabs: scopes under All, present categories under a scope', () => {
   assert.deepEqual(categoryTabs(items, 'all', categories), ['section', 'site', 'inner']);
   assert.deepEqual(categoryTabs(items, 'section', categories), ['Hero 首屏', '价格表']);
@@ -84,6 +117,15 @@ test('unseen count follows the stored last-seen date', () => {
   assert.equal(unseenCount(items, null), 4);
   assert.equal(unseenCount(items, '2026-11-05T00:00:00.000Z'), 3);
   assert.equal(unseenCount(items, newestDate(items)), 0);
+});
+
+test('dots last for one visit to the New tab', () => {
+  const dots = (visit: Parameters<typeof startVisit>[0]) => items.filter((i, k) => isUnseen(i, k, visit)).map((i) => i.id);
+  const first = startVisit(null, '2026-11-12T00:00:00.000Z');
+  assert.deepEqual(dots(first), ['shop', 'chat']);
+  assert.deepEqual(dots(startVisit(first, newestDate(items))), ['shop', 'chat'], 'back from a template');
+  assert.deepEqual(dots(startVisit(null, newestDate(items))), [], 'back from another tab');
+  assert.equal(dots(startVisit(null, null)).length, 4, 'the first visit ever');
 });
 
 test('item text falls back to English when Chinese is missing', () => {

@@ -12,7 +12,7 @@ export function SortSheet({ open, value, onChange, onClose }: { open: boolean; v
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel={t('close')} />
+      <Pressable style={styles.scrim} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('close')} />
       <View style={[styles.sheet, { paddingBottom: 36 + insets.bottom }]} accessibilityRole="menu">
         <View style={styles.grab} />
         <Text weight="bold" style={styles.heading}>

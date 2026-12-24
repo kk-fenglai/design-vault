@@ -4,6 +4,8 @@ import * as Notifications from 'expo-notifications';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
+import type { Permission } from '@/lib/push-state';
+
 // A notification that arrives while the app is open still shows as a banner.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
@@ -12,16 +14,21 @@ Notifications.setNotificationHandler({
 /** Expo Go on Android lost remote push in SDK 53. On iOS, Expo Go still hands out a token, but Expo documents development builds as the supported path. */
 export const pushSupported = !(Platform.OS === 'android' && isRunningInExpoGo());
 
-/** Shows the system prompt only while iOS still allows asking; afterwards the answer lives in iPhone Settings. */
-export async function askPermission(): Promise<boolean> {
-  const current = await Notifications.getPermissionsAsync();
-  if (current.granted || !current.canAskAgain) return current.granted;
-  return (await Notifications.requestPermissionsAsync()).granted;
+const permission = ({ granted, canAskAgain }: Notifications.NotificationPermissionsStatus): Permission => (granted ? 'allowed' : canAskAgain ? 'unasked' : 'denied');
+
+/** Never prompts. */
+export async function readPermission(): Promise<Permission> {
+  return permission(await Notifications.getPermissionsAsync());
+}
+
+/** Shows the system prompt, which iOS does only once; afterwards the answer lives in iPhone Settings. */
+export async function requestPermission(): Promise<Permission> {
+  return permission(await Notifications.requestPermissionsAsync());
 }
 
 /** The Expo push token, or null when notifications are not allowed. Never prompts. */
 export async function devicePushToken(): Promise<string | null> {
-  if (!(await Notifications.getPermissionsAsync()).granted) return null;
+  if ((await readPermission()) !== 'allowed') return null;
   const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
   return (await Notifications.getExpoPushTokenAsync({ projectId })).data;
 }

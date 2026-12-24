@@ -1,10 +1,11 @@
-import { SCOPE_CATEGORIES } from '@site/types';
+import { SCOPE_CATEGORIES, type ItemSummary } from '@site/types';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, iconFor } from '@/components/icon';
+import { LinkButton } from '@/components/form';
 import { useItems } from '@/components/items';
 import { useT } from '@/components/locale';
 import { SortSheet } from '@/components/sort-sheet';
@@ -13,11 +14,17 @@ import { interestsStore } from '@/components/saved';
 import { TemplateCard } from '@/components/template-card';
 import { Text } from '@/components/text';
 import { TYPE_FILTERS, categoryTabs, isScope, visibleItems, type Browse, type CategoryTab, type TypeFilter } from '@/lib/browse';
-import { categoryEn, categoryLabel } from '@/lib/i18n';
+import { categoryLabel } from '@/lib/i18n';
 import { color, font, glass, radius, shadow } from '@/theme';
 
+function openAny(items: ItemSummary[]) {
+  const pool = items.filter((i) => i.entry);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pick) router.push(`/preview/${pick.id}`);
+}
+
 export default function HomeScreen() {
-  const { t, locale } = useT();
+  const { t, site, locale } = useT();
   const insets = useSafeAreaInsets();
   const { feed, refreshing, refresh } = useItems();
   const params = useLocalSearchParams<{ type?: TypeFilter; category?: string; at?: string }>();
@@ -35,15 +42,9 @@ export default function HomeScreen() {
 
   // The search bar and chips render right away, so a slow or unreachable network shows a spinner or a retry under them, never a blank screen.
   const items = feed.status === 'ready' ? feed.items : [];
-  const visible = visibleItems(items, browse, categoryEn, interests);
+  const { items: visible, nearMiss, suggestions = [] } = visibleItems(items, browse, interests);
   const tabs: CategoryTab[] = [null, ...categoryTabs(items, browse.type, SCOPE_CATEGORIES)];
   const tabLabel = (c: CategoryTab) => (c === null ? t('all') : isScope(c) ? t(`type_${c}`) : categoryLabel(c, locale));
-
-  const surprise = () => {
-    const pool = visible.filter((i) => i.entry);
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    if (pick) router.push(`/preview/${pick.id}`);
-  };
 
   return (
     <View style={styles.screen}>
@@ -63,11 +64,11 @@ export default function HomeScreen() {
               accessibilityLabel={t('searchPlaceholder')}
             />
           </View>
-          <Pressable style={styles.round} onPress={() => setSortOpen(true)} accessibilityLabel={t('sort')}>
+          <Pressable style={styles.round} onPress={() => setSortOpen(true)} accessibilityRole="button" accessibilityLabel={t('sort')}>
             <Icon name="sliders" size={26} />
           </Pressable>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipsScroll} contentContainerStyle={styles.chips} accessibilityRole="tablist">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.chipsScroll} contentContainerStyle={styles.chips} accessibilityRole="tablist">
           {TYPE_FILTERS.map((type) => {
             const on = browse.type === type;
             return (
@@ -79,7 +80,7 @@ export default function HomeScreen() {
             );
           })}
         </ScrollView>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catsScroll} contentContainerStyle={styles.cats}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.catsScroll} contentContainerStyle={styles.cats}>
           {tabs.map((c) => {
             const on = browse.category === c;
             return (
@@ -105,12 +106,21 @@ export default function HomeScreen() {
           keyExtractor={(i) => i.id}
           renderItem={({ item }) => <TemplateCard item={item} />}
           contentContainerStyle={styles.list}
+          keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={color.accent} />}
-          ListEmptyComponent={<Text style={styles.empty}>{t('noMatch')}</Text>}
+          ListHeaderComponent={nearMiss ? <Text style={styles.nearMiss}>{site.search.nearMiss(nearMiss)}</Text> : undefined}
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <Text style={styles.emptyText}>{suggestions.length ? site.search.noneTryCategories : t('noMatch')}</Text>
+              {suggestions.map(({ scope, category }) => (
+                <LinkButton key={`${scope}/${category}`} label={categoryLabel(category, locale)} tint={color.accent} onPress={() => setBrowse((b) => ({ ...b, type: scope, category, query: '' }))} />
+              ))}
+            </View>
+          }
         />
       ) : null}
-      <Pressable style={[styles.fab, shadow.fab, { bottom: Math.max(insets.bottom - 10, 16) + 88 }]} onPress={surprise}>
+      <Pressable style={[styles.fab, shadow.fab, { bottom: Math.max(insets.bottom - 10, 16) + 88 }]} onPress={() => openAny(visible)} accessibilityRole="button">
         <Icon name="shuffle" tint="#fff" />
         <Text weight="semibold" style={styles.fabText}>
           {t('surprise')}
@@ -126,12 +136,12 @@ const styles = StyleSheet.create({
   loading: { marginTop: 48 },
   head: { paddingHorizontal: 20, backgroundColor: color.bg },
   searchRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },
-  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, height: 52, borderRadius: radius.pill, paddingHorizontal: 18 },
-  input: { flex: 1, minWidth: 0, fontSize: 16, fontFamily: font.regular, color: color.ink, height: '100%' },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, borderRadius: radius.pill, paddingHorizontal: 18 },
+  input: { flex: 1, minWidth: 0, fontSize: 16, fontFamily: font.regular, color: color.ink, alignSelf: 'stretch' },
   round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   chipsScroll: { marginTop: 16, flexGrow: 0 },
   chips: { gap: 6 },
-  chip: { height: 40, paddingHorizontal: 18, borderRadius: radius.pill, justifyContent: 'center' },
+  chip: { minHeight: 40, paddingVertical: 8, paddingHorizontal: 18, borderRadius: radius.pill, justifyContent: 'center' },
   chipOn: { backgroundColor: color.accent },
   chipText: { fontSize: 15, color: color.chipInk },
   chipTextOn: { color: '#fff' },
@@ -142,7 +152,9 @@ const styles = StyleSheet.create({
   catText: { fontSize: 13.5, color: color.sub },
   underline: { position: 'absolute', left: 0, right: 0, bottom: -1, height: 2.5, borderRadius: 2, backgroundColor: color.ink },
   list: { paddingTop: 18, paddingHorizontal: 20, paddingBottom: 180, gap: 28 },
-  empty: { paddingVertical: 60, paddingHorizontal: 24, textAlign: 'center', color: color.sub, lineHeight: 24 },
-  fab: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, height: 48, paddingHorizontal: 22, borderRadius: radius.pill, backgroundColor: color.accent },
-  fabText: { color: '#fff', fontSize: 16 },
+  nearMiss: { fontSize: 14, lineHeight: 20, color: color.sub },
+  empty: { paddingVertical: 60, paddingHorizontal: 24, gap: 10 },
+  emptyText: { textAlign: 'center', color: color.sub, lineHeight: 24 },
+  fab: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, paddingVertical: 8, paddingHorizontal: 22, borderRadius: radius.pill, backgroundColor: color.accent },
+  fabText: { flexShrink: 1, color: '#fff', fontSize: 16 },
 });

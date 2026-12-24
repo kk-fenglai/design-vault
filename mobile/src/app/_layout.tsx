@@ -13,7 +13,7 @@ import { refreshAccount, refreshAccountIfStale } from '@/components/auth';
 import { ItemsProvider } from '@/components/items';
 import { LocaleProvider } from '@/components/locale';
 import { PushBridge } from '@/components/push';
-import { ErrorState } from '@/components/states';
+import { CrashState } from '@/components/states';
 import { ToastHost } from '@/components/toast';
 import { color } from '@/theme';
 
@@ -23,7 +23,7 @@ SplashScreen.preventAutoHideAsync();
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
   return (
     <LocaleProvider>
-      <ErrorState message="crashed" onRetry={retry} />
+      <CrashState onRetry={retry} />
     </LocaleProvider>
   );
 }
