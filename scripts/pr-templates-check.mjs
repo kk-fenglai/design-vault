@@ -13,7 +13,8 @@ const SCANNER = here("../.claude/skills/site-to-template/scripts/quality-scan.mj
 const SHOTS = here("./pr-templates-shots.mjs");
 /** 5 个宽度,每个最多 120 秒(quality-scan 的默认值),另留 1 分钟开关浏览器 */
 const SCAN_MS = 11 * 60_000;
-const SHOTS_MS = 8 * 60_000;
+/** 3D 模板没有显卡很慢,Melli 改前改后两份在 GitHub 上要 5 分多钟 */
+const SHOTS_MS = 12 * 60_000;
 const SHOWN = 8;
 
 const node = (args, timeout) => spawnSync(process.execPath, args, { stdio: "inherit", timeout }).status;

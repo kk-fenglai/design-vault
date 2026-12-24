@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { launch, servePackage } from "../.claude/skills/site-to-template/scripts/gate/browser.mjs";
-import { VIEWS } from "../.claude/skills/site-to-template/scripts/gate/finish-checks.mjs";
+import { allLoaded, VIEWS } from "../.claude/skills/site-to-template/scripts/gate/finish-checks.mjs";
 
 const MAX_SCREENS = 24;
 const PER_COLUMN = 4;
@@ -54,7 +54,7 @@ async function sheet(browser, screens, { width, height }) {
   try {
     const rows = Math.min(PER_COLUMN, screens.length);
     const images = screens.map((s) => `<img src="data:image/jpeg;base64,${s.toString("base64")}" width="${width}" height="${height}">`).join("");
-    await page.setContent(`<style>body{margin:0;background:#f0f}main{display:grid;width:max-content;gap:12px;grid-auto-flow:column;grid-template-rows:repeat(${rows},${height}px)}img{display:block}</style><main>${images}</main>`);
+    await page.setContent(`<style>body{margin:0;background:#888}main{display:grid;width:max-content;gap:12px;grid-auto-flow:column;grid-template-rows:repeat(${rows},${height}px)}img{display:block}</style><main>${images}</main>`);
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
     return await page.locator("main").screenshot({ type: "jpeg", quality: QUALITY, timeout: 60_000 });
   } finally {
@@ -83,6 +83,7 @@ async function shootSide(browser, dir, side, out) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
       const page = await context.newPage();
       await page.goto(served.url, { waitUntil: "load", timeout: 60_000 });
+      await allLoaded(page);
       await page.evaluate(() => document.fonts.ready.then(() => {}));
       // 先滚一遍,让进场动画和懒加载的图片都跑完
       await page.evaluate(async () => {

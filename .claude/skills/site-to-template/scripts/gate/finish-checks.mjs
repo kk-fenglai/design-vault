@@ -70,6 +70,9 @@ export async function placeholders(dir) {
 
 const near = (a, b) => Math.abs(a.x - b.x) < 0.6 && Math.abs(a.y - b.y) < 0.6;
 
+/** A title behind a loader rises only when the last file is in; looked at too early it is simply not there. Endless streams stop the wait. */
+export const allLoaded = (page) => page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
+
 /** One quick trip to the bottom and back, so every entrance animation has been set off before anything is judged. */
 async function settle(page) {
   await page.evaluate(async () => {
@@ -148,6 +151,7 @@ export async function scanFinish(dir, { views = VIEWS, browser: shared, onFindin
       }, () => {})));
       await page.setViewportSize({ width, height });
       await page.goto(served.url, { waitUntil: "load", timeout: 60_000 });
+      await allLoaded(page);
       await page.evaluate(() => document.fonts.ready.then(() => {}));
       await page.addScriptTag({ content: PROBE });
       await settle(page);

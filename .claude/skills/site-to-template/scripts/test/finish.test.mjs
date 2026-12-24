@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { finishChecks, MIN_MARGIN, minMargin, placeholderFindings, scanFinish } from "../gate/finish-checks.mjs";
@@ -31,6 +32,19 @@ test("titles whose strokes are cut are found, in both languages", async () => {
   assert.deepEqual(texts(scan, "text-cut"), ["Cut at the top", "Gradient type", "Imagine just your site", "一站式顶部"].sort());
   const side = Object.fromEntries(scan.findings.map((f) => [f.text, f.side]));
   assert.deepEqual([side["Cut at the top"], side["Imagine just your site"], side["一站式顶部"]], ["top", "bottom", "top"]);
+});
+
+test("a cut title that rises only after a slow file has loaded is found", async () => {
+  // Melli: a loader covers the page until the 3D model is in
+  const slow = createServer((_, res) => setTimeout(() => res.writeHead(200, { "access-control-allow-origin": "*" }).end("ok"), 4000));
+  await new Promise((done) => slow.listen(0, "127.0.0.1", done));
+  try {
+    const scan = await scanFinish(await page(`<section><h2 style="line-height:.9"><span class="mask"><span id="late" style="display:inline-block;transform:translateY(110%);transition:transform .6s">Imagine just your site</span></span></h2></section>
+      <script>fetch("http://127.0.0.1:${slow.address().port}/model").then(() => { document.getElementById("late").style.transform = "none"; });</script>`), { views: [VIEW] });
+    assert.deepEqual(texts(scan, "text-cut"), ["Imagine just your site"]);
+  } finally {
+    slow.close();
+  }
 });
 
 test("a tight line box, a roomy mask, moving or decorative type are not cut titles", async () => {
