@@ -403,7 +403,7 @@ function Row1() {
 }
 
 function Row2() {
-  const bloc = useSteps("spec h-[38.2cqw] ff-wide text-[length:44cqw] leading-[0.8] tracking-[-0.02em]", [
+  const bloc = useSteps("spec h-[38.2cqw] ff-wide text-[length:32cqw] leading-[0.8] tracking-[-0.02em]", [
     "font-[900] [font-stretch:125%]",
     "font-[700] [font-stretch:100%]",
   ]);
@@ -562,7 +562,7 @@ function Row8() {
   return (
     <div className={ROW}>
       <div className={HALF}>
-        <a href="#" className="spec h-[37.9cqw] ff-geo font-[700] text-[length:38cqw] leading-[0.82] tracking-[-0.03em]">
+        <a href="#" className="spec h-[37.9cqw] ff-geo font-[700] text-[length:32cqw] leading-[0.82] tracking-[-0.03em]">
           Kamm
         </a>
         <TypeCaption name="HF Kamm" sets="16 styles, 11 sets" single={60} family={480} />
