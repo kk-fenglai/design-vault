@@ -1,0 +1,58 @@
+name: Login page shots
+
+# PR 改到登录页时,用真的页面截 12 张图(中英文、390 和 1280 宽)并检查文字、粘贴邀请链接和页面宽度。
+# 登录接口是假的,不连数据库,没有密钥,只读仓库。检查内容写在 scripts/login-shots.mjs
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/components/login-form.tsx"
+      - "src/app/(site)/login/page.tsx"
+      - "scripts/login-shots.mjs"
+      - ".github/workflows/login-shots.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: login-shots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_NO_WARNINGS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+      - run: pnpm install --frozen-lockfile
+      # 和 Unit tests 的 build 一样:留着这两个目录,类型检查会停在模板源码
+      - run: rm -rf template-inbox mobile
+      - run: pnpm build
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: .claude/skills/site-to-template/scripts
+      - name: Shoot and check
+        timeout-minutes: 3
+        run: node scripts/login-shots.mjs "$RUNNER_TEMP/login"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: login-shots
+          path: ${{ runner.temp }}/login
+          retention-days: 7
+          if-no-files-found: ignore

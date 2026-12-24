@@ -1,4 +1,4 @@
-// 「Template checks」和「Mobile checks」两个工作流。不需要密钥、网络和浏览器。
+// 「Template checks」「Mobile checks」「Login page shots」三个工作流。不需要密钥、网络和浏览器。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
@@ -169,14 +169,20 @@ test("一个模板出错,后面的照样查;一个都没分到、浏览器或字
 
 const workflow = (name) => readFile(path.join(repo, ".github/workflows", name), "utf8");
 
-test("两个工作流:没有密钥,只读仓库,不留凭据,PR 里的名字不进命令", async () => {
-  for (const name of ["template-checks.yml", "mobile-checks.yml"]) {
+test("三个工作流:没有密钥,只读仓库,不留凭据,PR 里的名字不进命令", async () => {
+  for (const name of ["template-checks.yml", "mobile-checks.yml", "login-shots.yml"]) {
     const text = await workflow(name);
     assert.doesNotMatch(text, /secrets\b|environment:|pull_request_target|: write/, name);
     assert.match(text, /^permissions:\n {2}contents: read$/m);
     assert.equal(text.match(/persist-credentials: false/g).length, text.match(/actions\/checkout/g).length, name);
     for (const [, command] of text.matchAll(/run: (\|\n(?: {10,}.*\n)+|.*)/g)) assert.doesNotMatch(command, /\$\{\{/, name);
   }
+});
+
+test("登录页截图的触发条件里,每个文件都还在", async () => {
+  const listed = [...(await workflow("login-shots.yml")).matchAll(/^ {6}- "(.+)"$/gm)].map((m) => m[1]);
+  assert.equal(listed.length, 4);
+  for (const file of listed) assert.ok(existsSync(path.join(repo, file)), file);
 });
 
 test("App 用到的网站文件都写在 Mobile checks 的触发条件里", async () => {

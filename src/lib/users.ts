@@ -3,7 +3,7 @@ import { adminEmail, checkAdminLogin, isLocked, normalizeEmail, recordFailure, s
 import { sql } from "./db";
 import type { ErrorKey, Locale } from "./i18n";
 import { CODE_TTL_S, RESEND_COOLDOWN_S } from "./login-code";
-import { sendLoginCode } from "./mail";
+import { sendLoginCode, sendOwnerNotice } from "./mail";
 import { hashPassword, validPassword, verifyPassword } from "./password";
 
 /** 登录/注册/解锁失败的原因,接口按语言翻译成提示 */
@@ -66,12 +66,6 @@ export async function requestCode(input: unknown, ip: string, locale: Locale, si
     where ip = ${ip} and created_at > now() - interval '1 hour'`;
   if (count >= CODES_PER_IP_HOUR) throw new AuthError("tooManyCodes");
 
-  // 站长只用密码登录:看起来和发码成功一样,但不存也不发,别人无法借此认出站长邮箱
-  if (email === adminEmail()) {
-    await sql`insert into code_sends (ip) values (${ip})`;
-    return;
-  }
-
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   await sql`insert into login_codes (email, code_hash, ip, attempts, expires_at, created_at)
     values (${email}, ${codeHash(email, code)}, ${ip}, 0, now() + ${CODE_TTL_S} * interval '1 second', now())
@@ -81,7 +75,8 @@ export async function requestCode(input: unknown, ip: string, locale: Locale, si
   await sql`delete from code_sends where created_at < now() - interval '1 day'`;
 
   try {
-    await sendLoginCode(display, code, locale);
+    // 站长只用密码登录,收到的是不带验证码的提醒。同样等信发完,不让人从快慢认出站长邮箱
+    await (email === adminEmail() ? sendOwnerNotice(display) : sendLoginCode(display, code, locale));
   } catch (err) {
     console.error(err);
     await sql`delete from login_codes where email = ${email}`;
@@ -93,7 +88,8 @@ export async function requestCode(input: unknown, ip: string, locale: Locale, si
  * 校验验证码:老用户直接登录,新邮箱建账号(= 注册完成)。
  * 注册时带着密码一起提交,只有新账号才保存;老用户带了密码也不改,原来没设过密码的也不设,要改去「我的账号」。
  * 新账号带了有效邀请码时,邀请人永久解锁全部模板。
- * 先查验证码再查邀请码:验证码不对时不透露邀请码对不对。检查都通过后才作废验证码
+ * 先查验证码再查邀请码:验证码不对时不透露邀请码对不对。检查都通过后才作废验证码。
+ * 站长只能用密码登录:每一步和别的邮箱一样,只是验证码填对也当填错,不透露这是站长邮箱
  */
 export async function verifyCode(
   input: unknown,
@@ -102,15 +98,13 @@ export async function verifyCode(
   { invite, inviteFromCookie, marketing, password }: { invite?: string; inviteFromCookie?: string; marketing: boolean; password?: unknown },
 ) {
   const { email, display } = parseEmail(input);
-  // 站长只能用密码登录(配置之前留下的验证码也不认);提示和验证码失效一样,不透露这是站长邮箱
-  if (email === adminEmail()) throw new AuthError("codeExpired");
   // 密码不合格要在用掉验证码之前提示
   if (password !== undefined && !validPassword(password)) throw new AuthError("passwordTooShort");
 
   const [row] = await sql<{ code_hash: string; attempts: number; expired: boolean }[]>`
     select code_hash, attempts, expires_at < now() as expired from login_codes where email = ${email}`;
   if (!row || row.expired || row.attempts >= CODE_MAX_ATTEMPTS) throw new AuthError("codeExpired");
-  if (typeof code !== "string" || !safeEqual(codeHash(email, code.trim()), row.code_hash)) {
+  if (typeof code !== "string" || !safeEqual(codeHash(email, code.trim()), row.code_hash) || email === adminEmail()) {
     await sql`update login_codes set attempts = attempts + 1 where email = ${email}`;
     throw new AuthError("wrongCode");
   }

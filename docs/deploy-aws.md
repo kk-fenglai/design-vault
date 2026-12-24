@@ -72,6 +72,7 @@ pm2 restart design-vault
 ## 6. Nginx、域名、HTTPS
 
 - Nginx 配置照 deploy.md 第 4 节,**包括「让 nginx 直接托管模板文件」**,封面和预览不经过 Node,切换更快
+- 前面的服务器必须覆盖访客自己带来的 `X-Forwarded-For`,否则按网络地址的锁可以被伪造。说明和前提见 deploy.md 第 4 节
 - 买好域名后加一条 A 记录指向固定 IP,再按 deploy.md 第 5 节跑 certbot
 - 没有域名之前可以用 `http://<固定 IP>` 浏览前台,但**后台登不进去**:登录 cookie 带 Secure,只在 HTTPS 下生效
 
