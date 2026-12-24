@@ -176,7 +176,8 @@ const BANDS: { bg: string; fg: string; line1: string; line2: string; button: str
   { bg: "bg-amber", fg: "text-rust", line1: "Casting", line2: "Want to be on television?", button: "Apply to cast" },
 ];
 
-const H = "font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[72px]";
+const BIG = "font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]";
+const H = `${BIG} max-md:text-[72px]`;
 const LEAD = "font-serif text-[39px] font-medium leading-none tracking-[-0.02em]";
 const BODY = "font-sans text-[16.5px] leading-[1.2] tracking-[-0.02em]";
 
@@ -240,10 +241,10 @@ function useTrack(onProgress: ProgressFn) {
 
 function useScrollEngine() {
   useEffect(() => {
-    // wider than 1440: zoom the whole 1440x900 layout up, limited by height so nothing is cut off
+    // fit the whole 1440x900 layout to the window, limited by height so nothing is cut off; below 1024 it stays at 1
     const fit = () => {
       const w = window.innerWidth;
-      const k = w > 1440 ? Math.max(1, Math.min(w / 1440, window.innerHeight / 900)) : 1;
+      const k = w >= 1024 ? Math.max(0.7, Math.min(w / 1440, window.innerHeight / 900)) : 1;
       const d = document.documentElement;
       d.style.zoom = String(k);
       d.style.setProperty("--z", String(k));
@@ -664,12 +665,12 @@ function ContactScene() {
               animate={{ flexBasis: expanded === i ? "773px" : "300px" }}
               transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             >
-              <div className="relative h-[300px] max-md:h-auto">
+              <div className="relative h-[300px] max-md:h-auto max-md:px-6">
                 <h2 className={`absolute left-[102px] top-[60px] ${H} max-md:static`}>{t(b.line1)}</h2>
                 <Arrow size={140} className="absolute right-[102px] top-[82px] max-md:hidden" />
               </div>
-              <div className="pb-[60px] pl-[102px] max-md:pl-6">
-                <h3 className={`w-[1058px] ${H} max-md:w-auto max-md:text-[56px]`}>{t(b.line2)}</h3>
+              <div className="pb-[60px] pl-[102px] max-md:px-6">
+                <h3 className={`w-[1058px] ${BIG} max-md:w-auto max-md:text-[56px]`}>{t(b.line2)}</h3>
                 <div className="mt-10">
                   <Button variant="black">{t(b.button)}</Button>
                 </div>
