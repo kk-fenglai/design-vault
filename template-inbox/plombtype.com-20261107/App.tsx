@@ -450,7 +450,7 @@ function NewspaperTester() {
   return (
     <section data-tone="dark" className="flex flex-col bg-white px-4 pb-6 pt-8 md:min-h-[1178px] md:px-6">
       <Art svg={ART.mobile} />
-      <Sample tester={tester} className="mt-6 max-h-[9.6em] overflow-hidden font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]">{t(STORY)}</Sample>
+      <Sample tester={tester} className="mt-6 -mr-[0.12em] max-h-[9.6em] overflow-hidden pr-[0.12em] font-display leading-[1.2] text-cherry [--base:26px] md:[--base:4.45vw]">{t(STORY)}</Sample>
       <div className="mt-auto pt-8 text-center"><Toolbar tester={tester} justify="justify-center" /></div>
     </section>
   );
@@ -502,7 +502,7 @@ function AdTesterOne() {
     <section data-tone="dark" className="grid grid-cols-1 gap-4 bg-white p-4 md:min-h-[680px] md:grid-cols-12 md:gap-8">
       <div className="flex flex-col md:col-span-7">
         <Toolbar tester={tester} justify="justify-start" />
-        <Sample tester={tester} className="mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]">{t(AD1)}</Sample>
+        <Sample tester={tester} className="mt-6 -mr-[0.12em] max-h-[6.9em] overflow-hidden pr-[0.12em] font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]">{t(AD1)}</Sample>
       </div>
       <Art svg={ART.pogo} className="flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:col-span-5" />
     </section>
@@ -517,7 +517,7 @@ function AdTesterTwo() {
       <Art svg={ART.top} className="order-2 flex aspect-square items-center justify-center rounded-[21.6px] bg-paper md:order-1 md:col-span-5" />
       <div className="order-1 flex flex-col md:order-2 md:col-span-7">
         <Toolbar tester={tester} justify="justify-start" />
-        <Sample tester={tester} className="mt-6 max-h-[6.9em] overflow-hidden font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]">{t(AD2)}</Sample>
+        <Sample tester={tester} className="mt-6 -mr-[0.12em] max-h-[6.9em] overflow-hidden pr-[0.12em] font-display leading-[1.15] text-cherry [--base:30px] md:[--base:4.2vw]">{t(AD2)}</Sample>
       </div>
     </section>
   );
