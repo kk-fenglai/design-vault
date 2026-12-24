@@ -59,7 +59,7 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 
 | 站 | 范围 / 分类 | 分数(计分方式) | 结论 | 剩余 WARN | 替代 | 目录 |
 
-- 达标的:写「可以上传」,附 README 里的上传步骤位置
+- 达标的:写「可以上传」,附 README「上传」一节的命令
 - 未达标的:列剩余 WARN 和 README 里的解释,**问用户**哪些接受例外、哪些丢掉(用户选丢掉的目录再删,台账记 `status: "丢弃"`)
 - 失败的:原因一行
 - 最后一句:「要继续下一批吗?队列里还有 N 个初筛通过的候选。」
@@ -75,7 +75,7 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 5. 给用户一行:「本批 3 个站、7 块:velt.dev(导航栏 82、FAQ 78)、orchid.ai(页脚 80、数据展示 76)、…。开始做,做完汇总。」然后开始
 6. **子代理**:用 `references/brief.md` 的「功能区 brief」,一个站一个子代理;brief 里写死要做哪几块(序号 + 分类 + 截图里看到的骨架一句),子代理走 site-to-template 的 `batch-sections.md`,不勾选、不问。序号是 screen.mjs 的 extract.js 序号,子代理自己采集后序号可能变,按描述对上
 7. 回来后**每块各记一条台账**(`scope: "section"`、`category`、`sectionIndex`、`dir` 是 `{domain}-{slug}-{yyyymmdd}`);核对 7 个文件、域名泄漏、commit 同整站流程;一块没达标不影响同站其他块
-8. 汇总表按块列,一行一块;「可以上传」的写明上传时选「功能区模板」+ 分类
+8. 汇总表按块列,一行一块;「可以上传」的写明分类
 
 规则:
 
@@ -91,9 +91,9 @@ node {skills}/site-scout/scripts/screen.mjs {sc}/candidates.json {sc}/screen.jso
 
 ## 红线(和 site-to-template 一致)
 
-- 只借视觉语言,不复制对方的代码、文案、素材;原站截图和缩略图只存 scratchpad,批次结束删
+- 只借视觉语言,不复制对方的代码、文案、素材;原站截图和缩略图只存 scratchpad。缩略图批次结束删;原站截图关卡通过的随时清理,没过的等用户决定丢掉或接受例外后再删
 - 不绕过人机验证、不伪装 UA 去撞被拦的站;画廊也只取公开列表页,每页之间停 300ms
-- 不自动上传到 Design Vault 后台(没有密码,也不该有);上传保持手动
+- 不自动上传:用户说了才运行「Upload template」工作流(site-to-template 的 SKILL.md 第 6 步末尾)
 - 不要为了分数改原站对照数据或用 `--map` 凑;分数是什么就记什么
 
 ## 异常

@@ -9,6 +9,20 @@
 - 查清本机和 GitHub 结果不同的原因:headless shell 把字宽取整,折行会不同。本机改用完整版 Chrome
 - 模板没有改动。说明见 `references/gate.md`「放行名单」
 
+## 2026-12-24 · 做模板的说明去掉过时步骤:上传、清理时间、提示词分节、字体样例
+
+- 上传只写一条路:「Upload template」工作流。README 模板、交接、批量功能区、`site-scout`、`CLAUDE.md`、`docs/deploy-vercel.md` 里的旧说法一起改,补上必填的 `track`。后台 `/admin/upload` 没变,站长自己照样能用
+- 原站采集文件等质量关卡通过后才删,规则只写在 `SKILL.md`「质量关卡」第 5 条,别处都指过去。以前有几处写第 5 步或打分后就删,关卡没过要重来时就没有数据可比了。`site-scout` 给子代理的 brief 也改了:没过就留着,并写明路径和卡在哪几项
+- `preview-recipe.md`、`verify.md` 按名字指提示词的分节(Global styles、Motion),不再按旧格式的段落编号
+- `abstract-rules.md` 的样例改成 Söhne 换 Geist,和映射表一致。新测试 `scripts/skill-docs.test.mjs` 检查样例和映射表
+- 只改说明,没有改规则、关卡和模板
+
+## 2026-12-24 · 手机 App 的条款和隐私说明改用网站的名字
+
+- App 的「服务条款」「隐私政策」改成「使用条款」「隐私说明」,英文是 Terms of use、Privacy notice。以前同一个页面在 App 和网站有两个名字。条款内容和链接没变
+- App 自己那份名字删掉,注册页和「我的」页直接用网站 `i18n.ts` 的
+- 单元测试 `mobile/src/lib/i18n.test.ts` 拦住 App 再另写名字;走查加 4 步,中英文各查注册页和「我的」页
+
 ## 2026-12-24 · 登录页说清会建账号,邀请链接能直接粘贴,外人认不出站长邮箱
 
 - 验证码登录写明:邮箱还没注册过的,验证通过后会直接创建账号。和 App 用同一句

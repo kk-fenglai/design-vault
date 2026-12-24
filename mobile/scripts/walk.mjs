@@ -3,6 +3,7 @@
 // The browser comes from the template checks: run npm ci in .claude/skills/site-to-template/scripts first.
 import fs from 'node:fs';
 import { launch } from '../../.claude/skills/site-to-template/scripts/gate/launch.mjs';
+import { messages as site } from '../../src/lib/i18n.ts';
 import { item, LICENSED, SAMPLE, SESSION, start, stayLocal } from './fake-api.mjs';
 
 const [dist, out, only] = process.argv.slice(2);
@@ -114,6 +115,14 @@ await step('37 signing up with an address that has an account says so, then goes
 await step('38 from that notice to Profile, or back to the template', async () => { state.isNew = false; await fromTemplate('Sign up with email'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-continue'); await backOnTemplate(); await page.evaluate(() => localStorage.removeItem('dv.session')); await open('/signup'); await fillSignup(); await tap('su-go'); await typeCode(); await tap('exists-profile'); await shows('member-card'); });
 const opens = async (label) => { const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).first().click()]); await popup.waitForURL(/^https/); const url = popup.url(); await popup.close(); return url.replace('https://design-vault-chi.vercel.app', ''); };
 await step('39 code login says it creates an account, with terms and privacy in the language of the app', async () => { await open('/login'); await id('li-email').fill('test@gmail.com'); await text('忘记密码').click(); await see('如果这个邮箱还没注册过，验证通过后会直接创建账号。'); await see('继续即表示你已阅读'); same([await opens('隐私说明'), await opens('使用条款')], ['/privacy?lang=zh', '/terms?lang=zh'], 'links'); }, { lang: 'zh' });
+for (const [lang, signup, profile] of [['en', '46', '47'], ['zh', '48', '49']]) {
+  const named = async (terms, privacy) => {
+    same([await opens(terms), await opens(privacy)], [`/terms?lang=${lang}`, `/privacy?lang=${lang}`], 'links');
+    await page.getByRole('link', { name: terms, exact: true }).filter({ visible: true }).evaluate((link) => link.scrollIntoView({ block: 'center' }));
+  };
+  await step(`${signup} sign-up names the terms and the privacy notice like the website, ${lang}`, async () => { await open('/signup'); await named(site[lang].login.terms, site[lang].login.privacy); }, { lang });
+  await step(`${profile} Profile names them like the website, ${lang}`, async () => { await open('/profile'); await named(site[lang].terms.title, site[lang].privacy.title); }, { lang });
+}
 
 let clockOn = false;
 const clock = async () => { if (!clockOn) await page.clock.install(); clockOn = true; };
