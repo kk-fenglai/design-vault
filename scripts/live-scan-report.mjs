@@ -4,7 +4,7 @@
 // 所以这里不挑「要删掉什么」,只从固定的几个取值里选,其余一律不读。
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { LIMITS } from "../.claude/skills/site-to-template/scripts/gate/limits.mjs";
+import { LEVELS, LIMITS } from "../.claude/skills/site-to-template/scripts/gate/limits.mjs";
 
 /** 和 gate/finish-checks.mjs 的 VIEWS、MIN_MARGIN 相同;那个文件要装 playwright 才能导入,由测试核对 */
 export const WIDTHS = [1440, 1366, 1280, 768, 390];
@@ -26,6 +26,7 @@ export const PROBLEMS = new Map([
   ["allow-near", { label: "放行名单里的条目这次刚好没过线", blocks: false }],
   ["edge-gap-narrow", { label: "正文离屏幕边偏窄", blocks: false }],
   ["control-overlap", { label: "按钮压字", blocks: false }],
+  ["text-overlap", { label: "两段字叠在一起", blocks: LEVELS["text-overlap"] === "block" }],
   ["label-wrap", { label: "短标签断行", blocks: false }],
   ["maybe-placeholder", { label: "像是占位句", blocks: false }],
   ["repeated-text", { label: "同一句重复 3 次以上", blocks: false }],

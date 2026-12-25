@@ -15,6 +15,7 @@ export const LEVELS = {
   "text-cut": "block",
   "edge-gap": "block", // only under MIN_MARGIN; between that and the suggested gap it always reminds
   "control-overlap": "remind",
+  "text-overlap": "remind", // part of check 18; the owner decides whether it blocks
   "label-wrap": "remind",
   placeholder: "block", // only lines that cannot be anything but a leftover; the rest always reminds
   "page-weight": "remind",

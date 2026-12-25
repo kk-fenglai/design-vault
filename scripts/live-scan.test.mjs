@@ -182,7 +182,7 @@ test("贴边分两档,和关卡的拦截线一致", async () => {
   assert.deepEqual(views.map((v) => v.width), reporter.WIDTHS);
   assert.deepEqual(views.filter((v) => v.zh).map((v) => v.width), reporter.ZH_WIDTHS);
   assert.equal(Number(finish.match(/MIN_MARGIN = (\d+)/)[1]), reporter.MIN_MARGIN);
-  for (const [type, level] of [["text-cut", "text-cut"], ["edge-gap", "edge-gap"], ["placeholder-text", "placeholder"], ["control-overlap", "control-overlap"], ["label-wrap", "label-wrap"], ["page-weight", "page-weight"], ["css-cut", "copied-css"], ["css-missing", "copied-css"], ["css-text", "copied-css"], ["css-known-fixed", "copied-css"]]) {
+  for (const [type, level] of [["text-cut", "text-cut"], ["edge-gap", "edge-gap"], ["placeholder-text", "placeholder"], ["control-overlap", "control-overlap"], ["text-overlap", "text-overlap"], ["label-wrap", "label-wrap"], ["page-weight", "page-weight"], ["css-cut", "copied-css"], ["css-missing", "copied-css"], ["css-text", "copied-css"], ["css-known-fixed", "copied-css"]]) {
     assert.equal(reporter.PROBLEMS.get(type).blocks, LEVELS[level] === "block", type);
   }
 });

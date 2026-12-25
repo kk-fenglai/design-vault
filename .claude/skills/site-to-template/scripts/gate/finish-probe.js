@@ -65,14 +65,17 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
   };
   // Where the glyphs really paint: the inline box starts one font ascent above the baseline, the canvas knows the ink around it.
   // Sideways the page's own width counts: the canvas knows nothing of scaleX, font-stretch or word-spacing.
-  const inkOf = (r, el) => {
+  const placed = (r, el) => {
     const cs = style(el);
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
     const m = ctx.measureText(shownAs(r.text, cs).trim());
     const k = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
     const kx = m.width ? (r.right - r.left) / m.width : k;
-    const base = r.top + m.fontBoundingBoxAscent * k;
+    return { m, k, kx, base: r.top + m.fontBoundingBoxAscent * k };
+  };
+  const inkOf = (r, el) => {
+    const { m, k, kx, base } = placed(r, el);
     return { top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k, left: r.left - m.actualBoundingBoxLeft * kx, right: r.left + m.actualBoundingBoxRight * kx };
   };
   const splitLines = (node) => {
@@ -119,7 +122,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
 
   // Where texts found earlier are now: against the window, against the boxes that cut them, and whether every stroke shows.
   if (follow) return follow.map((key) => {
-    const { node, line: n } = window.__finishFound.get(key);
+    const { node, line: n, other } = window.__finishFound.get(key);
     const el = node.parentElement;
     if (!el?.isConnected) return null;
     const range = document.createRange();
@@ -128,8 +131,12 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     const line = rects.length ? linesOf(node, rects)[n] : null;
     if (!line) return null;
     const cs = style(el), size = parseFloat(cs.fontSize), clips = clippers(el), ink = inkOf(line, el);
+    const beside = document.createRange();
+    if (other) beside.selectNodeContents(other);
+    const o = other && beside.getBoundingClientRect();
     return {
       left: rects[0].left,
+      apart: o ? [rects[0].left - o.left, rects[0].top - o.top] : [],
       offsets: clips.flatMap((c) => [ink.left - c.left, ink.top - c.top]),
       gone: clips.some((c) => c.bottom <= 0 || c.top >= H),
       whole: ink.top >= 0 && ink.bottom <= H && ink.left >= 0 && ink.right <= W && opacity(el) >= 0.3
@@ -138,7 +145,7 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     };
   });
 
-  const texts = [];
+  const laid = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode()); ) {
     const el = node.parentElement;
@@ -155,16 +162,16 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     if (!cs.writingMode.startsWith("horizontal")) continue;
     // Screen-reader-only text lives in a 1px box.
     if (clippers(el).some((c) => c.right - c.left < 3 || c.bottom - c.top < 3)) continue;
-    if (!rects.some((r) => r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && onScreen(el, r))) continue;
-    texts.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
+    laid.push({ node, el, cs, rects, sideways, size: parseFloat(cs.fontSize) });
   }
+  const texts = laid.filter((t) => t.rects.some((r) => r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && onScreen(t.el, r)));
 
-  const add = (type, t, r, amount, { extra = "", by, line = 0, near = false, atWindow = false } = {}) => {
+  const add = (type, t, r, amount, { extra = "", by, line = 0, near = false, atWindow = false, other, areas } = {}) => {
     const key = `${type}|${path(t.el)}|${[...t.el.childNodes].indexOf(t.node)}|${extra}${near ? "|near" : ""}`;
-    (window.__finishFound ??= new Map()).set(key, { node: t.node, line, atWindow });
+    (window.__finishFound ??= new Map()).set(key, { node: t.node, line, atWindow, other });
     out.push({
       type, key, text: t.node.nodeValue.trim().replace(/\s+/g, " ").slice(0, 60),
-      amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by, near,
+      amount: Math.round(amount * 10) / 10, size: Math.round(t.size), extra, by, near, areas,
       rect: { x: r.left, y: r.top, width: r.right - r.left, height: (r.bottom ?? r.top + r.height) - r.top },
     });
   };
@@ -285,6 +292,81 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     }
   }
 
+  // text-overlap: two texts printed over each other, strokes on strokes. Whether both are to be seen there is asked of the picture (both-seen.mjs):
+  // elementsFromPoint leaves out layers that take no clicks, and text that sticks out of its own box (Fine Signals).
+  const rgba = cached((color) => {
+    const c = new OffscreenCanvas(1, 1).getContext("2d");
+    c.fillStyle = color;
+    c.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = c.getImageData(0, 0, 1, 1).data;
+    return [r, g, b, a / 255];
+  });
+  const fill = (t) => rgba(t.cs.webkitTextFillColor);
+  const paper = cached((el) => (!el ? [255, 255, 255] : alpha(style(el).backgroundColor) > 0.9 ? rgba(style(el).backgroundColor) : paper(el.parentElement)));
+  const light = (t) => {
+    const [r, g, b, a] = fill(t), cover = a * opacity(t.el), under = paper(t.el);
+    const [x, y, z] = [r, g, b].map((v, i) => (v * cover + under[i] * (1 - cover)) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * x + 0.7152 * y + 0.0722 * z;
+  };
+  const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  // What a line may call its own: its ink, inside its own line height and its frames. Rows set tightly on purpose touch only outside of it.
+  const rowsOf = cached((t) => linesOf(t.node, t.rects).map((line) => {
+    const ink = inkOf(line, t.el), { m, k } = placed(line, t.el);
+    const half = ((t.cs.lineHeight === "normal" ? m.fontBoundingBoxAscent + m.fontBoundingBoxDescent : parseFloat(t.cs.lineHeight)) * k) / 2, middle = line.top + line.height / 2;
+    const room = { line, left: ink.left, right: ink.right, top: Math.max(ink.top, middle - half), bottom: Math.min(ink.bottom, middle + half) };
+    for (const c of clippers(t.el)) {
+      if (c.x) Object.assign(room, { left: Math.max(room.left, c.left), right: Math.min(room.right, c.right) });
+      if (c.y) Object.assign(room, { top: Math.max(room.top, c.top), bottom: Math.min(room.bottom, c.bottom) });
+    }
+    return room;
+  }));
+  const shared = (p, q) => ({ left: Math.max(p.left, q.left), right: Math.min(p.right, q.right), top: Math.max(p.top, q.top), bottom: Math.min(p.bottom, q.bottom) });
+  const meets = (h) => h.right - h.left >= 4 && h.bottom - h.top >= 3;
+  const strokes = (t, line, hit) => {
+    const { k, kx, base } = placed(line, t.el), w = Math.ceil(hit.right - hit.left), h = Math.ceil(hit.bottom - hit.top);
+    const c = new OffscreenCanvas(w, h).getContext("2d");
+    Object.assign(c, { font: ctx.font, letterSpacing: ctx.letterSpacing });
+    c.setTransform(kx, 0, 0, k, line.left - hit.left, base - hit.top);
+    c.fillText(shownAs(line.text, t.cs).trim(), 0, 0);
+    return c.getImageData(0, 0, w, h).data.filter((_, i) => i % 4 === 3).map((a) => (a > 127 ? 1 : 0));
+  };
+  /** How many pixels each one's strokes cover in the shared area, and which share of the smaller one lies on the other. */
+  const press = (a, b, p, q, hit) => {
+    const one = strokes(a, p.line, hit), two = strokes(b, q.line, hit), sum = (list) => list.reduce((n, v) => n + v, 0);
+    const ink = [sum(one), sum(two)];
+    return { ink, touch: sum(one.map((v, i) => v & two[i])) / Math.max(1, Math.min(...ink)) };
+  };
+  const heading = (t) => t.el.closest("h1, h2, h3, h4, h5, h6, [role=heading]");
+  const words = (t) => t.node.nodeValue.trim().replace(/\s+/g, " ");
+  // Why two texts whose lines meet are still fine; empty when they are not.
+  const meant = (a, b, p, q, touch) => {
+    if (heading(a) && heading(a) === heading(b)) return "same heading";
+    if (words(a) === words(b) && Math.abs(p.left - q.left) < a.size * 0.25 && Math.abs(p.top - q.top) < a.size * 0.25) return "an effect made of copies";
+    if (Math.max(a.size, b.size) >= Math.min(a.size, b.size) * 2 && contrast(a, b) >= 3) return "small type on a big word in another colour";
+    return touch < 0.05 ? "strokes do not touch" : "";
+  };
+  // A fill that is mostly see-through is outlined or gradient type: its colour is not known here.
+  const printed = laid.filter((t) => !t.sideways && !decorative(t.el) && (atTop || !pinned(t.el)) && t.cs.mixBlendMode === "normal" && fill(t)[3] >= 0.3)
+    .map((t) => ({ t, left: Math.min(...t.rects.map((r) => r.left)), right: Math.max(...t.rects.map((r) => r.right)), top: Math.min(...t.rects.map((r) => r.top)), bottom: Math.max(...t.rects.map((r) => r.bottom)) }));
+  printed.forEach((one, n) => {
+    for (const two of printed.slice(n + 1)) {
+      const a = one.t, b = two.t;
+      if (!meets(shared(one, two)) || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const areas = [];
+      for (const [p, q, hit] of rowsOf(a).flatMap((p) => rowsOf(b).map((q) => [p, q, shared(p, q)]))) {
+        const x = (hit.left + hit.right) / 2, y = (hit.top + hit.bottom) / 2;
+        if (!meets(hit) || x < 0 || x >= W || y < 0 || y >= H) continue;
+        const { ink, touch } = press(a, b, p, q, hit);
+        if (!meant(a, b, p, q, touch)) areas.push({ x: hit.left, y: hit.top, width: hit.right - hit.left, height: hit.bottom - hit.top, ink });
+      }
+      if (!areas.length) continue;
+      const [{ x, y, width, height }] = areas;
+      // The opacity is part of the key: slides that fade into each other never stay the same.
+      const faded = Math.round(opacity(a.el) * 50) + Math.round(opacity(b.el) * 50) / 100;
+      add("text-overlap", a, { left: x, right: x + width, top: y, bottom: y + height }, Math.min(width, height), { extra: `${path(b.el)}|${[...b.el.childNodes].indexOf(b.node)}|${faded}`, by: words(b).slice(0, 60), other: b.node, areas });
+    }
+  });
+
   // label-wrap
   const LABEL = "button, [role=button], [role=tab], [data-lang], label, summary, nav a, header a, [class*=btn i], [class*=button i], [class*=badge i], [class*=pill i], [class*=chip i], [class*=tag i]";
   for (const t of texts) {
@@ -296,6 +378,33 @@ window.__finishProbe = ({ minMargin, atTop, follow, slack = 0 }) => {
     if (short && tops.size >= 2) add("label-wrap", t, { left: Math.min(...t.rects.map((r) => r.left)), right: Math.max(...t.rects.map((r) => r.right)), top: Math.min(...t.rects.map((r) => r.top)), bottom: Math.max(...t.rects.map((r) => r.bottom)) }, tops.size);
   }
   return out;
+};
+
+// Makes the first (0) or second (1) text of a text-overlap see-through; null shows both again but keeps their transitions off, so that
+// nothing fades between two pictures. Without a number everything is put back.
+window.__finishHide = (key, hide) => {
+  const CLEAR = { color: "transparent", "-webkit-text-fill-color": "transparent", "-webkit-text-stroke-color": "transparent", "text-decoration-color": "transparent", "text-shadow": "none" };
+  const { node, other } = window.__finishFound.get(key), both = [node.parentElement, other.parentElement];
+  if (!window.__finishStill) {
+    window.__finishStill = new CSSStyleSheet();
+    window.__finishStill.replaceSync(":is([data-finish-still], [data-finish-still] *) { transition: none !important; }");
+    document.adoptedStyleSheets.push(window.__finishStill);
+  }
+  for (const el of both) el?.setAttribute("data-finish-still", "");
+  for (const { el, bare, old } of window.__finishHidden ?? []) {
+    for (const [name, value, priority] of old) el.style.setProperty(name, value, priority);
+    if (bare && !el.style.length) el.removeAttribute("style");
+  }
+  window.__finishHidden = [];
+  const el = both[hide];
+  if (el) {
+    window.__finishHidden.push({ el, bare: !el.hasAttribute("style"), old: Object.keys(CLEAR).map((name) => [name, el.style.getPropertyValue(name), el.style.getPropertyPriority(name)]) });
+    for (const [name, value] of Object.entries(CLEAR)) el.style.setProperty(name, value, "important");
+  }
+  if (hide !== undefined) return;
+  // The colours have to be back before transitions are, or they would fade in.
+  document.body.getBoundingClientRect();
+  for (const one of both) one?.removeAttribute("data-finish-still");
 };
 
 // Which of these findings are only on their way past: text that a scroll effect carries across a clipping box or the window's side.
@@ -313,7 +422,10 @@ window.__finishPassing = async (keys) => {
   const moves = (i, by) => nearby.length > 0 && nearby.every((at) => at[i] && start[i] && by(at[i], start[i]));
   const atSide = (key) => key.startsWith("edge-gap") || window.__finishFound.get(key).atWindow;
   const passing = keys.filter((key, i) => atSide(key) && moves(i, (a, b) => Math.abs(a.left - b.left) > 1));
-  let cut = keys.filter((key, i) => !atSide(key) && home >= nudge && moves(i, (a, b) => a.offsets.some((v, n) => Math.abs(v - b.offsets[n]) > 1)));
+  // Two texts that pass over each other move apart whichever way the page scrolls.
+  const pair = (key) => key.startsWith("text-overlap");
+  passing.push(...keys.filter((key, i) => pair(key) && home >= nudge && moves(i, (a, b) => a.apart.some((v, n) => Math.abs(v - b.apart[n]) > 1))));
+  let cut = keys.filter((key, i) => !atSide(key) && !pair(key) && home >= nudge && moves(i, (a, b) => a.offsets.some((v, n) => Math.abs(v - b.offsets[n]) > 1)));
   for (const step of [-innerHeight / 10, innerHeight / 10]) {
     let left = cut;
     for (let y = home + step, n = 0; left.length && y >= 0 && y <= last && n < 150; y += step, n++) {
