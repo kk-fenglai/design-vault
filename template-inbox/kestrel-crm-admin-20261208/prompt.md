@@ -108,14 +108,14 @@ Outer padding 4px.
   - Toolbar row: tabs "Mine", "I'm on", "My team's" on the left; on the right, primary buttons "+ New customer", "Import" (upload icon), "Export" (download icon), a 4px gap, then round tool buttons for search (filled), refresh, full screen and column settings (gear).
   - Columns: Customer name, Source (plain tag), Label (coloured tag or empty), Mobile, Phone, Email, Level (badge), Owner, Next contact, Actions.
   - Data (name · source · label · mobile · phone · email · level · industry · owner · next contact · deal status · created · tabs):
-    1. Harbor Sporting Goods Co. · Referral · Price-sensitive (amber) · 17754562029 · 0571-8820 3316 · buyer@harbor-sports.cn · A · Retail · Zhang Jianguo · 2026-12-09 10:00 · Open · 2026-10-25 07:43 · Mine, My team's
-    2. Evergreen Property Services · Ads · Long-term nurture (plain) · 18683617641 · — · ops@evergreen-pm.cn · B · Real estate · Wang Fang · 2026-12-12 15:30 · Open · 2026-10-28 14:10 · I'm on, My team's
-    3. Web inquiry · Mr. Zhou · Phone inquiry · — · 18782134502 · — · — · A · Manufacturing · Zhang Jianguo · 2026-12-08 16:00 · Open · 2026-11-02 09:21 · Mine, My team's
-    4. Online signup · Manager Xu · Online signup · — · 18763101927 · — · xu.m@outlook.com · B · Education · Zhao Lei · 2026-12-15 11:00 · Open · 2026-11-06 18:02 · My team's
-    5. Cold visit · Manager He · Online inquiry · Decision maker (blue) · 18992639507 · 029-8561 2240 · — · C · Manufacturing · Sun Li · 2026-12-18 09:30 · Open · 2026-11-10 10:45 · I'm on, My team's
-    6. Referral · Mr. Xie · Online signup · — · 15853749892 · — · — · C · Retail · Zhou Hang · 2026-12-20 14:00 · Open · 2026-11-14 16:37 · My team's
-    7. Cold visit · Mr. Deng · Booked visit · High intent (green) · 18625283264 · — · deng@lingfeng-tech.cn · A · Manufacturing · Zhang Jianguo · 2026-12-08 14:30 · Won · 2026-11-19 11:12 · Mine, My team's
-    8. Lumen Medical Devices · Trade show · High intent (green) · 13916752208 · 021-6432 7781 · purchasing@lumen-med.cn · B · Healthcare · Wang Fang · 2026-12-11 10:30 · Open · 2026-11-27 08:55 · My team's
+    1. Harbor Sporting Goods Co. · Referral · Price-sensitive (amber) · 177****0001 · 0571-****0001 · buyer@harbor-sports.example · A · Retail · Zhang Jianguo · 2026-12-09 10:00 · Open · 2026-10-25 07:43 · Mine, My team's
+    2. Evergreen Property Services · Ads · Long-term nurture (plain) · 186****0002 · — · ops@evergreen-pm.example · B · Real estate · Wang Fang · 2026-12-12 15:30 · Open · 2026-10-28 14:10 · I'm on, My team's
+    3. Web inquiry · Mr. Zhou · Phone inquiry · — · 187****0003 · — · — · A · Manufacturing · Zhang Jianguo · 2026-12-08 16:00 · Open · 2026-11-02 09:21 · Mine, My team's
+    4. Online signup · Manager Xu · Online signup · — · 187****0004 · — · xu.m@example.com · B · Education · Zhao Lei · 2026-12-15 11:00 · Open · 2026-11-06 18:02 · My team's
+    5. Cold visit · Manager He · Online inquiry · Decision maker (blue) · 189****0005 · 029-****0005 · — · C · Manufacturing · Sun Li · 2026-12-18 09:30 · Open · 2026-11-10 10:45 · I'm on, My team's
+    6. Referral · Mr. Xie · Online signup · — · 158****0006 · — · — · C · Retail · Zhou Hang · 2026-12-20 14:00 · Open · 2026-11-14 16:37 · My team's
+    7. Cold visit · Mr. Deng · Booked visit · High intent (green) · 186****0007 · — · deng@lingfeng-tech.example · A · Manufacturing · Zhang Jianguo · 2026-12-08 14:30 · Won · 2026-11-19 11:12 · Mine, My team's
+    8. Lumen Medical Devices · Trade show · High intent (green) · 139****0008 · 021-****0008 · purchasing@lumen-med.example · B · Healthcare · Wang Fang · 2026-12-11 10:30 · Open · 2026-11-27 08:55 · My team's
   - "Mine" is selected whenever Customers is opened from the menu. The pager total follows the visible rows.
 
 ## 7. Customer detail
