@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { getLocale, getMessages } from "@/lib/locale";
-import { siteUrl } from "@/lib/seo";
+import { siteUrl } from "@/lib/site-url";
 import { siteConfig } from "@/lib/site-config";
 import { TOOLS } from "@/lib/tool-names";
 import "./globals.css";
