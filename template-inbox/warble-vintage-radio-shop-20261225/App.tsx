@@ -28,6 +28,7 @@ const CONTENT = {
     buy: { en: "See this one", zh: "看看这台" },
     hint: { en: "Turn the dial: scroll or pull", zh: "滚动或拖动，换一台收音机" },
     details: { en: "View details", zh: "查看详情" },
+    unit: { en: "MHz", zh: "兆赫" },
     show: { en: "Tune to", zh: "调到" },
   },
   radios: [
@@ -212,7 +213,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-track { position: relative; height: 330vh; height: 330svh; overflow: clip; }
 .wb-stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
 .wb-stage.is-held { cursor: grabbing; }
-.wb-plate { position: absolute; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.022) 0 1px, transparent 1px 4.5px), radial-gradient(circle, #1b1d22 0 7%, #111216 7.2% 60%, #15161a); border: 1px solid rgba(255,255,255,.2); }
+.wb-plate { position: absolute; border-radius: 50%; background: radial-gradient(circle, #1b1d22 0 7%, #111216 7.2% 60%, #15161a); border: 1px solid rgba(255,255,255,.2); }
 .wb-hub { position: absolute; inset: 41%; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); box-shadow: 0 0 0 3vw rgba(255,255,255,.02), 0 0 0 calc(3vw + 1px) var(--line), inset 0 0 60px rgba(61,123,255,.18); }
 .wb-hub svg { width: 46%; height: auto; }
 .wb-sky-light { position: absolute; left: 50%; top: -30vh; width: 120vw; height: 80vh; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(122,164,255,.16), rgba(122,164,255,.05) 55%, transparent); }
@@ -501,7 +502,7 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
   const [face, ring] = [...stage.querySelectorAll("canvas")];
   const plate = track.querySelector<HTMLElement>(".wb-plate")!;
   const mark = stage.querySelector<HTMLElement>(".wb-mark")!;
-  const readout = mark.querySelector("b")!;
+  const readout = mark.querySelector("span")!;
   const frame = stage.querySelector<HTMLElement>(".wb-frame")!;
   const items = [...stage.querySelectorAll<HTMLElement>(".wb-item")].map((el, i) => ({
     el,
@@ -649,7 +650,7 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
     if (shown !== drawn) {
       drawn = shown;
       drawRing(-shown * step);
-      readout.textContent = `${(88 + shown * 4).toFixed(1)} MHz`;
+      readout.textContent = (88 + shown * 4).toFixed(1);
     }
     const blur = still ? 0 : Math.round(Math.min(6, Math.abs(speed) * 2.2) * 2) / 2;
     items.forEach(({ el, img, parts }, i) => {
@@ -888,7 +889,7 @@ function Hero({ openRadio }: { openRadio: (i: number) => void }) {
         ))}
         <div className="wb-shade" />
         <div className={`wb-frame ${over ? "is-on" : ""}`} aria-hidden="true"><i /><i /><i /><i /></div>
-        <div className="wb-mark" aria-hidden="true"><b>88.0 MHz</b></div>
+        <div className="wb-mark" aria-hidden="true"><b><span>88.0</span> {t(CONTENT.hero.unit)}</b></div>
         <p className="wb-hint" style={{ opacity: touched ? 0 : 1 }}><MoveHorizontal size={20} strokeWidth={1.6} aria-hidden="true" />{t(c.hint)}</p>
         <div className={`wb-copy ${active === shown ? "" : "is-out"}`}>
           <div className="wb-index" style={{ "--at": `${((active + 1) / (LAST + 1)) * 100}%` } as CSSProperties}><span>{two(active + 1)}</span><i /><span>{two(LAST + 1)}</span></div>

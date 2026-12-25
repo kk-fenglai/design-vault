@@ -57,7 +57,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-track { position: relative; height: 330vh; height: 330svh; overflow: clip; }
 .wb-stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
 .wb-stage.is-held { cursor: grabbing; }
-.wb-plate { position: absolute; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.022) 0 1px, transparent 1px 4.5px), radial-gradient(circle, #1b1d22 0 7%, #111216 7.2% 60%, #15161a); border: 1px solid rgba(255,255,255,.2); }
+.wb-plate { position: absolute; border-radius: 50%; background: radial-gradient(circle, #1b1d22 0 7%, #111216 7.2% 60%, #15161a); border: 1px solid rgba(255,255,255,.2); }
 .wb-hub { position: absolute; inset: 41%; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); box-shadow: 0 0 0 3vw rgba(255,255,255,.02), 0 0 0 calc(3vw + 1px) var(--line), inset 0 0 60px rgba(61,123,255,.18); }
 .wb-hub svg { width: 46%; height: auto; }
 .wb-sky-light { position: absolute; left: 50%; top: -30vh; width: 120vw; height: 80vh; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(122,164,255,.16), rgba(122,164,255,.05) 55%, transparent); }
@@ -356,6 +356,7 @@ const CONTENT = {
     buy: { en: "See this one", zh: "看看这台" },
     hint: { en: "Turn the dial: scroll or pull", zh: "滚动或拖动，换一台收音机" },
     details: { en: "View details", zh: "查看详情" },
+    unit: { en: "MHz", zh: "兆赫" },
     show: { en: "Tune to", zh: "调到" },
   },
   radios: [
@@ -526,7 +527,7 @@ const CONTENT = {
 
 ## Acceptance check (1440×900 and 390×844)
 - 1440: the dial's top edge crosses the screen at 261px, the first radio is centred at 60% of the width, and its number 88 sits under the marker.
-- Turning to radio 4 shows `100.0 MHz` and `04 — 06`.
+- Turning to radio 4 shows `100.0 MHz` (`100.0 兆赫` in Chinese) and `04 — 06`.
 - The radio name stays on one line at both sizes, in both languages.
 - Opening a radio, choosing the larger set and the second warranty year updates the total on the button.
 - 390: text, marker and radio do not overlap; all three menu links scroll to their section.
