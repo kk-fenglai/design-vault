@@ -421,11 +421,11 @@ function Footer() {
       <div className="relative mx-auto mt-[4vw] h-[50vw] w-[86vw] md:absolute md:left-[24vw] md:top-[4.4vw] md:mt-0 md:h-[33vw] md:w-[52vw]" aria-hidden="true">
         <Sticker id="tree" className="absolute bottom-0 left-0 w-[36%]" />
         <Sticker id="pine" className="absolute bottom-[4%] left-[30%] w-[34%] rotate-[4deg]" />
-        <Sticker id="sun" className="absolute right-0 top-0 w-[22%]" />
+        <Sticker id="sun" className="absolute right-0 top-0 w-[22%] md:right-[10%]" />
         <Sticker id="bike" className="absolute bottom-0 right-0 w-[40%] -rotate-[10deg]" />
       </div>
       <div className="mt-[8vw] flex -rotate-[8deg] flex-wrap justify-between gap-y-[4vw] md:contents">
-        <a href="mailto:ride@crankside.club" className="copy foot-link w-[47%] text-[4.6vw] md:absolute md:right-[2.78vw] md:top-[62px] md:w-auto md:text-[2.08vw]">ride@crankside.club</a>
+        <a href="mailto:ride@crankside.example" className="copy foot-link w-[47%] text-[4.6vw] md:absolute md:right-[2.78vw] md:top-[62px] md:w-auto md:text-[2.08vw]">ride@crankside.example</a>
         <a href="#" className="copy foot-link w-[47%] text-right text-[4.6vw] md:absolute md:bottom-[62px] md:left-[2.78vw] md:w-auto md:text-left md:text-[2.08vw]">Instagram</a>
         <a href="#" className="copy foot-link w-[47%] text-[4.6vw] md:absolute md:bottom-[62px] md:left-[18vw] md:w-auto md:text-[2.08vw]">Strava</a>
         <a href="#" className="copy foot-link w-[47%] text-right text-[4.6vw] md:absolute md:bottom-[62px] md:right-[2.78vw] md:w-auto md:text-[2.08vw]">{t("Privacy & Terms")}</a>
