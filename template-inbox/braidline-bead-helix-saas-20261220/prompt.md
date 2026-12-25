@@ -37,14 +37,14 @@ html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter
 ```
 
 ## Navigation
-- **Layout:** 58px tall, `sticky top-0 z-40`, full width, `flex items-stretch justify-between border-b border-line bg-background`. Left: logo block `flex items-center gap-2.5 pl-10`. Right: a grid exactly 49% wide, `grid grid-cols-[0.8fr_1fr_1fr_1fr_1.25fr]`, each cell `border-l border-line`, so the first right-hand line sits on the page split.
+- **Layout:** 58px tall, `sticky top-0 z-40`, full width, `flex items-stretch justify-between border-b border-line bg-background`. Left: logo block `flex items-center gap-2.5 pl-10`. Right, from `lg` (1024px): a grid exactly 49% wide, `grid grid-cols-[0.8fr_1fr_1fr_1fr_1.25fr]`, each cell `border-l border-line`, so the first right-hand line sits on the page split.
 - **Style:** solid `#fdfdfd`, no blur, no shadow.
 - **Content:**
   - Logo: a 22px black circle holding a white braid mark, this exact SVG: `<svg viewBox="0 0 22 22" width="22" height="22"><circle cx="11" cy="11" r="11" fill="#0b0b0b"/><path d="M5.5 8.5c2.2 0 3.3 5 5.5 5s3.3-5 5.5-5M5.5 13.5c2.2 0 3.3-5 5.5-5s3.3 5 5.5 5" fill="none" stroke="#fdfdfd" stroke-width="1.6" stroke-linecap="round"/></svg>`, then "Braidline" (17px, 600, tracking -0.02em).
   - Cell 1: the language switch, `role="group"` with two buttons "EN" and "中文" (`mono-label`, 12px tall hit area padded `px-2 py-1`; active `text-foreground`, inactive `text-muted hover:text-foreground`, 200ms color), separated by a 1px × 12px `bg-line` bar, centered in the cell.
   - Cells 2–4: links "Product", "Sources", "Pricing" (15px, 500, `#0b0b0b`), centered; hover → cell background `#f3f3f3`, 200ms.
   - Cell 5: "Talk to sales" (15px, 500, white) centered on `#2b33ff`; hover → `#1f26d6`, 200ms.
-  - Below 768px: the right grid becomes `flex`: language cell (auto width, `px-3`) and a 58×58 accent cell with `lucide Menu 20` in white (`aria-label="Open menu"`); links and "Talk to sales" cells hide. The menu button toggles a panel directly under the nav: full width, `bg-background border-b border-line`, four stacked rows 56px tall each with `border-t border-line px-5` and 17px 500 text ("Product", "Sources", "Pricing", "Talk to sales", the last in `#2b33ff`). The Menu icon swaps to `lucide X 20` while open.
+  - Below 1024px: the right grid becomes `flex`: language cell (auto width, `px-3`) and a 58×58 accent cell with `lucide Menu 20` in white (`aria-label="Open menu"`); links and "Talk to sales" cells hide. The menu button toggles a panel directly under the nav: full width, `bg-background border-b border-line`, four stacked rows 56px tall each with `border-t border-line px-5` and 17px 500 text ("Product", "Sources", "Pricing", "Talk to sales", the last in `#2b33ff`). The Menu icon swaps to `lucide X 20` while open.
 - **Motion:** none.
 
 ## Ruled spacer band
@@ -74,7 +74,7 @@ html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter
 - Render only while the panel is on screen (`IntersectionObserver`); under reduced motion, render only when the size or `m` changes. Dispose geometry, material, environment and renderer on unmount.
 
 ## Feature band
-- **Layout:** `grid gap-px bg-line border-b border-line md:grid-cols-[51%_1fr]`. Left `flex flex-col justify-between gap-10 bg-background px-10 py-10 md:min-h-[200px]`. Right `grid grid-cols-2 gap-px bg-line md:grid-cols-4`, each cell `bg-background px-6 py-8`. Rules between cells are the 1px gaps showing the `bg-line` parent; every grid below uses this same technique.
+- **Layout:** `grid gap-px bg-line border-b border-line md:grid-cols-[51%_1fr]`. Left `flex flex-col justify-between gap-10 bg-background px-10 py-10 md:min-h-[200px]`. Right `grid grid-cols-2 gap-px bg-line xl:grid-cols-4`, each cell `bg-background px-6 py-8`. Rules between cells are the 1px gaps showing the `bg-line` parent; every grid below uses this same technique.
 - **Content:**
   - Left: h2 "Plumbing you never have to think about." (22px / 1.25, 600, tracking -0.02em, max 460px); note "Connect a source once. Braidline handles schema changes, retries and replays by itself." (13.5px / 1.55, `#6b6b6b`, max 390px).
   - Four cells, each: lucide icon 18px stroke 1.75 in `#0b0b0b`, then title (`mt-6`, 17px / 1.3, 600, tracking -0.01em), then text (`mt-2`, 13.5px / 1.55, `#6b6b6b`):
@@ -96,7 +96,7 @@ html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter
 - **Motion:** header and cells reveal once in view (same parameters as Feature band).
 
 ## Numbers band
-- **Layout:** `grid grid-cols-2 gap-px bg-line border-b border-line md:grid-cols-4`; cells `bg-background px-10 py-12`.
+- **Layout:** `grid grid-cols-2 gap-px bg-line border-b border-line xl:grid-cols-4`; cells `bg-background px-10 py-12`.
 - **Content:** number (64px / 1, 600, tracking -0.045em; 44px below 768px) and caption (`mt-4`, 13.5px, `#6b6b6b`):
   "1.7B" · "events moved per day"; "99.99%" · "pipeline uptime, last 12 months"; "<3s" · "median change-to-warehouse lag"; "280+" · "prebuilt source connectors".
 - **Motion:** reveal once in view.
@@ -124,7 +124,7 @@ html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter
 - **Motion:** reveal once in view.
 
 ## Footer
-- **Layout:** `grid grid-cols-3 gap-px bg-line border-b border-line md:grid-cols-[51%_1fr_1fr_1fr]`; brand cell `col-span-3 md:col-span-1 bg-background px-10 py-12`; link cells `bg-background px-10 py-12`.
+- **Layout:** `grid grid-cols-3 gap-px bg-line border-b border-line lg:grid-cols-[51%_1fr_1fr_1fr]`; brand cell `col-span-3 lg:col-span-1 bg-background px-10 py-12`; link cells `bg-background px-10 py-12`.
 - **Content:** brand cell: logo SVG + "Braidline" as in the nav, then "Real-time data movement for teams that would rather ship." (`mt-4`, 13.5px / 1.55, `#6b6b6b`, max 300px). Link columns: heading in `mono-label` `#6b6b6b`, then links (`mt-5 space-y-3`, 15px, `#0b0b0b`, hover → `#2b33ff`, 200ms): Product: "Platform", "Sources", "Pricing", "Changelog"; Company: "About", "Careers", "Contact"; Resources: "Docs", "Status", "Security". Bottom bar `px-10 py-5 flex flex-col gap-2 md:flex-row md:justify-between`: "© 2026 Braidline Inc. All rights reserved." and, at right, a 6px `#2b33ff` dot with `live-dot` + "All systems streaming", both `mono-label` `#6b6b6b`.
 - **Motion:** none.
 
@@ -143,6 +143,8 @@ html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .mono-label { letter
 - Hero stacks: copy first (`py-14`, headline 44px), 3D panel below at 440px tall with a top border.
 - Feature band: left block on top, the four cells become 2×2 with `border-t`.
 - How it works, Pricing: one column. Numbers: 2×2 with 44px numbers. Sources: left block on top, cells in 2 columns. CTA: one column, `py-16`. Footer: brand full width, then the three link columns in one row.
+- At 768 to 1023: nav keeps the phone version (logo, language cell, 58px Menu cell) and the menu panel; the footer keeps the brand full width with the three link columns below, padding `px-10`.
+- Below 1280 the feature cells and the numbers stay 2×2; four in a row starts at `xl`.
 - Spacer bands stay 48px; the vertical split line hides below 768px.
 
 ## Reduced motion / fallback
