@@ -1,5 +1,5 @@
 /* index.css
-Google Fonts: https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;600;700&display=swap
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 @theme inline {
@@ -461,7 +461,7 @@ function Workbench() {
             <Layers size={16} /><MousePointer2 size={16} /><Bookmark size={16} /><FolderOpen size={16} />
             <div className="mb-5 mt-auto flex flex-col items-center gap-5"><BookOpen size={16} /><Mail size={16} /></div>
           </div>
-          <div className="w-[200px] overflow-hidden border-r border-line p-4 max-md:hidden">
+          <div className="w-[200px] overflow-hidden border-r border-line p-4 max-lg:hidden">
             {PRESETS.map(([label, looks], gi) => (
               <div key={label}>
                 <p className={`${gi ? "mt-6 " : ""}text-[12px] font-semibold text-frost`}>{t(label)}</p>
@@ -543,8 +543,8 @@ function Lab() {
           <a href="#" className={raised}>{t("Open the Lab")} <ArrowUpRight size={14} /></a>
         </div>
       </motion.div>
-      <div className="dots relative mt-10 h-[1000px] overflow-hidden max-md:h-[340px]">
-        <div className="relative mx-auto h-full max-w-6xl max-md:ml-2 max-md:h-[1000px] max-md:w-[1152px] max-md:origin-top-left max-md:scale-[0.33]">
+      <div className="dots relative mt-10 h-[1000px] overflow-hidden max-lg:h-[800px] max-md:h-[340px]">
+        <div className="relative mx-auto h-full max-w-6xl max-xl:left-1/2 max-xl:ml-[-552px] max-xl:w-[1152px] max-xl:origin-[552px_0] max-lg:h-[1000px] max-lg:scale-[0.8] max-md:scale-[0.33]">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1152 1000" fill="none" preserveAspectRatio="none" aria-hidden="true">
             {["M358 250 C 470 250, 520 420, 655 440", "M418 474 C 520 474, 560 440, 655 440", "M478 694 C 600 694, 590 470, 655 440"].map((d) => (
               <path key={d} className="edge" d={d} stroke="rgba(235,255,255,.6)" strokeWidth="2" />
@@ -772,7 +772,7 @@ function Newsletter() {
           <h2 className="display font-display text-[36px] font-semibold leading-[40px] tracking-[-0.02em] text-white">{t("Get the drop")}</h2>
           <p className="mt-4 text-[18px] leading-[28px] text-muted">{t("One short email when a new effect lands or a look is worth borrowing.")}</p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 flex h-11 items-center gap-2 rounded-[12px] border border-line bg-black/80 p-1.5 pl-4">
-            <input type="email" placeholder="you@studio.com" className="min-w-0 flex-1 bg-transparent text-[14px] text-frost placeholder:text-muted focus:outline-none" />
+            <input type="email" placeholder="you@example.com" className="min-w-0 flex-1 bg-transparent text-[14px] text-frost placeholder:text-muted focus:outline-none" />
             <button className={primary}>{t("Subscribe")} <ArrowRight size={14} /></button>
           </form>
           <p className="mt-4 text-[12px] text-muted">{t("A few emails a year. Leave with one click.")}</p>
@@ -818,7 +818,7 @@ function Footer() {
             <p className="mt-4 max-w-[320px] text-[14px] leading-5 text-muted">{t("Original textures and seamless loops, made right in your browser.")}</p>
             <p className="mt-6 text-[12px] font-medium text-muted">{t("Product news and new looks")}</p>
             <form onSubmit={(e) => e.preventDefault()} className="mt-3 flex max-w-[320px] gap-2">
-              <input type="email" placeholder="you@studio.com" className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-black/60 px-3 text-[12px] text-frost placeholder:text-muted focus:outline-none" />
+              <input type="email" placeholder="you@example.com" className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-black/60 px-3 text-[12px] text-frost placeholder:text-muted focus:outline-none" />
               <button className="inline-flex h-8 items-center rounded-lg bg-[#e5e5e5] px-2.5 text-[12px] font-medium text-[#14171c] transition-colors duration-150 hover:bg-[#e5e5e5]/80">{t("Subscribe")}</button>
             </form>
           </div>

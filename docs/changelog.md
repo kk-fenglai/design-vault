@@ -1,5 +1,16 @@
 # 更改记录
 
+## 2026-12-25 · 10 个模板在平板和手机上看得全,菜单能打开
+
+- 这 10 个模板的字不再被切、出屏或叠在一起:Popkern、Bloomtack、Fieldnote、Perigee、Solvane、Halbfett、Panetto's、Veilcast、Fernglass、Noon Ritual。看得见的文案没有改,只换了占位邮箱、电话和输入框提示
+- 多数的源头是同一个:768 宽就进电脑排法,放不下。现在从 1024 开始,Halbfett 的页脚从 1280 开始
+- 另有自己原因的:Popkern 的「Recent / Work」比 1280、1366 的窗口还宽,现在字号跟窗口走;Bloomtack 的评价卡片用固定位置摆又滚不过去,现在可以横向滚动,电脑上这一区高了约 100px;Veilcast 的节点图和工具条在平板上放不下,缩小了图、收起了预设面板
+- Fieldnote、Perigee、Noon Ritual 的手机菜单能打开,Escape、点链接、再点按钮都能关。Solvane 的页面没有任何导航链接,删掉了点了没反应的菜单按钮
+- 占位邮箱换成 `.example` 或 `example.com`,Panetto's 的电话换成 555-01xx。`scripts/repo-emails.test.mjs` 里给模板开的放行全部删掉
+- 6 个模板给用户复制的样式能直接编译,放行名单 `gate/copied-css-known.mjs` 从 9 个减到 3 个
+- Halbfett 的「Halt」大字主人同意保留,`gate/finish-allow.json` 加一条
+- 线上的模板没有换,还是旧的
+
 ## 2026-12-25 · 质量关卡:两段字叠在一起会提醒
 
 - 第 18 项原来只看按钮和链接有没有压住字,两边都是普通文字就漏了,比如 Fine Signals 的页脚。现在任何两段字叠在一起、并且都看得见就提醒,不拦上传

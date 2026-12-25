@@ -1,9 +1,6 @@
 /* index.css
-
-Google Fonts:
-https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap
-https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@300;400;500;700&display=swap
-
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@300;400;500;700&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-display: "Barlow Condensed", "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
@@ -38,7 +35,7 @@ html[lang="zh-CN"] .font-mono { font-family: "Noto Sans SC", sans-serif; }
   background-size: 420px 300px; opacity: .9; }
 .corona { position: absolute; left: 50%; top: 64px; width: 350px; height: 290px; margin-left: -175px; border-radius: 50%; background: #000000;
   box-shadow: 14px -12px 34px 4px rgba(161,254,160,.9), 6px -5px 8px 1px #d9ffd8, -4px 6px 30px 0 rgba(161,254,160,.25); }
-@media (min-width: 768px) { .corona { top: -26px; width: 1134px; height: 1134px; margin-left: -567px; } }
+@media (min-width: 1024px) { .corona { top: -26px; width: 1134px; height: 1134px; margin-left: -567px; } }
 .cloud-row { position: absolute; left: -20px; right: -20px; bottom: 16px; display: flex; align-items: flex-end; }
 .cloud-row > span { flex: 1 0 0; margin: 0 -12px; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
 .cloud { position: absolute; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
@@ -48,7 +45,7 @@ html[lang="zh-CN"] .font-mono { font-family: "Noto Sans SC", sans-serif; }
 .giant-news { font-family: var(--font-serif); font-style: italic; font-weight: 100; font-size: 560px; line-height: .77; letter-spacing: -.04em;
   background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-style: normal; font-weight: 400; font-size: 432px; line-height: 1; }
-@media (max-width: 767px) { .giant-news { font-size: 150px; } html[lang="zh-CN"] .giant-news { font-size: 116px; } }
+@media (max-width: 1023px) { .giant-news { font-size: 150px; } html[lang="zh-CN"] .giant-news { font-size: 116px; } }
 
 .focus { filter: blur(6px); animation: focus 9s linear infinite; }
 .focus:hover { animation-play-state: paused; filter: blur(0); }
@@ -56,13 +53,13 @@ html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto San
 
 .blob { background: #a1fea0; border-radius: 52% 48% 47% 53% / 55% 45% 55% 45%; }
 .burst { position: absolute; top: 10px; right: -96px; width: 230px; height: 230px; border-radius: 50%; background: #a1fea0; }
-@media (min-width: 768px) { .burst { top: 0; right: -367px; width: 740px; height: 740px; } }
+@media (min-width: 1024px) { .burst { top: 0; right: -367px; width: 740px; height: 740px; } }
 @media (prefers-reduced-motion: reduce) { .marquee, .play-ring, .focus { animation: none; } .focus { filter: blur(0); } }
 */
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { ArrowUpRight, ChevronDown, Instagram, Menu, MessageCircle, Play, Twitter, Youtube } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Instagram, Menu, MessageCircle, Play, Twitter, X, Youtube } from "lucide-react";
 
 /* ---------------- Language (EN / 中文) ---------------- */
 
@@ -72,7 +69,7 @@ const ZH: Record<string, string> = {
     "Careers": "招聘",
     "Ecosystem": "生态",
     "Start building": "开始构建",
-    "Open menu": "打开菜单",
+    "Menu": "菜单",
     "Perigee home": "Perigee 首页",
     "Perigee is": "Perigee 就是",
     "on": "搭在",
@@ -267,6 +264,18 @@ function Socials({ size, className }: { size: number; className: string }) {
 function Nav() {
   const t = useT();
   const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 80);
     onScroll();
@@ -274,24 +283,32 @@ function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <nav className={`fixed inset-x-0 top-0 z-50 flex h-[71px] md:h-[65px] items-center justify-between px-5 md:px-9 transition-colors duration-300 ${solid ? "bg-black" : ""}`}>
-      <div className="hidden md:flex items-center gap-7 text-[12px] font-medium uppercase tracking-[0.13em] text-white">
+    <nav className={`fixed inset-x-0 top-0 z-50 flex h-[71px] lg:h-[65px] items-center justify-between px-5 lg:px-9 transition-colors duration-300 ${solid || open ? "bg-black" : ""}`}>
+      <div className="hidden lg:flex items-center gap-7 text-[12px] font-medium uppercase tracking-[0.13em] text-white">
         <a href="#" className={`flex items-center gap-1 ${fade}`}>{t("About")} <ChevronDown size={12} /></a>
         <a href="#" className={`flex items-center gap-1 ${fade}`}>{t("Builders")} <ChevronDown size={12} /></a>
         <a href="#" className={fade}>{t("Careers")}</a>
         <a href="#" className={fade}>{t("Ecosystem")}</a>
       </div>
-      <a href="#" aria-label={t("Perigee home")} className="md:absolute md:left-1/2 md:-translate-x-1/2 text-white">
+      <a href="#" aria-label={t("Perigee home")} className="lg:absolute lg:left-1/2 lg:-translate-x-1/2 text-white">
         <Wordmark className="h-5 w-auto" />
       </a>
       <div className="flex items-center gap-4">
-        <Socials size={18} className="hidden md:flex items-center gap-[10px] text-white" />
+        <Socials size={18} className="hidden lg:flex items-center gap-[10px] text-white" />
         <LanguageSwitch />
-        <a href="#" className={`hidden md:inline-flex ${pill} bg-white text-black hover:bg-accent`}>{t("Start building")}</a>
-        <button type="button" aria-label={t("Open menu")} className="md:hidden text-white">
-          <Menu size={22} />
+        <a href="#" className={`hidden lg:inline-flex ${pill} bg-white text-black hover:bg-accent`}>{t("Start building")}</a>
+        <button ref={button} type="button" aria-label={t("Menu")} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)} className="-mr-2.5 flex size-11 items-center justify-center text-white lg:hidden">
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+      {open && (
+        <div id="site-menu" className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-t border-white/20 bg-black px-5 pb-8 text-white lg:hidden">
+          {["About", "Builders", "Careers", "Ecosystem"].map((l) => (
+            <a key={l} href="#" onClick={() => setOpen(false)} className="block border-b border-white/20 py-5 text-[32px] font-bold uppercase leading-none tracking-[-0.03em]">{t(l)}</a>
+          ))}
+          <a href="#" onClick={() => setOpen(false)} className={`mt-6 ${pill} bg-white text-black hover:bg-accent`}>{t("Start building")}</a>
+        </div>
+      )}
     </nav>
   );
 }
@@ -310,20 +327,20 @@ const clouds = [
 function Hero() {
   const t = useT();
   const reduce = useReducedMotion();
-  const big = "block font-display text-[72px] md:text-[182px] font-bold leading-[0.8] tracking-[-0.03em] uppercase";
-  const mono = "font-mono text-[12px] md:text-[18px] uppercase tracking-[0.2em] text-white";
-  const heroBtn = "inline-flex h-[50px] md:h-[41px] items-center justify-center gap-1 rounded-[100px] px-[18px] text-[16px] md:text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300";
+  const big = "block font-display text-[72px] lg:text-[182px] font-bold leading-[0.8] tracking-[-0.03em] uppercase";
+  const mono = "font-mono text-[12px] lg:text-[18px] uppercase tracking-[0.2em] text-white";
+  const heroBtn = "inline-flex h-[50px] lg:h-[41px] items-center justify-center gap-1 rounded-[100px] px-[18px] text-[16px] lg:text-[12px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300";
   return (
-    <header className="relative flex h-[618px] md:h-[900px] items-start overflow-hidden bg-black pt-[88px] md:pt-32">
+    <header className="relative flex h-[618px] lg:h-[900px] items-start overflow-hidden bg-black pt-[88px] lg:pt-32">
       <div className="stars" />
       <div className="corona" />
       {clouds.map((c, i) => (
-        <div key={`l${i}`} className="cloud hidden md:block" style={{ left: c.left, bottom: c.bottom, width: c.width, height: c.height }} />
+        <div key={`l${i}`} className="cloud hidden lg:block" style={{ left: c.left, bottom: c.bottom, width: c.width, height: c.height }} />
       ))}
       {clouds.map((c, i) => (
-        <div key={`r${i}`} className="cloud hidden md:block" style={{ right: c.left, bottom: c.bottom, width: c.width, height: c.height }} />
+        <div key={`r${i}`} className="cloud hidden lg:block" style={{ right: c.left, bottom: c.bottom, width: c.width, height: c.height }} />
       ))}
-      <div className="cloud-row md:hidden">
+      <div className="cloud-row lg:hidden">
         {[110, 70, 40, 70, 110].map((h, i) => (
           <span key={i} style={{ height: h }} />
         ))}
@@ -331,19 +348,19 @@ function Hero() {
       <div className="absolute inset-x-0 bottom-0 h-10 bg-accent border-t-[3px] border-black" />
 
       <motion.div
-        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 md:px-9 text-center"
+        className="relative z-10 mx-auto w-full max-w-[1400px] px-5 lg:px-9 text-center"
         initial={reduce ? false : "hidden"}
         animate="show"
         variants={stagger}
       >
         <motion.div variants={rise} className={mono}>{t("Perigee is")}</motion.div>
-        <h1 className="h-display mt-4 font-serif font-thin text-[44.8px] md:text-[88px] leading-none">
+        <h1 className="h-display mt-4 font-serif font-thin text-[44.8px] lg:text-[88px] leading-none">
           <motion.span variants={rise} className={big}>{t("Velara")}</motion.span>
-          <motion.span variants={rise} className="serif-thin block text-[64px] md:text-[120px] leading-[0.8] tracking-[-0.04em] uppercase">{t("on")}</motion.span>
+          <motion.span variants={rise} className="serif-thin block text-[64px] lg:text-[120px] leading-[0.8] tracking-[-0.04em] uppercase">{t("on")}</motion.span>
           <motion.span variants={rise} className={big}>{t("Meridian")}</motion.span>
         </h1>
         <motion.div variants={rise} className={`mt-7 ${mono}`}>{t("Meridian's first VVM L2")}</motion.div>
-        <motion.div variants={rise} className="mt-7 flex w-full flex-col items-stretch justify-center gap-4 md:flex-row md:items-center md:gap-4">
+        <motion.div variants={rise} className="mt-7 flex w-full flex-col items-stretch justify-center gap-4 lg:flex-row lg:items-center lg:gap-4">
           <a href="#" className={`${heroBtn} bg-white hover:bg-accent`}>{t("Bridge to Perigee")} <ArrowUpRight size={12} /></a>
           <a href="#" className={`${heroBtn} bg-accent hover:bg-white`}>{t("Build on Perigee")}</a>
         </motion.div>
@@ -356,7 +373,7 @@ function Hero() {
 
 function Marquee() {
   const t = useT();
-  const word = "flex items-center whitespace-nowrap text-[24px] md:text-[44px] font-bold leading-none tracking-[-0.02em] uppercase";
+  const word = "flex items-center whitespace-nowrap text-[24px] lg:text-[44px] font-bold leading-none tracking-[-0.02em] uppercase";
   const divider = <span className="mx-12 h-px w-[84px] shrink-0 bg-black" />;
   const group = (k: number) => (
     <span key={k} className="contents">
@@ -368,7 +385,7 @@ function Marquee() {
   );
   const track = [0, 1, 2].map(group);
   return (
-    <section className="flex h-[70px] md:h-[84px] items-center overflow-hidden bg-white text-black">
+    <section className="flex h-[70px] lg:h-[84px] items-center overflow-hidden bg-white text-black">
       <div className="marquee">
         <div className="flex shrink-0 items-center">{track}</div>
         <div className="flex shrink-0 items-center" aria-hidden="true">{track}</div>
@@ -405,10 +422,10 @@ function Film() {
           type="button"
           aria-label={t("Play film")}
           onClick={toggle}
-          className={`absolute left-1/2 top-1/2 flex size-[120px] md:size-[173px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-white ${fade}`}
+          className={`absolute left-1/2 top-1/2 flex size-[120px] lg:size-[173px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-white ${fade}`}
         >
           <span className="play-ring" />
-          <Play fill="currentColor" className="size-8 md:size-14" />
+          <Play fill="currentColor" className="size-8 lg:size-14" />
         </button>
       </div>
     </section>
@@ -420,23 +437,23 @@ function Film() {
 function TextCell({ eyebrow, word, serif, copy, className = "" }: { eyebrow: string; word: string; serif: string; copy: string; className?: string }) {
   const t = useT();
   return (
-    <div className={`flex flex-col bg-accent px-5 py-10 text-black md:h-[720px] md:px-[52px] md:pr-[140px] md:py-[60px] ${className}`}>
-      <div className="text-[12px] md:text-[16px] font-medium uppercase tracking-[0.2em]">{t(eyebrow)}</div>
-      <h2 className="h-display mt-6 md:mt-[92px] text-[48px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
+    <div className={`flex flex-col bg-accent px-5 py-10 text-black lg:h-[720px] lg:px-[52px] lg:pr-[140px] lg:py-[60px] ${className}`}>
+      <div className="text-[12px] lg:text-[16px] font-medium uppercase tracking-[0.2em]">{t(eyebrow)}</div>
+      <h2 className="h-display mt-6 lg:mt-[92px] text-[48px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
         {t(word)} <span className="serif-thin block leading-[0.8] tracking-[-0.04em]">{t(serif)}</span>
       </h2>
-      <div className="mt-8 md:mt-[108px] font-mono text-[12px] md:text-[16px] uppercase leading-[18.75px] md:leading-[25px]">{t(copy)}</div>
-      <a href="#" className={`mt-6 md:mt-10 w-fit ${pill} bg-black text-white hover:bg-white hover:text-black`}>{t("Learn more")}</a>
+      <div className="mt-8 lg:mt-[108px] font-mono text-[12px] lg:text-[16px] uppercase leading-[18.75px] lg:leading-[25px]">{t(copy)}</div>
+      <a href="#" className={`mt-6 lg:mt-10 w-fit ${pill} bg-black text-white hover:bg-white hover:text-black`}>{t("Learn more")}</a>
     </div>
   );
 }
 
-const logoCell = "block h-[273px] w-full bg-white p-[36px] md:h-[720px] md:p-[185px]";
+const logoCell = "block h-[273px] w-full bg-white p-[36px] lg:h-[720px] lg:p-[185px]";
 
 function Bento() {
   const t = useT();
   return (
-    <section className="grid grid-cols-1 gap-px bg-black md:grid-cols-2">
+    <section className="grid grid-cols-1 gap-px bg-black lg:grid-cols-2">
       <TextCell
         eyebrow="Prioritize scale and UX"
         word="Velara's"
@@ -448,13 +465,13 @@ function Bento() {
           <polygon points="268,70 330,70 210,290 162,290" fill="#a1fea0" />
           <rect x="150" y="300" width="60" height="30" fill="#000000" />
       </svg>
-      <svg viewBox="0 0 360 360" className={`order-4 md:order-none ${logoCell}`} fill="none" role="img" aria-label={t("Meridian")}>
+      <svg viewBox="0 0 360 360" className={`order-4 lg:order-none ${logoCell}`} fill="none" role="img" aria-label={t("Meridian")}>
           <polygon points="180,20 318,100 318,260 180,340 42,260 42,100" fill="#a1fea0" />
           <ellipse cx="180" cy="180" rx="60" ry="150" stroke="#000000" strokeWidth="4" />
           <line x1="42" y1="180" x2="318" y2="180" stroke="#000000" strokeWidth="4" />
       </svg>
       <TextCell
-        className="order-3 md:order-none"
+        className="order-3 lg:order-none"
         eyebrow="Build where the users and assets are"
         word="Meridian's"
         serif="liquidity"
@@ -469,8 +486,8 @@ function Bento() {
 function Push() {
   const t = useT();
   return (
-    <section className="relative flex items-start md:block h-[249px] md:h-[460px] overflow-hidden bg-white px-5 py-10 text-black md:px-[52px] md:py-[120px]">
-      <h2 className="h-display text-[48px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
+    <section className="relative flex items-start lg:block h-[249px] lg:h-[460px] overflow-hidden bg-white px-5 py-10 text-black lg:px-[52px] lg:py-[120px]">
+      <h2 className="h-display text-[48px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
         {t("Push onchain")}
         <br />
         <span className="serif-thin tracking-[-0.04em]">{t("with")}</span> {t("Perigee")}
@@ -495,10 +512,10 @@ const statCols = [
 function Stats() {
   const t = useT();
   return (
-    <section className="grid grid-cols-1 gap-px bg-black md:grid-cols-3">
+    <section className="grid grid-cols-1 gap-px bg-black lg:grid-cols-3">
       {statCols.map((col) => (
         <div key={col.word} className="flex flex-col bg-white text-black">
-          <div className="flex h-[166px] md:h-[256px] items-center justify-center px-4 pb-2 pt-6 md:pb-10 md:pt-16">
+          <div className="flex h-[166px] lg:h-[256px] items-center justify-center px-4 pb-2 pt-6 lg:pb-10 lg:pt-16">
             <div className="relative flex h-[152px] w-full max-w-[447px] items-center justify-center">
               <svg className="absolute inset-0 h-full w-full" viewBox="0 0 447 152" fill="none" stroke="#000000" strokeWidth="1">
                 <path d="M70 2C18 38 18 114 70 150" />
@@ -508,9 +525,9 @@ function Stats() {
             </div>
           </div>
           {col.stats.map(([title, copy], i) => (
-            <div key={title} className={`h-[160px] md:h-[200px] px-4 text-center ${i === 0 ? "pt-6 md:pt-12" : "pt-4 md:pt-10"}`}>
-              <h3 className="text-[32px] md:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">{t(title)}</h3>
-              <div className="mt-[15px] font-mono text-[12px] md:text-[16px] uppercase leading-[25px]">{t(copy)}</div>
+            <div key={title} className={`min-h-[160px] lg:min-h-[200px] px-4 text-center ${i === 0 ? "pt-6 lg:pt-12" : "pt-4 lg:pt-10"}`}>
+              <h3 className="text-[32px] lg:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">{t(title)}</h3>
+              <div className="mt-[15px] font-mono text-[12px] lg:text-[16px] uppercase leading-[25px]">{t(copy)}</div>
             </div>
           ))}
         </div>
@@ -524,23 +541,23 @@ function Stats() {
 function Build() {
   const t = useT();
   return (
-    <section className="grid grid-cols-1 gap-4 bg-white px-5 py-6 text-black md:grid-cols-2 md:px-[52px]">
-      <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
-        <div role="heading" aria-level={2} className="h-display text-[64px] md:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
+    <section className="grid grid-cols-1 gap-4 bg-white px-5 py-6 text-black lg:grid-cols-2 lg:px-[52px]">
+      <div className="flex flex-col items-center justify-center text-center lg:items-start lg:text-left">
+        <div role="heading" aria-level={2} className="h-display text-[64px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
           {t("Build")}
           <span className="serif-thin block leading-[0.8] tracking-[-0.04em]">{t("on")}</span>
           {t("Perigee")}
         </div>
         <a
           href="#"
-          className="mt-6 md:mt-10 inline-flex h-[70px] w-full md:w-auto items-center justify-center rounded-[100px] bg-accent px-10 text-[16px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-white hover:outline hover:outline-1 hover:outline-black"
+          className="mt-6 lg:mt-10 inline-flex h-[70px] w-full lg:w-auto items-center justify-center rounded-[100px] bg-accent px-10 text-[16px] font-medium uppercase tracking-[0.13em] text-black transition-colors duration-300 hover:bg-white hover:outline hover:outline-1 hover:outline-black"
         >
           {t("Resources")}
         </a>
       </div>
       <div className="flex items-center justify-center">
-        <div className="blob flex h-[520px] w-full md:h-[620px] md:w-[660px] items-center justify-center p-10">
-          <div className="max-w-[448px] text-center font-mono text-[12px] md:text-[16px] uppercase leading-[18.75px] md:leading-[25px]">
+        <div className="blob flex h-[520px] w-full lg:h-[620px] lg:w-[660px] items-center justify-center p-10">
+          <div className="max-w-[448px] text-center font-mono text-[12px] lg:text-[16px] uppercase leading-[18.75px] lg:leading-[25px]">
             {t("Perigee Network, a Meridian VVM L2, combines the best of Meridian and Velara. It's where the fastest execution environment meets the deepest liquidity.")}
           </div>
         </div>
@@ -570,18 +587,18 @@ const news: [string, string, string][] = [
 function News() {
   const t = useT();
   return (
-    <section className="bg-black px-5 pb-[72px] pt-[88px] text-white md:px-9 md:pt-[150px]">
+    <section className="bg-black px-5 pb-[72px] pt-[88px] text-white lg:px-9 lg:pt-[150px]">
       <div className="mx-auto max-w-[1400px]">
-        <div className="relative h-[116px] md:h-[432px] overflow-hidden text-center">
+        <div className="relative h-[116px] lg:h-[432px] overflow-hidden text-center">
           <div className="giant-news select-none">{t("News")}</div>
-          <a href="#" className={`absolute bottom-0 right-0 hidden md:inline-flex ${pill} bg-white text-black hover:bg-accent`}>{t("See all")}</a>
+          <a href="#" className={`absolute bottom-0 right-0 hidden lg:inline-flex ${pill} bg-white text-black hover:bg-accent`}>{t("See all")}</a>
         </div>
-        <div className="flex flex-col gap-5 pb-2 md:flex-row md:overflow-x-auto [scrollbar-width:none]">
+        <div className="flex flex-col gap-5 pb-2 lg:flex-row lg:overflow-x-auto [scrollbar-width:none]">
           {news.map(([date, title, excerpt], i) => (
             <a
               key={title}
               href="#"
-              className={`${i > 2 ? "hidden md:flex" : "flex"} h-[240px] w-full md:h-[320px] md:w-[380px] shrink-0 flex-col justify-between rounded-[25px] border border-black bg-white p-6 md:p-8 text-black transition-opacity duration-200 hover:opacity-80`}
+              className={`${i > 2 ? "hidden lg:flex" : "flex"} h-[240px] w-full lg:h-[320px] lg:w-[380px] shrink-0 flex-col justify-between rounded-[25px] border border-black bg-white p-6 lg:p-8 text-black transition-opacity duration-200 hover:opacity-80`}
             >
               <div className="flex items-center justify-between font-mono text-[12px] uppercase leading-[19.2px]">
                 <span className="flex items-center gap-2 opacity-70">
@@ -593,13 +610,13 @@ function News() {
                 <span className="opacity-40">{date}</span>
               </div>
               <div>
-                <h3 className="serif-thin text-[20px] md:text-[24px] leading-[1.16] tracking-[-0.03em]">{t(title)}</h3>
+                <h3 className="serif-thin text-[20px] lg:text-[24px] leading-[1.16] tracking-[-0.03em]">{t(title)}</h3>
                 <p className="mt-2 font-mono text-[12px] uppercase leading-[19.2px]">{t(excerpt)}</p>
               </div>
             </a>
           ))}
         </div>
-        <div className="mt-5 flex justify-center md:hidden">
+        <div className="mt-5 flex justify-center lg:hidden">
           <a href="#" className={`${pill} bg-accent text-black hover:bg-white`}>{t("See all")}</a>
         </div>
       </div>
@@ -618,7 +635,7 @@ function Investors() {
     <section className="bg-white py-6 text-black">
       <h2 className="text-center font-mono text-[16px] uppercase tracking-[0.2em] leading-[25px]">
         {t("Backed by")}
-        <span className="h-display mt-2 block font-display text-[40px] md:text-[80px] font-bold leading-[0.8] tracking-[-0.02em]">
+        <span className="h-display mt-2 block font-display text-[40px] lg:text-[80px] font-bold leading-[0.8] tracking-[-0.02em]">
           {t("Great investors")}
           <br />
           {t("& angels")}
@@ -629,7 +646,7 @@ function Investors() {
           <rect key={`${x}-${y}`} x={x} y={y} width="8" height="8" />
         ))}
       </svg>
-      <div className="mt-[70px] grid grid-cols-1 gap-6 px-5 md:grid-cols-3 md:px-0">
+      <div className="mt-[70px] grid grid-cols-1 gap-6 px-5 md:grid-cols-2 lg:grid-cols-3 lg:px-0">
         {investors.map((name, i) => (
           <div key={name} className="relative flex h-[152px] items-center justify-center">
             <svg className="absolute inset-0 h-full w-full" viewBox="0 0 464 152" fill="none" stroke="#000000" strokeWidth="1" preserveAspectRatio="none">
@@ -651,19 +668,19 @@ function Investors() {
 function Cta() {
   const t = useT();
   return (
-    <section className="flex h-[540px] md:h-[640px] flex-col items-center justify-center bg-black px-5 text-center text-white">
+    <section className="flex h-[540px] lg:h-[640px] flex-col items-center justify-center bg-black px-5 text-center text-white">
       <div className="font-mono text-[16px] uppercase tracking-[0.2em] leading-[25px]">{t("Perigee everything")}</div>
-      <h2 className="h-display mt-4 text-[64px] md:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">{t("Join the")}</h2>
+      <h2 className="h-display mt-4 text-[64px] lg:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">{t("Join the")}</h2>
       <div className="my-6 flex items-center justify-center gap-0 text-accent" role="img" aria-label={t("Perigee")}>
         {"PERIGEE".split("").map((c, i) => (
-          <svg key={i} className="h-[40px] w-[44px] md:h-[72px] md:w-[96px]" viewBox="0 0 92 100" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="22" strokeLinejoin="miter">
+          <svg key={i} className="h-[40px] w-[44px] lg:h-[72px] lg:w-[96px]" viewBox="0 0 92 100" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="22" strokeLinejoin="miter">
             <g transform="skewX(-12) translate(18 0)">
               <path d={LETTERS[c]} />
             </g>
           </svg>
         ))}
       </div>
-      <div className="h-display text-[64px] md:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">{t("Community")}</div>
+      <div className="h-display text-[64px] lg:text-[96px] font-bold leading-[0.83] tracking-[-0.03em] uppercase">{t("Community")}</div>
       <div className="mt-14 flex items-center justify-center gap-8 text-accent">
         <a href="#" aria-label={t("X")} className={fade}><Twitter size={32} /></a>
         <a href="#" aria-label={t("Discord")} className={fade}><MessageCircle size={32} /></a>
@@ -682,8 +699,8 @@ const footCols = [
 function Footer() {
   const t = useT();
   return (
-    <footer className="bg-accent p-5 text-black md:p-12">
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-9">
+    <footer className="bg-accent p-5 text-black lg:p-12">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-9">
         {footCols.map((col, i) => (
           <div key={i} className="flex flex-col gap-[2px] text-[12px] font-bold uppercase tracking-[0.13em] leading-[19px]">
             {col.map((l) => (
@@ -691,15 +708,15 @@ function Footer() {
             ))}
           </div>
         ))}
-        <div className="col-span-2 md:col-span-7 flex flex-col items-start md:items-end gap-4">
-          <div className="text-[24px] md:text-[32px] font-bold leading-none tracking-[-0.03em] uppercase">
+        <div className="col-span-2 lg:col-span-7 flex flex-col items-start lg:items-end gap-4">
+          <div className="text-[24px] lg:text-[32px] font-bold leading-none tracking-[-0.03em] uppercase">
             {t("Velara")} <span className="serif-thin normal-case tracking-[-0.03em]">{t("( on )")}</span> {t("Meridian")}
           </div>
           <Socials size={24} className="flex items-center gap-4" />
           <div className="font-mono text-[12px] uppercase">{t("© 2026 Perigee Labs")}</div>
         </div>
       </div>
-      <Wordmark stretch label={t("Perigee")} className="mt-10 md:mt-12 block h-[64px] w-full md:h-[144px]" />
+      <Wordmark stretch label={t("Perigee")} className="mt-10 lg:mt-12 block h-[64px] w-full lg:h-[144px]" />
     </footer>
   );
 }

@@ -24,13 +24,15 @@ html.lenis, html.lenis body { height: auto; }
 body { font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; }
 .font-serif-d { font-family: "Instrument Serif", "Noto Serif SC", serif; font-weight: 400; }
 .panel { background: #fff; border-radius: 32px; overflow: hidden; }
+.review-strip { scrollbar-width: thin; scrollbar-color: #000 transparent; }
 .toast { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
 .toast.show { opacity: 1; transform: none; }
 .lang-btn[aria-pressed="true"] { background: #000; color: #fff; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="zh-CN"] .wordmark { letter-spacing: -.07em !important; }
 html[lang="zh-CN"] .hero-title, html[lang="zh-CN"] .cta-title { line-height: 1.3; }
 html[lang="zh-CN"] .word-gap { margin: 0; }
-@media (min-width: 768px) { html[lang="zh-CN"] .hero-title { font-size: 96px; } }
+@media (min-width: 1024px) { html[lang="zh-CN"] .hero-title { font-size: 96px; } }
 @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .marquee { animation: slide var(--dur) linear infinite; }
 .marquee-rev { animation-direction: reverse; }
@@ -152,11 +154,11 @@ const SERVICES = [
   { name: "Development", color: "#e95935", desc: "Responsive front-end code, tested and built to grow with you." },
 ];
 const REVIEWS = [
-  { quote: "From kickoff to launch the team was quick, honest and sharp. The new site beat every target we set.", name: "Maya Hollis", role: "Founder", avatar: 64, color: "#fff570", mobile: "rotate-[-6deg]", desktop: "md:left-[-60px] md:top-0 md:-rotate-12" },
-  { quote: "Their design looks great and it works hard too. Sign-ups doubled in the first month.", name: "Jonas Reyes", role: "CEO", avatar: 1005, color: "#ab6349", mobile: "rotate-[5deg]", desktop: "md:left-[480px] md:top-0" },
-  { quote: "They got our brand faster than we did. Every screen feels like us, only louder.", name: "Priya Anand", role: "Product Lead", avatar: 996, color: "#ffade4", mobile: "rotate-[-4deg]", desktop: "md:left-[950px] md:top-0 md:-rotate-12" },
-  { quote: "Clear process, zero drama and a launch that landed on time. We are already planning round two.", name: "Leo Martens", role: "COO", avatar: 1027, color: "#25a750", mobile: "rotate-[6deg]", desktop: "md:left-[1420px] md:top-[40px] md:rotate-[8deg]" },
-  { quote: "Bold ideas, tidy files and fast replies. Working with them felt like adding a team.", name: "Ines Calder", role: "Marketing Lead", avatar: 64, color: "#a3daf5", mobile: "rotate-[-5deg]", desktop: "md:left-[1900px] md:top-0 md:-rotate-6" },
+  { quote: "From kickoff to launch the team was quick, honest and sharp. The new site beat every target we set.", name: "Maya Hollis", role: "Founder", avatar: 64, color: "#fff570", mobile: "rotate-[-6deg]", desktop: "lg:left-[72px] lg:top-[80px] lg:-rotate-12" },
+  { quote: "Their design looks great and it works hard too. Sign-ups doubled in the first month.", name: "Jonas Reyes", role: "CEO", avatar: 1005, color: "#ab6349", mobile: "rotate-[5deg]", desktop: "lg:left-[612px] lg:top-[80px]" },
+  { quote: "They got our brand faster than we did. Every screen feels like us, only louder.", name: "Priya Anand", role: "Product Lead", avatar: 996, color: "#ffade4", mobile: "rotate-[-4deg]", desktop: "lg:left-[1082px] lg:top-[80px] lg:-rotate-12" },
+  { quote: "Clear process, zero drama and a launch that landed on time. We are already planning round two.", name: "Leo Martens", role: "COO", avatar: 1027, color: "#25a750", mobile: "rotate-[6deg]", desktop: "lg:left-[1552px] lg:top-[120px] lg:rotate-[8deg]" },
+  { quote: "Bold ideas, tidy files and fast replies. Working with them felt like adding a team.", name: "Ines Calder", role: "Marketing Lead", avatar: 64, color: "#a3daf5", mobile: "rotate-[-5deg]", desktop: "lg:left-[2032px] lg:top-[80px] lg:-rotate-6" },
 ];
 const SOCIALS: [string, string][] = [["X", "#ab6349"], ["Dribbble", "#0088cc"], ["Pinterest", "#ffade4"], ["Instagram", "#fff570"], ["LinkedIn", "#a3daf5"], ["Behance", "#25a750"]];
 const SITE_LINKS: [string, string][] = [["Work", "#work"], ["Services", "#services"], ["Reviews", "#reviews"], ["Clients", "#clients"], ["Contact", "#contact"]];
@@ -216,8 +218,8 @@ function WorkCards({ colors, offset }: { colors: string[]; offset: number }) {
   return (
     <>
       {Array.from({ length: 21 }, (_, i) => (
-        <div key={i} className="group relative flex h-[250px] w-[330px] shrink-0 items-center justify-center rounded-[32px] md:h-[360px] md:w-[481px] md:rounded-[40px]" style={{ background: colors[i % 7] }}>
-          <img src={laptopSrc(i + offset)} alt="" className="w-[110px] md:w-[150px]" />
+        <div key={i} className="group relative flex h-[250px] w-[330px] shrink-0 items-center justify-center rounded-[32px] lg:h-[360px] lg:w-[481px] lg:rounded-[40px]" style={{ background: colors[i % 7] }}>
+          <img src={laptopSrc(i + offset)} alt="" className="w-[110px] lg:w-[150px]" />
           <a href="#work" className="absolute bottom-6 left-1/2 flex h-[57px] -translate-x-1/2 items-center rounded-[200px] border-2 border-black px-4 text-[24px] font-medium tracking-[-0.04em] opacity-0 transition duration-200 group-hover:opacity-100 hover:bg-[#0088cc]">{t("View case study")}</a>
         </div>
       ))}
@@ -225,7 +227,7 @@ function WorkCards({ colors, offset }: { colors: string[]; offset: number }) {
   );
 }
 
-const label = "text-[24px] font-medium tracking-[-0.04em] md:text-[48px] md:leading-[48px]";
+const label = "text-[24px] font-medium tracking-[-0.04em] lg:text-[48px] lg:leading-[48px]";
 
 // ---------- sections ----------
 function Header() {
@@ -238,14 +240,14 @@ function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between rounded-b-[32px] bg-white px-4 md:h-20">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between rounded-b-[32px] bg-white px-4 lg:h-20">
       <a href="#top" aria-label={t("Bloomtack home")} className="flex items-center gap-1.5">
-        <Bloom className="h-8 w-8 md:h-9 md:w-9" />
-        <span className="text-[26px] font-black uppercase leading-none tracking-[-0.06em] md:text-[32px]">Bloomtack</span>
+        <Bloom className="h-8 w-8 lg:h-9 lg:w-9" />
+        <span className="text-[26px] font-black uppercase leading-none tracking-[-0.06em] lg:text-[32px]">Bloomtack</span>
       </a>
-      <div className="relative md:absolute md:left-1/2 md:top-4 md:-translate-x-1/2">
-        <button type="button" aria-expanded={open} aria-controls="siteLinks" onClick={() => setOpen((o) => !o)} className="flex size-12 items-center justify-center gap-3 rounded-[200px] bg-[#f0f0f0] text-[24px] font-medium tracking-[-0.04em] md:h-12 md:w-auto md:px-4">
-          <span className="sr-only md:not-sr-only">{t("Menu")}</span>
+      <div className="relative lg:absolute lg:left-1/2 lg:top-4 lg:-translate-x-1/2">
+        <button type="button" aria-expanded={open} aria-controls="siteLinks" onClick={() => setOpen((o) => !o)} className="flex size-12 items-center justify-center gap-3 rounded-[200px] bg-[#f0f0f0] text-[24px] font-medium tracking-[-0.04em] lg:h-12 lg:w-auto lg:px-4">
+          <span className="sr-only lg:not-sr-only">{t("Menu")}</span>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 9h16" /><path d="M4 15h16" /></svg>
         </button>
       </div>
@@ -254,10 +256,10 @@ function Header() {
           <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")} className="lang-btn h-10 rounded-[200px] bg-white px-3 text-[16px] font-medium">EN</button>
           <button type="button" aria-pressed={lang === "zh"} onClick={() => setLang("zh")} className="lang-btn h-10 rounded-[200px] bg-white px-3 text-[16px] font-medium">中文</button>
         </div>
-        <BookCall className="hidden md:flex" />
+        <BookCall className="hidden lg:flex" />
       </div>
       {open && (
-        <nav id="siteLinks" className="absolute left-1/2 top-[84px] w-[calc(100vw-32px)] -translate-x-1/2 rounded-[32px] bg-white p-8 md:top-[88px] md:w-[480px]">
+        <nav id="siteLinks" className="absolute left-1/2 top-[84px] w-[calc(100vw-32px)] -translate-x-1/2 rounded-[32px] bg-white p-8 lg:top-[88px] lg:w-[480px]">
           <ul className="flex flex-col gap-2 text-[48px] font-medium leading-none tracking-[-0.05em]">
             {SITE_LINKS.map(([name, href]) => (
               <li key={href}><a href={href} onClick={() => setOpen(false)} className="text-black/[.48] transition-colors hover:text-black">{t(name)}</a></li>
@@ -272,25 +274,25 @@ function Header() {
 function Hero() {
   const t = useT();
   return (
-    <section className="hero-section panel relative md:h-[900px]">
-      <div className="pt-4 md:pt-8">
+    <section className="hero-section panel relative lg:min-h-[900px]">
+      <div className="pt-4 lg:pt-8">
         <Marquee dur="70s"><WorkCards colors={HERO_COLORS} offset={0} /></Marquee>
       </div>
-      <div className="float-badge pointer-events-none absolute left-1/2 top-[300px] z-10 hidden items-center md:top-[118px] md:flex">
-        <a href="#contact" className="pointer-events-auto flex h-16 items-center rounded-[200px] bg-black px-6 text-[24px] font-medium tracking-[-0.04em] text-white md:h-24 md:px-8 md:text-[48px]">{t("Say hi")}</a>
-        <span className="relative -ml-2 block size-16 md:size-24">
+      <div className="float-badge pointer-events-none absolute left-1/2 top-[300px] z-10 hidden items-center lg:top-[118px] lg:flex">
+        <a href="#contact" className="pointer-events-auto flex h-16 items-center rounded-[200px] bg-black px-6 text-[24px] font-medium tracking-[-0.04em] text-white lg:h-24 lg:px-8 lg:text-[48px]">{t("Say hi")}</a>
+        <span className="relative -ml-2 block size-16 lg:size-24">
           <Zigzag />
           <img src={PIC(64, 200, 200)} alt="" className="absolute inset-[12%] size-[76%] rounded-full object-cover" />
         </span>
       </div>
-      <div className="px-4 pb-4 md:px-8 md:pb-8">
-        <p className="ml-[28%] mt-6 text-[14px] font-medium leading-[1.1] tracking-[-0.02em] text-black/[.64] md:ml-[calc(50%-16px)] md:mt-8 md:w-[640px] md:text-[24px] md:leading-[24px]">
+      <div className="px-4 pb-4 lg:px-8 lg:pb-8">
+        <p className="ml-[28%] mt-6 text-[14px] font-medium leading-[1.1] tracking-[-0.02em] text-black/[.64] lg:ml-[calc(50%-16px)] lg:mt-8 lg:w-[min(640px,50%)] lg:text-[24px] lg:leading-[24px]">
           {t("Sharp design, smart strategy and work that actually ships. At Bloomtack we turn rough sketches into sites people remember. Let's make something bright together.")}
         </p>
-        <div className="mt-8 flex justify-center md:hidden">
+        <div className="mt-8 flex justify-center lg:hidden">
           <a href="#contact" className="flex h-16 items-center rounded-[200px] bg-black px-7 text-[24px] font-medium tracking-[-0.04em] text-white">{t("Say hi")}</a>
         </div>
-        <h1 className="hero-title mt-10 text-[64px] font-normal leading-[0.84] tracking-[-0.06em] md:mt-[136px] md:text-[120px] md:leading-[96px]">
+        <h1 className="hero-title mt-10 text-[64px] font-normal leading-[0.84] tracking-[-0.06em] lg:mt-[136px] lg:text-[120px] lg:leading-[96px]">
           <span className="font-serif-d tracking-[-0.03em]">{t("Sites")}</span>
           <span className="word-gap mx-[0.22em] font-medium">{t("so bright, your rivals will need")}</span>
           <span className="font-serif-d tracking-[-0.03em]">{t("shades.")}</span>
@@ -303,12 +305,12 @@ function Hero() {
 function Clients() {
   const t = useT();
   return (
-    <section id="clients" className="client-section panel relative h-[344px] pt-4 md:h-[432px] md:pt-8">
-      <p className={`px-4 md:px-8 ${label}`}>{t("Clients")}</p>
-      <div className="mt-[150px] md:mt-[192px]">
+    <section id="clients" className="client-section panel relative h-[344px] pt-4 lg:h-[432px] lg:pt-8">
+      <p className={`px-4 lg:px-8 ${label}`}>{t("Clients")}</p>
+      <div className="mt-[150px] lg:mt-[192px]">
         <Marquee dur="40s">
           {CLIENTS.map(([name, color]) => (
-            <p key={name} className="flex h-[110px] shrink-0 items-center rounded-[200px] px-10 text-[32px] font-medium leading-[0.8] tracking-[-0.04em] md:h-40 md:px-16 md:text-[48px]" style={{ background: color }}>{name}</p>
+            <p key={name} className="flex h-[110px] shrink-0 items-center rounded-[200px] px-10 text-[32px] font-medium leading-[0.8] tracking-[-0.04em] lg:h-40 lg:px-16 lg:text-[48px]" style={{ background: color }}>{name}</p>
           ))}
         </Marquee>
       </div>
@@ -320,16 +322,16 @@ function Story() {
   const t = useT();
   return (
     <section className="story-section panel relative">
-      <div className="flex gap-6 px-4 pb-16 pt-4 md:h-[496px] md:justify-between md:px-8 md:pb-0 md:pt-8">
-        <span className="text-[24px] font-medium italic tracking-[-0.04em] md:text-[48px] md:leading-[48px]">///</span>
-        <div className="md:w-[672px]">
-          <p className="text-[26px] font-medium leading-[1.12] tracking-[-0.04em] text-black/[.64] md:text-[48px] md:leading-[48px]">
+      <div className="flex gap-6 px-4 pb-16 pt-4 lg:h-[496px] lg:justify-between lg:px-8 lg:pb-0 lg:pt-8">
+        <span className="text-[24px] font-medium italic tracking-[-0.04em] lg:text-[48px] lg:leading-[48px]">///</span>
+        <div className="lg:w-[672px]">
+          <p className="text-[26px] font-medium leading-[1.12] tracking-[-0.04em] text-black/[.64] lg:text-[48px] lg:leading-[48px]">
             {t("At Bloomtack, ideas get louder with every sketch, every late-night coffee and a little help from our studio dog. We're designers and builders who sweat the details, shipping bold work with care and craft, one pixel at a time.")}
           </p>
           <BookCall className="mt-6" />
         </div>
       </div>
-      <div className="relative mx-auto my-6 flex h-[150px] w-[340px] items-center justify-center md:my-0 md:mb-[60px] md:mt-[60px] md:h-[260px] md:w-[640px]">
+      <div className="relative mx-auto my-6 flex h-[150px] w-[340px] items-center justify-center lg:my-0 lg:mb-[60px] lg:mt-[60px] lg:h-[260px] lg:w-[640px]">
         <svg viewBox="0 0 640 260" className="absolute inset-0 size-full" fill="none" stroke="#000" strokeWidth="1.6" aria-hidden="true">
           <ellipse cx="320" cy="128" rx="300" ry="112" />
           <ellipse cx="322" cy="122" rx="292" ry="100" transform="rotate(-2 322 122)" />
@@ -339,19 +341,19 @@ function Story() {
             <textPath href="#ovalArc" startOffset="50%">{t("Still sketching")}</textPath>
           </text>
         </svg>
-        <p className="relative text-[56px] leading-none md:text-[120px]">
+        <p className="relative text-[56px] leading-none lg:text-[120px]">
           <span className="font-serif-d tracking-[-0.03em]">{t("Since")}</span> <span className="font-bold tracking-[-0.06em]">2019</span>
         </p>
       </div>
       <div className="pb-8">
         <Marquee dur="20s">
           {PHOTOS.map((p) => (
-            <div key={p.id} className="relative size-[300px] shrink-0 md:size-[555px]">
+            <div key={p.id} className="relative size-[300px] shrink-0 lg:size-[555px]">
               <img src={PIC(p.id, 1110, 1110)} alt="" className="size-full rounded-full object-cover" />
               {p.shape === "note" ? (
-                <span className="absolute bottom-[18%] left-[-4%] h-[80px] w-[110px] -rotate-12 md:h-[110px] md:w-[150px]" style={{ background: "#fff570" }} />
+                <span className="absolute bottom-[18%] left-[-4%] h-[80px] w-[110px] -rotate-12 lg:h-[110px] lg:w-[150px]" style={{ background: "#fff570" }} />
               ) : (
-                <span className="absolute bottom-[20%] right-[2%] h-[90px] w-[80px] md:h-[124px] md:w-[110px]" style={{ background: "#ffade4", clipPath: "polygon(0 0,100% 50%,0 100%)" }} />
+                <span className="absolute bottom-[20%] right-[2%] h-[90px] w-[80px] lg:h-[124px] lg:w-[110px]" style={{ background: "#ffade4", clipPath: "polygon(0 0,100% 50%,0 100%)" }} />
               )}
             </div>
           ))}
@@ -364,17 +366,17 @@ function Story() {
 function Services() {
   const t = useT();
   return (
-    <section id="services" className="services-section panel relative pb-4 pt-4 md:h-[848px] md:pb-8 md:pt-8">
-      <p className={`mb-16 px-4 md:mb-[192px] md:px-8 ${label}`}>{t("What We Make")}</p>
+    <section id="services" className="services-section panel relative pb-4 pt-4 lg:h-[848px] lg:pb-8 lg:pt-8">
+      <p className={`mb-16 px-4 lg:mb-[192px] lg:px-8 ${label}`}>{t("What We Make")}</p>
       {SERVICES.map((s) => (
-        <div key={s.name} className="group flex flex-col md:flex-row md:items-center">
-          <div className="w-[85%] rounded-r-[48px] p-4 md:w-[534px] md:rounded-r-[72px] md:p-8" style={{ background: s.color }}>
-            <h2 className="text-[48px] font-medium leading-[0.92] tracking-[-0.05em] md:text-[80px] md:leading-[80px]">{t(s.name)}</h2>
+        <div key={s.name} className="group flex flex-col lg:flex-row lg:items-center">
+          <div className="w-[85%] rounded-r-[48px] p-4 lg:w-[534px] lg:rounded-r-[72px] lg:p-8" style={{ background: s.color }}>
+            <h2 className="text-[48px] font-medium leading-[0.92] tracking-[-0.05em] lg:text-[80px] lg:leading-[80px]">{t(s.name)}</h2>
           </div>
-          <span className="hidden size-36 items-center justify-center rounded-full opacity-0 -translate-x-8 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 md:flex" style={{ background: s.color }}>
+          <span className="hidden size-36 items-center justify-center rounded-full opacity-0 -translate-x-8 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 lg:flex" style={{ background: s.color }}>
             <ArrowUpRight size={56} strokeWidth={2.5} />
           </span>
-          <p className="px-4 pb-16 pt-6 text-[16px] font-medium leading-[1.2] tracking-[-0.02em] text-black/[.64] md:hidden">{t(s.desc)}</p>
+          <p className="px-4 pb-16 pt-6 text-[16px] font-medium leading-[1.2] tracking-[-0.02em] text-black/[.64] lg:hidden">{t(s.desc)}</p>
         </div>
       ))}
     </section>
@@ -384,12 +386,12 @@ function Services() {
 function Work() {
   const t = useT();
   return (
-    <section id="work" className="work-section panel relative pb-4 pt-4 md:h-[632px] md:pb-8 md:pt-8">
-      <div className="flex flex-col gap-2 px-4 md:flex-row md:px-8">
-        <p className={`md:w-1/2 ${label}`}>{t("Work")}</p>
-        <p className="text-[14px] font-medium leading-[1.1] tracking-[-0.02em] text-black/[.64] md:w-1/2 md:text-[24px] md:leading-[24px]">{t("Client work stays private until you say it can go public.")}</p>
+    <section id="work" className="work-section panel relative pb-4 pt-4 lg:h-[632px] lg:pb-8 lg:pt-8">
+      <div className="flex flex-col gap-2 px-4 lg:flex-row lg:px-8">
+        <p className={`lg:w-1/2 ${label}`}>{t("Work")}</p>
+        <p className="text-[14px] font-medium leading-[1.1] tracking-[-0.02em] text-black/[.64] lg:w-1/2 lg:text-[24px] lg:leading-[24px]">{t("Client work stays private until you say it can go public.")}</p>
       </div>
-      <div className="relative mt-[160px] md:mt-[192px]">
+      <div className="relative mt-[160px] lg:mt-[192px]">
         <Marquee dur="70s" reverse><WorkCards colors={WORK_COLORS} offset={3} /></Marquee>
       </div>
     </section>
@@ -399,19 +401,21 @@ function Work() {
 function Reviews() {
   const t = useT();
   return (
-    <section id="reviews" className="reviews-section panel relative pb-12 pt-4 md:h-[752px] md:pb-0 md:pt-8">
-      <p className={`px-4 md:px-8 ${label}`}>{t("Kind Words")}</p>
-      <div className="relative mt-[120px] md:mt-[212px] md:h-[480px]">
+    <section id="reviews" className="reviews-section panel relative pb-12 pt-4 lg:pb-0 lg:pt-8">
+      <p className={`px-4 lg:px-8 ${label}`}>{t("Kind Words")}</p>
+      <div role="region" aria-label={t("Kind Words")} tabIndex={0} className="review-strip relative mt-[120px] lg:mt-[132px] lg:overflow-x-auto lg:overflow-y-hidden">
+        <div className="lg:relative lg:h-[648px] lg:w-[2572px]">
         {REVIEWS.map((r, i) => (
-          <figure key={r.name} className={`scallop relative mx-auto flex h-[400px] w-[340px] flex-col p-8 pb-12${i ? " -mt-6" : ""} ${r.mobile} md:absolute md:mx-0 md:mt-0 md:h-[480px] md:w-[480px] md:pb-8 ${r.desktop}`} style={{ "--c": r.color } as CSSProperties}>
-            <blockquote className="text-[18px] font-medium leading-[1.1] tracking-[-0.02em] md:text-[24px] md:leading-[24px]">{t(`“${r.quote}”`)}</blockquote>
-            <img src={PIC(r.avatar, 200, 200)} alt="" className="mx-auto mt-10 size-[72px] rounded-full object-cover md:mt-16 md:size-[88px]" />
+          <figure key={r.name} className={`scallop relative mx-auto flex h-[400px] w-[340px] flex-col p-8 pb-12${i ? " -mt-6" : ""} ${r.mobile} lg:absolute lg:mx-0 lg:mt-0 lg:h-[480px] lg:w-[480px] lg:pb-8 ${r.desktop}`} style={{ "--c": r.color } as CSSProperties}>
+            <blockquote className="text-[18px] font-medium leading-[1.1] tracking-[-0.02em] lg:text-[24px] lg:leading-[24px]">{t(`“${r.quote}”`)}</blockquote>
+            <img src={PIC(r.avatar, 200, 200)} alt="" className="mx-auto mt-10 size-[72px] rounded-full object-cover lg:mt-16 lg:size-[88px]" />
             <figcaption className="mt-auto">
-              <h3 className="text-[24px] font-medium leading-none tracking-[-0.04em] md:text-[32px]">{r.name}</h3>
+              <h3 className="text-[24px] font-medium leading-none tracking-[-0.04em] lg:text-[32px]">{r.name}</h3>
               <span className="mt-2 block text-[16px] font-medium">{t(r.role)}</span>
             </figcaption>
           </figure>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -420,20 +424,20 @@ function Reviews() {
 function Cta() {
   const t = useT();
   return (
-    <section className="cta-section panel relative md:h-[482px]">
-      <div className="flex w-full flex-col items-center gap-4 p-4 md:h-full md:flex-row md:justify-between md:gap-0 md:p-8">
-        <div className="relative size-[340px] shrink-0 md:size-[288px]">
+    <section className="cta-section panel relative lg:h-[482px]">
+      <div className="flex w-full flex-col items-center gap-4 p-4 lg:h-full lg:flex-row lg:justify-between lg:gap-0 lg:p-8">
+        <div className="relative size-[340px] shrink-0 lg:size-[288px]">
           <Zigzag />
           <div className="absolute inset-[12%] flex items-center justify-center rounded-full bg-[#a3daf5]"><ArrowDownRight size={120} strokeWidth={2.5} color="#000" /></div>
         </div>
-        <div className="flex h-[340px] w-full flex-col items-center justify-center rounded-[100px] bg-[#ffa970] px-6 text-center md:h-[418px] md:w-[800px] md:rounded-[400px]">
-          <p role="heading" aria-level={2} className="cta-title text-[56px] font-medium leading-[0.84] tracking-[-0.05em] md:text-[80px] md:leading-[64px]">
+        <div className="flex h-[340px] w-full flex-col items-center justify-center rounded-[100px] bg-[#ffa970] px-6 text-center lg:h-[418px] lg:w-[800px] lg:rounded-[400px]">
+          <p role="heading" aria-level={2} className="cta-title text-[56px] font-medium leading-[0.84] tracking-[-0.05em] lg:text-[80px] lg:leading-[64px]">
             <span className="font-serif-d tracking-[-0.02em]">{t("Let's")}</span><br /><span>{t("make your")}</span><br /><span>{t("mark.")}</span>
           </p>
-          <p className="mt-8 w-[260px] text-[14px] font-medium leading-[1.05] tracking-[-0.04em] text-black/[.64] md:mt-10 md:w-[340px] md:text-[16px] md:leading-[16px]">{t("Catch the eye. Grow the business. Bloomtack makes it happen.")}</p>
-          <BookCall className="mt-6 md:mt-8" />
+          <p className="mt-8 w-[260px] text-[14px] font-medium leading-[1.05] tracking-[-0.04em] text-black/[.64] lg:mt-10 lg:w-[340px] lg:text-[16px] lg:leading-[16px]">{t("Catch the eye. Grow the business. Bloomtack makes it happen.")}</p>
+          <BookCall className="mt-6 lg:mt-8" />
         </div>
-        <div className="relative size-[340px] shrink-0 md:size-[288px]">
+        <div className="relative size-[340px] shrink-0 lg:size-[288px]">
           <Zigzag />
           <div className="absolute inset-[12%] overflow-hidden rounded-full bg-[#a3daf5]"><img src={PIC(1027, 600, 600)} alt="" className="size-full object-cover" /></div>
         </div>
@@ -452,13 +456,13 @@ function LinksContact() {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setToast(false), 1600);
   };
-  const list = "mt-4 flex flex-col text-[24px] font-medium leading-[1.17] tracking-[-0.04em] md:mt-8 md:text-[48px] md:leading-[56px]";
+  const list = "mt-4 flex flex-col text-[24px] font-medium leading-[1.17] tracking-[-0.04em] lg:mt-8 lg:text-[48px] lg:leading-[56px]";
   const link = "text-black/[.48] transition-colors duration-200 hover:text-black";
-  const big = "text-[64px] font-medium leading-none tracking-[-0.06em] md:text-[120px] md:leading-[120px]";
-  const copyBtn = "mt-3 flex items-center gap-4 text-left text-[24px] font-medium tracking-[-0.04em] md:mt-4 md:text-[48px] md:leading-[48px]";
+  const big = "text-[64px] font-medium leading-none tracking-[-0.06em] lg:text-[120px] lg:leading-[120px]";
+  const copyBtn = "mt-3 flex items-center gap-4 text-left text-[24px] font-medium tracking-[-0.04em] lg:mt-4 lg:text-[48px] lg:leading-[48px]";
   return (
     <section id="contact" className="links-section panel relative">
-      <div className="grid gap-10 px-4 pt-4 md:h-[360px] md:grid-cols-2 md:gap-0 md:px-8 md:pt-8">
+      <div className="grid gap-10 px-4 pt-4 lg:h-[360px] lg:grid-cols-2 lg:gap-0 lg:px-8 lg:pt-8">
         <div>
           <p className={label}>{t("Quick Links")}</p>
           <ul className={list}>
@@ -471,31 +475,31 @@ function LinksContact() {
             <li>
               <a href="#" className={`inline-flex items-center gap-3 ${link}`}>
                 <span>{t("Capabilities Deck")}</span>
-                <span className="flex size-8 items-center justify-center rounded-lg bg-[#d747a7] text-[#fff570] md:size-11 md:rounded-xl"><ArrowDown size={20} strokeWidth={2.5} /></span>
+                <span className="flex size-8 items-center justify-center rounded-lg bg-[#d747a7] text-[#fff570] lg:size-11 lg:rounded-xl"><ArrowDown size={20} strokeWidth={2.5} /></span>
               </a>
             </li>
             {["Careers", "Privacy Policy", "Terms of Use"].map((name) => <li key={name}><a href="#" className={link}>{t(name)}</a></li>)}
           </ul>
         </div>
       </div>
-      <div className="mt-16 hidden md:mt-[160px] md:block">
+      <div className="mt-16 hidden lg:mt-[160px] lg:block">
         <Marquee dur="40s">
           {SOCIALS.map(([name, color]) => (
             <a key={name} href="#" className="flex size-[464px] shrink-0 items-center justify-center rounded-full text-[48px] font-medium tracking-[-0.04em]" style={{ background: color }}>{name}</a>
           ))}
         </Marquee>
       </div>
-      <div className="mt-16 grid grid-cols-2 px-4 md:hidden">
+      <div className="mt-16 grid grid-cols-2 px-4 md:grid-cols-3 lg:hidden">
         {SOCIALS.map(([name, color]) => (
           <a key={name} href="#" className="flex aspect-square items-center justify-center rounded-full text-[24px] font-medium tracking-[-0.04em]" style={{ background: color }}>{name}</a>
         ))}
       </div>
-      <div className="relative flex flex-col px-4 pt-16 md:h-[645px] md:px-8 md:pt-[161px]">
+      <div className="relative flex flex-col px-4 pt-16 lg:h-[645px] lg:px-8 lg:pt-[161px]">
         <h2 className={big}>{t("Email")}</h2>
-        <button type="button" onClick={() => copy("hello@bloomtack.studio")} className={copyBtn}><ArrowRight size={40} /><span>hello@bloomtack.studio</span></button>
-        <h2 className={`mt-10 md:mt-[80px] ${big}`}>{t("Phone")}</h2>
+        <button type="button" onClick={() => copy("hello@bloomtack.example")} className={copyBtn}><ArrowRight size={40} /><span>hello@bloomtack.example</span></button>
+        <h2 className={`mt-10 lg:mt-[80px] ${big}`}>{t("Phone")}</h2>
         <button type="button" onClick={() => copy("+1 (415) 555-0142")} className={copyBtn}><ArrowRight size={40} /><span>+1 (415) 555-0142</span></button>
-        <img src={"data:image/svg+xml," + encodeURIComponent(ILLUSTRATION)} alt="" className="mt-10 w-full md:absolute md:bottom-0 md:right-0 md:mt-0 md:w-[600px]" />
+        <img src={"data:image/svg+xml," + encodeURIComponent(ILLUSTRATION)} alt="" className="mx-auto mt-10 w-full max-w-[600px] lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[min(600px,calc(100vw-680px))]" />
         <p role="status" className={`toast fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-white px-4 py-2 text-[14px] font-medium shadow-[0_4px_15px_rgba(0,0,0,0.64)]${toast ? " show" : ""}`}>{t("Copied to clipboard")}</p>
       </div>
     </section>
@@ -506,8 +510,8 @@ function Footer() {
   const t = useT();
   return (
     <footer className="flex flex-col gap-[3px]">
-      <div className="panel flex h-[64px] items-center overflow-hidden md:h-[88px]">
-        <Marquee dur="30s" className="text-[18px] font-medium tracking-[-0.05em] md:text-[24px]">
+      <div className="panel flex h-[64px] items-center overflow-hidden lg:h-[88px]">
+        <Marquee dur="30s" className="text-[18px] font-medium tracking-[-0.05em] lg:text-[24px]">
           {[0, 1, 2, 3].map((k) => (
             <span key={k} className="flex shrink-0 items-center gap-10 pr-10">
               <span>{t("© 2026 Bloomtack Studio. All rights reserved.")}</span>
@@ -516,9 +520,9 @@ function Footer() {
           ))}
         </Marquee>
       </div>
-      <div className="panel flex items-center gap-4 px-4 py-6 md:h-[269px] md:gap-8 md:px-8 md:py-8">
-        <Bloom className="h-[64px] w-[64px] shrink-0 md:h-[200px] md:w-[200px]" />
-        <span aria-label="Bloomtack" className="text-[10.5vw] font-black uppercase leading-[0.8] tracking-[-0.07em] md:text-[12.6vw]">Bloomtack</span>
+      <div className="panel flex items-center gap-4 px-4 py-6 lg:h-[269px] lg:gap-8 lg:px-8 lg:py-8">
+        <Bloom className="h-[64px] w-[64px] shrink-0 lg:h-[200px] lg:w-[200px]" />
+        <span aria-label="Bloomtack" className="wordmark text-[10.5vw] font-black uppercase leading-[0.8] tracking-[-0.07em] lg:text-[min(12.6vw,calc((100vw-296px)/6))]">Bloomtack</span>
       </div>
     </footer>
   );
@@ -547,7 +551,7 @@ export default function App() {
     <LangContext.Provider value={{ lang, setLang }}>
       <div className="bg-black text-black">
         <Header />
-        <main id="top" className="flex flex-col gap-[3px] pt-[74px] md:pt-[82px]">
+        <main id="top" className="flex flex-col gap-[3px] pt-[74px] lg:pt-[82px]">
           <Hero />
           <Clients />
           <Story />

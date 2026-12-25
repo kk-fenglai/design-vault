@@ -1,4 +1,6 @@
 /* index.css
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=DM+Mono:wght@500&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css");
 @import "tailwindcss";
 @theme inline {
   --font-display: "Fraunces", "LXGW WenKai", serif;
@@ -27,10 +29,6 @@ html[lang="zh-CN"] .font-display { line-height: 1.3; }
 .acc-panel.open { grid-template-rows: 1fr; }
 .acc-panel > div { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-Fonts (load in index.html):
-https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=DM+Mono:wght@500&display=swap
-https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css
 */
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
@@ -129,7 +127,7 @@ const ZH: Record<string, string> = {
   FAQ: "常见问题",
   People: "团队",
   "Subscribe to our newsletter": "订阅我们的通讯",
-  "name@email.com": "name@email.com",
+  "you@example.com": "you@example.com",
   "Submit email": "提交邮箱",
   "© 2026 Fernglass. All rights reserved.": "© 2026 Fernglass 保留所有权利。",
   "Privacy policy": "隐私政策",
@@ -340,14 +338,14 @@ function Header() {
     <>
       <header className={`site-header sticky top-0 z-40 h-[60px] px-[14px] md:h-20${scrolled ? " is-scrolled" : ""}`}>
         <div className="flex h-full items-center justify-between">
-          <button type="button" aria-label={t("Open menu")} className="md:hidden" onClick={() => setMenuOpen(true)}>
+          <button type="button" aria-label={t("Open menu")} className="lg:hidden" onClick={() => setMenuOpen(true)}>
             <Menu size={24} />
           </button>
           <a href="#" className="flex items-center gap-2">
             <LogoMark className="size-8 shrink-0" />
             <h1 className="font-display text-[18px] font-medium italic leading-none tracking-[-0.02em] md:text-[26px]">Fernglass</h1>
           </a>
-          <nav className={`hidden items-center gap-[120px] md:flex ${linkCls}`}>
+          <nav className={`hidden items-center gap-[60px] lg:flex xl:gap-[120px] ${linkCls}`}>
             {NAV_LINKS.map((l) => (
               <a key={l} href="#" className="transition-colors duration-300 ease-in-out">
                 {t(l)}
@@ -633,8 +631,8 @@ function Footer() {
       <motion.div {...fade} className="flex justify-center">
         <LogoMark className="size-20 text-foreground" />
       </motion.div>
-      <div className="mt-12 grid gap-10 md:grid-cols-12">
-        <div className="md:col-span-3">
+      <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-3">
           <a href="#" className={`${link} transition-colors duration-300 ease-in-out`}>
             hello@fernglass.example
           </a>
@@ -642,7 +640,7 @@ function Footer() {
             <Instagram size={18} />
           </a>
         </div>
-        <div className={`grid gap-8 text-center md:col-span-4 md:col-start-5 md:grid-cols-2 ${link}`}>
+        <div className={`grid gap-8 text-center lg:col-span-4 lg:col-start-5 md:grid-cols-2 ${link}`}>
           {FOOTER_LISTS.map((list) => (
             <ul key={list[0]} className="flex flex-col gap-3">
               {list.map((item) => (
@@ -655,7 +653,7 @@ function Footer() {
             </ul>
           ))}
         </div>
-        <div className="md:col-span-3 md:col-start-10">
+        <div className="lg:col-span-3 lg:col-start-10">
           <label htmlFor="newsletter" className={link}>
             {t("Subscribe to our newsletter")}
           </label>
@@ -663,7 +661,7 @@ function Footer() {
             <input
               id="newsletter"
               type="email"
-              placeholder={t("name@email.com")}
+              placeholder={t("you@example.com")}
               className="h-12 w-full rounded-lg border border-foreground bg-transparent px-4 font-mono text-xs uppercase tracking-[0.02em] placeholder:text-foreground/70 focus:outline-none"
             />
             <button type="submit" aria-label={t("Submit email")} className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-background transition-colors duration-300 ease-in-out hover:bg-foreground">

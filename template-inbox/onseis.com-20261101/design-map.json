@@ -190,7 +190,7 @@
       { "kind": "h2", "copy": "Sitemap" },
       { "kind": "links", "items": ["Home", "Work", "Studio", "Services", "Case studies", "Journal", "Contact"] },
       { "kind": "h2", "copy": "Get in touch" },
-      { "kind": "email", "copy": "hello@fieldnote.studio" }
+      { "kind": "email", "copy": "hello@fieldnote.example" }
     ], "motion": { "scrollReveal": false } }
   ],
   "responsive": { "nav": "below md: ticker stays, links collapse to a Menu icon button; script CTA stays", "hero": "three text columns stack into one centered column; reel stays full-bleed", "grid": "3 → 1 column", "services": "3 → 1 column, image 216×270 centered", "studio": "3 → 1 column", "case": "2 → 1 column, image first then title row", "footer": "3 → 1 column", "headings": "17.28px → 19.5px below md (原站手机端 h2 19.5px)" },

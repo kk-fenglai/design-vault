@@ -50,7 +50,7 @@ html[lang="zh-CN"] .sound-note { width: 5.2em; }
 @media (prefers-reduced-motion: reduce) { .hero-sky { animation: none; background-position: 0% 50%; } }
 */
 import { createContext, useContext, useEffect, useState } from "react";
-import { AlignRight, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 
 type Lang = "en" | "zh";
 type T = (s: string) => string;
@@ -64,7 +64,6 @@ const ZH: Record<string, string> = {
   UAL: "度",
   REV: "回",
   IEW: "顾",
-  "Open menu": "打开菜单",
   "Toggle sound": "开关声音",
   "Turn sound on for the full story": "打开声音，听完整故事",
   "Chapter progress": "章节进度",
@@ -124,9 +123,6 @@ function Controls() {
   const Icon = on ? Volume2 : VolumeX;
   return (
     <div className="absolute left-8 top-8 z-20 flex items-center max-md:left-6 max-md:top-[26px]">
-      <button type="button" aria-label={t("Open menu")} className={PILL}>
-        <AlignRight className="size-6 max-md:size-5" strokeWidth={2} aria-hidden="true" />
-      </button>
       <button type="button" aria-label={t("Toggle sound")} aria-pressed={on} onClick={() => setOn(!on)} className={PILL}>
         <Icon className="size-6 max-md:size-5" strokeWidth={2} aria-hidden="true" />
       </button>

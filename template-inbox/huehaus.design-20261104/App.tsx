@@ -32,6 +32,7 @@ html[lang="zh-CN"] .zh-tight { line-height: 1.3; }
 @media (min-width: 768px) { .hero-box { bottom: calc((100vw - 148px) / 7 + 69px); } .hero-labels { bottom: calc((100vw - 148px) / 7 + 35px); } }
 .dot-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3C/svg%3E"); }
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; height: 176px; border-radius: 88px; padding: 0 64px; font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 500; font-size: 72px; letter-spacing: -2.2px; white-space: nowrap; rotate: var(--r); animation: pill-drop 1.1s cubic-bezier(.3,1.4,.5,1) both, pill-bob 6s ease-in-out 1.2s infinite alternate; }
+@media (max-width: 1279px) { .pill { height: 13.75vw; border-radius: 6.875vw; padding: 0 5vw; font-size: 5.625vw; letter-spacing: -.03em; } }
 @keyframes pill-drop { from { opacity: 0; translate: 0 -420px; rotate: calc(var(--r) - 25deg); } to { opacity: 1; translate: 0 0; rotate: var(--r); } }
 @keyframes pill-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 .twinkle { animation: twinkle 2.4s steps(3, end) infinite alternate; }
@@ -201,7 +202,7 @@ const LABEL = "font-mono text-[14px] uppercase leading-[18.2px] tracking-[-0.28p
 const BODY = "text-[24px] font-medium leading-[31.2px] tracking-[-0.24px]";
 const LEAD = "text-[32px] font-medium leading-[38.4px] tracking-[-0.64px]";
 const BIG = "text-[100px] font-medium leading-[100px] tracking-[-3px] max-md:text-[38px] max-md:leading-[38px] max-md:tracking-[-1.14px]";
-const PIXEL = "font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px] max-md:text-[84px] max-md:leading-[84px] max-md:tracking-[-6px]";
+const PIXEL = "font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px] max-xl:text-[min(240px,20.8vw)] max-xl:leading-[0.8] max-xl:tracking-[-0.05em] max-md:text-[84px] max-md:leading-[84px] max-md:tracking-[-6px]";
 
 function seeded(seed: number) {
   let s = seed;
@@ -274,7 +275,7 @@ function Corner({ open, setOpen }: { open: boolean; setOpen: (o: boolean) => voi
 function MenuPanel({ close }: { close: () => void }) {
   const t = useT();
   return (
-    <nav id="menuPanel" className="menu-panel fixed inset-0 z-40 grid grid-cols-2 bg-cream pt-16 md:grid-cols-4">
+    <nav id="menuPanel" className="menu-panel fixed inset-0 z-40 grid grid-cols-2 bg-cream pt-16 lg:grid-cols-4">
       {MENU.map((m) => (
         <a key={m.label} href={m.href} onClick={close} className={`flex items-center justify-center border border-blue/40 text-[56px] font-medium leading-[61.6px] tracking-[-1.12px] max-md:text-[32px] ${m.cls}`}>
           <h3>{t(m.label)}</h3>
@@ -330,7 +331,7 @@ function Intro({ stage, tick }: { stage: "a" | "b" | "c"; tick: number }) {
               <Sq key={i} className="twinkle" style={{ left: `${(s.x * 100) / 24}%`, top: s.y * 60, width: "4.17vw", height: "4.17vw", maxWidth: 60, maxHeight: 60, background: `rgba(251,184,51,${s.o})`, animationDelay: `${s.d}s` } as CSSProperties} />
             ))}
           </div>
-          <div role="img" aria-label="Pop" className="absolute left-[14px] top-[14px] flex w-[593px] gap-[20px] max-md:top-[64px] max-md:w-[220px] max-md:gap-[6px]">
+          <div role="img" aria-label="Pop" className="absolute left-[14px] top-[14px] flex w-[593px] gap-[20px] max-lg:top-[64px] max-md:w-[220px] max-md:gap-[6px]">
             {"POP".split("").map((c, i) => <Glyph key={i} ch={c} className={CYCLE[(i + tick) % 3]} />)}
           </div>
           <div className="spark-box absolute left-1/2 top-1/2 -ml-[366px] -mt-[170px] flex h-[340px] w-[732px] flex-col items-center justify-center gap-4 bg-sun px-12 text-center max-md:-ml-[calc(50vw-16px)] max-md:h-auto max-md:w-[calc(100vw-32px)] max-md:px-5 max-md:py-10">
@@ -349,7 +350,7 @@ function Intro({ stage, tick }: { stage: "a" | "b" | "c"; tick: number }) {
               {t("The framework sturdy enough to carry loud ideas.")}
             </p>
           </div>
-          <div role="img" aria-label="Kern" className="kern absolute bottom-[130px] right-[14px] flex w-[798px] gap-[20px] text-cream max-md:bottom-[100px] max-md:w-[260px] max-md:gap-[6px]" style={{ ["--hole" as string]: "#0443b5" } as CSSProperties}>
+          <div role="img" aria-label="Kern" className="kern absolute bottom-[130px] right-[14px] flex w-[min(798px,calc(100vw-28px))] gap-[20px] text-cream max-md:bottom-[100px] max-md:w-[260px] max-md:gap-[6px]" style={{ ["--hole" as string]: "#0443b5" } as CSSProperties}>
             {"KERN".split("").map((c, i) => <Glyph key={i} ch={c} />)}
           </div>
         </div>
@@ -388,7 +389,7 @@ function ServiceCard({ dark, label, kicker, name, body, cells }: { dark: boolean
   const line = dark ? "bg-cream/60" : "bg-blue/70";
   const border = dark ? "border-cream/60" : "border-blue/70";
   return (
-    <article className={`relative mx-4 h-[868px] max-md:h-auto ${dark ? "text-cream" : "text-blue"}`}>
+    <article className={`relative mx-4 h-[868px] max-xl:h-auto ${dark ? "text-cream" : "text-blue"}`}>
       <span className={`absolute left-[80px] right-0 top-0 h-px ${line}`} />
       <span className={`absolute bottom-0 left-0 top-[80px] w-px ${line}`} />
       <span className={`absolute bottom-0 right-0 top-0 w-px ${line}`} />
@@ -396,11 +397,11 @@ function ServiceCard({ dark, label, kicker, name, body, cells }: { dark: boolean
       <svg className="absolute left-0 top-0 h-[80px] w-[80px]" viewBox="0 0 80 80" fill="none" aria-hidden>
         <path d="M0 80 80 0" stroke={dark ? "#f6f1eb" : "#0443b5"} strokeOpacity={dark ? 0.6 : 0.7} />
       </svg>
-      <div className="flex h-[568px] max-md:h-auto max-md:flex-col">
-        <div className={`w-[469px] border-r px-4 pt-6 max-md:w-auto max-md:border-r-0 max-md:pl-[88px] ${border}`}>
+      <div className="flex h-[568px] max-xl:h-auto max-xl:flex-col">
+        <div className={`w-[469px] border-r px-4 pt-6 max-xl:w-auto max-xl:border-r-0 max-xl:pl-[88px] ${border}`}>
           <p className={LABEL}>{t(label)}</p>
         </div>
-        <div className="flex-1 px-[14px] pt-6 max-md:px-4 max-md:pb-8">
+        <div className="flex-1 px-[14px] pt-6 max-xl:px-4 max-xl:pb-8">
           <p className={LABEL}>{t(kicker)}</p>
           <h1 className={`mt-[72px] max-md:mt-8 ${PIXEL}`}>{t(name)}</h1>
           <p className={`zh-tight mt-4 max-w-[680px] max-md:text-[16px] max-md:leading-[20.8px] ${BODY}`}>{t(body)}</p>
@@ -509,7 +510,7 @@ function Work() {
     <section id="work" className="relative">
       <div data-works className="sticky top-[calc(100vh-5236px)] h-[5236px] overflow-hidden bg-ink max-md:top-[calc(100vh-2648px)] max-md:h-[2648px]">
         <div className="relative h-[398px] px-4 pt-[150px] text-cream max-md:h-[220px] max-md:pt-[90px]">
-          <h2 className="font-pixel flex items-start justify-between text-[240px] font-normal leading-[192px] tracking-[-12px] max-md:text-[80px] max-md:leading-[80px] max-md:tracking-[-4px]">
+          <h2 className="font-pixel flex items-start justify-between text-[min(240px,calc(20vw-48px))] font-normal leading-[0.8] tracking-[-0.05em] max-md:text-[13vw] max-md:leading-none">
             <span data-slide="-1" className="block">{t("Recent")}</span>
             <span className="mt-4 font-sans text-[24px] font-medium leading-[31.2px] tracking-[-0.24px] max-md:mt-1 max-md:text-[14px] max-md:leading-[18px]">{t("(honestly)")}</span>
             <span data-slide="1" className="block">{t("Work")}</span>
@@ -548,7 +549,7 @@ function Work() {
                 )}
                 <img src={pixelIcon(ICONS[s.icon], s.fill)} alt="" className="absolute right-[200px] top-[140px] h-24 w-24 max-md:right-4 max-md:top-[30%] max-md:h-14 max-md:w-14" />
                 <h2 className="font-grotesk zh-tight absolute left-6 top-[265px] text-[130px] font-medium leading-[143px] tracking-[-3.9px] max-md:left-4 max-md:top-[42%] max-md:text-[56px] max-md:leading-[61.6px] max-md:tracking-[-1.68px]">{t(s.title)}</h2>
-                <p className={`zh-tight absolute left-[750px] top-[480px] max-w-[640px] max-md:bottom-6 max-md:left-4 max-md:right-4 max-md:top-auto max-md:text-[16px] max-md:leading-[20.8px] ${BODY}`}>{t(s.body)}</p>
+                <p className={`zh-tight absolute left-[750px] top-[480px] max-w-[640px] max-lg:bottom-6 max-lg:left-6 max-lg:right-6 max-lg:top-auto max-md:left-4 max-md:right-4 max-md:text-[16px] max-md:leading-[20.8px] ${BODY}`}>{t(s.body)}</p>
               </div>
             </article>
           ))}
@@ -616,8 +617,8 @@ function Footer({ tick }: { tick: number }) {
           return <Glyph key={i} ch={c} className={idx < 3 ? CYCLE[idx] : "text-blue"} />;
         })}
       </div>
-      <div className="mt-[17px] flex h-[450px] max-md:h-auto max-md:flex-col">
-        <div className="flex w-[432px] max-md:w-auto">
+      <div className="mt-[17px] flex h-[450px] max-lg:h-auto max-lg:flex-col">
+        <div className="flex w-[432px] max-lg:w-auto">
           <div className="relative w-[100px] bg-blue max-md:w-[40px]">
             <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap font-mono text-[12px] uppercase tracking-[-0.24px] text-cream [writing-mode:vertical-rl]">{t("Design by Popkern")}</p>
           </div>
@@ -632,14 +633,14 @@ function Footer({ tick }: { tick: number }) {
               </ul>
               <div className="my-4 h-px bg-blue/20" />
               <p className={`text-[#757575] ${LABEL}`}>{t("Email")}</p>
-              <a href="mailto:hello@popkern.studio" className={`text-blue ${BODY}`}>hello@popkern.studio</a>
+              <a href="mailto:hello@popkern.example" className={`text-blue ${BODY}`}>hello@popkern.example</a>
               <p className="mt-3 font-mono text-[12px] uppercase tracking-[-0.24px] text-[#757575]">{t("© 2026 Popkern Studio")}</p>
             </div>
           </div>
         </div>
         <nav aria-label={t("Footer")} className="grid flex-1 grid-cols-4 border-l border-t border-blue text-[24px] font-medium leading-[31.2px] tracking-[-0.24px] text-blue max-md:grid-cols-2">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className={`flex items-center justify-center border-b border-r border-blue max-md:h-[96px] ${l.cls}`}>{t(l.label)}</a>
+            <a key={l.label} href={l.href} className={`flex items-center justify-center border-b border-r border-blue max-lg:h-[96px] ${l.cls}`}>{t(l.label)}</a>
           ))}
         </nav>
       </div>
@@ -712,7 +713,7 @@ export default function App() {
       }
       const works = document.querySelector<HTMLElement>("[data-works]");
       if (works) {
-        const wp = clamp((vh - works.getBoundingClientRect().top) / (vh + 600), 0, 1);
+        const wp = clamp((vh - works.getBoundingClientRect().top) / (vh * 0.6), 0, 1);
         works.querySelectorAll<HTMLElement>("[data-slide]").forEach((el) => { el.style.transform = `translateX(${(Number(el.dataset.slide) * 214 * (1 - wp)).toFixed(1)}px)`; });
         works.querySelectorAll<HTMLElement>("[data-par]").forEach((img) => {
           const r = (img.parentElement as HTMLElement).getBoundingClientRect();

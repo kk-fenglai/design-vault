@@ -1,4 +1,4 @@
-Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a one-screen year-in-review hero: a drifting black-to-rose grain gradient, a giant two-line condensed wordmark with an overlapping-ellipse year badge, pill controls and an EN / 中文 switch.
+Create a React frontend using Tailwind CSS v4, the `motion/react` library for animations, and `lucide-react` for icons. I want to build a one-screen year-in-review hero: a drifting black-to-rose grain gradient, a giant two-line condensed wordmark with an overlapping-ellipse year badge, a pill sound button and an EN / 中文 switch.
 
 Please follow these exact specifications:
 
@@ -64,12 +64,12 @@ html[lang="zh-CN"] .sound-note { width: 5.2em; }
 3. Main App Structure (`App.tsx`):
 - Render `<main className="relative min-h-svh font-sans">`.
 - Page background layer, first child of `<main>`: `<div data-s2t-ignore aria-hidden="true" className="fixed inset-0 -z-10 bg-paper" />` (warm mist `#ece7e0`, the colour the gradient fades into).
-- The only content is the hero `<section>` below. There is no separate navigation bar and no footer; the pill controls, chapter label and brand mark live inside the hero.
+- The only content is the hero `<section>` below. There is no separate navigation bar and no footer; the sound button, chapter label and brand mark live inside the hero.
 
 4. The Hero (`<section>`):
 - Container: `relative isolate h-svh min-h-[560px] overflow-hidden bg-ink text-white`.
 - Children in this order: `<div aria-hidden="true" className="hero-sky" />`, `<div aria-hidden="true" className="hero-grain" />`, then a content wrapper `relative z-10 mx-auto h-full max-w-[1440px]` holding the four groups below.
-- Animation: entrance none, scroll reveal none. The only continuous motion is the CSS `sky-drift` gradient loop (18s ease-in-out infinite alternate), stopped under `prefers-reduced-motion`; no `motion/react` components are needed on this page. Hover: only the two pill buttons (`hover:bg-white hover:text-ink transition-colors duration-150`) and the language buttons.
+- Animation: entrance none, scroll reveal none. The only continuous motion is the CSS `sky-drift` gradient loop (18s ease-in-out infinite alternate), stopped under `prefers-reduced-motion`; no `motion/react` components are needed on this page. Hover: only the sound button (`hover:bg-white hover:text-ink transition-colors duration-150`) and the language buttons.
 - Group A, wordmark (`<h1>`): `<h1 aria-label="Annual Review 2026" className="wordmark absolute inset-0 flex flex-col items-center justify-center text-[24px] font-normal text-mist sm:text-[36px]">`. Its children, all `aria-hidden="true"`, top to bottom:
   - `<span className="wm-line max-sm:hidden">ANNUAL</span>`
   - `<span className="wm-line sm:hidden">ANN</span>` and `<span className="wm-line sm:hidden">UAL</span>` (on phones each word is split into two three-letter lines)
@@ -78,9 +78,8 @@ html[lang="zh-CN"] .sound-note { width: 5.2em; }
   - `<span className="wm-line sm:hidden">REV</span>` and `<span className="wm-line sm:hidden">IEW</span>`
   - At 1440×900 the cap height of each line is ≈265px (Koulen 381px), "ANNUAL" spans x≈248–1127, the badge is 375×100 centred between the lines with ≈22px clearance, the caps sit at y≈111–376 and y≈524–788. The 530px cap on `--wm` keeps the cap height ≈370px on 2560-wide screens.
 - Group B, top-left controls: `absolute left-8 top-8 z-20 flex items-center max-md:left-6 max-md:top-[26px]`:
-  - Button 1: `<button type="button" aria-label="Open menu">` with lucide `AlignRight` (`size-6 max-md:size-5`, strokeWidth 2).
-  - Button 2: `<button type="button" aria-label="Toggle sound" aria-pressed={on}>` with lucide `VolumeX` when off and `Volume2` when on (same sizes); clicking toggles `on` (default off). No audio is played.
-  - Both buttons: `grid h-11 w-[92px] place-items-center rounded-[50%] border-2 border-white text-[16px] font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-ink max-md:h-9 max-md:w-16` (ellipse-shaped pills that touch edge to edge, no gap).
+  - One button: `<button type="button" aria-label="Toggle sound" aria-pressed={on}>` with lucide `VolumeX` when off and `Volume2` when on (`size-6 max-md:size-5`, strokeWidth 2); clicking toggles `on` (default off). No audio is played.
+  - Its classes: `grid h-11 w-[92px] place-items-center rounded-[50%] border-2 border-white text-[16px] font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-ink max-md:h-9 max-md:w-16` (an ellipse-shaped pill).
   - Note: `<span className="sound-note ml-4 block w-28 text-[14px] font-semibold leading-tight tracking-[-0.025em] max-md:hidden">Turn sound on for the full story</span>` (wraps to two lines).
 - Group C, top-right: `absolute right-8 top-[42px] z-20 flex flex-col items-end gap-3 max-md:right-6 max-md:top-8`:
   - Row: `<div className="flex items-center" role="img" aria-label="Chapter progress">` with `<span className="block whitespace-nowrap px-1 text-[16px] font-semibold tracking-[-0.025em]">Prologue</span>` followed by five dots, each `<span className="mx-1 block size-1.5 rounded-full bg-white" />`.
@@ -107,7 +106,6 @@ html[lang="zh-CN"] .sound-note { width: 5.2em; }
   "UAL": "度",
   "REV": "回",
   "IEW": "顾",
-  "Open menu": "打开菜单",
   "Toggle sound": "开关声音",
   "Turn sound on for the full story": "打开声音，听完整故事",
   "Chapter progress": "章节进度",

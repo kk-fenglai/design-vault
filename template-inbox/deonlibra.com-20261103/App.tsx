@@ -1,4 +1,5 @@
 /* index.css
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&family=Noto+Sans+SC:wght@400;700;900&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -14,8 +15,6 @@ html { background: #fff8e7; color: #000000; -webkit-font-smoothing: antialiased;
 html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .font-display { letter-spacing: 0; }
 html[lang="zh-CN"] .font-display { line-height: 1.3; font-weight: 900; }
 html[lang="zh-CN"] .font-display.hero-title { line-height: 1.25; }
-
-Google Fonts: https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&family=Noto+Sans+SC:wght@400;700;900&display=swap
 
 @keyframes scrolling-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .marquee { display: flex; overflow: hidden; white-space: nowrap; }
@@ -41,7 +40,7 @@ import { createContext, useContext, useEffect, useRef, useState, type CSSPropert
 import { motion, useReducedMotion } from "motion/react";
 import {
   ChevronDown, ChevronLeft, ChevronRight, Coffee, Facebook, Flame, Hand, Instagram, Menu, Minus, Music2, Plus, Search,
-  ShoppingBag, Star, Twitter, User, Youtube, type LucideIcon,
+  ShoppingBag, Star, Twitter, User, X, Youtube, type LucideIcon,
 } from "lucide-react";
 
 // ---------- Language ----------
@@ -58,7 +57,7 @@ const ZH: Record<string, string> = {
   "Account": "账户",
   "Search": "搜索",
   "Cart": "购物袋",
-  "Open menu": "打开菜单",
+  "Menu": "菜单",
   "Language": "语言",
   "SMALL RITUALS FOR THE DAYS THAT ASK TOO MUCH OF YOU.": "给那些要求太多的日子，一点小小的仪式。",
   "Start your ritual": "开始你的仪式",
@@ -259,8 +258,8 @@ const QUICK_LINKS = ["About", "FAQ", "Contact", "Shipping", "Terms of Service", 
 const SOCIAL: [string, LucideIcon][] = [["Facebook", Facebook], ["Twitter", Twitter], ["Instagram", Instagram], ["YouTube", Youtube], ["TikTok", Music2]];
 
 const BTN_PRIMARY = "inline-flex h-12 items-center rounded-[24px] bg-accent px-10 text-[16px] font-extrabold capitalize text-cream transition-colors duration-300";
-const H2 = "font-display text-[60px] leading-[72px] tracking-[-0.04em] max-md:text-[48px] max-md:leading-[57px]";
-const H3_FOOT = "font-display text-[40px] leading-[48px] tracking-[-0.04em] max-md:text-[32px]";
+const H2 = "font-display text-[60px] leading-[72px] tracking-[-0.04em] max-lg:text-[48px] max-lg:leading-[57px]";
+const H3_FOOT = "font-display text-[40px] leading-[48px] tracking-[-0.04em] max-lg:text-[32px]";
 
 // ---------- Sections ----------
 function Announcement() {
@@ -268,12 +267,12 @@ function Announcement() {
   const track = (hidden: boolean) => (
     <div aria-hidden={hidden || undefined} className="flex items-center gap-[60px] pr-[60px]">
       {Array.from({ length: 6 }, (_, i) => (
-        <span key={i} className="font-display text-[28px] max-md:text-[22px] leading-none">{t("REST ROOTED IN SCENT, SOUND & SLOWNESS.")}</span>
+        <span key={i} className="font-display text-[28px] max-lg:text-[22px] leading-none">{t("REST ROOTED IN SCENT, SOUND & SLOWNESS.")}</span>
       ))}
     </div>
   );
   return (
-    <div className="marquee h-[56px] bg-ink text-cream max-md:h-[40px]" style={{ "--marquee-dur": "20s" } as CSSProperties}>
+    <div className="marquee h-[56px] bg-ink text-cream max-lg:h-[40px]" style={{ "--marquee-dur": "20s" } as CSSProperties}>
       {track(false)}
       {track(true)}
     </div>
@@ -282,7 +281,7 @@ function Announcement() {
 
 function Logo() {
   return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className="inline-block size-7 align-[-4px] mr-2 max-md:hidden">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" className="inline-block size-7 align-[-4px] mr-2 max-lg:hidden">
       <circle cx="16" cy="16" r="14" stroke="#c00121" strokeWidth="3" />
       <rect x="11" y="4" width="10" height="24" fill="#c00121" />
     </svg>
@@ -291,16 +290,28 @@ function Logo() {
 
 function Header() {
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
-    <div className="sticky top-0 z-40 h-[84px] bg-cream max-md:h-[85px]">
-      <header className="relative grid h-full grid-cols-[1fr_auto_1fr] items-center px-[50px] max-md:grid-cols-[auto_1fr_auto] max-md:px-[15px]">
-        <button type="button" aria-label={t("Open menu")} className="font-sans text-[16px] font-normal max-md:col-start-1 max-md:row-start-1 md:hidden">
-          <Menu size={24} />
+    <div className="sticky top-0 z-40 h-[84px] bg-cream max-lg:h-[85px]">
+      <header className="relative grid h-full grid-cols-[1fr_auto_1fr] items-center px-[50px] max-lg:grid-cols-[auto_1fr_auto] max-lg:px-[15px]">
+        <button ref={button} type="button" aria-label={t("Menu")} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)} className="-ml-2.5 flex size-11 items-center justify-center max-lg:col-start-1 max-lg:row-start-1 lg:hidden">
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
-        <h1 className="font-display whitespace-nowrap text-[40px] leading-[48px] tracking-[-0.04em] max-md:text-[30px] max-md:leading-[38px] max-md:justify-self-center max-md:col-start-2 max-md:row-start-1">
+        <h1 className="font-display whitespace-nowrap text-[40px] leading-[48px] tracking-[-0.04em] max-lg:text-[30px] max-lg:leading-[38px] max-lg:justify-self-center max-lg:col-start-2 max-lg:row-start-1">
           <a href="#" className="text-accent"><Logo />NOON RITUAL</a>
         </h1>
-        <nav className="hidden md:flex items-center gap-[30px]">
+        <nav className="hidden lg:flex items-center gap-[30px]">
           {NAV.map((n) => (
             <a key={n} href="#" className="group font-display text-[15px] leading-none text-ink transition-colors duration-150 hover:text-accent">
               {t(n)}
@@ -308,13 +319,20 @@ function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center justify-end gap-[18px] max-md:gap-[10px] max-md:col-start-3 max-md:row-start-1">
-          <button type="button" aria-label={t("Search")} className="font-sans text-[16px] font-normal max-md:hidden"><Search size={22} /></button>
+        <div className="flex items-center justify-end gap-[18px] max-lg:gap-[10px] max-lg:col-start-3 max-lg:row-start-1">
+          <button type="button" aria-label={t("Search")} className="font-sans text-[16px] font-normal max-lg:hidden"><Search size={22} /></button>
           <a href="#" aria-label={t("Account")}><User size={22} /></a>
           <a href="#" aria-label={t("Cart")}><ShoppingBag size={22} /></a>
           <LangSwitch className="ml-2" />
         </div>
       </header>
+      {open && (
+        <nav id="site-menu" aria-label={t("Menu")} className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-y border-ink bg-cream px-[15px] pb-6 lg:hidden">
+          {NAV.map((n) => (
+            <a key={n} href="#" onClick={() => setOpen(false)} className="block border-b border-ink/[0.08] py-4 font-display text-[32px] leading-none text-ink transition-colors duration-150 hover:text-accent">{t(n)}</a>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }
@@ -332,8 +350,8 @@ function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: EASE }}
       />
-      <div className="absolute bottom-[50px] left-[50px] right-[50px] max-md:bottom-[24px] max-md:left-[15px] max-md:right-[15px]">
-        <h2 className="font-display hero-title text-[60px] leading-[72px] tracking-[-0.04em] text-cream max-md:text-[48px] max-md:leading-[57px]">
+      <div className="absolute bottom-[50px] left-[50px] right-[50px] max-md:bottom-[24px] max-lg:left-[15px] max-lg:right-[15px]">
+        <h2 className="font-display hero-title text-[60px] leading-[72px] tracking-[-0.04em] text-cream max-lg:text-[48px] max-lg:leading-[57px]">
           {t("SMALL RITUALS FOR THE DAYS THAT ASK TOO MUCH OF YOU.")}
         </h2>
         <a href="#" className={`mt-6 ${BTN_PRIMARY}`}>{t("Start your ritual")}</a>
@@ -349,13 +367,13 @@ function RedMarquee() {
       {Array.from({ length: 3 }, (_, i) => (
         <span key={i} className="contents">
           <span className="font-display text-[34px] leading-[0.85] text-ink w-[150px] whitespace-normal">NOON RITUAL</span>
-          <span className="text-[32px] font-extrabold max-md:text-[28px]">{t("THIS IS NOT A WELLNESS BRAND.")}</span>
+          <span className="text-[32px] font-extrabold max-lg:text-[28px]">{t("THIS IS NOT A WELLNESS BRAND.")}</span>
         </span>
       ))}
     </div>
   );
   return (
-    <div className="marquee h-[82px] bg-accent text-cream max-md:h-[102px]" style={{ "--marquee-dur": "20s" } as CSSProperties}>
+    <div className="marquee h-[82px] bg-accent text-cream max-lg:h-[102px]" style={{ "--marquee-dur": "20s" } as CSSProperties}>
       {track(false)}
       {track(true)}
     </div>
@@ -366,7 +384,7 @@ function Tabs() {
   const t = useT();
   const [active, setActive] = useState(0);
   return (
-    <div className="flex h-[62px] items-center justify-between bg-ink px-[50px] text-cream max-md:h-[72px] max-md:overflow-x-auto max-md:px-[15px]">
+    <div className="flex h-[62px] items-center justify-between bg-ink px-[50px] text-cream max-lg:h-[72px] max-lg:overflow-x-auto max-lg:px-[15px]">
       <div className="flex items-center gap-[32px]">
         {TABS.map((n, i) => (
           <button
@@ -379,7 +397,7 @@ function Tabs() {
           </button>
         ))}
       </div>
-      <a href="#" className="font-display text-[15px] underline underline-offset-4 whitespace-nowrap max-md:hidden">{t("Shop all")}</a>
+      <a href="#" className="font-display text-[15px] underline underline-offset-4 whitespace-nowrap max-lg:hidden">{t("Shop all")}</a>
     </div>
   );
 }
@@ -412,11 +430,11 @@ function Jar({ name, knob = false, className = "" }: { name: string; knob?: bool
 function Products() {
   const t = useT();
   return (
-    <section className="bg-ink px-[50px] pb-0 pt-[10px] max-md:px-[15px] max-md:pt-[48px]">
-      <div className="grid grid-cols-2 gap-[10px] max-md:flex max-md:gap-[32px] max-md:overflow-x-auto">
+    <section className="bg-ink px-[50px] pb-0 pt-[10px] max-lg:px-[15px] max-lg:pt-[48px]">
+      <div className="grid grid-cols-2 gap-[10px] max-lg:flex max-lg:gap-[32px] max-lg:overflow-x-auto">
         {PRODUCTS.map((p, i) => (
-          <Reveal key={p.name} delay={i * 0.08} className="max-md:w-[80%] max-md:shrink-0">
-            <article className="flex h-[775px] flex-col justify-between rounded-[20px] bg-cream p-[25px] text-ink max-md:h-[430px] max-md:p-[15px]">
+          <Reveal key={p.name} delay={i * 0.08} className="max-lg:w-[80%] max-lg:shrink-0">
+            <article className="flex h-[775px] flex-col justify-between rounded-[20px] bg-cream p-[25px] text-ink max-lg:h-[430px] max-lg:p-[15px]">
               <div className="flex flex-1 items-center justify-center gap-[30px] max-md:gap-[12px] max-md:scale-[0.55]">
                 <Carton name={p.name} />
                 <Jar name={p.name} />
@@ -431,7 +449,7 @@ function Products() {
             </article>
           </Reveal>
         ))}
-        <a href="#" className="md:hidden flex h-[430px] w-[80%] shrink-0 items-center justify-center text-center font-display text-[32px] text-cream">{t("See the full shelf")}</a>
+        <a href="#" className="lg:hidden flex h-[430px] w-[80%] shrink-0 items-center justify-center text-center font-display text-[32px] text-cream">{t("See the full shelf")}</a>
       </div>
     </section>
   );
@@ -440,7 +458,7 @@ function Products() {
 function RedBand({ text, className }: { text: string; className: string }) {
   const t = useT();
   return (
-    <div className="bg-accent px-[50px] py-[30px] text-center text-cream max-md:px-[15px]">
+    <div className="bg-accent px-[50px] py-[30px] text-center text-cream max-lg:px-[15px]">
       <div className={className}>{t(text)}</div>
     </div>
   );
@@ -450,14 +468,14 @@ function Pause() {
   const t = useT();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-ink px-[50px] pb-[100px] pt-[60px] text-cream max-md:px-[15px] max-md:pb-[40px] max-md:pt-[24px]">
+    <section className="bg-ink px-[50px] pb-[100px] pt-[60px] text-cream max-lg:px-[15px] max-lg:pb-[40px] max-lg:pt-[24px]">
       <div className="grid grid-cols-2 gap-[16px] lg:grid-cols-[1fr_440px_1fr] lg:gap-[60px] lg:items-start">
         <Reveal className="col-span-2 lg:col-span-1">
           <h2 className={H2}>{t("CHOOSE YOUR PAUSE")}</h2>
-          <p className="mt-5 max-w-[340px] text-[19.2px] leading-[30px] max-md:mt-4 max-md:text-[16px] max-md:leading-[24px]">
+          <p className="mt-5 max-w-[340px] text-[19.2px] leading-[30px] max-lg:mt-4 max-lg:text-[16px] max-lg:leading-[24px]">
             {t("There is more than one way to come down from a day. Pick the ritual that fits the room you are in, or the one you wish you were in.")}
           </p>
-          <a href="#" className={`mt-8 max-md:mt-6 ${BTN_PRIMARY}`}>{t("Browse the rituals")}</a>
+          <a href="#" className={`mt-8 max-lg:mt-6 ${BTN_PRIMARY}`}>{t("Browse the rituals")}</a>
         </Reveal>
         <Reveal delay={0.08} className="col-span-2 lg:col-span-1 aspect-square w-full overflow-hidden rounded-[20px] bg-cream max-md:w-[280px]">
           <img className="h-full w-full object-cover" src="https://picsum.photos/id/835/880/880" alt="" />
@@ -468,7 +486,7 @@ function Pause() {
             const Icon = item.icon;
             return (
               <div key={item.title} className={`rounded-[20px] ${isOpen ? "bg-cream text-ink" : ""}`}>
-                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between px-6 py-5 text-left max-md:py-4">
+                <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between px-6 py-5 text-left max-lg:py-4">
                   <span className="flex items-center gap-3">
                     <Icon size={28} strokeWidth={1.5} />
                     <h2 className="font-display text-[18px] leading-none tracking-[-0.04em] transition-colors duration-150 hover:text-accent">{t(item.title)}</h2>
@@ -476,7 +494,7 @@ function Pause() {
                   {isOpen ? <Minus size={20} /> : <Plus size={20} />}
                 </button>
                 {isOpen && (
-                  <div className="border-t border-ink/[0.08] mx-6 py-4 max-md:py-3">
+                  <div className="border-t border-ink/[0.08] mx-6 py-4 max-lg:py-3">
                     <p className="text-[16px] leading-[26px]">{t(item.body)}</p>
                   </div>
                 )}
@@ -494,12 +512,12 @@ function Reviews() {
   const rail = useRef<HTMLDivElement>(null);
   const shift = (dir: number) => rail.current?.scrollBy({ left: 291 * dir, behavior: "smooth" });
   return (
-    <section className="relative bg-cream px-[50px] pb-[20px] pt-[20px] text-ink max-md:px-[15px]">
+    <section className="relative bg-cream px-[50px] pb-[20px] pt-[20px] text-ink max-lg:px-[15px]">
       <div className="text-center text-[24px] font-bold uppercase">{t("QUIET PRAISE")}</div>
       <div className="mt-1 flex items-center justify-center gap-2 text-[19.2px]">
-        <span className="flex items-center gap-1 max-md:flex-1 max-md:justify-end">4.9 <Star size={16} fill="#c00121" stroke="#c00121" /></span>
-        <span className="max-md:hidden">|</span>
-        <span className="max-md:flex-1">{t("128 reviews")}</span>
+        <span className="flex items-center gap-1 max-lg:flex-1 max-lg:justify-end">4.9 <Star size={16} fill="#c00121" stroke="#c00121" /></span>
+        <span className="max-lg:hidden">|</span>
+        <span className="max-lg:flex-1">{t("128 reviews")}</span>
       </div>
       <button type="button" aria-label={t("Previous reviews")} onClick={() => shift(-1)} className="absolute left-[8px] top-1/2 -translate-y-1/2"><ChevronLeft size={28} /></button>
       <button type="button" aria-label={t("Next reviews")} onClick={() => shift(1)} className="absolute right-[8px] top-1/2 -translate-y-1/2"><ChevronRight size={28} /></button>
@@ -525,12 +543,12 @@ function Reviews() {
 
 function Press() {
   const track = (hidden: boolean, extra = "") => (
-    <div aria-hidden={hidden || undefined} className={`${extra} flex items-center gap-[120px] pr-[120px] max-md:gap-[60px] max-md:pr-[60px]`}>
+    <div aria-hidden={hidden || undefined} className={`${extra} flex items-center gap-[120px] pr-[120px] max-lg:gap-[60px] max-lg:pr-[60px]`}>
       {PRESS.map(([name, cls]) => <span key={name} className={cls}>{name}</span>)}
     </div>
   );
   return (
-    <Reveal className="marquee h-[140px] bg-cream text-ink max-md:h-[110px]" style={{ "--marquee-dur": "30s" } as CSSProperties}>
+    <Reveal className="marquee h-[140px] bg-cream text-ink max-lg:h-[110px]" style={{ "--marquee-dur": "30s" } as CSSProperties}>
       {track(false)}
       {track(true)}
       {track(true, "max-md:hidden")}
@@ -541,7 +559,7 @@ function Press() {
 function Accolades() {
   const t = useT();
   return (
-    <section className="bg-ink px-[50px] pb-[60px] pt-[20px] text-center text-cream max-md:px-[15px] max-md:pb-[30px]">
+    <section className="bg-ink px-[50px] pb-[60px] pt-[20px] text-center text-cream max-lg:px-[15px] max-lg:pb-[30px]">
       <h2 className={H2}>{t("ACCOLADES")}</h2>
       <div className="mx-auto mt-[40px] grid max-w-[1340px] grid-cols-4 gap-[20px] max-md:grid-cols-[repeat(4,42%)] max-md:gap-[8px] max-md:overflow-x-auto">
         {AWARDS.map(([stripes, jar, caption], i) => (
@@ -565,11 +583,11 @@ function Story() {
   const t = useT();
   const reduce = useReducedMotion();
   return (
-    <section className="bg-ink px-[50px] py-[100px] text-cream max-md:px-[15px] max-md:py-[60px]">
-      <Reveal className="grid overflow-hidden rounded-[20px] md:grid-cols-2">
-        <div className="flex flex-col justify-center bg-accent px-[80px] py-[100px] max-md:px-[24px] max-md:py-[48px]">
+    <section className="bg-ink px-[50px] py-[100px] text-cream max-lg:px-[15px] max-lg:py-[60px]">
+      <Reveal className="grid overflow-hidden rounded-[20px] lg:grid-cols-2">
+        <div className="flex flex-col justify-center bg-accent px-[80px] py-[100px] max-lg:px-[24px] max-lg:py-[48px]">
           <p className="text-[16px] uppercase">{t("OUR WHY")}</p>
-          <h2 className="font-display mt-6 text-[48px] leading-[58px] tracking-[-0.04em] max-md:text-[38.4px] max-md:leading-[46px]">{t("WHY NOON?")}</h2>
+          <h2 className="font-display mt-6 text-[48px] leading-[58px] tracking-[-0.04em] max-lg:text-[38.4px] max-lg:leading-[46px]">{t("WHY NOON?")}</h2>
           <p className="mt-6 max-w-[500px] text-[16px] uppercase leading-[22px]">{t("NOON RITUAL BEGAN WITH A BURNOUT—AND A QUESTION ABOUT WHAT THE RUSH IS REALLY COSTING US.")}</p>
           <a href="#" className="mt-8 inline-flex h-12 w-fit items-center rounded-[24px] bg-ink px-10 text-[16px] font-extrabold capitalize text-cream transition-colors duration-300">{t("Read our story")}</a>
         </div>
@@ -609,9 +627,9 @@ function StripeBand() {
 function Footer() {
   const t = useT();
   return (
-    <footer className="bg-ink px-[50px] pb-[70px] pt-[78px] text-cream max-md:px-[15px] max-md:pb-[32px] max-md:pt-[32px]">
-      <Reveal className="mx-auto grid max-w-[1340px] grid-cols-3 gap-[32px] md:flex md:items-start md:gap-0">
-        <div className="col-span-3 md:w-[465px]">
+    <footer className="bg-ink px-[50px] pb-[70px] pt-[78px] text-cream max-lg:px-[15px] max-lg:pb-[32px] max-lg:pt-[32px]">
+      <Reveal className="mx-auto grid max-w-[1340px] grid-cols-3 gap-[32px] lg:flex lg:items-start lg:gap-0">
+        <div className="col-span-3 lg:w-[465px]">
           <h3 className={H3_FOOT}>{t("JOIN THE SLOW LIST:")}</h3>
           <p className="mt-4 text-[16px] uppercase leading-[26px]"><strong className="font-extrabold">{t("TAKE 10% OFF")}</strong> {t("YOUR FIRST ORDER WHEN YOU SIGN UP FOR SLOW MAIL.")}</p>
           <form className="mt-5 flex h-12 items-center rounded-[24px] bg-accent pl-4 pr-2" onSubmit={(e: { preventDefault(): void }) => e.preventDefault()}>
@@ -620,12 +638,12 @@ function Footer() {
           </form>
           <p className="mt-4 text-[13px]">{t("By signing up you agree to our")} <a href="#" className="underline">{t("Terms")}</a> {t("&")} <a href="#" className="underline">{t("Privacy Policy.")}</a></p>
         </div>
-        <div className="col-span-3 md:ml-[97px] md:w-[343px]">
+        <div className="col-span-3 lg:ml-[97px] lg:w-[343px]">
           <h3 className={H3_FOOT}>{t("ABOUT")}</h3>
           <p className="mt-4 text-[16px] font-bold uppercase leading-[26px]">{t("REST ROOTED IN SCENT, SOUND & SLOWNESS.")}</p>
           <a href="#" className="mt-4 inline-block border-b-2 border-cream text-[16px] font-bold uppercase">{t("Learn more")}</a>
         </div>
-        <div className="col-span-3 md:ml-auto md:w-[260px]">
+        <div className="col-span-3 lg:ml-auto lg:w-[260px]">
           <h3 className={H3_FOOT}>{t("QUICK LINKS")}</h3>
           <ul className="mt-4 flex flex-col gap-3 text-[16px] uppercase">
             {QUICK_LINKS.map((n) => (
@@ -634,7 +652,7 @@ function Footer() {
           </ul>
         </div>
       </Reveal>
-      <Reveal className="mx-auto mt-[90px] max-w-[1340px] max-md:mt-[48px]">
+      <Reveal className="mx-auto mt-[90px] max-w-[1340px] max-lg:mt-[48px]">
         <ul className="inline-flex items-center gap-[20px]">
           {SOCIAL.map(([label, Icon]) => (
             <li key={label}><a href="#" aria-label={label} className="transition-colors duration-150 hover:text-accent"><Icon size={20} /></a></li>
@@ -657,11 +675,11 @@ export default function App() {
         <RedMarquee />
         <Tabs />
         <Products />
-        <div className="h-[100px] bg-ink max-md:h-[132px]" />
-        <RedBand text="THIS IS DOWNTIME, TURNED ALL THE WAY UP." className="font-display text-[60px] leading-[60px] tracking-[-0.04em] max-md:text-[48px] max-md:leading-[57px]" />
+        <div className="h-[100px] bg-ink max-lg:h-[132px]" />
+        <RedBand text="THIS IS DOWNTIME, TURNED ALL THE WAY UP." className="font-display text-[60px] leading-[60px] tracking-[-0.04em] max-lg:text-[48px] max-lg:leading-[57px]" />
         <Pause />
         <Reviews />
-        <RedBand text="FEATURED IN" className="font-display text-[60px] leading-[72px] tracking-[-0.04em] max-md:text-[48px] max-md:leading-[34px]" />
+        <RedBand text="FEATURED IN" className="font-display text-[60px] leading-[72px] tracking-[-0.04em] max-lg:text-[48px] max-lg:leading-[34px]" />
         <Press />
         <Accolades />
         <Story />
