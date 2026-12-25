@@ -900,7 +900,7 @@ function Latest() {
         {LATEST.map((c, i) => {
           const au = c.author !== undefined ? AUTHORS[c.author] : null;
           return (
-            <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] lg:w-[calc((100%-40px)/3)]">
+            <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:max-lg:h-[656px] md:max-lg:w-[calc(40%-8px)] lg:w-[calc((100%-40px)/3)]">
               {c.art && <img src={c.art} alt="" className="card-photo" />}
               <Meta date={c.date} tags={c.tags} />
               <h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">{t(c.title)}</h3>
@@ -929,7 +929,7 @@ function Publications() {
       <CarouselHeader title="Recent publications" track={track} />
       <div ref={track.ref} className={TRACK}>
         {PUBS.map((c, i) => (
-          <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] lg:w-[calc((100%-40px)/3)]">
+          <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:max-lg:w-[calc(40%-8px)] lg:w-[calc((100%-40px)/3)]">
             <Meta date={c.date} tags={c.tags} />
             <h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">{t(c.title)}</h3>
             <div className="mt-auto flex items-center gap-2 pt-6">
