@@ -9,11 +9,13 @@ export const LIMITS = {
   loadMs: 5_000, // [2.9 s] load event at 1440, local only
 };
 
-// What checks 16 to 22 do when they find something: "block" stops the upload, "remind" only prints. Change it here and nowhere else.
+// What check 14 without a menu button and checks 16 to 22 do when they find something: "block" stops the upload, "remind" only prints. Change it here and nowhere else.
 export const LEVELS = {
+  "menu-not-found": "remind", // nothing was tested: shown as SKIP, never as passed
   "text-cut": "block",
   "edge-gap": "block", // only under MIN_MARGIN; between that and the suggested gap it always reminds
   "control-overlap": "remind",
+  "text-overlap": "remind", // part of check 18; the owner decides whether it blocks
   "label-wrap": "remind",
   placeholder: "block", // only lines that cannot be anything but a leftover; the rest always reminds
   "page-weight": "remind",

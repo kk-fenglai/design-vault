@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { bothSeen } from "./both-seen.mjs";
 import { launch, servePackage } from "./browser.mjs";
 import { allowedFor, checkEntries, NEAR_LINE, parseAllow } from "./finish-allow.mjs";
 import { LEVELS, LIMITS } from "./limits.mjs";
@@ -94,7 +95,7 @@ async function settle(page) {
 }
 
 /** Scrolls through the page once and returns what stays wrong after everything has come to rest. */
-async function sweep(page, { width, wait, onFinding, entries }) {
+async function sweep(page, { width, wait, onFinding, onUnseen, entries }) {
   const confirmed = new Map();
   const restless = new Set(); // marquees and loops: never still, not looked at again
   const probe = (atTop) => page.evaluate((o) => window.__finishProbe(o), { minMargin: minMargin(width), atTop, slack: entries.length ? NEAR_LINE : 0 });
@@ -118,10 +119,20 @@ async function sweep(page, { width, wait, onFinding, entries }) {
       if (still.length === now.length) break;
     }
     for (const f of before) if (!still.includes(f)) restless.add(f.key);
-    const asked = still.filter((f) => f.type === "text-cut" || f.type === "edge-gap").map((f) => f.key);
+    // Looked at before the page is moved again, while the places are where they were measured.
+    const unseen = new Set();
+    for (const f of still.filter((f) => f.type === "text-overlap")) {
+      const { area } = await bothSeen(page, f);
+      if (area) Object.assign(f, { rect: area, amount: Math.round(Math.min(area.width, area.height) * 10) / 10 });
+      else {
+        unseen.add(f.key);
+        await onUnseen?.(page, f);
+      }
+    }
+    const asked = still.filter((f) => (f.type === "text-cut" || f.type === "edge-gap" || f.type === "text-overlap") && !unseen.has(f.key)).map((f) => f.key);
     const passing = asked.length ? await page.evaluate((keys) => window.__finishPassing(keys), asked) : [];
     for (const f of still) {
-      if (passing.includes(f.key)) continue;
+      if (passing.includes(f.key) || unseen.has(f.key)) continue;
       // Asked at once: a page may draw its rows anew while it scrolls.
       const inside = entries.length ? await page.evaluate(([key, all]) => all.flatMap((s, i) => {
         const hits = s ? document.querySelectorAll(s) : [];
@@ -140,9 +151,10 @@ async function sweep(page, { width, wait, onFinding, entries }) {
 /**
  * Opens the package at every width and language. Returns { findings: [{ type, width, lang, text, amount }], weight, views }.
  * What finish-allow.json lets through carries `allowed`, the reason. Entries belong to a folder name, so a copy under another name gets none.
+ * `onUnseen` gets the texts that lie on each other but are not reported, because one of them cannot be seen.
  * If the page breaks off half way, `error` is set and the findings so far are kept. Needs only the preview files: no meta.json, no README.
  */
-export async function scanFinish(dir, { views = VIEWS, browser: shared, onFinding, allow = ALLOW } = {}) {
+export async function scanFinish(dir, { views = VIEWS, browser: shared, onFinding, onUnseen, allow = ALLOW } = {}) {
   const served = await servePackage(dir);
   const browser = shared ?? (await launch());
   const context = await browser.newContext({ reducedMotion: "no-preference" });
@@ -179,7 +191,7 @@ export async function scanFinish(dir, { views = VIEWS, browser: shared, onFindin
           await page.waitForTimeout(600);
           await page.evaluate(() => document.fonts.ready.then(() => {}));
         }
-        const run = await sweep(page, { width, wait: 300, entries: listed.filter((e) => e.at.includes(viewName(width, lang))), onFinding: onFinding && ((p, f) => onFinding(p, { ...f, width, lang })) });
+        const run = await sweep(page, { width, wait: 300, entries: listed.filter((e) => e.at.includes(viewName(width, lang))), onFinding: onFinding && ((p, f) => onFinding(p, { ...f, width, lang })), onUnseen: onUnseen && ((p, f) => onUnseen(p, { ...f, width, lang })) });
         findings.push(...run.findings.map(({ type, text, amount, size, extra, by, allowed, check }) => ({ type, width, lang, text, amount, size, by, allowed, check, side: type === "text-cut" ? extra.replace(/\d+$/, "") : undefined })));
         done.push(viewName(width, lang));
         if (run.truncated) truncated.push(viewName(width, lang));
@@ -201,6 +213,7 @@ const SAY = {
   "text-cut": (f) => `「${f.text}」${{ top: "顶部", bottom: "底部", left: "左边", right: "右边" }[f.side]}被裁掉 ${f.amount}px(字号 ${f.size})`,
   "edge-gap": (f) => `「${f.text}」离屏幕边 ${f.amount}px,${f.amount < MIN_MARGIN ? `至少 ${MIN_MARGIN}px` : `建议 ${minMargin(f.width)}px`}`,
   "control-overlap": (f) => `「${f.by}」压住了「${f.text}」`,
+  "text-overlap": (f) => `「${f.text}」和「${f.by}」两段字叠在一起`,
   "label-wrap": (f) => `「${f.text}」断成 ${f.amount} 行`,
   "allow-lost": (f) => `放行名单里的元素要刚好找到一个,找到 ${f.amount} 个:${f.text}`,
   "allow-unused": (f) => `放行名单里这条用不上了(没有这样的问题,或者文字变了),要删掉:${f.text}`,
@@ -215,8 +228,8 @@ const SAY_PLACEHOLDER = {
 };
 
 // `serious` is whether anything found is bad enough to block; LEVELS decides whether it does.
-const result = (id, name, details, { serious = details.length > 0, metrics } = {}) => {
-  const pass = LEVELS[name] !== "block" || !serious;
+const result = (id, name, details, { serious = details.length > 0, level = LEVELS[name], metrics } = {}) => {
+  const pass = level !== "block" || !serious;
   return { id, name, pass, warn: pass && details.length > 0, details: details.slice(0, 30), ...(metrics ? { metrics } : {}) };
 };
 const MB = 1024 * 1024;
@@ -251,7 +264,7 @@ export async function finishChecks(dir, options) {
   return [
     result(16, "text-cut", of("text-cut"), { serious: serious("text-cut") }),
     result(17, "edge-gap", of("edge-gap"), { serious: serious("edge-gap") }),
-    result(18, "control-overlap", of("control-overlap")),
+    result(18, "control-overlap", [...of("text-overlap"), ...of("control-overlap")], { level: "block", serious: ["text-overlap", "control-overlap"].some((type) => LEVELS[type] === "block" && serious(type)) }),
     result(19, "label-wrap", of("label-wrap")),
     result(20, "placeholder", words.map((f) => SAY_PLACEHOLDER[f.kind](f)), { serious: words.some((f) => f.kind === "placeholder-text") }),
     result(21, "page-weight", heavy, { metrics: { bytes: scan.weight.total } }),

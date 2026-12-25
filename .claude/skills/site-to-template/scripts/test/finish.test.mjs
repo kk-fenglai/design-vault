@@ -17,6 +17,7 @@ const page = async (body) => {
   return dir;
 };
 const VIEW = { width: 1280, height: 800, langs: ["en"] };
+const overlaps = (scan) => scan.findings.filter((f) => f.type === "text-overlap").map((f) => [f.text, f.by]);
 const texts = (scan, type) => [...new Set(scan.findings.filter((f) => f.type === type).map((f) => f.text))].sort();
 
 test("titles whose strokes are cut are found, in both languages", async () => {
@@ -214,6 +215,91 @@ test("a control on top of other text is found; sticky bars and controls inside a
     <section><p>Card with a link over it</p><a href="#x" style="position:absolute;inset:0" aria-label="Open"></a></section>
     ${"<section><p>Long page text that scrolls under the bar</p></section>".repeat(20)}`), { views: [VIEW] });
   assert.deepEqual(texts(scan, "control-overlap"), ["MONDO"]);
+});
+
+test("two texts printed over each other are found", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Orsa: links centred over the address. Lumenroot: words wider than their column -->
+    <section style="height:100px;font-size:18px"><p style="margin:0">00-412 Westbrook</p><div style="position:absolute;left:120px;top:26px;font-size:16px"><a href="#p">Privacy policy</a></div></section>
+    <section style="width:300px;display:flex;font-size:24px"><div style="width:25%"><a href="#a">Publications</a></div><div style="width:25%"><a href="#b">Platform</a></div></section>`), { views: [VIEW] });
+  assert.deepEqual(overlaps(scan), [["00-412 Westbrook", "Privacy policy"], ["Publications", "Platform"]]);
+});
+
+// Fine Signals: a big word runs out of its own box and column, onto the last line of the next column.
+const columns = `<section style="padding:60px 40px;background:#f2f2f2;color:#33353a"><div style="display:flex;width:688px;height:300px">
+  <div style="display:flex;flex-direction:column;width:45%"><p style="margin:0">Contact</p><p style="margin:auto 0 0;font-size:96px;line-height:1;font-weight:600">FineSignals</p></div>
+  <div style="display:flex;flex-direction:column;width:55%"><p style="margin:0">Newsletter</p><p style="margin:auto 0 0;font-size:18px;line-height:1.8">Office of Fine Signals 2026</p></div></div></section>`;
+
+test("a word that runs out of its own box onto another text is found", async () => {
+  assert.deepEqual(overlaps(await scanFinish(await page(columns), { views: [VIEW] })), [["FineSignals", "Office of Fine Signals 2026"]]);
+});
+
+const caption = (left, top) => `<p style="position:absolute;left:${left}px;top:${top}px;margin:0;font:11px/16px monospace;color:#e6fcff">Petal Static, Plum</p>`;
+const title = `<p style="position:absolute;left:100px;top:100px;margin:0;font-size:48px;line-height:1;color:#fff">Textures nobody else ships</p>`;
+
+test("a text lost under a layer that takes no clicks is not on the other text", async () => {
+  // Veilcast: captions of the picture wall under the fade behind the title
+  const unseen = [];
+  const scan = await scanFinish(await page(`<section style="height:300px;background:#000">${caption(130, 112)}
+    <div style="pointer-events:none;position:absolute;inset:0;background:linear-gradient(to top,#000 0%,rgba(0,0,0,.9) 60%,rgba(0,0,0,.8) 100%)"></div>${title}</section>`), { views: [VIEW], onUnseen: (_, f) => { unseen.push([f.text, f.by]); } });
+  assert.deepEqual(overlaps(scan), []);
+  assert.deepEqual(unseen, [["Petal Static, Plum", "Textures nobody else ships"]]);
+});
+
+test("a layer that takes no clicks but lies below the texts, or hardly dims them, excuses nothing", async () => {
+  const scan = await scanFinish(await page(`<section style="height:300px;background:#000">
+      <div style="pointer-events:none;position:absolute;inset:0;background:linear-gradient(#000,#113)"></div>${caption(130, 112)}${title}</section>
+    <!-- Veilcast on a tablet: a faint toolbar under a label of the panel next to it -->
+    <section style="height:100px;background:#111418"><div style="opacity:.4;color:rgba(235,255,255,.6);font-size:11px;position:absolute;left:40px;top:20px">Share</div><p style="position:absolute;left:45px;top:22px;margin:0;font-size:12px;color:#e6fcff">Gradient</p></section>`), { views: [VIEW] });
+  assert.deepEqual(overlaps(scan), [["Petal Static, Plum", "Textures nobody else ships"], ["Share", "Gradient"]]);
+});
+
+test("a text under something solid is not on the other text, whether that takes clicks or not", async () => {
+  const cover = (style) => `<section style="height:120px"><p style="position:absolute;left:40px;top:40px;margin:0">Text under a card</p><div style="position:absolute;left:20px;top:20px;width:300px;height:70px;background:#fff;${style}"></div><p style="position:absolute;left:44px;top:42px;margin:0">Text on the card</p></section>`;
+  assert.deepEqual(overlaps(await scanFinish(await page(cover("") + cover("pointer-events:none")), { views: [VIEW] })), []);
+});
+
+test("a background that moves neither hides two texts on each other nor makes a covered one seen", async () => {
+  const moving = `<canvas width="600" height="150" style="position:absolute;left:0;top:0"></canvas>`;
+  const line = (text, top) => `<p style="position:absolute;left:40px;top:${top}px;margin:0;font-size:24px;line-height:1.2;color:#fff">${text}</p>`;
+  const scan = await scanFinish(await page(`
+    <section style="height:150px">${moving}${line("Printed on a film", 50)}${line("Another line there", 56)}</section>
+    <section style="height:150px">${line("Lies under the film", 50)}${moving}${line("Stands on the film", 56)}</section>
+    <script>const paint = (t) => { document.querySelectorAll("canvas").forEach((c) => { const g = c.getContext("2d"); for (let x = 0; x < 600; x += 20) for (let y = 0; y < 150; y += 10) { const v = 60 + 50 * Math.sin(t / 170 + x * 1.7 + y * 2.3); g.fillStyle = "rgb(" + [v, v / 2, v / 3].map(Math.round) + ")"; g.fillRect(x, y, 20, 10); } }); requestAnimationFrame(paint); }; requestAnimationFrame(paint);</script>`), { views: [VIEW] });
+  assert.deepEqual(overlaps(scan), [["Printed on a film", "Another line there"]]);
+});
+
+test("looking leaves the texts as they were", async () => {
+  const states = [];
+  const look = (page) => page.evaluate(() => ({ marks: document.querySelectorAll("[data-finish-still]").length, texts: [...document.querySelectorAll("p")].map((p) => [p.getAttribute("style"), getComputedStyle(p).color, getComputedStyle(p.firstElementChild ?? p).color, getComputedStyle(p).textShadow]) }));
+  const style = "position: absolute; left: 40px; margin: 0px; font-size: 24px;";
+  const scan = await scanFinish(await page(`<style>p, p * { transition: all 5s; } .one { color: rgb(200, 0, 0); text-shadow: rgb(0, 0, 255) 1px 1px 0px; }</style>
+    <section style="height:200px"><p class="one" style="${style} top: 20px;">First of two <b>texts</b></p><p style="${style} top: 26px; color: rgb(0, 90, 0) !important;">Second of two texts</p></section>`), { views: [VIEW], onFinding: async (page, f) => { if (f.type === "text-overlap") states.push(await look(page)); } });
+  assert.ok(overlaps(scan).length > 0);
+  for (const { marks, texts: [one, two] } of states) {
+    assert.equal(marks, 0);
+    assert.deepEqual(one, [`${style} top: 20px;`, "rgb(200, 0, 0)", "rgb(200, 0, 0)", "rgb(0, 0, 255) 1px 1px 0px"]);
+    assert.deepEqual(two.slice(0, 2), [`${style} top: 26px; color: rgb(0, 90, 0) !important;`, "rgb(0, 90, 0)"]);
+  }
+});
+
+test("texts that share a place on purpose or never at the same time are not two texts on each other", async () => {
+  const scan = await scanFinish(await page(`
+    <!-- Halbfett, Halftone: rows set tight, a small word inside the title -->
+    <section style="font-size:90px;line-height:.7"><div>Kamm gyp</div><div>Rounded</div></section>
+    <section><h2 style="font-size:120px;line-height:.8;position:relative">Step Into<span style="position:absolute;left:300px;top:20px;font-size:14px">HALFTONE</span></h2></section>
+    <!-- Rooms of Rouge: a big written word behind the title -->
+    <section style="height:200px"><div style="position:absolute;left:20px;top:0;font-size:180px;line-height:1;color:#fc72c4">Dear Rouge</div><p style="position:relative;font-size:40px;color:#331917">Letters from clients</p></section>
+    <!-- small type in the hollow of a big letter -->
+    <section style="height:200px"><div style="font-size:200px;line-height:1">L</div><p style="position:absolute;left:75px;top:50px;margin:0;font-size:12px">No. 4</p></section>
+    <!-- a window on the page, slides on one spot, a rolling label, a word doubled for effect -->
+    <section style="height:100px"><p>Text under a window</p><div style="position:absolute;left:10px;top:20px;padding:20px;background:#fff">Chat with us</div></section>
+    <section style="height:100px"><p style="position:absolute">First quote of a client</p><p style="position:absolute;opacity:0">Second quote of a client</p></section>
+    <section><span class="mask" style="height:24px;position:relative"><span style="display:block">Read more</span><span style="display:block">Read again</span></span></section>
+    <section style="height:80px;font-size:40px"><span style="position:absolute;color:#f00">Glitch</span><span style="position:absolute;margin-left:2px">Glitch</span></section>
+    <!-- crossing while the page scrolls -->
+    <div style="height:3000px;position:relative"><p style="position:absolute;top:900px;left:100px;font-size:30px">Stays with the page</p><p style="position:absolute;top:900px;left:100px;font-size:30px" data-move="(y) => 'translateY(' + (y - 500) * 0.4 + 'px)'">Travels over the page</p></div>${MOVE}`), { views: [VIEW] });
+  assert.deepEqual(overlaps(scan), []);
 });
 
 test("a short label broken over lines is found; one line and long labels are not", async () => {

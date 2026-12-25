@@ -48,7 +48,9 @@ test("upload refuses a failed report and a report for other files", async () => 
 test("a matching report gets past the gate (then stops at missing database env)", async () => {
   await withInboxCopy(async (dir, name) => {
     const r = await upload(dir, "--gate-report", await report({ pass: true, dir: name, track: "prompt", ...(await fingerprint(dir)) }));
-    assert.match(r.out, /质量关卡通过/);
+    assert.match(r.out, /质量关卡通过:prompt 线\n/);
+    const selfTest = { pass: true, checks: [{ id: 14, name: "menu-button", pass: true, skip: true, details: [] }] };
+    assert.match((await upload(dir, "--gate-report", await report({ pass: true, dir: name, track: "prompt", selfTest, ...(await fingerprint(dir)) }))).out, /质量关卡通过:prompt 线,没跑 1 项\(14 menu-button\)/);
     assert.match(r.out, /缺少环境变量 DATABASE_URL|Cannot find package 'postgres'/);
   });
 });

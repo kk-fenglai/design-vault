@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { launch, servePackage } from "./browser.mjs";
+import { menuButtons, menuCheck, navLinks } from "./menu.mjs";
 
 // Can the person who downloads this template use it? Links lead somewhere, the menu button opens something,
 // and editing one language leaves the other intact. Why each one blocks or only warns: references/gate.md.
@@ -70,14 +71,6 @@ const visibleState = () => JSON.stringify([...document.querySelectorAll("a, butt
   return [seen, el.getAttribute("aria-expanded")];
 }));
 
-const markMenuButtons = () => {
-  const label = (el) => (el.getAttribute("aria-label") || el.textContent || "").trim();
-  const isMenu = (el) => /^(open|toggle|show|main|site)?\s*(the\s+)?(main|site|mobile)?\s*(menu|navigation)$/i.test(label(el)) || /^(打开|展开)?(主)?菜单$/.test(label(el));
-  const buttons = [...document.querySelectorAll("button, [role=button], summary")].filter((el) => isMenu(el) && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
-  buttons.forEach((el, i) => el.setAttribute("data-gate-menu", String(i)));
-  return buttons.map(label);
-};
-
 async function open(browser, url, width, height) {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
   await page.goto(url, { waitUntil: "load", timeout: 60_000 });
@@ -89,18 +82,26 @@ export async function usabilityChecks(dir) {
   const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8").catch(() => "{}"));
   const served = await servePackage(dir);
   const browser = await launch();
-  const menus = [];
+  const menus = {};
   let dead;
   try {
-    for (const [width, height] of [[390, 844], [1440, 900]]) {
+    for (const [size, width, height] of [["phone", 390, 844], ["wide", 1440, 900]]) {
       const page = await open(browser, served.url, width, height);
-      for (const [i, label] of (await page.evaluate(markMenuButtons)).entries()) {
+      let names = await menuButtons(page);
+      // Some headers fade in late.
+      if (!names.length) {
+        await page.waitForTimeout(1500);
+        names = await menuButtons(page);
+      }
+      const links = await page.evaluate(navLinks), broken = [];
+      for (const [i, label] of names.entries()) {
         const before = await page.evaluate(visibleState);
         await page.evaluate((n) => document.querySelector(`[data-gate-menu="${n}"]`)?.click(), i);
         const opened = await page.waitForFunction(({ read, old }) => new Function(`return (${read})()`)() !== old, { read: visibleState.toString(), old: before }, { timeout: 1500 }).then(() => true, () => false);
-        if (!opened) menus.push(`${width}px 点「${label}」没有任何反应`);
+        if (!opened) broken.push(`${width}px 点「${label}」没有任何反应`);
         await page.keyboard.press("Escape");
       }
+      menus[size] = { names, broken, links };
       await page.close();
     }
     const page = await open(browser, served.url, 1440, 900);
@@ -113,7 +114,7 @@ export async function usabilityChecks(dir) {
   const summary = dead.length ? [`${dead.length} 个链接没有去处`, ...dead] : [];
   return [
     (meta.scope ?? "site") === "site" ? block(13, "dead-links", summary) : warn(13, "dead-links", summary),
-    block(14, "menu-button", menus),
+    menuCheck({ scope: meta.scope, ...menus }),
     await bilingualCheck(dir),
   ];
 }

@@ -14,7 +14,7 @@ const tmp = () => mkdtemp(path.join(os.tmpdir(), "gate-rules-"));
 test("a change in any file that decides the result changes the version", async () => {
   const files = [...(await ruleFiles(ENTRY)).keys()].map((url) => path.relative(REPO, fileURLToPath(url)));
   // Reached in every way there is: import, import of an import, a file read at run time, a list, the package versions.
-  for (const name of ["quality-scan.mjs", "finish-checks.mjs", "finish-probe.js", "finish-allow.mjs", "finish-allow.json", "limits.mjs", "copied-css.mjs", "copied-css-known.mjs", "browser.mjs", "launch.mjs", "zip-entry.ts", "mime.ts", "package-lock.json"]) assert.ok(files.some((f) => path.basename(f) === name), `${name} is not counted`);
+  for (const name of ["quality-scan.mjs", "finish-checks.mjs", "both-seen.mjs", "finish-probe.js", "finish-allow.mjs", "finish-allow.json", "limits.mjs", "copied-css.mjs", "copied-css-known.mjs", "browser.mjs", "launch.mjs", "zip-entry.ts", "mime.ts", "package-lock.json"]) assert.ok(files.some((f) => path.basename(f) === name), `${name} is not counted`);
   const copy = await tmp();
   for (const file of files) await cp(path.join(REPO, file), path.join(copy, file));
   const version = () => rulesVersion(pathToFileURL(path.join(copy, path.relative(REPO, fileURLToPath(ENTRY)))));

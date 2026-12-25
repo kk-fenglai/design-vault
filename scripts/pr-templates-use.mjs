@@ -9,8 +9,13 @@ export const USES = [
 const WORDS = { pass: "过", fail: "没过", none: "没跑" };
 const SHOWN = 8;
 
-/** 和 gate/usability-checks.mjs 的 markMenuButtons 同一个认法。那边没有导出,由测试核对两处一样 */
-export const MENU_NAMES = [/^(open|toggle|show|main|site)?\s*(the\s+)?(main|site|mobile)?\s*(menu|navigation)$/i, /^(打开|展开)?(主)?菜单$/];
+/** 关卡的一项 → 这里的一种结果。关卡没跑的(`skip`)和结果里没有的都是没跑 */
+export function resultOf(checks, id) {
+  const check = checks.find((c) => c.id === id);
+  if (!check) return { state: "none", lines: [`结果里没有第 ${id} 项`] };
+  if (check.skip) return { state: "none", lines: check.details.map((d) => d.replace(/^没跑:/, "")) };
+  return check.pass ? { state: "pass", lines: [] } : { state: "fail", lines: check.details };
+}
 
 /** 几页合成一个结果:有一页没过就是没过,有一页没跑就不能算过,一页都没有也是没跑 */
 export function combine(pages) {

@@ -314,12 +314,12 @@ test("菜单点击:点到了没用才算没过,没点成算没跑并带原因", 
   assert.equal(using.closeResult([{ ...button, ...slow, closed: false }, { ...cross, ...hit, closed: false }, esc]).state, "fail", "有一次点到了还开着就是没过");
 });
 
-test("菜单按钮的认法和关卡第 14 项一样", async () => {
-  const gate = await readFile(path.join(repo, ".claude/skills/site-to-template/scripts/gate/usability-checks.mjs"), "utf8");
-  const line = gate.split("\n").find((l) => l.includes("const isMenu ="));
-  assert.deepEqual([...line.matchAll(/(\/\^.*?\$\/i?)\.test/g)].map((m) => m[1]), using.MENU_NAMES.map(String));
-  for (const name of ["Menu", "菜单", "Open menu", "打开菜单"]) assert.ok(using.MENU_NAMES.some((r) => r.test(name)), name);
-  for (const name of ["Site links", "Shop categories", "Close menu"]) assert.ok(!using.MENU_NAMES.some((r) => r.test(name)), name);
+test("关卡第 14 项没跑的,这里也是「没跑」并带原因,不会变成「过」", () => {
+  const skipped = { id: 14, name: "menu-button", pass: true, skip: true, details: ["没跑:390 和 1440 宽都没认出菜单按钮"] };
+  assert.deepEqual(using.resultOf([skipped], 14), { state: "none", lines: ["390 和 1440 宽都没认出菜单按钮"] });
+  assert.equal(using.resultOf([], 14).state, "none");
+  assert.deepEqual(using.resultOf([{ id: 14, pass: true, details: [] }], 14), { state: "pass", lines: [] });
+  assert.deepEqual(using.resultOf([{ id: 14, pass: false, details: ["没反应"] }], 14), { state: "fail", lines: ["没反应"] });
 });
 
 const workflow = (name) => readFile(path.join(repo, ".github/workflows", name), "utf8");
