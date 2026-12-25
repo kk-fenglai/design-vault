@@ -78,7 +78,7 @@ The "reveal" scroll animation is written with motion: `initial={{ opacity: 0, y:
 Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. The device frame, the cream Anywhere block and the founders row are also inside that container. There is no `max-w` on the hero headline wrapper other than this container.
 
 5. The Dock (`<nav aria-label="Primary">`):
-- Container: `dock fixed inset-x-0 bottom-6 z-50 mx-auto flex h-[60px] w-[calc(100%-112px)] max-w-[1328px] items-center justify-between rounded-xl px-[10px] max-md:hidden`
+- Container: `dock fixed inset-x-0 bottom-6 z-50 mx-auto flex h-[60px] w-[calc(100%-112px)] max-w-[1328px] items-center justify-between rounded-xl px-[10px] max-lg:hidden`
 - Animation: `initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: [0.33, 1, 0.68, 1] }}`
 - Layout: `flex items-center justify-between`; left cluster `flex items-center gap-[14px]`; right cluster `flex items-center gap-8`.
 - Content, left cluster:
@@ -89,15 +89,15 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
   - Links: Blog, Stories, Company, Help (`dock-link text-[16px] font-normal`), each an `<a href="#">`.
   - Language switch: see section 14 (placed after the links).
   - CTA: "Get started" (`<a href="#join" className="flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white transition-transform duration-200 hover:scale-[1.03]">`).
-- Below `md` the dock is hidden; instead a fixed pill `<a href="#join" className="fixed bottom-5 right-5 z-50 flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white md:hidden">Get started</a>` sits in the corner.
+- Below `lg` the dock is hidden; instead a fixed pill `<a href="#join" className="fixed bottom-5 right-5 z-50 flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white lg:hidden">Get started</a>` sits in the corner.
 
 6. The Top Bar (`<header>`):
 - Container: `relative z-40 bg-black px-16 py-10 max-md:px-6 max-md:py-7` (108px tall on desktop, 96px on mobile).
 - Animation: none.
 - Layout: `relative flex items-center justify-center` on desktop; on mobile the wordmark sits left and a right cluster is absolutely positioned.
 - Content:
-  - Wordmark link: `<a href="#" className="flex items-center gap-2 max-md:mr-auto">` holding the logo square (`size-7 rounded-md bg-foreground p-[6px] text-ink`, same SVG circle as the dock) and an `<h1 className="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground max-md:text-[13.75px]">Keel</h1>`.
-  - Right cluster (`absolute right-6 top-1/2 flex -translate-y-1/2 items-center gap-2 md:hidden`): the language switch from section 14 (mobile copy) and a `<button type="button" aria-label="Open menu" aria-expanded={open} className="flex size-10 items-center justify-center rounded-lg bg-ink text-foreground">` with `Menu size={18}` (switches to `X size={18}` when open). When open, a panel `absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-xl bg-ink p-2 md:hidden` lists Blog, Stories, Company, Help as `<a className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">`.
+  - Wordmark link: `<a href="#" className="flex items-center gap-2 max-lg:mr-auto">` holding the logo square (`size-7 rounded-md bg-foreground p-[6px] text-ink`, same SVG circle as the dock) and an `<h1 className="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground max-md:text-[13.75px]">Keel</h1>`.
+  - Right cluster (`absolute right-6 top-1/2 flex -translate-y-1/2 items-center gap-2 lg:hidden`): the language switch from section 14 (mobile copy) and a `<button type="button" aria-label="Open menu" aria-expanded={open} className="flex size-10 items-center justify-center rounded-lg bg-ink text-foreground">` with `Menu size={18}` (switches to `X size={18}` when open). When open, a panel `absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-xl bg-ink p-2 lg:hidden` lists Blog, Stories, Company, Help as `<a className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">`. Clicking a link closes the panel.
 
 7. The Hero (`<div>` wrapper, then two child blocks):
 - Wrapper: `relative pb-0`.
@@ -143,9 +143,9 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
 11. The Steps (`<section>`):
 - Container: `px-16 py-[120px] max-md:px-6 max-md:py-16`
 - Animation: every step copy block uses the reveal from section 2; the sticky panel crossfades its four layers with `transition-opacity duration-[600ms] ease-[cubic-bezier(0.33,1,0.68,1)]`.
-- Layout: `mx-auto grid w-full max-w-[1328px] grid-cols-[min(40vw,800px)_minmax(0,1fr)_minmax(0,1fr)] gap-16 max-md:grid-cols-1 max-md:gap-0`. Column 1 holds the sticky panel (`hidden md:block`); the copy column spans `col-span-2 pl-20 max-md:col-span-1 max-md:pl-0`.
+- Layout: `mx-auto grid w-full max-w-[1328px] grid-cols-[min(40vw,800px)_minmax(0,1fr)_minmax(0,1fr)] gap-16 max-lg:grid-cols-1 max-lg:gap-0`. Column 1 holds the sticky panel (`hidden lg:block`); the copy column spans `col-span-2 pl-20 max-lg:col-span-1 max-lg:pl-0`.
 - Sticky panel (576×720 at 1440×900, scales with the viewport): `sticky top-[7.5vh] h-[80vh] w-full overflow-hidden rounded-2xl bg-surface`; inside, four absolutely stacked layers `absolute inset-0 flex items-center justify-center p-10`, the active one `opacity-100`, the others `opacity-0 pointer-events-none` (so the hidden layers never block the pills). The active index comes from the same `IntersectionObserver` as the dock (`threshold: 0.5` on each step block).
-- Four step blocks, each `flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16`; on mobile each block starts with its own panel copy (`mb-8 h-[420px] w-full overflow-hidden rounded-2xl bg-surface p-6 md:hidden`) holding the same fake UI as the sticky layer.
+- Four step blocks, each `flex min-h-[560px] flex-col justify-end pb-10 max-lg:min-h-0 max-lg:pb-16`; on mobile each block starts with its own panel copy (`mb-8 h-[420px] w-full overflow-hidden rounded-2xl bg-surface p-6 lg:hidden`) holding the same fake UI as the sticky layer.
   - Step heading: `<h2 className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">`
   - First paragraph: `<p className="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">`
   - Second paragraph: `<p className="mt-5 max-w-[460px] text-[20px] font-light leading-7 text-body max-md:text-[16px]">`
@@ -163,12 +163,12 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
 12. The Anywhere block (`<section>`):
 - Container: `px-16 pb-[150px] max-md:px-6 max-md:pb-16`
 - Animation: the copy column uses the reveal from section 2.
-- Layout: `mx-auto flex min-h-[1200px] w-full max-w-[1328px] overflow-hidden rounded-2xl bg-surface text-ink max-md:min-h-0 max-md:flex-col`; copy column `w-[40%] shrink-0 py-[120px] pl-[72px] pr-6 max-md:w-full max-md:px-6 max-md:py-10`; device column `relative min-h-[1200px] flex-1 max-md:min-h-[440px]`.
+- Layout: `mx-auto flex min-h-[1200px] w-full max-w-[1328px] overflow-hidden rounded-2xl bg-surface text-ink max-xl:min-h-0 max-xl:flex-col`; copy column `w-[40%] shrink-0 py-[120px] pl-[72px] pr-6 max-xl:w-full max-xl:px-6 max-xl:py-10`; device column `relative min-h-[1200px] flex-1 max-xl:min-h-[440px]`.
 - Content, copy column:
-  - Heading: `<div role="heading" aria-level={2} className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]">Keel wherever you work</div>`
+  - Heading: `<div role="heading" aria-level={2} className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px] md:max-xl:text-balance">Keel wherever you work</div>`
   - Line: `<p className="mt-10 text-[20px] font-light leading-7 text-[#8e8c87] max-md:mt-6 max-md:text-[16px]">Your account on iOS and the web.</p>`
   - Button: `<a href="#" className="mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-medium text-foreground"><Smartphone size={16} /> Get the iOS app</a>`
-- Content, device column: the phone frame from section 7 (`absolute bottom-[120px] left-0 z-10 h-[560px] w-[300px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-3 max-md:static max-md:mx-auto max-md:mt-0 max-md:h-[440px]`) holding the phone fake UI from section 10, and behind it the tablet frame (`absolute left-[200px] top-[160px] h-[1000px] w-[1000px] rounded-[40px] border-[10px] border-[#2a2a2a] bg-ink-deep p-8 max-md:hidden`) holding the dashboard fake UI from section 8.
+- Content, device column: the phone frame from section 7 (`absolute bottom-[120px] left-0 z-10 h-[560px] w-[300px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-3 max-xl:static max-xl:mx-auto max-xl:mt-0 max-xl:h-[440px]`) holding the phone fake UI from section 10, and behind it the tablet frame (`absolute left-[200px] top-[160px] h-[1000px] w-[1000px] rounded-[40px] border-[10px] border-[#2a2a2a] bg-ink-deep p-8 max-xl:hidden`) holding the dashboard fake UI from section 8.
 
 13. The Founders (`<section>`):
 - Container: `px-16 pb-[120px] pt-[140px] max-md:px-6 max-md:py-8`
@@ -284,7 +284,8 @@ Sections share the container `mx-auto w-full max-w-[1328px] px-16 max-md:px-6`. 
 ```
 
 16. Responsive Notes:
-- Below `md`: the dock is hidden and the corner "Get started" pill appears; the top bar shows the wordmark left and the language switch + menu button right; the hero gets the two-button row and swaps the tablet for the phone frame (same video inside); the intro logo row becomes five equal cells; the steps hide the sticky panel and each step shows its own 420px panel; the Anywhere block stacks (copy, then phone; the tablet is hidden); the founders row becomes a two-column grid; the circle is 300px.
+- Below `lg` (1024px, tablets included; the dock and the 90px headlines beside the panels need that room): the dock is hidden and the corner "Get started" pill appears; the top bar shows the wordmark left and the language switch + menu button right; the steps hide the sticky panel and each step shows its own 420px panel; below `xl` (1280px) the Anywhere block stacks (copy, then phone; the tablet is hidden), because beside the 90px heading its amounts would be cut off.
+- Below `md`: the hero gets the two-button row and swaps the tablet for the phone frame (same video inside); the intro logo row becomes five equal cells; the founders row becomes a two-column grid; the circle is 300px.
 - Headline sizes below `md`: 90px → 48px, 72px → 40px, 32px → 24px, body 20px → 16px, wordmark 16px → 13.75px.
 - Respect `prefers-reduced-motion`: disable the hero stagger, the dock entrance, the reveal and the halo rotation.
 

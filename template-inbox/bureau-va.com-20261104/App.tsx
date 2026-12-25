@@ -666,7 +666,7 @@ function Footer() {
           <p>{t("United Kingdom")}</p>
           <p className="mt-12 text-[56px] font-[560] leading-none tracking-[-0.02em] md:mt-auto md:text-[96px]">FineSignals</p>
         </div>
-        <div className="flex flex-col text-base leading-[1.4] md:w-[55%] md:text-[18px]">
+        <div className="flex flex-col text-base leading-[1.4] md:w-[55%] md:pb-[120px] md:text-[18px] xl:pb-0">
           <p>{t("Newsletter")}</p>
           <form className="mt-6 flex items-end gap-5" onSubmit={(e) => e.preventDefault()}>
             <input
@@ -691,7 +691,7 @@ function Footer() {
               <li><a href="#contact">LinkedIn</a></li>
             </ul>
           </div>
-          <p className="mt-12 md:mt-auto">{t("© Office of Fine Signals 2026")}</p>
+          <p className="mt-12 md:mt-auto md:pt-8 xl:pt-0">{t("© Office of Fine Signals 2026")}</p>
         </div>
       </div>
     </footer>

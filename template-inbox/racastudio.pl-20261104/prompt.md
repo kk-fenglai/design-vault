@@ -175,7 +175,7 @@ Add this exact CSS. `.duo` is the blue duotone: the photo is turned grey, then a
 - Layout: the wordmark wrapper with the wordmark SVG (`#e7e7e4`), then the container holding the bottom row `relative mt-12 grid grid-cols-1 gap-6 md:mt-[86px] md:grid-cols-2 md:gap-0`.
 - Content of the bottom row:
   - Left: `flex items-start gap-4`: the house line drawing `<svg viewBox="0 0 44 40" class="h-10 w-11 shrink-0" fill="none" stroke="#e7e7e4" stroke-width="1.5" role="img" aria-label="House line drawing"><path d="M3 19 22 4l19 15"/><path d="M8 15v22h28V15"/><path d="M18 37V26h8v11"/><path d="M29 9V4h4v8"/></svg>` and the address `<p class="text-[18px] leading-[27px]">` with two `<span class="block">` lines "Fennel Court 14/3" and "00-412 Westbrook".
-  - Centre (`md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2`): `flex justify-start gap-12 md:justify-center` socials "Pinterest" and "Instagram" (`text-[12px] leading-[18px] uppercase tracking-[1.6px]`), then `mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap` with `<a class="underline">Privacy policy</a>`, `<a class="underline">Terms of use</a>`, `<span>type — <a class="underline">Poppins</a></span>`, `<span>photos — <a class="underline">Unsplash</a></span>` (the "type —" and "photos —" text sits in its own `<span>`).
+  - Centre (`md:order-last md:col-span-2 md:mt-10 lg:absolute lg:left-1/2 lg:top-0 lg:mt-0 lg:-translate-x-1/2`): `flex justify-start gap-12 md:justify-center` socials "Pinterest" and "Instagram" (`text-[12px] leading-[18px] uppercase tracking-[1.6px]`), then `mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap md:justify-center` with `<a class="underline">Privacy policy</a>`, `<a class="underline">Terms of use</a>`, `<span>type — <a class="underline">Poppins</a></span>`, `<span>photos — <a class="underline">Unsplash</a></span>` (the "type —" and "photos —" text sits in its own `<span>`).
   - Right (`md:text-right`): `<a href="mailto:hello@orsa.example" class="block text-[18px] leading-[27px]">` "hello@orsa.example" and `<a href="tel:+00123456789" class="block text-[18px] leading-[27px]">` "+00 123 456 789".
 
 16. Photo treatment summary:
@@ -203,6 +203,7 @@ Add this exact CSS. `.duo` is the blue duotone: the photo is turned grey, then a
 
 18. Responsive Notes:
 - Below `md`: the menu button is 48px at `right-5 top-[35px]`; the top bar stays 208px with the eight line cells; the wordmark section is `py-8`; the slider stage is 480px and the counter row 72px; grid media boxes keep the 648:488 ratio; the grid is one column (`gap-y-12`); the studio block stacks (image on top) and its paragraph is 24px; Instagram keeps five tiles with `gap-2`; the brief heading is 28px / 36px; the footer bottom row stacks.
+- From `md` to `lg` (768px to 1023px): the footer bottom row keeps address left and contacts right, and the socials and small links sit centred on their own row below; only from `lg` is there room for them in the middle.
 - From `md`: the sizes written above (menu button 80px, stage = viewport height − 88px, two-column grid with 648px cards at 1440px and 736px cards from 1600px up, photo boxes 488px high).
 - Respect `prefers-reduced-motion`: the CSS in section 2 removes the transitions, and the slider does not auto-advance.
 

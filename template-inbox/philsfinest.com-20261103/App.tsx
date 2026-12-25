@@ -1,4 +1,6 @@
 /* index.css
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lobster&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Work Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -32,10 +34,6 @@ html[lang="zh-CN"] .font-script { font-family: "LXGW WenKai", sans-serif; font-w
 .line-art { fill: none; stroke: #000000; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .line-art-peach { fill: none; stroke: #ffe9de; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .marquee > ul { animation: none; } }
-
-Fonts (index.html):
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lobster&family=Work+Sans:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
 */
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
@@ -52,7 +50,7 @@ const ZH: Record<string, string> = {
   "Our Story": "品牌故事",
   "Recipes": "食谱",
   "Find Us": "门店",
-  "Site links": "站内链接",
+  "Menu": "菜单",
   "Language": "语言",
   "Close": "关闭",
   "BRING YOUR": "带上你的",
@@ -275,18 +273,18 @@ function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-[75px] bg-transparent text-ink max-md:h-[50px]">
       <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center px-8 max-md:px-4">
-        <div className="flex items-center gap-20 text-[20px] max-md:hidden">
+        <div className="flex items-center gap-10 text-[20px] max-lg:hidden xl:gap-20">
           <a href="#" className="text-ink">{t("Products")}</a>
           <a href="#" className="text-ink">{t("Our Story")}</a>
         </div>
-        <button type="button" aria-label={t("Site links")} onClick={() => setOpen(true)} className="grid size-10 place-items-center text-ink md:hidden">
+        <button type="button" aria-label={t("Menu")} onClick={() => setOpen(true)} className="grid size-10 place-items-center text-ink lg:hidden">
           <Menu size={28} strokeWidth={2.5} />
         </button>
         <Logo />
-        <div className="flex items-center justify-end gap-20 text-[20px] max-md:gap-0">
-          <a href="#" className="text-ink max-md:hidden">{t("Recipes")}</a>
-          <a href="#" className="text-ink max-md:hidden">{t("Find Us")}</a>
-          <LangSwitch className="ml-20 max-md:ml-0" />
+        <div className="flex items-center justify-end gap-10 text-[20px] max-lg:gap-0 xl:gap-20">
+          <a href="#" className="text-ink max-lg:hidden">{t("Recipes")}</a>
+          <a href="#" className="text-ink max-lg:hidden">{t("Find Us")}</a>
+          <LangSwitch className="xl:ml-20" />
         </div>
       </div>
       {open && (
@@ -338,7 +336,7 @@ function Story() {
         </h2>
         <motion.svg
           viewBox="0 0 420 480"
-          className="line-art absolute right-8 top-0 w-[400px] max-md:relative max-md:right-auto max-md:mx-auto max-md:mt-8 max-md:w-[220px]"
+          className="line-art absolute right-8 top-0 w-[400px] md:max-lg:w-[240px] lg:max-xl:w-[280px] max-md:relative max-md:right-auto max-md:mx-auto max-md:mt-8 max-md:w-[220px]"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -413,7 +411,7 @@ function Tagline() {
       <p className="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">{t("Great on the grill, great in a pan.")}</p>
       <p className="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">{t("One bite and you're a fan.")}</p>
       <a href="#" className="mt-10 inline-flex h-[54px] items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-sky transition-colors duration-300 hover:bg-sky hover:text-ink">{t("Shop all products")}</a>
-      <Sticker number="#212" text="Every link is half vegetables by weight. Half!" color="bg-coral" className="absolute bottom-[-150px] left-8 z-20 max-md:left-4 max-md:bottom-[-120px]" />
+      <Sticker number="#212" text="Every link is half vegetables by weight. Half!" color="bg-coral" className="absolute bottom-[-150px] left-8 z-20 md:max-xl:bottom-[-56px] max-md:left-4 max-md:bottom-[-120px]" />
     </section>
   );
 }
@@ -469,7 +467,7 @@ function Recipes() {
         <h2 className="font-script text-[72px] leading-[1.1] max-md:text-[57px]">{t("Cook something loud tonight")}</h2>
         <a href="#" className="inline-flex h-[54px] shrink-0 items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-lime transition-colors duration-300 hover:bg-lime hover:text-ink">{t("All recipes")}</a>
       </div>
-      <div className="mx-auto mt-14 grid w-full max-w-[1376px] grid-cols-3 gap-6 max-md:grid-cols-[repeat(3,80vw)] max-md:overflow-x-auto max-md:gap-4">
+      <div className="mx-auto mt-14 grid w-full max-w-[1376px] grid-cols-3 gap-6 max-lg:grid-cols-[repeat(3,44vw)] max-lg:overflow-x-auto max-md:grid-cols-[repeat(3,80vw)] max-md:gap-4">
         {RECIPES.map((r) => (
           <a key={r.title} href="#" className="block overflow-hidden rounded-t-[24px] border-[3px] border-ink">
             <FadeImg src={r.src} alt={r.alt} className="aspect-square w-full object-cover" />
@@ -496,8 +494,8 @@ function Testimonials() {
         <div className="relative flex-1 overflow-hidden">
           <div className="flex w-full transition-transform duration-500" style={{ transform: `translateX(-${index * 100}%)` }}>
             {REVIEWS.map((r) => (
-              <div key={r.name} className="grid w-full shrink-0 grid-cols-[516px_1fr] items-center gap-16 max-md:grid-cols-1 max-md:gap-8">
-                <div className="overflow-hidden rounded-[30px] border-[3px] border-ink">
+              <div key={r.name} className="grid w-full shrink-0 grid-cols-[516px_1fr] items-center gap-16 max-xl:grid-cols-1 max-xl:gap-8">
+                <div className="overflow-hidden rounded-[30px] border-[3px] border-ink max-xl:mx-auto max-xl:w-full max-xl:max-w-[516px]">
                   <FadeImg src={r.src} alt={r.alt} className="aspect-square w-full object-cover" />
                 </div>
                 <div className="text-center">
@@ -580,7 +578,7 @@ function Footer() {
         <path d="M200 480h1000" />
       </svg>
       <div className="mx-auto mt-10 grid w-full max-w-[1376px] grid-cols-12 gap-8 max-md:flex max-md:flex-col max-md:gap-6">
-        <div className="col-span-5 grid grid-cols-2 gap-x-8 max-md:col-span-12">
+        <div className="col-span-5 grid grid-cols-2 gap-x-8 max-lg:col-span-8 max-md:col-span-12">
           {FOOTER_LINKS.map((col, i) => (
             <ul key={i}>
               {col.map((item) => (
@@ -591,14 +589,14 @@ function Footer() {
             </ul>
           ))}
         </div>
-        <div className="col-span-3 flex gap-8 max-md:col-span-12">
+        <div className="col-span-3 flex gap-8 max-lg:col-span-4 max-md:col-span-12">
           {SOCIAL.map(([label, Icon]) => (
             <a key={label} href="#" aria-label={label} className="text-peach transition-opacity duration-300 hover:opacity-70">
               <Icon size={28} strokeWidth={2} />
             </a>
           ))}
         </div>
-        <div className="col-span-4 max-md:col-span-12">
+        <div className="col-span-4 max-lg:col-span-12">
           <h3 className="font-display text-[30px] leading-[30px] tracking-[-0.9px]">{t("JOIN THE COOKOUT!")}</h3>
           <p className="mt-3 text-[18px] leading-[26px]">{t("Occasional emails with new flavors, recipes and the odd discount.")}</p>
           <form className="mt-6 flex h-[54px] items-center border-[3px] border-peach pr-4" onSubmit={(e: { preventDefault: () => void }) => e.preventDefault()}>

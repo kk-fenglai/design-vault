@@ -279,13 +279,13 @@ function Header() {
             <Logo className="hidden size-7 md:block" />
             <span className="font-serif text-[22px] tracking-[0.06em] md:text-[30px]">OVELLE</span>
           </a>
-          <div className="hidden items-center gap-6 font-mono text-[16px] md:flex">
+          <div className="hidden items-center gap-6 font-mono text-[16px] lg:flex">
             {navLinks(t).map((l) => (
               <a key={l.href} href={l.href} className="transition-colors duration-300 hover:text-lime">{l.label}</a>
             ))}
           </div>
           <div className="flex items-center gap-1.5 md:gap-2">
-            <button type="button" aria-label={t("Account")} className="hidden size-11 place-items-center rounded-full text-[18px] font-medium transition-colors duration-300 hover:text-lime md:grid">
+            <button type="button" aria-label={t("Account")} className="hidden size-11 place-items-center rounded-full text-[18px] font-medium transition-colors duration-300 hover:text-lime lg:grid">
               <User size={22} strokeWidth={1.5} />
             </button>
             <div role="group" aria-label={t("Language")} className="flex items-center rounded-full border border-white/15 p-0.5">
@@ -293,17 +293,17 @@ function Header() {
               <button type="button" data-lang="zh" className="lang-btn" aria-pressed={lang === "zh"} onClick={() => setLang("zh")}>中文</button>
             </div>
             <a href="#shop" className="inline-flex h-12 items-center gap-2 rounded-full bg-rust px-4 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:h-14 md:px-5">
-              <span className="hidden md:inline">{t("Cart (0)")}</span>
-              <span className="md:hidden">(0)</span>
+              <span className="hidden lg:inline">{t("Cart (0)")}</span>
+              <span className="lg:hidden">(0)</span>
               <ShoppingBag size={20} strokeWidth={1.5} />
             </a>
-            <button type="button" aria-label={t(open ? "Close menu" : "Open menu")} aria-expanded={open} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full bg-white/10 md:hidden">
+            <button type="button" aria-label={t(open ? "Close menu" : "Open menu")} aria-expanded={open} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full bg-white/10 lg:hidden">
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </motion.div>
         {open && (
-          <div className="absolute inset-x-3 top-[70px] rounded-[24px] bg-forest p-5 text-lime md:hidden">
+          <div className="absolute inset-x-3 top-[calc(100%-4px)] rounded-[24px] bg-forest p-5 text-lime lg:hidden">
             {navLinks(t).map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-2.5 font-mono text-[16px]">{l.label}</a>
             ))}
@@ -322,7 +322,7 @@ function Hero() {
   const y = useTransform(scrollY, [0, 600], reduce ? [0, 0] : [0, 180], { clamp: true });
   const rotate = useTransform(scrollY, [0, 600], reduce ? [4, 4] : [4, -6], { clamp: true });
   return (
-    <section id="top" className="relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:h-[844px] md:flex-row md:items-center md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-0">
+    <section id="top" className="relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:rounded-[40px] md:px-16 md:pt-[136px] md:pb-16 xl:h-[844px] xl:flex-row xl:items-center xl:px-[max(120px,calc((100%_-_1200px)/2))] xl:py-0">
       <div className="relative z-10 max-w-[600px]">
         <motion.h1 {...rise(0.1)} className="display text-[28px] leading-[1.08] md:text-[54px]">{t("Your daily ritual for feeling at home in yourself.")}</motion.h1>
         <motion.p {...rise(0.2)} className="mt-5 max-w-[440px] text-[18px] leading-[1.375] text-white/80 md:mt-6 md:text-[21px]">
@@ -332,7 +332,7 @@ function Hero() {
           {t("Shop now")} <ChevronRight size={16} />
         </motion.a>
       </div>
-      <div className="mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]">
+      <div className="mx-auto mt-8 w-[180px] md:w-[300px] xl:absolute xl:right-[max(200px,calc((100%_-_1040px)/2))] xl:top-[150px] xl:mt-0">
         <motion.div style={{ y, rotate }}>
           <RitualPhoto src={HERO_PHOTO} alt="Pink smoothie bowls topped with berries" className="w-full drop-shadow-none" />
         </motion.div>
@@ -375,13 +375,13 @@ function Essentials() {
   const t = useT();
   return (
     <section id="ingredients" className="essential-wash relative overflow-hidden py-16 md:py-[112px]">
-      <Reveal className="relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]">
+      <Reveal className="relative z-10 px-5 md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))]">
         <h2 className="display max-w-[640px] text-[36px] leading-[1.08] text-rust md:text-[54px]">{t("One simple, research-led formula for every stage of life")}</h2>
         <p className="mt-6 max-w-[440px] text-[18px] leading-[1.375] text-black/60 md:text-[21px]">
           {t("Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder.")}
         </p>
       </Reveal>
-      <RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block" />
+      <RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" className="pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 xl:block" />
       <div className="relative z-10 mt-12 overflow-hidden md:mt-16">
         <div className="marquee-track flex w-max">
           <MarqueeGroup />
@@ -396,7 +396,7 @@ function Essentials() {
 function HormoneCard() {
   const t = useT();
   return (
-    <Reveal id="shop" className="peach-card relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-[max(120px,calc((100%_-_1200px)/2))] md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0">
+    <Reveal id="shop" className="peach-card relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-10 md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0 lg:mx-[max(120px,calc((100%_-_1200px)/2))]">
       <div>
         <p role="heading" aria-level={2} className="display text-[36px] leading-[1.08] text-rust md:text-[54px]">{t("Hormone care, made simple")}</p>
         <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase text-rust">
@@ -444,7 +444,7 @@ function WhyCard({ card, i }: { card: ReturnType<typeof whyCards>[number]; i: nu
 function Why() {
   const t = useT();
   return (
-    <section className="relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16">
+    <section className="relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16">
       <Reveal className="px-2">
         <h2 className="display text-[36px] leading-[1.08] text-butter md:text-[54px]">{t("Why women stay with Ovelle")}</h2>
         <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.375] text-butter/80 md:text-[21px]">
@@ -481,7 +481,7 @@ function Stats() {
     { value: "79%", label: t("reordered after finishing their first pouch"), visual: <div className="stat-ring stat-hole relative size-[150px] md:size-[220px]" style={v(0.79)} /> },
   ];
   return (
-    <section id="science" className="-mt-10 bg-lime px-5 pt-24 pb-16 text-center md:px-[max(120px,calc((100%_-_1200px)/2))] md:pt-[128px] md:pb-[88px]">
+    <section id="science" className="-mt-10 bg-lime px-5 pt-24 pb-16 text-center md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:pt-[128px] md:pb-[88px]">
       <Reveal>
         <h2 className="display text-[36px] leading-[1.08] text-forest md:text-[54px]">{t("The numbers behind the ritual")}</h2>
         <p className="mx-auto mt-5 max-w-[640px] text-[18px] leading-[1.375] text-forest/80 md:text-[21px]">
@@ -569,8 +569,8 @@ function Community() {
 function Trust() {
   const t = useT();
   return (
-    <section className="lime-fade px-2 py-10 md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-[112px]">
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+    <section className="lime-fade px-2 py-10 md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:py-[112px]">
+      <div className="grid grid-cols-1 gap-2 xl:grid-cols-2">
         <Reveal className="flex flex-col items-center rounded-[24px] bg-forest px-5 py-10 text-center text-lime md:min-h-[765px] md:px-16">
           <h2 className="display text-[32px] leading-[1.08] md:text-[48px]">{t("Reviewed by registered dietitians")}</h2>
           <img src="https://images.unsplash.com/photo-1582079768381-0e81b88db423?w=750&h=520&q=80&auto=format&fit=crop" alt={t("Woman reading at a table")} loading="lazy" className="mt-9 h-[200px] w-[290px] rounded-[50%] object-cover md:h-[260px] md:w-[375px]" />
@@ -635,8 +635,8 @@ function Footer() {
   const t = useT();
   const [email, setEmail] = useState("");
   return (
-    <footer className="relative -mt-6 grid grid-cols-1 rounded-t-[24px] bg-forest text-lime md:-mt-10 md:grid-cols-2 md:rounded-t-[40px]">
-      <Reveal className="flex flex-col justify-between gap-10 px-6 pt-12 pb-8 md:border-r md:border-white/15 md:px-[62px] md:pt-16">
+    <footer className="relative -mt-6 grid grid-cols-1 rounded-t-[24px] bg-forest text-lime lg:-mt-10 lg:grid-cols-2 lg:rounded-t-[40px]">
+      <Reveal className="flex flex-col justify-between gap-10 px-6 pt-12 pb-8 md:px-[62px] md:pt-16 lg:border-r lg:border-white/15">
         <Logo className="size-[110px] text-lime" />
         <div className="flex flex-wrap items-center gap-6">
           <div className="whitespace-nowrap">
@@ -657,7 +657,7 @@ function Footer() {
           </div>
         </div>
       </Reveal>
-      <Reveal className="px-6 pb-10 md:px-10 md:pt-14">
+      <Reveal className="px-6 pb-10 md:px-[62px] lg:px-10 lg:pt-14">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-3">
           {footerCols(t).map((c) => (
             <div key={c.title}>
@@ -682,7 +682,7 @@ function Footer() {
           </form>
         </div>
       </Reveal>
-      <div className="grid gap-3 border-t border-white/15 px-6 py-6 text-[15px] md:col-span-2 md:grid-cols-2 md:px-[62px]">
+      <div className="grid gap-3 border-t border-white/15 px-6 py-6 text-[15px] md:grid-cols-2 md:px-[62px] lg:col-span-2">
         <a href="#affiliate" className={`inline-flex items-center gap-1 ${linkCls}`}>{t("Affiliate program")} <ArrowUpRight size={14} /></a>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
           <a href="#" className={linkCls}>{t("Privacy")}</a>

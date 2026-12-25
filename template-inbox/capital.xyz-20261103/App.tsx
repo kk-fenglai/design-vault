@@ -1,4 +1,5 @@
 /* index.css
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@300;400;500&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -16,7 +17,6 @@
   --color-mint: #a5efd9;
   --color-line: #302f2f;
 }
-Google Fonts: https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@300;400;500&display=swap
 html, body { overflow-x: clip; }
 html { background: #040503; color: #efece6; -webkit-font-smoothing: antialiased; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0; }
@@ -346,7 +346,7 @@ function Dock({ active }: { active: number }) {
   const go = (i: number) => document.querySelectorAll<HTMLElement>("[data-step]")[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
   return (
     <>
-      <motion.nav aria-label={t("Primary")} className="dock fixed inset-x-0 bottom-6 z-50 mx-auto flex h-[60px] w-[calc(100%-112px)] max-w-[1328px] items-center justify-between rounded-xl px-[10px] max-md:hidden"
+      <motion.nav aria-label={t("Primary")} className="dock fixed inset-x-0 bottom-6 z-50 mx-auto flex h-[60px] w-[calc(100%-112px)] max-w-[1328px] items-center justify-between rounded-xl px-[10px] max-lg:hidden"
         initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4, ease: EASE }}>
         <div className="flex items-center gap-[14px]">
           <span className="block size-10 rounded-lg bg-foreground p-2 text-ink"><LogoMark /></span>
@@ -361,7 +361,7 @@ function Dock({ active }: { active: number }) {
           <a href="#join" className="flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white transition-transform duration-200 hover:scale-[1.03]">{t("Get started")}</a>
         </div>
       </motion.nav>
-      <a href="#join" className="fixed bottom-5 right-5 z-50 flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white md:hidden">{t("Get started")}</a>
+      <a href="#join" className="fixed bottom-5 right-5 z-50 flex h-10 items-center rounded-lg bg-accent px-6 text-[16px] font-medium text-white lg:hidden">{t("Get started")}</a>
     </>
   );
 }
@@ -372,18 +372,18 @@ function TopBar() {
   return (
     <header className="relative z-40 bg-black px-16 py-10 max-md:px-6 max-md:py-7">
       <div className="relative flex items-center justify-center">
-        <a href="#" className="flex items-center gap-2 max-md:mr-auto">
+        <a href="#" className="flex items-center gap-2 max-lg:mr-auto">
           <span className="block size-7 rounded-md bg-foreground p-[6px] text-ink"><LogoMark size={16} /></span>
           <h1 className="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-foreground max-md:text-[13.75px]">Keel</h1>
         </a>
-        <div className="absolute right-0 top-1/2 flex -translate-y-1/2 items-center gap-2 md:hidden">
+        <div className="absolute right-0 top-1/2 flex -translate-y-1/2 items-center gap-2 lg:hidden">
           <LangSwitch />
           <button type="button" aria-label={t(open ? "Close menu" : "Open menu")} aria-expanded={open} onClick={() => setOpen(!open)} className="flex size-10 items-center justify-center rounded-lg bg-ink text-foreground">{open ? <X size={18} /> : <Menu size={18} />}</button>
         </div>
       </div>
       {open && (
-        <div className="absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-xl bg-ink p-2 md:hidden">
-          {DOCK_LINKS.map((l) => <a key={l} href="#" className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">{t(l)}</a>)}
+        <div className="absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-xl bg-ink p-2 lg:hidden">
+          {DOCK_LINKS.map((l) => <a key={l} href="#" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">{t(l)}</a>)}
         </div>
       )}
     </header>
@@ -450,18 +450,18 @@ function Steps({ active, onActive }: { active: number; onActive: (i: number) => 
   }, [onActive]);
   return (
     <section className="px-16 py-[120px] max-md:px-6 max-md:py-16">
-      <div ref={ref} className="mx-auto grid w-full max-w-[1328px] grid-cols-[min(40vw,800px)_minmax(0,1fr)_minmax(0,1fr)] gap-16 max-md:grid-cols-1 max-md:gap-0">
-        <div className="hidden md:block">
+      <div ref={ref} className="mx-auto grid w-full max-w-[1328px] grid-cols-[min(40vw,800px)_minmax(0,1fr)_minmax(0,1fr)] gap-16 max-lg:grid-cols-1 max-lg:gap-0">
+        <div className="hidden lg:block">
           <div className="sticky top-[7.5vh] h-[80vh] w-full overflow-hidden rounded-2xl bg-surface">
             {MOCKS.map((Mock, i) => (
               <div key={i} className={`absolute inset-0 flex items-center justify-center p-10 transition-opacity duration-[600ms] ease-[cubic-bezier(0.33,1,0.68,1)] ${active === i ? "opacity-100" : "pointer-events-none opacity-0"}`}><Mock /></div>
             ))}
           </div>
         </div>
-        <div className="col-span-2 pl-20 max-md:col-span-1 max-md:pl-0">
+        <div className="col-span-2 pl-20 max-lg:col-span-1 max-lg:pl-0">
           {STEPS.map((s, i) => { const Mock = MOCKS[i]; return (
-            <div key={s.h2} data-step={i} className="flex min-h-[560px] flex-col justify-end pb-10 max-md:min-h-0 max-md:pb-16">
-              <div className="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 md:hidden"><Mock /></div>
+            <div key={s.h2} data-step={i} className="flex min-h-[560px] flex-col justify-end pb-10 max-lg:min-h-0 max-lg:pb-16">
+              <div className="mb-8 flex h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl bg-surface p-6 lg:hidden"><Mock /></div>
               <motion.div {...reveal}>
                 <h2 className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] text-foreground max-md:text-[48px]">{t(s.h2)}</h2>
                 <p className="mt-8 max-w-[440px] text-[20px] font-light leading-7 text-foreground max-md:mt-5 max-md:text-[16px]">{t(s.p1)}</p>
@@ -479,15 +479,15 @@ function Anywhere() {
   const t = useT();
   return (
     <section className="px-16 pb-[150px] max-md:px-6 max-md:pb-16">
-      <div className="mx-auto flex min-h-[1200px] w-full max-w-[1328px] overflow-hidden rounded-2xl bg-surface text-ink max-md:min-h-0 max-md:flex-col">
-        <motion.div {...reveal} className="w-[40%] shrink-0 py-[120px] pl-[72px] pr-6 max-md:w-full max-md:px-6 max-md:py-10">
-          <div role="heading" aria-level={2} className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px]">{t("Keel wherever you work")}</div>
+      <div className="mx-auto flex min-h-[1200px] w-full max-w-[1328px] overflow-hidden rounded-2xl bg-surface text-ink max-xl:min-h-0 max-xl:flex-col">
+        <motion.div {...reveal} className="w-[40%] shrink-0 py-[120px] pl-[72px] pr-6 max-xl:w-full max-xl:px-6 max-xl:py-10">
+          <div role="heading" aria-level={2} className="display text-[90px] font-light leading-[1.15] tracking-[-0.01em] max-md:text-[48px] md:max-xl:text-balance">{t("Keel wherever you work")}</div>
           <p className="mt-10 text-[20px] font-light leading-7 text-[#8e8c87] max-md:mt-6 max-md:text-[16px]">{t("Your account on iOS and the web.")}</p>
           <a href="#" className="mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-5 text-[14px] font-medium text-foreground"><Smartphone size={16} />{t("Get the iOS app")}</a>
         </motion.div>
-        <div className="relative min-h-[1200px] flex-1 max-md:min-h-[440px]">
-          <div className="absolute bottom-[120px] left-0 z-10 h-[560px] w-[300px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-3 max-md:static max-md:mx-auto max-md:mt-0 max-md:h-[440px]"><Phone /></div>
-          <div className="absolute left-[200px] top-[160px] h-[1000px] w-[1000px] rounded-[40px] border-[10px] border-[#2a2a2a] bg-ink-deep p-8 max-md:hidden"><Dashboard /></div>
+        <div className="relative min-h-[1200px] flex-1 max-xl:min-h-[440px]">
+          <div className="absolute bottom-[120px] left-0 z-10 h-[560px] w-[300px] rounded-[44px] border-[8px] border-[#2a2a2a] bg-ink-deep p-3 max-xl:static max-xl:mx-auto max-xl:mt-0 max-xl:h-[440px]"><Phone /></div>
+          <div className="absolute left-[200px] top-[160px] h-[1000px] w-[1000px] rounded-[40px] border-[10px] border-[#2a2a2a] bg-ink-deep p-8 max-xl:hidden"><Dashboard /></div>
         </div>
       </div>
     </section>

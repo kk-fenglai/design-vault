@@ -228,14 +228,14 @@ function Nav() {
     <header className="sticky top-0 z-40 border-b border-line bg-background">
       <div className="flex h-[58px] items-stretch justify-between">
         <div className="flex items-center pl-5 md:pl-10"><Logo /></div>
-        <nav className="flex md:grid md:w-[49%] md:grid-cols-[0.8fr_1fr_1fr_1fr_1.25fr]">
+        <nav className="flex lg:grid lg:w-[49%] lg:grid-cols-[0.8fr_1fr_1fr_1fr_1.25fr]">
           <LangSwitch />
           {NAV_LINKS.map((l) => (
-            <a key={l.label} href={l.href} className="hidden items-center justify-center border-l border-line text-[15px] font-medium transition-colors duration-200 hover:bg-wash md:flex">
+            <a key={l.label} href={l.href} className="hidden items-center justify-center border-l border-line text-[15px] font-medium transition-colors duration-200 hover:bg-wash lg:flex">
               {t(l.label)}
             </a>
           ))}
-          <a href="#cta" className="hidden items-center justify-center bg-accent text-[15px] font-medium text-white transition-colors duration-200 hover:bg-accent-deep md:flex">
+          <a href="#cta" className="hidden items-center justify-center bg-accent text-[15px] font-medium text-white transition-colors duration-200 hover:bg-accent-deep lg:flex">
             {t("Talk to sales")}
           </a>
           <button
@@ -243,14 +243,14 @@ function Nav() {
             aria-label={t("Open menu")}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
-            className="flex w-[58px] items-center justify-center bg-accent text-white md:hidden"
+            className="flex w-[58px] items-center justify-center bg-accent text-white lg:hidden"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
       </div>
       {open && (
-        <div className="border-t border-line bg-background md:hidden">
+        <div className="border-t border-line bg-background lg:hidden">
           {[...NAV_LINKS, { label: "Talk to sales", href: "#cta" }].map((l, i) => (
             <a
               key={l.label}
@@ -458,7 +458,7 @@ function Features() {
           <p className="max-w-[390px] text-[13.5px] leading-[1.55] text-muted">{t("Connect a source once. Braidline handles schema changes, retries and replays by itself.")}</p>
         </Reveal>
       </div>
-      <div className="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px bg-line xl:grid-cols-4">
         {FEATURES.map(({ icon: Icon, title, text }, i) => (
           <div key={title} className="bg-background">
             <Reveal delay={i * 0.08} className="px-5 py-8 md:px-6">
@@ -507,7 +507,7 @@ function HowItWorks() {
 function Numbers() {
   const t = useT();
   return (
-    <section className="grid grid-cols-2 gap-px border-b border-line bg-line md:grid-cols-4">
+    <section className="grid grid-cols-2 gap-px border-b border-line bg-line xl:grid-cols-4">
       {NUMBERS.map((n, i) => (
         <div key={n.value} className="bg-background">
           <Reveal delay={i * 0.08} className="px-5 py-12 md:px-10">
@@ -612,8 +612,8 @@ function Footer() {
   const t = useT();
   return (
     <footer>
-      <div className="grid grid-cols-3 gap-px border-b border-line bg-line md:grid-cols-[51%_1fr_1fr_1fr]">
-        <div className="col-span-3 bg-background px-5 py-12 md:col-span-1 md:px-10">
+      <div className="grid grid-cols-3 gap-px border-b border-line bg-line lg:grid-cols-[51%_1fr_1fr_1fr]">
+        <div className="col-span-3 bg-background px-5 py-12 lg:col-span-1 md:px-10">
           <Logo />
           <p className="mt-4 max-w-[300px] text-[13.5px] leading-[1.55] text-muted">{t("Real-time data movement for teams that would rather ship.")}</p>
         </div>

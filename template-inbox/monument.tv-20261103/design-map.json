@@ -150,7 +150,7 @@
       { "kind": "address", "copy": "410 West Canyon Road, Suite 200, Moab, UT 84532" },
       { "kind": "links", "items": ["Work", "About", "Team", "Casting", "Press"] },
       { "kind": "social", "items": ["Instagram", "Vimeo", "LinkedIn"] },
-      { "kind": "email", "copy": "hello@vistareel.tv" },
+      { "kind": "email", "copy": "hello@vistareel.example" },
       { "kind": "copyright", "copy": "Copyright © Vistareel 2026" }
     ] }
   ],

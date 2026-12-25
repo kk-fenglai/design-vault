@@ -8,7 +8,9 @@ import path from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import * as checker from "./pr-templates-check.mjs";
+import * as geometry from "./pr-templates-moves.mjs";
 import * as planner from "./pr-templates-plan.mjs";
+import * as using from "./pr-templates-use.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 const root = await mkdtemp(path.join(tmpdir(), "pr-checks-"));
@@ -77,13 +79,22 @@ const cut = { type: "text-cut", width: 1280, lang: "zh", text: "新闻", amount:
 const edge = (amount) => ({ type: "edge-gap", width: 390, lang: "en", text: "Hi", amount });
 
 /** 用假的扫描和截图跑一遍,返回退出码和报告 */
-async function check({ templates = ["one"], scan = () => rows(), shots = 0, sparse, fonts = 0, self = true } = {}) {
+async function check({ templates = ["one"], scan = () => rows(), shots = 0, sparse, moves, fonts = 0, self = true, use = () => ({ state: "pass", lines: [] }), useSelf = 0, now } = {}) {
   const dir = await newDir();
-  const opened = [], log = [];
-  const runNode = (args) => {
+  const opened = [], log = [], used = [];
+  const runNode = (args, timeout) => {
+    if (/use-run\.mjs$/.test(args[0])) {
+      used.push(args[1]);
+      if (args[1] === "--self") return useSelf;
+      const result = use(args[1], path.basename(args[2]), timeout);
+      if (result === null || typeof result === "number") return result;
+      writeFileSync(path.join(args[3], `use-${args[1]}.json`), typeof result === "string" ? result : JSON.stringify(result));
+      return 0;
+    }
     if (args[1] === "--fonts") return fonts;
     if (/shots\.mjs$/.test(args[0])) {
       if (sparse) writeFileSync(path.join(args[3], "sparse.json"), JSON.stringify(sparse));
+      if (moves !== undefined) writeFileSync(path.join(args[3], "moves.json"), typeof moves === "string" ? moves : JSON.stringify(moves));
       return shots;
     }
     const out = args[args.indexOf("--out") + 1];
@@ -98,9 +109,9 @@ async function check({ templates = ["one"], scan = () => rows(), shots = 0, spar
     return result ? 0 : 1;
   };
   const out = path.join(dir, "out");
-  const code = await checker.run({ names: templates, inbox: path.join(dir, "in"), baseInbox: path.join(dir, "base"), out, work: path.join(dir, "work"), log: (l) => log.push(l), runNode });
+  const code = await checker.run({ names: templates, inbox: path.join(dir, "in"), baseInbox: path.join(dir, "base"), out, work: path.join(dir, "work"), log: (l) => log.push(l), runNode, now });
   const report = existsSync(path.join(out, "report.md")) ? await readFile(path.join(out, "report.md"), "utf8") : "";
-  return { code, report, opened, log: log.join("\n") };
+  return { code, report, opened, used, log: log.join("\n") };
 }
 
 test("没有问题和只有提醒的是绿的,提醒会写出来", async () => {
@@ -120,6 +131,44 @@ test("隔着截的整页截图逐张写在报告里,不算不通过", async () =
   assert.equal(code, 0);
   assert.match(report, /- 说明 隔着截的整页截图,中间有没截到的地方:1366-en-after\.jpg\(整页 25 屏,截了 24 屏\)/);
   assert.doesNotMatch((await check()).report, /隔着截/);
+});
+
+const el = (left, what = "a「Work」", style = "16px") => ({ box: [left, 0, 100, 20], style, what });
+const page = (change = {}) => ({ "": el(0, "body"), ">A0": el(10), ">P1": el(20, "p「Hi」"), ">DIV2": el(30, "div「滚动条」"), ...change });
+const measured = (after) => Object.fromEntries(geometry.MOVE_VIEWS.map((v) => [v, geometry.compare(page(), page(), after, after)]));
+
+test("位置差:动了的写出来,不让检查变红;没动写 0", async () => {
+  const { code, report } = await check({ moves: measured(page({ ">A0": el(14.5), ">P1": el(20, "p「Hi」", "18px"), ">B3": el(1, "b「新」") })) });
+  assert.equal(code, 0, report);
+  for (const view of geometry.MOVE_VIEWS) assert.ok(report.includes(`- 说明 位置差 ${view}:比了 4 个元素,动了 2 个,最大差 4.5px,多了 1 个,少了 0 个,自己会动的剔除:改前 0 个,改后 0 个。动得最多的:a「Work」 10,0,100,20 → 14.5,0,100,20;p「Hi」`), report);
+  assert.match(report, /16px → 18px/);
+  assert.match((await check({ moves: measured(page()) })).report, /位置差 390-zh:比了 4 个元素,动了 0 个,最大差 0px,多了 0 个,少了 0 个,自己会动的剔除:改前 0 个,改后 0 个\n/);
+});
+
+test("位置差:改前或改后自己会动的都不比,分别写出几个;元素不见了算少了", () => {
+  const pick = ({ restlessBefore, restlessAfter, moved, compared, gone, added }) => ({ restlessBefore, restlessAfter, moved, compared, gone, added });
+  const now = { "": el(0, "body"), ">A0": el(10), ">DIV2": el(300) };
+  assert.deepEqual(pick(geometry.compare(page(), page({ ">DIV2": el(80) }), now, now)), { restlessBefore: 1, restlessAfter: 0, moved: 0, compared: 2, gone: 1, added: 0 });
+  assert.deepEqual(pick(geometry.compare(page(), page(), page({ ">DIV2": el(300) }), page())), { restlessBefore: 0, restlessAfter: 1, moved: 0, compared: 3, gone: 0, added: 0 }, "只有改后会动的也不比");
+  const blinking = page({ ">B3": el(5) });
+  assert.deepEqual(pick(geometry.compare(page(), page(), blinking, page())), { restlessBefore: 0, restlessAfter: 1, moved: 0, compared: 4, gone: 0, added: 0 }, "改后一会儿有一会儿没有的不算多了");
+  assert.match(geometry.moveLines({ "390-en": geometry.compare(page(), page({ ">DIV2": el(80) }), now, now) })[0], /剔除:改前 1 个,改后 0 个/);
+});
+
+test("位置差没量成时写「没量成」,不能当成 0;新模板没有改前", async () => {
+  const failed = { ...measured(page()), "390-en": { error: "改后没有量到" }, "1280-en": geometry.compare({}, {}, {}, {}) };
+  delete failed["1440-en"];
+  const { code, report } = await check({ moves: failed });
+  assert.equal(code, 0);
+  assert.match(report, /位置差 390-en:没量成\(改后没有量到\)/);
+  for (const view of ["1280-en", "1440-en"]) assert.match(report, new RegExp(`位置差 ${view}:没量成`));
+  for (const moves of [undefined, "{坏了"]) assert.equal((await check({ moves })).report.match(/没量成/g).length, geometry.MOVE_VIEWS.length);
+  assert.match((await check({ moves: { isNew: true } })).report, /新模板,没有改前可以比/);
+});
+
+test("截图的宽度包含检查的全部宽度,量位置的宽度都会打开", () => {
+  const shot = geometry.SHOT_VIEWS.flatMap((v) => v.langs.map((l) => `${v.width}-${l}`));
+  for (const view of [...Object.values(VIEWS).flat(), ...geometry.MOVE_VIEWS, "768-zh", "1023-en", "1023-zh", "1152-en"]) assert.ok(shot.includes(view), view);
 });
 
 test("第 16、17、20、22 项不通过是红的,写出是哪句字", async () => {
@@ -181,6 +230,96 @@ test("一个模板出错,后面的照样查;一个都没分到、浏览器或字
     assert.deepEqual(run.opened, []);
     assert.match(run.log, /::error::/);
   }
+});
+
+const usesIn = (report) => report.split("\n").filter((l) => using.USES.some((u) => l.includes(` ${u.label}`)));
+
+test("菜单和动效:三项都过时逐项写「过」", async () => {
+  const { code, report } = await check({ templates: ["a", "b"] });
+  assert.equal(code, 0);
+  assert.deepEqual(usesIn(report), [0, 1].flatMap(() => using.USES.map((u) => `- 过 ${u.label}`)));
+  assert.match(report, /### ✅ a\n/);
+  assert.match(report, /- 没有问题/);
+});
+
+test("菜单和动效:没过的写清楚是哪里,检查仍是绿的,标题上看得出来", async () => {
+  const { code, report } = await check({ use: (id) => (id === "tap" ? { state: "fail", lines: ["768 中文「打开菜单」里的「价格」被 div.bar 盖住"] } : { state: "pass", lines: [] }) });
+  assert.equal(code, 0, report);
+  assert.ok(report.includes("- **没过** 768 宽真点击菜单:768 中文「打开菜单」里的「价格」被 div.bar 盖住"), report);
+  assert.match(report, /### ✅ one\(菜单和动效:没过 1 项\)/);
+  assert.doesNotMatch(report, /没有问题/);
+  assert.equal((await check({ scan: () => null })).code, 1, "别的项目不通过照样是红的");
+});
+
+test("菜单和动效:超时、报错、坏结果、自检不对、没认出按钮都写「没跑」,不会显示成「过」", async () => {
+  for (const [words, options] of [
+    ["到了时间上限还没跑完", { use: () => null }],
+    ["没有留下结果(退出码 1)", { use: () => 1 }],
+    ["没有留下结果(退出码 0)", { use: () => 0 }],
+    ["没有留下结果(退出码 0)", { use: () => "{坏了" }],
+    ["没有留下结果(退出码 0)", { use: () => ({ state: "ok", lines: [] }) }],
+    ["768 英文 没认出菜单按钮", { use: () => ({ state: "none", lines: ["768 英文 没认出菜单按钮"] }) }],
+  ]) {
+    const { code, report } = await check(options);
+    assert.equal(code, 0, words);
+    assert.equal(usesIn(report).length, using.USES.length);
+    for (const line of usesIn(report)) assert.ok(line.startsWith("- 没跑 ") && line.includes(words), `${words}\n${report}`);
+    assert.match(report, /没跑 3 项/);
+    assert.doesNotMatch(report, /没有问题/);
+  }
+  assert.equal(using.readUse(1, JSON.stringify({ state: "pass", lines: [] })).state, "none", "进程出错时,写了「过」也不算");
+  for (const useSelf of [1, null]) {
+    const { report, used } = await check({ templates: ["a", "b"], useSelf });
+    assert.equal(report.match(/- 没跑 768 宽真点击菜单:自检没有通过/g).length, 2);
+    assert.equal(report.match(/- 过 第 7 项/g).length, 2, "别的项目照跑");
+    assert.equal(used.filter((u) => u === "--self").length, 1);
+    assert.ok(!used.includes("tap"));
+  }
+});
+
+test("菜单和动效:一个模板卡住,别的模板和别的项目照跑;时间用完的写「没跑」", async () => {
+  const { report } = await check({ templates: ["stuck", "fine"], use: (id, name) => (name === "stuck" && id === "tap" ? null : { state: "pass", lines: [] }) });
+  assert.equal(usesIn(report).filter((l) => l.startsWith("- 过 ")).length, 5);
+  assert.equal(usesIn(report).filter((l) => l.startsWith("- 没跑 ")).length, 1);
+  let clock = 0;
+  const limits = [];
+  const late = await check({ templates: ["a", "b", "c", "d", "e"], now: () => clock, use: (id, name, limit) => { limits.push(limit); clock += limit; return null; } });
+  assert.ok(clock <= 36 * 60_000, `最晚停在 ${clock / 60_000} 分钟`);
+  assert.equal(usesIn(late.report).length, 15);
+  assert.match(late.report, /这一路的时间用完了/);
+  assert.ok(limits.every((l) => l > 0));
+});
+
+test("几页合成一个结果:有一页没过算没过,有一页没跑不能算过", () => {
+  const p = { state: "pass", lines: ["好"] }, f = { state: "fail", lines: ["坏"] }, n = { state: "none", lines: ["没中文"] };
+  assert.deepEqual(using.combine([p, p]), { state: "pass", lines: ["好", "好"] });
+  assert.deepEqual(using.combine([p, n]), { state: "none", lines: ["没中文"] });
+  assert.deepEqual(using.combine([p, n, f]), { state: "fail", lines: ["坏", "没跑到:没中文"] });
+  assert.equal(using.combine([]).state, "none");
+});
+
+test("菜单点击:点到了没用才算没过,没点成算没跑并带原因", () => {
+  const slow = { landed: false, covered: false, why: "Timeout 8000ms exceeded." }, covered = { landed: false, covered: true, why: "Timeout" }, hit = { landed: true, covered: false, why: "" };
+  assert.equal(using.clickProblem(hit), null);
+  assert.equal(using.clickProblem({ ...slow, landed: true }), null, "报了超时但页面收到了点击,算点到");
+  assert.deepEqual(using.clickProblem(covered), { state: "fail", text: "被别的东西挡住,点不到" });
+  assert.deepEqual(using.clickProblem(slow), { state: "none", text: "没点成:Timeout 8000ms exceeded." });
+
+  const button = { how: "再点菜单按钮" }, cross = { how: "点关闭按钮" }, esc = { how: "按 Esc ", key: true, closed: false };
+  assert.deepEqual(using.closeResult([{ ...button, ...hit, closed: true }]), { state: "pass", text: "再点菜单按钮关上" });
+  assert.deepEqual(using.closeResult([{ ...button, ...covered, closed: false }, { ...esc, closed: true }]), { state: "pass", text: "按 Esc 关上" });
+  assert.deepEqual(using.closeResult([{ ...button, ...hit, closed: false }, esc], ["One", "Two"]), { state: "fail", text: "打开以后关不上:再点菜单按钮点到了,还看得见「One」「Two」" });
+  assert.deepEqual(using.closeResult([{ ...button, ...slow, closed: false }, esc], ["One"]), { state: "none", text: "没试成关上:再点菜单按钮没点成:Timeout 8000ms exceeded." });
+  assert.equal(using.closeResult([{ ...button, ...slow, closed: false }, { ...cross, ...covered, closed: false }, esc]).state, "fail", "被挡住仍是没过");
+  assert.equal(using.closeResult([{ ...button, ...slow, closed: false }, { ...cross, ...hit, closed: false }, esc]).state, "fail", "有一次点到了还开着就是没过");
+});
+
+test("菜单按钮的认法和关卡第 14 项一样", async () => {
+  const gate = await readFile(path.join(repo, ".claude/skills/site-to-template/scripts/gate/usability-checks.mjs"), "utf8");
+  const line = gate.split("\n").find((l) => l.includes("const isMenu ="));
+  assert.deepEqual([...line.matchAll(/(\/\^.*?\$\/i?)\.test/g)].map((m) => m[1]), using.MENU_NAMES.map(String));
+  for (const name of ["Menu", "菜单", "Open menu", "打开菜单"]) assert.ok(using.MENU_NAMES.some((r) => r.test(name)), name);
+  for (const name of ["Site links", "Shop categories", "Close menu"]) assert.ok(!using.MENU_NAMES.some((r) => r.test(name)), name);
 });
 
 const workflow = (name) => readFile(path.join(repo, ".github/workflows", name), "utf8");

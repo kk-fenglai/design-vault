@@ -736,7 +736,7 @@ const rise = (delay: number) => ({ initial: { opacity: 0, y: 24 }, animate: { op
 function Hero() {
   const t = useT();
   return (
-    <section id="hero" className="relative overflow-hidden md:h-[960px]">
+    <section id="hero" className="relative overflow-hidden xl:h-[960px]">
       <div className="relative z-10 px-4 pb-8 pt-[110px] md:px-5 md:pt-[86px]">
         <div className="display text-[52px] font-medium leading-[0.92] md:text-[100px] md:leading-[88px]">
           {HERO_LINES.map((l, i) => (
@@ -744,15 +744,15 @@ function Hero() {
           ))}
         </div>
       </div>
-      <div className="relative h-[530px] overflow-hidden md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2">
-        <img className="ph" src="https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop" alt="" aria-hidden="true" />
+      <div className="relative h-[530px] overflow-hidden xl:absolute xl:inset-y-0 xl:right-0 xl:h-auto xl:w-1/2">
+        <img className="ph md:max-xl:object-[50%_38%]" src="https://images.unsplash.com/photo-1669883444093-8a60b4a446c7?w=1100&h=1440&q=80&auto=format&fit=crop" alt="" aria-hidden="true" />
       </div>
-      <div className="relative z-10 flex items-center justify-center px-4 py-3 md:absolute md:left-[300px] md:top-[455px] md:justify-start md:p-0">
-        <motion.h1 {...rise(0.5)} className="text-center text-[14px] font-medium leading-[1.15] md:text-right">
+      <div className="relative z-10 flex items-center justify-center px-4 py-3 xl:absolute xl:left-[300px] xl:top-[455px] xl:justify-start xl:p-0">
+        <motion.h1 {...rise(0.5)} className="text-center text-[14px] font-medium leading-[1.15] xl:text-right">
           {TAGLINE.map((l) => <span key={l} className="block">{t(l)}</span>)}
         </motion.h1>
-        <span className="ml-1.5 hero-rule hidden h-px w-[590px] bg-black md:block" />
-        <span className="hidden size-1.5 rounded-full bg-black md:block" />
+        <span className="ml-1.5 hero-rule hidden h-px w-[590px] bg-black xl:block" />
+        <span className="hidden size-1.5 rounded-full bg-black xl:block" />
       </div>
     </section>
   );
@@ -900,7 +900,7 @@ function Latest() {
         {LATEST.map((c, i) => {
           const au = c.author !== undefined ? AUTHORS[c.author] : null;
           return (
-            <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:w-[calc((100%-40px)/3)]">
+            <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[560px] w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[624px] md:max-lg:h-[656px] md:max-lg:w-[calc(40%-8px)] lg:w-[calc((100%-40px)/3)]">
               {c.art && <img src={c.art} alt="" className="card-photo" />}
               <Meta date={c.date} tags={c.tags} />
               <h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">{t(c.title)}</h3>
@@ -929,7 +929,7 @@ function Publications() {
       <CarouselHeader title="Recent publications" track={track} />
       <div ref={track.ref} className={TRACK}>
         {PUBS.map((c, i) => (
-          <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:w-[calc((100%-40px)/3)]">
+          <a key={c.title} href="#" style={delay(i)} className="card fade-in flex h-[520px] w-[330px] shrink-0 snap-start flex-col rounded-2xl bg-mist p-6 text-charcoal hover:bg-mist-2 md:h-[556px] md:max-lg:w-[calc(40%-8px)] lg:w-[calc((100%-40px)/3)]">
             <Meta date={c.date} tags={c.tags} />
             <h3 className="mt-6 text-[28px] font-medium leading-[1.1] md:text-[32px]">{t(c.title)}</h3>
             <div className="mt-auto flex items-center gap-2 pt-6">
@@ -1001,7 +1001,7 @@ function Contact() {
 function Newsletter() {
   const t = useT();
   return (
-    <section id="newsletter" className="mx-4 my-12 grid items-center gap-8 rounded-2xl bg-mint px-4 py-8 md:mx-5 md:grid-cols-2 md:gap-x-[176px] md:px-[118px] md:py-[50px]">
+    <section id="newsletter" className="mx-4 my-12 grid items-center gap-8 rounded-2xl bg-mint px-4 py-8 md:mx-5 md:px-10 md:py-[50px] xl:grid-cols-2 xl:gap-x-[176px] xl:px-[118px]">
       <h2 className="text-[32px] font-medium leading-[1.05] md:text-[48px]">
         <span className="block">{t("Stay in the loop")}</span>
         <span className="block">{t("with news and updates")}</span>
@@ -1024,15 +1024,15 @@ function Footer() {
   const t = useT();
   return (
     <footer className="border-t border-black/30 px-4 pb-8 pt-10 text-charcoal md:px-5">
-      <div className="flex flex-col gap-8 md:flex-row md:gap-5">
-        <ul className="grid grid-cols-2 gap-y-1 text-[16px] leading-[1.5] md:flex md:flex-1 md:flex-wrap">
-          {FOOT_LINKS.map((l) => <li key={l} className="md:w-1/4"><a href="#" className="transition-opacity duration-300 hover:opacity-60">{t(l)}</a></li>)}
+      <div className="flex flex-col gap-8 lg:flex-row lg:gap-5">
+        <ul className="grid grid-cols-2 gap-y-1 text-[16px] leading-[1.5] md:grid-cols-4 lg:flex lg:flex-1 lg:flex-wrap">
+          {FOOT_LINKS.map((l) => <li key={l} className="lg:w-1/4"><a href="#" className="transition-opacity duration-300 hover:opacity-60">{t(l)}</a></li>)}
         </ul>
-        <div className="text-[16px] leading-[1.5] md:w-[274px]">
+        <div className="text-[16px] leading-[1.5] lg:w-[274px]">
           <p className="mb-6">{t("Contact us:")}</p>
           {EMAILS.map((m) => <a key={m} href="#" className="block underline">{m}</a>)}
         </div>
-        <div className="flex items-center justify-between gap-3 md:block md:w-[133px]">
+        <div className="flex items-center justify-between gap-3 md:justify-start lg:block lg:w-[133px]">
           <p className="text-[16px] leading-[1.5]">{t("Follow our news")}</p>
           <div className="flex gap-2.5 md:mt-1">
             {SOCIAL.map(([name, d]) => (

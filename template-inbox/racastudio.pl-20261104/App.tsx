@@ -626,12 +626,12 @@ function Footer() {
               <span className="block">{t("00-412 Westbrook")}</span>
             </p>
           </div>
-          <div className="md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2">
+          <div className="md:order-last md:col-span-2 md:mt-10 lg:absolute lg:left-1/2 lg:top-0 lg:mt-0 lg:-translate-x-1/2">
             <div className="flex justify-start gap-12 md:justify-center">
               <a href="#pinterest" className={`text-[12px] uppercase leading-[18px] tracking-[1.6px] ${FOOTER_LINK}`}>Pinterest</a>
               <a href="#instagram" className={`text-[12px] uppercase leading-[18px] tracking-[1.6px] ${FOOTER_LINK}`}>Instagram</a>
             </div>
-            <div className="mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap">
+            <div className="mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap md:justify-center">
               <a href="#privacy" className={`underline ${FOOTER_LINK}`}>{t("Privacy policy")}</a>
               <a href="#terms" className={`underline ${FOOTER_LINK}`}>{t("Terms of use")}</a>
               <span className="whitespace-nowrap">

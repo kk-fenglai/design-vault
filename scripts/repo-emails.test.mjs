@@ -24,7 +24,6 @@ const ONLY_IN = [
   { dir: "template-inbox/dirtyvine.com-20261103/", email: /@email\.com$/ },
   { dir: "template-inbox/extraset.ch-20261104/", email: /@studio\.com$/ },
   { dir: "template-inbox/huehaus.design-20261104/", email: /@popkern\.studio$/ },
-  { dir: "template-inbox/monument.tv-20261103/", email: /@vistareel\.tv$/ },
   { dir: "template-inbox/onseis.com-20261101/", email: /@fieldnote\.studio$/ },
   { dir: "template-inbox/pryzm.design-20261104/", email: /@studio\.com$/ },
   { dir: "template-inbox/waxyweb.agency-20261104/", email: /@bloomtack\.studio$/ },

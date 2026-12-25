@@ -36,7 +36,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 ```
 
 3. Main App Structure (`App.tsx`):
-- Wrap the page in a `<div>` with exactly `min-h-screen bg-cream font-sans text-ink`. It holds the `<header>` (absolutely positioned) and a `<main className="pt-[100px] md:pt-[130px]">` with the sections in this exact order: Hero, Countdown bar, Gift guide, Products, Steps, Orange CTA, Why order, Reviews heading, Reviews carousel, Photo carousel, FAQ, Our story, Footer.
+- Wrap the page in a `<div>` with exactly `min-h-screen bg-cream font-sans text-ink`. It holds the `<header>` (absolutely positioned) and a `<main className="pt-[100px] xl:pt-[130px]">` with the sections in this exact order: Hero, Countdown bar, Gift guide, Products, Steps, Orange CTA, Why order, Reviews heading, Reviews carousel, Photo carousel, FAQ, Our story, Footer.
 - No background image or video behind the page; the page background is the flat cream `#fff5e9`.
 - Shared class strings (use them exactly wherever this prompt names them):
   - `BTN_INK` = `btn inline-flex h-10 items-center justify-center whitespace-nowrap rounded-[5px] px-[15px] text-[14px] font-bold bg-ink text-white transition-colors duration-150 hover:bg-orange`
@@ -62,11 +62,11 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 6. The Header (`<header>`):
 - Container: `absolute inset-x-0 top-0 z-30`. Animation: none. Not sticky.
 - Promo bar: `flex h-[30px] items-center justify-center gap-[6px] bg-ink px-[15px] text-white` with lucide `Rocket size={14} className="shrink-0 text-orange"` and `<p className="truncate text-[12px] font-medium leading-[16.8px] tracking-[-0.01em]">Launch offer: every engraved trophy 49 € instead of 59 €</p>`.
-- Main row: `<div className={PAD}>` > `GRID` + `h-[70px] items-center md:h-[100px]`, three zones:
-  - Left (`col-span-9 hidden items-center gap-[15px] md:flex`): `<a className={BTN_ORANGE}>Make a trophy</a>`, then links "Trophies" and "Our story" (`text-[15px] font-bold text-ink transition-colors duration-150 hover:text-orange`).
-  - Centre (`col-span-9 flex items-center gap-[6px] md:col-span-6 md:justify-center`, `aria-label="Burlwood home"`): logo mark `size-[24px] md:size-[36px]` + wordmark `font-display text-[22px] font-extrabold leading-none tracking-[-0.05em] text-ink md:text-[40px]`.
-  - Right (`col-span-15 flex items-center justify-end gap-[5px] md:col-span-9 md:gap-[15px]`): links "Questions?" (`CircleHelp size={16}`) and "Search" (`Search size={16}`) with `hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange md:inline-flex`; mobile-only buttons `inline-flex size-10 items-center justify-center rounded-[5px] md:hidden` — one `bg-orange text-white` with `AlignJustify size={20}` (`aria-label="Shop categories"`, toggles the drawer, `aria-expanded`) and one `bg-ink text-white` with `Search size={18}` (`aria-label="Search"`); the cart link `BTN_INK` + `gap-[6px] max-md:w-10 max-md:px-0` containing `ShoppingBag size={16}`, `<span className="hidden md:inline">Cart</span>` and `<sup className="hidden text-[10px] md:inline">(0)</sup>`; then the language switch `<div role="group" aria-label="Language" className="lang-switch">` with two buttons "EN" and "中文".
-- Mobile drawer (below `md`, shown when the orange button is open): `<nav className="mx-[15px] rounded-[10px] bg-white p-[15px] md:hidden">` with links Make a trophy, Trophies, Our story, Questions? (`block py-[10px] text-[15px] font-bold text-ink`).
+- Main row: `<div className={PAD}>` > `GRID` + `h-[70px] items-center xl:h-[100px]`, three zones:
+  - Left (`col-span-9 hidden items-center gap-[15px] xl:flex`): `<a className={BTN_ORANGE}>Make a trophy</a>`, then links "Trophies" and "Our story" (`text-[15px] font-bold text-ink transition-colors duration-150 hover:text-orange`).
+  - Centre (`col-span-9 flex items-center gap-[6px] xl:col-span-6 xl:justify-center`, `aria-label="Burlwood home"`): logo mark `size-[24px] xl:size-[36px]` + wordmark `font-display text-[22px] font-extrabold leading-none tracking-[-0.05em] text-ink xl:text-[40px]`.
+  - Right (`col-span-15 flex items-center justify-end gap-[5px] xl:col-span-9 xl:gap-[15px]`): links "Questions?" (`CircleHelp size={16}`) and "Search" (`Search size={16}`) with `hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange xl:inline-flex`; mobile-only buttons `inline-flex size-10 items-center justify-center rounded-[5px] xl:hidden` — one `bg-orange text-white` with `AlignJustify size={20}` (`aria-label="Menu"`, toggles the drawer, `aria-expanded`) and one `bg-ink text-white` with `Search size={18}` (`aria-label="Search"`); the cart link `BTN_INK` + `gap-[6px] max-xl:w-10 max-xl:px-0` containing `ShoppingBag size={16}`, `<span className="hidden xl:inline">Cart</span>` and `<sup className="hidden text-[10px] xl:inline">(0)</sup>`; then the language switch `<div role="group" aria-label="Language" className="lang-switch">` with two buttons "EN" and "中文".
+- Drawer (below `xl`, shown when the orange button is open): `<nav className="mx-[15px] rounded-[10px] bg-white p-[15px] xl:hidden">` with links Make a trophy, Trophies, Our story, Questions? (`block py-[10px] text-[15px] font-bold text-ink`). Clicking a link closes the drawer.
 
 7. The Hero (`<section className={PAD}>` > `mx-auto max-w-[1680px]`):
 - Animation: no entrance animation; the photo uses the FadeImg fade; buttons hover per their class strings.
@@ -83,13 +83,13 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 - Below the photo box: the Marquee strip with `rounded-b-[10px]`.
 
 8. The Countdown bar:
-- Container: `<div className="px-[15px] md:px-[45px] pb-[2px] pt-[15px]">` > `mx-auto max-w-[1680px]` > `flex flex-col gap-[12px] rounded-[10px] bg-ink px-[20px] py-[16px] text-white md:h-[57px] md:flex-row md:items-center md:justify-between md:px-[30px] md:py-0`. Animation: none.
+- Container: `<div className="px-[15px] md:px-[45px] pb-[2px] pt-[15px]">` > `mx-auto max-w-[1680px]` > `flex flex-col gap-[12px] rounded-[10px] bg-ink px-[20px] py-[16px] text-white xl:h-[57px] xl:flex-row xl:items-center xl:justify-between xl:px-[30px] xl:py-0`. Animation: none.
 - Left: `<p className="flex flex-wrap items-center gap-[8px] font-display text-[20px] font-extrabold leading-[28px] tracking-[-0.02em] h-display md:text-[24px]">` with spans "Delivered before the holidays: only", "42d" and "11h" (both `rounded-[5px] bg-orange px-[8px]`), "left to order". The numbers are static text.
 - Right `flex gap-[10px]`: two chips `inline-flex items-center gap-[6px] rounded-[5px] bg-white/10 px-[12px] py-[6px] text-[12px] font-bold` — `Package size={14}` "Ships in 72 h" and `Gift size={14}` "Free gift wrap".
 
 9. The Gift guide (`<div className={PAD}>` > `<div id="create" className={GRID + " py-[60px]"}>`):
 - Eyebrow `col-span-24 text-center` + EYEBROW: "The gift guide". Heading `col-span-24 mx-auto mb-[45px] mt-[8px] max-w-[600px] text-center` + H2: "Find the trophy that fits them".
-- Six `<article>` cards `relative col-span-24 mt-[15px] rounded-[10px] p-[30px] transition-transform duration-300 hover:-translate-y-[5px] md:col-span-8` (three per row from `md`), light cards `bg-white text-ink`, the third card `bg-ink text-white`.
+- Six `<article>` cards `relative col-span-24 mt-[15px] rounded-[10px] p-[30px] transition-transform duration-300 hover:-translate-y-[5px] md:col-span-12 lg:col-span-8` (two per row from `md`, three from `lg`), light cards `bg-white text-ink`, the third card `bg-ink text-white`.
 - Card content: icon circle `flex size-[56px] items-center justify-center rounded-[50%] text-orange` (`bg-peach`, dark card `bg-white/10`) with a lucide icon `size={26}`; `<h3 className="mt-[20px] max-w-[300px] font-display text-[24px] font-extrabold leading-[29px] tracking-[-0.02em] h-display">`; `<p className="mt-[10px] min-h-[40px] text-[14px] font-medium leading-[20px]">` (`text-ink`, dark card `text-white/80`); row `mt-[30px] flex items-center justify-between` with the price `whitespace-nowrap font-display text-[24px] font-extrabold text-orange` and a button (`BTN_INK`, dark card `BTN_ORANGE`).
 - Cards (icon / title / text / price / button):
   1. Footprints / "For the ones who eat up kilometres" / "Marathon, half, 10K: harbour cities, capitals, lakeshores… the official route is already loaded." / "49 €" / "See marathon routes →"
@@ -163,7 +163,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 - Image (must be exactly this URL) `https://images.unsplash.com/photo-1788296817269-8df0458ab799?w=1210&h=1070&q=80&auto=format&fit=crop`, alt "Woodworking tools on a workbench by a sunlit window", `aspect-[1.13] w-full object-cover md:aspect-auto md:h-full`. Animation: image fade only.
 
 19. The Footer (`<footer className={GRID + " " + PAD + " text-[10px] leading-[15px]"}>`):
-- Reassurance row `col-span-24 grid grid-cols-2 gap-y-[30px] py-[50px] md:grid-cols-4`: items `flex flex-col items-center text-center` with a lucide icon `size={40} strokeWidth={1.5} className="text-orange"` and `<span className="mt-[12px] max-w-[200px] text-[14px] font-bold leading-[18px] text-ink">`: CreditCard "Secure payment with 3D Secure", Package "Careful packaging, ready to gift", Timer "Made fast, shipped in 72 working hours", MessageCircle "Customer care that actually answers".
+- Reassurance row `col-span-24 grid grid-cols-2 gap-y-[30px] py-[50px] lg:grid-cols-4`: items `flex flex-col items-center text-center` with a lucide icon `size={40} strokeWidth={1.5} className="text-orange"` and `<span className="mt-[12px] max-w-[200px] text-[14px] font-bold leading-[18px] text-ink">`: CreditCard "Secure payment with 3D Secure", Package "Careful packaging, ready to gift", Timer "Made fast, shipped in 72 working hours", MessageCircle "Customer care that actually answers".
 - `col-span-24` Marquee strip with `rounded-t-[10px]`.
 - Dark panel `col-span-24 rounded-b-[10px] bg-ink px-[20px] py-[50px] text-white md:px-[45px]`:
   - Top row `flex flex-col gap-[20px] md:flex-row md:items-center md:justify-between`: logo (mark `size-[32px]`, wordmark `font-display text-[36px] font-extrabold leading-none tracking-[-0.05em] text-[#fff5e9]`); social group `flex items-center gap-[10px]` = "Follow us on" (`text-[12px] font-bold`) + four `inline-flex size-10 items-center justify-center rounded-full bg-orange text-white transition-colors duration-150 hover:bg-[#c24d00]` links with icons `size={18}`: Camera ("Photo channel"), CirclePlay ("Video channel"), AtSign ("Community"), Mail ("Newsletter").
@@ -361,7 +361,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
   "© 2026 Burlwood. All rights reserved.": "© 2026 Burlwood. 保留所有权利。",
   "Credits": "致谢",
   "Burlwood home": "Burlwood 首页",
-  "Shop categories": "商品分类",
+  "Menu": "菜单",
   "Language": "语言",
   "A hiker crossing a ridge in front of an orange sunrise": "橙色晨光里，一位徒步者走过山脊",
   "A road winding through green forest, seen from above": "俯瞰穿过绿色森林的蜿蜒公路",
@@ -431,6 +431,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 ```
 
 21. Responsive Notes:
+- Between 768 and 1279 the header keeps the phone version (logo, category button, search button, icon-only cart, language switch) and the countdown bar stacks its title above the chips: the full header needs about 1160px before the links stop running into the wordmark. Gift cards sit two per row and the reassurance row is 2×2 until `lg` (1024px).
 - Below `md` (768px): the header shows the logo, the orange category button, the search button, the icon-only cart and the language switch; the left links and the "Questions?" / "Search" links are hidden. The hero text block sits above the photo in ink text, the buttons stack vertically, the photo is 380px tall (from `md` it is `max(650px, 100vh − 250px)` tall) and the sticker sits at the lower left. All 24-column children use `col-span-24`: gift cards, products, steps, photo cards and CTA cards stack in one column. The countdown bar stacks its title above the chips. The story block becomes one column with the photo below. Footer reassurance uses two columns and the link columns use two columns. Carousels keep their fixed card widths and are moved with the arrows.
 - Headings keep 30px on mobile (h1 30px / 36px).
 - Respect `prefers-reduced-motion` with the rule in section 2 (the marquee stops, image fades are instant).
