@@ -199,8 +199,8 @@ function Footer() {
           {t("Happy with your puzzle? Tell your friends.")}
           <br />
           {t("Not happy? Tell us at")}{" "}
-          <a href="mailto:hello@jigwell.co" className="uppercase">
-            hello@jigwell.co
+          <a href="mailto:hello@jigwell.example" className="uppercase">
+            hello@jigwell.example
           </a>
         </p>
         <p className="thin order-4 mb-[16px] mt-[38px] flex justify-center gap-[14px] text-[11px] leading-[18px] tracking-[0.9px] text-ink md:order-none md:float-right md:mb-0 md:mt-[56px] md:pr-[30px] md:text-[13px]">
