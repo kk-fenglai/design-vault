@@ -360,14 +360,14 @@ function Nav() {
           >
             <div className="flex flex-col gap-2 pl-[102px] pt-[120px] max-lg:pl-6">
               {NAV.map((l) => (
-                <a key={l} href="#" className="font-display text-[105px] uppercase leading-[0.85] max-lg:text-[56px] md:max-lg:text-[88px]">
+                <a key={l} href="#" onClick={() => setOpen(false)} className="font-display text-[105px] uppercase leading-[0.85] max-lg:text-[56px] md:max-lg:text-[88px]">
                   {t(l)}
                 </a>
               ))}
             </div>
             <div className="absolute bottom-[60px] left-[102px] flex gap-6 font-display text-[15px] uppercase max-lg:left-6">
               {SOCIAL.map((s) => (
-                <a key={s} href="#">
+                <a key={s} href="#" onClick={() => setOpen(false)}>
                   {t(s)}
                 </a>
               ))}

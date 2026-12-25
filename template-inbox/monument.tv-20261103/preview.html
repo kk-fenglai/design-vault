@@ -217,7 +217,9 @@
   requestAnimationFrame(frame);
   // menu
   var menu = document.getElementById("menu"), open = false;
-  document.querySelectorAll(".js-menu").forEach(function (b) { b.addEventListener("click", function () { open = !open; menu.classList.toggle("open", open); document.querySelectorAll(".js-menu").forEach(function (x) { x.setAttribute("aria-expanded", String(open)); }); }); });
+  function setMenu(next) { open = next; menu.classList.toggle("open", open); document.querySelectorAll(".js-menu").forEach(function (x) { x.setAttribute("aria-expanded", String(open)); }); }
+  document.querySelectorAll(".js-menu").forEach(function (b) { b.addEventListener("click", function () { setMenu(!open); }); });
+  menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   // team hover
   var portrait = document.getElementById("portrait"), members = Array.prototype.slice.call(document.querySelectorAll(".js-member"));
   members.forEach(function (m) { m.addEventListener("mouseenter", function () { portrait.classList.add("show"); members.forEach(function (o) { o.classList.toggle("dim", o !== m); }); }); });
