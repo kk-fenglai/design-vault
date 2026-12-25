@@ -414,7 +414,7 @@ function Header() {
       {open && (
         <nav id="drawer" className="mx-[15px] rounded-[10px] bg-white p-[15px] xl:hidden">
           {[["#create", "Make a trophy"], ["#trophies", "Trophies"], ["#story", "Our story"], ["#faq", "Questions?"]].map(([href, label]) => (
-            <a key={href} href={href} className="block py-[10px] text-[15px] font-bold text-ink">{t(label)}</a>
+            <a key={href} href={href} onClick={() => setOpen(false)} className="block py-[10px] text-[15px] font-bold text-ink">{t(label)}</a>
           ))}
         </nav>
       )}

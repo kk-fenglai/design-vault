@@ -495,6 +495,7 @@
   document.querySelectorAll(".faq-q").forEach((b) => b.addEventListener("click", () => { const open = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!open)); b.nextElementSibling.hidden = open; }));
   const db = document.getElementById("drawer-btn"), dr = document.getElementById("drawer");
   db.addEventListener("click", () => { const open = db.getAttribute("aria-expanded") === "true"; db.setAttribute("aria-expanded", String(!open)); dr.hidden = open; });
+  dr.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => db.click()));
 </script>
 <script>const I18N = { zh: {
 "Burlwood · Engraved wooden race trophies": "Burlwood · 雕刻木质赛事奖杯",
