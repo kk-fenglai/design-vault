@@ -9,7 +9,6 @@ export const KNOWN_CSS_TEXT = [
   "menudurable.ca-20261103",
   "monument.tv-20261103",
   "onseis.com-20261101",
-  "philsfinest.com-20261103",
   "pryzm.design-20261104",
   "westcoasttas.com.au-20261104",
 ];
