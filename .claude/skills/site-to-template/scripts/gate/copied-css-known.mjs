@@ -1,7 +1,6 @@
 // Templates from before 2026-12-24 with plain text among the styles to copy ("Google Fonts: https://…"). Only that one problem is let through.
 // This list only gets shorter: take a template out when it is fixed, never add one. When it is empty, delete this file and what uses it.
 export const KNOWN_CSS_TEXT = [
-  "capital.xyz-20261103",
   "deonlibra.com-20261103",
   "dirtyvine.com-20261103",
   "eclipse.builders-20261103",
