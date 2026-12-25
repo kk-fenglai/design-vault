@@ -373,7 +373,7 @@ function Header() {
   const { lang, setLang } = useContext(LangContext);
   const [open, setOpen] = useState(false);
   const link = "text-[15px] font-bold text-ink transition-colors duration-150 hover:text-orange";
-  const util = "hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange md:inline-flex";
+  const util = "hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange xl:inline-flex";
   return (
     <header className="absolute inset-x-0 top-0 z-30">
       <div className="flex h-[30px] items-center justify-center gap-[6px] bg-ink px-[15px] text-white">
@@ -381,28 +381,28 @@ function Header() {
         <p className="truncate text-[12px] font-medium leading-[16.8px] tracking-[-0.01em]">{t("Launch offer: every engraved trophy 49 € instead of 59 €")}</p>
       </div>
       <div className={PAD}>
-        <div className={`${GRID} h-[70px] items-center md:h-[100px]`}>
-          <div className="col-span-9 hidden items-center gap-[15px] md:flex">
+        <div className={`${GRID} h-[70px] items-center xl:h-[100px]`}>
+          <div className="col-span-9 hidden items-center gap-[15px] xl:flex">
             <a href="#create" className={BTN_ORANGE}>{t("Make a trophy")}</a>
             <a href="#trophies" className={link}>{t("Trophies")}</a>
             <a href="#story" className={link}>{t("Our story")}</a>
           </div>
-          <a href="#" className="col-span-9 flex items-center gap-[6px] md:col-span-6 md:justify-center" aria-label={t("Burlwood home")}>
-            <Logo textClass="font-display text-[22px] font-extrabold leading-none tracking-[-0.05em] text-ink md:text-[40px]" markClass="size-[24px] md:size-[36px]" />
+          <a href="#" className="col-span-9 flex items-center gap-[6px] xl:col-span-6 xl:justify-center" aria-label={t("Burlwood home")}>
+            <Logo textClass="font-display text-[22px] font-extrabold leading-none tracking-[-0.05em] text-ink xl:text-[40px]" markClass="size-[24px] xl:size-[36px]" />
           </a>
-          <div className="col-span-15 flex items-center justify-end gap-[5px] md:col-span-9 md:gap-[15px]">
+          <div className="col-span-15 flex items-center justify-end gap-[5px] xl:col-span-9 xl:gap-[15px]">
             <a href="#faq" className={util}><CircleHelp size={16} />{t("Questions?")}</a>
             <a href="#" className={util}><Search size={16} />{t("Search")}</a>
-            <button type="button" aria-expanded={open} aria-controls="drawer" aria-label={t("Shop categories")} onClick={() => setOpen(!open)} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-orange text-white md:hidden">
+            <button type="button" aria-expanded={open} aria-controls="drawer" aria-label={t("Shop categories")} onClick={() => setOpen(!open)} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-orange text-white xl:hidden">
               <AlignJustify size={20} />
             </button>
-            <button type="button" aria-label={t("Search")} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-ink text-white md:hidden">
+            <button type="button" aria-label={t("Search")} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-ink text-white xl:hidden">
               <Search size={18} />
             </button>
-            <a href="#" className={`${BTN_INK} gap-[6px] max-md:w-10 max-md:px-0`}>
+            <a href="#" className={`${BTN_INK} gap-[6px] max-xl:w-10 max-xl:px-0`}>
               <ShoppingBag size={16} />
-              <span className="hidden md:inline">{t("Cart")}</span>
-              <sup className="hidden text-[10px] md:inline">(0)</sup>
+              <span className="hidden xl:inline">{t("Cart")}</span>
+              <sup className="hidden text-[10px] xl:inline">(0)</sup>
             </a>
             <div role="group" aria-label={t("Language")} className="lang-switch">
               <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
@@ -412,7 +412,7 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav id="drawer" className="mx-[15px] rounded-[10px] bg-white p-[15px] md:hidden">
+        <nav id="drawer" className="mx-[15px] rounded-[10px] bg-white p-[15px] xl:hidden">
           {[["#create", "Make a trophy"], ["#trophies", "Trophies"], ["#story", "Our story"], ["#faq", "Questions?"]].map(([href, label]) => (
             <a key={href} href={href} className="block py-[10px] text-[15px] font-bold text-ink">{t(label)}</a>
           ))}
@@ -462,7 +462,7 @@ function Countdown() {
   return (
     <div className={`${PAD} pb-[2px] pt-[15px]`}>
       <div className="mx-auto max-w-[1680px]">
-        <div className="flex flex-col gap-[12px] rounded-[10px] bg-ink px-[20px] py-[16px] text-white md:h-[57px] md:flex-row md:items-center md:justify-between md:px-[30px] md:py-0">
+        <div className="flex flex-col gap-[12px] rounded-[10px] bg-ink px-[20px] py-[16px] text-white xl:h-[57px] xl:flex-row xl:items-center xl:justify-between xl:px-[30px] xl:py-0">
           <p className="flex flex-wrap items-center gap-[8px] font-display text-[20px] font-extrabold leading-[28px] tracking-[-0.02em] h-display md:text-[24px]">
             <span>{t("Delivered before the holidays: only")}</span>
             <span className="rounded-[5px] bg-orange px-[8px]">{t("42d")}</span>
@@ -496,7 +496,7 @@ function GiftGuide() {
         <p className={`col-span-24 text-center ${EYEBROW}`}>{t("The gift guide")}</p>
         <h2 className={`col-span-24 mx-auto mb-[45px] mt-[8px] max-w-[600px] text-center ${H2}`}>{t("Find the trophy that fits them")}</h2>
         {FEATURES.map(({ icon: Icon, title, text, price, pre, cta, dark }) => (
-          <article key={title} className={`relative col-span-24 mt-[15px] rounded-[10px] ${dark ? "bg-ink text-white" : "bg-white text-ink"} p-[30px] transition-transform duration-300 hover:-translate-y-[5px] md:col-span-8`}>
+          <article key={title} className={`relative col-span-24 mt-[15px] rounded-[10px] ${dark ? "bg-ink text-white" : "bg-white text-ink"} p-[30px] transition-transform duration-300 hover:-translate-y-[5px] md:col-span-12 lg:col-span-8`}>
             {dark && (
               <svg viewBox="0 0 100 100" className="absolute -right-[12px] -top-[16px] w-[92px] rotate-[12deg]" aria-hidden="true">
                 <polygon points={starburst(50, 50, 48, 40, 18)} fill="#ff6500" />
@@ -833,7 +833,7 @@ function Footer() {
   const t = useT();
   return (
     <footer className={`${GRID} ${PAD} text-[10px] leading-[15px]`}>
-      <div className="col-span-24 grid grid-cols-2 gap-y-[30px] py-[50px] md:grid-cols-4">
+      <div className="col-span-24 grid grid-cols-2 gap-y-[30px] py-[50px] lg:grid-cols-4">
         {REASSURE.map(([Icon, label]) => (
           <div key={label} className="flex flex-col items-center text-center">
             <Icon size={40} strokeWidth={1.5} className="text-orange" />
@@ -903,7 +903,7 @@ export default function App() {
     <LangContext.Provider value={{ lang, setLang }}>
       <div className="min-h-screen bg-cream font-sans text-ink">
         <Header />
-        <main className="pt-[100px] md:pt-[130px]">
+        <main className="pt-[100px] xl:pt-[130px]">
           <Hero />
           <Countdown />
           <GiftGuide />
