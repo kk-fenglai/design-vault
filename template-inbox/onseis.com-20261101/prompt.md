@@ -60,37 +60,38 @@ The "fade-in" scroll reveal is done with motion (`initial={{ opacity: 0 }} while
 - Images are plain `<img>` with `loading="lazy"` (except the reel), `className="block h-full w-full object-cover"`, square corners, no shadows.
 
 4. Content Wrapper:
-Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:px-6`. Full-bleed elements (ticker, reel, doodle marquee, footer background) sit outside the container. Section order: Nav (with ticker), Hero, Intro, Work grid, Services, Studio, Testimonials, Case study, Contact CTA, Footer.
+Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-lg:px-6`. Full-bleed elements (ticker, reel, doodle marquee, footer background) sit outside the container. Section order: Nav (with ticker), Hero, Intro, Work grid, Services, Studio, Testimonials, Case study, Contact CTA, Footer.
 
 5. The Navigation (`<header>`):
 - Ticker: a `relative h-8 w-full overflow-hidden bg-background text-[14px] text-text` `<div>` placed before the `<header>` at the very top containing a `.ticker-track`; inside, the phrase "NOW BOOKING · 2 OPEN SLOTS THIS SEASON" repeated 12 times, each as a `<span className="px-10">` (6 copies per half).
-- Bar: the `<header>` itself, `fixed inset-x-0 top-8 z-40 h-[75px] bg-transparent`, holding a `flex h-full items-center justify-between px-[72px] max-md:px-6`.
+- Bar: the `<header>` itself, `fixed inset-x-0 top-8 z-40 h-[75px] bg-transparent`, holding a `flex h-full items-center justify-between px-[72px] max-lg:px-6`.
 - Animation: none (no slide, no fade, no background change on scroll).
 - Content:
   - Wordmark: "fieldnote" (`font-mono text-[20px] font-bold lowercase text-text`).
-  - Links: Home, Work, Studio, Services, Journal (`hidden md:flex items-center gap-[30px] text-[14px] text-ink`); each link is an `<a>`; "Journal" is followed by a separate `<button type="button" aria-label="Toggle dropdown" className="text-[9px] leading-none">` holding a `ChevronDown` icon (`lucide ChevronDown size={12}`).
-  - CTA: "start a project" rendered with the script-link recipe from section 6 at 18px (`text-[18px]`), in a `ml-[30px] whitespace-nowrap max-md:hidden` span (hidden below `md`; the hero CTA repeats it).
+  - Links: Home, Work, Studio, Services, Journal (`hidden lg:flex items-center gap-[30px] text-[14px] text-ink`); each link is an `<a>`; "Journal" is followed by a separate `<button type="button" aria-label="Toggle dropdown" className="text-[9px] leading-none">` holding a `ChevronDown` icon (`lucide ChevronDown size={12}`).
+  - CTA: "start a project" rendered with the script-link recipe from section 6 at 18px (`text-[18px]`), in a `ml-[30px] whitespace-nowrap max-lg:hidden` span (hidden below `lg`; the menu and the hero CTA repeat it).
   - Language switch: see section 16, placed right after the CTA with `ml-4`.
-  - Below `md`: links are replaced by a `Menu` icon button (`lucide Menu size={20}`, `className="text-ink"`); the CTA is hidden and the switch stays.
+  - Below `lg` (1024px, tablets included): links are replaced by an icon button `flex size-11 items-center justify-center text-ink lg:hidden` with `aria-label="Menu"` (菜单 in Chinese), `aria-expanded` and `aria-controls="site-menu"`: `lucide Menu size={20}` when closed, `X size={20}` when open. The CTA is hidden and the switch stays.
+  - The menu: `<nav id="site-menu" aria-label="Menu">` inside the header, so it starts at the bar's bottom edge: `absolute inset-x-0 top-full max-h-[calc(100dvh-100%-2rem)] overflow-y-auto border-b border-ink bg-background px-6 pb-8 text-ink lg:hidden`. The five links, each `block border-b border-ink/20 py-4 text-[20px]`, then "start a project" (script link, 20px) with `pt-6`. While it is open the bar is `bg-background`. The button, any link and Escape close it; Escape puts the focus back on the button. No animation.
 
 6. The Script Link (used in Nav, Hero, cards, Case study, CTA):
 `<a className="inline-flex items-center gap-[10px] font-script text-[20px] lowercase tracking-[0.5px] normal-case text-text">` with a leading `<span className="size-[5px] rounded-full bg-card2" />` dot and the text. No background, no border, no underline, no hover change. The nav version uses `text-[18px]`.
 
 7. The Hero (`<section>`):
-- Container: `relative h-[900px] max-md:h-auto max-md:pb-16 pt-[211px]` (the 32px ticker is in flow and the 75px bar is fixed, so 32 + 211 puts the text row at 243px from the top).
+- Container: `relative h-[900px] max-lg:h-auto max-lg:pb-16 pt-[211px]` (the 32px ticker is in flow and the 75px bar is fixed, so 32 + 211 puts the text row at 243px from the top).
 - Animation: none on the text. The reel drifts (below).
-- Layout: inside the shared container, `grid grid-cols-[160px_228px_1fr] justify-between gap-x-[135px] max-md:grid-cols-1 max-md:gap-6 max-md:text-center`.
+- Layout: inside the shared container, `grid grid-cols-[160px_228px_1fr] justify-between gap-x-[135px] max-lg:grid-cols-1 max-lg:gap-6 max-lg:text-center`.
 - Content:
-  - Column 1 `<h1>` part A: "Every piece your brand needs" (`font-heading text-[17.28px] font-medium uppercase leading-none text-right max-md:text-center`).
+  - Column 1 `<h1>` part A: "Every piece your brand needs" (`font-heading text-[17.28px] font-medium uppercase leading-none text-right max-lg:text-center`).
   - Column 2 paragraph: "Fieldnote is a small studio shaping brands from the first sketch and growing them through identity, web and content." (`justify-copy text-[16px] leading-none`).
-  - Column 3 `<h1>` part B: "made properly." (`font-heading text-[17.28px] font-medium uppercase leading-none text-left max-md:text-center`).
+  - Column 3 `<h1>` part B: "made properly." (`font-heading text-[17.28px] font-medium uppercase leading-none text-left max-lg:text-center`).
   - Script CTA: "start a project" (section 6 recipe), centered in a `mt-[46px] flex justify-center` row. Magnetic: wrap it in a `motion.div` that tracks the pointer within 120px of its center and translates toward it by `(pointer − center) × 0.45`, capped at 56px, with `transition={{ type: "spring", stiffness: 150, damping: 15 }}`; it springs back to 0 when the pointer leaves.
-  - Reel: `absolute left-0 top-[526px] h-[347px] w-full overflow-hidden max-md:relative max-md:top-0 max-md:mt-12`. Inside, a `flex items-center gap-[15px]` track rendered twice in a row (24 items) so it can loop. Each item is `w-[220px] shrink-0` with these exact heights in order: 292, 165, 275, 130, 193, 130, 311, 330, 184, 280, 330, 275 px, each holding the matching work image from section 9 (`object-cover`). Motion: the track's `x` is written every animation frame as `x = −(drift mod trackWidth/2) + parallax`, where `drift` increases by 72 px per second and `parallax` eases (lerp 0.08 per frame) toward `(pointerX − viewportWidth/2) × −0.15` (at most ±108px at 1440 wide). Below `md`, drop the parallax and keep the drift.
+  - Reel: `absolute left-0 top-[526px] h-[347px] w-full overflow-hidden max-lg:relative max-lg:top-0 max-lg:mt-12`. Inside, a `flex items-center gap-[15px]` track rendered twice in a row (24 items) so it can loop. Each item is `w-[220px] shrink-0` with these exact heights in order: 292, 165, 275, 130, 193, 130, 311, 330, 184, 280, 330, 275 px, each holding the matching work image from section 9 (`object-cover`). Motion: the track's `x` is written every animation frame as `x = −(drift mod trackWidth/2) + parallax`, where `drift` increases by 72 px per second and `parallax` eases (lerp 0.08 per frame) toward `(pointerX − viewportWidth/2) × −0.15` (at most ±108px at 1440 wide). Below `lg`, drop the parallax and keep the drift.
 
 8. The Intro strip (`<section>`):
-- Container: shared container, `mt-[108px] flex items-start justify-between max-md:flex-col max-md:gap-6`.
+- Container: shared container, `mt-[108px] flex items-start justify-between max-lg:flex-col max-lg:gap-6`.
 - Animation: fade-in reveal (section 2).
-- Layout: h2 left, paragraph right (`w-[252px] max-md:w-full`).
+- Layout: h2 left, paragraph right (`w-[252px] max-lg:w-full`).
 - Content:
   - `<h2>`: "We tell brands in pictures" (`font-heading text-[17.28px] font-medium uppercase leading-none`).
   - Paragraph: "Every brand carries its own story, audience, character and ambition. Our job is to find what makes it distinct, then build everything else from there." (`justify-copy text-[14px] leading-[1.15]`).
@@ -115,12 +116,12 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
   - Caption classes: line 1 `rule mt-5 text-[14px]` (the "●" is a `<span className="mx-2 text-[8px] align-middle">●</span>` between name and year), lines 2 and 3 `rule text-[12px]`. Items in the grid are top-aligned, so rows have ragged bottoms.
 
 10. The Services (`<section>`):
-- Container: shared container, `py-[108px] grid grid-cols-[281px_216px_1fr] items-center gap-x-[72px] max-md:grid-cols-1 max-md:gap-y-12`.
+- Container: shared container, `py-[108px] grid grid-cols-[281px_216px_1fr] items-center gap-x-[72px] max-lg:grid-cols-1 max-lg:gap-y-12`.
 - Animation: fade-in reveal.
 - Layout: left column self-start, center image, right column stack of four groups with `gap-y-[72px]` (`flex flex-col`).
 - Content:
   - `<h2>`: "From the first idea to everything after it." (`font-heading text-[17.28px] font-medium uppercase leading-none`), then paragraph "We work across brand, digital and content, pulling everything together under one creative direction." (`mt-4 text-[14px] leading-[1.15]`).
-  - Image: `<img src="https://picsum.photos/id/209/640/800?grayscale">` in a `aspect-[4/5] w-[216px] max-md:mx-auto` box; the URL must be exactly this.
+  - Image: `<img src="https://picsum.photos/id/209/640/800?grayscale">` in a `aspect-[4/5] w-[216px] max-lg:mx-auto` box; the URL must be exactly this.
   - Groups, each a label (`rule text-[14px] font-bold`) followed by items joined with " · " in one paragraph (`text-[14px] leading-[1.15]`):
     - "Brand": Strategy & positioning · Naming · Identity · Art direction · Packaging · Guidelines
     - "Digital": Web design · Web development · E-commerce · UX/UI · Digital experiences · Ongoing optimisation
@@ -128,7 +129,7 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
     - "Ongoing": Creative support · Brand management · Web updates · Campaign support · Design & content · Consulting
 
 11. The Studio (`<section>`):
-- Container: shared container, `py-[144px] flex items-center justify-between max-md:flex-col max-md:gap-y-12 max-md:py-20`; the side columns are `w-[260px] max-md:w-full`, the middle column `w-[583px] max-md:w-full`.
+- Container: shared container, `py-[144px] flex items-center justify-between max-lg:flex-col max-lg:gap-y-12 max-lg:py-20`; the side columns are `w-[260px] max-lg:w-full`, the middle column `w-[583px] max-lg:w-full`.
 - Animation: fade-in reveal.
 - Layout: left and right columns are centered text stacks (`flex flex-col items-center gap-[60px] text-center text-[14px] leading-[1.15]`); the middle column holds the h2 and the media box.
 - Content:
@@ -139,7 +140,7 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
 12. The Testimonials (`<section>`):
 - Container: shared container, `py-[108px] flex flex-col items-center`.
 - Animation: fade-in reveal. Drag: the top card is a `motion.div` with `drag="x"`, `dragConstraints={{ left: 0, right: 0 }}`, `dragElastic={0.6}`, `whileDrag={{ cursor: "grabbing" }}`; on `onDragEnd` with `Math.abs(info.offset.x) > 120` the card goes to the back of the order (state array rotates) and the next card animates to the front; cards behind the top one are rendered with `animate={{ scale: 0.96, rotate: -3, y: 18 }}` (second), `animate={{ scale: 0.92, rotate: 3, y: 36 }}` (third) and `animate={{ scale: 0.92, rotate: 3, y: 48, opacity: 0 }}` (fourth), `transition={{ type: "spring", stiffness: 260, damping: 26 }}`.
-- Layout: `<h2>` centered, paragraph `w-[360px] max-md:w-full` centered, then a `relative mt-[90px] h-[338px] w-[671px] max-w-full` stack where every card is `absolute inset-0 cursor-grab p-[72px] max-md:p-8`.
+- Layout: `<h2>` centered, paragraph `w-[360px] max-lg:w-full` centered, then a `relative mt-[90px] h-[338px] w-[671px] max-w-full` stack where every card is `absolute inset-0 cursor-grab p-[72px] max-lg:p-8`.
 - Content:
   - `<h2>`: "Good work. Good people." (`font-heading text-[17.28px] font-medium uppercase leading-none text-center`).
   - Paragraph: "Every brand here started with a conversation. This is what the people behind them say about working with us." (`justify-copy mt-3 text-[14px] leading-[1.15]`).
@@ -150,12 +151,12 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
     4. `#333333` / `#f6efe7` — "Priya Nair – Still Studio" — "They understood the quiet tone we wanted and built an identity that stays out of the way of the photographs."
 
 13. The Case study (`<section>`):
-- Container: shared container, `py-[108px] grid grid-cols-[1fr_648px] gap-x-[72px] max-md:grid-cols-1 max-md:gap-y-8`.
+- Container: shared container, `py-[108px] grid grid-cols-[minmax(325px,1fr)_minmax(0,648px)] gap-x-[72px] max-lg:grid-cols-1 max-lg:gap-y-8`.
 - Animation: fade-in reveal.
 - Layout: left column `flex flex-col justify-between` (eyebrow + h2 on top, paragraph at the bottom); right column: title row then image then script link.
 - Content:
   - Eyebrow: "Case studies" (`text-[14px]`), `<h2>` "More than making things look good." (`font-heading text-[17.28px] font-medium uppercase leading-none mt-3`).
-  - Bottom paragraph: "We help brands decide what to say, how to look, and how all of it should come together in the real world." (`justify-copy w-[325px] max-md:w-full text-[14px] leading-[1.15]`).
+  - Bottom paragraph: "We help brands decide what to say, how to look, and how all of it should come together in the real world." (`justify-copy w-[325px] max-lg:w-full text-[14px] leading-[1.15]`).
   - Title row: `flex items-start justify-between gap-6` with `<h3>` "Growing the Deep Water universe" (`font-heading text-[15.84px] font-medium uppercase leading-none`) and `<h3>` "Brand identity, web design & development" (`font-heading text-[15.84px] font-medium uppercase leading-none text-right max-w-[190px]`).
   - Image: `<img src="https://picsum.photos/id/295/1300/1300">` in a `mt-6 aspect-square w-full` box; the URL must be exactly this.
   - Script link: "read case study" (section 6), `mt-6 flex justify-end`.
@@ -166,7 +167,7 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
 - Layout: centered column (`flex flex-col items-center text-center`), then `mt-[72px] h-[225px] w-full overflow-hidden`, then a `relative h-[100px]` strip at the bottom where a 140px circular mark peeks up from the bottom edge, centered (`absolute left-1/2 top-[40px] -translate-x-1/2`): this exact SVG `<svg viewBox="0 0 140 140" width="140" height="140" fill="#363636" opacity="0.25"><circle cx="70" cy="70" r="10"/><path d="M70 0l8 50-8 10-8-10zM140 70l-50 8-10-8 10-8zM70 140l-8-50 8-10 8 10zM0 70l50-8 10 8-10 8zM119 21l-30 41-13-2 2-13zM119 119l-41-30 2-13 13 2zM21 119l30-41 13 2-2 13zM21 21l41 30-2 13-13-2z"/></svg>`.
 - Content:
   - `<h2>`: "Have something good in mind?" (`font-heading text-[17.28px] font-medium uppercase leading-none`).
-  - Paragraph: "Whether you're starting from scratch, changing direction, or ready to make something better, we'd love to hear about it." (`justify-copy mt-3 w-[330px] max-md:w-full text-[14px] leading-[1.15]`).
+  - Paragraph: "Whether you're starting from scratch, changing direction, or ready to make something better, we'd love to hear about it." (`justify-copy mt-3 w-[330px] max-lg:w-full text-[14px] leading-[1.15]`).
   - Script CTA: "start a project" (section 6), `mt-6`.
   - Doodles: nine `w-[150px] h-[225px] shrink-0 flex items-center justify-center` boxes, repeated twice inside `.doodle-track` (18 total). Each holds one of these exact inline SVGs (all `viewBox="0 0 120 150" width="120" height="150" fill="none" stroke="#363636" stroke-width="2" stroke-linecap="round"` unless a fill is given):
     1. leaf: `<path d="M60 20c-30 20-40 60-10 100 40-20 50-70 10-100z"/><path d="M50 120c5-30 10-60 10-90"/>`
@@ -180,22 +181,23 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
     9. hand: `<path d="M45 130V75c0-6 10-6 10 0v18M55 85V60c0-6 10-6 10 0v33M65 85V65c0-6 10-6 10 0v28M75 90V75c0-6 10-6 10 0v30c0 18-12 28-28 28H45" fill="#c3c5ba"/>`
 
 15. The Footer (`<footer>`):
-- Container: `relative isolate mt-[80px] overflow-hidden text-cream` with a background layer `absolute inset-0 -z-10` holding `<img src="https://picsum.photos/id/72/1920/480?grayscale" className="h-full w-full object-cover">` (must be exactly this URL) under an overlay `absolute inset-0 bg-ink/[0.82]`; the content sits in the shared container with `py-[99px] grid grid-cols-3 gap-x-12 max-md:gap-x-4` (the three columns stay side by side on phones).
+- Container: `relative isolate mt-[80px] overflow-hidden text-cream` with a background layer `absolute inset-0 -z-10` holding `<img src="https://picsum.photos/id/72/1920/480?grayscale" className="h-full w-full object-cover">` (must be exactly this URL) under an overlay `absolute inset-0 bg-ink/[0.82]`; the content sits in the shared container with `py-[99px] grid grid-cols-3 gap-x-12 max-md:grid-cols-1 max-md:gap-y-14` (one column on phones).
 - Animation: none.
 - Layout: column 1 centered text; column 2 centered heading with two link columns; column 3 centered.
 - Content:
   - Column 1: `<h2>` "We tell brands in pictures" (`font-heading text-[17.28px] font-medium uppercase leading-none`), then a `mt-6 flex items-center gap-7` row of five 20px marks in this order: an Instagram-style camera, a Pinterest-style "P", a LinkedIn-style "in", a Dribbble-style ball (these four are the exact inline SVGs below, `stroke="currentColor" stroke-width="2" fill="none"` unless stated) and `Globe` from lucide (`size={20}`). Camera: `<svg viewBox="0 0 24 24" width="20" height="20"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`. "in": `<svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`. Ball: `<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"/></svg>`. The "P" (filled with `currentColor`): `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.3s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-5 0-2.6-1.9-4.4-4.5-4.4-3.1 0-4.9 2.3-4.9 4.7 0 .9.4 1.9.8 2.5.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.5-.7-2.4-2.8-2.4-4.6 0-3.7 2.7-7.1 7.8-7.1 4.1 0 7.3 2.9 7.3 6.8 0 4.1-2.6 7.4-6.1 7.4-1.2 0-2.3-.6-2.7-1.4l-.7 2.8c-.3 1-1 2.3-1.5 3.1A10 10 0 1 0 12 2z"/></svg>`.
   - Column 2: `<h2>` "Sitemap" (same heading classes, `text-center`), then `mt-5 grid grid-cols-2 gap-x-10 gap-y-3 text-center text-[14px]` with these links in order: Home, Work, Studio, Services, Case studies, Journal, Contact (the last one spans both columns, `col-span-2`).
-  - Column 3: `<h2>` "Get in touch" (same heading classes), then "hello@fieldnote.studio" (`mt-5 text-[14px]`).
+  - Column 3: `<h2>` "Get in touch" (same heading classes), then "hello@fieldnote.example" (`mt-5 text-[14px]`).
 
 16. Language (EN / 中文):
-- The switch is a `<div role="group" aria-label="Language" className="flex items-center gap-1">` with two `<button type="button" data-lang="en">EN</button>` and `<button type="button" data-lang="zh">中文</button>`, each `h-7 whitespace-nowrap px-2 font-mono text-[12px] uppercase leading-none text-ink` with `border-b border-transparent`; the active one has `aria-pressed="true"` and `border-ink`. It sits in the nav after the CTA (section 5) and stays visible below `md`.
+- The switch is a `<div role="group" aria-label="Language" className="flex items-center gap-1">` with two `<button type="button" data-lang="en">EN</button>` and `<button type="button" data-lang="zh">中文</button>`, each `h-7 whitespace-nowrap px-2 font-mono text-[12px] uppercase leading-none text-ink` with `border-b border-transparent`; the active one has `aria-pressed="true"` and `border-ink`. It sits in the nav after the CTA (section 5) and stays visible below `lg`.
 - Default language is `en`; the choice is stored in `localStorage.lang` (reads and writes wrapped in `try/catch`); on change set `document.documentElement.lang` to `"en"` or `"zh-CN"`.
 - Create `LangContext` with `{ lang, setLang }` and `useT()` returning `t = (s) => lang === "zh" ? ZH[s] ?? s : s`. Every visible string (ticker, links, headings, paragraphs, captions, service items, card quotes, footer) goes through `t()`. Module-level copy arrays are functions of `t` or are translated at render time. Brand names ("fieldnote", "Fieldnote", project names, people's names, the email) and "EN" / "中文" are not translated.
 - The dictionary `ZH` must be exactly this:
 ```json
 {
   "NOW BOOKING · 2 OPEN SLOTS THIS SEASON": "本季档期开放预约 · 仅剩 2 个名额",
+  "Menu": "菜单",
   "Home": "首页",
   "Work": "作品",
   "Studio": "工作室",
@@ -264,7 +266,7 @@ Sections use a shared container `mx-auto w-full max-w-[1296px] px-[72px] max-md:
 ```
 
 17. Responsive Notes:
-- Below `md`: nav links become the `Menu` icon and the nav CTA is hidden; the three-column sections stack to one column except the footer, which keeps its three narrow columns; the hero text columns stack centered; the work grid is one column; heading size becomes `text-[19.5px]` via `max-md:text-[19.5px]` on every `h1`/`h2`; section vertical padding becomes `py-20`.
+- Below `lg` (1024px, tablets included): nav links move into the menu and the nav CTA is hidden; the three-column sections stack to one column; the hero text columns stack centered; heading size becomes `text-[19.5px]` via `max-lg:text-[19.5px]` on every `h1`/`h2`; section vertical padding becomes `py-20`. The case study keeps two columns from `lg`, its picture gives way so the copy keeps 325px. Below `md` the work grid and the footer are one column.
 - Above `1440px` the `--page-zoom` scale from section 3 enlarges the whole page proportionally (17.28px headings become 23.04px at 1920 and 30.72px at 2560; the 1296px container becomes 1728px and 2304px).
 - Respect `prefers-reduced-motion`: stop the ticker and doodle marquee (CSS above), freeze the reel drift, and skip the fade-in reveals (render at opacity 1).
 

@@ -23,7 +23,6 @@ const ONLY_IN = [
   // 以下模板的占位邮箱还没换成 .example,修平板排版时一起换,第四组模板做完后这几行应该全部删掉
   { dir: "template-inbox/dirtyvine.com-20261103/", email: /@email\.com$/ },
   { dir: "template-inbox/extraset.ch-20261104/", email: /@studio\.com$/ },
-  { dir: "template-inbox/onseis.com-20261101/", email: /@fieldnote\.studio$/ },
   { dir: "template-inbox/pryzm.design-20261104/", email: /@studio\.com$/ },
 ];
 

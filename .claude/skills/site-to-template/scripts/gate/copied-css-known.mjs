@@ -7,7 +7,6 @@ export const KNOWN_CSS_TEXT = [
   "extraset.ch-20261104",
   "greenlock.io-20261107",
   "menudurable.ca-20261103",
-  "onseis.com-20261101",
   "pryzm.design-20261104",
   "westcoasttas.com.au-20261104",
 ];
