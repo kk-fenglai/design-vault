@@ -50,7 +50,7 @@ const ZH: Record<string, string> = {
   "Our Story": "品牌故事",
   "Recipes": "食谱",
   "Find Us": "门店",
-  "Site links": "站内链接",
+  "Menu": "菜单",
   "Language": "语言",
   "Close": "关闭",
   "BRING YOUR": "带上你的",
@@ -277,7 +277,7 @@ function Nav() {
           <a href="#" className="text-ink">{t("Products")}</a>
           <a href="#" className="text-ink">{t("Our Story")}</a>
         </div>
-        <button type="button" aria-label={t("Site links")} onClick={() => setOpen(true)} className="grid size-10 place-items-center text-ink lg:hidden">
+        <button type="button" aria-label={t("Menu")} onClick={() => setOpen(true)} className="grid size-10 place-items-center text-ink lg:hidden">
           <Menu size={28} strokeWidth={2.5} />
         </button>
         <Logo />

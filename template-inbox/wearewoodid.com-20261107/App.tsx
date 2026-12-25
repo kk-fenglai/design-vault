@@ -215,7 +215,7 @@ const ZH: Record<string, string> = {
   "© 2026 Burlwood. All rights reserved.": "© 2026 Burlwood. 保留所有权利。",
   "Credits": "致谢",
   "Burlwood home": "Burlwood 首页",
-  "Shop categories": "商品分类",
+  "Menu": "菜单",
   "Language": "语言",
   "A hiker crossing a ridge in front of an orange sunrise": "橙色晨光里，一位徒步者走过山脊",
   "A road winding through green forest, seen from above": "俯瞰穿过绿色森林的蜿蜒公路",
@@ -393,7 +393,7 @@ function Header() {
           <div className="col-span-15 flex items-center justify-end gap-[5px] xl:col-span-9 xl:gap-[15px]">
             <a href="#faq" className={util}><CircleHelp size={16} />{t("Questions?")}</a>
             <a href="#" className={util}><Search size={16} />{t("Search")}</a>
-            <button type="button" aria-expanded={open} aria-controls="drawer" aria-label={t("Shop categories")} onClick={() => setOpen(!open)} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-orange text-white xl:hidden">
+            <button type="button" aria-expanded={open} aria-controls="drawer" aria-label={t("Menu")} onClick={() => setOpen(!open)} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-orange text-white xl:hidden">
               <AlignJustify size={20} />
             </button>
             <button type="button" aria-label={t("Search")} className="inline-flex size-10 items-center justify-center rounded-[5px] bg-ink text-white xl:hidden">

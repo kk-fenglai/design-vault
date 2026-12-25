@@ -65,7 +65,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
 - Main row: `<div className={PAD}>` > `GRID` + `h-[70px] items-center xl:h-[100px]`, three zones:
   - Left (`col-span-9 hidden items-center gap-[15px] xl:flex`): `<a className={BTN_ORANGE}>Make a trophy</a>`, then links "Trophies" and "Our story" (`text-[15px] font-bold text-ink transition-colors duration-150 hover:text-orange`).
   - Centre (`col-span-9 flex items-center gap-[6px] xl:col-span-6 xl:justify-center`, `aria-label="Burlwood home"`): logo mark `size-[24px] xl:size-[36px]` + wordmark `font-display text-[22px] font-extrabold leading-none tracking-[-0.05em] text-ink xl:text-[40px]`.
-  - Right (`col-span-15 flex items-center justify-end gap-[5px] xl:col-span-9 xl:gap-[15px]`): links "Questions?" (`CircleHelp size={16}`) and "Search" (`Search size={16}`) with `hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange xl:inline-flex`; mobile-only buttons `inline-flex size-10 items-center justify-center rounded-[5px] xl:hidden` — one `bg-orange text-white` with `AlignJustify size={20}` (`aria-label="Shop categories"`, toggles the drawer, `aria-expanded`) and one `bg-ink text-white` with `Search size={18}` (`aria-label="Search"`); the cart link `BTN_INK` + `gap-[6px] max-xl:w-10 max-xl:px-0` containing `ShoppingBag size={16}`, `<span className="hidden xl:inline">Cart</span>` and `<sup className="hidden text-[10px] xl:inline">(0)</sup>`; then the language switch `<div role="group" aria-label="Language" className="lang-switch">` with two buttons "EN" and "中文".
+  - Right (`col-span-15 flex items-center justify-end gap-[5px] xl:col-span-9 xl:gap-[15px]`): links "Questions?" (`CircleHelp size={16}`) and "Search" (`Search size={16}`) with `hidden items-center gap-[6px] text-[14px] font-bold text-ink transition-colors duration-150 hover:text-orange xl:inline-flex`; mobile-only buttons `inline-flex size-10 items-center justify-center rounded-[5px] xl:hidden` — one `bg-orange text-white` with `AlignJustify size={20}` (`aria-label="Menu"`, toggles the drawer, `aria-expanded`) and one `bg-ink text-white` with `Search size={18}` (`aria-label="Search"`); the cart link `BTN_INK` + `gap-[6px] max-xl:w-10 max-xl:px-0` containing `ShoppingBag size={16}`, `<span className="hidden xl:inline">Cart</span>` and `<sup className="hidden text-[10px] xl:inline">(0)</sup>`; then the language switch `<div role="group" aria-label="Language" className="lang-switch">` with two buttons "EN" and "中文".
 - Drawer (below `xl`, shown when the orange button is open): `<nav className="mx-[15px] rounded-[10px] bg-white p-[15px] xl:hidden">` with links Make a trophy, Trophies, Our story, Questions? (`block py-[10px] text-[15px] font-bold text-ink`). Clicking a link closes the drawer.
 
 7. The Hero (`<section className={PAD}>` > `mx-auto max-w-[1680px]`):
@@ -361,7 +361,7 @@ html[lang="zh-CN"] h1 { word-break: keep-all; }
   "© 2026 Burlwood. All rights reserved.": "© 2026 Burlwood. 保留所有权利。",
   "Credits": "致谢",
   "Burlwood home": "Burlwood 首页",
-  "Shop categories": "商品分类",
+  "Menu": "菜单",
   "Language": "语言",
   "A hiker crossing a ridge in front of an orange sunrise": "橙色晨光里，一位徒步者走过山脊",
   "A road winding through green forest, seen from above": "俯瞰穿过绿色森林的蜿蜒公路",

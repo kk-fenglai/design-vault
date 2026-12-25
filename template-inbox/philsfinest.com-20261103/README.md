@@ -33,7 +33,7 @@
 
 悬停:原站样式表只读到主按钮的 `:hover`(底色 → #9cc2ff、字 → 黑,300ms),导航链接和卡片没有;本模板主按钮同样,圆形箭头反色,页脚图标 70% 透明,导航链接 / 卡片 / 照片不加悬停。
 
-手机端汉堡按钮:原站 390 下 extract.js 读到 `hasMenuButton: false`(它的按钮没有 menu / nav 之类的 aria-label),本模板按钮 `aria-label="Site links"` 同样不被识别,compare.js 两边都记作「1 个链接」;按钮本身能打开 / 关闭全屏菜单(实测 display block → none)。
+手机端汉堡按钮:原站 390 下 extract.js 读到 `hasMenuButton: false`(它的按钮没有 menu / nav 之类的 aria-label),本模板按钮当时叫 `aria-label="Site links"`,同样不被识别(2026-12-25 改名为 `Menu`,现在认得出),compare.js 两边都记作「1 个链接」;按钮本身能打开 / 关闭全屏菜单(实测 display block → none)。
 
 ## 素材来源
 
