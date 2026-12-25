@@ -5,7 +5,7 @@
 - 平板竖屏(768 宽起)原来直接用电脑的排法,放不下。现在这 10 个模板在平板上有自己的排法,字不再冲出屏幕、互相压住或压在照片上:Keel、Lumenroot、Sunmere、Orsa、Office of Fine Signals、Ovelle、Braidline、Grillfolk、Vistareel、Burlwood。文案和链接没有动
 - 其中 7 个在 1024 到 1279 宽的小电脑上也跟着变了,因为同一套排法在那里也放不下:Keel、Lumenroot、Office of Fine Signals、Ovelle、Braidline、Grillfolk、Burlwood
 - Keel、Vistareel、Burlwood 的菜单,点里面的链接就收起,手机上也一样。原来要再点一次按钮才收起
-- Ovelle 在平板上点菜单按钮,菜单现在会出来。按钮已经改成 1024 以下都显示,预览文件里有一条样式还停在 768,把打开的菜单又藏了起来
+- Ovelle 在平板上点菜单按钮,菜单现在会出来。按钮已经改成 1024 以下都显示,预览文件里有一条样式还停在 768,把打开的菜单又藏了起来。菜单从顶栏底边往下排,平板上不再压住顶栏;手机上的位置不变
 - Vistareel 的联系邮箱换成 `hello@vistareel.example`,邮箱检查的放行名单删掉对应一行。新邮箱更长,电脑上这一块往左挪了一些
 - Keel、Vistareel、Grillfolk 给用户复制的样式改成能直接编译的 `@import`,旧模板放行名单从 12 个减到 9 个
 - PR 的模板检查多截 4 个宽度的图(768 中文、1023 中英文、1152 英文),并逐个元素比较手机和电脑宽度改前改后的位置,写进报告。只写不拦

@@ -303,7 +303,7 @@ function Header() {
           </div>
         </motion.div>
         {open && (
-          <div className="absolute inset-x-3 top-[70px] rounded-[24px] bg-forest p-5 text-lime lg:hidden">
+          <div className="absolute inset-x-3 top-[calc(100%-4px)] rounded-[24px] bg-forest p-5 text-lime lg:hidden">
             {navLinks(t).map((l) => (
               <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-2.5 font-mono text-[16px]">{l.label}</a>
             ))}
