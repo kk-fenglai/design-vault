@@ -1,0 +1,54 @@
+{
+  "source": { "url": "see README", "capturedAt": "2026-12-25", "scope": "site", "sectionIndex": null },
+  "meta": { "title": "Warble & Co · Vintage Radio Shop on a Turning Dial", "scope": "site", "category": "电商", "language": "en" },
+  "tokens": {
+    "colors": { "background": "#0b0c0e", "panel": "#101114", "card": "#121317", "text": "#eef0f3", "soft": "#c3c7cf", "muted": "#9096a0", "accent": "#2f6ae8", "accentLine": "#3d7bff", "accentText": "#7aa4ff", "amber": "#f2a33a", "border": "rgba(255,255,255,0.1)" },
+    "fonts": {
+      "display": { "original": "Barlow Condensed", "replacement": "Barlow Condensed", "reason": "the source uses this open font" },
+      "label": { "original": "Barlow Semi Condensed", "replacement": "Barlow Semi Condensed" },
+      "body": { "original": "Inter", "replacement": "Inter" },
+      "zh": { "display": "ZCOOL QingKe HuangYou", "body": "Noto Sans SC", "reason": "narrow poster letters need a narrow Chinese face" }
+    },
+    "type": {
+      "h1": { "size": "106.56px", "weight": "600", "lineHeight": "0.88", "letterSpacing": "0.005em" },
+      "h2": { "size": "95.04px", "weight": "600", "lineHeight": "0.88" },
+      "body": { "size": "15.55px", "weight": "400", "lineHeight": "1.6" },
+      "small": { "size": "10.5px", "weight": "500", "letterSpacing": "0.22em" },
+      "button": { "size": "13.5px", "weight": "600", "letterSpacing": "0.14em" }
+    },
+    "layout": { "containerMaxWidth": "none", "paddingX": "6vw", "sectionPaddingY": "150px / 140px" },
+    "radius": { "button": "99px", "card": "22px", "field": "12px" }
+  },
+  "patterns": [
+    { "rule": "Dividers and outlines are 1px white at 10 to 22 percent", "evidence": ["header", "shelf", "visit", "drawer"] },
+    { "rule": "Labels are 12 to 13px semi-condensed capitals with .16em tracking", "evidence": ["header", "hero", "workshop", "shelf", "visit"] },
+    { "rule": "Buttons, chips and counters are full pills", "evidence": ["header", "hero", "drawer"] },
+    { "rule": "Blue marks what can be used or what is current; amber marks what is gone", "evidence": ["hero", "shelf", "drawer"] },
+    { "rule": "Every section starts with a label and a condensed heading at 6.6vw", "evidence": ["workshop", "shelf", "visit"] }
+  ],
+  "principles": [
+    { "trigger": "six products need one stage", "decision": "park them on a giant dial and turn it", "reason": "the control of the product becomes the navigation", "evidence": "hero", "restraint": false },
+    { "trigger": "the products are colourful", "decision": "one blue family on near-black", "reason": "the page never competes with the pictures", "evidence": "all sections", "restraint": true },
+    { "trigger": "sections need separation", "decision": "space and 1px lines, no light section", "reason": "the stage light stays the brightest area", "evidence": "all sections", "restraint": true }
+  ],
+  "motion": {
+    "scroll": "position = scroll / step, follows with 1 - e^(-11 dt), snaps after 180ms",
+    "scrollReveal": { "y": 40, "opacity": "1s", "transform": "1.2s", "ease": "cubic-bezier(.16,1,.3,1)", "appliesTo": ["workshop", "shelf", "visit"] },
+    "hover": { "primaryButton": "translateY(-2px), lighter blue, blue shadow", "row": "8px indent, thumbnail 1.18 and -8deg", "eye": "shadow closes" }
+  },
+  "sections": [
+    { "role": "hero", "name": "Tuning dial", "layout": "sticky stage in a 330svh track" },
+    { "role": "content", "name": "Workshop", "layout": "two columns 1.05fr 1fr" },
+    { "role": "grid", "name": "Shelf", "layout": "three columns of rows" },
+    { "role": "content", "name": "Visit", "layout": "two columns, form card on the right" },
+    { "role": "footer", "name": "Wordmark", "layout": "one line at 19.6vw" }
+  ],
+  "assets": [
+    { "slot": "radios and parts", "source": "rendered for this template with our own path tracer, no photographs", "url": "./assets/*.webp" }
+  ],
+  "substitutions": [
+    { "what": "products", "original": "photographs", "replacement": "own 3D renders of invented radios" },
+    { "what": "aperture graphic", "replacement": "tuning eye" },
+    { "what": "sample photos in the drawer", "replacement": "a listening button" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Warble & Co · Vintage Radio Shop on a Turning Dial",
+  "titleZh": "Warble & Co · 转动调谐盘的老收音机商店",
+  "scope": "site",
+  "category": "电商",
+  "tags": ["Retro", "Dark", "Rotating dial hero", "Condensed type", "Product drawer", "Bilingual EN/ZH"],
+  "tagsZh": ["复古", "暗色", "旋转刻度盘首屏", "窄体大字", "商品抽屉", "中英双语"],
+  "description": "Dark one-page shop for vintage radios. A giant tuning dial turns with scroll or drag through six radios, each parked on its own station number, with a buying drawer, a bag, a tuning eye that closes on hover, a stock list and a booking form.",
+  "descriptionZh": "暗色的老收音机单页商店。巨大的调谐盘随滚动或拖动转过六台收音机，每台都停在自己的电台频率上，还有商品抽屉、购物袋、指针移上去就合拢的调谐眼、货架清单和预约表单。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": ["Warble & Co", "MHz"]
+}
