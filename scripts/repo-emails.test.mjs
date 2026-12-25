@@ -25,7 +25,6 @@ const ONLY_IN = [
   { dir: "template-inbox/extraset.ch-20261104/", email: /@studio\.com$/ },
   { dir: "template-inbox/onseis.com-20261101/", email: /@fieldnote\.studio$/ },
   { dir: "template-inbox/pryzm.design-20261104/", email: /@studio\.com$/ },
-  { dir: "template-inbox/waxyweb.agency-20261104/", email: /@bloomtack\.studio$/ },
 ];
 
 const isPublic = (email) => email === siteConfig.terms.contactEmail || ALWAYS.some((rule) => rule.test(email));
