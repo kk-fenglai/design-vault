@@ -29,6 +29,10 @@ export const writeVerdict = (dir, v) => writeFile(path.join(dir, "verdict.json")
 
 const steps = (track) => (track === "live" ? ["selfTest", "compare", "review"] : ["selfTest", "review"]);
 
+/** Checks that did not run, as "14 menu-button". They do not block, and every place that says "passed" has to name them. */
+export const skippedChecks = (selfTest) => (selfTest?.checks ?? []).filter((c) => c.skip).map((c) => `${c.id} ${c.name}`);
+export const skippedNote = (selfTest) => { const names = skippedChecks(selfTest); return names.length ? `,没跑 ${names.length} 项(${names.join("、")})` : ""; };
+
 export function roundStatus(round, track) {
   const required = steps(track);
   const failed = required.some((s) => round[s] && !round[s].pass);

@@ -23,7 +23,7 @@ import { finishChecks } from "./gate/finish-checks.mjs";
 import { fingerprint } from "./gate/fingerprint.mjs";
 import { sourceDomain, sourceUrl, staticChecks } from "./gate/static-checks.mjs";
 import { usabilityChecks } from "./gate/usability-checks.mjs";
-import { currentRound, emptyVerdict, finalize, GateError, readVerdict, REVIEW_ITEMS, REVIEW_MIN_ITEM, REVIEW_MIN_TOTAL, reviewErrors, roundStatus, verifyVerdict, writeVerdict } from "./gate/verdict.mjs";
+import { currentRound, emptyVerdict, finalize, GateError, readVerdict, REVIEW_ITEMS, REVIEW_MIN_ITEM, REVIEW_MIN_TOTAL, reviewErrors, roundStatus, skippedChecks, skippedNote, verifyVerdict, writeVerdict } from "./gate/verdict.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const run = promisify(execFile);
@@ -81,7 +81,9 @@ function printChecks(selfTestResult) {
     console.log(`${grade(c)}  ${String(c.id).padStart(2)} ${c.name}${c.metrics ? `  ${JSON.stringify(c.metrics)}` : ""}`);
     for (const d of c.details) console.log(`        ${d}`);
   }
-  console.log(selfTestResult.pass ? "自动测试:全部通过" : "自动测试:不通过");
+  for (const c of selfTestResult.checks) if (c.skip && c.warn) for (const d of c.details) console.log(`\n${c.id} ${c.name} ${d}\n`);
+  const note = skippedNote(selfTestResult);
+  console.log(!selfTestResult.pass ? `自动测试:不通过${note}` : note ? `自动测试:跑了的都通过${note}` : "自动测试:全部通过");
 }
 
 async function record(dir, mutate, track) {
@@ -94,7 +96,7 @@ async function record(dir, mutate, track) {
   finalize(v);
   await writeVerdict(dir, v);
   const st = roundStatus(round, v.track);
-  console.log(`第 ${round.round} 轮:${st.pass ? "通过" : st.complete ? "没通过" : `还差 ${st.missing.join("、")}`};结论 ${v.result}`);
+  console.log(`第 ${round.round} 轮:${st.pass ? "通过" : st.complete ? "没通过" : `还差 ${st.missing.join("、")}`}${skippedNote(round.selfTest)};结论 ${v.result}`);
   return v;
 }
 
@@ -139,8 +141,9 @@ async function shots(dir, out) {
 function summary(r) {
   const cell = (s) => s.replace(/\|/g, "/").replace(/\n/g, " ");
   return [
-    `## 质量关卡${r.pass ? "通过" : "不通过"}:${r.dir}`,
+    `## 质量关卡${r.pass ? "通过" : "不通过"}${skippedNote(r.selfTest)}:${r.dir}`,
     "",
+    ...r.selfTest.checks.filter((c) => c.skip && c.warn).flatMap((c) => [`> **${c.id} ${c.name}** ${cell(c.details.join("; "))}`, ""]),
     `- 来源线:${r.track}`,
     `- 破例:${r.exception ?? "无"}`,
     `- 中英文 --allow 名单:${(r.selfTest.checks.find((c) => c.name === "i18n")?.metrics?.allow ?? []).join(", ") || "空"}`,
@@ -210,7 +213,7 @@ async function main() {
 
   if (command === "status") {
     const v = await readVerdict(dir);
-    console.log(JSON.stringify(v ? { track: v.track, result: v.result, rounds: v.rounds.map((r) => ({ round: r.round, ...roundStatus(r, v.track) })) } : null, null, 2));
+    console.log(JSON.stringify(v ? { track: v.track, result: v.result, rounds: v.rounds.map((r) => ({ round: r.round, ...roundStatus(r, v.track), skipped: skippedChecks(r.selfTest) })) } : null, null, 2));
     return v?.result === "pass" ? 0 : 1;
   }
 
@@ -228,7 +231,7 @@ async function main() {
     if (option("report")) await writeFile(option("report"), JSON.stringify(report, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary(report));
     for (const e of errors) console.log(`✗ ${e}`);
-    console.log(report.pass ? `质量关卡:通过(${track}${exception ? `,破例:${exception}` : ""})` : "质量关卡:不通过,不上传");
+    console.log(report.pass ? `质量关卡:通过(${track}${exception ? `,破例:${exception}` : ""})${skippedNote(result)}` : "质量关卡:不通过,不上传");
     return report.pass ? 0 : 1;
   }
 

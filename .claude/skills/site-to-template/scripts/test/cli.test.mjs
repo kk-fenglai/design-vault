@@ -59,9 +59,17 @@ test("full prompt-track run passes and verify accepts it", async () => {
   assert.equal(v.rounds.length, 1);
   assert.equal(v.rounds[0].review.total, 24);
   const report = path.join(await tmp(), "report.json");
-  const r = await gate("verify", dir, "--track", "prompt", "--report", report);
+  const page = path.join(await tmp(), "summary.md");
+  process.env.GITHUB_STEP_SUMMARY = page;
+  const r = await gate("verify", dir, "--track", "prompt", "--report", report).finally(() => { delete process.env.GITHUB_STEP_SUMMARY; });
   assert.equal(r.code, 0, r.out);
   assert.equal(JSON.parse(await readFile(report, "utf8")).pass, true);
+  // The fixture has no menu: not tested is said in the line, in both conclusions and in the page of the run, and never as passed.
+  assert.match(r.out, /SKIP +14 menu-button\n +没跑:/);
+  assert.doesNotMatch(r.out, /PASS +14|全部通过/);
+  assert.match(r.out, /自动测试:跑了的都通过,没跑 1 项\(14 menu-button\)/);
+  assert.match(r.out, /质量关卡:通过\(prompt\),没跑 1 项/);
+  assert.match(await readFile(page, "utf8"), /## 质量关卡通过,没跑 1 项[\s\S]*\| 14 menu-button \| SKIP 没跑:/);
 });
 
 test("blocked at upload: file changed after review", async () => {

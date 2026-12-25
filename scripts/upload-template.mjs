@@ -15,6 +15,7 @@ import { setStatus } from "../src/lib/publish.ts";
 import { checkZip, PlanError } from "../src/lib/upload-plan.ts";
 import { pickEntry, SKIP_ZIP_ENTRY } from "../src/lib/zip-entry.ts";
 import { diffFiles, fingerprint } from "../.claude/skills/site-to-template/scripts/gate/fingerprint.mjs";
+import { skippedNote } from "../.claude/skills/site-to-template/scripts/gate/verdict.mjs";
 
 const MAX_HTML_BYTES = 4 * 1024 * 1024;
 const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
@@ -42,7 +43,7 @@ if (!dryRun) {
   if (!report.pass) throw new Error(`质量关卡没通过,不上传:${(report.errors ?? []).join(";")}`);
   if (report.dir !== path.basename(dir)) throw new Error(`质量关卡报告是 ${report.dir} 的,不是 ${path.basename(dir)}`);
   if (report.digest !== fp.digest) throw new Error(`质量关卡检查之后文件变了:${diffFiles(report.files, fp.files).join("、")}`);
-  console.log(`质量关卡通过:${report.track} 线${report.exception ? `,破例:${report.exception}` : ""}`);
+  console.log(`质量关卡通过:${report.track} 线${report.exception ? `,破例:${report.exception}` : ""}${skippedNote(report.selfTest)}`);
 }
 
 const meta = JSON.parse(await readFile(path.join(dir, "meta.json"), "utf8"));

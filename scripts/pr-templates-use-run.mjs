@@ -6,24 +6,14 @@ import path from "node:path";
 import { launch, servePackage } from "../.claude/skills/site-to-template/scripts/gate/browser.mjs";
 import { browserChecks } from "../.claude/skills/site-to-template/scripts/gate/browser-checks.mjs";
 import { allLoaded } from "../.claude/skills/site-to-template/scripts/gate/finish-checks.mjs";
+import { menuButtons } from "../.claude/skills/site-to-template/scripts/gate/menu.mjs";
 import { usabilityChecks } from "../.claude/skills/site-to-template/scripts/gate/usability-checks.mjs";
-import { clickProblem, closeResult, combine, MENU_NAMES } from "./pr-templates-use.mjs";
+import { clickProblem, closeResult, combine, resultOf } from "./pr-templates-use.mjs";
 
 const firstLine = (e) => String(e.message).split("\n")[0].slice(0, 160);
 const pass = (...lines) => ({ state: "pass", lines });
 const fail = (...lines) => ({ state: "fail", lines });
 const none = (...lines) => ({ state: "none", lines });
-
-/** 在页面里跑:给认得出的、看得见的菜单按钮编号,返回它们的名字 */
-const markMenuButtons = (names) => {
-  const label = (el) => (el.getAttribute("aria-label") || el.textContent || "").trim();
-  const isMenu = (el) => names.some(([source, flags]) => new RegExp(source, flags).test(label(el)));
-  document.querySelectorAll("[data-use-menu]").forEach((el) => el.removeAttribute("data-use-menu"));
-  const buttons = [...document.querySelectorAll("button, [role=button], summary")].filter((el) => isMenu(el) && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
-  buttons.forEach((el, i) => el.setAttribute("data-use-menu", String(i)));
-  return buttons.map(label);
-};
-const menuButtons = (page) => page.evaluate(markMenuButtons, MENU_NAMES.map((r) => [r.source, r.flags]));
 
 /**
  * 在页面里跑:给每个链接编号,返回现在能碰到的有哪些。屏幕里的看中心点下面有没有它(被别的盖住也算有,裁掉的不算),
@@ -166,7 +156,7 @@ async function tapMenu(browser, url, lang, index, out) {
     const names = await menuButtons(page);
     const count = names.length;
     if (!count) return { count, ...none(`${at} 没认出菜单按钮`) };
-    const name = `${at}「${names[index]}」`, button = `[data-use-menu="${index}"]`;
+    const name = `${at}「${names[index]}」`, button = `[data-gate-menu="${index}"]`;
     const before = { ...(await page.evaluate(linksNow)) };
     await page.waitForTimeout(700);
     Object.assign(before, await page.evaluate(linksNow));
@@ -227,31 +217,7 @@ async function tap(dir, out) {
   return combine(pages);
 }
 
-const resultOf = (checks, id) => {
-  const check = checks.find((c) => c.id === id);
-  return check ? (check.pass ? pass() : fail(...check.details)) : none(`结果里没有第 ${id} 项`);
-};
-
-/** 第 14 项一个按钮都没认出时也给「过」,所以先数一遍 */
-async function menu(dir) {
-  const served = await servePackage(dir);
-  const browser = await launch();
-  let found = 0;
-  try {
-    for (const [width, height] of [[390, 844], [1440, 900]]) {
-      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
-      await page.goto(served.url, { waitUntil: "load", timeout: 60_000 });
-      await page.waitForTimeout(600);
-      found += (await menuButtons(page)).length;
-      await page.close();
-    }
-  } finally {
-    await browser.close();
-    await served.close();
-  }
-  return found ? resultOf(await usabilityChecks(dir), 14) : none("390 和 1440 宽都没认出菜单按钮");
-}
-
+const menu = async (dir) => resultOf(await usabilityChecks(dir), 14);
 const motion = async (dir) => resultOf(await browserChecks(dir, { measure: false }), 7);
 
 const selfPage = (kind) => `<!doctype html><html lang="en"><title>self</title><style>body{margin:0}header{position:fixed;inset:0 0 auto;background:#eee}nav a{display:block;padding:12px}section{height:1200px}.cover{position:fixed;left:0;top:0;width:100%;height:400px;z-index:9}</style>
