@@ -389,6 +389,7 @@
     menuPanel.classList.toggle("hidden", !open); menuPanel.classList.toggle("flex", open);
     document.getElementById("icon-menu").classList.toggle("hidden", open); document.getElementById("icon-x").classList.toggle("hidden", !open);
   });
+  menuPanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menuBtn.click()));
 </script>
 <script>
 const I18N = { zh: {

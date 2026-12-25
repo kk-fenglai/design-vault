@@ -383,7 +383,7 @@ function TopBar() {
       </div>
       {open && (
         <div className="absolute inset-x-6 top-full z-40 mt-2 flex flex-col gap-1 rounded-xl bg-ink p-2 lg:hidden">
-          {DOCK_LINKS.map((l) => <a key={l} href="#" className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">{t(l)}</a>)}
+          {DOCK_LINKS.map((l) => <a key={l} href="#" onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-[16px] text-foreground hover:bg-white/10">{t(l)}</a>)}
         </div>
       )}
     </header>
