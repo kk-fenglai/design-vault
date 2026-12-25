@@ -86,17 +86,17 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 - Layout: `<nav className="mx-auto flex h-full max-w-[984px] items-center px-3 py-2.5 md:px-8 md:py-4">` holding the pill `flex h-full w-full items-center justify-between rounded-full border border-white/15 bg-black/40 pl-5 pr-1.5 text-white backdrop-blur-[12px] md:pl-6 md:pr-1`.
 - Content (left to right):
   - Logo link `<a href="#top" aria-label="Ovelle home" className="flex items-center gap-2">`: Logo mark (`hidden md:block`) and the wordmark "OVELLE" (`font-serif text-[22px] tracking-[0.06em] md:text-[30px]`).
-  - Links `hidden md:flex items-center gap-6 font-mono text-[16px]`: Shop, Ingredients, Journal, Our story. Each link `transition-colors duration-300 hover:text-lime`.
+  - Links `hidden lg:flex items-center gap-6 font-mono text-[16px]`: Shop, Ingredients, Journal, Our story. Each link `transition-colors duration-300 hover:text-lime`.
   - Actions `flex items-center gap-1.5 md:gap-2`:
-    - Account `<button type="button" aria-label="Account" className="hidden size-11 place-items-center rounded-full text-[18px] font-medium transition-colors duration-300 hover:text-lime md:grid">` with lucide `User` size 22 strokeWidth 1.5.
+    - Account `<button type="button" aria-label="Account" className="hidden size-11 place-items-center rounded-full text-[18px] font-medium transition-colors duration-300 hover:text-lime lg:grid">` with lucide `User` size 22 strokeWidth 1.5.
     - Language switch `<div role="group" aria-label="Language" className="flex items-center rounded-full border border-white/15 p-0.5">` with `<button type="button" data-lang="en" className="lang-btn">EN</button>` and `<button type="button" data-lang="zh" className="lang-btn">中文</button>`, `aria-pressed` on the active one.
-    - Cart `<a href="#shop" className="inline-flex h-12 items-center gap-2 rounded-full bg-rust px-4 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:h-14 md:px-5">` with `<span className="hidden md:inline">Cart (0)</span>`, `<span className="md:hidden">(0)</span>` and lucide `ShoppingBag` size 20 strokeWidth 1.5.
-    - Below `md`: `<button type="button" aria-label="Open menu" aria-expanded={open} className="grid size-11 place-items-center rounded-full bg-white/10 md:hidden">` with lucide `Menu` size 20 (`X` when open, aria-label "Close menu"). Open panel: `absolute inset-x-3 top-[70px] rounded-[24px] bg-forest p-5 text-lime md:hidden` listing Shop, Ingredients, Journal, Our story (`block py-2.5 font-mono text-[16px]`); clicking a link closes it.
+    - Cart `<a href="#shop" className="inline-flex h-12 items-center gap-2 rounded-full bg-rust px-4 font-mono text-[16px] font-medium text-white transition-colors duration-500 hover:bg-rust-dark md:h-14 md:px-5">` with `<span className="hidden lg:inline">Cart (0)</span>`, `<span className="lg:hidden">(0)</span>` and lucide `ShoppingBag` size 20 strokeWidth 1.5.
+    - Below `lg`: `<button type="button" aria-label="Open menu" aria-expanded={open} className="grid size-11 place-items-center rounded-full bg-white/10 lg:hidden">` with lucide `Menu` size 20 (`X` when open, aria-label "Close menu"). Open panel: `absolute inset-x-3 top-[70px] rounded-[24px] bg-forest p-5 text-lime lg:hidden` listing Shop, Ingredients, Journal, Our story (`block py-2.5 font-mono text-[16px]`); clicking a link closes it.
 
 7. The Hero (`<section id="top">`):
-- Container: `relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:h-[844px] md:flex-row md:items-center md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-0`.
+- Container: `relative mx-2 flex flex-col overflow-hidden rounded-[24px] bg-ocean px-5 pt-[104px] pb-10 text-white md:rounded-[40px] md:px-16 md:pt-[136px] md:pb-16 xl:h-[844px] xl:flex-row xl:items-center xl:px-[max(120px,calc((100%_-_1200px)/2))] xl:py-0`.
 - Animation: Rise on the headline (delay 0.1), paragraph (0.2) and button (0.3). The hero photo moves with scroll: `y = useTransform(scrollY, [0, 600], [0, 180])` and `rotate = useTransform(scrollY, [0, 600], [4, -6])`, both clamped (use `[0, 0]` / `[4, 4]` under reduced motion).
-- Layout: text column `relative z-10 max-w-[600px]`; the hero photo sits `mx-auto mt-8 w-[180px] md:absolute md:right-[max(200px,calc((100%_-_1040px)/2))] md:top-[150px] md:mt-0 md:w-[300px]`.
+- Layout: text column `relative z-10 max-w-[600px]`; the hero photo sits `mx-auto mt-8 w-[180px] md:w-[300px] xl:absolute xl:right-[max(200px,calc((100%_-_1040px)/2))] xl:top-[150px] xl:mt-0`.
 - Content:
   - `<h1 className="display text-[28px] leading-[1.08] md:text-[54px]">`: "Your daily ritual for feeling at home in yourself."
   - `<p className="mt-5 max-w-[440px] text-[18px] leading-[1.375] text-white/80 md:mt-6 md:text-[21px]">`: "A hibiscus-berry drink mix with eleven researched ingredients, made to slot into the mornings of busy women."
@@ -107,7 +107,7 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
 8. The Essentials (`<section>`):
 - Container: `essential-wash relative overflow-hidden py-16 md:py-[112px]`.
 - Animation: Reveal on the heading block; the marquee runs `marquee-track` (50s linear infinite, translateX 0 → -50%); each pill dot pulses with `pill-dot` (3s).
-- Layout: heading block `relative z-10 px-5 md:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative photo `<RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" …>` with `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 md:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
+- Layout: heading block `relative z-10 px-5 md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))]`; a decorative photo `<RitualPhoto src={TEA_PHOTO} alt="Herbal tea steeping in a glass pot" …>` with `pointer-events-none absolute right-[max(180px,calc((100%_-_1080px)/2))] top-[40px] hidden w-[300px] -rotate-[8deg] opacity-90 xl:block`; then the marquee `relative z-10 mt-12 overflow-hidden md:mt-16`.
 - Content:
   - `<h2 className="display max-w-[640px] text-[36px] leading-[1.08] text-rust md:text-[54px]">`: "One simple, research-led formula for every stage of life"
   - `<p className="mt-6 max-w-[440px] text-[18px] leading-[1.375] text-black/60 md:text-[21px]">`: "Ovelle gives women in every season of life a simple daily routine for the days when hormones make things harder."
@@ -116,7 +116,7 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Photo A: `https://images.unsplash.com/photo-1530983820165-35b7aa38a105?w=320&h=240&q=80&auto=format&fit=crop`, alt "Fresh raspberries"; photo B: `https://images.unsplash.com/photo-1775807554280-c56902eda335?w=320&h=240&q=80&auto=format&fit=crop`, alt "Hibiscus flower in bloom"; both `h-[84px] w-[112px] shrink-0 rounded-full object-cover shadow-[0_8px_20px_rgba(190,67,0,0.2)] md:h-[120px] md:w-[160px]`.
 
 9. The Hormone card (`<div>`):
-- Container: `peach-card relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-[max(120px,calc((100%_-_1200px)/2))] md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0`.
+- Container: `peach-card relative mx-2 mt-14 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[24px] px-5 py-12 md:mx-10 md:mt-20 md:h-[700px] md:grid-cols-2 md:rounded-[40px] md:px-16 md:py-0 lg:mx-[max(120px,calc((100%_-_1200px)/2))]`.
 - Animation: Reveal on the whole card. Hover only on the button.
 - Layout: two columns, text left, photo right.
 - Content:
@@ -126,7 +126,7 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Right: `<RitualPhoto src={CARD_PHOTO} alt="Strawberry smoothie bowl with fresh flowers" className="mx-auto w-[200px] rotate-[-3deg] md:w-[320px]" />`.
 
 10. The Why block (`<section>`):
-- Container: `relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16`.
+- Container: `relative z-10 mt-14 rounded-[24px] bg-rust px-3 py-12 text-center md:mt-20 md:rounded-[40px] md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:py-16`.
 - Animation: Reveal on the heading block and on each card (stagger 0.08s). Card faces cross-fade (`transition-opacity duration-500`). Hover: `+` and `×` buttons `hover:bg-white/20 transition-colors duration-300`.
 - Layout: heading block `px-2`, then `mt-10 grid grid-cols-1 gap-2 md:mt-12 md:grid-cols-3`.
 - Content:
@@ -140,7 +140,7 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Card 3: badge "3", photo `https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=800&h=1200&q=80&auto=format&fit=crop` alt "Iced hibiscus drinks with mint", title "One scoop, many ways", back text "Mix it with sparkling water, blend it into a smoothie or pour it over ice. The hibiscus and berry flavour holds up to all three, and every pouch carries thirty servings."
 
 11. The Stats (`<section>`):
-- Container: `-mt-10 bg-lime px-5 pt-24 pb-16 text-center md:px-[max(120px,calc((100%_-_1200px)/2))] md:pt-[128px] md:pb-[88px]`.
+- Container: `-mt-10 bg-lime px-5 pt-24 pb-16 text-center md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:pt-[128px] md:pb-[88px]`.
 - Animation: Reveal on the heading block and the card row. When the card row is in view (motion `useInView`, once) add the class `in` to it: the stat rings fill to `--to` and the bar scales to `--to` over 1.4s `cubic-bezier(.22,1,.36,1)`.
 - Layout: `mt-10 flex gap-2 overflow-x-auto md:mt-14 md:grid md:grid-cols-3 md:overflow-visible` (horizontal scroll on phones, three columns from `md`).
 - Content:
@@ -168,9 +168,9 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Control row: previous `<button type="button" aria-label="Previous" className="grid h-[68px] w-11 place-items-center rounded-full border border-rust text-rust transition-colors duration-300 hover:bg-rust hover:text-white">` with `ChevronLeft` size 16; centre `text-center`: `<p className="text-[24px] text-rust md:text-[30px]">{active name}</p>` and `<p className="mt-1 flex items-center justify-center gap-1.5 text-[15px] text-rust">` with lucide `BadgeCheck` size 14 and "Verified Ovelle member" ("Founder" for Ines); next button with the same classes, aria-label "Next", `ChevronRight` size 16.
 
 13. The Trust (`<section>`):
-- Container: `lime-fade px-2 py-10 md:px-[max(120px,calc((100%_-_1200px)/2))] md:py-[112px]`.
+- Container: `lime-fade px-2 py-10 md:px-10 lg:px-[max(120px,calc((100%_-_1200px)/2))] md:py-[112px]`.
 - Animation: Reveal on each card. Hover only on the "How we test" button.
-- Layout: `grid grid-cols-1 gap-2 md:grid-cols-2`.
+- Layout: `grid grid-cols-1 gap-2 xl:grid-cols-2`.
 - Content:
   - Card A `flex flex-col items-center rounded-[24px] bg-forest px-5 py-10 text-center text-lime md:min-h-[765px] md:px-16`:
     - `<h2 className="display text-[32px] leading-[1.08] md:text-[48px]">`: "Reviewed by registered dietitians"
@@ -192,9 +192,9 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Text block `relative z-10 max-w-[440px]`: `<h2 className="display text-[24px] leading-[1.25] text-white md:text-[32px]">` "Start your own morning ritual", `<p className="mt-4 text-[18px] leading-[1.55] text-white/80">` "Join thousands of women who made one small habit part of their day.", and `<a href="#shop" className="btn-glass mt-8 inline-flex h-[53px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-5 font-mono text-[16px] text-white backdrop-blur-[12px] transition-colors duration-300 hover:bg-white/20">` "Shop now" + `ChevronRight` size 16.
 
 15. The Footer (`<footer>`):
-- Container: `relative -mt-6 grid grid-cols-1 rounded-t-[24px] bg-forest text-lime md:-mt-10 md:grid-cols-2 md:rounded-t-[40px]`.
+- Container: `relative -mt-6 grid grid-cols-1 rounded-t-[24px] bg-forest text-lime lg:-mt-10 lg:grid-cols-2 lg:rounded-t-[40px]`.
 - Animation: Reveal on both columns. Links `hover:text-white transition-colors duration-300`.
-- Layout: left column `flex flex-col justify-between gap-10 px-6 pt-12 pb-8 md:border-r md:border-white/15 md:px-[62px] md:pt-16`; right column `px-6 pb-10 md:px-10 md:pt-14`; a bottom bar `grid gap-3 border-t border-white/15 px-6 py-6 text-[15px] md:col-span-2 md:grid-cols-2 md:px-[62px]`.
+- Layout: left column `flex flex-col justify-between gap-10 px-6 pt-12 pb-8 md:px-[62px] md:pt-16 lg:border-r lg:border-white/15`; right column `px-6 pb-10 md:px-[62px] lg:px-10 lg:pt-14`; a bottom bar `grid gap-3 border-t border-white/15 px-6 py-6 text-[15px] md:grid-cols-2 md:px-[62px] lg:col-span-2`.
 - Content:
   - Left: Logo mark at `size-[110px] text-lime`; below it `flex flex-wrap items-center gap-6`: a tile strip `whitespace-nowrap` with three `inline-block size-[72px] overflow-hidden rounded-[8px] align-middle md:size-[86px]` tiles (`mr-2` between) holding `https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?w=344&h=344&q=80&auto=format&fit=crop` (alt "Fresh raspberries up close"), `https://images.unsplash.com/photo-1563636680-28d36aeb83a4?w=344&h=344&q=80&auto=format&fit=crop` (alt "A cup of red tea"), `https://images.unsplash.com/photo-1523909693274-b57f4aea34cc?w=344&h=344&q=80&auto=format&fit=crop` (alt "Coral flowers in bloom") and a fourth tile `bg-rust/70` showing the Instagram glyph at size 18 over "+99" (`text-[20px]`); then `flex items-center gap-4` with Instagram, YouTube and Facebook glyphs (size 20, links with aria-labels "Instagram", "YouTube", "Facebook"). Current lucide-react has no brand icons, so draw them with a `SocialIcon` component: `<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">` holding exactly these paths — Instagram: `<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>`; YouTube: `<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>`; Facebook: `<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>`.
   - Right: link grid `grid grid-cols-2 gap-8 md:grid-cols-3`, each column a heading `font-mono text-[12px] uppercase tracking-[0.06em] text-lime/60` and a list `mt-6 space-y-4 text-[15px]`: Shop → Daily Balance; Learn → Ingredients, Our story, Journal, FAQ, Wholesale; Account → Log in, Help center, Contact.
@@ -203,7 +203,9 @@ No max-width wrapper around the page. Inside `<main>` place these blocks as dire
   - Bottom bar: left `<a href="#affiliate" className="inline-flex items-center gap-1">Affiliate program <ArrowUpRight size={14} /></a>`; right `flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end`: "Privacy", "Terms", `<span className="text-lime/70">© 2026 Ovelle Inc. All rights reserved.</span>`.
 
 16. Responsive Notes:
-- Below `md`: header is 74px tall and shows only the wordmark, the EN / 中文 switch, the cart pill and the Menu button; the hero stacks text over a 180px photo; h1 28px, h2 36px; the Why cards stack (480px tall); the stat cards scroll horizontally (85% wide each); slides shrink to 180 / 280px wide; the footer stacks with the link grid in two columns.
+- Below `xl` (1280px): the hero stacks text over the photo (300px wide, 180px below `md`), the tea photo beside the second headline is hidden, and the dietitian and process cards stack; at these widths there is no room for the photos beside 54px headlines.
+- Below `lg` (1024px): the header shows only the wordmark, the EN / 中文 switch, the cart pill and the Menu button; the 120px side padding becomes 40px; the footer stacks.
+- Below `md`: header is 74px tall; h1 28px, h2 36px; the Why cards stack (480px tall); the stat cards scroll horizontally (85% wide each); slides shrink to 180 / 280px wide; the footer link grid has two columns.
 - Wide screens: the colour panels stay full-bleed, but their content keeps a 1200px measure (`max(120px, calc((100% - 1200px) / 2))` side padding / margin, written as Tailwind arbitrary values with `_` for spaces), and the hero pouch stays 1040px from centre-aligned edges, so at 1920 and 2560 the text and pouch sit together in the middle.
 - Respect `prefers-reduced-motion`: the marquee, pill pulse and Rise stop, reveals show immediately, the hero photo does not move with scroll (CSS block in section 2 plus `useReducedMotion`).
 
