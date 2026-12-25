@@ -336,7 +336,7 @@ function Story() {
         </h2>
         <motion.svg
           viewBox="0 0 420 480"
-          className="line-art absolute right-8 top-0 w-[400px] max-md:relative max-md:right-auto max-md:mx-auto max-md:mt-8 max-md:w-[220px]"
+          className="line-art absolute right-8 top-0 w-[400px] md:max-lg:w-[240px] lg:max-xl:w-[280px] max-md:relative max-md:right-auto max-md:mx-auto max-md:mt-8 max-md:w-[220px]"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-80px" }}
@@ -411,7 +411,7 @@ function Tagline() {
       <p className="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">{t("Great on the grill, great in a pan.")}</p>
       <p className="text-[36px] leading-[48px] tracking-[-0.48px] max-md:text-[22px] max-md:leading-[30px]">{t("One bite and you're a fan.")}</p>
       <a href="#" className="mt-10 inline-flex h-[54px] items-center rounded-[10px] border-2 border-ink bg-ink px-6 text-[16px] font-normal text-sky transition-colors duration-300 hover:bg-sky hover:text-ink">{t("Shop all products")}</a>
-      <Sticker number="#212" text="Every link is half vegetables by weight. Half!" color="bg-coral" className="absolute bottom-[-150px] left-8 z-20 max-md:left-4 max-md:bottom-[-120px]" />
+      <Sticker number="#212" text="Every link is half vegetables by weight. Half!" color="bg-coral" className="absolute bottom-[-150px] left-8 z-20 md:max-xl:bottom-[-56px] max-md:left-4 max-md:bottom-[-120px]" />
     </section>
   );
 }
@@ -578,7 +578,7 @@ function Footer() {
         <path d="M200 480h1000" />
       </svg>
       <div className="mx-auto mt-10 grid w-full max-w-[1376px] grid-cols-12 gap-8 max-md:flex max-md:flex-col max-md:gap-6">
-        <div className="col-span-5 grid grid-cols-2 gap-x-8 max-md:col-span-12">
+        <div className="col-span-5 grid grid-cols-2 gap-x-8 max-lg:col-span-8 max-md:col-span-12">
           {FOOTER_LINKS.map((col, i) => (
             <ul key={i}>
               {col.map((item) => (
@@ -589,14 +589,14 @@ function Footer() {
             </ul>
           ))}
         </div>
-        <div className="col-span-3 flex gap-8 max-md:col-span-12">
+        <div className="col-span-3 flex gap-8 max-lg:col-span-4 max-md:col-span-12">
           {SOCIAL.map(([label, Icon]) => (
             <a key={label} href="#" aria-label={label} className="text-peach transition-opacity duration-300 hover:opacity-70">
               <Icon size={28} strokeWidth={2} />
             </a>
           ))}
         </div>
-        <div className="col-span-4 max-md:col-span-12">
+        <div className="col-span-4 max-lg:col-span-12">
           <h3 className="font-display text-[30px] leading-[30px] tracking-[-0.9px]">{t("JOIN THE COOKOUT!")}</h3>
           <p className="mt-3 text-[18px] leading-[26px]">{t("Occasional emails with new flavors, recipes and the odd discount.")}</p>
           <form className="mt-6 flex h-[54px] items-center border-[3px] border-peach pr-4" onSubmit={(e: { preventDefault: () => void }) => e.preventDefault()}>
