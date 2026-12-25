@@ -190,8 +190,8 @@ No max-width wrapper. Sections run edge to edge in this exact order: Hero, Manif
 - Layout: wordmark top-left; sticker cluster centered (`relative mx-auto mt-[4vw] h-[50vw] w-[86vw] md:absolute md:left-[24vw] md:top-[4.4vw] md:mt-0 md:h-[33vw] md:w-[52vw]`); link row `mt-[8vw] flex -rotate-[8deg] flex-wrap justify-between gap-y-[4vw] md:contents` — a tilted 2×2 row on mobile, corner-pinned links on desktop.
 - Content:
   - Wordmark `poster text-[9vw] leading-[0.82] md:text-[3.9vw]`: block spans "Crankside" / "Cycle" / "Club".
-  - Cluster: tree `absolute bottom-0 left-0 w-[36%]`, pine `absolute bottom-[4%] left-[30%] w-[34%] rotate-[4deg]`, sun `absolute right-0 top-0 w-[22%]`, bike `absolute bottom-0 right-0 w-[40%] -rotate-[10deg]`.
-  - Links (all `copy foot-link w-[47%] text-[4.6vw] md:absolute md:w-auto md:text-[2.08vw]`): "ride@crankside.club" (`mailto:`, `md:right-[2.78vw] md:top-[62px]`), "Instagram" (`text-right md:bottom-[62px] md:left-[2.78vw] md:text-left`), "Strava" (`md:bottom-[62px] md:left-[18vw]`), "Privacy & Terms" (`text-right md:bottom-[62px] md:right-[2.78vw]`).
+  - Cluster: tree `absolute bottom-0 left-0 w-[36%]`, pine `absolute bottom-[4%] left-[30%] w-[34%] rotate-[4deg]`, sun `absolute right-0 top-0 w-[22%] md:right-[13%]`, bike `absolute bottom-0 right-0 w-[40%] -rotate-[10deg]`.
+  - Links (all `copy foot-link w-[47%] text-[4.6vw] md:absolute md:w-auto md:text-[2.08vw]`): "ride@crankside.example" (`mailto:`, `md:right-[2.78vw] md:top-[62px]`), "Instagram" (`text-right md:bottom-[62px] md:left-[2.78vw] md:text-left`), "Strava" (`md:bottom-[62px] md:left-[18vw]`), "Privacy & Terms" (`text-right md:bottom-[62px] md:right-[2.78vw]`).
 
 12. Language (EN / 中文):
 - The page ships in English by default with a Chinese version on the same page. Switch: `<div role="group" aria-label="Language">` with `<button type="button" className="lang-btn text-[6.2vw] md:text-[4vw]" aria-pressed>` "EN" and "中文"; the active button is white (`#ffffff`), the other black; hover opacity 0.7 in 0.3s. It sits in the hero (top-right on mobile, bottom-right on desktop), never hidden.

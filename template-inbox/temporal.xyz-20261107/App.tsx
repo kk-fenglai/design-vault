@@ -541,8 +541,8 @@ function Footer() {
       <div className="glow-layer slow" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1280px] px-6 pb-20 pt-32 lg:px-12 lg:pb-[100px] lg:pt-[200px]">
         <p className="text-[15px] text-accent">{t("Start a conversation.")}</p>
-        <a href="#" className="mt-6 inline-flex items-center gap-[0.25em] text-[clamp(32px,6.4vw,92px)] leading-none tracking-[-0.03em] text-white transition-colors duration-[120ms] hover:text-accent">
-          team@epochline.dev
+        <a href="#" className="mt-6 inline-flex items-center gap-[0.25em] text-[clamp(20px,6.4vw,92px)] leading-none tracking-[-0.03em] text-white transition-colors duration-[120ms] hover:text-accent">
+          team@epochline.example
           <ArrowRight size="0.8em" strokeWidth={1.5} />
         </a>
         <div aria-hidden="true" className="mt-16 flex items-center gap-[0.18em] text-[clamp(52px,16.4vw,236px)] leading-[0.9] tracking-[-0.04em] text-accent lg:mt-24">

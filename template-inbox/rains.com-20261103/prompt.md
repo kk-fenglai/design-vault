@@ -40,6 +40,11 @@ Add this exact custom CSS for the pinned scenes (a tall photo scrolls behind a t
 .lang-group { display: inline-flex; height: 36px; align-items: center; padding: 0 4px; }
 .lang-group button { height: 28px; padding: 0 8px; border-radius: 9999px; font: 600 12px/1 "Inter", "Noto Sans SC", sans-serif; color: #10100f; background: transparent; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .lang-group button[aria-pressed="true"] { background: #26292a; color: #ffffff; }
+.menu-button[aria-expanded="true"] { background: #26292a; color: #ffffff; }
+@media (max-width: 1023.98px) {
+  .site-nav.open { position: absolute; top: 52px; left: 8px; right: 8px; display: flex; flex-direction: column; align-items: stretch; gap: 0; height: auto; padding: 8px 16px; background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+  .site-nav.open a { padding: 8px 0; font-size: 24px; line-height: 28px; font-weight: 600; }
+}
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transition: none; } }
 ```
 Add this exact "fit-title" behaviour (the `vw` size on each `.scene-title` is a cap; when the text is wider than its stage the font shrinks so the headline spans exactly the stage width, never clipping). Run it on load, after `document.fonts.ready`, on `resize`, and after every language switch; in React implement it as a `useLayoutEffect` with a ref on each headline, re-run when `lang` changes:
@@ -68,8 +73,8 @@ Inside `<main>` there is no max-width container: every block is full-bleed, and 
 - Layout: left group `flex items-center gap-2`, right group `flex items-center gap-2`.
 - Content:
   - Logo pill: `<a href="#" class="pill inline-flex h-9 items-center gap-1.5 px-3 lg:px-4">` holding this exact SVG (`size-4`): `<svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5 3 6.5v8h10v-8L8 1.5Z" stroke="#10100f" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 14.5v-4h5v4" stroke="#10100f" stroke-width="1.5"/></svg>` followed by the wordmark "GALEWARD" (`text-sm font-bold tracking-tight`).
-  - Links pill (`hidden lg:flex pill h-9 items-center gap-8 px-4`), eight links with these exact labels: New In, Women, Men, Bags, Footwear, Accessories, Home, Journal, each `text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2`.
-  - Menu pill, mobile only (`lg:hidden pill inline-flex h-9 items-center px-4 text-sm uppercase`): the text "Menu".
+  - Links pill (`<nav id="site-nav">`, `site-nav hidden lg:flex pill h-9 items-center gap-8 px-4`), eight links with these exact labels: New In, Women, Men, Bags, Footwear, Accessories, Home, Journal, each `text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2`.
+  - Menu pill, mobile only (`<button type="button" aria-controls="site-nav">`, `menu-button lg:hidden pill inline-flex h-9 items-center px-3 text-sm uppercase`): the text "Menu". It toggles class `open` on the links `<nav>` and its own `aria-expanded`. Open, the same eight links become a white square-cornered panel under the header, one per row in 24px / 600, and the pill turns `#26292a` with white text (CSS in section 2). Opening moves focus to the first link. The pill, a click on a link, or Escape closes the panel; Escape also returns focus to the pill. No animation.
   - Search pill: `<button type="button" class="pill inline-flex h-9 items-center gap-2 px-3 text-base font-bold lg:px-4">` with `Search size={16}` and the text "Search" wrapped in `<span class="hidden lg:inline">`.
   - Cart pill: `<button type="button" class="pill inline-flex h-9 items-center gap-2 px-3 text-base font-bold lg:px-4">` with `ShoppingBag size={16}` and the text "Cart (0)" wrapped in `<span class="hidden lg:inline">`.
   - Language pill: `<div role="group" aria-label="Language" class="pill lang-group">` with two buttons `<button data-lang="en">EN</button><button data-lang="zh">中文</button>`; the active one gets `aria-pressed="true"`. It is visible at every width.
@@ -299,7 +304,7 @@ Inside `<main>` there is no max-width container: every block is full-bleed, and 
 ```
 
 19. Responsive Notes:
-- Below `lg`: the links pill is replaced by the "Menu" pill; Search and Cart pills show only their icons; the language pill stays visible.
+- Below `lg`: the links pill is replaced by the "Menu" pill, which opens the links as a panel (section 5); Search and Cart pills show only their icons; the language pill stays visible.
 - Scene tracks are `177.78vw` tall; headlines use the mobile `vw` sizes listed per scene (60px at 390); sub lines are `text-2xl`; buttons stack vertically and stretch full width.
 - Product rail shows two of the six cards per viewport and scrolls horizontally; the two-up panels stack at `75vh` each; the bags grid becomes one column; the footer columns stack and the wordmark stays `23vw`.
 - Respect `prefers-reduced-motion`: images render fully opaque with no fade.

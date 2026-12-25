@@ -75,7 +75,7 @@
   - 滚动揭示:原站 5 组,预览 6 组
 - **未比较项手量**:small 字号两边都是 14px(原站全站小字就是 14px Inter 600,没有更小的字);secondary 按钮原站没有。首屏标题 1440 下原站 228px / 宽 1336px,本模板 246px / 宽 1336px(第二行适配撑满);字标原站 386px,本模板 392px
 - **交互实测(编译后)**:悬停第 5 项 North Window → 激活项 4、照片切到第 5 张、其余变暗、标记移到该行;移出列表 → 回到第 3 项 Low Light;空表单提交 → 「Please add your email and a short message.」;填好提交 → 「Thank you. We will reply within two days.」;切中文后刷新仍是中文(`html[lang=zh-CN]`,标题「追光人 定格 / 每一个你」),切回 EN 还原
-- **i18n-check**:1440 / 390 × en / zh 全部通过(放行 Halftone、EN、Mara Ellison、(120+)、you@studio.com)。中文首屏、about、服务、作品、联系区、页脚截图都看过:页脚字标在中文下曾因字距归零折行,已改为字标保留英文字距并按 inline-block 实测宽度适配
+- **i18n-check**:1440 / 390 × en / zh 全部通过(放行 Halftone、EN、Mara Ellison、(120+)、you@example.com)。中文首屏、about、服务、作品、联系区、页脚截图都看过:页脚字标在中文下曾因字距归零折行,已改为字标保留英文字距并按 inline-block 实测宽度适配
 - **手机 390**:首屏、服务、作品、页尾和原站手机截图并排看过;原站手机首屏同样是视频在上、标题在下方黑底;按钮文字不折行,无横向溢出
 - **宽屏**:原站 1920 → h1 228px、宽 1336、页高 8437;2560 → 228px、1336、10417。本模板 1920 → 246px、1336、8443;2560 → 246px、1336、10423(加了 1440 封顶之前本模板在 2560 下标题 438px,已修)
 - **外部请求**:只有 fonts.googleapis.com、fonts.gstatic.com、images.pexels.com、videos.pexels.com、cdn.jsdelivr.net(lenis);编译后不再请求 cdn.tailwindcss.com;没有请求原站域名

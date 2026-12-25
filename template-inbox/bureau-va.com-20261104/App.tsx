@@ -655,7 +655,7 @@ function Footer() {
         <div className="flex flex-col text-base leading-[1.4] md:w-[45%] md:text-[18px]">
           <p>{t("Contact")}</p>
           <a href="#contact" className="mt-6 w-max">
-            hello@finesignals.studio
+            hello@finesignals.example
           </a>
           <a href="#contact" className="w-max">
             +44 (0)20 7946 0321

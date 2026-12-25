@@ -645,7 +645,7 @@ function Footer() {
             </div>
           </div>
           <div className="md:text-right">
-            <a href="mailto:hello@orsa.studio" className={`block text-[18px] leading-[27px] ${FOOTER_LINK}`}>hello@orsa.studio</a>
+            <a href="mailto:hello@orsa.example" className={`block text-[18px] leading-[27px] ${FOOTER_LINK}`}>hello@orsa.example</a>
             <a href="tel:+00123456789" className={`block text-[18px] leading-[27px] ${FOOTER_LINK}`}>+00 123 456 789</a>
           </div>
         </div>

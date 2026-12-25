@@ -125,11 +125,9 @@ Reset rules:
   - Each link has `padding-bottom:8u`.
   - `a.on::after` is a 2u lavender underline across the full link width at the bottom.
 - **Book** `a.book` "BOOK A VIEWING":
-  - Box: `position:absolute; right:66u; top:4u; width:212u; height:47u`, flex centred, `padding-left:.24em`.
+  - Box: `position:absolute; right:0; top:4u; width:212u; height:47u`, flex centred, `padding-left:.24em`.
   - Style: lavender background, `#1f2f5c` text, 14u, letter-spacing .24em, weight 600.
-- **Burger** `button.burger` (aria-label "Menu"):
-  - `position:absolute; right:0; top:14u; width:30u; height:26u`, a flex column with space-between.
-  - It holds three `<i>` bars, each 2u tall and white.
+- **Burger** `button.burger` (aria-label "Menu", `aria-expanded`, `aria-controls="links"`): `display:none` here, because the links are already in view. It appears on small screens (section 6).
 - All `href="#"` links call `preventDefault` so clicks never jump the ride back to the top.
 
 ### Hero copy
@@ -345,12 +343,16 @@ The dots and the Explore button fade in from the render loop: `ik = clamp((now -
 
 The media query is `(max-width:820px), (orientation:portrait) and (max-width:1024px)`. It defines `--m` and changes:
 
-- **Hidden:** `.util`, `.links` and `.dots`.
+- **Hidden:** `.util`, `.links` (until the menu is open) and `.dots`.
 - **Language:** a text button `.lang-m` "EN / 中文" (reads "中文 / EN" in Chinese) appears at `top:66m; right:20m`, 10m, letter-spacing .14em, weight 600, opacity .9. It toggles the language like the util-row button.
 - **Nav:** `top:18m; left/right:20m; height:44m`.
   - Brand: left-aligned, 21m.
   - Book: `right:42m; top:7m`, auto width, height 32m, padding 0 10m, 9m type, letter-spacing .14em, nowrap.
-  - Burger: `top:11m`, 24×20m, bars 2px.
+  - Burger: `position:absolute; right:0; top:11m`, 24×20m, a flex column with space-between holding three white `<i>` bars, each 2px tall. An `::after` with `inset:-12m -9m` enlarges the tap area.
+- **Menu:** the burger toggles class `open` on `nav.main` (with `z-index:1`, so it sits above the hero) and its own `aria-expanded`.
+  - Open, the same five `.links` show as a column panel under the bar: `left:0; right:0; top:68m; padding:8m 20m 14m`, 17m type, no gap, `#162042` with a `1px solid rgba(255,255,255,.35)` border. Each link has `padding:13m 0 9m`; the active one keeps its lavender underline.
+  - The burger becomes an X: the outer bars move to the middle and rotate ±45°, the middle bar has opacity 0.
+  - Opening moves focus to the first link. The burger, a click on a link, or Escape closes it; Escape also returns focus to the burger. No animation.
 - **Hero and finale:** `left/right:20m; top:92m`.
   - Eyebrow 19m.
   - `.h1` 46m, wrapping, line-height 1.02.

@@ -148,7 +148,7 @@ Structure: `<div id="intro" className="relative md:h-[450vh]">` containing `<div
 - **Content:**
   - Photo (must be exactly this URL): `https://images.pexels.com/photos/696407/pexels-photo-696407.jpeg?auto=compress&cs=tinysrgb&w=1920`.
   - Title `<h2>`: `.t-display w-max max-w-full whitespace-nowrap text-center text-[length:calc(var(--vw)*11)] md:text-[length:calc(var(--vw)*6.67)]` (96px at 1440). Row 1 is `flex justify-center gap-[0.5em]` with two groups, each `relative pr-[110px]` (no padding below md): "Step Into" with a `.t-small absolute right-0 top-1` label "Halftone", and "The Light" with label "Open Dates" (labels hidden below md). Row 2: "This Season?". Each row sits in a `.mask` wrapper.
-  - Form: `glass mt-[70px] flex w-full max-w-[340px] flex-col gap-4 p-6`, `noValidate`. Two labels in Anton 24px white, leading 1: "Email*" with `<input className="field" type="email" required placeholder="you@studio.com">` and "Message*" with `<input className="field" required placeholder="Tell us about your sitting">`. Submit `.btn-cream .t-small mt-6 w-full` "Send Inquiry". Status line `.t-small min-h-[20px] text-cream`, `aria-live="polite"`. On submit: if a field is empty or invalid, set `aria-invalid` on it, focus the first one and show "Please add your email and a short message."; otherwise reset and show "Thank you. We will reply within two days."
+  - Form: `glass mt-[70px] flex w-full max-w-[340px] flex-col gap-4 p-6`, `noValidate`. Two labels in Anton 24px white, leading 1: "Email*" with `<input className="field" type="email" required placeholder="you@example.com">` and "Message*" with `<input className="field" required placeholder="Tell us about your sitting">`. Submit `.btn-cream .t-small mt-6 w-full` "Send Inquiry". Status line `.t-small min-h-[20px] text-cream`, `aria-live="polite"`. On submit: if a field is empty or invalid, set `aria-invalid` on it, focus the first one and show "Please add your email and a short message."; otherwise reset and show "Thank you. We will reply within two days."
   - Footer nav "About · Services · Works · Notes · Contact": `flex justify-between text-white`, links `.ulink .t-small py-3`.
   - Wordmark: `<p className="wordmark t-display text-center text-[length:calc(var(--vw)*26.8)] leading-none">` with `<span className="inline-block whitespace-nowrap">Halftone</span>` split into letters, fitted to the content width (max 1.05). It stays "Halftone" in Chinese.
 - **Motion:**
@@ -191,7 +191,7 @@ Below 768px (390×844 reference):
 ## Language (EN / 中文)
 
 - Switch as described in Navigation, visible at 1440 and 390. Default `en`. The choice is stored in `localStorage.lang` (read and write wrapped in try/catch) and mirrored to `<html lang>` (`en` / `zh-CN`).
-- One dictionary keyed by the English text. `t(s) => lang === "zh" ? ZH[s] ?? s : s`. Every visible string, alt text, placeholder and aria-label goes through `t()`. Split words are split after translation, so Chinese splits into characters. The Services heading's middle word looks up the key "Frame (services)". Brand "Halftone", "Mara Ellison", "EN", "(120+)" and the placeholder "you@studio.com" stay as they are. The dictionary must be exactly this:
+- One dictionary keyed by the English text. `t(s) => lang === "zh" ? ZH[s] ?? s : s`. Every visible string, alt text, placeholder and aria-label goes through `t()`. Split words are split after translation, so Chinese splits into characters. The Services heading's middle word looks up the key "Frame (services)". Brand "Halftone", "Mara Ellison", "EN", "(120+)" and the placeholder "you@example.com" stay as they are. The dictionary must be exactly this:
 
 ```json
 {
@@ -254,7 +254,7 @@ Below 768px (390×844 reference):
  "This Season?": "就在这一季？",
  "Email*": "邮箱*",
  "Message*": "留言*",
- "you@studio.com": "you@studio.com",
+ "you@example.com": "you@example.com",
  "Tell us about your sitting": "说说你想拍什么",
  "Send Inquiry": "发送咨询",
  "Please add your email and a short message.": "请填写邮箱和简短留言。",

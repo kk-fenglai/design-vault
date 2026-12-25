@@ -176,7 +176,7 @@ Add this exact CSS. `.duo` is the blue duotone: the photo is turned grey, then a
 - Content of the bottom row:
   - Left: `flex items-start gap-4`: the house line drawing `<svg viewBox="0 0 44 40" class="h-10 w-11 shrink-0" fill="none" stroke="#e7e7e4" stroke-width="1.5" role="img" aria-label="House line drawing"><path d="M3 19 22 4l19 15"/><path d="M8 15v22h28V15"/><path d="M18 37V26h8v11"/><path d="M29 9V4h4v8"/></svg>` and the address `<p class="text-[18px] leading-[27px]">` with two `<span class="block">` lines "Fennel Court 14/3" and "00-412 Westbrook".
   - Centre (`md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2`): `flex justify-start gap-12 md:justify-center` socials "Pinterest" and "Instagram" (`text-[12px] leading-[18px] uppercase tracking-[1.6px]`), then `mt-4 flex flex-wrap gap-x-10 gap-y-2 text-[12px] leading-[18px] text-blue-soft md:flex-nowrap` with `<a class="underline">Privacy policy</a>`, `<a class="underline">Terms of use</a>`, `<span>type — <a class="underline">Poppins</a></span>`, `<span>photos — <a class="underline">Unsplash</a></span>` (the "type —" and "photos —" text sits in its own `<span>`).
-  - Right (`md:text-right`): `<a href="mailto:hello@orsa.studio" class="block text-[18px] leading-[27px]">` "hello@orsa.studio" and `<a href="tel:+00123456789" class="block text-[18px] leading-[27px]">` "+00 123 456 789".
+  - Right (`md:text-right`): `<a href="mailto:hello@orsa.example" class="block text-[18px] leading-[27px]">` "hello@orsa.example" and `<a href="tel:+00123456789" class="block text-[18px] leading-[27px]">` "+00 123 456 789".
 
 16. Photo treatment summary:
 - Duotone (`.duo`): the 4 slider photos and the 22 grid photos.

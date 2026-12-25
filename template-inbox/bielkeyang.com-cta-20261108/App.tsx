@@ -61,12 +61,12 @@ const ZH: Record<string, string> = {
 };
 
 const TITLE = "Ostra & Lind · Team Contact CTA";
-const EMAIL = "hello@ostralind.studio";
+const EMAIL = "hello@ostralind.example";
 
 const team = [
-  { img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Jonas Ostra", name: "Jonas Ostra", role: "(Managing director)", email: "jonas@ostralind.studio", phone: "+47 401 00 101", tint: "rgba(8,135,194,0.067)" },
-  { img: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Ida Lind", name: "Ida Lind", role: "(Commercial lead)", email: "ida@ostralind.studio", phone: "+47 401 00 102", tint: "rgba(53,127,195,0.067)" },
-  { img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Selma Varga", name: "Selma Varga", role: "(Acting studio lead)", email: "selma@ostralind.studio", phone: "+47 401 00 103", tint: "rgba(5,101,204,0.067)" },
+  { img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Jonas Ostra", name: "Jonas Ostra", role: "(Managing director)", email: "jonas@ostralind.example", phone: "555-0101", tint: "rgba(8,135,194,0.067)" },
+  { img: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Ida Lind", name: "Ida Lind", role: "(Commercial lead)", email: "ida@ostralind.example", phone: "555-0102", tint: "rgba(53,127,195,0.067)" },
+  { img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces", alt: "Portrait of Selma Varga", name: "Selma Varga", role: "(Acting studio lead)", email: "selma@ostralind.example", phone: "555-0103", tint: "rgba(5,101,204,0.067)" },
 ];
 const socials = ["Instagram", "LinkedIn", "Careers"];
 const topics = ["Public sector", "E-commerce", "Technology", "Nordic design", "Venues", "Food & drink", "Startups"];

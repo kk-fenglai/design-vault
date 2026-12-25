@@ -63,7 +63,7 @@ node <本 SKILL.md 所在目录>/scripts/check-latest.mjs
 - preview.html:元素不写死文字,写 `data-t="hero.title"`(属性用 `data-t-alt`、`data-t-aria-label` 等),`</body>` 前放 `<script>` + `scripts/content-runtime.js` 全文 + `</script>`,用法见该文件开头。它认地址里的 `?lang=zh`(中文站的预览框会带上),浏览器标题跟着语言变,内容写错时在页面上说明第几行。`<head>` 开头用注释写清怎么改内容、换照片、哪些要自己接。预编译过的 Tailwind 没有新类名,开关样式写在 `<style>` 里
 - App.tsx:同一份 `CONTENT`,`LangContext` 存 `{ lang, setLang }`,`useT()` 返回接收 `{ en, zh }` 的函数,文案都过 `t()`。参考实现:`template-inbox/machi-coffee.framer.website-20261121/`(App.tsx 和 preview.html)
 - 旧模板用的是 `scripts/i18n-runtime.js` 加英文原文当键的字典,照样能用,但关卡会提醒(第 15 项),新模板不再这样写
-- **链接和菜单要能用**:每个链接指到页内区块、`tel:` / `mailto:` 或真实网址,不写 `href="#"`;手机菜单能打开、能用 Escape 关、点了链接就收起;表单没接服务时如实说没有发送,不装作成功(关卡第 13、14 项)
+- **链接和菜单要能用**:每个链接指到页内区块、`tel:` / `mailto:` 或真实网址,不写 `href="#"`;手机菜单能打开、能用 Escape 关、点了链接就收起;表单没接服务时如实说没有发送,不装作成功(关卡第 13、14 项)。占位邮箱写 `名字@品牌名.example`,输入框提示写 `you@example.com`;占位电话写 `555-0100` 到 `555-0199`,中国号码中间打星号,如 `138****0001`;显示的和 `mailto:`、`tel:` 里的要一致
 - **不留没做完的地方**(关卡第 16–21 项):裁切框和渐变字照 `references/prompt-template.md`「会切字的框」留空;390 到 1440 的六个宽度照 spec 的「Responsive」逐个安排,左右边距不归零;语言开关不压字、不断行(`white-space: nowrap`);每条说明各写各的原创文案
 - prompt.md:**只写英文**,不另写中文版;但必须写明网页有中英切换:开场一句提到 EN / 中文 switch,导航段写开关位置,加一节 **Language (EN / 中文)**,写明开关样式、默认语言、`localStorage.lang`、`?lang=`、`t()` 的规则,并用代码块给出完整的 `CONTENT`;写明用户给了自己的店铺信息和照片时以用户的为准
 - meta.json:标题、简介、标签**中英两版都要写**(design-vault/CLAUDE.md「上传规则」:网站强制标题中英都填、简介和标签填了就要成对;模板交付时三项都写两版):`title` / `description` / `tags` 写英文(标签加 `Bilingual EN/ZH`),`titleZh` / `descriptionZh` / `tagsZh` 写中文(标签加 `中英双语`);Design Vault 按访客语言显示。`category` 照旧用 `INDUSTRIES` / `SECTION_TYPES` 的原值(中文存储,网站按语言显示)。README 照旧用中文
