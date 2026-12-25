@@ -35,18 +35,22 @@ export function boxesOf() {
 const farthest = (a, b) => Math.max(...a.box.map((v, i) => Math.abs(v - b.box[i])));
 const differs = (a, b) => farthest(a, b) > TOLERANCE || a.style !== b.style;
 
-/** `again` 是同一个改前页面隔一会儿再量一次:两次就不一样的是自己会动的,不算。 */
-export function compare(before, again, after) {
-  const all = Object.keys(before);
-  const still = all.filter((k) => again[k] && !differs(before[k], again[k]));
+/** 同一个页面隔一会儿再量一次,两次不一样的是自己会动的 */
+const restlessIn = (first, again) => new Set([...Object.keys(first), ...Object.keys(again)].filter((k) => !first[k] || !again[k] || differs(first[k], again[k])));
+
+/** 改前改后各量两次。哪一边自己会动的都不比 */
+export function compare(before, beforeAgain, after, afterAgain) {
+  const restlessBefore = restlessIn(before, beforeAgain), restlessAfter = restlessIn(after, afterAgain);
+  const still = Object.keys(before).filter((k) => !restlessBefore.has(k) && !restlessAfter.has(k));
   const compared = still.filter((k) => after[k]);
   const moved = compared.filter((k) => differs(before[k], after[k])).sort((a, b) => farthest(before[b], after[b]) - farthest(before[a], after[a]));
   return {
     compared: compared.length,
-    restless: all.length - still.length,
+    restlessBefore: restlessBefore.size,
+    restlessAfter: restlessAfter.size,
     moved: moved.length,
     max: Math.round(Math.max(0, ...compared.map((k) => farthest(before[k], after[k]))) * 10) / 10,
-    added: Object.keys(after).filter((k) => !before[k] && !again[k]).length,
+    added: Object.keys(after).filter((k) => !before[k] && !restlessBefore.has(k) && !restlessAfter.has(k)).length,
     gone: still.length - compared.length,
     examples: moved.slice(0, SHOWN).map((k) => `${before[k].what} ${before[k].box.join(",")} → ${after[k].box.join(",")}${before[k].style === after[k].style ? "" : `(${before[k].style} → ${after[k].style})`}`),
   };
@@ -58,6 +62,6 @@ export function moveLines(moves) {
   return MOVE_VIEWS.map((view) => {
     const m = moves?.[view];
     if (!m || m.error || !m.compared) return `位置差 ${view}:没量成${m?.error ? `(${m.error})` : ""}`;
-    return `位置差 ${view}:比了 ${m.compared} 个元素,动了 ${m.moved} 个,最大差 ${m.max}px,多了 ${m.added} 个,少了 ${m.gone} 个,自己会动的剔除 ${m.restless} 个${m.examples.length ? `。动得最多的:${m.examples.join(";")}` : ""}`;
+    return `位置差 ${view}:比了 ${m.compared} 个元素,动了 ${m.moved} 个,最大差 ${m.max}px,多了 ${m.added} 个,少了 ${m.gone} 个,自己会动的剔除:改前 ${m.restlessBefore} 个,改后 ${m.restlessAfter} 个${m.examples.length ? `。动得最多的:${m.examples.join(";")}` : ""}`;
   });
 }

@@ -8,14 +8,18 @@ import { selfCheck } from "./live-scan-check.mjs";
 import { clean, NOTES, parse, problemOf, PROBLEMS, UNFINISHED } from "./live-scan-report.mjs";
 import { moveLines } from "./pr-templates-moves.mjs";
 import { changedTemplates, laneOf } from "./pr-templates-plan.mjs";
+import { readUse, useCount, useLine, USES } from "./pr-templates-use.mjs";
 
 const here = (file) => fileURLToPath(new URL(file, import.meta.url));
 const SCANNER = here("../.claude/skills/site-to-template/scripts/quality-scan.mjs");
 const SHOTS = here("./pr-templates-shots.mjs");
+const USE = here("./pr-templates-use-run.mjs");
 /** 5 个宽度,每个最多 120 秒(quality-scan 的默认值),另留 1 分钟开关浏览器 */
 const SCAN_MS = 11 * 60_000;
 /** 3D 模板没有显卡很慢,Melli 改前改后两份在 GitHub 上要 5 分多钟 */
 const SHOTS_MS = 15 * 60_000;
+/** 从开跑算起,菜单和动效三项最晚到这里停。工作流上限 45 分钟,剩下的留给准备和存附件 */
+const USE_END_MS = 36 * 60_000;
 const SHOWN = 8;
 
 const node = (args, timeout) => spawnSync(process.execPath, args, { stdio: "inherit", timeout }).status;
@@ -57,17 +61,42 @@ export function judge(name, raw, shotsOk, sparse, moves) {
   };
 }
 
-export const toMarkdown = (results) => results.map(({ name, failed, reminders, notes }) => [
-  `### ${failed.length ? "❌" : "✅"} ${name}`,
+export const toMarkdown = (results) => results.map(({ name, failed, reminders, notes, uses }) => [
+  `### ${failed.length ? "❌" : "✅"} ${name}${useCount(uses) ? `(菜单和动效:${useCount(uses)})` : ""}`,
   "",
   ...failed.map((l) => `- **不通过** ${l}`),
   ...reminders.map((l) => `- 提醒 ${l}`),
+  ...uses.map((u) => `- ${useLine({ ...u, lines: u.lines.map(oneLine) })}`),
   ...notes.map((l) => `- 说明 ${l}`),
-  ...(failed.length || reminders.length ? [] : ["- 没有问题"]),
+  ...(failed.length || reminders.length || useCount(uses) ? [] : ["- 没有问题"]),
   "",
 ].join("\n")).join("\n");
 
-export async function run({ names, inbox, baseInbox, out, work, log, env = {}, runNode = node }) {
+/** 减少动效和菜单。放在必查的项目全部跑完以后,时间用完就写「没跑」,不占它们的时间 */
+async function runUses(results, { inbox, out, work, end, now, runNode, log }) {
+  let selfOk;
+  for (const use of USES) {
+    for (const result of results) {
+      const left = end - now();
+      const add = (r) => result.uses.push({ ...use, ...r });
+      if (left < 30_000) {
+        add({ state: "none", lines: ["这一路的时间用完了"] });
+        continue;
+      }
+      if (use.id === "tap" && !(selfOk ??= runNode([USE, "--self", work], Math.min(use.ms, left)) === 0)) {
+        add({ state: "none", lines: ["自检没有通过,原因在日志里"] });
+        continue;
+      }
+      const started = now(), folder = path.join(out, result.name);
+      const status = runNode([USE, use.id, path.join(inbox, result.name), folder], Math.min(use.ms, left));
+      add(readUse(status, await readFile(path.join(folder, `use-${use.id}.json`), "utf8").catch(() => "")));
+      log(`${result.name}:${use.label} ${Math.round((now() - started) / 1000)} 秒`);
+    }
+  }
+}
+
+export async function run({ names, inbox, baseInbox, out, work, log, env = {}, runNode = node, now = Date.now }) {
+  const end = now() + USE_END_MS;
   if (!names.length) {
     log("::error::这一路没有分到模板,没有检查任何东西");
     return 1;
@@ -93,12 +122,14 @@ export async function run({ names, inbox, baseInbox, out, work, log, env = {}, r
     log(`${name}:检查 ${Math.round((scanned - started) / 1000)} 秒,截图 ${Math.round((Date.now() - scanned) / 1000)} 秒`);
     const sparse = JSON.parse(await readFile(path.join(result, "sparse.json"), "utf8").catch(() => "[]"));
     const moves = await readFile(path.join(result, "moves.json"), "utf8").then(JSON.parse).catch(() => null);
-    results.push(judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk, sparse, moves));
+    results.push({ ...judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk, sparse, moves), uses: [] });
   }
+  await runUses(results, { inbox, out, work, end, now, runNode, log });
   const text = toMarkdown(results);
   await writeFile(path.join(out, "report.md"), text);
   if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, text);
   log(text);
+  // 临时:菜单和动效三项没过也不变红。第四组跑完没有误报,就改成没过变红
   const failed = results.filter((r) => r.failed.length).map((r) => r.name);
   if (failed.length) log(`::error::不通过:${failed.join(" ")}`);
   return failed.length ? 1 : 0;

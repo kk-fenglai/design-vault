@@ -80,6 +80,8 @@ async function screensOf(page, height) {
 
 /** 量不成不能连累截图,原因写进报告 */
 const measure = (page) => page.evaluate(boxesOf).then((boxes) => ({ boxes }), (e) => ({ error: e.message.split("\n")[0] }));
+/** 要比自动轮播的间隔长(Lumenroot 的新闻每 5 秒换一条),才认得出自己会动的 */
+const AGAIN_MS = 6000;
 
 async function shootSide(browser, dir, side, out, sparse, measured) {
   const served = await servePackage(dir);
@@ -110,12 +112,14 @@ async function shootSide(browser, dir, side, out, sparse, measured) {
           await page.evaluate(() => document.fonts.ready.then(() => {}));
         }
         const view = `${width}-${lang}`, wanted = MOVE_VIEWS.includes(view);
-        if (wanted) measured[view] = { first: await measure(page) };
         const { shots, full } = await screensOf(page, height);
-        if (wanted && side === "before") {
+        // 等整页截完再量:只快速滚一遍的话,有的格子还没进场
+        if (wanted) {
           await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
           await page.waitForTimeout(1000);
-          measured[view].again = await measure(page);
+          const first = await measure(page);
+          await page.waitForTimeout(AGAIN_MS);
+          measured[view] = { first, again: await measure(page) };
         }
         const image = await sheet(browser, shots, { width, height });
         const file = `${width}-${lang}-${side}.jpg`;
@@ -133,9 +137,9 @@ async function shootSide(browser, dir, side, out, sparse, measured) {
 
 function movesOf(was, now) {
   return Object.fromEntries(MOVE_VIEWS.map((view) => {
-    const parts = { "改前": was[view]?.first, "改前第二次": was[view]?.again, "改后": now[view]?.first };
+    const parts = { "改前": was[view]?.first, "改前第二次": was[view]?.again, "改后": now[view]?.first, "改后第二次": now[view]?.again };
     const bad = Object.entries(parts).find(([, m]) => !m?.boxes);
-    return [view, bad ? { error: `${bad[0]}没有量到${bad[1]?.error ? `:${bad[1].error}` : ""}` } : compare(was[view].first.boxes, was[view].again.boxes, now[view].first.boxes)];
+    return [view, bad ? { error: `${bad[0]}没有量到${bad[1]?.error ? `:${bad[1].error}` : ""}` } : compare(was[view].first.boxes, was[view].again.boxes, now[view].first.boxes, now[view].again.boxes)];
   }));
 }
 
