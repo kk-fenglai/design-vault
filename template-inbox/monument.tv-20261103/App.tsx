@@ -1,5 +1,6 @@
 /* index.css
 
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;900&family=Noto+Serif+SC:wght@500&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-display: "Anton", "Noto Sans SC", Impact, sans-serif;
@@ -35,11 +36,9 @@ html [class~="text-[13px]"] { font-size: calc(13px * var(--keep)); }
 html [class~="text-[15px]"] { font-size: calc(15px * var(--keep)); }
 html[lang="zh-CN"] .hero-arrow { top: 470px; }
 .rail-text { writing-mode: vertical-rl; }
-@media (max-width: 767px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
+@media (max-width: 1023px) { .track { height: auto !important; margin-top: 0 !important; } .scene { position: relative; height: auto; min-height: 0; } }
 
 .vertical-h2 { writing-mode: vertical-rl; transform: rotate(180deg); }
-
-Fonts: https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;900&family=Noto+Serif+SC:wght@500&display=swap
 */
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
@@ -182,7 +181,7 @@ const BANDS: { bg: string; fg: string; line1: string; line2: string; button: str
 ];
 
 const BIG = "font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]";
-const H = `${BIG} max-md:text-[72px]`;
+const H = `${BIG} max-lg:text-[72px] md:max-lg:text-[120px]`;
 const LEAD = "font-serif text-[39px] font-medium leading-none tracking-[-0.02em]";
 const BODY = "font-sans text-[16.5px] leading-[1.2] tracking-[-0.02em]";
 
@@ -258,7 +257,7 @@ function useScrollEngine() {
     window.addEventListener("resize", fit);
     let raf = 0;
     const tick = () => {
-      const desktop = window.innerWidth >= 768;
+      const desktop = window.innerWidth >= 1024;
       const vh = window.innerHeight;
       tracks.forEach((fn, el) => {
         if (!desktop) {
@@ -306,7 +305,7 @@ function RightRail() {
     return () => window.clearInterval(id);
   }, []);
   return (
-    <div className="absolute right-[15px] top-0 hidden h-full w-[103px] flex-col justify-between py-[15px] text-cream md:flex">
+    <div className="absolute right-[15px] top-0 hidden h-full w-[103px] flex-col justify-between py-[15px] text-cream lg:flex">
       <div className="flex justify-end gap-0">
         <span className="rail-text font-serif text-[16.5px]">{time.clock}</span>
         <span className="rail-text font-serif text-[16.5px]">{time.zone}</span>
@@ -333,7 +332,7 @@ function Nav() {
   );
   return (
     <header>
-      <div className="fixed left-[15px] top-[15px] z-50 flex rail-h w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-md:hidden">
+      <div className="fixed left-[15px] top-[15px] z-50 flex rail-h w-[66px] flex-col items-center justify-between bg-rail py-[15px] max-lg:hidden">
         <Wordmark className="text-center text-[13px] text-cream" />
         <div className="flex flex-col items-center">
           {bars}
@@ -341,7 +340,7 @@ function Nav() {
         </div>
         <span className="rail-text font-display text-[12px] uppercase text-cream">{t("Scroll for more")}</span>
       </div>
-      <div className="fixed inset-x-0 top-0 z-50 flex h-[60px] items-center justify-between bg-rail px-6 md:hidden">
+      <div className="fixed inset-x-0 top-0 z-50 flex h-[60px] items-center justify-between bg-rail px-6 lg:hidden">
         <Wordmark className="text-[13px] text-cream" />
         <div className="flex items-center">
           <LanguageSwitch />
@@ -359,14 +358,14 @@ function Nav() {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: reduce ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="flex flex-col gap-2 pl-[102px] pt-[120px] max-md:pl-6">
+            <div className="flex flex-col gap-2 pl-[102px] pt-[120px] max-lg:pl-6">
               {NAV.map((l) => (
-                <a key={l} href="#" className="font-display text-[105px] uppercase leading-[0.85] max-md:text-[56px]">
+                <a key={l} href="#" className="font-display text-[105px] uppercase leading-[0.85] max-lg:text-[56px] md:max-lg:text-[88px]">
                   {t(l)}
                 </a>
               ))}
             </div>
-            <div className="absolute bottom-[60px] left-[102px] flex gap-6 font-display text-[15px] uppercase max-md:left-6">
+            <div className="absolute bottom-[60px] left-[102px] flex gap-6 font-display text-[15px] uppercase max-lg:left-6">
               {SOCIAL.map((s) => (
                 <a key={s} href="#">
                   {t(s)}
@@ -413,7 +412,7 @@ function Hero() {
   const h1 = "absolute left-[102px] top-[15px] w-[1201px] " + H;
   return (
     <section ref={ref} className="track" style={{ height: 4050 }}>
-      <div ref={sceneEl} className="scene bg-oxblood max-md:hidden">
+      <div ref={sceneEl} className="scene bg-oxblood max-lg:hidden">
         <video className="absolute inset-0 h-full w-full object-cover" autoPlay={!reduce} muted loop playsInline poster="https://assets.mixkit.co/videos/2385/2385-thumb-1080-0.jpg">
           <source src="https://assets.mixkit.co/videos/2385/2385-720.mp4" type="video/mp4" />
         </video>
@@ -433,7 +432,7 @@ function Hero() {
         </div>
         <RightRail />
       </div>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <div className="pinstripe-dark bg-orange px-6 pb-10 pt-[84px] text-black">
           <h1 className={H}>{headline}</h1>
           <div className="mt-6 flex justify-end">
@@ -473,16 +472,16 @@ function Clients() {
     if (reel.current) reel.current.style.transform = `translateX(${lerp(1338, -1800, seg(p, 0.15, 0.73))}px)`;
   });
   const cells = LOGOS.map((l) => (
-    <div key={l} className="flex h-[382px] w-[382px] shrink-0 items-center justify-center font-display text-[44px] uppercase tracking-[-0.02em] text-orange max-md:h-[160px] max-md:w-[160px] max-md:text-[24px]">
+    <div key={l} className="flex h-[382px] w-[382px] shrink-0 items-center justify-center font-display text-[44px] uppercase tracking-[-0.02em] text-orange max-lg:h-[160px] max-lg:w-[160px] max-lg:text-[24px]">
       {l}
     </div>
   ));
   return (
     <section ref={ref} className="track" style={{ height: 5850, marginTop: -2475 }}>
-      <div ref={scene} className="scene bg-oxblood text-orange max-md:px-6 max-md:py-16">
-        <h2 className="absolute left-[102px] top-[15px] w-[880px] max-w-[808.5px] font-display text-[193.5px] uppercase leading-[0.85] tracking-[-0.02em] max-md:static max-md:w-auto max-md:text-[72px]">
+      <div ref={scene} className="scene bg-oxblood text-orange max-lg:px-6 max-lg:py-16">
+        <h2 className="absolute left-[102px] top-[15px] w-[880px] max-w-[808.5px] font-display text-[193.5px] uppercase leading-[0.85] tracking-[-0.02em] max-lg:static max-lg:w-auto max-lg:text-[72px] md:max-lg:text-[120px]">
           {t("Major")}
-          <span className="ml-2 inline-block align-top max-md:hidden">
+          <span className="ml-2 inline-block align-top max-lg:hidden">
             <Badge w={121} h={147} stroke={14} />
           </span>
           <br />
@@ -490,13 +489,13 @@ function Clients() {
           <br />
           {t("well told.")}
         </h2>
-        <h3 className={`absolute left-[1009px] top-[36px] w-[356px] ${LEAD} max-md:static max-md:mt-8 max-md:w-auto`}>{t("We chase the stories that matter and shape them with care, craft and nerve.")}</h3>
-        <p className={`absolute left-[1009px] top-[250px] w-[295px] ${BODY} max-md:static max-md:mt-6 max-md:w-auto`}>{t("From script to screen we believe storytelling is a force, not a format. Great stories change rooms, change minds and reach everyone.")}</p>
-        <div className="absolute left-[1009px] top-[468px] max-md:static max-md:mt-8">
+        <h3 className={`absolute left-[1009px] top-[36px] w-[356px] ${LEAD} max-lg:static max-lg:mt-8 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("We chase the stories that matter and shape them with care, craft and nerve.")}</h3>
+        <p className={`absolute left-[1009px] top-[250px] w-[295px] ${BODY} max-lg:static max-lg:mt-6 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("From script to screen we believe storytelling is a force, not a format. Great stories change rooms, change minds and reach everyone.")}</p>
+        <div className="absolute left-[1009px] top-[468px] max-lg:static max-lg:mt-8">
           <Button variant="orange">{t("See our work")}</Button>
         </div>
-        <div className="absolute left-[102px] top-[518px] h-[382px] w-[1263px] overflow-hidden max-md:static max-md:mt-10 max-md:h-auto max-md:w-auto max-md:overflow-x-auto">
-          <div ref={reel} className="flex max-md:gap-6">
+        <div className="absolute left-[102px] top-[518px] h-[382px] w-[1263px] overflow-hidden max-lg:static max-lg:mt-10 max-lg:h-auto max-lg:w-auto max-lg:overflow-x-auto">
+          <div ref={reel} className="flex max-lg:gap-6">
             {cells}
           </div>
         </div>
@@ -525,19 +524,19 @@ function AboutScene() {
   });
   return (
     <section ref={ref} className="track" style={{ height: 5490, marginTop: -2250 }}>
-      <div ref={scene} className="scene bg-black text-cream max-md:min-h-[640px] max-md:px-6 max-md:py-16">
-        <div ref={photo} className="absolute left-0 top-[-90px] h-[1080px] w-full max-md:top-0 max-md:h-full">
+      <div ref={scene} className="scene bg-black text-cream max-lg:min-h-[640px] max-lg:px-6 max-lg:py-16">
+        <div ref={photo} className="absolute left-0 top-[-90px] h-[1080px] w-full max-lg:top-0 max-lg:h-full">
           <img src="https://picsum.photos/id/247/1600/1200" alt="" loading="lazy" className="block h-full w-full object-cover" />
         </div>
-        <div className="absolute left-[485px] top-0 h-full w-px bg-cream/40 max-md:hidden" />
-        <div className="absolute left-0 top-[468px] h-px w-full bg-cream/40 max-md:hidden" />
-        <h2 className={`vertical-h2 absolute left-[96px] top-[120px] h-[669px] ${H} max-md:static max-md:h-auto max-md:[writing-mode:horizontal-tb] max-md:[transform:none]`}>{t("Desert born")}</h2>
-        <h3 className={`absolute left-[485px] top-[305px] w-[590px] ${LEAD} max-md:static max-md:mt-8 max-md:w-auto`}>{t("Rooted in a landscape that outlasts trends, we make stories built to stay.")}</h3>
-        <div className="absolute left-[997px] top-[494px] max-md:hidden">
+        <div className="absolute left-[485px] top-0 h-full w-px bg-cream/40 max-lg:hidden" />
+        <div className="absolute left-0 top-[468px] h-px w-full bg-cream/40 max-lg:hidden" />
+        <h2 className={`vertical-h2 absolute left-[96px] top-[120px] h-[669px] ${H} max-lg:static max-lg:h-auto max-lg:[writing-mode:horizontal-tb] max-lg:[transform:none]`}>{t("Desert born")}</h2>
+        <h3 className={`absolute left-[485px] top-[305px] w-[590px] ${LEAD} max-lg:static max-lg:mt-8 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("Rooted in a landscape that outlasts trends, we make stories built to stay.")}</h3>
+        <div className="absolute left-[997px] top-[494px] max-lg:hidden">
           <Badge w={127} h={154} stroke={12} />
         </div>
-        <p className={`absolute left-[997px] top-[725px] w-[296px] ${BODY} max-md:static max-md:mt-6 max-md:w-auto`}>{t("The desert isn't just where we live, it's how we think. Its contrast, scale and grit shape the way we tell stories: bold, direct and grounded in something real.")}</p>
-        <div className="absolute left-[485px] top-[814px] max-md:static max-md:mt-8">
+        <p className={`absolute left-[997px] top-[725px] w-[296px] ${BODY} max-lg:static max-lg:mt-6 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("The desert isn't just where we live, it's how we think. Its contrast, scale and grit shape the way we tell stories: bold, direct and grounded in something real.")}</p>
+        <div className="absolute left-[485px] top-[814px] max-lg:static max-lg:mt-8">
           <Button variant="cream">{t("About the studio")}</Button>
         </div>
         <RightRail />
@@ -563,15 +562,15 @@ function TeamScene() {
   });
   return (
     <section ref={ref} className="track" style={{ height: 5472, marginTop: -2250 }}>
-      <div ref={scene} className="scene bg-oxblood text-cream max-md:px-6 max-md:py-16">
-        <h2 className={`absolute left-[227px] top-[53px] w-[591px] ${H} text-black max-md:static max-md:w-auto`}>{t("Great stories require great teams")}</h2>
-        <div className="absolute left-[734px] top-[821px] max-md:static max-md:mt-10">
+      <div ref={scene} className="scene bg-oxblood text-cream max-lg:px-6 max-lg:py-16">
+        <h2 className={`absolute left-[227px] top-[53px] w-[591px] ${H} text-black max-lg:static max-lg:w-auto`}>{t("Great stories require great teams")}</h2>
+        <div className="absolute left-[734px] top-[821px] max-lg:static max-lg:mt-10">
           <Button variant="black">{t("Get to know the team")}</Button>
         </div>
         <RightRail />
       </div>
-      <div className="relative z-10 ml-[117px] mt-[1463px] w-[1248px] max-md:mx-6 max-md:mt-0 max-md:w-auto max-md:pb-16">
-        <motion.div className="absolute left-0 top-[-245px] h-[225px] w-[180px] max-md:hidden" animate={{ opacity: hovered === null ? 0 : 1, y: hovered === null ? 12 : 0 }} transition={{ duration: 0.25 }}>
+      <div className="relative z-10 ml-[117px] mt-[1463px] w-[1248px] max-lg:mx-6 max-lg:mt-0 max-lg:w-auto max-lg:pb-16">
+        <motion.div className="absolute left-0 top-[-245px] h-[225px] w-[180px] max-lg:hidden" animate={{ opacity: hovered === null ? 0 : 1, y: hovered === null ? 12 : 0 }} transition={{ duration: 0.25 }}>
           <img src="https://picsum.photos/id/91/480/600?grayscale" alt="" loading="lazy" className="block h-full w-full object-cover" />
         </motion.div>
         <ul onMouseLeave={() => setHovered(null)}>
@@ -610,18 +609,18 @@ function PressScene() {
   });
   return (
     <section ref={ref} className="track" style={{ height: 4608, marginTop: -2898 }}>
-      <div ref={scene} className="scene bg-cream text-black max-md:px-6 max-md:py-16">
-        <h2 className={`absolute left-[117px] top-[15px] w-[1127px] ${H} max-md:static max-md:w-auto`}>
+      <div ref={scene} className="scene bg-cream text-black max-lg:px-6 max-lg:py-16">
+        <h2 className={`absolute left-[117px] top-[15px] w-[1127px] ${H} max-lg:static max-lg:w-auto`}>
           {t("Big stories.")}
           <span className="block text-right">{t("Big buzz.")}</span>
         </h2>
-        <svg viewBox="0 0 331 188" width="248" height="141" fill="none" stroke="#3b758b" strokeWidth="16" className="absolute left-[117px] top-[189px] max-md:static max-md:mt-6 max-md:h-[70px] max-md:w-[124px]">
+        <svg viewBox="0 0 331 188" width="248" height="141" fill="none" stroke="#3b758b" strokeWidth="16" className="absolute left-[117px] top-[189px] max-lg:static max-lg:mt-6 max-lg:h-[70px] max-lg:w-[124px]">
           <path d="M12 94c50-70 100-82 153-82s103 12 154 82c-51 70-101 82-154 82S62 164 12 94z" />
           <circle cx="165" cy="94" r="38" fill="#3b758b" stroke="none" />
         </svg>
-        <h3 className={`absolute left-[117px] top-[443px] w-[295px] ${LEAD} max-md:static max-md:mt-8 max-md:w-auto`}>{t("The latest from Vistareel")}</h3>
-        <p className={`absolute left-[117px] top-[557px] w-[295px] ${BODY} max-md:static max-md:mt-4 max-md:w-auto`}>{t("News, press and behind-the-scenes stories worth talking about.")}</p>
-        <div className="absolute left-[555px] right-0 top-[443px] flex gap-9 overflow-x-auto pr-6 [scrollbar-width:none] max-md:static max-md:mt-10">
+        <h3 className={`absolute left-[117px] top-[443px] w-[295px] ${LEAD} max-lg:static max-lg:mt-8 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("The latest from Vistareel")}</h3>
+        <p className={`absolute left-[117px] top-[557px] w-[295px] ${BODY} max-lg:static max-lg:mt-4 max-lg:w-auto md:max-lg:max-w-[560px]`}>{t("News, press and behind-the-scenes stories worth talking about.")}</p>
+        <div className="absolute left-[555px] right-0 top-[443px] flex gap-9 overflow-x-auto pr-6 [scrollbar-width:none] max-lg:static max-lg:mt-10">
           {STORIES.map(([src, title, date]) => (
             <a key={title} href="#" className="block w-[439px] shrink-0 max-md:w-[300px]">
               <div className="h-[300px] w-[439px] max-md:h-[205px] max-md:w-[300px]">
@@ -632,7 +631,7 @@ function PressScene() {
             </a>
           ))}
         </div>
-        <div className="absolute left-[117px] top-[814px] max-md:static max-md:mt-10">
+        <div className="absolute left-[117px] top-[814px] max-lg:static max-lg:mt-10">
           <Button variant="teal">{t("Major press")}</Button>
         </div>
         <RightRail />
@@ -661,21 +660,21 @@ function ContactScene() {
   return (
     <section ref={ref} className="track" style={{ height: 3600, marginTop: -2475 }}>
       <div ref={scene} className="scene">
-        <div ref={content} className="flex h-full origin-center flex-col max-md:h-auto" onMouseLeave={() => setExpanded(null)}>
+        <div ref={content} className="flex h-full origin-center flex-col max-lg:h-auto" onMouseLeave={() => setExpanded(null)}>
           {BANDS.map((b, i) => (
             <motion.div
               key={b.line1}
               onMouseEnter={() => setExpanded(i)}
-              className={`overflow-hidden ${b.bg} ${b.fg} max-md:min-h-[200px] max-md:py-10`}
+              className={`overflow-hidden ${b.bg} ${b.fg} max-lg:min-h-[200px] max-lg:py-10`}
               animate={{ flexBasis: expanded === i ? "773px" : "300px" }}
               transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             >
-              <div className="relative h-[300px] max-md:h-auto max-md:px-6">
-                <h2 className={`absolute left-[102px] top-[60px] ${H} max-md:static`}>{t(b.line1)}</h2>
-                <Arrow size={140} className="absolute right-[102px] top-[82px] max-md:hidden" />
+              <div className="relative h-[300px] max-lg:h-auto max-lg:px-6">
+                <h2 className={`absolute left-[102px] top-[60px] ${H} max-lg:static`}>{t(b.line1)}</h2>
+                <Arrow size={140} className="absolute right-[102px] top-[82px] max-lg:hidden" />
               </div>
-              <div className="pb-[60px] pl-[102px] max-md:px-6">
-                <h3 className={`w-[1058px] ${BIG} max-md:w-auto max-md:text-[56px]`}>{t(b.line2)}</h3>
+              <div className="pb-[60px] pl-[102px] max-lg:px-6">
+                <h3 className={`w-[1058px] ${BIG} max-lg:w-auto max-lg:text-[56px] md:max-lg:text-[88px]`}>{t(b.line2)}</h3>
                 <div className="mt-10">
                   <Button variant="black">{t(b.button)}</Button>
                 </div>
@@ -710,13 +709,13 @@ function Footer() {
   const col = "mt-3 flex flex-col font-display text-[27px] uppercase leading-[0.85]";
   return (
     <footer ref={ref} className="track" style={{ height: 2025, marginTop: -2025 }}>
-      <div ref={scene} className="scene pinstripe-cream bg-black text-[12px] text-cream max-md:px-6 max-md:py-16">
-        <div ref={content} className="absolute inset-0 max-md:static">
-        <Wordmark className={`absolute left-[102px] top-[55px] text-[180px] max-md:static max-md:text-[72px]`} />
-        <div className="absolute left-[899px] top-[36px] w-[505px] max-md:static max-md:mt-10 max-md:w-auto">
+      <div ref={scene} className="scene pinstripe-cream bg-black text-[12px] text-cream max-lg:px-6 max-lg:py-16">
+        <div ref={content} className="absolute inset-0 max-lg:static">
+        <Wordmark className={`absolute left-[102px] top-[55px] text-[180px] max-lg:static max-lg:text-[72px] md:max-lg:text-[120px]`} />
+        <div className="absolute left-[899px] top-[36px] w-[505px] max-lg:static max-lg:mt-10 max-lg:w-auto">
           <h3 className="font-sans text-[16.5px] font-normal">{t("Address")}</h3>
           <p className="mt-3 font-display text-[27px] uppercase leading-[0.85] tracking-[-0.02em]">410 West Canyon Road, Suite 200, Moab, UT 84532</p>
-          <div className="mt-[70px] grid grid-cols-[215px_1fr] max-md:mt-10 max-md:grid-cols-2">
+          <div className="mt-[70px] grid grid-cols-[215px_1fr] max-lg:mt-10 max-lg:grid-cols-2">
             <div>
               <h3 className="font-sans text-[16.5px] font-normal">{t("Explore")}</h3>
               <div className={col}>
@@ -739,13 +738,13 @@ function Footer() {
             </div>
           </div>
         </div>
-        <div className="absolute left-[985px] top-[793px] max-md:static max-md:mt-10">
+        <div className="absolute left-[985px] top-[793px] max-lg:static max-lg:mt-10">
           <h3 className="font-sans text-[16.5px] font-normal">{t("Say hello")}</h3>
           <a href="#" className="font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[32px]">
-            hello@vistareel.tv
+            hello@vistareel.example
           </a>
         </div>
-        <div className="absolute bottom-[18px] left-[102px] flex gap-[75px] font-sans text-[10.5px] font-medium max-md:static max-md:mt-10 max-md:gap-8">
+        <div className="absolute bottom-[18px] left-[102px] flex gap-[75px] font-sans text-[10.5px] font-medium max-lg:static max-lg:mt-10 max-lg:gap-8">
           <span>{t("Copyright © Vistareel 2026")}</span>
           <a href="#">{t("Privacy")}</a>
         </div>
