@@ -19,6 +19,26 @@ export function combine(pages) {
   return { state, lines: state === "pass" ? lines("pass") : [...lines("fail"), ...lines("none").map((l) => (state === "fail" ? `没跑到:${l}` : l))] };
 }
 
+/**
+ * 一次点击的结果。`landed` 由页面自己记:点击真的落在那个东西上。点到了返回 null;被盖住是没过;
+ * 页面太慢这类没点成的是没跑,不能怪模板。
+ */
+export function clickProblem({ landed, covered, why }) {
+  if (landed) return null;
+  return covered ? { state: "fail", text: "被别的东西挡住,点不到" } : { state: "none", text: `没点成:${why || "点击没有落在它上面"}` };
+}
+
+/** 关菜单试过的几次合成一个结论。`left` 是最后还看得见的菜单链接。`key` 是按键(Esc),不算点到,它没关上说明不了什么 */
+export function closeResult(tries, left = []) {
+  const done = tries.find((t) => t.closed);
+  if (done) return { state: "pass", text: `${done.how}关上` };
+  const landed = tries.filter((t) => t.landed);
+  if (landed.length) return { state: "fail", text: `打开以后关不上:${landed.map((t) => t.how).join("、")}点到了,还看得见${left.map((l) => `「${l}」`).join("")}` };
+  const clicks = tries.filter((t) => !t.key).map((t) => ({ how: t.how, ...clickProblem(t) }));
+  const worst = clicks.find((c) => c.state === "fail") ?? clicks[0];
+  return { state: worst.state, text: `${worst.state === "fail" ? "打开以后关不上" : "没试成关上"}:${worst.how}${worst.text}` };
+}
+
 /** 子进程写的结果。只有正常退出并且写明是「过」的才算过,其余一律是没跑 */
 export function readUse(status, text) {
   if (status === null) return { state: "none", lines: ["到了时间上限还没跑完,或者进程被中断"] };

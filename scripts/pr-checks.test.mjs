@@ -298,6 +298,22 @@ test("几页合成一个结果:有一页没过算没过,有一页没跑不能算
   assert.equal(using.combine([]).state, "none");
 });
 
+test("菜单点击:点到了没用才算没过,没点成算没跑并带原因", () => {
+  const slow = { landed: false, covered: false, why: "Timeout 8000ms exceeded." }, covered = { landed: false, covered: true, why: "Timeout" }, hit = { landed: true, covered: false, why: "" };
+  assert.equal(using.clickProblem(hit), null);
+  assert.equal(using.clickProblem({ ...slow, landed: true }), null, "报了超时但页面收到了点击,算点到");
+  assert.deepEqual(using.clickProblem(covered), { state: "fail", text: "被别的东西挡住,点不到" });
+  assert.deepEqual(using.clickProblem(slow), { state: "none", text: "没点成:Timeout 8000ms exceeded." });
+
+  const button = { how: "再点菜单按钮" }, cross = { how: "点关闭按钮" }, esc = { how: "按 Esc ", key: true, closed: false };
+  assert.deepEqual(using.closeResult([{ ...button, ...hit, closed: true }]), { state: "pass", text: "再点菜单按钮关上" });
+  assert.deepEqual(using.closeResult([{ ...button, ...covered, closed: false }, { ...esc, closed: true }]), { state: "pass", text: "按 Esc 关上" });
+  assert.deepEqual(using.closeResult([{ ...button, ...hit, closed: false }, esc], ["One", "Two"]), { state: "fail", text: "打开以后关不上:再点菜单按钮点到了,还看得见「One」「Two」" });
+  assert.deepEqual(using.closeResult([{ ...button, ...slow, closed: false }, esc], ["One"]), { state: "none", text: "没试成关上:再点菜单按钮没点成:Timeout 8000ms exceeded." });
+  assert.equal(using.closeResult([{ ...button, ...slow, closed: false }, { ...cross, ...covered, closed: false }, esc]).state, "fail", "被挡住仍是没过");
+  assert.equal(using.closeResult([{ ...button, ...slow, closed: false }, { ...cross, ...hit, closed: false }, esc]).state, "fail", "有一次点到了还开着就是没过");
+});
+
 test("菜单按钮的认法和关卡第 14 项一样", async () => {
   const gate = await readFile(path.join(repo, ".claude/skills/site-to-template/scripts/gate/usability-checks.mjs"), "utf8");
   const line = gate.split("\n").find((l) => l.includes("const isMenu ="));
