@@ -55,8 +55,8 @@ Add this exact CSS for the footer gradient and the wordmark:
 
 4. The Footer (`<footer>`):
 - Container: `<footer className="sun-glow relative">` with `<div className="footer-container mx-auto w-[calc(100%-30px)] pt-[46px] md:w-[96%] md:pt-20">`.
-- Top grid: `<div className="grid grid-cols-2 gap-4 pb-[30px] md:grid-cols-[2.5fr_1fr_1fr_1fr] md:gap-x-16 md:gap-y-4 md:pb-8">`.
-  - Newsletter column: `<div className="col-span-2 pb-[30px] md:col-span-1 md:border-r md:border-ink md:pb-0 md:pr-16">`:
+- Top grid: `<div className="grid grid-cols-2 gap-4 pb-[30px] md:grid-cols-3 md:gap-x-16 md:gap-y-10 md:pb-8 lg:grid-cols-[2.5fr_1fr_1fr_1fr] lg:gap-y-4">`.
+  - Newsletter column: `<div className="col-span-2 pb-[30px] md:col-span-3 md:pb-0 lg:col-span-1 lg:border-r lg:border-ink lg:pr-16">`:
     - Heading `<h3 className="mb-4 text-[12px] font-bold uppercase leading-[1.5] tracking-[1.6px]">Newsletter</h3>`
     - Text `<p className="mb-4 text-[14.4px] leading-[1.4]">Get a short note each month on new programs and care tips.</p>`
     - Form `<form className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4" onSubmit={(e) => e.preventDefault()}>`: input `<input type="email" aria-label="Email address" placeholder="Your email address" className="h-[42px] w-full border-0 border-b border-ink bg-transparent py-2 text-[14.4px] outline-none placeholder:text-ink md:h-11 md:w-[329px]" />` and button `<button type="submit" className="h-[50px] w-full rounded-full border border-ink bg-transparent px-5 text-[12px] uppercase tracking-[1.6px] transition-colors duration-300 ease-[cubic-bezier(0.215,0.61,0.355,1)] hover:bg-ink hover:text-pearl md:h-11 md:w-[131px]">Sign up</button>`
@@ -72,7 +72,8 @@ Add this exact CSS for the footer gradient and the wordmark:
 
 5. Responsive Notes:
 - The container is 96% of the viewport at every width from `md` up, with no max width, so on 1920px and 2560px screens the columns spread out and the wordmark keeps growing with the viewport.
-- `md` and up: four columns `2.5fr 1fr 1fr 1fr` with 64px column gaps; the newsletter column has a 1px #1b1b1b right rule and 64px right padding; input and button sit in one row; legal row is horizontal.
+- `lg` (1024px) and up: four columns `2.5fr 1fr 1fr 1fr` with 64px column gaps; the newsletter column has a 1px #1b1b1b right rule and 64px right padding; input and button sit in one row; legal row is horizontal.
+- `md` to `lg` (768px to 1023px): the newsletter takes the full first row, still with input and button in one row and no rule beside it; the three link columns share the second row equally.
 - Below `md`: the newsletter column spans both columns, with input and button stacked full width (button 50px tall) and the legal items stacked; the three link columns flow into a 2-column grid (16px gap); the wordmark still spans the full width in one line, scaled from `100vw`.
 - Respect `prefers-reduced-motion`: drop the hover transitions.
 

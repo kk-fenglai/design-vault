@@ -106,8 +106,8 @@ function Footer() {
   return (
     <footer className="sun-glow relative">
       <div className="footer-container mx-auto w-[calc(100%-30px)] pt-[46px] md:w-[96%] md:pt-20">
-        <div className="grid grid-cols-2 gap-4 pb-[30px] md:grid-cols-[2.5fr_1fr_1fr_1fr] md:gap-x-16 md:gap-y-4 md:pb-8">
-          <div className="col-span-2 pb-[30px] md:col-span-1 md:border-r md:border-ink md:pb-0 md:pr-16">
+        <div className="grid grid-cols-2 gap-4 pb-[30px] md:grid-cols-3 md:gap-x-16 md:gap-y-10 md:pb-8 lg:grid-cols-[2.5fr_1fr_1fr_1fr] lg:gap-y-4">
+          <div className="col-span-2 pb-[30px] md:col-span-3 md:pb-0 lg:col-span-1 lg:border-r lg:border-ink lg:pr-16">
             <h3 className={HEADING}>{t("Newsletter")}</h3>
             <p className="mb-4 text-[14.4px] leading-[1.4]">{t("Get a short note each month on new programs and care tips.")}</p>
             <form className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4" onSubmit={(e) => e.preventDefault()}>
