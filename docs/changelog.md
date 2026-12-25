@@ -3,7 +3,7 @@
 ## 2026-12-25 · 10 个模板的占位邮箱和电话不再像真的,3 个模板的菜单能打开
 
 - 10 个模板的联系邮箱改成 `名字@品牌名.example`(Kestrel 的客户用公司名,Halftone 的输入框提示用 `you@example.com`)。Ostra & Lind 的 3 个电话改成 `555-01xx`,Kestrel 的 11 个号码中间打星号
-- Galeward、Halden Peaks、Leon Vasari 的菜单按钮原来没有接任何动作。现在手机上点开就是页面原有的导航,可用 Escape 关、可用键盘操作,点链接后收起。Halden 和 Leon 在电脑上导航本来就看得见,多余的菜单按钮删掉了
+- Galeward、Halden Peaks、Leon Vasari 的菜单按钮原来没有接任何动作。现在手机上点开就是页面原有的导航,可用 Escape 关、可用键盘操作,点链接后收起。Halden 和 Leon 在电脑上导航本来就看得见,多余的菜单按钮删掉了,Leon 的封面重截
 - `site-to-template` 的 SKILL.md 写明占位邮箱和电话怎么写。「联系方式」检查等其余模板换完再加
 - 线上的模板没有替换
 
