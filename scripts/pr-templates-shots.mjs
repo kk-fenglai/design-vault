@@ -1,12 +1,14 @@
 // 模板改前改后的整页截图。一屏一屏滚着截再拼成一张:滚动转场、固定画面的模板,直接截整页只看得到第一屏。
-// 拼图从上到下、再从左到右。宽度和语言同 finish-checks.mjs 的 VIEWS。
+// 拼图从上到下、再从左到右。宽度和语言见 pr-templates-moves.mjs 的 SHOT_VIEWS。
+// 手机和电脑宽度还比每个元素改前改后的位置,写进 moves.json。
 //   node pr-templates-shots.mjs <改前目录> <改后目录> <输出目录>    改前目录不存在 = 新模板
 //   node pr-templates-shots.mjs --fonts                            只确认中文字体用上了
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { launch, servePackage } from "../.claude/skills/site-to-template/scripts/gate/browser.mjs";
-import { allLoaded, VIEWS } from "../.claude/skills/site-to-template/scripts/gate/finish-checks.mjs";
+import { allLoaded } from "../.claude/skills/site-to-template/scripts/gate/finish-checks.mjs";
+import { boxesOf, compare, MOVE_VIEWS, SHOT_VIEWS } from "./pr-templates-moves.mjs";
 
 const MAX_SCREENS = 24;
 const PER_COLUMN = 4;
@@ -76,10 +78,13 @@ async function screensOf(page, height) {
   return { shots, full };
 }
 
-async function shootSide(browser, dir, side, out, sparse) {
+/** 量不成不能连累截图,原因写进报告 */
+const measure = (page) => page.evaluate(boxesOf).then((boxes) => ({ boxes }), (e) => ({ error: e.message.split("\n")[0] }));
+
+async function shootSide(browser, dir, side, out, sparse, measured) {
   const served = await servePackage(dir);
   try {
-    for (const { width, height, langs } of VIEWS) {
+    for (const { width, height, langs } of SHOT_VIEWS) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "no-preference" });
       const page = await context.newPage();
       await page.goto(served.url, { waitUntil: "load", timeout: 60_000 });
@@ -104,7 +109,14 @@ async function shootSide(browser, dir, side, out, sparse) {
           await page.waitForTimeout(800);
           await page.evaluate(() => document.fonts.ready.then(() => {}));
         }
+        const view = `${width}-${lang}`, wanted = MOVE_VIEWS.includes(view);
+        if (wanted) measured[view] = { first: await measure(page) };
         const { shots, full } = await screensOf(page, height);
+        if (wanted && side === "before") {
+          await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+          await page.waitForTimeout(1000);
+          measured[view].again = await measure(page);
+        }
         const image = await sheet(browser, shots, { width, height });
         const file = `${width}-${lang}-${side}.jpg`;
         await writeFile(path.join(out, file), image);
@@ -119,16 +131,25 @@ async function shootSide(browser, dir, side, out, sparse) {
   }
 }
 
+function movesOf(was, now) {
+  return Object.fromEntries(MOVE_VIEWS.map((view) => {
+    const parts = { "改前": was[view]?.first, "改前第二次": was[view]?.again, "改后": now[view]?.first };
+    const bad = Object.entries(parts).find(([, m]) => !m?.boxes);
+    return [view, bad ? { error: `${bad[0]}没有量到${bad[1]?.error ? `:${bad[1].error}` : ""}` } : compare(was[view].first.boxes, was[view].again.boxes, now[view].first.boxes)];
+  }));
+}
+
 async function shoot(before, after, out) {
   await mkdir(out, { recursive: true });
   const browser = await launch();
-  const sparse = [];
+  const sparse = [], old = {}, fresh = {}, isNew = !existsSync(before);
   try {
     const [was, now] = await Promise.allSettled([
-      existsSync(before) ? shootSide(browser, before, "before", out, sparse) : console.log("新模板,没有改前"),
-      shootSide(browser, after, "after", out, sparse),
+      isNew ? console.log("新模板,没有改前") : shootSide(browser, before, "before", out, sparse, old),
+      shootSide(browser, after, "after", out, sparse, fresh),
     ]);
     if (sparse.length) await writeFile(path.join(out, "sparse.json"), JSON.stringify(sparse));
+    await writeFile(path.join(out, "moves.json"), JSON.stringify(isNew ? { isNew } : movesOf(old, fresh), null, 1));
     // 改前的页面可能本来就是坏的,不拦这次修改
     if (was.status === "rejected") console.log(`改前没截全:${was.reason.message.split("\n")[0]}`);
     if (now.status === "rejected") console.log(`改后没截全:${now.reason.message.split("\n")[0]}`);

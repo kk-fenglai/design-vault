@@ -8,6 +8,7 @@ import path from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import * as checker from "./pr-templates-check.mjs";
+import * as geometry from "./pr-templates-moves.mjs";
 import * as planner from "./pr-templates-plan.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
@@ -77,13 +78,14 @@ const cut = { type: "text-cut", width: 1280, lang: "zh", text: "新闻", amount:
 const edge = (amount) => ({ type: "edge-gap", width: 390, lang: "en", text: "Hi", amount });
 
 /** 用假的扫描和截图跑一遍,返回退出码和报告 */
-async function check({ templates = ["one"], scan = () => rows(), shots = 0, sparse, fonts = 0, self = true } = {}) {
+async function check({ templates = ["one"], scan = () => rows(), shots = 0, sparse, moves, fonts = 0, self = true } = {}) {
   const dir = await newDir();
   const opened = [], log = [];
   const runNode = (args) => {
     if (args[1] === "--fonts") return fonts;
     if (/shots\.mjs$/.test(args[0])) {
       if (sparse) writeFileSync(path.join(args[3], "sparse.json"), JSON.stringify(sparse));
+      if (moves !== undefined) writeFileSync(path.join(args[3], "moves.json"), typeof moves === "string" ? moves : JSON.stringify(moves));
       return shots;
     }
     const out = args[args.indexOf("--out") + 1];
@@ -120,6 +122,39 @@ test("隔着截的整页截图逐张写在报告里,不算不通过", async () =
   assert.equal(code, 0);
   assert.match(report, /- 说明 隔着截的整页截图,中间有没截到的地方:1366-en-after\.jpg\(整页 25 屏,截了 24 屏\)/);
   assert.doesNotMatch((await check()).report, /隔着截/);
+});
+
+const el = (left, what = "a「Work」", style = "16px") => ({ box: [left, 0, 100, 20], style, what });
+const page = (change = {}) => ({ "": el(0, "body"), ">A0": el(10), ">P1": el(20, "p「Hi」"), ">DIV2": el(30, "div「滚动条」"), ...change });
+const measured = (after, again = page()) => Object.fromEntries(geometry.MOVE_VIEWS.map((v) => [v, geometry.compare(page(), again, after)]));
+
+test("位置差:动了的写出来,不让检查变红;没动写 0", async () => {
+  const { code, report } = await check({ moves: measured(page({ ">A0": el(14.5), ">P1": el(20, "p「Hi」", "18px"), ">B3": el(1, "b「新」") })) });
+  assert.equal(code, 0, report);
+  for (const view of geometry.MOVE_VIEWS) assert.ok(report.includes(`- 说明 位置差 ${view}:比了 4 个元素,动了 2 个,最大差 4.5px,多了 1 个,少了 0 个,自己会动的剔除 0 个。动得最多的:a「Work」 10,0,100,20 → 14.5,0,100,20;p「Hi」`), report);
+  assert.match(report, /16px → 18px/);
+  assert.match((await check({ moves: measured(page()) })).report, /位置差 390-zh:比了 4 个元素,动了 0 个,最大差 0px,多了 0 个,少了 0 个,自己会动的剔除 0 个\n/);
+});
+
+test("位置差:改前两次就不一样的不算,写出剔除了几个;元素不见了算少了", () => {
+  const { restless, moved, compared, gone } = geometry.compare(page(), page({ ">DIV2": el(80) }), { "": el(0, "body"), ">A0": el(10), ">DIV2": el(300) });
+  assert.deepEqual({ restless, moved, compared, gone }, { restless: 1, moved: 0, compared: 2, gone: 1 });
+});
+
+test("位置差没量成时写「没量成」,不能当成 0;新模板没有改前", async () => {
+  const failed = { ...measured(page()), "390-en": { error: "改后没有量到" }, "1280-en": geometry.compare({}, {}, {}) };
+  delete failed["1440-en"];
+  const { code, report } = await check({ moves: failed });
+  assert.equal(code, 0);
+  assert.match(report, /位置差 390-en:没量成\(改后没有量到\)/);
+  for (const view of ["1280-en", "1440-en"]) assert.match(report, new RegExp(`位置差 ${view}:没量成`));
+  for (const moves of [undefined, "{坏了"]) assert.equal((await check({ moves })).report.match(/没量成/g).length, geometry.MOVE_VIEWS.length);
+  assert.match((await check({ moves: { isNew: true } })).report, /新模板,没有改前可以比/);
+});
+
+test("截图的宽度包含检查的全部宽度,量位置的宽度都会打开", () => {
+  const shot = geometry.SHOT_VIEWS.flatMap((v) => v.langs.map((l) => `${v.width}-${l}`));
+  for (const view of [...Object.values(VIEWS).flat(), ...geometry.MOVE_VIEWS, "768-zh", "1023-en", "1023-zh", "1152-en"]) assert.ok(shot.includes(view), view);
 });
 
 test("第 16、17、20、22 项不通过是红的,写出是哪句字", async () => {

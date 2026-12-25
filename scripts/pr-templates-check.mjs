@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { selfCheck } from "./live-scan-check.mjs";
 import { clean, NOTES, parse, problemOf, PROBLEMS, UNFINISHED } from "./live-scan-report.mjs";
+import { moveLines } from "./pr-templates-moves.mjs";
 import { changedTemplates, laneOf } from "./pr-templates-plan.mjs";
 
 const here = (file) => fileURLToPath(new URL(file, import.meta.url));
@@ -14,7 +15,7 @@ const SHOTS = here("./pr-templates-shots.mjs");
 /** 5 个宽度,每个最多 120 秒(quality-scan 的默认值),另留 1 分钟开关浏览器 */
 const SCAN_MS = 11 * 60_000;
 /** 3D 模板没有显卡很慢,Melli 改前改后两份在 GitHub 上要 5 分多钟 */
-const SHOTS_MS = 12 * 60_000;
+const SHOTS_MS = 15 * 60_000;
 const SHOWN = 8;
 
 const node = (args, timeout) => spawnSync(process.execPath, args, { stdio: "inherit", timeout }).status;
@@ -40,7 +41,7 @@ function examples(raw) {
   return found;
 }
 
-export function judge(name, raw, shotsOk, sparse) {
+export function judge(name, raw, shotsOk, sparse, moves) {
   const lines = clean(name, raw);
   const said = examples(raw);
   const types = [...new Set(lines.map((l) => l.type))];
@@ -52,7 +53,7 @@ export function judge(name, raw, shotsOk, sparse) {
     name,
     failed: [...types.filter((t) => !passes(t)).map(describe), ...(shotsOk ? [] : ["整页截图没截全,原因在日志里"])],
     reminders: types.filter(passes).map(describe),
-    notes: sparse.length ? [`隔着截的整页截图,中间有没截到的地方:${sparse.join(",")}`] : [],
+    notes: [...(sparse.length ? [`隔着截的整页截图,中间有没截到的地方:${sparse.join(",")}`] : []), ...moveLines(moves).map(oneLine)],
   };
 }
 
@@ -91,7 +92,8 @@ export async function run({ names, inbox, baseInbox, out, work, log, env = {}, r
     const shotsOk = runNode([SHOTS, path.join(baseInbox, name), path.join(inbox, name), result], SHOTS_MS) === 0;
     log(`${name}:检查 ${Math.round((scanned - started) / 1000)} 秒,截图 ${Math.round((Date.now() - scanned) / 1000)} 秒`);
     const sparse = JSON.parse(await readFile(path.join(result, "sparse.json"), "utf8").catch(() => "[]"));
-    results.push(judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk, sparse));
+    const moves = await readFile(path.join(result, "moves.json"), "utf8").then(JSON.parse).catch(() => null);
+    results.push(judge(name, await readFile(raw, "utf8").catch(() => ""), shotsOk, sparse, moves));
   }
   const text = toMarkdown(results);
   await writeFile(path.join(out, "report.md"), text);
