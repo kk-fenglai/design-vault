@@ -2,7 +2,6 @@
 // This list only gets shorter: take a template out when it is fixed, never add one. When it is empty, delete this file and what uses it.
 export const KNOWN_CSS_TEXT = [
   "deonlibra.com-20261103",
-  "dirtyvine.com-20261103",
   "greenlock.io-20261107",
   "menudurable.ca-20261103",
   "westcoasttas.com.au-20261104",

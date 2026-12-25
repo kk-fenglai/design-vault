@@ -20,8 +20,6 @@ const ALWAYS = [
 const ONLY_IN = [
   { dir: "", email: /^test@gmail\.com$/ }, // 本机测试账号
   { dir: "mobile/src/", email: /@(b\.co|studio\.com)$/i }, // App 测试数据和输入框提示
-  // 以下模板的占位邮箱还没换成 .example,修平板排版时一起换,第四组模板做完后这几行应该全部删掉
-  { dir: "template-inbox/dirtyvine.com-20261103/", email: /@email\.com$/ },
 ];
 
 const isPublic = (email) => email === siteConfig.terms.contactEmail || ALWAYS.some((rule) => rule.test(email));
