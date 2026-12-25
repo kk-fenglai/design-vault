@@ -140,7 +140,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 
 12. The Contact scene (`<section className="track">`, track height 3600px, `margin-top: -2475px`):
 - Scene container: `scene` with `clip-path: polygon(0 F, 100% F, 100% 100%, 0 100%)` where `F` goes from `100%` at progress 0 to `0%` at progress 0.58. The bands wrapper (the `flex h-full flex-col` block) gets `transform-origin: 50% 50%` and `transform: translateY(−360px × k) scale(1 − 0.15 × k)` where `k = (clamp((progress − 0.58) / 0.42, 0, 1))²`: while the footer rises over it the contact content shrinks toward the centre and lifts.
-- Layout: three stacked bands (`flex flex-col h-full`), each a `motion.div` with `animate={{ flexBasis: expanded ? "773px" : "300px" }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}` and `overflow-hidden`; the band whose pointer is over it is expanded (none expanded by default; below `lg` every band is `min-h-[200px]` and the second line is always visible).
+- Layout: three stacked bands (`flex flex-col h-full`), each a `motion.div` with `animate={{ flexBasis: expanded ? "773px" : "300px" }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}` and `overflow-hidden`; the band whose pointer is over it is expanded (none expanded by default; below `lg` every band is `min-h-[200px]` and the second line is always visible; between 768 and 1023 add `md:max-lg:!basis-auto` so each band grows to its content and the whole button shows).
 - Bands, in this order (background / text color / line 1 / line 2 / button label):
   1. `bg-oxblood text-orange` — "Contact" — "Get in touch with us" — "Send a note"
   2. `bg-teal text-cream` — "Pitch us" — "Your ideas are welcome" — "Pitch an idea"
@@ -152,7 +152,7 @@ There is no centered container. Scene content is positioned inside the 1440×900
 - Content:
   - Wordmark `absolute left-[102px] top-[55px] font-display text-[180px] uppercase leading-[0.85] tracking-[-0.02em]`: "Vista" (line break) "Reel".
   - Right column `absolute left-[899px] top-[36px] w-[505px]`: "Address" (`font-sans text-[16.5px]`), then "410 West Canyon Road, Suite 200, Moab, UT 84532" (`mt-3 font-display text-[27px] uppercase leading-[0.85] tracking-[-0.02em]`); `mt-[70px] grid grid-cols-[215px_1fr]`: column 1 "Explore" (`font-sans text-[16.5px]`) over Work, About, Team, Casting, Press (`mt-3 flex flex-col font-display text-[27px] uppercase leading-[0.85]`); column 2 "Follow us" over Instagram, Vimeo, LinkedIn (same classes).
-  - "Say hello" at `absolute left-[985px] top-[793px] font-sans text-[16.5px]` and "hello@vistareel.example" directly under it (`font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em]`).
+  - "Say hello" at `absolute left-[720px] top-[793px] font-sans text-[16.5px]` (far enough left that the address clears the right rail) and "hello@vistareel.example" directly under it (`font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[32px]`, 12px lower on tablets with `md:max-lg:mt-3 md:max-lg:inline-block`).
   - Bottom-left `absolute left-[102px] bottom-[18px] flex gap-[75px] font-sans text-[10.5px] font-medium`: "Copyright © Vistareel 2026" and "Privacy".
 - Below `lg`: `px-6 py-16`, wordmark 72px (120px from `md`), then the columns stacked (`mt-10`), email 54px (32px below `md`), copyright row.
 

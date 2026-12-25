@@ -665,7 +665,7 @@ function ContactScene() {
             <motion.div
               key={b.line1}
               onMouseEnter={() => setExpanded(i)}
-              className={`overflow-hidden ${b.bg} ${b.fg} max-lg:min-h-[200px] max-lg:py-10`}
+              className={`overflow-hidden ${b.bg} ${b.fg} max-lg:min-h-[200px] max-lg:py-10 md:max-lg:!basis-auto`}
               animate={{ flexBasis: expanded === i ? "773px" : "300px" }}
               transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
             >
@@ -738,9 +738,9 @@ function Footer() {
             </div>
           </div>
         </div>
-        <div className="absolute left-[985px] top-[793px] max-lg:static max-lg:mt-10">
+        <div className="absolute left-[720px] top-[793px] max-lg:static max-lg:mt-10">
           <h3 className="font-sans text-[16.5px] font-normal">{t("Say hello")}</h3>
-          <a href="#" className="font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[32px]">
+          <a href="#" className="font-display text-[54px] uppercase leading-[0.85] tracking-[-0.02em] max-md:text-[32px] md:max-lg:mt-3 md:max-lg:inline-block">
             hello@vistareel.example
           </a>
         </div>
