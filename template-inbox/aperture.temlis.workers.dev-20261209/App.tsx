@@ -115,7 +115,7 @@ const ZH: Record<string, string> = {
   "This Season?": "就在这一季？",
   "Email*": "邮箱*",
   "Message*": "留言*",
-  "you@studio.com": "you@studio.com",
+  "you@example.com": "you@example.com",
   "Tell us about your sitting": "说说你想拍什么",
   "Send Inquiry": "发送咨询",
   "Please add your email and a short message.": "请填写邮箱和简短留言。",
@@ -798,7 +798,7 @@ function ContactForm() {
     >
       <label className="font-display text-[24px] leading-none text-white">
         {t("Email*")}
-        <input className="field" type="email" name="email" required placeholder={t("you@studio.com")} />
+        <input className="field" type="email" name="email" required placeholder={t("you@example.com")} />
       </label>
       <label className="font-display text-[24px] leading-none text-white">
         {t("Message*")}
