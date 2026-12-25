@@ -28,6 +28,11 @@ html[lang="zh-CN"] .scene-sub, html[lang="zh-CN"] .panel-label { font-weight: 70
 .lang-group { display: inline-flex; height: 36px; align-items: center; padding: 0 4px; }
 .lang-group button { height: 28px; padding: 0 8px; border-radius: 9999px; font: 600 12px/1 "Inter", "Noto Sans SC", sans-serif; color: #10100f; background: transparent; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .lang-group button[aria-pressed="true"] { background: #26292a; color: #ffffff; }
+.menu-button[aria-expanded="true"] { background: #26292a; color: #ffffff; }
+@media (max-width: 1023.98px) {
+  .site-nav.open { position: absolute; top: 52px; left: 8px; right: 8px; display: flex; flex-direction: column; align-items: stretch; gap: 0; height: auto; padding: 8px 16px; background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0; }
+  .site-nav.open a { padding: 8px 0; font-size: 24px; line-height: 28px; font-weight: 600; }
+}
 */
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -272,6 +277,20 @@ function Stage({ scene, lazy = true, first = false }: { scene: Scene; lazy?: boo
 function Nav() {
   const t = useT();
   const { lang, setLang } = useContext(LangContext);
+  const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    nav.current?.querySelector("a")?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[52px] p-2">
       <div className="flex w-full items-center justify-between gap-1 lg:gap-2">
@@ -283,14 +302,14 @@ function Nav() {
             </svg>
             <span className="text-sm font-bold tracking-tight">GALEWARD</span>
           </a>
-          <nav className="pill hidden h-9 items-center gap-8 px-4 lg:flex">
+          <nav ref={nav} id="site-nav" className={`site-nav pill hidden h-9 items-center gap-8 px-4 lg:flex ${open ? "open" : ""}`}>
             {NAV_LINKS.map((l) => (
-              <a key={l} href="#" className="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">
+              <a key={l} href="#" onClick={() => setOpen(false)} className="text-sm font-normal uppercase tracking-tight transition-all duration-200 hover:underline hover:underline-offset-2">
                 {t(l)}
               </a>
             ))}
           </nav>
-          <button type="button" className="pill inline-flex h-9 items-center px-3 text-sm uppercase lg:hidden">
+          <button ref={menuButton} type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)} className="menu-button pill inline-flex h-9 items-center px-3 text-sm uppercase lg:hidden">
             {t("Menu")}
           </button>
         </div>
