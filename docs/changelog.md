@@ -1,5 +1,15 @@
 # 更改记录
 
+## 2026-12-25 · 10 个模板在平板上看得全
+
+- 平板竖屏(768 宽起)原来直接用电脑的排法,放不下。现在这 10 个模板在平板上有自己的排法,字不再冲出屏幕、互相压住或压在照片上:Keel、Lumenroot、Sunmere、Orsa、Office of Fine Signals、Ovelle、Braidline、Grillfolk、Vistareel、Burlwood。文案和链接没有动
+- 其中 7 个在 1024 到 1279 宽的小电脑上也跟着变了,因为同一套排法在那里也放不下:Keel、Lumenroot、Office of Fine Signals、Ovelle、Braidline、Grillfolk、Burlwood
+- Vistareel 的联系邮箱换成 `hello@vistareel.example`,邮箱检查的放行名单删掉对应一行
+- Keel、Vistareel、Grillfolk 给用户复制的样式改成能直接编译的 `@import`,旧模板放行名单从 12 个减到 9 个
+- PR 的模板检查多截 4 个宽度的图(768 中文、1023 中英文、1152 英文),并逐个元素比较手机和电脑宽度改前改后的位置,写进报告。只写不拦
+- 字压字还没有自动检查,之后单独加
+- 线上的模板没有替换
+
 ## 2026-12-25 · 整理部署文档,加一个邮箱检查
 
 - 部署文档和旧记录有几处说法改清楚,步骤没有变
