@@ -274,7 +274,7 @@ function Footer() {
           <Decode key={lang} text={t("Small, thoughtful games, made slowly, one at a time.")} run={seen} zh={lang === "zh"} />
         </p>
         <div className="mt-[63px] flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href="mailto:hello@tumbolo.games" className="mail pointer-events-auto font-display text-[24px] font-extrabold leading-[1.55] tracking-[-0.03em] md:text-[38.4px]">hello@tumbolo.games</a>
+          <a href="mailto:hello@tumbolo.example" className="mail pointer-events-auto font-display text-[24px] font-extrabold leading-[1.55] tracking-[-0.03em] md:text-[38.4px]">hello@tumbolo.example</a>
           <ul className="flex gap-2">
             {SOCIAL.map(({ label, Icon }) => (
               <li key={label}>
