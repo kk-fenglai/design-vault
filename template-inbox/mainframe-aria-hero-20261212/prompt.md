@@ -50,7 +50,7 @@ Everything uses `var(--font-body)` except the logo text, which uses `var(--font-
 - **Links (centre, from 768px).** One run of text at 23px, line-height 1.2: `Labs, Studio, Openings, Shop`. Each word is a link and the `, ` separators are plain spans. Links fade to opacity 0.6 on hover (0.15s).
 - **Right (from 768px).** Flex row, gap 28px:
   - Language switch: `EN / 中文` at 15px, gap 6px. The inactive option and the slash are at opacity 0.45, the active one at 1.
-  - `Get in touch`, 23px, `text-decoration: underline; text-underline-offset: 2px`, hover opacity 0.6. It is a `mailto:hello@mainframe.co` link.
+  - `Get in touch`, 23px, `text-decoration: underline; text-underline-offset: 2px`, hover opacity 0.6. It is a `mailto:hello@mainframe.example` link.
 - **Burger (below 768px).** A button with three bars, each 24 × 2px white, `flex-direction: column; gap: 5px`, padding 6px 0 6px 6px. Open state: bar 1 `translateY(7px) rotate(45deg)`, bar 2 opacity 0, bar 3 `translateY(-7px) rotate(-45deg)`, all `transition: transform .3s, opacity .3s`. Updates `aria-expanded` and its label (Open menu / Close menu).
 
 ## Mobile menu overlay (z-index 9, below 768px only)
@@ -77,7 +77,7 @@ Everything uses `var(--font-body)` except the logo text, which uses `var(--font-
 
 Every pill: `inline-flex`, centred, `white-space: nowrap`, `border-radius: 999px`, 13px (15px from 640px), line-height 1.5, padding `.3em 16px` (`.3em 20px` from 640px), margin `0 .2em .4em`, `transition: background-color .2s, color .2s`.
 - Four solid pills, links: `Pitch us an idea`, `Come work here`, `Send a brief hello`, `See how we operate`. White background, black text, `1px solid rgba(0,0,0,.1)`. Hover: black background, white text.
-- One outline pill, a button: `Reach us: ` then `hello@mainframe.co` underlined (`text-underline-offset: 1px`), then a 12 × 12 copy icon (SVG, two overlapping 7.5 × 7.5 rounded rectangles at (1,1) and (3.5,3.5), stroke 1.1, no fill). Transparent background, white text, `1px solid #fff`, gap 8px (12px from 640px). Hover: white background, black text. Click: `navigator.clipboard.writeText("hello@mainframe.co")`, and the `Reach us:` label reads `Copied` for 1.4s.
+- One outline pill, a button: `Reach us: ` then `hello@mainframe.example` underlined (`text-underline-offset: 1px`), then a 12 × 12 copy icon (SVG, two overlapping 7.5 × 7.5 rounded rectangles at (1,1) and (3.5,3.5), stroke 1.1, no fill). Transparent background, white text, `1px solid #fff`, gap 8px (12px from 640px). Hover: white background, black text. Click: `navigator.clipboard.writeText("hello@mainframe.example")`, and the `Reach us:` label reads `Copied` for 1.4s.
 
 ## Language (EN / 中文)
 
@@ -142,13 +142,13 @@ With `prefers-reduced-motion: reduce` the typewriter line appears complete at on
 - No autoplay, no loop, no controls on the video.
 - No other colours: white text and pills on the video, black only in pill hovers and the menu overlay.
 - The hero must not catch pointer events outside the copy block, so scrubbing works over the whole screen.
-- Fictional brand only. `mainframe.co` is a placeholder email.
+- Fictional brand only. `hello@mainframe.example` is a placeholder email.
 
 ## Acceptance check (1440×900 and 390×844)
 
 - 1440: video fills the screen, framed at 70% horizontally. Nav reads `Mainframe® ✳︎`, then `Labs, Studio, Openings, Shop` centred at 23px, then `EN / 中文` and underlined `Get in touch` on the right.
 - Copy block vertically centred at x 40: two blurred lines, a line typing at 38ms per character with a blinking caret, then four white pills and an outline email pill, faded in at 400ms.
 - Moving the mouse 720px to the right on the 1440 screen moves the video forward by 0.4 × duration; moving back 360px moves it back by 0.2 × duration; it never goes below 0 or past the end.
-- Clicking the outline pill copies `hello@mainframe.co` and shows `Copied` for 1.4s.
+- Clicking the outline pill copies `hello@mainframe.example` and shows `Copied` for 1.4s.
 - 中文: every string listed above swaps and the line retypes in Chinese.
 - 390: burger on the right; tapping it turns it into an X and fades in a black blurred menu with 32px links. Copy sits at the bottom. No horizontal scroll.

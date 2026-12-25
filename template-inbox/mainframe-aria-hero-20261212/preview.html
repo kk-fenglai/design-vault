@@ -100,7 +100,7 @@ html[lang="zh-CN"] .intro, html[lang="zh-CN"] .typed { line-height: 1.5; }
   </nav>
   <div class="nav-right">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
-    <a class="cta" href="mailto:hello@mainframe.co" data-t="touch">Get in touch</a>
+    <a class="cta" href="mailto:hello@mainframe.example" data-t="touch">Get in touch</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><i></i><i></i><i></i></button>
 </header>
@@ -110,7 +110,7 @@ html[lang="zh-CN"] .intro, html[lang="zh-CN"] .typed { line-height: 1.5; }
   <a href="#" data-t="studio">Studio</a>
   <a href="#" data-t="openings">Openings</a>
   <a href="#" data-t="shop">Shop</a>
-  <a class="cta" href="mailto:hello@mainframe.co" data-t="touch">Get in touch</a>
+  <a class="cta" href="mailto:hello@mainframe.example" data-t="touch">Get in touch</a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
 </div>
 
@@ -123,7 +123,7 @@ html[lang="zh-CN"] .intro, html[lang="zh-CN"] .typed { line-height: 1.5; }
       <a class="pill solid" href="#" data-t="p2">Come work here</a>
       <a class="pill solid" href="#" data-t="p3">Send a brief hello</a>
       <a class="pill solid" href="#" data-t="p4">See how we operate</a>
-      <button class="pill ghost" id="copy" type="button"><span><span data-t="reach">Reach us:</span> <u>hello@mainframe.co</u></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1"/><rect x="1" y="1" width="7.5" height="7.5" rx="1"/></svg></button>
+      <button class="pill ghost" id="copy" type="button"><span><span data-t="reach">Reach us:</span> <u>hello@mainframe.example</u></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1"/><rect x="1" y="1" width="7.5" height="7.5" rx="1"/></svg></button>
     </div>
   </div>
 </main>
@@ -186,7 +186,7 @@ html[lang="zh-CN"] .intro, html[lang="zh-CN"] .typed { line-height: 1.5; }
 
   const copyBtn = document.getElementById("copy");
   copyBtn.addEventListener("click", () => {
-    navigator.clipboard?.writeText("hello@mainframe.co").then(() => {
+    navigator.clipboard?.writeText("hello@mainframe.example").then(() => {
       const label = copyBtn.querySelector("[data-t=reach]");
       label.textContent = t("copied");
       setTimeout(() => { label.textContent = t("reach"); }, 1400);
