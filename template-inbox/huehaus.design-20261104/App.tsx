@@ -510,10 +510,10 @@ function Work() {
     <section id="work" className="relative">
       <div data-works className="sticky top-[calc(100vh-5236px)] h-[5236px] overflow-hidden bg-ink max-md:top-[calc(100vh-2648px)] max-md:h-[2648px]">
         <div className="relative h-[398px] px-4 pt-[150px] text-cream max-md:h-[220px] max-md:pt-[90px]">
-          <h2 className="font-pixel flex items-start justify-between text-[min(240px,calc(20vw-48px))] font-normal leading-[0.8] tracking-[-0.05em] max-md:text-[13vw] max-md:leading-none">
-            <span data-slide="-1" className="block">{t("Recent")}</span>
+          <h2 className="font-pixel flex items-start justify-between text-[min(240px,calc(18.3vw-33px))] font-normal leading-[0.8] tracking-[-0.05em] max-md:text-[min(13vw,calc(18.3vw-21px))] max-md:leading-none">
+            <span data-slide="-1" className="mr-[0.05em] block">{t("Recent")}</span>
             <span className="mt-4 font-sans text-[24px] font-medium leading-[31.2px] tracking-[-0.24px] max-md:mt-1 max-md:text-[14px] max-md:leading-[18px]">{t("(honestly)")}</span>
-            <span data-slide="1" className="block">{t("Work")}</span>
+            <span data-slide="1" className="mr-[0.05em] block">{t("Work")}</span>
           </h2>
         </div>
         {WORKS.map((w) => (
@@ -676,7 +676,12 @@ export default function App() {
 
   // escape closes the menu
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      const button = document.querySelector<HTMLButtonElement>('[aria-controls="menuPanel"][aria-expanded="true"]');
+      if (e.key !== "Escape" || !button) return;
+      setOpen(false);
+      button.focus();
+    };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, []);
