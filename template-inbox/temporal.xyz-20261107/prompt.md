@@ -149,7 +149,7 @@ The fixed `<header>` sits above everything (`z-50`). Sections follow in this exa
 - Animation: none (only the glow loop). Hover: email link and bottom links color only.
 - Content:
   - "Start a conversation." (`text-[15px] text-accent`)
-  - Email link `team@epochline.dev` + lucide `ArrowRight` sized `0.8em` with `strokeWidth={1.5}` (`mt-6 inline-flex items-center gap-[0.25em] text-[clamp(32px,6.4vw,92px)] leading-none tracking-[-0.03em] text-white transition-colors duration-[120ms] hover:text-accent`).
+  - Email link `team@epochline.example` + lucide `ArrowRight` sized `0.8em` with `strokeWidth={1.5}` (`mt-6 inline-flex items-center gap-[0.25em] text-[clamp(20px,6.4vw,92px)] leading-none tracking-[-0.03em] text-white transition-colors duration-[120ms] hover:text-accent`).
   - Giant wordmark (`mt-16 lg:mt-24 flex items-center gap-[0.18em] text-[clamp(52px,16.4vw,236px)] leading-[0.9] tracking-[-0.04em] text-accent` with `aria-hidden="true"`): the logo SVG from section 5 at `h-[0.86em] w-[0.86em]`, then the word "Epochline".
 - Bottom bar (`relative border-t border-[rgba(110,240,220,0.14)]`), inner `mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-6 lg:px-12`:
   - Links (`flex gap-6 text-[15px] text-muted`, each `transition-colors duration-[120ms] hover:text-white`): X, LinkedIn, GitHub, Docs.
