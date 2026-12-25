@@ -156,9 +156,9 @@ const SERVICES = [
 const REVIEWS = [
   { quote: "From kickoff to launch the team was quick, honest and sharp. The new site beat every target we set.", name: "Maya Hollis", role: "Founder", avatar: 64, color: "#fff570", mobile: "rotate-[-6deg]", desktop: "lg:left-[72px] lg:top-[80px] lg:-rotate-12" },
   { quote: "Their design looks great and it works hard too. Sign-ups doubled in the first month.", name: "Jonas Reyes", role: "CEO", avatar: 1005, color: "#ab6349", mobile: "rotate-[5deg]", desktop: "lg:left-[612px] lg:top-[80px]" },
-  { quote: "They got our brand faster than we did. Every screen feels like us, only louder.", name: "Priya Anand", role: "Product Lead", avatar: 996, color: "#ffade4", mobile: "rotate-[-4deg]", desktop: "lg:left-[1082px] lg:top-[80px] lg:-rotate-12" },
-  { quote: "Clear process, zero drama and a launch that landed on time. We are already planning round two.", name: "Leo Martens", role: "COO", avatar: 1027, color: "#25a750", mobile: "rotate-[6deg]", desktop: "lg:left-[1552px] lg:top-[120px] lg:rotate-[8deg]" },
-  { quote: "Bold ideas, tidy files and fast replies. Working with them felt like adding a team.", name: "Ines Calder", role: "Marketing Lead", avatar: 64, color: "#a3daf5", mobile: "rotate-[-5deg]", desktop: "lg:left-[2032px] lg:top-[80px] lg:-rotate-6" },
+  { quote: "They got our brand faster than we did. Every screen feels like us, only louder.", name: "Priya Anand", role: "Product Lead", avatar: 996, color: "#ffade4", mobile: "rotate-[-4deg]", desktop: "lg:left-[1122px] lg:top-[80px] lg:-rotate-12" },
+  { quote: "Clear process, zero drama and a launch that landed on time. We are already planning round two.", name: "Leo Martens", role: "COO", avatar: 1027, color: "#25a750", mobile: "rotate-[6deg]", desktop: "lg:left-[1592px] lg:top-[120px] lg:rotate-[8deg]" },
+  { quote: "Bold ideas, tidy files and fast replies. Working with them felt like adding a team.", name: "Ines Calder", role: "Marketing Lead", avatar: 64, color: "#a3daf5", mobile: "rotate-[-5deg]", desktop: "lg:left-[2102px] lg:top-[80px] lg:-rotate-6" },
 ];
 const SOCIALS: [string, string][] = [["X", "#ab6349"], ["Dribbble", "#0088cc"], ["Pinterest", "#ffade4"], ["Instagram", "#fff570"], ["LinkedIn", "#a3daf5"], ["Behance", "#25a750"]];
 const SITE_LINKS: [string, string][] = [["Work", "#work"], ["Services", "#services"], ["Reviews", "#reviews"], ["Clients", "#clients"], ["Contact", "#contact"]];
@@ -243,7 +243,7 @@ function Header() {
     <header className="fixed inset-x-0 top-0 z-50 flex h-[72px] items-center justify-between rounded-b-[32px] bg-white px-4 lg:h-20">
       <a href="#top" aria-label={t("Bloomtack home")} className="flex items-center gap-1.5">
         <Bloom className="h-8 w-8 lg:h-9 lg:w-9" />
-        <span className="text-[26px] font-black uppercase leading-none tracking-[-0.06em] lg:text-[32px]">Bloomtack</span>
+        <span className="wordmark text-[min(26px,calc(16.6vw-40px))] font-black uppercase leading-none tracking-[-0.06em] lg:text-[32px]">Bloomtack</span>
       </a>
       <div className="relative lg:absolute lg:left-1/2 lg:top-4 lg:-translate-x-1/2">
         <button type="button" aria-expanded={open} aria-controls="siteLinks" onClick={() => setOpen((o) => !o)} className="flex size-12 items-center justify-center gap-3 rounded-[200px] bg-[#f0f0f0] text-[24px] font-medium tracking-[-0.04em] lg:h-12 lg:w-auto lg:px-4">
@@ -253,8 +253,8 @@ function Header() {
       </div>
       <div className="flex items-center gap-3">
         <div role="group" aria-label={t("Language")} className="flex items-center gap-1 rounded-[200px] bg-[#f0f0f0] p-1">
-          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")} className="lang-btn h-10 rounded-[200px] bg-white px-3 text-[16px] font-medium">EN</button>
-          <button type="button" aria-pressed={lang === "zh"} onClick={() => setLang("zh")} className="lang-btn h-10 rounded-[200px] bg-white px-3 text-[16px] font-medium">中文</button>
+          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")} className="lang-btn h-10 whitespace-nowrap rounded-[200px] bg-white px-2 text-[16px] font-medium lg:px-3">EN</button>
+          <button type="button" aria-pressed={lang === "zh"} onClick={() => setLang("zh")} className="lang-btn h-10 whitespace-nowrap rounded-[200px] bg-white px-2 text-[16px] font-medium lg:px-3">中文</button>
         </div>
         <BookCall className="hidden lg:flex" />
       </div>
@@ -404,7 +404,7 @@ function Reviews() {
     <section id="reviews" className="reviews-section panel relative pb-12 pt-4 lg:pb-0 lg:pt-8">
       <p className={`px-4 lg:px-8 ${label}`}>{t("Kind Words")}</p>
       <div role="region" aria-label={t("Kind Words")} tabIndex={0} className="review-strip relative mt-[120px] lg:mt-[132px] lg:overflow-x-auto lg:overflow-y-hidden">
-        <div className="lg:relative lg:h-[648px] lg:w-[2572px]">
+        <div className="lg:relative lg:h-[648px] lg:w-[2642px]">
         {REVIEWS.map((r, i) => (
           <figure key={r.name} className={`scallop relative mx-auto flex h-[400px] w-[340px] flex-col p-8 pb-12${i ? " -mt-6" : ""} ${r.mobile} lg:absolute lg:mx-0 lg:mt-0 lg:h-[480px] lg:w-[480px] lg:pb-8 ${r.desktop}`} style={{ "--c": r.color } as CSSProperties}>
             <blockquote className="text-[18px] font-medium leading-[1.1] tracking-[-0.02em] lg:text-[24px] lg:leading-[24px]">{t(`“${r.quote}”`)}</blockquote>
@@ -424,13 +424,13 @@ function Reviews() {
 function Cta() {
   const t = useT();
   return (
-    <section className="cta-section panel relative lg:h-[482px]">
-      <div className="flex w-full flex-col items-center gap-4 p-4 lg:h-full lg:flex-row lg:justify-between lg:gap-0 lg:p-8">
+    <section className="cta-section panel relative">
+      <div className="flex w-full flex-col items-center gap-4 p-4 lg:flex-row lg:justify-between lg:gap-0 lg:p-8">
         <div className="relative size-[340px] shrink-0 lg:size-[288px]">
           <Zigzag />
           <div className="absolute inset-[12%] flex items-center justify-center rounded-full bg-[#a3daf5]"><ArrowDownRight size={120} strokeWidth={2.5} color="#000" /></div>
         </div>
-        <div className="flex h-[340px] w-full flex-col items-center justify-center rounded-[100px] bg-[#ffa970] px-6 text-center lg:h-[418px] lg:w-[800px] lg:rounded-[400px]">
+        <div className="flex min-h-[340px] w-full flex-col items-center justify-center rounded-[100px] bg-[#ffa970] px-6 py-7 text-center lg:min-h-[418px] lg:w-[800px] lg:py-8 lg:rounded-[400px]">
           <p role="heading" aria-level={2} className="cta-title text-[56px] font-medium leading-[0.84] tracking-[-0.05em] lg:text-[80px] lg:leading-[64px]">
             <span className="font-serif-d tracking-[-0.02em]">{t("Let's")}</span><br /><span>{t("make your")}</span><br /><span>{t("mark.")}</span>
           </p>
