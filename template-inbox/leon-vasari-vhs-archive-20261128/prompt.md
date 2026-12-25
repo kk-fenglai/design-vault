@@ -98,7 +98,7 @@ Crop boxes are in sheet pixels, `x, y, w, h`:
 
 Fixed, 76px tall, 36px side padding, space-between, z 30, all cobalt.
 - **Left:** a link `.lbl` "LEON VASARI", a 40 × 1px line, then "FILM ARCHIVE", with 16px gaps.
-- **Right** (34px gaps): the language switch (section 14), "FILMS", "ABOUT", "JOURNAL" as `.lbl` links, then a burger button of two 1.5px lines, 26 × 12px (one at the top, one at the bottom).
+- **Right** (34px gaps): the language switch (section 14), "FILMS", "ABOUT", "JOURNAL" as `.lbl` links in one `.links` group (34px gaps). There is no burger at this size; phones get one (section 17).
 
 ## 6. Halftone kanji
 
@@ -287,7 +287,11 @@ Synopses, exactly (English, then Chinese):
 ## 17. Phones (≤ 767px)
 
 - `--H: min(68vw,40svh)` and `--cy: 43%`.
-- **Top bar:** 60px, 16px padding. The nav text links are hidden; the language switch and burger stay (18px gap). The brand line is 22px with 10px gaps.
+- **Top bar:** 60px, 16px padding. The nav text links are hidden until the menu is open; the language switch stays, followed by a burger button (18px gap): two 1.5px lines, 26 × 12px (one at the top, one at the bottom), aria-label "Menu", with an `::after` at `inset: -16px -9px` to enlarge the tap area. The brand line is 22px with 10px gaps.
+- **Menu:** the burger toggles class `open` on `.nav` and its own `aria-expanded` (`aria-controls="links"`).
+  - Open, the same three links become a full-width paper panel under the top bar (top 60px, 16px side padding, 1px cobalt bottom border): one per row, 13px, 18px vertical padding, 1px cobalt top border.
+  - The two burger lines cross into an X (±45°).
+  - Opening moves focus to the first link. The burger, a click on a link, or Escape closes it; Escape also returns focus to the burger. No animation.
 - **Kanji:** 22vw at .8 opacity.
 - **Caption:** the title is 27px. The arrows drop to bottom 118px at the screen edges (left 8px / right 8px, no translate).
 - **Timeline:** 16px sides, bottom 54px. The 1960, 1970 and 1980 labels are hidden.

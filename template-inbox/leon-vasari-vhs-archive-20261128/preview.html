@@ -25,10 +25,8 @@ a{color:inherit;text-decoration:none}
 .top{position:fixed;left:0;right:0;top:0;height:76px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;color:var(--cobalt);z-index:30}
 .brand{display:inline-flex;align-items:center;gap:16px}
 .brand i{display:block;width:40px;height:1px;background:currentColor}
-.nav{display:flex;align-items:center;gap:34px}
-.burger{position:relative;width:26px;height:12px}
-.burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor}
-.burger i:first-child{top:0}.burger i:last-child{bottom:0}
+.nav,.links{display:flex;align-items:center;gap:34px}
+.burger{display:none}
 .lang{display:inline-flex;height:21px;border:1px solid currentColor}
 .lang button{padding:0 7px;font-weight:600;font-size:10px;letter-spacing:.1em;line-height:1;color:var(--cobalt)}
 .lang button[aria-pressed="true"]{background:var(--cobalt);color:var(--paper)}
@@ -106,7 +104,15 @@ html[lang="zh-CN"] .dcred{font-style:normal}
   :root{--H:min(68vw,40svh);--cy:43%}
   .top{height:60px;padding:0 16px}
   .brand{gap:10px}.brand i{width:22px}
-  .nav{gap:18px}.nav>a{display:none}
+  .nav{gap:18px}.links{display:none}
+  .open .links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:60px;padding:0 16px;background:var(--paper);border-bottom:1px solid currentColor}
+  .open .links a{padding:18px 0;border-top:1px solid currentColor;font-size:13px}
+  .burger{display:block;position:relative;width:26px;height:12px}
+  .burger::after{content:"";position:absolute;inset:-16px -9px}
+  .burger i{position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+  .burger i:first-child{top:0}.burger i:last-child{bottom:0}
+  .open .burger i:first-child{transform:translateY(5.25px) rotate(45deg)}
+  .open .burger i:last-child{transform:translateY(-5.25px) rotate(-45deg)}
   .kanji{font-size:22vw;opacity:.8}
   .ctitle{font-size:27px}
   .arrow{top:auto;bottom:118px;transform:none}
@@ -130,10 +136,12 @@ html[lang="zh-CN"] .dcred{font-style:normal}
   <a class="brand lbl" href="#"><span>Leon Vasari</span><i></i><span data-t>Film archive</span></a>
   <nav class="nav">
     <div class="lang" role="group" data-ta="Language" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="zh" aria-pressed="false">中文</button></div>
-    <a class="lbl" href="#" data-t>Films</a>
-    <a class="lbl" href="#" data-t>About</a>
-    <a class="lbl" href="#" data-t>Journal</a>
-    <button class="burger" data-ta="Menu" aria-label="Menu"><i></i><i></i></button>
+    <div class="links" id="links">
+      <a class="lbl" href="#" data-t>Films</a>
+      <a class="lbl" href="#" data-t>About</a>
+      <a class="lbl" href="#" data-t>Journal</a>
+    </div>
+    <button class="burger" data-ta="Menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
   </nav>
 </header>
 
@@ -327,6 +335,23 @@ document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("clic
   try { localStorage.setItem("lang", lang); } catch {}
   applyLang();
 }));
+
+const nav = document.querySelector(".nav"), burger = nav.querySelector(".burger");
+function setMenu(on) {
+  nav.classList.toggle("open", on);
+  burger.setAttribute("aria-expanded", on);
+}
+burger.addEventListener("click", () => {
+  const on = !nav.classList.contains("open");
+  setMenu(on);
+  if (on) nav.querySelector(".links a").focus({ preventScroll: true });
+});
+nav.querySelectorAll(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+  setMenu(false);
+  burger.focus();
+});
 
 function fillDetail(f) {
   $("dSub").innerHTML = `${f.romaji} / <span lang="ja">${f.kanji}</span>`;
