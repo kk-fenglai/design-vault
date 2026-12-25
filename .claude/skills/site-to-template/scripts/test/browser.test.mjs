@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { browserChecks } from "../gate/browser-checks.mjs";
 import { copyFixture, edit, FIXTURE } from "./helpers.mjs";
 
+const curtain = (css) => (s) => s.replace("</style>", `.curtain { position: fixed; inset: 0; background: #f6f1e7; pointer-events: none; } ${css}\n</style>`).replace("</main>", `<div class="curtain" aria-hidden="true"></div>\n</main>`);
 const failedNames = (r) => r.filter((c) => !c.pass).map((c) => c.name);
 const inject = (html) => (s) => s.replace("</main>", `${html}\n</main>`);
 
@@ -17,6 +18,7 @@ const cases = [
   ["horizontal overflow", ["overflow"], inject('<p style="width:3000px">Wide line</p>')],
   ["image that does not load", ["console", "images"], inject('<img alt="Missing photo" src="/missing.jpg" width="10" height="10">')],
   ["text hidden under reduced motion", ["reduced-motion"], (s) => s.replace("@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }", "@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 0; } }")],
+  ["full-screen intro that stays under reduced motion", ["reduced-motion"], curtain(".curtain { animation: lift 300ms forwards; } @keyframes lift { to { transform: translateY(-100%); } } @media (prefers-reduced-motion: reduce) { .curtain { animation: none; } }")],
   ["low contrast text", ["axe"], (s) => s.replace("color: #4a4036; }\n</style>", "color: #ece6da; }\n</style>")],
   ["request to the source domain", ["console", "source-domain-requests", "images", "media-hosts"], inject('<img alt="Tea" src="https://source-site.example/tea.jpg" width="10" height="10">')],
 ];
@@ -28,6 +30,25 @@ for (const [label, expected, mutate] of cases) {
     assert.deepEqual(failedNames(await browserChecks(dir, { domain: "source-site.example", measure: false })).sort(), expected.sort());
   });
 }
+
+for (const [label, css] of [
+  ["in both modes", ".curtain { z-index: -1; }"],
+  ["only under reduced motion", ".curtain { z-index: -1; display: none; } @media (prefers-reduced-motion: reduce) { .curtain { display: block; } }"],
+]) {
+  test(`passes: full-screen fixed background ${label}`, async () => {
+    const dir = await copyFixture();
+    await edit(dir, "preview.html", curtain(css));
+    assert.deepEqual(failedNames(await browserChecks(dir, { domain: "source-site.example", measure: false })), []);
+  });
+}
+
+test("reduced motion: text that is already transparent is not also reported as covered", async () => {
+  const dir = await copyFixture();
+  await edit(dir, "preview.html", curtain(".curtain { display: none; z-index: 1; } header, footer { position: relative; z-index: 2; } @media (prefers-reduced-motion: reduce) { .curtain { display: block; } .reveal { animation: none; opacity: 0; } }"));
+  const { details } = (await browserChecks(dir, { domain: "source-site.example", measure: false })).find((r) => r.name === "reduced-motion");
+  assert.notEqual(details.length, 0);
+  assert.deepEqual(details.filter((d) => !d.includes("看不见")), []);
+});
 
 test("preview.zip is served instead of preview.html", async () => {
   const { zipSync, strToU8 } = await import("fflate");
