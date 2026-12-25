@@ -3,7 +3,6 @@
 export const KNOWN_CSS_TEXT = [
   "deonlibra.com-20261103",
   "dirtyvine.com-20261103",
-  "eclipse.builders-20261103",
   "extraset.ch-20261104",
   "greenlock.io-20261107",
   "menudurable.ca-20261103",
