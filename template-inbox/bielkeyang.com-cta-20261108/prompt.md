@@ -57,7 +57,7 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
 6. The Header:
 - Container: `<div className="pt-[30px]">`
 - Headline: `<h2 className="cta-head reveal text-[28px] font-normal leading-[1.15] tracking-[-0.01em] md:text-[clamp(28px,2.7778vw,53.33px)] md:tracking-normal">` (40px at 1440px, growing with the viewport to 53.33px at 1920px) with two lines: `<span className="block">` "Want to build a project with us?" and `<span className="cta-accent block">` "Get in touch with Jonas, Ida or Selma." (the second line is set in the italic cut in English and upright in Chinese) Colour `#fffefb`, weight 400.
-- Button: below the headline, `mt-[15px]`: `<a href="mailto:hello@ostralind.studio" className="cta-button reveal inline-flex h-10 items-center gap-2.5 rounded-[40px] bg-butter px-[16.8px] font-mono text-[11px] uppercase tracking-[0.3px] text-black shadow-[0_4px_20px_rgba(69,69,61,0.04)] transition-colors duration-[250ms] hover:bg-cream hover:text-ink md:text-[12px]">` with the text "Send us a message" followed by lucide `ArrowRight` (`size={14} strokeWidth={1.5}`).
+- Button: below the headline, `mt-[15px]`: `<a href="mailto:hello@ostralind.example" className="cta-button reveal inline-flex h-10 items-center gap-2.5 rounded-[40px] bg-butter px-[16.8px] font-mono text-[11px] uppercase tracking-[0.3px] text-black shadow-[0_4px_20px_rgba(69,69,61,0.04)] transition-colors duration-[250ms] hover:bg-cream hover:text-ink md:text-[12px]">` with the text "Send us a message" followed by lucide `ArrowRight` (`size={14} strokeWidth={1.5}`).
 - Animation: no entrance animation; scroll reveal on the headline and the button (see section 9).
 
 7. The Team Row — portraits (left three quarters):
@@ -68,9 +68,9 @@ Add this exact custom CSS for the page background: a flat `#0e1527` field with a
   - Name: `<div className="mt-2.5 text-[20px] leading-[1.3] md:text-[24px]">`
   - Meta: `<div className="mt-1 font-mono text-[11px] uppercase leading-[18.6px] tracking-[0.3px] md:text-[12px]">` with three lines: the role in round brackets (`<div className="caption">`), the email (`<a className="block hover:underline">`), the phone (`<a className="block hover:underline">`).
 - Cards (exact copy and URLs; each image must be exactly this URL):
-  1. `https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Jonas Ostra" — "Jonas Ostra" — "(Managing director)" — "jonas@ostralind.studio" — "+47 401 00 101"
-  2. `https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Ida Lind" — "Ida Lind" — "(Commercial lead)" — "ida@ostralind.studio" — "+47 401 00 102"
-  3. `https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Selma Varga" — "Selma Varga" — "(Acting studio lead)" — "selma@ostralind.studio" — "+47 401 00 103"
+  1. `https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Jonas Ostra" — "Jonas Ostra" — "(Managing director)" — "jonas@ostralind.example" — "555-0101"
+  2. `https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Ida Lind" — "Ida Lind" — "(Commercial lead)" — "ida@ostralind.example" — "555-0102"
+  3. `https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&q=80&auto=format&fit=crop&crop=faces` — alt "Portrait of Selma Varga" — "Selma Varga" — "(Acting studio lead)" — "selma@ostralind.example" — "555-0103"
 - Animation: scroll reveal (section 9); no hover effect on the images; emails and phones underline on hover.
 
 8. The Team Row — side column (right quarter):
