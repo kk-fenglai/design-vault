@@ -19,7 +19,7 @@ const parse = (...entries) => parseAllow({ entries }, RULES);
 
 test("the list has as many entries as the owner agreed to, each for a template that exists", () => {
   // A new entry needs the owner's yes; only then change this number.
-  assert.equal(ALLOW.length, 9);
+  assert.equal(ALLOW.length, 10);
   for (const { template } of ALLOW) assert.ok(existsSync(path.join(INBOX, template)), template);
 });
 

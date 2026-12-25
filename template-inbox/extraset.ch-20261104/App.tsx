@@ -1,7 +1,5 @@
 /* index.css
-Google Fonts (only the weights used):
-https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,700&family=Courier+Prime:ital,wght@0,700;1,700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,600;1,900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500&family=Nunito:wght@400;700&family=Outfit:wght@700&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap
-
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,700&family=Courier+Prime:ital,wght@0,700;1,700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,600;1,900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Sans+SC:wght@400;500&family=Nunito:wght@400;700&family=Outfit:wght@700&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-sans: "Inter Tight", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
@@ -783,7 +781,7 @@ function Footer() {
           <ArrowUp size={14} />
         </a>
       </div>
-      <div className="mt-[110px] flex flex-col gap-[28px] md:mt-[150px] md:flex-row md:items-end md:justify-between">
+      <div className="mt-[110px] flex flex-col gap-[28px] md:mt-[150px] xl:flex-row xl:items-end xl:justify-between">
         <form onSubmit={(e) => e.preventDefault()}>
           <h3 className="text-[35.6px] font-normal leading-none">{t("Newsletter")}</h3>
           <label htmlFor="nl-email" className="mt-[8px] block text-[12px] text-muted">
@@ -793,7 +791,7 @@ function Footer() {
             <input
               id="nl-email"
               type="email"
-              placeholder="you@studio.com"
+              placeholder="you@example.com"
               className="h-[34px] w-[260px] border border-black bg-transparent px-[8px] text-[14px] outline-none"
             />
             <button type="submit" className="h-[34px] bg-black px-[8px] text-[14px] text-white">
@@ -805,7 +803,7 @@ function Footer() {
             {t("I agree to the terms & privacy notice")}
           </label>
         </form>
-        <div className="flex flex-col gap-[16px] md:flex-row md:gap-[200px]">
+        <div className="flex flex-col gap-[16px] md:flex-row md:justify-between xl:justify-start xl:gap-[200px]">
           <nav aria-label="Footer" className="grid grid-flow-col grid-rows-2 grid-cols-[100px_100px_100px] md:grid-cols-[120px_120px_120px]">
             {NAV.map((n) => (
               <a key={n} href="#">
