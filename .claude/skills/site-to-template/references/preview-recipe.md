@@ -36,7 +36,7 @@
 | 鼠标视差(motion `useMotionValue` + `useSpring` 或 rAF lerp) | `<script>` 里 `pointermove` 记下指针,`requestAnimationFrame` 里每层 `x += ((px - cx) * factor - x) * 0.1`,写 `style.translate` |
 | Lenis 平滑滚动(`import Lenis from "lenis"`) | `<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js">` + `const lenis = new Lenis(options); function raf(t){ lenis.raf(t); requestAnimationFrame(raf) } requestAnimationFrame(raf)`;CSS 加 `html.lenis{height:auto} .lenis.lenis-smooth{scroll-behavior:auto}` |
 | clip-path 揭示 | 初始 `clip-path: <from>`,`.in` 时 `clip-path: <to>`,`transition: clip-path <dur> <ease> <delay>`;由同一个 IntersectionObserver 加 `.in` |
-| `prefers-reduced-motion` | `@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }` |
+| `prefers-reduced-motion` | `@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} }`;整屏的开场或加载画面不能只关动画,要直接隐藏:元素上加 `motion-reduce:hidden`(在 `<style>` 里写 `display:none` 会被元素上的 `flex` 盖过去) |
 
 ### 骨架
 

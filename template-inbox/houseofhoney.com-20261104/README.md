@@ -80,7 +80,7 @@
   - 没有 `<h1>`:原站首屏字标是 SVG 链接,也没有 h1,本模板同样把字标做成首页链接(这和原站结构一致,不是为了分数删标签)
 - 未比较项(原站读不到 h1 / small / button):手量——字标 1440 宽两边都是 1424 × 227 的盒子,1920 宽两边都是 1904 × 303、2560 宽 2544 × 405 / 2544 × 403;两角小字原站 30.96px 衬线大写,本模板 31px;导航文字原站 15.74px,本模板 15.7px;顶栏按钮高度 32px 两边一致
 - 交互实测(编译后):手机菜单按钮 → 面板 display flex、body 锁滚动,Esc 关闭、关闭按钮关闭;顶栏方块悬停 → border-radius 25px、背景 rgb(252,114,196);语言开关 → `html[lang=zh-CN]`、`localStorage.lang=zh`、标题变中文,刷新后仍中文,切回 EN 还原;interaction-probe:Lenis 生效(`html.lenis`),循环动画 6 条(112 / 122 / 90s 各两条),和原站一致
-- i18n-check:1440 / 390 × en / zh **全部通过**(放行 studio@roomsofrouge.com、Dear Rouge(手写走马灯)、Rooms of Rouge、Rooms with memory(手写走马灯)、Linden Loom、Rouge、Instagram、@roomsofrouge、ROOMS / ROUGE / of(字标)、EN、N°012)。中文首屏、工作室介绍、合作卡片、项目标题、页脚和手机首屏 / 介绍 / 预约 / 页脚截图都看过,没有重叠和孤字断行;手机端邮箱原来溢出屏幕,已加 `break-all` 在栏内换行
+- i18n-check:1440 / 390 × en / zh **全部通过**(放行 studio@roomsofrouge.example、Dear Rouge(手写走马灯)、Rooms of Rouge、Rooms with memory(手写走马灯)、Linden Loom、Rouge、Instagram、@roomsofrouge、ROOMS / ROUGE / of(字标)、EN、N°012)。中文首屏、工作室介绍、合作卡片、项目标题、页脚和手机首屏 / 介绍 / 预约 / 页脚截图都看过,没有重叠和孤字断行;手机端邮箱原来溢出屏幕,已加 `break-all` 在栏内换行
 - 手机 390:首屏(标志 + EN/中文 + 菜单 + 字标 + 一段小字 + 照片)、中段、页脚和原站手机截图并排看过,结构一致;无横向溢出(scrollWidth 390);按钮文字不折行
 - 宽屏:原站 1920 页高 9665、项目卡宽 629;2560 页高 10616、卡宽 843。本模板 1920 页高 9511、卡宽 629;2560 页高 10461、卡宽 843;2560 首屏两边截图并排看过,字标、两角小字、照片起点一致
 - preview.html 外部请求:fonts.googleapis.com、fonts.gstatic.com、picsum.photos、fastly.picsum.photos、cdn.jsdelivr.net(仅 lenis@1.1.13);编译后已无 cdn.tailwindcss.com;无控制台错误;无对方域名请求

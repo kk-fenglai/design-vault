@@ -73,7 +73,6 @@ html[lang="zh-CN"] .font-serif { line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .reveal-fade { opacity: 1; transform: none; }
-  .intro { display: none; }
 }
 ```
 
@@ -101,7 +100,7 @@ Images below the first screen get `loading="lazy"`. No video.
 
 5. Fixed layers:
 
-5a. Intro curtain: `<div aria-hidden="true" class="intro fixed inset-0 z-[60] flex items-center justify-center bg-wine">` holding the monogram SVG below at `width="80" height="40"` with `fill="#edccbe"`. It slides up and out once (CSS 2d) and stays off-screen.
+5a. Intro curtain: `<div aria-hidden="true" class="intro fixed inset-0 z-[60] flex items-center justify-center bg-wine motion-reduce:hidden">` holding the monogram SVG below at `width="80" height="40"` with `fill="#edccbe"`. It slides up and out once (CSS 2d) and stays off-screen.
 
 Monogram SVG (an arched doorway and a round window; used in the intro, the desktop logo pill, the mobile bar and the menu panel):
 ```html
@@ -200,7 +199,7 @@ Monogram SVG (an arched doorway and a round window; used in the intro, the deskt
   - Giant monogram: `<svg viewBox="0 0 1424 702" class="block h-auto w-full" fill="#edccbe" aria-hidden="true"><path d="M0 702V269a269 269 0 0 1 538 0v433z"/><path fill-rule="evenodd" d="M1074.5 1.5a349.5 349.5 0 1 1 0 699a349.5 349.5 0 0 1 0-699zm0 199.5a150 150 0 1 0 0 300a150 150 0 0 0 0-300z"/></svg>`
   - Links `<div class="mt-9 grid grid-cols-2 gap-x-4 text-[16px] leading-[1.6] lg:text-[19.7px]">` with two halves `<div class="grid grid-cols-1 gap-x-4 gap-y-6 lg:grid-cols-2 lg:gap-y-0">`:
     - Half 1: column "Studio", "Rooms", "The Ledger"; column "Dear Rouge", "Press Notes", "Book a Visit" (each a `<a href="#" class="block text-blush/60">`).
-    - Half 2: column `<p class="flex items-center gap-2">` holding a 20px camera glyph and the word " Instagram" (`lucide-react` no longer ships brand icons, so inline this exact SVG: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`)`</p>` + `<a href="#" class="block text-blush/60">@roomsofrouge</a>`; column `<p>Careers</p>` + `<a href="#" class="block text-blush/60">studio@roomsofrouge.com</a>`.
+    - Half 2: column `<p class="flex items-center gap-2">` holding a 20px camera glyph and the word " Instagram" (`lucide-react` no longer ships brand icons, so inline this exact SVG: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`)`</p>` + `<a href="#" class="block text-blush/60">@roomsofrouge</a>`; column `<p>Careers</p>` + `<a href="#" class="block text-blush/60">studio@roomsofrouge.example</a>`.
     - Every one of these 12 text items is wrapped in `<span class="reveal-fade inline-block">` (the e-mail span also gets `max-w-full break-all` so it wraps inside its column on phones) with `transition-delay` 0s, 0.04s, 0.08s … 0.44s in reading order.
 - Block 2 `<div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-blush/30 pt-6 text-[16px] leading-[1.6] lg:grid-cols-4 lg:text-[17.7px]">` with two addresses, `<div class="reveal-fade"><p>88 Alder Lane,<br>Hollis Bay, CA 90471</p><a href="#" class="text-blush/60">(310) 555-0142</a></div>` and `<div class="reveal-fade" style="transition-delay:0.1s"><p>14 Quarry Row,<br>Westmere, NY 12093</p><a href="#" class="text-blush/60">(518) 555-0187</a></div>` (both fade in).
 - Bottom bar `<div class="mt-6 flex items-center justify-between text-[12px] uppercase lg:text-[15.5px]">`: `<span>© Rooms of Rouge 2026 · All rights reserved</span>` and `<a href="#" class="chip">Privacy Policy</a>`.
@@ -275,7 +274,7 @@ Monogram SVG (an arched doorway and a round window; used in the intro, the deskt
 18. Responsive Notes:
 - Below `lg` (1024px): the header chips are hidden; the mobile bar (monogram 80×40, EN / 中文, Menu) sits at the top of the wordmark section; the corner lines become the single 24px line; the project grid is one column with 62px row gaps; the collaboration card is full width (one-column grid); the visit section is a two-column grid whose card spans both columns; headlines are 24px, section titles 40px, eyebrows 14px.
 - The wordmark, the "of" and the marquee words scale with the viewport (`vw` sizes in CSS 2b and 2e), so they keep the same proportions at every width.
-- `prefers-reduced-motion`: no intro curtain, no marquee movement, no Lenis, reveals visible immediately (CSS 2f).
+- `prefers-reduced-motion`: no intro curtain (`motion-reduce:hidden` on its element), no marquee movement, no Lenis, reveals visible immediately (CSS 2f).
 
 19. Design Constraints (do not deviate):
 - Use only these colors: `#edccbe`, `#331917`, `#fc72c4`, `#0e0e0e`, plus `#331917` at 50% (journal tint) and 20% (arrow chips) and `#edccbe` at 30% / 60% / 70% (rules and muted text). Pink `#fc72c4` appears only in the three script lines and the chip hover.
