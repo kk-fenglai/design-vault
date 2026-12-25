@@ -83,7 +83,7 @@ Every swatch is drawn with CSS gradients and an SVG fractal-noise grain; three l
 
 4. Main App Structure (`App.tsx`):
 - On mount create `new Lenis()` with default options and drive it with `requestAnimationFrame` (`lenis.raf(t)`); destroy it on unmount.
-- Render in this order, directly as siblings: `<header>` (fixed nav), `<main className="relative z-10 bg-ink">` holding sections 6–14, then `<footer>`. The footer sits behind `<main>` with `sticky bottom-0 z-0 max-md:relative`, so on desktop the black `<main>` scrolls away and reveals it.
+- Render in this order, directly as siblings: `<header>` (fixed nav), `<main className="relative z-10 bg-ink">` holding sections 6–14, then `<footer>`. The footer sits behind `<main>` with `sticky bottom-0 z-0 max-lg:relative`, so on desktop the black `<main>` scrolls away and reveals it.
 - Containers are `mx-auto max-w-6xl px-6` (1152px). There are no section dividers.
 - Shared button classes (use exactly these strings everywhere they are named):
   - `primary`: `inline-flex h-8 items-center gap-1.5 rounded-lg bg-ice px-2.5 text-[12px] font-medium text-[#14171c] transition-colors duration-150 hover:bg-ice/80`
@@ -195,10 +195,10 @@ Every swatch is drawn with CSS gradients and an SVG fractal-noise grain; three l
 - Note "Free for personal and client work." (`mt-6 text-[12px] text-muted`).
 
 15. The Footer (`<footer>`):
-- Container: `sticky bottom-0 z-0 overflow-hidden bg-ink max-md:relative`. Background photo `https://picsum.photos/id/28/1600/600` (must be exactly this URL, `alt=""`): `absolute left-[-3.5%] top-0 h-full w-[107%] max-w-none object-cover opacity-40 blur-[40px] saturate-[.7]`, then `absolute inset-0 bg-black/50`.
-- Inner `relative mx-auto flex max-w-6xl flex-col px-6 pb-6 pt-[130px] max-md:pt-16`; top row `flex gap-2 max-md:flex-col max-md:gap-12` with two `flex-1` halves:
+- Container: `sticky bottom-0 z-0 overflow-hidden bg-ink max-lg:relative`. Background photo `https://picsum.photos/id/28/1600/600` (must be exactly this URL, `alt=""`): `absolute left-[-3.5%] top-0 h-full w-[107%] max-w-none object-cover opacity-40 blur-[40px] saturate-[.7]`, then `absolute inset-0 bg-black/50`.
+- Inner `relative mx-auto flex max-w-6xl flex-col px-6 pb-6 pt-[130px] max-md:pt-16`; top row `flex gap-2 max-lg:flex-col max-lg:gap-12` with two `flex-1` halves:
   - Left: the logo (same SVG + wordmark as the nav); "Original textures and seamless loops, made right in your browser." (`mt-4 max-w-[320px] text-[14px] leading-5 text-muted`); label "Product news and new looks" (`mt-6 text-[12px] font-medium text-muted`); form `mt-3 flex max-w-[320px] gap-2` with input placeholder "you@example.com" (`h-8 min-w-0 flex-1 rounded-lg border border-line bg-black/60 px-3 text-[12px] text-frost placeholder:text-muted`) and "Subscribe" (`inline-flex h-8 items-center rounded-lg bg-[#e5e5e5] px-2.5 text-[12px] font-medium text-[#14171c] transition-colors duration-150 hover:bg-[#e5e5e5]/80`).
-  - Right: `flex justify-end gap-[120px] max-md:grid max-md:grid-cols-2 max-md:justify-start max-md:gap-0 max-md:gap-y-10`, three columns; heading `text-[12px] font-medium text-muted`, list `mt-5 space-y-3 text-[14px] text-frost/90`, links `hover:text-white`: Product — Workbench, Looks, Lab, Changelog, Pricing; Help — About, Docs, Support, Privacy, Terms; Elsewhere — Instagram, X / Twitter.
+  - Right: `flex justify-end gap-[120px] max-lg:justify-start max-md:grid max-md:grid-cols-2 max-md:gap-0 max-md:gap-y-10`, three columns; heading `text-[12px] font-medium text-muted`, list `mt-5 space-y-3 text-[14px] text-frost/90`, links `hover:text-white`: Product — Workbench, Looks, Lab, Changelog, Pricing; Help — About, Docs, Support, Privacy, Terms; Elsewhere — Instagram, X / Twitter.
 - Bottom bar `mt-[120px] flex justify-between text-[12px] text-muted max-md:mt-14 max-md:flex-col max-md:items-center max-md:gap-2`: "© 2026 Veilcast · made by Mira Okafor" and "Renders on your GPU".
 - Animation: none (revealed by the sticky layering).
 
@@ -381,8 +381,8 @@ Every swatch is drawn with CSS gradients and an SVG fractal-noise grain; three l
 ```
 
 17. Responsive Notes:
-- Below `lg` (1024px): the workbench hides its preset panel, so the toolbar has room beside the Gradient panel; the node graph scales to 0.8 inside an 800px band.
-- Below `md` (768px): nav links and "Sign in" hide, the menu button appears; the hero copy stacks with h1 30px; the workbench keeps only the center column (toolbar, canvas, preset strip) at 360px tall; the node graph scales to 0.33 inside a 340px band; looks grid is 2 columns below `lg`; ship demo 400px; pricing cards stack; FAQ becomes one column; newsletter box 300px; footer is no longer sticky and its link columns become a 2-column grid.
+- Below `lg` (1024px): the workbench hides its preset panel, so the toolbar has room beside the Gradient panel; the node graph scales to 0.8 inside an 800px band; the footer is no longer sticky and its three link columns sit under the logo and form.
+- Below `md` (768px): nav links and "Sign in" hide, the menu button appears; the hero copy stacks with h1 30px; the workbench keeps only the center column (toolbar, canvas, preset strip) at 360px tall; the node graph scales to 0.33 inside a 340px band; looks grid is 2 columns below `lg`; ship demo 400px; pricing cards stack; FAQ becomes one column; newsletter box 300px; the footer link columns become a 2-column grid.
 - Respect `prefers-reduced-motion`: drop the enter, reveal, drift, float and edge animations.
 
 18. Design Constraints (do not deviate):

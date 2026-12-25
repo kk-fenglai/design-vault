@@ -808,11 +808,11 @@ const FOOTER_COLS: [string, string[]][] = [
 function Footer() {
   const t = useT();
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-ink max-md:relative">
+    <footer className="sticky bottom-0 z-0 overflow-hidden bg-ink max-lg:relative">
       <img src="https://picsum.photos/id/28/1600/600" alt="" className="absolute left-[-3.5%] top-0 h-full w-[107%] max-w-none object-cover opacity-40 blur-[40px] saturate-[.7]" />
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative mx-auto flex max-w-6xl flex-col px-6 pb-6 pt-[130px] max-md:pt-16">
-        <div className="flex gap-2 max-md:flex-col max-md:gap-12">
+        <div className="flex gap-2 max-lg:flex-col max-lg:gap-12">
           <div className="flex-1">
             <Logo />
             <p className="mt-4 max-w-[320px] text-[14px] leading-5 text-muted">{t("Original textures and seamless loops, made right in your browser.")}</p>
@@ -822,7 +822,7 @@ function Footer() {
               <button className="inline-flex h-8 items-center rounded-lg bg-[#e5e5e5] px-2.5 text-[12px] font-medium text-[#14171c] transition-colors duration-150 hover:bg-[#e5e5e5]/80">{t("Subscribe")}</button>
             </form>
           </div>
-          <div className="flex flex-1 justify-end gap-[120px] max-md:grid max-md:grid-cols-2 max-md:justify-start max-md:gap-0 max-md:gap-y-10">
+          <div className="flex flex-1 justify-end gap-[120px] max-lg:justify-start max-md:grid max-md:grid-cols-2 max-md:gap-0 max-md:gap-y-10">
             {FOOTER_COLS.map(([head, links]) => (
               <div key={head}>
                 <p className="text-[12px] font-medium text-muted">{t(head)}</p>
