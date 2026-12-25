@@ -42,7 +42,7 @@
   ],
   "motion": { "entrance": "none", "scrollReveal": "none", "loop": "gradient background-position drift 18s ease-in-out infinite alternate", "hover": "pill buttons bg white / text ink 150ms", "smoothScroll": "original uses Lenis; not needed for a one-screen block" },
   "sections": [
-    { "index": 0, "role": "hero", "layout": "full-screen, wordmark centred absolutely, controls absolute at corners", "elements": ["2 ellipse pill buttons (menu, sound)", "2-line note", "chapter label + 5 dots", "2-line wordmark (4 lines on phones)", "SVG year badge", "brand mark"], "height": "100svh" }
+    { "index": 0, "role": "hero", "layout": "full-screen, wordmark centred absolutely, controls absolute at corners", "elements": ["ellipse pill button (sound)", "2-line note", "chapter label + 5 dots", "2-line wordmark (4 lines on phones)", "SVG year badge", "brand mark"], "height": "100svh" }
   ],
   "assets": []
 }
