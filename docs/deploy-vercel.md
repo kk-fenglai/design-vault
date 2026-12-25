@@ -13,7 +13,7 @@
 ## 费用:必须保持免费
 
 - Vercel Hobby、Neon Free 到额度会暂停,不会扣费;Cloudflare 绑了卡,R2 超出免费额度(每月 10GB 存储、100 万次 A 类操作、1000 万次 B 类操作,流量免费)会真的扣费
-- Cloudflare 控制台 → Alerts → Platform Notifications 里有 4 个邮件提醒(发到 dengfenglai1210@gmail.com):账单预算 $1;R2 存储超过 7GB;A 类操作超过 70 万;B 类操作超过 700 万(都是免费额度的 70%)。提醒只通知、不会自动停服务
+- Cloudflare 控制台 → Alerts → Platform Notifications 里有 4 个邮件提醒(发到 Cloudflare 账号的邮箱):账单预算 $1;R2 存储超过 7GB;A 类操作超过 70 万;B 类操作超过 700 万(都是免费额度的 70%)。提醒只通知、不会自动停服务
 - 任何可能花钱的操作(升级套餐、付费功能)先问站长
 
 ## 环境变量
@@ -130,7 +130,7 @@
 ### 还要知道
 
 - 开关写在代码里。[有人实测](https://github.com/zachshallbetter/cuda-compatibility/pull/270)推送时看的是这次提交自己的 `vercel.json`;官方文档没写明,没有确认。所以在加开关之前建的分支,要先合并最新的 `main`,否则推送时可能还会产生预览部署。
-- 提交作者必须是 Vercel 账号的邮箱 `alzy1210@163.com`,否则 Vercel 会拦下部署。
+- 提交作者必须是 Vercel 账号的邮箱,否则 Vercel 会拦下部署。
 
 ## 以后切到 AWS
 
