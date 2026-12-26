@@ -45,9 +45,9 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 - 正式域名只由环境变量 `SITE_URL` 决定,`src/lib/site-url.ts` 的 `siteUrl()` 是唯一读它的地方(没填时 `VERCEL_PROJECT_PRODUCTION_URL` → localhost),代码里不要写死域名。`src/proxy.ts` 用同一文件的 `legacyRedirect()` 把旧域名 `design-vault-chi.vercel.app` 上的页面 308 到 `SITE_URL`;`/api/`、`/files/`、爬虫文件和预览部署不跳,旧版手机 App 靠这个继续能用。换域名步骤见 `docs/deploy-vercel.md`「换正式域名」,测试 `site-url.test.ts`
 - 公共工具在 `src/lib/seo.ts`:`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
+- 模板页的「设计特点」和「相关模板」由 `src/lib/template-traits.ts` 从公开的标题、简介、标签按词表认出来,新模板自动就有;认错或漏认时改词表并在 `template-traits.test.ts` 加一条。不要从提示词或源码里取:要解锁的内容不能进公开页面、JSON-LD、llms 和接口,由 `locked-content.test.ts` 检查,新增公开出口时在它的 `OUTPUTS` 加一条
 - 语言:人打开带 `?lang=zh|en` 的地址时以地址为准,`src/proxy.ts` 同时写 `x-lang` 请求头(当次页面,`getLocale()` 先读它)和 cookie `lang`(之后的站内跳转、刷新、接口报错、验证码邮件);Next 的后台请求和浏览器预取不会改掉已有的选择。没有 `?lang` 时依次看 cookie、浏览器语言、英文;`x-lang` 只放地址里的 `?lang`(canonical 靠它判断),不要把按浏览器语言判断的结果写进去;手机 App 的接口请求自己带 `x-lang`,优先于系统的 Accept-Language。随语言变的响应都不能进公共缓存(动态页面和 `apiError()` 都是 `private, no-store`),可以公开缓存的 llms、sitemap、og.png 固定英文。规则和 cookie 属性只在 `src/lib/request-locale.ts` 定义,切换按钮也用它,测试 `request-locale.test.ts`;中文版的 canonical 是 `?lang=zh`,英文是默认版本
 - `/robots.txt`(`app/robots.ts`)、`/sitemap.xml`(`app/sitemap.ts`)、`/llms.txt` 和 `/llms-full.txt`(`lib/llms.ts`)、默认分享图 `/og.png` 都从数据库现生成,新模板发布后自动出现
-- 模板页的「设计特点」和「相关模板」由 `src/lib/template-traits.ts` 从公开的标题、简介、标签按词表认出来,新模板自动就有;认错或漏认时改词表并在 `template-traits.test.ts` 加一条。不要从提示词或源码里取:要解锁的内容不能进公开页面、JSON-LD、llms 和接口,由 `locked-content.test.ts` 检查,新增公开出口时在它的 `OUTPUTS` 加一条
 - 新增前台页面时:用 `pageMeta()`,列表页加 `collectionLd()`;FAQ 文案在 `i18n.ts` 的 `faq`,详情页概要在 `about`
 
 ## 存储
