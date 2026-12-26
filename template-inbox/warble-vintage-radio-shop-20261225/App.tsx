@@ -32,7 +32,7 @@ const CONTENT = {
     show: { en: "Tune to", zh: "调到" },
   },
   lineup: {
-    title: { en: "Will it fit your shelf?", zh: "家里的架子放得下吗？" },
+    title: [{ en: "Will it fit ", zh: "家里的架子" }, { en: "your shelf?", zh: "放得下吗？" }],
     text: { en: "Width, height and depth, knobs included.", zh: "宽、高、深，连旋钮一起量。" },
   },
   radios: [
@@ -281,10 +281,11 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-pill.is-on { opacity: 1; }
 
 .wb-lead { width: 40vw; margin-top: 90px; }
-.wb-lead p:first-child { font: 600 clamp(30px, 3.6vw, 80px)/1.1 var(--display); text-transform: uppercase; }
-.wb .wb-lead p:last-child { margin-top: 12px; font-size: clamp(15px, 1.08vw, 20px); color: var(--soft); }
+.wb-lead p:first-child { font: 600 clamp(52px, 6.6vw, 170px)/.88 var(--display); text-transform: uppercase; }
+.wb-lead span { display: block; }
+.wb .wb-lead p:last-child { margin-top: 24px; font-size: clamp(15px, 1.08vw, 20px); color: var(--soft); }
 .wb .wb-one { display: block; width: 39vw; margin-top: -5.2vw; text-align: left; }
-.wb .wb-lead + .wb-one { margin-top: -6vw; }
+.wb .wb-lead + .wb-one { margin-top: -14vw; }
 .wb .wb-one:nth-child(odd) { margin-left: auto; }
 .wb-one img { width: 86%; height: auto; margin: 0 auto; filter: drop-shadow(0 24px 26px rgba(0,0,0,.6)); transition: transform .6s var(--bounce); }
 .wb-one:hover img { transform: translateY(-8px) rotate(-1.5deg); }
@@ -371,7 +372,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-shown { position: relative; height: 270px; margin: 10px -10px 10px; perspective: 900px; display: grid; place-items: center; }
 .wb-shown::before { content: ""; position: absolute; left: 50%; top: 50%; width: 290px; height: 290px; margin: -145px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.035) 0 1px, transparent 1px 5px), radial-gradient(circle, #1a1c21, #121317 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -30px rgba(61,123,255,.4); }
 .wb-shown img { position: relative; width: min(370px, 88%); height: auto; filter: drop-shadow(0 24px 26px rgba(0,0,0,.7)); transition: transform .2s; }
-.wb-drawer h2 { font: 600 56px/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+.wb-drawer h2 { position: relative; font: 600 56px/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
 .wb-drawer .wb-text { font-size: 15px; max-width: none; }
 .wb .wb-drawer h3 { margin: 28px 0 12px; color: var(--sky); }
 .wb-specs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; border-top: 1px solid var(--line); }
@@ -395,7 +396,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-pay .wb-btn { width: 100%; height: 56px; font-size: 14.5px; }
 .wb .wb-pay .wb-btn.is-done { background: #1f7a4a; }
 
-.wb:has(.wb-drop.is-on) .wb-dots { opacity: 0; }
+.wb:has(.wb-drop.is-on, .wb-links.is-open) .wb-dots { opacity: 0; }
 .wb-drop { position: fixed; right: var(--side); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
 .wb-drop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s; }
 .wb-drop > p { font-size: 14px; color: var(--soft); }
@@ -417,8 +418,8 @@ html[lang="zh-CN"] .wb :is(.wb-title, .wb-lead p:first-child, .wb-h2, .wb-drawer
 html[lang="zh-CN"] .wb-type { margin-top: 10px; }
 html[lang="zh-CN"] .wb-title { font-size: clamp(50px, 6.4vw, 164px); font-weight: 700; line-height: 1; letter-spacing: 0; }
 html[lang="zh-CN"] .wb-title > span { padding: .08em 0 .1em; }
-html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
-html[lang="zh-CN"] .wb .wb-h2 { font-size: clamp(44px, 5.4vw, 140px); }
+html[lang="zh-CN"] .wb :is(.wb-h2, .wb-lead p:first-child, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
+html[lang="zh-CN"] .wb :is(.wb-h2, .wb-lead p:first-child) { font-size: clamp(44px, 5.4vw, 140px); }
 html[lang="zh-CN"] .wb .wb-addr { font: 500 15px/1.5 "Noto Sans SC", sans-serif; }
 html[lang="zh-CN"] .wb .wb-row b { font-size: 21px; font-weight: 700; }
 html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -445,7 +446,9 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-pin { padding: 0 20px 20px; }
   .wb-pin > .wb-stage { margin: 0 -20px; }
   .wb-lead { width: auto; margin: 44px 0 26px; }
-  .wb-lead p:first-child { font-size: 28px; }
+  .wb-lead p:first-child { font-size: min(9.7vw, 52px); white-space: nowrap; }
+  html[lang="zh-CN"] .wb .wb-lead p:first-child { font-size: min(8.6vw, 44px); }
+  .wb-lead span { display: inline; }
   .wb .wb-lead p:last-child { margin-top: 8px; }
   .wb .wb-one { width: calc(50% - 9px); margin-top: -16vw; }
   .wb .wb-lead + .wb-one { margin-top: 0; }
@@ -491,7 +494,9 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-drawer h2 { font-size: 46px; }
   .wb-drop { left: 12px; right: 12px; width: auto; }
   .wb-copy { transition: opacity .3s; }
-  .wb:has(.wb-drop.is-on) .wb-copy { opacity: .12; }
+  .wb:has(.wb-drop.is-on, .wb-links.is-open) .wb-copy { opacity: 0; }
+  .wb::before { content: ""; position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; background: rgba(11,12,14,.78); backdrop-filter: blur(10px); transition: opacity .3s; }
+  .wb:has(.wb-drop.is-on, .wb-links.is-open)::before { opacity: 1; }
   .wb .wb-row { grid-template-columns: 92px 1fr auto; }
   .wb-thumb { width: 92px; height: 92px; }
 }
@@ -903,7 +908,7 @@ function Lineup({ openRadio }: { openRadio: (i: number) => void }) {
   const t = useT(), c = CONTENT.lineup;
   return (
     <>
-      <div className="wb-lead"><p>{t(c.title)}</p><p>{t(c.text)}</p></div>
+      <div className="wb-lead"><p><Lines of={c.title} /></p><p>{t(c.text)}</p></div>
       {CONTENT.radios.map((r, i) => (
         <button type="button" className="wb-one" key={i} onClick={() => openRadio(i)}>
           <img src={LOOKS[i].src} alt="" width={1000} height={671} />
@@ -1095,17 +1100,24 @@ function Shelf({ openRadio }: { openRadio: (i: number) => void }) {
   );
 }
 
+// the next 20 open days (Wednesday to Sunday), starting two days from now
+function openDays() {
+  const days: string[] = [];
+  for (const day = new Date(Date.now() + 2 * 864e5); days.length < 20; day.setUTCDate(day.getUTCDate() + 1)) {
+    if (day.getUTCDay() !== 1 && day.getUTCDay() !== 2) days.push(day.toISOString().slice(0, 10));
+  }
+  return days;
+}
+// a select instead of a date field: the browser writes date fields in its own language, not the page's
+const dayName = (day: string, lang: Lang, year = false) =>
+  new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en-GB", { weekday: "short", day: "numeric", month: lang === "zh" ? "long" : "short", year: year ? "numeric" : undefined, timeZone: "UTC" }).format(new Date(day));
+
 function Visit() {
-  const t = useT(), c = CONTENT.visit;
-  // two days from now, or the next open day (Wednesday to Sunday)
-  const [soon] = useState(() => {
-    const day = new Date(Date.now() + 2 * 864e5);
-    while (day.getUTCDay() === 1 || day.getUTCDay() === 2) day.setUTCDate(day.getUTCDate() + 1);
-    return day.toISOString().slice(0, 10);
-  });
-  const [form, setForm] = useState({ day: soon, time: "16:00", reason: 0, name: "" });
+  const t = useT(), lang = useContext(LangContext), c = CONTENT.visit;
+  const [days] = useState(openDays);
+  const [form, setForm] = useState({ day: days[0], time: "16:00", reason: 0, name: "" });
   const [ready, setReady] = useState(false);
-  const slip = [`${form.day} · ${form.time}`, t(c.reasons[form.reason]), form.name].filter(Boolean);
+  const slip = [`${dayName(form.day, lang, true)} · ${form.time}`, t(c.reasons[form.reason]), form.name].filter(Boolean);
   const submit = (e: FormEvent) => { e.preventDefault(); setReady(true); };
   return (
     <section className="wb-sec wb-visit" id="visit">
@@ -1130,7 +1142,7 @@ function Visit() {
             </div>
           ) : (
             <div className="wb-fields">
-              <label>{t(c.day)}<input type="date" required value={form.day} onChange={(e) => setForm({ ...form, day: e.target.value })} /></label>
+              <label>{t(c.day)}<select value={form.day} onChange={(e) => setForm({ ...form, day: e.target.value })}>{days.map((day) => <option key={day} value={day}>{dayName(day, lang)}</option>)}</select></label>
               <label>{t(c.time)}<select value={form.time} onChange={(e) => setForm({ ...form, time: e.target.value })}>{TIMES.map((time) => <option key={time}>{time}</option>)}</select></label>
               <label className="is-wide">{t(c.reason)}<select value={form.reason} onChange={(e) => setForm({ ...form, reason: +e.target.value })}>{c.reasons.map((r, i) => <option key={i} value={i}>{t(r)}</option>)}</select></label>
               <label className="is-wide">{t(c.name)}<input required value={form.name} placeholder={t(c.namePlaceholder)} autoComplete="name" onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>

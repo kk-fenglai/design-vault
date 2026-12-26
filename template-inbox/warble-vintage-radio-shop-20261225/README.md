@@ -5,7 +5,9 @@
 
 ## 上传
 
-**质量关卡四轮都没通过，还没有上传。** 结果见 `verdict.json`。前三轮评的是换照片之前的版本；2026-12-26 按站长意见换成真实照片和新的页脚字体，站长同意多评一轮，第四轮评审 19/25，差 1 分。站长同意再改、再评之前，不要运行下面的工作流。
+**严格分 19，用户同意例外（2026-12-26）：** 站长看过页面后同意破例上线：第四轮主画面评审 19/25，差 1 分，主要扣在转动表盘的滚动距离在整页截图里显示为空白；其余小毛病已修
+
+四轮的结果见 `verdict.json`，结论仍是 `paused`，没有改过。第四轮之后修了：领结和野餐两台的抠图边缘、瓢虫的饱和度、手机菜单和购物袋打开时后面的页面、抽屉标题被光晕盖住、预约日期的写法、尺寸区标题的字号。上传时把上面冒号后面那句原样填进 `exception`。
 
 运行 GitHub Actions 的「Upload template」工作流，`dir=warble-vintage-radio-shop-20261225`，`track=live`，建成草稿。
 
@@ -51,7 +53,7 @@
 | `knob.webp` | 旋钮 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:23mm_knob_with_numbered_dial_02(DXO).jpg) | Retired electrician | CC0 | 无 |
 | `screwdriver.webp` | 螺丝刀 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flat_minus_screwdriver_on_table.jpg) | Leon Brooks | 公有领域 | 无 |
 
-- **改动：** 抠掉背景，调了明暗，手工涂掉看得清的厂名和商标，没有用 AI 修图。刻度盘上的电台名和城市名保留。
+- **改动：** 抠掉背景，调了明暗，瓢虫略降了饱和度，领结裁掉了左旋钮后面只反光的后壳，手工涂掉看得清的厂名和商标，没有用 AI 修图。刻度盘上的电台名和城市名保留。
 - **虚构部分：** 页面里的名字、年份、尺寸、价格和维修记录都是编的，不代表照片里那台机器的真实型号。真实厂名只在上面的出处链接里出现。
 - **为什么不是 Unsplash：** 先试了 Unsplash，它对自动访问返回 401 和人机验证，没有绕过，改用 Commons。
 - **去掉的零件：** 电池和喇叭单元没找到没有商标的好照片，直接删掉了。

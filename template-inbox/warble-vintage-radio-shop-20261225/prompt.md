@@ -115,10 +115,11 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-pill.is-on { opacity: 1; }
 
 .wb-lead { width: 40vw; margin-top: 90px; }
-.wb-lead p:first-child { font: 600 clamp(30px, 3.6vw, 80px)/1.1 var(--display); text-transform: uppercase; }
-.wb .wb-lead p:last-child { margin-top: 12px; font-size: clamp(15px, 1.08vw, 20px); color: var(--soft); }
+.wb-lead p:first-child { font: 600 clamp(52px, 6.6vw, 170px)/.88 var(--display); text-transform: uppercase; }
+.wb-lead span { display: block; }
+.wb .wb-lead p:last-child { margin-top: 24px; font-size: clamp(15px, 1.08vw, 20px); color: var(--soft); }
 .wb .wb-one { display: block; width: 39vw; margin-top: -5.2vw; text-align: left; }
-.wb .wb-lead + .wb-one { margin-top: -6vw; }
+.wb .wb-lead + .wb-one { margin-top: -14vw; }
 .wb .wb-one:nth-child(odd) { margin-left: auto; }
 .wb-one img { width: 86%; height: auto; margin: 0 auto; filter: drop-shadow(0 24px 26px rgba(0,0,0,.6)); transition: transform .6s var(--bounce); }
 .wb-one:hover img { transform: translateY(-8px) rotate(-1.5deg); }
@@ -205,7 +206,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-shown { position: relative; height: 270px; margin: 10px -10px 10px; perspective: 900px; display: grid; place-items: center; }
 .wb-shown::before { content: ""; position: absolute; left: 50%; top: 50%; width: 290px; height: 290px; margin: -145px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.035) 0 1px, transparent 1px 5px), radial-gradient(circle, #1a1c21, #121317 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -30px rgba(61,123,255,.4); }
 .wb-shown img { position: relative; width: min(370px, 88%); height: auto; filter: drop-shadow(0 24px 26px rgba(0,0,0,.7)); transition: transform .2s; }
-.wb-drawer h2 { font: 600 56px/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+.wb-drawer h2 { position: relative; font: 600 56px/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
 .wb-drawer .wb-text { font-size: 15px; max-width: none; }
 .wb .wb-drawer h3 { margin: 28px 0 12px; color: var(--sky); }
 .wb-specs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; border-top: 1px solid var(--line); }
@@ -229,7 +230,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-pay .wb-btn { width: 100%; height: 56px; font-size: 14.5px; }
 .wb .wb-pay .wb-btn.is-done { background: #1f7a4a; }
 
-.wb:has(.wb-drop.is-on) .wb-dots { opacity: 0; }
+.wb:has(.wb-drop.is-on, .wb-links.is-open) .wb-dots { opacity: 0; }
 .wb-drop { position: fixed; right: var(--side); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
 .wb-drop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s; }
 .wb-drop > p { font-size: 14px; color: var(--soft); }
@@ -251,8 +252,8 @@ html[lang="zh-CN"] .wb :is(.wb-title, .wb-lead p:first-child, .wb-h2, .wb-drawer
 html[lang="zh-CN"] .wb-type { margin-top: 10px; }
 html[lang="zh-CN"] .wb-title { font-size: clamp(50px, 6.4vw, 164px); font-weight: 700; line-height: 1; letter-spacing: 0; }
 html[lang="zh-CN"] .wb-title > span { padding: .08em 0 .1em; }
-html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
-html[lang="zh-CN"] .wb .wb-h2 { font-size: clamp(44px, 5.4vw, 140px); }
+html[lang="zh-CN"] .wb :is(.wb-h2, .wb-lead p:first-child, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
+html[lang="zh-CN"] .wb :is(.wb-h2, .wb-lead p:first-child) { font-size: clamp(44px, 5.4vw, 140px); }
 html[lang="zh-CN"] .wb .wb-addr { font: 500 15px/1.5 "Noto Sans SC", sans-serif; }
 html[lang="zh-CN"] .wb .wb-row b { font-size: 21px; font-weight: 700; }
 html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -279,7 +280,9 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-pin { padding: 0 20px 20px; }
   .wb-pin > .wb-stage { margin: 0 -20px; }
   .wb-lead { width: auto; margin: 44px 0 26px; }
-  .wb-lead p:first-child { font-size: 28px; }
+  .wb-lead p:first-child { font-size: min(9.7vw, 52px); white-space: nowrap; }
+  html[lang="zh-CN"] .wb .wb-lead p:first-child { font-size: min(8.6vw, 44px); }
+  .wb-lead span { display: inline; }
   .wb .wb-lead p:last-child { margin-top: 8px; }
   .wb .wb-one { width: calc(50% - 9px); margin-top: -16vw; }
   .wb .wb-lead + .wb-one { margin-top: 0; }
@@ -325,7 +328,9 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-drawer h2 { font-size: 46px; }
   .wb-drop { left: 12px; right: 12px; width: auto; }
   .wb-copy { transition: opacity .3s; }
-  .wb:has(.wb-drop.is-on) .wb-copy { opacity: .12; }
+  .wb:has(.wb-drop.is-on, .wb-links.is-open) .wb-copy { opacity: 0; }
+  .wb::before { content: ""; position: fixed; inset: 0; z-index: 49; pointer-events: none; opacity: 0; background: rgba(11,12,14,.78); backdrop-filter: blur(10px); transition: opacity .3s; }
+  .wb:has(.wb-drop.is-on, .wb-links.is-open)::before { opacity: 1; }
   .wb .wb-row { grid-template-columns: 92px 1fr auto; }
   .wb-thumb { width: 92px; height: 92px; }
 }
@@ -356,7 +361,7 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 ## Size comparison (lower half of the hero)
 - **Layout:** part of the sticky block, so it scrolls into view once the dial has reached the last radio. A caption 40vw wide sits 90px below the stage on the left. The six radios run down the page in a stagger, right, left, right, left: each is 39vw wide and starts 5.2vw above the end of the one before. Up to 860px each is half the width minus 9px and starts 16vw higher.
 - **Style:** `#111216` fading to `#0b0c0e` over the last 420px. Pictures are 86% of the item width with a 24px drop shadow; a 1px line at 20% white separates picture and caption.
-- **Content:** the caption at `clamp(30px, 3.6vw, 80px)` with one 15px line below; per radio the size in centimetres at `clamp(26px, 2.2vw, 48px)` on the left, name and weight at 15px on the right.
+- **Content:** the caption on two lines at the size of the section headings, `clamp(52px, 6.6vw, 170px)` (up to 860px on one line at `min(9.7vw, 52px)`), with one 15px line below; per radio the size in centimetres at `clamp(26px, 2.2vw, 48px)` on the left, name and weight at 15px on the right.
 - **Motion:** on hover the picture rises 8px and turns −1.5° in 600ms. A click opens the drawer for that radio.
 
 ## Workshop
@@ -372,7 +377,7 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 
 ## Visit
 - **Layout:** two equal columns, 6vw gap. Left: label, heading, opening hours at 18px, address label, note at 15px. Right: a form card with 32px padding, radius 22px, `#121317` and a 1px line.
-- **Content:** fields for day (two days from now, moved on to Wednesday if that is a Monday or Tuesday), time, reason and name, each 50px high with radius 12px, and a 54px button. Selects drop the native arrow for a 12px grey chevron, 15px from the right edge.
+- **Content:** selects for day (the next 20 open days, Wednesday to Sunday, starting two days from now, written as `Wed 30 Dec` or `12月30日周三`), time and reason, and a field for the name, each 50px high with radius 12px, and a 54px button. Selects drop the native arrow for a 12px grey chevron, 15px from the right edge.
 - **Motion:** submitting does not pretend to send anything. The card swaps to a summary and a button that opens the visitor's mail app with the details filled in.
 
 ## Footer
@@ -381,7 +386,7 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 - **Motion:** none.
 
 ## Drawer and bag
-- **Layout:** the drawer is a dialog on the right, `min(560px, 46vw)` wide (full width up to 860px), `#101114`, with a fixed 72px bar on top (label and close button) and a fixed 56px button at the bottom. The bag is a 350px panel under the header, flush with the header's right edge. On phones it spans the window with 12px margins and the hero text behind it dims to 12%.
+- **Layout:** the drawer is a dialog on the right, `min(560px, 46vw)` wide (full width up to 860px), `#101114`, with a fixed 72px bar on top (label and close button) and a fixed 56px button at the bottom. The bag is a 350px panel under the header, flush with the header's right edge. On phones it spans the window with 12px margins and the page behind it gets a 78% `#0b0c0e` layer with a 10px blur, and the hero text fades out.
 - **Content:** picture on a grooved 290px disc, name at 56px, description, a listening button, six specs in two columns, what was repaired, two set options, a warranty switch (+45 €). The button shows the running total. The larger set costs 8% of the radio rounded to 5 €, plus 20 €.
 - **Motion:** the drawer slides in over 750ms `cubic-bezier(.77,0,.18,1)`. The picture tilts up to 12° with the pointer. Adding sends a copy of the picture to the bag counter in 750ms, lights a white full-window layer to 14% and back in 900ms, shows "Added to bag" for 1100ms, then closes. The bag's order button opens the mail app with the list.
 - **Sound:** the listening button plays a 22-note tune made with Web Audio (triangle, sine and square, plus quiet noise) through a high-pass and a low-pass filter. Each radio has its own band, from 110–3600 Hz for the round 1934 set to 180–5600 Hz for the leather portable.
@@ -416,7 +421,7 @@ const CONTENT = {
     show: { en: "Tune to", zh: "调到" },
   },
   lineup: {
-    title: { en: "Will it fit your shelf?", zh: "家里的架子放得下吗？" },
+    title: [{ en: "Will it fit ", zh: "家里的架子" }, { en: "your shelf?", zh: "放得下吗？" }],
     text: { en: "Width, height and depth, knobs included.", zh: "宽、高、深，连旋钮一起量。" },
   },
   radios: [
@@ -580,7 +585,7 @@ const CONTENT = {
 - 1366 and 1280: same layout; sizes follow the vw values above; the text column stays 36vw wide.
 - 861 to 1180: header gaps shrink to 18px and the header's booking button is hidden; shelf thumbnails become 64px.
 - 768: phone layout with the dial's top edge at 55% of the height, sections in one column with 20px side padding.
-- 390×844: header 70px with logo, language switch, bag and a 42px menu button that opens a full-width panel with three links; radio name 15vw; chips and the hint are hidden; dots move to the bottom centre; section padding 100px 20px; the drawer covers the window.
+- 390×844: header 70px with logo, language switch, bag and a 42px menu button that opens a full-width panel with three links, over the same dimmed page as the bag; radio name 15vw; chips and the hint are hidden; dots move to the bottom centre; section padding 100px 20px; the drawer covers the window.
 
 ## Reduced motion / fallback
 - With `prefers-reduced-motion: reduce` all CSS animations and transitions take 0ms, revealed sections are visible at once, dots and keys jump without gliding, radios do not blur, and parts do not sway.
