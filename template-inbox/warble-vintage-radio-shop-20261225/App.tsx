@@ -31,11 +31,16 @@ const CONTENT = {
     unit: { en: "MHz", zh: "兆赫" },
     show: { en: "Tune to", zh: "调到" },
   },
+  lineup: {
+    title: { en: "Will it fit your shelf?", zh: "家里的架子放得下吗？" },
+    text: { en: "Width, height and depth, knobs included.", zh: "宽、高、深，连旋钮一起量。" },
+  },
   radios: [
     {
       name: { en: "Marlin 64", zh: "马林 64" }, type: { en: "Portable", zh: "便携式" }, year: 1964, price: 340,
       text: { en: "A lunchbox-sized portable with a brushed aluminium face and a dial you can read from across the room. Carry it by the handle, not the aerial.", zh: "饭盒大小的便携机，拉丝铝面板，隔着房间也能看清刻度。请提把手，别拎天线。" },
       chips: [{ en: "Portable", zh: "便携" }, { en: "FM and shortwave", zh: "调频和短波" }, { en: "Runs on six D cells", zh: "用六节一号电池" }],
+      size: "31 × 21 × 9 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "FM, shortwave", zh: "调频、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
         [{ en: "Power", zh: "供电" }, { en: "Six D cells or mains", zh: "六节一号电池或市电" }], [{ en: "Case", zh: "机身" }, { en: "Leatherette, aluminium", zh: "人造革、铝" }],
@@ -47,6 +52,7 @@ const CONTENT = {
       name: { en: "Osten 510", zh: "奥斯滕 510" }, type: { en: "Table set", zh: "台式" }, year: 1938, price: 780,
       text: { en: "Marbled bakelite, an arched grille and a dial that glows like a kitchen window. It takes forty seconds to warm up, then fills the room.", zh: "大理石纹电木机身，拱形格栅，刻度盘亮起来像厨房的窗。预热四十秒，然后声音铺满房间。" },
       chips: [{ en: "Bakelite", zh: "电木" }, { en: "Five valves", zh: "五只电子管" }, { en: "Medium wave", zh: "中波" }],
+      size: "44 × 29 × 22 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "Medium and long wave", zh: "中波、长波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "20 cm, field coil", zh: "20 厘米励磁式" }],
         [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Marbled bakelite", zh: "大理石纹电木" }],
@@ -58,17 +64,19 @@ const CONTENT = {
       name: { en: "Norrby T3", zh: "诺比 T3" }, type: { en: "Portable", zh: "便携式" }, year: 1961, price: 420,
       text: { en: "One wheel, one slider and 169 holes. The Norrby was drawn by people who owned a ruler and trusted it. Fits a bookshelf like a book.", zh: "一个转盘，一个滑钮，169 个孔。画图的人有一把尺子，也信得过它。放上书架，就像一本书。" },
       chips: [{ en: "Slim case", zh: "薄机身" }, { en: "FM", zh: "调频" }, { en: "Nine volt", zh: "九伏电池" }],
+      size: "26 × 16 × 5 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
         [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Moulded polystyrene", zh: "聚苯乙烯模压" }],
         [{ en: "Weight", zh: "重量" }, { en: "1.1 kg", zh: "1.1 千克" }], [{ en: "Made", zh: "年份" }, { en: "1961", zh: "1961 年" }],
       ],
-      care: [{ en: "Case de-yellowed", zh: "机身已去黄" }, { en: "Slider cleaned", zh: "滑钮已清洁" }, { en: "Tuning realigned", zh: "调谐已校准" }],
+      care: [{ en: "Case de-yellowed", zh: "机身已去黄" }, { en: "Slider freed up", zh: "滑钮已清洁" }, { en: "Tuning realigned", zh: "调谐已校准" }],
     },
     {
       name: { en: "Dot Seven", zh: "小点七号" }, type: { en: "Pocket set", zh: "袖珍式" }, year: 1967, price: 160,
       text: { en: "Seven transistors in a cherry red case the size of a paperback. Made for beaches, bus stops and listening under the covers.", zh: "七只晶体管装进樱桃红的小机身，只有一本平装书大。适合海边、车站，还有躲在被窝里听。" },
       chips: [{ en: "Pocket size", zh: "口袋大小" }, { en: "Medium wave", zh: "中波" }, { en: "Wrist strap", zh: "带腕绳" }],
+      size: "11 × 17 × 4 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "6 cm paper cone", zh: "6 厘米纸盆" }],
         [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Red polystyrene", zh: "红色聚苯乙烯" }],
@@ -80,6 +88,7 @@ const CONTENT = {
       name: { en: "Boulevard", zh: "林荫大道" }, type: { en: "Table set", zh: "台式" }, year: 1957, price: 960,
       text: { en: "High gloss walnut, gold cloth and ten ivory keys. Twelve cities are printed on the glass, and on a clear night a few of them answer.", zh: "高光胡桃木，金色网布，十个象牙色按键。玻璃上印着十二座城市，天气好的夜里，有几座会回应你。" },
       chips: [{ en: "Walnut", zh: "胡桃木" }, { en: "Ten keys", zh: "十个按键" }, { en: "Lit glass scale", zh: "发光玻璃刻度" }],
+      size: "62 × 38 × 27 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "FM, medium, long, short", zh: "调频、中波、长波、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "Two, 18 cm and 8 cm", zh: "两只，18 和 8 厘米" }],
         [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Walnut veneer, lacquer", zh: "胡桃木皮、清漆" }],
@@ -91,6 +100,7 @@ const CONTENT = {
       name: { en: "Comet 9", zh: "彗星 9" }, type: { en: "Space age", zh: "太空风" }, year: 1971, price: 290,
       text: { en: "An orange ball with a speaker for a face. Stand it on the chrome foot or hang it by the ring. It plays the same either way up.", zh: "一只橙色的球，脸就是扬声器。可以立在镀铬底座上，也可以用拉环挂起来，怎么放都一样响。" },
       chips: [{ en: "Round case", zh: "球形机身" }, { en: "FM", zh: "调频" }, { en: "Hangs or stands", zh: "可挂可立" }],
+      size: "17 × 21 × 17 cm",
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "8 cm paper cone", zh: "8 厘米纸盆" }],
         [{ en: "Power", zh: "供电" }, { en: "Four AA cells", zh: "四节五号电池" }], [{ en: "Case", zh: "机身" }, { en: "Orange ABS, chrome", zh: "橙色 ABS、镀铬" }],
@@ -101,27 +111,29 @@ const CONTENT = {
   ],
   workshop: {
     label: { en: "Workshop", zh: "工作台" },
-    title: [{ en: "Dust out.", zh: "除灰。" }, { en: "Hum gone.", zh: "去噪。" }, { en: "Music in.", zh: "出声。" }],
-    text: { en: "Every radio goes across the bench before it goes on the shelf. We take the back off, change the parts that dry out, clean each contact and line the dial up with real stations. Then it plays all weekend. If it hums, it goes back.", zh: "每台收音机上架之前都要先过工作台。我们打开后盖，换掉老化的零件，清洁每个触点，再对着真实电台校准刻度。然后让它连响一个周末。有杂音，就回工作台。" },
+    title: [{ en: "Dust out.", zh: "除灰" }, { en: "Hum gone.", zh: "去噪" }, { en: "Music in.", zh: "出声" }],
+    text: { en: "Every radio goes across the bench before it goes on the shelf. We take the back off, change the parts that dry out, brush each contact and line the dial up with real stations. Then it plays all weekend. If it hums, it goes back.", zh: "每台收音机上架之前都要先过工作台。我们打开后盖，换掉老化的零件，清洁每个触点，再对着真实电台校准刻度。然后让它连响一个周末。有杂音，就回工作台。" },
     stats: [{ value: 31, label: { en: "point check", zh: "项检查" } }, { value: 48, label: { en: "hours on test", zh: "小时试听" } }, { value: 12, label: { en: "month warranty", zh: "个月质保" } }],
     eye: { en: "A tuning eye. The shadow closes as the signal gets stronger.", zh: "调谐眼。信号越强，阴影合得越拢。" },
     drifting: { en: "Hover to tune in", zh: "移到这里来调准" },
+    driftingTouch: { en: "Tap to tune in", zh: "点一下来调准" },
     locked: { en: "Station locked", zh: "已锁定电台" },
   },
   shelf: {
     label: { en: "The shelf", zh: "货架" },
-    title: [{ en: "Working", zh: "修好了，" }, { en: "and waiting", zh: "等你来听" }],
+    title: [{ en: "Working", zh: "修好了" }, { en: "and waiting", zh: "等你来听" }],
     groups: [{ en: "Portable", zh: "便携" }, { en: "Table sets", zh: "台式" }, { en: "Pocket and round", zh: "袖珍和球形" }],
     ready: { en: "In stock", zh: "有货" },
     gone: [
       { name: { en: "Marlin Oxblood", zh: "马林 酒红版" }, type: { en: "Portable", zh: "便携式" }, year: 1965, price: 360, state: { en: "Reserved", zh: "已预订" } },
-      { name: { en: "Osten Ivory", zh: "奥斯滕 象牙版" }, type: { en: "Table set", zh: "台式" }, year: 1939, price: 890, state: { en: "Sold", zh: "已售出" } },
+      { name: { en: "Norrby Moss", zh: "诺比 苔绿版" }, type: { en: "Portable", zh: "便携式" }, year: 1962, price: 440, state: { en: "Sold", zh: "已售出" } },
+      { name: { en: "Osten Ivory", zh: "奥斯滕 象牙版" }, type: { en: "Table set", zh: "台式" }, year: 1939, price: 890, state: { en: "Reserved", zh: "已预订" } },
       { name: { en: "Comet White", zh: "彗星 白色版" }, type: { en: "Space age", zh: "太空风" }, year: 1972, price: 310, state: { en: "On the bench", zh: "修复中" } },
     ],
   },
   visit: {
     label: { en: "Visit", zh: "到店" },
-    title: [{ en: "Old set?", zh: "家里的老机器，" }, { en: "Let us listen.", zh: "拿来听听。" }],
+    title: [{ en: "Old set?", zh: "家里的老机器" }, { en: "Let us listen.", zh: "拿来听听" }],
     hours: [{ en: "Wednesday to Sunday", zh: "周三至周日" }, { en: "Open from 11:00 until 19:00", zh: "11:00 至 19:00" }],
     address: { en: "Rua da Onda Média 47 · Lisbon", zh: "里斯本 中波街 47 号" },
     note: { en: "We look at any radio for free and tell you what it needs. There is a soldering class on the first Friday of the month.", zh: "任何收音机都免费看，并告诉你它需要什么。每月第一个周五有焊接课。" },
@@ -146,7 +158,7 @@ const CONTENT = {
     care: { en: "What we did", zh: "我们做了什么" },
     kit: { en: "Set", zh: "套装" },
     alone: { en: "Radio only", zh: "只要收音机" },
-    aloneNote: { en: "Tested, with a fresh fuse", zh: "已测试，换好保险丝" },
+    aloneNote: { en: "Tested and ready to play", zh: "已测试，拿来就能听" },
     full: { en: "Listening set", zh: "聆听套装" },
     fullNote: { en: "+ aerial wire, spare parts, cloth", zh: "加天线、备件和擦布" },
     cover: { en: "Second year of warranty", zh: "第二年质保" },
@@ -169,8 +181,8 @@ const CONTENT = {
 };
 
 const CSS = `
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap");
-:root { --bg: #0b0c0e; --panel: #101114; --card: #121317; --ink: #eef0f3; --soft: #c3c7cf; --mute: #9096a0; --line: rgba(255,255,255,.1); --edge: rgba(255,255,255,.2); --blue: #2f6ae8; --sky: #7aa4ff; --amber: #f2a33a; --settle: cubic-bezier(.16,1,.3,1); --slide: cubic-bezier(.77,0,.18,1); --bounce: cubic-bezier(.34,1.56,.64,1); --display: "Barlow Condensed", "ZCOOL QingKe HuangYou", sans-serif; --label: "Barlow Semi Condensed", "Noto Sans SC", sans-serif; --side: max(20px, 6vw); }
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+:root { --bg: #0b0c0e; --panel: #101114; --card: #121317; --ink: #eef0f3; --soft: #c3c7cf; --mute: #9096a0; --line: rgba(255,255,255,.1); --edge: rgba(255,255,255,.2); --blue: #2f6ae8; --sky: #7aa4ff; --amber: #f2a33a; --settle: cubic-bezier(.16,1,.3,1); --slide: cubic-bezier(.77,0,.18,1); --bounce: cubic-bezier(.34,1.56,.64,1); --display: "Barlow Condensed", "Noto Sans SC", sans-serif; --label: "Barlow Semi Condensed", "Noto Sans SC", sans-serif; --side: max(20px, 6vw); }
 html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb { position: relative; background: var(--bg); color: var(--ink); font: 400 16px/1.6 Inter, "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .wb *, .wb *::before, .wb *::after { box-sizing: border-box; }
@@ -185,8 +197,8 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-sky { color: var(--sky); }
 .wb-grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E"); }
 
-.wb-head { position: fixed; inset: 0 0 auto; z-index: 50; height: 84px; padding: 0 max(20px, 3.6vw); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid transparent; transition: height .5s, background .5s, border-color .5s; }
-.wb-head.is-solid { height: 70px; background: rgba(11,12,14,.8); backdrop-filter: blur(14px); border-color: var(--line); }
+.wb-head { position: fixed; inset: 0 0 auto; backdrop-filter: blur(14px); z-index: 50; height: 84px; padding: 0 max(20px, 6vw); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid transparent; transition: height .5s, background .5s, border-color .5s; }
+.wb-head.is-solid { height: 70px; background: rgba(11,12,14,.8); border-color: var(--line); }
 .wb-brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .wb-brand svg { width: 40px; height: 40px; flex: none; }
 .wb-brand b { display: block; font: 600 23px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
@@ -210,12 +222,13 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-btn svg { flex: none; }
 .wb .wb-menu { display: none; }
 
-.wb-track { position: relative; height: 330vh; height: 330svh; overflow: clip; }
-.wb-stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
+.wb-track { position: relative; overflow: clip; background: var(--bg); }
+.wb-track::after { content: ""; display: block; height: 45vh; height: 45svh; }
+.wb-pin { padding: 0 var(--side) 30px; position: sticky; top: 0; z-index: 1; background: linear-gradient(180deg, #111216 calc(100% - 420px), var(--bg)); }
+.wb-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; pointer-events: none; background: linear-gradient(180deg, rgba(17,18,22,0), #111216); }
+.wb-pin > .wb-stage { margin: 0 calc(var(--side) * -1); }
+.wb-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
 .wb-stage.is-held { cursor: grabbing; }
-.wb-plate { position: absolute; border-radius: 50%; background: radial-gradient(circle, #1b1d22 0 7%, #111216 7.2% 60%, #15161a); border: 1px solid rgba(255,255,255,.2); }
-.wb-hub { position: absolute; inset: 41%; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--edge); box-shadow: 0 0 0 3vw rgba(255,255,255,.02), 0 0 0 calc(3vw + 1px) var(--line), inset 0 0 60px rgba(61,123,255,.18); }
-.wb-hub svg { width: 46%; height: auto; }
 .wb-sky-light { position: absolute; left: 50%; top: -30vh; width: 120vw; height: 80vh; transform: translateX(-50%); pointer-events: none; background: radial-gradient(closest-side, rgba(122,164,255,.16), rgba(122,164,255,.05) 55%, transparent); }
 .wb-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .wb-item { position: absolute; left: 0; top: 0; will-change: transform; }
@@ -235,7 +248,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-mark { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .wb-mark::before { content: ""; border: 7px solid transparent; border-top: 10px solid #3d7bff; border-bottom: 0; }
 .wb-mark b { font: 600 15px/1.2 var(--display); letter-spacing: .1em; color: var(--sky); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.wb-copy { position: absolute; left: max(20px, 5vw); top: 24vh; z-index: 5; width: min(36vw, 640px); pointer-events: none; }
+.wb-copy { position: absolute; left: max(20px, 6vw); top: 24vh; z-index: 5; width: 36vw; pointer-events: none; }
 .wb-index { display: flex; align-items: center; gap: 14px; font: 600 16px/1.2 var(--display); letter-spacing: .12em; color: var(--sky); }
 .wb-index i { position: relative; width: 72px; height: 1px; background: rgba(255,255,255,.2); }
 .wb-index i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--at); background: var(--sky); transition: width .8s var(--settle); }
@@ -256,17 +269,29 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 @keyframes wb-in { from { opacity: 0; transform: translateY(10px); } }
 .wb-copy.is-out .wb-swap { opacity: 0; transform: translateY(-8px); }
 .wb-copy.is-out .wb-title > span > span { transform: translateY(-140%); }
-.wb-dots { position: absolute; right: max(12px, 2vw); top: 50%; z-index: 6; transform: translateY(-50%); display: flex; flex-direction: column; padding: 8px 2px; border-radius: 99px; background: rgba(11,12,14,.78); }
-.wb-dots button { width: 26px; height: 24px; display: grid; place-items: center; }
+.wb-dots { position: absolute; right: calc(6vw - 8px); top: calc(29vh + 4vw - 24px); z-index: 6; transform: translateY(-100%); display: flex; flex-direction: column; }
+.wb-dots button { width: 26px; height: 20px; display: grid; place-items: center; }
 .wb-dots button::before { content: ""; width: 10px; height: 10px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 99px; transition: height .5s var(--settle), width .5s var(--settle), background .3s, border-color .3s; }
 .wb-dots button:hover::before { border-color: #fff; }
-.wb-dots button[aria-current="true"] { height: 40px; }
+.wb-dots button[aria-current="true"] { height: 36px; }
 .wb-dots button[aria-current="true"]::before { height: 28px; background: #3d7bff; border-color: #3d7bff; }
-.wb-hint { position: absolute; bottom: 30px; left: 60%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--label); letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.62); white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.wb-hint { position: absolute; z-index: 4; bottom: 30px; left: 60%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font: 600 11.5px/1.4 var(--label); letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.62); white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .wb-hint svg { animation: wb-nudge 1.8s var(--slide) infinite; }
 @keyframes wb-nudge { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
 .wb-pill { position: fixed; left: 0; top: 0; z-index: 60; height: 34px; padding: 0 14px; border-radius: 99px; display: flex; align-items: center; background: var(--blue); color: #fff; font: 600 12px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
 .wb-pill.is-on { opacity: 1; }
+
+.wb-lead { width: 40vw; margin-top: 90px; }
+.wb-lead p:first-child { font: 600 clamp(30px, 3.6vw, 80px)/1.1 var(--display); text-transform: uppercase; }
+.wb .wb-lead p:last-child { margin-top: 12px; font-size: clamp(15px, 1.08vw, 20px); color: var(--soft); }
+.wb .wb-one { display: block; width: 39vw; margin-top: -5.2vw; text-align: left; }
+.wb .wb-lead + .wb-one { margin-top: -6vw; }
+.wb .wb-one:nth-child(odd) { margin-left: auto; }
+.wb-one img { width: 86%; height: auto; margin: 0 auto; filter: drop-shadow(0 24px 26px rgba(0,0,0,.6)); transition: transform .6s var(--bounce); }
+.wb-one:hover img { transform: translateY(-8px) rotate(-1.5deg); }
+.wb-one > span { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--edge); }
+.wb-one b { font: 600 clamp(26px, 2.2vw, 48px)/1.1 var(--display); letter-spacing: .02em; white-space: nowrap; }
+.wb-one small { font-size: 15px; line-height: 1.5; color: var(--soft); }
 
 .wb-sec { position: relative; padding: 150px var(--side) 140px; scroll-margin-top: 0; }
 .wb-h2 { font: 600 clamp(52px, 6.6vw, 170px)/.88 var(--display); text-transform: uppercase; }
@@ -274,7 +299,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-sec > .wb-label, .wb .wb-intro > .wb-label { margin-bottom: 22px; }
 .wb-reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--settle), transform 1.2s var(--settle); }
 .wb-reveal.is-in { opacity: 1; transform: none; }
-.wb-work { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
+.wb-work { padding-top: 30px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
 .wb .wb-body { margin-top: 28px; max-width: 46ch; font-size: clamp(17px, 1.18vw, 22px); line-height: 1.7; color: var(--soft); text-wrap: pretty; }
 .wb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .wb .wb-stats { margin-top: 56px; }
@@ -283,17 +308,21 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-eye { position: relative; justify-self: center; width: 100%; max-width: 40vw; padding-bottom: 46px; }
 .wb-eye::before { content: ""; position: absolute; inset: 6% 6% 14%; border-radius: 50%; background: radial-gradient(circle, rgba(61,123,255,.55), rgba(61,123,255,.12) 45%, transparent 70%); filter: blur(30px); opacity: var(--glow, .4); }
 .wb-eye svg { position: relative; display: block; width: 100%; height: auto; }
+.wb-touch { display: none; }
+@media (max-width: 860px), (hover: none) { .wb-mouse { display: none; } .wb-touch { display: inline; } }
 .wb-eye p { position: absolute; inset: auto 0 0; text-align: center; font: 600 20px/1.2 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--sky); white-space: nowrap; }
 
+.wb-shelf { padding-bottom: 96px; }
 .wb-shelf .wb-h2 { margin-bottom: 70px; }
+.wb-visit { padding-top: 60px; }
 .wb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
-.wb-cols h3 { padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--sky); }
+.wb .wb-cols .wb-label { padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--sky); }
 .wb .wb-row { position: relative; width: 100%; padding: 18px 10px 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 16px; text-align: left; transition: padding .45s var(--settle); }
 .wb button.wb-row::before { content: ""; position: absolute; inset: 0 -14px; border-radius: 14px; background: rgba(61,123,255,.08); opacity: 0; transition: opacity .3s; }
 .wb button.wb-row:hover::before { opacity: 1; }
 .wb button.wb-row:hover { padding-left: 8px; }
-.wb-thumb { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.wb-thumb img { width: 88px; max-width: none; height: auto; transition: transform .6s var(--bounce); }
+.wb-thumb { width: 74px; height: 74px; border-radius: 99px; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.wb-thumb img { width: 60px; max-width: none; height: auto; transition: transform .6s var(--bounce); }
 .wb button.wb-row:hover .wb-thumb img { transform: scale(1.18) rotate(-8deg); }
 .wb-row b { display: block; font: 600 25px/1.1 var(--display); text-transform: uppercase; }
 .wb-row small { display: block; font-size: 13px; line-height: 1.5; color: var(--mute); }
@@ -320,12 +349,12 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-done { min-height: 348px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
 .wb-done h3 { font: 600 40px/1 var(--display); text-transform: uppercase; }
 .wb-done p { color: var(--soft); max-width: 42ch; }
-.wb-done .wb-slip { width: 100%; padding: 14px 16px; border: 1px dashed var(--edge); border-radius: 12px; color: var(--ink); }
+.wb-done .wb-slip { width: 100%; max-width: none; padding: 14px 16px; border: 1px dashed var(--edge); border-radius: 12px; color: var(--ink); }
 .wb-acts { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
 .wb-quiet { font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
 
-.wb-foot { padding: 80px max(20px, 4vw) 36px; border-top: 1px solid var(--line); }
-.wb-word { font: 700 19.2vw/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; text-align: center; padding: .1em 0; margin: -.1em 0; background: linear-gradient(180deg, #eef0f3 30%, #3a3d44); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wb-foot { padding: 80px max(20px, 6vw) 36px; border-top: 1px solid var(--line); }
+.wb-word { font: 700 18.7vw/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; text-align: center; padding: .1em 0; margin: -.1em 0; background: linear-gradient(180deg, #eef0f3 30%, #3a3d44); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .wb-last { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 13px; color: var(--mute); }
 .wb-last div { display: flex; gap: 24px; }
 .wb-last a:hover { color: #fff; }
@@ -334,8 +363,9 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-scrim.is-on { opacity: 1; pointer-events: auto; }
 .wb-drawer { position: fixed; inset: 0 0 0 auto; z-index: 71; width: min(560px, 46vw); display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); transform: translateX(102%); visibility: hidden; transition: transform .75s var(--slide), visibility 0s .75s; }
 .wb-drawer.is-on { transform: none; visibility: visible; transition: transform .75s var(--slide), visibility 0s; }
-.wb-scroll { flex: 1; overflow-y: auto; padding: 30px 40px; scrollbar-width: thin; scrollbar-color: #2a2d33 transparent; }
-.wb .wb-x { position: absolute; right: 22px; top: 22px; z-index: 3; width: 46px; height: 46px; border: 1px solid var(--edge); border-radius: 50%; display: grid; place-items: center; background: var(--panel); transition: transform .5s var(--bounce), border-color .3s; }
+.wb-top { flex: none; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 22px 0 40px; border-bottom: 1px solid var(--line); }
+.wb-scroll { flex: 1; overflow-y: auto; padding: 22px 40px 30px; scrollbar-width: thin; scrollbar-color: #2a2d33 transparent; }
+.wb .wb-x { width: 46px; height: 46px; border: 1px solid var(--edge); border-radius: 99px; display: grid; place-items: center; background: var(--panel); transition: transform .5s var(--bounce), border-color .3s; }
 .wb .wb-x:hover { transform: rotate(90deg); border-color: #fff; }
 .wb-shown { position: relative; height: 270px; margin: 10px -10px 10px; perspective: 900px; display: grid; place-items: center; }
 .wb-shown::before { content: ""; position: absolute; left: 50%; top: 50%; width: 290px; height: 290px; margin: -145px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.035) 0 1px, transparent 1px 5px), radial-gradient(circle, #1a1c21, #121317 70%); box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -30px rgba(61,123,255,.4); }
@@ -356,14 +386,15 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-opt[aria-pressed="true"], .wb .wb-opt[aria-checked="true"] { border-color: #3d7bff; background: rgba(61,123,255,.1); }
 .wb .wb-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; }
 .wb-tog { flex: none; width: 46px; height: 26px; border-radius: 99px; background: #2a2d33; padding: 3px; transition: background .3s; }
-.wb-tog::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .45s var(--bounce); }
+.wb-tog::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 99px; background: #fff; transition: transform .45s var(--bounce); }
 [aria-checked="true"] > .wb-tog { background: #3d7bff; }
 [aria-checked="true"] > .wb-tog::before { transform: translateX(20px); }
-.wb-play { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; }
+.wb-play { flex: none; width: 40px; height: 40px; border-radius: 99px; display: grid; place-items: center; background: var(--blue); color: #fff; }
 .wb-pay { padding: 18px 40px 24px; border-top: 1px solid var(--line); }
 .wb .wb-pay .wb-btn { width: 100%; height: 56px; font-size: 14.5px; }
 .wb .wb-pay .wb-btn.is-done { background: #1f7a4a; }
 
+.wb:has(.wb-drop.is-on) .wb-dots { opacity: 0; }
 .wb-drop { position: fixed; right: max(20px, 3.6vw); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
 .wb-drop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s; }
 .wb-drop > p { font-size: 14px; color: var(--soft); }
@@ -372,47 +403,64 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-drop li div { flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; color: var(--mute); }
 .wb-drop li b { display: block; font: 600 18px/1.1 var(--display); text-transform: uppercase; color: var(--ink); }
 .wb-drop li em { font-style: normal; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.wb-drop li button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--mute); }
+.wb-drop li button { width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center; color: var(--mute); }
 .wb-drop li button:hover { color: #fff; background: #2a2d33; }
 .wb-sum { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 12px; font-weight: 500; }
 .wb-sum b { font: 600 26px/1 var(--display); }
 .wb-drop .wb-btn { width: 100%; }
+.wb-lamp { position: fixed; inset: 0; z-index: 96; background: #fff; opacity: 0; pointer-events: none; }
 .wb-fly { position: fixed; z-index: 97; pointer-events: none; object-fit: contain; }
 
 html[lang="zh-CN"] .wb :is(.wb-label, .wb-type, .wb-chip, .wb-btn, .wb-bag, .wb-links a, .wb-brand small, .wb-hint, .wb-eye p, .wb-state, .wb-fields label, .wb-specs dt, .wb-pill) { letter-spacing: .04em; }
-html[lang="zh-CN"] .wb-title { font-weight: 400; line-height: 1; letter-spacing: 0; }
+html[lang="zh-CN"] .wb :is(.wb-title, .wb-lead p:first-child, .wb-h2, .wb-drawer h2, .wb-row b, .wb-drop li b) { font-family: "Noto Sans SC", sans-serif; }
+html[lang="zh-CN"] .wb-type { margin-top: 10px; }
+html[lang="zh-CN"] .wb-title { font-size: clamp(50px, 6.4vw, 164px); font-weight: 700; line-height: 1; letter-spacing: 0; }
 html[lang="zh-CN"] .wb-title > span { padding: .08em 0 .1em; }
-html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 400; line-height: 1.12; }
-html[lang="zh-CN"] .wb :is(.wb-row b, .wb-drop li b, .wb-eye p) { font-weight: 400; }
+html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
+html[lang="zh-CN"] .wb .wb-h2 { font-size: clamp(44px, 5.4vw, 140px); }
+html[lang="zh-CN"] .wb .wb-row b { font-size: 21px; font-weight: 700; }
 html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; overflow-wrap: anywhere; }
 
 @media (min-width: 861px) { .wb-links .wb-only { display: none; } }
-@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 56px 1fr auto; gap: 12px; } .wb-thumb { width: 56px; height: 56px; } .wb-thumb img { width: 68px; } }
+@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 56px 1fr auto; gap: 12px; } .wb-thumb { width: 56px; height: 56px; } .wb-thumb img { width: 46px; } }
 @media (max-width: 860px) {
-  .wb-head { height: 70px; gap: 8px; }
+  .wb-head { height: 70px; gap: 8px; padding: 0 20px; }
   .wb-brand small { display: none; }
-  .wb-brand { gap: 8px; }
+  .wb-brand { gap: 7px; }
   .wb-brand svg { width: 34px; height: 34px; }
-  .wb-brand b { font-size: 19px; letter-spacing: .05em; }
+  .wb-brand b { font-size: 18px; letter-spacing: .04em; }
   .wb-lang button { padding: 0 4px; }
-  .wb-nav { gap: 8px; }
+  .wb-nav { gap: 6px; }
   .wb-nav > .wb-btn { display: none; }
   .wb .wb-bag { padding: 0 6px 0 12px; gap: 6px; letter-spacing: .04em; }
-  .wb .wb-menu { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; }
+  .wb .wb-menu { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; }
   .wb-links { position: fixed; inset: 70px 0 auto; padding: 10px 20px 26px; display: grid; gap: 0; background: var(--panel); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transform: translateY(-10px); transition: opacity .3s, transform .3s, visibility 0s .3s; }
   .wb-links.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .3s, transform .3s, visibility 0s; }
   .wb-links a { padding: 18px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
   .wb-links a::after { content: none; }
-  .wb-track { height: 230vh; height: 230svh; }
+  .wb-track::after { height: 35vh; height: 35svh; }
+  .wb-pin { padding: 0 20px 20px; }
+  .wb-pin > .wb-stage { margin: 0 -20px; }
+  .wb-lead { width: auto; margin: 44px 0 26px; }
+  .wb-lead p:first-child { font-size: 28px; }
+  .wb .wb-lead p:last-child { margin-top: 8px; }
+  .wb .wb-one { width: calc(50% - 9px); margin-top: -16vw; }
+  .wb .wb-lead + .wb-one { margin-top: 0; }
+  .wb-one img { width: 100%; }
+  .wb-one > span { display: block; margin-top: 10px; padding-top: 12px; }
+  .wb-one b { font-size: 23px; }
+  .wb-one small { display: block; margin-top: 4px; font-size: 13px; }
   .wb-shade { background: linear-gradient(180deg, rgba(11,12,14,.92) 0, rgba(11,12,14,.75) 40%, rgba(11,12,14,0) 56%); }
   .wb-copy { left: 20px; right: 20px; top: 92px; width: auto; }
   .wb-title { font-size: 15vw; }
+  html[lang="zh-CN"] .wb-title { font-size: 13vw; }
+  .wb-title > span { margin-top: .16em; }
   .wb .wb-type { margin-bottom: 10px; }
   .wb-copy .wb-text { font-size: 15px; max-width: 46ch; }
   .wb-copy .wb-chips { display: none; }
   .wb-copy .wb-buy { margin-top: 20px; }
   .wb-price { font-size: 32px; }
-  .wb-dots { top: auto; right: 50%; bottom: 14px; transform: translateX(50%); flex-direction: row; padding: 0 6px; }
+  .wb-dots { top: auto; right: 50%; bottom: 14px; transform: translateX(50%); flex-direction: row; padding: 0 6px; border-radius: 99px; background: rgba(11,12,14,.78); }
   .wb-dots button, .wb-dots button[aria-current="true"] { width: 26px; height: 30px; }
   .wb-dots button[aria-current="true"] { width: 40px; }
   .wb-dots button[aria-current="true"]::before { width: 28px; height: 10px; }
@@ -420,6 +468,7 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-sec { padding: 100px 20px; }
   .wb-work, .wb-visit, .wb-cols { grid-template-columns: 1fr; }
   .wb-work, .wb-visit { gap: 56px; }
+  .wb-work { padding-top: 20px; }
   .wb-cols { gap: 48px; }
   .wb-shelf .wb-h2 { margin-bottom: 48px; }
   .wb-stats { gap: 14px; }
@@ -427,10 +476,15 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-eye { max-width: 460px; }
   .wb-eye p { font-size: 17px; }
   .wb-form { padding: 22px 18px; }
-  .wb-foot { padding-top: 60px; }
+  .wb-fields { grid-template-columns: 1fr; }
+  .wb-last { display: grid; }
+  .wb-last div { display: block; }
+  .wb-last a { margin-right: 24px; }
+  .wb-foot { padding: 60px 20px 36px; }
   .wb-word { font-size: 18.6vw; }
   .wb-drawer { width: 100%; border: 0; }
-  .wb-scroll { padding: 24px 20px; }
+  .wb-top { padding: 0 14px 0 20px; }
+  .wb-scroll { padding: 20px; }
   .wb-pay { padding: 14px 20px 20px; }
   .wb-drawer h2 { font-size: 46px; }
   .wb-drop { left: 12px; right: 12px; width: auto; }
@@ -456,14 +510,14 @@ const part = (src: string, x: number, y: number, turn: number, size: number): Pa
 // Same order as CONTENT.radios. Part positions are fractions of the radio width, measured from its centre.
 // low and high are the speaker's pass band in Hz, used by the listening button.
 const LOOKS: { src: string; group: number; low: number; high: number; parts: Part[] }[] = [
-  { src: "./assets/marlin.webp", group: 0, low: 180, high: 5200, parts: [part(PART.knob, -0.64, -0.13, -20, 0.17), part(PART.battery, 0.64, 0.2, 14, 0.2), part(PART.driver, -0.5, 0.43, 62, 0.25), part(PART.valve, 0.6, -0.36, 22, 0.21)] },
-  { src: "./assets/osten.webp", group: 1, low: 120, high: 3400, parts: [part(PART.valve, -0.6, -0.16, -16, 0.23), part(PART.valve, 0.6, 0.12, 24, 0.2), part(PART.knob, -0.48, 0.42, 12, 0.16), part(PART.cone, 0.56, -0.4, 0, 0.21)] },
-  { src: "./assets/norrby.webp", group: 0, low: 220, high: 6000, parts: [part(PART.driver, -0.64, -0.18, 24, 0.26), part(PART.battery, 0.63, 0.26, -12, 0.19), part(PART.cone, 0.56, -0.4, 8, 0.2), part(PART.knob, -0.52, 0.42, 30, 0.15)] },
-  { src: "./assets/dot.webp", group: 2, low: 420, high: 3000, parts: [part(PART.battery, -0.5, 0.12, -14, 0.21), part(PART.cone, 0.48, -0.24, 10, 0.21), part(PART.driver, 0.5, 0.36, 48, 0.24), part(PART.knob, -0.44, -0.38, 0, 0.15)] },
-  { src: "./assets/boulevard.webp", group: 1, low: 90, high: 7000, parts: [part(PART.valve, -0.64, -0.2, -12, 0.22), part(PART.cone, 0.64, 0.3, 0, 0.22), part(PART.knob, 0.6, -0.4, 18, 0.16), part(PART.driver, -0.54, 0.44, 70, 0.25)] },
-  { src: "./assets/comet.webp", group: 2, low: 320, high: 4200, parts: [part(PART.cone, 0.5, -0.26, 12, 0.22), part(PART.battery, -0.5, 0.18, -18, 0.2), part(PART.driver, 0.5, 0.36, 40, 0.24), part(PART.knob, -0.46, -0.36, -10, 0.15)] },
+  { src: "./assets/marlin.webp", group: 0, low: 180, high: 5200, parts: [part(PART.knob, -0.64, -0.13, -20, 0.17), part(PART.battery, 0.64, 0.2, 14, 0.2), part(PART.driver, -0.5, 0.43, 62, 0.25), part(PART.valve, 0.6, -0.17, 22, 0.21)] },
+  { src: "./assets/osten.webp", group: 1, low: 120, high: 3400, parts: [part(PART.valve, -0.6, -0.16, -16, 0.23), part(PART.valve, 0.6, 0.12, 24, 0.2), part(PART.knob, -0.48, 0.42, 12, 0.16), part(PART.cone, 0.56, -0.17, 0, 0.21)] },
+  { src: "./assets/norrby.webp", group: 0, low: 220, high: 6000, parts: [part(PART.driver, -0.64, -0.18, 24, 0.26), part(PART.battery, 0.63, 0.26, -12, 0.19), part(PART.cone, 0.56, -0.17, 8, 0.2), part(PART.knob, -0.52, 0.42, 30, 0.15)] },
+  { src: "./assets/dot.webp", group: 2, low: 420, high: 3000, parts: [part(PART.battery, -0.5, 0.12, -14, 0.21), part(PART.cone, 0.48, -0.17, 10, 0.21), part(PART.driver, 0.5, 0.36, 48, 0.24), part(PART.knob, -0.44, -0.17, 0, 0.15)] },
+  { src: "./assets/boulevard.webp", group: 1, low: 90, high: 7000, parts: [part(PART.valve, -0.64, -0.2, -12, 0.22), part(PART.cone, 0.64, 0.3, 0, 0.22), part(PART.knob, 0.6, -0.17, 18, 0.16), part(PART.driver, -0.54, 0.44, 70, 0.25)] },
+  { src: "./assets/comet.webp", group: 2, low: 320, high: 4200, parts: [part(PART.cone, 0.5, -0.17, 12, 0.22), part(PART.battery, -0.5, 0.18, -18, 0.2), part(PART.driver, 0.5, 0.36, 40, 0.24), part(PART.knob, -0.46, -0.17, -10, 0.15)] },
 ];
-const GONE = [{ src: "./assets/marlin-oxblood.webp", group: 0 }, { src: "./assets/osten-ivory.webp", group: 1 }, { src: "./assets/comet-white.webp", group: 2 }];
+const GONE = [{ src: "./assets/marlin-oxblood.webp", group: 0 }, { src: "./assets/norrby-moss.webp", group: 0 }, { src: "./assets/osten-ivory.webp", group: 1 }, { src: "./assets/comet-white.webp", group: 2 }];
 const LAST = CONTENT.radios.length - 1;
 const COVER_PRICE = 45;
 const TIMES = ["11:00", "12:30", "14:00", "16:00", "17:30"];
@@ -500,9 +554,9 @@ type Dial = { goTo: (i: number) => void; stop: () => void; setText: (text: strin
 function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
   const stage = track.querySelector<HTMLElement>(".wb-stage")!;
   const [face, ring] = [...stage.querySelectorAll("canvas")];
-  const plate = track.querySelector<HTMLElement>(".wb-plate")!;
   const mark = stage.querySelector<HTMLElement>(".wb-mark")!;
   const readout = mark.querySelector("span")!;
+  const pin = track.querySelector<HTMLElement>(".wb-pin")!;
   const frame = stage.querySelector<HTMLElement>(".wb-frame")!;
   const items = [...stage.querySelectorAll<HTMLElement>(".wb-item")].map((el, i) => ({
     el,
@@ -528,10 +582,9 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
     cy = h * (phone ? 0.55 : 0.29) + r;
     iw = phone ? Math.min(w * 0.76, h * 0.36) : Math.min(w * 0.34, h * 0.72);
     ih = iw * 0.671;
-    orbit = r - (phone ? Math.max(h * 0.235, 98 + ih / 2) : h * 0.29);
+    orbit = r - (phone ? Math.max(h * 0.235, 98 + ih / 2) : Math.max(h * 0.31, 64 + Math.max(14, w * 0.0125) * 2.6 + ih / 2));
     step = (w * (phone ? 0.95 : 0.47)) / orbit;
-    seg = Math.max(1, (track.offsetHeight - h) / LAST);
-    plate.style.cssText = `left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`;
+    seg = Math.max(1, (track.offsetHeight - pin.offsetHeight) / LAST);
     mark.style.transform = `translate(${cx}px,${cy - r - 36}px) translateX(-50%)`;
     items.forEach(({ el, parts }) => {
       el.style.width = `${iw}px`; el.style.height = `${ih}px`;
@@ -587,7 +640,10 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
     spokes(step / 20, () => r - 20, (k) => (k % 5 ? r - 27 : r - 36));
     const letter = (ch: string, t: number, radius: number) => {
       if (t < from || t > to || ch === " ") return;
+      const x = (cx + Math.cos(t) * radius) / w;
       g.save();
+      // the lettering fades out before it reaches the copy on wide screens
+      if (w > 860) g.globalAlpha = clamp((x - 0.38) / 0.08, 0, 1);
       g.translate(cx + Math.cos(t) * radius, cy + Math.sin(t) * radius);
       g.rotate(t + Math.PI / 2);
       g.fillText(ch, 0, 0);
@@ -659,7 +715,7 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
       if (!near) return;
       const a = angle(d), x = cx + Math.cos(a) * orbit, y = cy + Math.sin(a) * orbit;
       el.style.transform = `translate(${x - iw / 2}px,${y - ih / 2}px) rotate(${d * step}rad) scale(${over && i === active ? 1.035 : 1})`;
-      img.style.opacity = String(1 - Math.min(0.62, Math.abs(d) * 0.5));
+      img.style.opacity = String(1 - Math.min(d < 0 && w > 860 ? 1 : 0.62, Math.abs(d) * (d < 0 && w > 860 ? 1.15 : 0.5)));
       img.style.filter = blur ? `blur(${blur}px)` : "";
       const want = Math.max(0, 1 - Math.abs(d) * 1.15);
       parts.forEach((q, k) => {
@@ -724,6 +780,7 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
   addEventListener("touchstart", stopGlide, on);
   addEventListener("keydown", keys, on);
   resize.observe(stage);
+  resize.observe(pin);
   measure();
   document.fonts.ready.then(() => { drawn = NaN; });
   last = performance.now();
@@ -786,7 +843,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.12 });
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting || entry.boundingClientRect.top < 0) { setSeen(true); io.disconnect(); } }, { rootMargin: "9999px 0px -8% 0px" });
     io.observe(ref.current!);
     return () => io.disconnect();
   }, []);
@@ -835,16 +892,30 @@ function Header({ lang, setLang, count, bagOpen, toggleBag }: { lang: Lang; setL
   );
 }
 
+function Lineup({ openRadio }: { openRadio: (i: number) => void }) {
+  const t = useT(), c = CONTENT.lineup;
+  return (
+    <>
+      <div className="wb-lead"><p>{t(c.title)}</p><p>{t(c.text)}</p></div>
+      {CONTENT.radios.map((r, i) => (
+        <button type="button" className="wb-one" key={i} onClick={() => openRadio(i)}>
+          <img src={LOOKS[i].src} alt="" width={800} height={537} />
+          <span><b>{r.size}</b><small>{t(r.name)} · {t(r.specs[4][1])}</small></span>
+        </button>
+      ))}
+    </>
+  );
+}
+
 function Hero({ openRadio }: { openRadio: (i: number) => void }) {
   const t = useT(), lang = useContext(LangContext), c = CONTENT.hero;
   const track = useRef<HTMLElement>(null), dial = useRef<Dial | null>(null), pill = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(0);
   const [over, setOver] = useState(false);
-  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
-    const d = startDial(track.current!, (i) => { setActive(i); if (i) setTouched(true); });
+    const d = startDial(track.current!, setActive);
     dial.current = d;
     return d.stop;
   }, []);
@@ -876,7 +947,7 @@ function Hero({ openRadio }: { openRadio: (i: number) => void }) {
 
   return (
     <section className="wb-track" id="top" ref={track} aria-label={t(c.stage)}>
-      <div className="wb-plate" aria-hidden="true"><div className="wb-hub"><Mark /></div></div>
+      <div className="wb-pin">
       <div className="wb-stage" onPointerMove={hover} onPointerLeave={hover}>
         <div className="wb-sky-light" />
         <canvas aria-hidden="true" /><canvas aria-hidden="true" />
@@ -890,15 +961,15 @@ function Hero({ openRadio }: { openRadio: (i: number) => void }) {
         <div className="wb-shade" />
         <div className={`wb-frame ${over ? "is-on" : ""}`} aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="wb-mark" aria-hidden="true"><b><span>88.0</span> {t(CONTENT.hero.unit)}</b></div>
-        <p className="wb-hint" style={{ opacity: touched ? 0 : 1 }}><MoveHorizontal size={20} strokeWidth={1.6} aria-hidden="true" />{t(c.hint)}</p>
+        <p className="wb-hint" style={{ opacity: active ? 0 : 1 }}><MoveHorizontal size={20} strokeWidth={1.6} aria-hidden="true" />{t(c.hint)}</p>
         <div className={`wb-copy ${active === shown ? "" : "is-out"}`}>
           <div className="wb-index" style={{ "--at": `${((active + 1) / (LAST + 1)) * 100}%` } as CSSProperties}><span>{two(active + 1)}</span><i /><span>{two(LAST + 1)}</span></div>
           <h1 className="wb-title" key={`h${shown}`}><span><span>{t(radio.name)}</span></span></h1>
-          <div key={shown}>
-            <p className="wb-type wb-swap">{t(radio.type)} · {radio.year}</p>
-            <p className="wb-text wb-swap" style={{ animationDelay: ".07s" }}>{t(radio.text)}</p>
-            <ul className="wb-chips wb-swap" style={{ animationDelay: ".14s" }}>{radio.chips.map((chip, i) => <li className="wb-chip" key={i}>{t(chip)}</li>)}</ul>
-            <div className="wb-buy wb-swap" style={{ animationDelay: ".21s" }}>
+          <div className="wb-swap" key={shown}>
+            <p className="wb-type">{t(radio.type)} · {radio.year}</p>
+            <p className="wb-text">{t(radio.text)}</p>
+            <ul className="wb-chips">{radio.chips.map((chip, i) => <li className="wb-chip" key={i}>{t(chip)}</li>)}</ul>
+            <div className="wb-buy">
               <span className="wb-price">{euro(radio.price)}</span>
               <button type="button" className="wb-btn" onClick={() => openRadio(shown)}>{t(c.buy)} <ArrowRight size={15} strokeWidth={2.4} aria-hidden="true" /></button>
             </div>
@@ -907,6 +978,8 @@ function Hero({ openRadio }: { openRadio: (i: number) => void }) {
         <div className="wb-dots">
           {CONTENT.radios.map((r, i) => <button type="button" key={i} aria-label={`${t(c.show)} ${t(r.name)}`} aria-current={i === active} onClick={() => dial.current?.goTo(i)} />)}
         </div>
+      </div>
+      <Lineup openRadio={openRadio} />
       </div>
       <div ref={pill} className={`wb-pill ${over ? "is-on" : ""}`} aria-hidden="true">{t(c.details)}</div>
     </section>
@@ -943,12 +1016,14 @@ function TuningEye() {
   }, []);
   const tune = (on: boolean) => { aim.current = on; setLocked(on); };
   return (
-    <div className="wb-eye" ref={box} onPointerEnter={() => tune(true)} onPointerLeave={() => tune(false)}>
+    <div className="wb-eye" ref={box} onPointerEnter={(e) => { if (e.pointerType === "mouse") tune(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") tune(false); }} onPointerDown={(e) => { if (e.pointerType !== "mouse") tune(!locked); }}>
       <svg viewBox="-200 -200 400 400" role="img" aria-label={t(c.eye)}>
         <defs>
-          <radialGradient id="wb-glow" gradientUnits="userSpaceOnUse" r={EYE}><stop offset=".28" stopColor="#c4d6ff" /><stop offset=".5" stopColor="#5c90ff" /><stop offset="1" stopColor="#1d49b8" /></radialGradient>
+          <radialGradient id="wb-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r={EYE}><stop offset=".3" stopColor="#d5e2ff" /><stop offset=".48" stopColor="#6b9bff" /><stop offset=".78" stopColor="#2f6ae8" /><stop offset="1" stopColor="#123078" /></radialGradient>
+          <radialGradient id="wb-bulb" gradientUnits="userSpaceOnUse" cx="-50" cy="-70" r="260"><stop offset="0" stopColor="#000" stopOpacity="0" /><stop offset=".6" stopColor="#000" stopOpacity=".08" /><stop offset="1" stopColor="#000" stopOpacity=".7" /></radialGradient>
+          <linearGradient id="wb-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8f96a3" /><stop offset=".3" stopColor="#23262c" /><stop offset=".65" stopColor="#16181c" /><stop offset="1" stopColor="#5a606b" /></linearGradient>
           <radialGradient id="wb-cap" cx=".38" cy=".3" r=".8"><stop offset="0" stopColor="#4a505c" /><stop offset=".35" stopColor="#20232a" /><stop offset="1" stopColor="#0c0d10" /></radialGradient>
-          <linearGradient id="wb-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".2" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <radialGradient id="wb-gloss"><stop offset="0" stopColor="#fff" stopOpacity=".34" /><stop offset=".45" stopColor="#fff" stopOpacity=".1" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
         </defs>
         <circle r="196" fill="#0f1013" stroke="rgba(255,255,255,.14)" />
         <circle r="186" fill="none" stroke="#2a2d33" strokeWidth="12" strokeDasharray="2 2.4" />
@@ -957,11 +1032,12 @@ function TuningEye() {
         <circle r={EYE - 5} fill="url(#wb-glow)" />
         {Array.from({ length: 72 }, (_, k) => <path key={k} d={`M${polar(50, k * 5)}L${polar(EYE - 5, k * 5)}`} stroke="#0a1a48" strokeOpacity=".28" strokeWidth=".9" />)}
         <path data-shadow fill="#0a1536" /><path data-shadow fill="#0a1536" />
+        <circle r={EYE - 5} fill="url(#wb-bulb)" />
         <circle r="54" fill="url(#wb-cap)" stroke="#05070c" strokeWidth="5" />
-        <path d="M-128 -62A142 142 0 0 1 128 -62A190 190 0 0 0 -128 -62Z" fill="url(#wb-gloss)" />
-        <circle r={EYE} fill="none" stroke="rgba(255,255,255,.18)" />
+        <ellipse cx="-46" cy="-96" rx="86" ry="46" transform="rotate(-26 -46 -96)" fill="url(#wb-gloss)" />
+        <circle r={EYE - 1} fill="none" stroke="url(#wb-rim)" strokeWidth="5" />
       </svg>
-      <p aria-hidden="true">{t(locked ? c.locked : c.drifting)}</p>
+      <p aria-hidden="true">{locked ? t(c.locked) : <><span className="wb-mouse">{t(c.drifting)}</span><span className="wb-touch">{t(c.driftingTouch)}</span></>}</p>
     </div>
   );
 }
@@ -989,8 +1065,8 @@ function Shelf({ openRadio }: { openRadio: (i: number) => void }) {
       <h2 className="wb-h2"><Lines of={c.title} /></h2>
       <Reveal className="wb-cols">
         {c.groups.map((group, g) => (
-          <div key={g}>
-            <h3 className="wb-label">{t(group)}</h3>
+          <div key={g} role="group" aria-labelledby={`wb-group-${g}`}>
+            <p className="wb-label" id={`wb-group-${g}`}>{t(group)}</p>
             {CONTENT.radios.map((r, i) => LOOKS[i].group === g && (
               <button type="button" className="wb-row" key={i} onClick={() => openRadio(i)}>
                 <span className="wb-thumb"><img src={LOOKS[i].src} alt="" width={88} height={59} loading="lazy" /></span>
@@ -1113,9 +1189,11 @@ function Drawer({ radio, close, add }: { radio: number | null; close: () => void
     <>
       <div className={`wb-scrim ${on ? "is-on" : ""}`} onClick={close} />
       <aside ref={panel} className={`wb-drawer ${on ? "is-on" : ""}`} role="dialog" aria-modal="true" aria-label={t(r.name)}>
-        <button type="button" className="wb-x" aria-label={t(c.close)} onClick={close}><X size={18} aria-hidden="true" /></button>
-        <div className="wb-scroll" tabIndex={on ? 0 : -1} role="region" aria-label={t(c.specs)}>
+        <div className="wb-top">
           <p className="wb-label wb-sky">{two(i + 1)} / {two(LAST + 1)} · {t(r.type)}</p>
+          <button type="button" className="wb-x" aria-label={t(c.close)} onClick={close}><X size={18} aria-hidden="true" /></button>
+        </div>
+        <div className="wb-scroll" tabIndex={on ? 0 : -1} role="region" aria-label={t(c.specs)}>
           <div className="wb-shown" onPointerMove={tilt} onPointerLeave={tilt}><img ref={image} src={LOOKS[i].src} alt="" width={800} height={537} /></div>
           <h2>{t(r.name)}</h2>
           <p className="wb-text">{t(r.text)}</p>
@@ -1190,9 +1268,11 @@ export default function App() {
     return () => { removeEventListener("keydown", away); removeEventListener("pointerdown", away); };
   }, []);
 
+  const lamp = useRef<HTMLDivElement>(null);
   const add = (pick: Pick, image: HTMLElement) => {
     setPicks((all) => [...all, pick]);
     if (calm()) return;
+    lamp.current!.animate([{ opacity: 0 }, { opacity: 0.14, offset: 0.2 }, { opacity: 0 }], { duration: 900, delay: 650, easing: "ease-out" });
     const from = image.getBoundingClientRect(), to = document.querySelector(".wb-count")!.getBoundingClientRect();
     const copy = image.cloneNode() as HTMLElement;
     copy.className = "wb-fly";
@@ -1207,6 +1287,7 @@ export default function App() {
       <style>{CSS}</style>
       <div className="wb">
         <div className="wb-grain" aria-hidden="true" />
+        <div className="wb-lamp" ref={lamp} aria-hidden="true" />
         <Header lang={lang} setLang={setLang} count={picks.length} bagOpen={bagOpen} toggleBag={() => setBagOpen(!bagOpen)} />
         <Bag open={bagOpen} picks={picks} remove={(at) => setPicks(picks.filter((_, i) => i !== at))} />
         <main>

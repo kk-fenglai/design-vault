@@ -7,7 +7,7 @@
       "display": { "original": "Barlow Condensed", "replacement": "Barlow Condensed", "reason": "the source uses this open font" },
       "label": { "original": "Barlow Semi Condensed", "replacement": "Barlow Semi Condensed" },
       "body": { "original": "Inter", "replacement": "Inter" },
-      "zh": { "display": "ZCOOL QingKe HuangYou", "body": "Noto Sans SC", "reason": "narrow poster letters need a narrow Chinese face" }
+      "zh": { "display": "Noto Sans SC 700", "body": "Noto Sans SC", "reason": "stays readable from 20px names to 100px headings" }
     },
     "type": {
       "h1": { "size": "106.56px", "weight": "600", "lineHeight": "0.88", "letterSpacing": "0.005em" },
