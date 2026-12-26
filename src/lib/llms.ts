@@ -5,6 +5,7 @@ import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
 import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
+import { traitSummary } from "./template-traits";
 import { toolList } from "./tool-names";
 import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPE_PATH, SCOPES } from "./types";
 
@@ -98,6 +99,8 @@ export async function llmsFullTxt() {
     if (s.titleZh) out.push(`中文标题:${s.titleZh}`);
     if (text.description) out.push(`Summary: ${text.description}`);
     if (text.tags.length) out.push(`Tags: ${text.tags.join(", ")}`);
+    const design = traitSummary(s, "en");
+    if (design) out.push(`Design: ${design}`);
     const free = isFreeItem(s.id);
     if (item?.prompt) {
       out.push(free ? "Design prompt: on the template page, no sign-up required (free sample)" : "Design prompt: available on the template page after a free sign-up");

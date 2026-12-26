@@ -2,7 +2,7 @@
 
 import { Check, ChevronRight, Download, Pencil, RefreshCw, Star } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { type FetchedText, fetchText } from "@/lib/fetch-text";
 import { categoryLabel, itemText } from "@/lib/i18n";
@@ -26,6 +26,7 @@ export function TemplateDetail({
   freeUnlocked,
   freeSample = false,
   initialDevice,
+  design,
 }: {
   item: VaultItem;
   lock?: Lock;
@@ -33,6 +34,8 @@ export function TemplateDetail({
   /** 免注册样板:显示徽章,不提示「已用免费次数」 */
   freeSample?: boolean;
   initialDevice?: DeviceKey;
+  /** 「设计特点」,由页面在服务端渲染好传进来 */
+  design?: ReactNode;
 }) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
@@ -180,6 +183,8 @@ export function TemplateDetail({
           {tab === "html" && <HtmlSource item={item} />}
         </section>
       )}
+
+      {design}
 
       <AboutTemplate item={item} lock={lock} freeSample={freeSample} />
 

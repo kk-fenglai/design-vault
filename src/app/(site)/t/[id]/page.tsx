@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
+import { DesignTraits, RelatedTemplates } from "@/components/template-design";
 import { TemplateDetail } from "@/components/template-detail";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { isPhone } from "@/lib/device";
@@ -9,7 +10,8 @@ import { categoryLabel, itemText, messages } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { coverImage, pageMeta, templateLd } from "@/lib/seo";
 import { freeItemIds, isFreeItem } from "@/lib/site-config";
-import { getItem, itemStatus, publishedIds } from "@/lib/store";
+import { getItem, itemStatus, listItems, publishedIds } from "@/lib/store";
+import { relatedTemplates, traitRows } from "@/lib/template-traits";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -41,11 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TemplatePage({ params }: Props) {
   const item = await visibleItem((await params).id);
   if (!item) notFound();
-  const [user, locale, requestHeaders] = await Promise.all([currentUser(), getLocale(), headers()]);
+  const [user, locale, requestHeaders, published] = await Promise.all([currentUser(), getLocale(), headers(), listItems({ scope: item.scope })]);
   const initialDevice = isPhone(requestHeaders) ? "mobile" : "desktop";
   // 结构化数据只用标题、简介、源码语言等公开信息,不含提示词和源码
   const ld = item.status === "published" && <JsonLd data={templateLd(item, locale)} />;
   const freeSample = isFreeItem(item.id);
+  const design = <DesignTraits rows={traitRows(item, locale)} locale={locale} />;
+  const related = <RelatedTemplates items={relatedTemplates(item, published)} locale={locale} />;
   if (canAccess(user, item.id)) {
     return (
       <>
@@ -56,7 +60,9 @@ export default async function TemplatePage({ params }: Props) {
           initialDevice={initialDevice}
           // 样板不占免费次数,也不要显示「已用免费次数解锁」
           freeUnlocked={Boolean(user && !user.unlockedAll && !freeSample && user.freeItemId === item.id)}
+          design={design}
         />
+        {related}
       </>
     );
   }
@@ -81,7 +87,9 @@ export default async function TemplatePage({ params }: Props) {
           sampleId: freeItemIds.find((id) => samples.has(id)) ?? null,
         }}
         initialDevice={initialDevice}
+        design={design}
       />
+      {related}
     </>
   );
 }

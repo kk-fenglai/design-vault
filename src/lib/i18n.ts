@@ -88,6 +88,12 @@ const zh = {
     htmlRetry: "重试",
     metaFallback: (scope: string, category: string) => `${scope} · ${category},附设计提示词与源码`,
   },
+  design: {
+    title: "设计特点",
+    groups: { colour: "配色", type: "字体", layout: "版式", motion: "动效", parts: "包含的区块" },
+    row: (group: string, features: string) => `${group}:${features}。`,
+    related: "相关模板",
+  },
   about: {
     title: "关于这个模板",
     summary: (title: string, scope: string, category: string, parts: string) =>
@@ -814,6 +820,12 @@ const en: Messages = {
     htmlMissing: "This template's HTML file wasn't found.",
     htmlRetry: "Try again",
     metaFallback: (scope: string, category: string) => `${scope} · ${category}, with design prompt and source code`,
+  },
+  design: {
+    title: "Design at a glance",
+    groups: { colour: "Colour", type: "Type", layout: "Layout", motion: "Motion", parts: "Sections and parts" },
+    row: (group: string, features: string) => `${group}: ${features}.`,
+    related: "Related templates",
   },
   about: {
     title: "About this template",
