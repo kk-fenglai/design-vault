@@ -28,7 +28,7 @@ const CONTENT = {
     buy: { en: "See this one", zh: "看看这台" },
     hint: { en: "Turn the dial: scroll or pull", zh: "滚动或拖动，换一台收音机" },
     details: { en: "View details", zh: "查看详情" },
-    unit: { en: "MHz", zh: "兆赫" },
+    unit: { en: "kHz", zh: "千赫" },
     show: { en: "Tune to", zh: "调到" },
   },
   lineup: {
@@ -37,76 +37,76 @@ const CONTENT = {
   },
   radios: [
     {
-      name: { en: "Marlin 64", zh: "马林 64" }, type: { en: "Portable", zh: "便携式" }, year: 1964, price: 340,
-      text: { en: "A lunchbox-sized portable with a brushed aluminium face and a dial you can read from across the room. Carry it by the handle, not the aerial.", zh: "饭盒大小的便携机，拉丝铝面板，隔着房间也能看清刻度。请提把手，别拎天线。" },
-      chips: [{ en: "Portable", zh: "便携" }, { en: "FM and shortwave", zh: "调频和短波" }, { en: "Runs on six D cells", zh: "用六节一号电池" }],
-      size: "31 × 21 × 9 cm",
+      name: { en: "Bowtie", zh: "领结" }, type: { en: "Carry-about", zh: "提手式" }, year: 1952, price: 290,
+      text: { en: "Brown bakelite with a gold bow tie across the speaker. The left knob finds the station, the right one is the volume. Lift it by the handle and take it to the kitchen.", zh: "棕色电木机身，扬声器上系着金色领结。左钮选台，右钮调音量。拎起把手，就能带去厨房。" },
+      chips: [{ en: "Bakelite", zh: "电木" }, { en: "Medium wave", zh: "中波" }, { en: "Big handle", zh: "大提手" }],
+      size: { en: "23 × 22 × 13 cm", zh: "23 × 22 × 13 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM, shortwave", zh: "调频、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "Six D cells or mains", zh: "六节一号电池或市电" }], [{ en: "Case", zh: "机身" }, { en: "Leatherette, aluminium", zh: "人造革、铝" }],
-        [{ en: "Weight", zh: "重量" }, { en: "2.9 kg", zh: "2.9 千克" }], [{ en: "Made", zh: "年份" }, { en: "1964", zh: "1964 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Brown bakelite", zh: "棕色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.6 kg", zh: "2.6 千克" }], [{ en: "Made", zh: "年份" }, { en: "1952", zh: "1952 年" }],
       ],
-      care: [{ en: "New capacitors", zh: "电容全换新" }, { en: "Dial glass polished", zh: "刻度玻璃已抛光" }, { en: "Handle restitched", zh: "把手重新缝过" }],
+      care: [{ en: "Bakelite polished", zh: "电木已抛光" }, { en: "Handle pins replaced", zh: "提手销钉已换" }, { en: "New mains lead", zh: "电源线换新" }],
     },
     {
-      name: { en: "Osten 510", zh: "奥斯滕 510" }, type: { en: "Table set", zh: "台式" }, year: 1938, price: 780,
-      text: { en: "Marbled bakelite, an arched grille and a dial that glows like a kitchen window. It takes forty seconds to warm up, then fills the room.", zh: "大理石纹电木机身，拱形格栅，刻度盘亮起来像厨房的窗。预热四十秒，然后声音铺满房间。" },
-      chips: [{ en: "Bakelite", zh: "电木" }, { en: "Five valves", zh: "五只电子管" }, { en: "Medium wave", zh: "中波" }],
-      size: "44 × 29 × 22 cm",
+      name: { en: "Slipstream", zh: "流线" }, type: { en: "Table set", zh: "台式" }, year: 1953, price: 980,
+      text: { en: "Dark bakelite that leans forward as if the room were moving. Three ivory knobs sit under a glass dial with the names of some fifty stations.", zh: "深色电木机身向前倾，像在迎风跑。三个象牙色旋钮，上方是玻璃刻度盘，印着约五十个电台名。" },
+      chips: [{ en: "Streamlined case", zh: "流线机身" }, { en: "Four valves", zh: "四只电子管" }, { en: "Three bands", zh: "三个波段" }],
+      size: { en: "32 × 18 × 16 cm", zh: "32 × 18 × 16 厘米" },
+      specs: [
+        [{ en: "Bands", zh: "波段" }, { en: "Long, medium, short", zh: "长波、中波、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Dark bakelite", zh: "深色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "3.8 kg", zh: "3.8 千克" }], [{ en: "Made", zh: "年份" }, { en: "1953", zh: "1953 年" }],
+      ],
+      care: [{ en: "Valves tested", zh: "电子管已测试" }, { en: "Dial glass polished", zh: "刻度玻璃已抛光" }, { en: "Capacitors replaced", zh: "电容全换新" }],
+    },
+    {
+      name: { en: "Full Moon", zh: "满月" }, type: { en: "Table set", zh: "台式" }, year: 1934, price: 1450,
+      text: { en: "A round set with the whole scale bent into an arch. Light it up and the names of the cities glow above a wine-red speaker cloth.", zh: "圆形机身，整条刻度弯成一道拱。点亮之后，城市名就在酒红色喇叭布上方发光。" },
+      chips: [{ en: "Round case", zh: "圆形机身" }, { en: "Arched dial", zh: "拱形刻度" }, { en: "Two bands", zh: "两个波段" }],
+      size: { en: "37 × 38 × 20 cm", zh: "37 × 38 × 20 厘米" },
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "Medium and long wave", zh: "中波、长波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "20 cm, field coil", zh: "20 厘米励磁式" }],
-        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Marbled bakelite", zh: "大理石纹电木" }],
-        [{ en: "Weight", zh: "重量" }, { en: "7.4 kg", zh: "7.4 千克" }], [{ en: "Made", zh: "年份" }, { en: "1938", zh: "1938 年" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Dark brown bakelite", zh: "深棕色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "6.9 kg", zh: "6.9 千克" }], [{ en: "Made", zh: "年份" }, { en: "1934", zh: "1934 年" }],
       ],
-      care: [{ en: "Rewired inside", zh: "内部重新布线" }, { en: "Valves tested", zh: "电子管已测试" }, { en: "New grille cloth", zh: "格栅布已换新" }],
+      care: [{ en: "Rewired inside", zh: "内部重新布线" }, { en: "Scale lamps new", zh: "刻度灯换新" }, { en: "Speaker cloth washed", zh: "喇叭布已清洗" }],
     },
     {
-      name: { en: "Norrby T3", zh: "诺比 T3" }, type: { en: "Portable", zh: "便携式" }, year: 1961, price: 420,
-      text: { en: "One wheel, one slider and 169 holes. The Norrby was drawn by people who owned a ruler and trusted it. Fits a bookshelf like a book.", zh: "一个转盘，一个滑钮，169 个孔。画图的人有一把尺子，也信得过它。放上书架，就像一本书。" },
-      chips: [{ en: "Slim case", zh: "薄机身" }, { en: "FM", zh: "调频" }, { en: "Nine volt", zh: "九伏电池" }],
-      size: "26 × 16 × 5 cm",
+      name: { en: "Ribbon", zh: "丝带" }, type: { en: "Table set", zh: "台式" }, year: 1940, price: 1180,
+      text: { en: "Sky-blue cast resin with a grille that folds over the top like a ribbon on a box. Two pale knobs, a wine-red dial and a brass pointer.", zh: "天蓝色浇铸树脂，格栅从顶上垂下来，像礼盒上的丝带。两个浅色旋钮，酒红色刻度盘，黄铜指针。" },
+      chips: [{ en: "Cast resin", zh: "浇铸树脂" }, { en: "Medium wave", zh: "中波" }, { en: "Five valves", zh: "五只电子管" }],
+      size: { en: "26 × 15 × 14 cm", zh: "26 × 15 × 14 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Moulded polystyrene", zh: "聚苯乙烯模压" }],
-        [{ en: "Weight", zh: "重量" }, { en: "1.1 kg", zh: "1.1 千克" }], [{ en: "Made", zh: "年份" }, { en: "1961", zh: "1961 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Blue cast resin", zh: "蓝色浇铸树脂" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.4 kg", zh: "2.4 千克" }], [{ en: "Made", zh: "年份" }, { en: "1940", zh: "1940 年" }],
       ],
-      care: [{ en: "Case de-yellowed", zh: "机身已去黄" }, { en: "Slider freed up", zh: "滑钮已清洁" }, { en: "Tuning realigned", zh: "调谐已校准" }],
+      care: [{ en: "Resin polished by hand", zh: "树脂手工抛光" }, { en: "Pointer straightened", zh: "指针已校直" }, { en: "Valves tested", zh: "电子管已测试" }],
     },
     {
-      name: { en: "Dot Seven", zh: "小点七号" }, type: { en: "Pocket set", zh: "袖珍式" }, year: 1967, price: 160,
-      text: { en: "Seven transistors in a cherry red case the size of a paperback. Made for beaches, bus stops and listening under the covers.", zh: "七只晶体管装进樱桃红的小机身，只有一本平装书大。适合海边、车站，还有躲在被窝里听。" },
-      chips: [{ en: "Pocket size", zh: "口袋大小" }, { en: "Medium wave", zh: "中波" }, { en: "Wrist strap", zh: "带腕绳" }],
-      size: "11 × 17 × 4 cm",
+      name: { en: "Ladybird", zh: "瓢虫" }, type: { en: "Carry-about", zh: "提手式" }, year: 1939, price: 860,
+      text: { en: "Bright red front, black shell and big numbers you can read from bed. The handle on top is as red as the pointer.", zh: "鲜红的面板，黑色外壳，数字大得躺在床上也能看清。顶上的提手和指针一样红。" },
+      chips: [{ en: "Red and black", zh: "红黑配色" }, { en: "Medium wave", zh: "中波" }, { en: "Big numbers", zh: "大号数字" }],
+      size: { en: "24 × 16 × 13 cm", zh: "24 × 16 × 13 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "6 cm paper cone", zh: "6 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Red polystyrene", zh: "红色聚苯乙烯" }],
-        [{ en: "Weight", zh: "重量" }, { en: "310 g", zh: "310 克" }], [{ en: "Made", zh: "年份" }, { en: "1967", zh: "1967 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Red and black resin", zh: "红黑两色树脂" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.7 kg", zh: "2.7 千克" }], [{ en: "Made", zh: "年份" }, { en: "1939", zh: "1939 年" }],
       ],
-      care: [{ en: "Battery clip replaced", zh: "电池扣已换" }, { en: "Grille re-plated", zh: "格栅重新电镀" }, { en: "New strap", zh: "腕绳换新" }],
+      care: [{ en: "Dial cover replaced", zh: "刻度罩已换" }, { en: "Hum filtered out", zh: "交流声已消除" }, { en: "Knobs matched", zh: "旋钮已配齐" }],
     },
     {
-      name: { en: "Boulevard", zh: "林荫大道" }, type: { en: "Table set", zh: "台式" }, year: 1957, price: 960,
-      text: { en: "High gloss walnut, gold cloth and ten ivory keys. Twelve cities are printed on the glass, and on a clear night a few of them answer.", zh: "高光胡桃木，金色网布，十个象牙色按键。玻璃上印着十二座城市，天气好的夜里，有几座会回应你。" },
-      chips: [{ en: "Walnut", zh: "胡桃木" }, { en: "Ten keys", zh: "十个按键" }, { en: "Lit glass scale", zh: "发光玻璃刻度" }],
-      size: "62 × 38 × 27 cm",
+      name: { en: "Picnic", zh: "野餐" }, type: { en: "Transistor set", zh: "晶体管便携式" }, year: 1960, price: 240,
+      text: { en: "Mustard leather with white stitching, a strap and four ivory keys. The third band picks up coastal radio, for the days you take it to the harbour.", zh: "芥末黄皮套，白色缝线，一根提带，四个象牙色按键。第三个波段能收海岸电台，适合带去港口。" },
+      chips: [{ en: "Leather case", zh: "皮套" }, { en: "Three bands", zh: "三个波段" }, { en: "Runs on batteries", zh: "电池供电" }],
+      size: { en: "27 × 21 × 9 cm", zh: "27 × 21 × 9 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM, medium, long, short", zh: "调频、中波、长波、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "Two, 18 cm and 8 cm", zh: "两只，18 和 8 厘米" }],
-        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Walnut veneer, lacquer", zh: "胡桃木皮、清漆" }],
-        [{ en: "Weight", zh: "重量" }, { en: "11.2 kg", zh: "11.2 千克" }], [{ en: "Made", zh: "年份" }, { en: "1957", zh: "1957 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Long, medium, coastal", zh: "长波、中波、海岸波段" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Two flat batteries", zh: "两节扁电池" }], [{ en: "Case", zh: "机身" }, { en: "Mustard leather", zh: "芥末黄皮革" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.2 kg", zh: "2.2 千克" }], [{ en: "Made", zh: "年份" }, { en: "1960", zh: "1960 年" }],
       ],
-      care: [{ en: "Lacquer refinished", zh: "清漆重新做过" }, { en: "Keys unstuck", zh: "按键不再卡滞" }, { en: "Scale lamps new", zh: "刻度灯换新" }],
-    },
-    {
-      name: { en: "Comet 9", zh: "彗星 9" }, type: { en: "Space age", zh: "太空风" }, year: 1971, price: 290,
-      text: { en: "An orange ball with a speaker for a face. Stand it on the chrome foot or hang it by the ring. It plays the same either way up.", zh: "一只橙色的球，脸就是扬声器。可以立在镀铬底座上，也可以用拉环挂起来，怎么放都一样响。" },
-      chips: [{ en: "Round case", zh: "球形机身" }, { en: "FM", zh: "调频" }, { en: "Hangs or stands", zh: "可挂可立" }],
-      size: "17 × 21 × 17 cm",
-      specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "8 cm paper cone", zh: "8 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "Four AA cells", zh: "四节五号电池" }], [{ en: "Case", zh: "机身" }, { en: "Orange ABS, chrome", zh: "橙色 ABS、镀铬" }],
-        [{ en: "Weight", zh: "重量" }, { en: "980 g", zh: "980 克" }], [{ en: "Made", zh: "年份" }, { en: "1971", zh: "1971 年" }],
-      ],
-      care: [{ en: "Foot re-chromed", zh: "底座重新镀铬" }, { en: "Hairline crack filled", zh: "细裂纹已修补" }, { en: "Knobs matched", zh: "旋钮已配齐" }],
+      care: [{ en: "Leather washed and waxed", zh: "皮革已清洗上蜡" }, { en: "Strap restitched", zh: "提带重新缝过" }, { en: "Contacts brushed", zh: "触点已刷净" }],
     },
   ],
   workshop: {
@@ -122,13 +122,12 @@ const CONTENT = {
   shelf: {
     label: { en: "The shelf", zh: "货架" },
     title: [{ en: "Working", zh: "修好了" }, { en: "and waiting", zh: "等你来听" }],
-    groups: [{ en: "Portable", zh: "便携" }, { en: "Table sets", zh: "台式" }, { en: "Pocket and round", zh: "袖珍和球形" }],
+    groups: [{ en: "1930s", zh: "三十年代" }, { en: "1940s", zh: "四十年代" }, { en: "1950s and later", zh: "五十年代以后" }],
     ready: { en: "In stock", zh: "有货" },
     gone: [
-      { name: { en: "Marlin Oxblood", zh: "马林 酒红版" }, type: { en: "Portable", zh: "便携式" }, year: 1965, price: 360, state: { en: "Reserved", zh: "已预订" } },
-      { name: { en: "Norrby Moss", zh: "诺比 苔绿版" }, type: { en: "Portable", zh: "便携式" }, year: 1962, price: 440, state: { en: "Sold", zh: "已售出" } },
-      { name: { en: "Osten Ivory", zh: "奥斯滕 象牙版" }, type: { en: "Table set", zh: "台式" }, year: 1939, price: 890, state: { en: "Reserved", zh: "已预订" } },
-      { name: { en: "Comet White", zh: "彗星 白色版" }, type: { en: "Space age", zh: "太空风" }, year: 1972, price: 310, state: { en: "On the bench", zh: "修复中" } },
+      { name: { en: "Honey Ladybird", zh: "蜜色瓢虫" }, type: { en: "Carry-about", zh: "提手式" }, year: 1941, price: 890, state: { en: "Reserved", zh: "已预订" } },
+      { name: { en: "Night Ribbon", zh: "夜色丝带" }, type: { en: "Table set", zh: "台式" }, year: 1941, price: 1240, state: { en: "Sold", zh: "已售出" } },
+      { name: { en: "Night Train", zh: "夜行列车" }, type: { en: "Table set", zh: "台式" }, year: 1938, price: 1320, state: { en: "On the bench", zh: "修复中" } },
     ],
   },
   visit: {
@@ -181,7 +180,7 @@ const CONTENT = {
 };
 
 const CSS = `
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Yesteryear&display=swap");
 :root { --bg: #0b0c0e; --panel: #101114; --card: #121317; --ink: #eef0f3; --soft: #c3c7cf; --mute: #9096a0; --line: rgba(255,255,255,.1); --edge: rgba(255,255,255,.2); --blue: #2f6ae8; --sky: #7aa4ff; --amber: #f2a33a; --settle: cubic-bezier(.16,1,.3,1); --slide: cubic-bezier(.77,0,.18,1); --bounce: cubic-bezier(.34,1.56,.64,1); --display: "Barlow Condensed", "Noto Sans SC", sans-serif; --label: "Barlow Semi Condensed", "Noto Sans SC", sans-serif; --side: max(20px, 6vw); }
 html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb { position: relative; background: var(--bg); color: var(--ink); font: 400 16px/1.6 Inter, "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -223,8 +222,8 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-menu { display: none; }
 
 .wb-track { position: relative; overflow: clip; background: var(--bg); }
-.wb-track::after { content: ""; display: block; height: 45vh; height: 45svh; }
-.wb-pin { padding: 0 var(--side) 30px; position: sticky; top: 0; z-index: 1; background: linear-gradient(180deg, #111216 calc(100% - 420px), var(--bg)); }
+.wb-track::after { content: ""; display: block; height: 345px; }
+.wb-pin { padding: 0 var(--side); position: sticky; top: 0; z-index: 1; background: linear-gradient(180deg, #111216 calc(100% - 420px), var(--bg)); }
 .wb-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; pointer-events: none; background: linear-gradient(180deg, rgba(17,18,22,0), #111216); }
 .wb-pin > .wb-stage { margin: 0 calc(var(--side) * -1); }
 .wb-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
@@ -293,13 +292,13 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-one b { font: 600 clamp(26px, 2.2vw, 48px)/1.1 var(--display); letter-spacing: .02em; white-space: nowrap; }
 .wb-one small { font-size: 15px; line-height: 1.5; color: var(--soft); }
 
-.wb-sec { position: relative; padding: 150px var(--side) 140px; scroll-margin-top: 0; }
+.wb-sec { position: relative; padding: 100px var(--side); scroll-margin-top: 0; }
 .wb-h2 { font: 600 clamp(52px, 6.6vw, 170px)/.88 var(--display); text-transform: uppercase; }
 .wb-h2 span { display: block; }
 .wb .wb-sec > .wb-label, .wb .wb-intro > .wb-label { margin-bottom: 22px; }
 .wb-reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--settle), transform 1.2s var(--settle); }
 .wb-reveal.is-in { opacity: 1; transform: none; }
-.wb-work { padding-top: 30px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
+.wb-work { padding-top: 110px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
 .wb .wb-body { margin-top: 28px; max-width: 46ch; font-size: clamp(17px, 1.18vw, 22px); line-height: 1.7; color: var(--soft); text-wrap: pretty; }
 .wb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .wb .wb-stats { margin-top: 56px; }
@@ -312,31 +311,33 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 @media (max-width: 860px), (hover: none) { .wb-mouse { display: none; } .wb-touch { display: inline; } }
 .wb-eye p { position: absolute; inset: auto 0 0; text-align: center; font: 600 20px/1.2 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--sky); white-space: nowrap; }
 
-.wb-shelf { padding-bottom: 96px; }
 .wb-shelf .wb-h2 { margin-bottom: 70px; }
-.wb-visit { padding-top: 60px; }
 .wb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
 .wb .wb-cols .wb-label { padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--sky); }
-.wb .wb-row { position: relative; width: 100%; padding: 18px 10px 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 16px; text-align: left; transition: padding .45s var(--settle); }
+.wb .wb-row { position: relative; width: 100%; padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: min(116px, 8vw) 1fr auto; align-items: center; gap: 16px; text-align: left; transition: padding .45s var(--settle); }
 .wb button.wb-row::before { content: ""; position: absolute; inset: 0 -14px; border-radius: 14px; background: rgba(61,123,255,.08); opacity: 0; transition: opacity .3s; }
 .wb button.wb-row:hover::before { opacity: 1; }
 .wb button.wb-row:hover { padding-left: 8px; }
-.wb-thumb { width: 74px; height: 74px; border-radius: 99px; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.wb-thumb img { width: 60px; max-width: none; height: auto; transition: transform .6s var(--bounce); }
+.wb-thumb { width: min(116px, 8vw); height: min(116px, 8vw); border-radius: 99px; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.wb-thumb img { width: 86%; max-width: none; height: auto; transition: transform .6s var(--bounce); }
 .wb button.wb-row:hover .wb-thumb img { transform: scale(1.18) rotate(-8deg); }
 .wb-row b { display: block; font: 600 25px/1.1 var(--display); text-transform: uppercase; }
 .wb-row small { display: block; font-size: 13px; line-height: 1.5; color: var(--mute); }
 .wb-row > span:last-child { text-align: right; white-space: nowrap; }
 .wb-row em { display: block; font: 600 22px/1.1 var(--display); }
 .wb-row .wb-state { margin-top: 5px; font: 600 11px/1.3 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
-.wb-row.is-gone .wb-state { color: var(--amber); }
+.wb-row.is-held .wb-state { color: var(--amber); }
+.wb-row.is-bench .wb-state { color: var(--soft); }
+.wb-row.is-sold :is(b, em, .wb-state) { color: var(--mute); }
+.wb-row.is-sold em { text-decoration: line-through; text-decoration-thickness: 1px; }
+.wb-row.is-sold .wb-thumb img { filter: grayscale(1); opacity: .45; }
 
 .wb-visit { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
 .wb .wb-hours { margin-top: 30px; font-size: 18px; line-height: 1.7; color: var(--soft); }
 .wb-hours span { display: block; }
 .wb .wb-addr { margin-top: 22px; color: var(--mute); }
 .wb .wb-note { margin-top: 26px; max-width: 44ch; font-size: 15px; line-height: 1.7; color: var(--mute); text-wrap: pretty; }
-.wb-form { position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); min-height: 393px; }
+.wb-form { position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
 .wb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .wb-fields label { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: var(--mute); font: 600 11px/1.4 var(--label); letter-spacing: .16em; text-transform: uppercase; }
 .wb-fields .is-wide { grid-column: 1 / -1; }
@@ -346,7 +347,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-fields input:focus, .wb .wb-fields select:focus { border-color: var(--sky); }
 .wb-fields ::placeholder { color: var(--mute); opacity: 1; }
 .wb .wb-fields .wb-btn { height: 54px; margin-top: 6px; width: 100%; }
-.wb-done { min-height: 348px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+.wb-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .wb-done h3 { font: 600 40px/1 var(--display); text-transform: uppercase; }
 .wb-done p { color: var(--soft); max-width: 42ch; }
 .wb-done .wb-slip { width: 100%; max-width: none; padding: 14px 16px; border: 1px dashed var(--edge); border-radius: 12px; color: var(--ink); }
@@ -354,8 +355,8 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-quiet { font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
 
 .wb-foot { padding: 80px max(20px, 6vw) 36px; border-top: 1px solid var(--line); }
-.wb-word { font: 700 18.7vw/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; text-align: center; padding: .1em 0; margin: -.1em 0; background: linear-gradient(180deg, #eef0f3 30%, #3a3d44); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wb-last { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 13px; color: var(--mute); }
+.wb-word { font: 400 19.6vw/1 Yesteryear, "Brush Script MT", cursive; white-space: nowrap; text-align: center; color: var(--ink); }
+.wb-last { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 15px; color: var(--soft); }
 .wb-last div { display: flex; gap: 24px; }
 .wb-last a:hover { color: #fff; }
 
@@ -395,7 +396,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-pay .wb-btn.is-done { background: #1f7a4a; }
 
 .wb:has(.wb-drop.is-on) .wb-dots { opacity: 0; }
-.wb-drop { position: fixed; right: max(20px, 3.6vw); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
+.wb-drop { position: fixed; right: var(--side); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
 .wb-drop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s; }
 .wb-drop > p { font-size: 14px; color: var(--soft); }
 .wb-drop li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -418,11 +419,13 @@ html[lang="zh-CN"] .wb-title { font-size: clamp(50px, 6.4vw, 164px); font-weight
 html[lang="zh-CN"] .wb-title > span { padding: .08em 0 .1em; }
 html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
 html[lang="zh-CN"] .wb .wb-h2 { font-size: clamp(44px, 5.4vw, 140px); }
+html[lang="zh-CN"] .wb .wb-addr { font: 500 15px/1.5 "Noto Sans SC", sans-serif; }
 html[lang="zh-CN"] .wb .wb-row b { font-size: 21px; font-weight: 700; }
 html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; overflow-wrap: anywhere; }
 
 @media (min-width: 861px) { .wb-links .wb-only { display: none; } }
-@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 56px 1fr auto; gap: 12px; } .wb-thumb { width: 56px; height: 56px; } .wb-thumb img { width: 46px; } }
+@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 64px 1fr auto; gap: 12px; } .wb-thumb { width: 64px; height: 64px; } .wb-thumb img { width: 56px; } }
+@media (min-width: 1181px) and (max-width: 1360px) { .wb-row b { font-size: 21px; } }
 @media (max-width: 860px) {
   .wb-head { height: 70px; gap: 8px; padding: 0 20px; }
   .wb-brand small { display: none; }
@@ -477,17 +480,20 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-eye p { font-size: 17px; }
   .wb-form { padding: 22px 18px; }
   .wb-fields { grid-template-columns: 1fr; }
-  .wb-last { display: grid; }
+  .wb-last { display: grid; font-size: 13px; }
   .wb-last div { display: block; }
   .wb-last a { margin-right: 24px; }
   .wb-foot { padding: 60px 20px 36px; }
-  .wb-word { font-size: 18.6vw; }
   .wb-drawer { width: 100%; border: 0; }
   .wb-top { padding: 0 14px 0 20px; }
   .wb-scroll { padding: 20px; }
   .wb-pay { padding: 14px 20px 20px; }
   .wb-drawer h2 { font-size: 46px; }
   .wb-drop { left: 12px; right: 12px; width: auto; }
+  .wb-copy { transition: opacity .3s; }
+  .wb:has(.wb-drop.is-on) .wb-copy { opacity: .12; }
+  .wb .wb-row { grid-template-columns: 92px 1fr auto; }
+  .wb-thumb { width: 92px; height: 92px; }
 }
 @media (max-width: 380px) {
   .wb .wb-bag { padding: 0 7px; gap: 0; font-size: 0; }
@@ -504,20 +510,21 @@ type Text = string | { en: string; zh: string };
 type Pick = { radio: number; full: boolean; cover: boolean };
 type Part = { src: string; x: number; y: number; turn: number; size: number };
 
-const PART = { battery: "./assets/battery.webp", valve: "./assets/valve.webp", knob: "./assets/knob.webp", driver: "./assets/driver.webp", cone: "./assets/cone.webp" };
+const PART = { valve: "./assets/valve.webp", tall: "./assets/valve-tall.webp", knob: "./assets/knob.webp", driver: "./assets/screwdriver.webp" };
 const part = (src: string, x: number, y: number, turn: number, size: number): Part => ({ src, x, y, turn, size });
 
 // Same order as CONTENT.radios. Part positions are fractions of the radio width, measured from its centre.
 // low and high are the speaker's pass band in Hz, used by the listening button.
 const LOOKS: { src: string; group: number; low: number; high: number; parts: Part[] }[] = [
-  { src: "./assets/marlin.webp", group: 0, low: 180, high: 5200, parts: [part(PART.knob, -0.64, -0.13, -20, 0.17), part(PART.battery, 0.64, 0.2, 14, 0.2), part(PART.driver, -0.5, 0.43, 62, 0.25), part(PART.valve, 0.6, -0.17, 22, 0.21)] },
-  { src: "./assets/osten.webp", group: 1, low: 120, high: 3400, parts: [part(PART.valve, -0.6, -0.16, -16, 0.23), part(PART.valve, 0.6, 0.12, 24, 0.2), part(PART.knob, -0.48, 0.42, 12, 0.16), part(PART.cone, 0.56, -0.17, 0, 0.21)] },
-  { src: "./assets/norrby.webp", group: 0, low: 220, high: 6000, parts: [part(PART.driver, -0.64, -0.18, 24, 0.26), part(PART.battery, 0.63, 0.26, -12, 0.19), part(PART.cone, 0.56, -0.17, 8, 0.2), part(PART.knob, -0.52, 0.42, 30, 0.15)] },
-  { src: "./assets/dot.webp", group: 2, low: 420, high: 3000, parts: [part(PART.battery, -0.5, 0.12, -14, 0.21), part(PART.cone, 0.48, -0.17, 10, 0.21), part(PART.driver, 0.5, 0.36, 48, 0.24), part(PART.knob, -0.44, -0.17, 0, 0.15)] },
-  { src: "./assets/boulevard.webp", group: 1, low: 90, high: 7000, parts: [part(PART.valve, -0.64, -0.2, -12, 0.22), part(PART.cone, 0.64, 0.3, 0, 0.22), part(PART.knob, 0.6, -0.17, 18, 0.16), part(PART.driver, -0.54, 0.44, 70, 0.25)] },
-  { src: "./assets/comet.webp", group: 2, low: 320, high: 4200, parts: [part(PART.cone, 0.5, -0.17, 12, 0.22), part(PART.battery, -0.5, 0.18, -18, 0.2), part(PART.driver, 0.5, 0.36, 40, 0.24), part(PART.knob, -0.46, -0.17, -10, 0.15)] },
+  { src: "./assets/bowtie.webp", group: 2, low: 220, high: 4200, parts: [part(PART.knob, -0.46, -0.2, -14, 0.16), part(PART.driver, 0.54, 0.2, 20, 0.24), part(PART.valve, 0.48, -0.2, 18, 0.22)] },
+  { src: "./assets/slipstream.webp", group: 2, low: 150, high: 4800, parts: [part(PART.valve, -0.62, -0.14, -16, 0.22), part(PART.tall, 0.62, 0.14, 20, 0.22), part(PART.knob, -0.5, 0.4, 10, 0.16)] },
+  { src: "./assets/moon.webp", group: 0, low: 110, high: 3600, parts: [part(PART.tall, -0.48, -0.12, -18, 0.23), part(PART.knob, 0.5, 0.26, 12, 0.16), part(PART.valve, 0.46, -0.2, 22, 0.21)] },
+  { src: "./assets/ribbon.webp", group: 1, low: 240, high: 4400, parts: [part(PART.driver, -0.66, -0.12, 8, 0.24), part(PART.valve, 0.62, 0.16, 16, 0.21), part(PART.knob, -0.5, 0.4, -8, 0.15)] },
+  { src: "./assets/ladybird.webp", group: 0, low: 240, high: 4000, parts: [part(PART.tall, -0.6, -0.16, -14, 0.22), part(PART.knob, 0.6, 0.2, 14, 0.16), part(PART.driver, -0.56, 0.36, 70, 0.23)] },
+  { src: "./assets/picnic.webp", group: 2, low: 180, high: 5600, parts: [part(PART.driver, -0.6, -0.14, 30, 0.22), part(PART.knob, 0.56, 0.24, -12, 0.16)] },
 ];
-const GONE = [{ src: "./assets/marlin-oxblood.webp", group: 0 }, { src: "./assets/norrby-moss.webp", group: 0 }, { src: "./assets/osten-ivory.webp", group: 1 }, { src: "./assets/comet-white.webp", group: 2 }];
+// mark sets how a radio that cannot be bought looks: held, sold or bench
+const GONE = [{ src: "./assets/ladybird-honey.webp", group: 1, mark: "held" }, { src: "./assets/ribbon-night.webp", group: 1, mark: "sold" }, { src: "./assets/night-train.webp", group: 0, mark: "bench" }];
 const LAST = CONTENT.radios.length - 1;
 const COVER_PRICE = 45;
 const TIMES = ["11:00", "12:30", "14:00", "16:00", "17:30"];
@@ -663,12 +670,12 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
         [...text].forEach((ch, i) => { letter(ch, along + widths[i] / 2 / names, names); along += widths[i] / names; });
       }
     }
-    // stations: 1 MHz per quarter step, so every radio sits on its own number
+    // stations: 50 kHz per quarter step, so every radio sits on its own number
     for (let k = -8; k <= LAST * 4 + 8; k++) {
       const main = k % 4 === 0 && k >= 0 && k <= LAST * 4;
       g.font = `600 ${size * (main ? 1.35 : 0.85)}px "Barlow Condensed", sans-serif`;
       g.fillStyle = main ? "rgba(122,164,255,.85)" : "rgba(122,164,255,.4)";
-      letterRow(String(88 + k), -Math.PI / 2 + turn + (k * step) / 4, numbers, size * (main ? 0.72 : 0.5));
+      letterRow(String(550 + k * 50), -Math.PI / 2 + turn + (k * step) / 4, numbers, size * (main ? 0.72 : 0.5));
     }
     function letterRow(word: string, t: number, radius: number, pitch: number) {
       [...word].forEach((ch, i) => letter(ch, t + ((i - (word.length - 1) / 2) * pitch) / radius, radius));
@@ -706,7 +713,7 @@ function startDial(track: HTMLElement, onActive: (i: number) => void): Dial {
     if (shown !== drawn) {
       drawn = shown;
       drawRing(-shown * step);
-      readout.textContent = (88 + shown * 4).toFixed(1);
+      readout.textContent = String(550 + Math.round(shown * 20) * 10);
     }
     const blur = still ? 0 : Math.round(Math.min(6, Math.abs(speed) * 2.2) * 2) / 2;
     items.forEach(({ el, img, parts }, i) => {
@@ -899,8 +906,8 @@ function Lineup({ openRadio }: { openRadio: (i: number) => void }) {
       <div className="wb-lead"><p>{t(c.title)}</p><p>{t(c.text)}</p></div>
       {CONTENT.radios.map((r, i) => (
         <button type="button" className="wb-one" key={i} onClick={() => openRadio(i)}>
-          <img src={LOOKS[i].src} alt="" width={800} height={537} />
-          <span><b>{r.size}</b><small>{t(r.name)} · {t(r.specs[4][1])}</small></span>
+          <img src={LOOKS[i].src} alt="" width={1000} height={671} />
+          <span><b>{t(r.size)}</b><small>{t(r.name)} · {t(r.specs[4][1])}</small></span>
         </button>
       ))}
     </>
@@ -953,14 +960,14 @@ function Hero({ openRadio }: { openRadio: (i: number) => void }) {
         <canvas aria-hidden="true" /><canvas aria-hidden="true" />
         {LOOKS.map((look, i) => (
           <div className="wb-item" key={look.src}>
-            <img src={look.src} alt={t(CONTENT.radios[i].name)} width={800} height={537} draggable={false} />
+            <img src={look.src} alt={t(CONTENT.radios[i].name)} width={1000} height={671} draggable={false} />
             {look.parts.map((p, k) => <div className="wb-part" key={k}><img src={p.src} alt="" draggable={false} /></div>)}
             <div className="wb-hit" />
           </div>
         ))}
         <div className="wb-shade" />
         <div className={`wb-frame ${over ? "is-on" : ""}`} aria-hidden="true"><i /><i /><i /><i /></div>
-        <div className="wb-mark" aria-hidden="true"><b><span>88.0</span> {t(CONTENT.hero.unit)}</b></div>
+        <div className="wb-mark" aria-hidden="true"><b><span>550</span> {t(CONTENT.hero.unit)}</b></div>
         <p className="wb-hint" style={{ opacity: active ? 0 : 1 }}><MoveHorizontal size={20} strokeWidth={1.6} aria-hidden="true" />{t(c.hint)}</p>
         <div className={`wb-copy ${active === shown ? "" : "is-out"}`}>
           <div className="wb-index" style={{ "--at": `${((active + 1) / (LAST + 1)) * 100}%` } as CSSProperties}><span>{two(active + 1)}</span><i /><span>{two(LAST + 1)}</span></div>
@@ -1069,14 +1076,14 @@ function Shelf({ openRadio }: { openRadio: (i: number) => void }) {
             <p className="wb-label" id={`wb-group-${g}`}>{t(group)}</p>
             {CONTENT.radios.map((r, i) => LOOKS[i].group === g && (
               <button type="button" className="wb-row" key={i} onClick={() => openRadio(i)}>
-                <span className="wb-thumb"><img src={LOOKS[i].src} alt="" width={88} height={59} loading="lazy" /></span>
+                <span className="wb-thumb"><img src={LOOKS[i].src} alt="" width={96} height={64} loading="lazy" /></span>
                 <span><b>{t(r.name)}</b><small>{t(r.type)} · {r.year}</small></span>
                 <span><em>{euro(r.price)}</em><small className="wb-state">{t(c.ready)}</small></span>
               </button>
             ))}
             {c.gone.map((r, i) => GONE[i].group === g && (
-              <div className="wb-row is-gone" key={i}>
-                <span className="wb-thumb"><img src={GONE[i].src} alt="" width={88} height={59} loading="lazy" /></span>
+              <div className={`wb-row is-gone is-${GONE[i].mark}`} key={i}>
+                <span className="wb-thumb"><img src={GONE[i].src} alt="" width={96} height={64} loading="lazy" /></span>
                 <span><b>{t(r.name)}</b><small>{t(r.type)} · {r.year}</small></span>
                 <span><em>{euro(r.price)}</em><small className="wb-state">{t(r.state)}</small></span>
               </div>
@@ -1194,7 +1201,7 @@ function Drawer({ radio, close, add }: { radio: number | null; close: () => void
           <button type="button" className="wb-x" aria-label={t(c.close)} onClick={close}><X size={18} aria-hidden="true" /></button>
         </div>
         <div className="wb-scroll" tabIndex={on ? 0 : -1} role="region" aria-label={t(c.specs)}>
-          <div className="wb-shown" onPointerMove={tilt} onPointerLeave={tilt}><img ref={image} src={LOOKS[i].src} alt="" width={800} height={537} /></div>
+          <div className="wb-shown" onPointerMove={tilt} onPointerLeave={tilt}><img ref={image} src={LOOKS[i].src} alt="" width={1000} height={671} /></div>
           <h2>{t(r.name)}</h2>
           <p className="wb-text">{t(r.text)}</p>
           <button type="button" className="wb-opt wb-line" style={{ marginTop: 20 }} aria-pressed={playing} onClick={hear}>

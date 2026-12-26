@@ -1,19 +1,20 @@
-# Prompt: Warble & Co "Marlin 64" vintage radio shop
+# Prompt: Warble & Co "Bowtie" vintage radio shop
 
-Build a full-page **website for a fictional shop that repairs and sells vintage radios, Warble & Co in Lisbon**. The first screen is a near-black stage with a giant tuning dial rising from below: only the top arc shows, its rim engraved with the shop name and station numbers. One radio sits on the arc under a blue marker, spare parts float around it, and scrolling, dragging or the arrow keys turn the dial to the next of six radios. A drawer sells the radio, a bag collects them, and a tuning eye further down closes its shadow when the pointer reaches it. Use React 18+, Tailwind CSS v4 or the plain stylesheet below, and lucide-react for icons. No animation library: one `requestAnimationFrame` loop and CSS. Fonts: Barlow Condensed, Barlow Semi Condensed and Inter from Google Fonts, with Noto Sans SC for Chinese. The page has an EN / 中文 switch, English by default. If the user gives you their own shop details and pictures, use those instead of the placeholder ones.
+Build a full-page **website for a fictional shop that repairs and sells vintage radios, Warble & Co in Lisbon**. The first screen is a near-black stage with a giant tuning dial rising from below: only the top arc shows, its rim engraved with the shop name and station numbers. One radio sits on the arc under a blue marker, spare parts float around it, and scrolling, dragging or the arrow keys turn the dial to the next of six radios. A drawer sells the radio, a bag collects them, and a tuning eye further down closes its shadow when the pointer reaches it. Use React 18+, Tailwind CSS v4 or the plain stylesheet below, and lucide-react for icons. No animation library: one `requestAnimationFrame` loop and CSS. Fonts: Barlow Condensed, Barlow Semi Condensed, Inter and Yesteryear (footer only) from Google Fonts, with Noto Sans SC for Chinese. The page has an EN / 中文 switch, English by default. If the user gives you their own shop details and pictures, use those instead of the placeholder ones.
 
 ## Scene and scale
 - Reference viewports 1440×900 and 390×844. Every section fills the window from edge to edge; there is no max-width sheet.
 - Background `#0b0c0e` on every section. Side padding: `max(20px, 6vw)` in the header, hero, sections and footer, so everything shares one left edge.
 - One fixed grain layer covers the page at 5% opacity (SVG `feTurbulence`, baseFrequency .8, 200px tile, `pointer-events: none`).
-- Pictures are transparent WebP files in `./assets`: six radios at 800×537 (`marlin`, `osten`, `norrby`, `dot`, `boulevard`, `comet`), five square parts at 240×240 (`battery`, `valve`, `knob`, `driver`, `cone`) and four colour variants at 240×161 (`marlin-oxblood`, `norrby-moss`, `osten-ivory`, `comet-white`). If you do not have them, replace each with your own cut-out product photo on a transparent background, seen from the front and slightly above, lit from the upper left.
-- What the six radios look like, for replacements: 1964 portable with aluminium face, round black dial and carrying handle; 1938 arched brown bakelite table set with a lit amber dial; 1961 white slab with 169 round holes and one wheel; 1967 cherry red pocket set with a gold slotted grille; 1957 walnut table set with gold cloth, a lit glass scale and ten ivory keys; 1971 orange ball on a chrome foot.
+- Pictures are real photographs, cut out as transparent WebP files in `./assets`: six radios at 1000×671 (`bowtie`, `slipstream`, `moon`, `ribbon`, `ladybird`, `picnic`), three more radios for the shelf at 300×201 (`ladybird-honey`, `ribbon-night`, `night-train`) and four parts at 320×320 (`valve`, `valve-tall`, `knob`, `screwdriver`). If you do not have them, use your own photographs of old radios. Do not render or generate them.
+- How to choose replacements: seen from the front at eye level, warm museum light, dark or saturated case, whole object in frame, no maker name visible after retouching, edges cut with no light rim.
+- What the six radios look like: 1952 brown bakelite set with a tall handle and a gold bow-tie grille; 1953 dark streamlined bakelite with three ivory knobs and a glass dial of station names; 1934 round bakelite set with an arched yellow scale and wine-red cloth; 1940 sky-blue cast resin with a slatted grille folding over the top; 1939 red front in a black shell with a red handle; 1960 mustard leather portable with a strap and four ivory keys.
 
 ## Global styles
-Load this exact stylesheet: `https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap`
+Load this exact stylesheet: `https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Yesteryear&display=swap`
 Use this CSS as written. It holds every size, colour, breakpoint and transition of the page:
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Yesteryear&display=swap");
 :root { --bg: #0b0c0e; --panel: #101114; --card: #121317; --ink: #eef0f3; --soft: #c3c7cf; --mute: #9096a0; --line: rgba(255,255,255,.1); --edge: rgba(255,255,255,.2); --blue: #2f6ae8; --sky: #7aa4ff; --amber: #f2a33a; --settle: cubic-bezier(.16,1,.3,1); --slide: cubic-bezier(.77,0,.18,1); --bounce: cubic-bezier(.34,1.56,.64,1); --display: "Barlow Condensed", "Noto Sans SC", sans-serif; --label: "Barlow Semi Condensed", "Noto Sans SC", sans-serif; --side: max(20px, 6vw); }
 html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb { position: relative; background: var(--bg); color: var(--ink); font: 400 16px/1.6 Inter, "Noto Sans SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -55,8 +56,8 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-menu { display: none; }
 
 .wb-track { position: relative; overflow: clip; background: var(--bg); }
-.wb-track::after { content: ""; display: block; height: 45vh; height: 45svh; }
-.wb-pin { padding: 0 var(--side) 30px; position: sticky; top: 0; z-index: 1; background: linear-gradient(180deg, #111216 calc(100% - 420px), var(--bg)); }
+.wb-track::after { content: ""; display: block; height: 345px; }
+.wb-pin { padding: 0 var(--side); position: sticky; top: 0; z-index: 1; background: linear-gradient(180deg, #111216 calc(100% - 420px), var(--bg)); }
 .wb-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; pointer-events: none; background: linear-gradient(180deg, rgba(17,18,22,0), #111216); }
 .wb-pin > .wb-stage { margin: 0 calc(var(--side) * -1); }
 .wb-stage { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); touch-action: pan-y; cursor: grab; }
@@ -125,13 +126,13 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-one b { font: 600 clamp(26px, 2.2vw, 48px)/1.1 var(--display); letter-spacing: .02em; white-space: nowrap; }
 .wb-one small { font-size: 15px; line-height: 1.5; color: var(--soft); }
 
-.wb-sec { position: relative; padding: 150px var(--side) 140px; scroll-margin-top: 0; }
+.wb-sec { position: relative; padding: 100px var(--side); scroll-margin-top: 0; }
 .wb-h2 { font: 600 clamp(52px, 6.6vw, 170px)/.88 var(--display); text-transform: uppercase; }
 .wb-h2 span { display: block; }
 .wb .wb-sec > .wb-label, .wb .wb-intro > .wb-label { margin-bottom: 22px; }
 .wb-reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--settle), transform 1.2s var(--settle); }
 .wb-reveal.is-in { opacity: 1; transform: none; }
-.wb-work { padding-top: 30px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
+.wb-work { padding-top: 110px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 6vw; align-items: center; }
 .wb .wb-body { margin-top: 28px; max-width: 46ch; font-size: clamp(17px, 1.18vw, 22px); line-height: 1.7; color: var(--soft); text-wrap: pretty; }
 .wb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .wb .wb-stats { margin-top: 56px; }
@@ -144,31 +145,33 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 @media (max-width: 860px), (hover: none) { .wb-mouse { display: none; } .wb-touch { display: inline; } }
 .wb-eye p { position: absolute; inset: auto 0 0; text-align: center; font: 600 20px/1.2 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--sky); white-space: nowrap; }
 
-.wb-shelf { padding-bottom: 96px; }
 .wb-shelf .wb-h2 { margin-bottom: 70px; }
-.wb-visit { padding-top: 60px; }
 .wb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; }
 .wb .wb-cols .wb-label { padding-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--sky); }
-.wb .wb-row { position: relative; width: 100%; padding: 18px 10px 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 16px; text-align: left; transition: padding .45s var(--settle); }
+.wb .wb-row { position: relative; width: 100%; padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: min(116px, 8vw) 1fr auto; align-items: center; gap: 16px; text-align: left; transition: padding .45s var(--settle); }
 .wb button.wb-row::before { content: ""; position: absolute; inset: 0 -14px; border-radius: 14px; background: rgba(61,123,255,.08); opacity: 0; transition: opacity .3s; }
 .wb button.wb-row:hover::before { opacity: 1; }
 .wb button.wb-row:hover { padding-left: 8px; }
-.wb-thumb { width: 74px; height: 74px; border-radius: 99px; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.wb-thumb img { width: 60px; max-width: none; height: auto; transition: transform .6s var(--bounce); }
+.wb-thumb { width: min(116px, 8vw); height: min(116px, 8vw); border-radius: 99px; display: grid; place-items: center; background: radial-gradient(circle, #24272e, #131418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.wb-thumb img { width: 86%; max-width: none; height: auto; transition: transform .6s var(--bounce); }
 .wb button.wb-row:hover .wb-thumb img { transform: scale(1.18) rotate(-8deg); }
 .wb-row b { display: block; font: 600 25px/1.1 var(--display); text-transform: uppercase; }
 .wb-row small { display: block; font-size: 13px; line-height: 1.5; color: var(--mute); }
 .wb-row > span:last-child { text-align: right; white-space: nowrap; }
 .wb-row em { display: block; font: 600 22px/1.1 var(--display); }
 .wb-row .wb-state { margin-top: 5px; font: 600 11px/1.3 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--sky); }
-.wb-row.is-gone .wb-state { color: var(--amber); }
+.wb-row.is-held .wb-state { color: var(--amber); }
+.wb-row.is-bench .wb-state { color: var(--soft); }
+.wb-row.is-sold :is(b, em, .wb-state) { color: var(--mute); }
+.wb-row.is-sold em { text-decoration: line-through; text-decoration-thickness: 1px; }
+.wb-row.is-sold .wb-thumb img { filter: grayscale(1); opacity: .45; }
 
 .wb-visit { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; }
 .wb .wb-hours { margin-top: 30px; font-size: 18px; line-height: 1.7; color: var(--soft); }
 .wb-hours span { display: block; }
 .wb .wb-addr { margin-top: 22px; color: var(--mute); }
 .wb .wb-note { margin-top: 26px; max-width: 44ch; font-size: 15px; line-height: 1.7; color: var(--mute); text-wrap: pretty; }
-.wb-form { position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); min-height: 393px; }
+.wb-form { position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
 .wb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .wb-fields label { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: var(--mute); font: 600 11px/1.4 var(--label); letter-spacing: .16em; text-transform: uppercase; }
 .wb-fields .is-wide { grid-column: 1 / -1; }
@@ -178,7 +181,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-fields input:focus, .wb .wb-fields select:focus { border-color: var(--sky); }
 .wb-fields ::placeholder { color: var(--mute); opacity: 1; }
 .wb .wb-fields .wb-btn { height: 54px; margin-top: 6px; width: 100%; }
-.wb-done { min-height: 348px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
+.wb-done { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .wb-done h3 { font: 600 40px/1 var(--display); text-transform: uppercase; }
 .wb-done p { color: var(--soft); max-width: 42ch; }
 .wb-done .wb-slip { width: 100%; max-width: none; padding: 14px 16px; border: 1px dashed var(--edge); border-radius: 12px; color: var(--ink); }
@@ -186,8 +189,8 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb-quiet { font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px; }
 
 .wb-foot { padding: 80px max(20px, 6vw) 36px; border-top: 1px solid var(--line); }
-.wb-word { font: 700 18.7vw/.8 var(--display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; text-align: center; padding: .1em 0; margin: -.1em 0; background: linear-gradient(180deg, #eef0f3 30%, #3a3d44); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wb-last { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 13px; color: var(--mute); }
+.wb-word { font: 400 19.6vw/1 Yesteryear, "Brush Script MT", cursive; white-space: nowrap; text-align: center; color: var(--ink); }
+.wb-last { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 15px; color: var(--soft); }
 .wb-last div { display: flex; gap: 24px; }
 .wb-last a:hover { color: #fff; }
 
@@ -227,7 +230,7 @@ html, body { margin: 0; overflow-x: clip; background: var(--bg); }
 .wb .wb-pay .wb-btn.is-done { background: #1f7a4a; }
 
 .wb:has(.wb-drop.is-on) .wb-dots { opacity: 0; }
-.wb-drop { position: fixed; right: max(20px, 3.6vw); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
+.wb-drop { position: fixed; right: var(--side); top: 78px; z-index: 55; width: 350px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: #14151a; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s .35s; }
 .wb-drop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--settle), transform .35s var(--settle), visibility 0s; }
 .wb-drop > p { font-size: 14px; color: var(--soft); }
 .wb-drop li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -250,11 +253,13 @@ html[lang="zh-CN"] .wb-title { font-size: clamp(50px, 6.4vw, 164px); font-weight
 html[lang="zh-CN"] .wb-title > span { padding: .08em 0 .1em; }
 html[lang="zh-CN"] .wb :is(.wb-h2, .wb-drawer h2, .wb-done h3) { font-weight: 700; line-height: 1.12; }
 html[lang="zh-CN"] .wb .wb-h2 { font-size: clamp(44px, 5.4vw, 140px); }
+html[lang="zh-CN"] .wb .wb-addr { font: 500 15px/1.5 "Noto Sans SC", sans-serif; }
 html[lang="zh-CN"] .wb .wb-row b { font-size: 21px; font-weight: 700; }
 html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; overflow-wrap: anywhere; }
 
 @media (min-width: 861px) { .wb-links .wb-only { display: none; } }
-@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 56px 1fr auto; gap: 12px; } .wb-thumb { width: 56px; height: 56px; } .wb-thumb img { width: 46px; } }
+@media (min-width: 861px) and (max-width: 1180px) { .wb-nav, .wb-links { gap: 18px; } .wb-nav > .wb-btn { display: none; } .wb-cols { gap: 28px; } .wb-row b { font-size: 21px; } .wb .wb-row { grid-template-columns: 64px 1fr auto; gap: 12px; } .wb-thumb { width: 64px; height: 64px; } .wb-thumb img { width: 56px; } }
+@media (min-width: 1181px) and (max-width: 1360px) { .wb-row b { font-size: 21px; } }
 @media (max-width: 860px) {
   .wb-head { height: 70px; gap: 8px; padding: 0 20px; }
   .wb-brand small { display: none; }
@@ -309,17 +314,20 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
   .wb-eye p { font-size: 17px; }
   .wb-form { padding: 22px 18px; }
   .wb-fields { grid-template-columns: 1fr; }
-  .wb-last { display: grid; }
+  .wb-last { display: grid; font-size: 13px; }
   .wb-last div { display: block; }
   .wb-last a { margin-right: 24px; }
   .wb-foot { padding: 60px 20px 36px; }
-  .wb-word { font-size: 18.6vw; }
   .wb-drawer { width: 100%; border: 0; }
   .wb-top { padding: 0 14px 0 20px; }
   .wb-scroll { padding: 20px; }
   .wb-pay { padding: 14px 20px 20px; }
   .wb-drawer h2 { font-size: 46px; }
   .wb-drop { left: 12px; right: 12px; width: auto; }
+  .wb-copy { transition: opacity .3s; }
+  .wb:has(.wb-drop.is-on) .wb-copy { opacity: .12; }
+  .wb .wb-row { grid-template-columns: 92px 1fr auto; }
+  .wb-thumb { width: 92px; height: 92px; }
 }
 @media (max-width: 380px) {
   .wb .wb-bag { padding: 0 7px; gap: 0; font-size: 0; }
@@ -338,11 +346,11 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 - **Motion:** links draw a 1px line from the left in 500ms; the counter jumps to scale 1.4 and back in 500ms when an item is added.
 
 ## Tuning dial (hero)
-- **Layout:** a sticky block holds a stage of exactly 100svh and, below it, the size comparison described in the next section. The track is 45svh taller than that block (35svh up to 860px), and those 45svh are the scroll distance that turns the dial. The dial is a circle of radius 1.45 × window width, centre at 60% of the width, top edge at 29% of the height. Radios sit on an inner orbit of radius `r − max(0.31 × height, 64 + 2.6 × ring letter size + half the radio height)`; one radio step is `0.47 × width ÷ orbit` radians. A radio is `min(0.34 × width, 0.72 × height)` wide with ratio 1 : 0.671. Up to 860px: radius 1.5 × width, centre 50%, top edge at 55% of the height, orbit `r − max(0.235 × height, 98 + half the radio height)`, step `0.95 × width ÷ orbit`, radio width `min(0.76 × width, 0.36 × height)`.
+- **Layout:** a sticky block holds a stage of exactly 100svh and, below it, the size comparison described in the next section. The track is 345px taller than that block (35svh up to 860px), and that extra height is the scroll distance that turns the dial. The dial is a circle of radius 1.45 × window width, centre at 60% of the width, top edge at 29% of the height. Radios sit on an inner orbit of radius `r − max(0.31 × height, 64 + 2.6 × ring letter size + half the radio height)`; one radio step is `0.47 × width ÷ orbit` radians. A radio is `min(0.34 × width, 0.72 × height)` wide with ratio 1 : 0.671. Up to 860px: radius 1.5 × width, centre 50%, top edge at 55% of the height, orbit `r − max(0.235 × height, 98 + half the radio height)`, step `0.95 × width ÷ orbit`, radio width `min(0.76 × width, 0.36 × height)`.
 - **Style:** the face is drawn on one canvas (radial fill `#111216` to `#15161a`, blue glow `rgba(61,123,255,.28)` with 120px blur above the rim, 1px grooves every 4.5px at 2.2% white, two rim lines). A second canvas redraws only while the dial turns: 2.2px knurling every 4.8px, 20 tick marks per radio step, the shop text along the rim at 30% white, and numbers in `rgba(122,164,255,.4)`. On windows wider than 860px the rim lettering fades out between 46% and 38% of the width, before it reaches the text column. The bottom 22% of the stage fades into `#111216`.
-- **Stations:** the scale runs 88 to 108 MHz with four numbers per radio step, so radio 1 sits on 88, radio 2 on 92, and so on to 108. Those six numbers are 1.35× larger at 85% opacity. The label under the blue marker shows the real position with one decimal, for example `92.0 MHz`.
+- **Stations:** the scale is medium wave, 550 to 1550 kHz, with a number every 50 kHz and four numbers per radio step, so radio 1 sits on 550, radio 2 on 750, and so on to 1550. Those six numbers are 1.35× larger at 85% opacity. The label under the blue marker shows the real position rounded to 10 kHz, for example `750 kHz`.
 - **Content:** left column at 6vw, top 24vh, width `36vw`: the counter `01 — 06` with a 72px progress line, the radio name as `h1` (Barlow Condensed 600, `clamp(56px, 7.4vw, 190px)`, line-height .88, uppercase), type and year (13px label), the description (`clamp(15px, 1.08vw, 20px)`, `#c3c7cf`, 40ch), three outlined chips 32px high, the price at 38px and the button "See this one" with an arrow. Six dots stacked above the rim of the dial at the right edge, the current one stretched to 28px. A hint at the bottom shows while the first radio is current.
-- **Parts:** each radio has four spare parts placed around it at fractions of its width; use the `LOOKS` table in the source for positions. Parts spring in (stiffness 90, 78, 66, 54; damping 13) when their radio arrives and scatter outward by 90% when it leaves.
+- **Parts:** each radio has two or three loose parts (valves, a control knob, a screwdriver) placed around it at fractions of its width; use the `LOOKS` table in the source for positions. Parts spring in (stiffness 90, 78, 66; damping 13) when their radio arrives and scatter outward by 90% when it leaves.
 - **Motion:** see Interaction.
 
 ## Size comparison (lower half of the hero)
@@ -352,14 +360,14 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 - **Motion:** on hover the picture rises 8px and turns −1.5° in 600ms. A click opens the drawer for that radio.
 
 ## Workshop
-- **Layout:** two columns 1.05fr / 1fr with a 6vw gap, centred; padding 30px top, 140px bottom.
+- **Layout:** two columns 1.05fr / 1fr with a 6vw gap, centred; padding 110px top, 100px bottom. The two sections below use 100px top and bottom, so the space between sections stays even.
 - **Content:** a 12px label in `#7aa4ff`, a three-line heading at `clamp(52px, 6.6vw, 170px)`, a paragraph of up to 46ch, three facts with numbers at `clamp(48px, 4.6vw, 110px)` above a 1px line.
 - **Tuning eye:** an SVG on a 400×400 viewBox: outer disc radius 196, knurled ring radius 186, 48 ticks, a glowing disc of radius 165 (from the centre out: `#d5e2ff` 30%, `#6b9bff` 48%, `#2f6ae8` 78%, `#123078`), 72 thin radial lines, two dark wedges (`#0a1536`) at 0° and 180°, a dark cap of radius 54 in the centre, and a soft oval highlight at the upper left (34% white fading to 0).
 - **Motion:** each wedge is `2 × (3 + 56 × open)` degrees wide. `open` follows the distance of the eye from the middle of the window (0.42 to 0.92) and goes to 0 while the pointer is over it, easing 9% per frame. The line below changes from "Hover to tune in" to "Station locked". On touch it reads "Tap to tune in" and a tap switches it.
 
 ## Shelf
-- **Layout:** label, two-line heading, 70px gap, then three columns with a 4vw gap; one column up to 860px.
-- **Content:** each column has a 12px heading and three rows (the first column has four): a 74px round disc with a 60px picture centred in it, name at 25px with a 13px line below, price at 22px with a status label. The first two rows of each column open the drawer. The others are radios that are no longer for sale, with an amber `#f2a33a` status, and are not buttons.
+- **Layout:** label, two-line heading, 70px gap, then three columns with a 4vw gap, one per period; one column up to 860px. Row lines, prices and status labels end on the same right edge.
+- **Content:** headings "1930s", "1940s" and "1950s and later" at 12px, three rows each, 22px padding above and below: a round disc of `min(116px, 8vw)` (92px on phones) with the picture at 86% of its width, name at 25px with a 13px line below, price at 22px with a status label. Six rows are in stock and open the drawer. Three are not for sale and are not buttons, and each status looks different: reserved has an amber `#f2a33a` label, on the bench a light grey `#c3c7cf` label, and sold turns name, price and label to `#9096a0`, strikes the price through and shows the picture in grey at 45%.
 - **Motion:** on hover a row gets a `rgba(61,123,255,.08)` rounded background, moves 8px right in 450ms, and its picture scales to 1.18 and turns −8°.
 
 ## Visit
@@ -369,14 +377,14 @@ html[lang="zh-CN"] .wb :is(p, li, small, dd, .wb-opt) { word-break: keep-all; ov
 
 ## Footer
 - **Layout:** 80px top padding, 1px top line.
-- **Content:** the shop name in one line at 18.7vw (18.6vw up to 860px), Barlow Condensed 700, filled with a gradient from `#eef0f3` (30%) to `#3a3d44`; below it a 13px row with the copyright line, an email link and a link back to the dial.
+- **Content:** the shop name in one line at 19.6vw in Yesteryear, a heavy script in the manner of the chrome name badges on cars and radios of the 1940s, upper and lower case, flat `#eef0f3`, no gradient and no tracking. Below it a 15px row in `#c3c7cf` (13px on phones) with the copyright line, an email link and a link back to the dial. The name stays the same in Chinese; the row uses Noto Sans SC 400 at the same size and colour.
 - **Motion:** none.
 
 ## Drawer and bag
-- **Layout:** the drawer is a dialog on the right, `min(560px, 46vw)` wide (full width up to 860px), `#101114`, with a fixed 72px bar on top (label and close button) and a fixed 56px button at the bottom. The bag is a 350px panel under the header.
+- **Layout:** the drawer is a dialog on the right, `min(560px, 46vw)` wide (full width up to 860px), `#101114`, with a fixed 72px bar on top (label and close button) and a fixed 56px button at the bottom. The bag is a 350px panel under the header, flush with the header's right edge. On phones it spans the window with 12px margins and the hero text behind it dims to 12%.
 - **Content:** picture on a grooved 290px disc, name at 56px, description, a listening button, six specs in two columns, what was repaired, two set options, a warranty switch (+45 €). The button shows the running total. The larger set costs 8% of the radio rounded to 5 €, plus 20 €.
 - **Motion:** the drawer slides in over 750ms `cubic-bezier(.77,0,.18,1)`. The picture tilts up to 12° with the pointer. Adding sends a copy of the picture to the bag counter in 750ms, lights a white full-window layer to 14% and back in 900ms, shows "Added to bag" for 1100ms, then closes. The bag's order button opens the mail app with the list.
-- **Sound:** the listening button plays a 22-note tune made with Web Audio (triangle, sine and square, plus quiet noise) through a high-pass and a low-pass filter. Each radio has its own band, from 90–7000 Hz for the walnut set to 420–3000 Hz for the pocket set.
+- **Sound:** the listening button plays a 22-note tune made with Web Audio (triangle, sine and square, plus quiet noise) through a high-pass and a low-pass filter. Each radio has its own band, from 110–3600 Hz for the round 1934 set to 180–5600 Hz for the leather portable.
 
 ## Language (EN / 中文)
 - Two 12px buttons in the header, visible at every width: `EN` and `中文`, 32px high, the current one white with a 1px blue underline. English is the default; the choice is stored in `localStorage.lang`; `?lang=zh` or `?lang=en` in the address wins. Switching sets `<html lang>` to `en` or `zh-CN` and the page title, and does not replay entrance animations.
@@ -404,7 +412,7 @@ const CONTENT = {
     buy: { en: "See this one", zh: "看看这台" },
     hint: { en: "Turn the dial: scroll or pull", zh: "滚动或拖动，换一台收音机" },
     details: { en: "View details", zh: "查看详情" },
-    unit: { en: "MHz", zh: "兆赫" },
+    unit: { en: "kHz", zh: "千赫" },
     show: { en: "Tune to", zh: "调到" },
   },
   lineup: {
@@ -413,76 +421,76 @@ const CONTENT = {
   },
   radios: [
     {
-      name: { en: "Marlin 64", zh: "马林 64" }, type: { en: "Portable", zh: "便携式" }, year: 1964, price: 340,
-      text: { en: "A lunchbox-sized portable with a brushed aluminium face and a dial you can read from across the room. Carry it by the handle, not the aerial.", zh: "饭盒大小的便携机，拉丝铝面板，隔着房间也能看清刻度。请提把手，别拎天线。" },
-      chips: [{ en: "Portable", zh: "便携" }, { en: "FM and shortwave", zh: "调频和短波" }, { en: "Runs on six D cells", zh: "用六节一号电池" }],
-      size: "31 × 21 × 9 cm",
+      name: { en: "Bowtie", zh: "领结" }, type: { en: "Carry-about", zh: "提手式" }, year: 1952, price: 290,
+      text: { en: "Brown bakelite with a gold bow tie across the speaker. The left knob finds the station, the right one is the volume. Lift it by the handle and take it to the kitchen.", zh: "棕色电木机身，扬声器上系着金色领结。左钮选台，右钮调音量。拎起把手，就能带去厨房。" },
+      chips: [{ en: "Bakelite", zh: "电木" }, { en: "Medium wave", zh: "中波" }, { en: "Big handle", zh: "大提手" }],
+      size: { en: "23 × 22 × 13 cm", zh: "23 × 22 × 13 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM, shortwave", zh: "调频、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "Six D cells or mains", zh: "六节一号电池或市电" }], [{ en: "Case", zh: "机身" }, { en: "Leatherette, aluminium", zh: "人造革、铝" }],
-        [{ en: "Weight", zh: "重量" }, { en: "2.9 kg", zh: "2.9 千克" }], [{ en: "Made", zh: "年份" }, { en: "1964", zh: "1964 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Brown bakelite", zh: "棕色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.6 kg", zh: "2.6 千克" }], [{ en: "Made", zh: "年份" }, { en: "1952", zh: "1952 年" }],
       ],
-      care: [{ en: "New capacitors", zh: "电容全换新" }, { en: "Dial glass polished", zh: "刻度玻璃已抛光" }, { en: "Handle restitched", zh: "把手重新缝过" }],
+      care: [{ en: "Bakelite polished", zh: "电木已抛光" }, { en: "Handle pins replaced", zh: "提手销钉已换" }, { en: "New mains lead", zh: "电源线换新" }],
     },
     {
-      name: { en: "Osten 510", zh: "奥斯滕 510" }, type: { en: "Table set", zh: "台式" }, year: 1938, price: 780,
-      text: { en: "Marbled bakelite, an arched grille and a dial that glows like a kitchen window. It takes forty seconds to warm up, then fills the room.", zh: "大理石纹电木机身，拱形格栅，刻度盘亮起来像厨房的窗。预热四十秒，然后声音铺满房间。" },
-      chips: [{ en: "Bakelite", zh: "电木" }, { en: "Five valves", zh: "五只电子管" }, { en: "Medium wave", zh: "中波" }],
-      size: "44 × 29 × 22 cm",
+      name: { en: "Slipstream", zh: "流线" }, type: { en: "Table set", zh: "台式" }, year: 1953, price: 980,
+      text: { en: "Dark bakelite that leans forward as if the room were moving. Three ivory knobs sit under a glass dial with the names of some fifty stations.", zh: "深色电木机身向前倾，像在迎风跑。三个象牙色旋钮，上方是玻璃刻度盘，印着约五十个电台名。" },
+      chips: [{ en: "Streamlined case", zh: "流线机身" }, { en: "Four valves", zh: "四只电子管" }, { en: "Three bands", zh: "三个波段" }],
+      size: { en: "32 × 18 × 16 cm", zh: "32 × 18 × 16 厘米" },
+      specs: [
+        [{ en: "Bands", zh: "波段" }, { en: "Long, medium, short", zh: "长波、中波、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Dark bakelite", zh: "深色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "3.8 kg", zh: "3.8 千克" }], [{ en: "Made", zh: "年份" }, { en: "1953", zh: "1953 年" }],
+      ],
+      care: [{ en: "Valves tested", zh: "电子管已测试" }, { en: "Dial glass polished", zh: "刻度玻璃已抛光" }, { en: "Capacitors replaced", zh: "电容全换新" }],
+    },
+    {
+      name: { en: "Full Moon", zh: "满月" }, type: { en: "Table set", zh: "台式" }, year: 1934, price: 1450,
+      text: { en: "A round set with the whole scale bent into an arch. Light it up and the names of the cities glow above a wine-red speaker cloth.", zh: "圆形机身，整条刻度弯成一道拱。点亮之后，城市名就在酒红色喇叭布上方发光。" },
+      chips: [{ en: "Round case", zh: "圆形机身" }, { en: "Arched dial", zh: "拱形刻度" }, { en: "Two bands", zh: "两个波段" }],
+      size: { en: "37 × 38 × 20 cm", zh: "37 × 38 × 20 厘米" },
       specs: [
         [{ en: "Bands", zh: "波段" }, { en: "Medium and long wave", zh: "中波、长波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "20 cm, field coil", zh: "20 厘米励磁式" }],
-        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Marbled bakelite", zh: "大理石纹电木" }],
-        [{ en: "Weight", zh: "重量" }, { en: "7.4 kg", zh: "7.4 千克" }], [{ en: "Made", zh: "年份" }, { en: "1938", zh: "1938 年" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Dark brown bakelite", zh: "深棕色电木" }],
+        [{ en: "Weight", zh: "重量" }, { en: "6.9 kg", zh: "6.9 千克" }], [{ en: "Made", zh: "年份" }, { en: "1934", zh: "1934 年" }],
       ],
-      care: [{ en: "Rewired inside", zh: "内部重新布线" }, { en: "Valves tested", zh: "电子管已测试" }, { en: "New grille cloth", zh: "格栅布已换新" }],
+      care: [{ en: "Rewired inside", zh: "内部重新布线" }, { en: "Scale lamps new", zh: "刻度灯换新" }, { en: "Speaker cloth washed", zh: "喇叭布已清洗" }],
     },
     {
-      name: { en: "Norrby T3", zh: "诺比 T3" }, type: { en: "Portable", zh: "便携式" }, year: 1961, price: 420,
-      text: { en: "One wheel, one slider and 169 holes. The Norrby was drawn by people who owned a ruler and trusted it. Fits a bookshelf like a book.", zh: "一个转盘，一个滑钮，169 个孔。画图的人有一把尺子，也信得过它。放上书架，就像一本书。" },
-      chips: [{ en: "Slim case", zh: "薄机身" }, { en: "FM", zh: "调频" }, { en: "Nine volt", zh: "九伏电池" }],
-      size: "26 × 16 × 5 cm",
+      name: { en: "Ribbon", zh: "丝带" }, type: { en: "Table set", zh: "台式" }, year: 1940, price: 1180,
+      text: { en: "Sky-blue cast resin with a grille that folds over the top like a ribbon on a box. Two pale knobs, a wine-red dial and a brass pointer.", zh: "天蓝色浇铸树脂，格栅从顶上垂下来，像礼盒上的丝带。两个浅色旋钮，酒红色刻度盘，黄铜指针。" },
+      chips: [{ en: "Cast resin", zh: "浇铸树脂" }, { en: "Medium wave", zh: "中波" }, { en: "Five valves", zh: "五只电子管" }],
+      size: { en: "26 × 15 × 14 cm", zh: "26 × 15 × 14 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Moulded polystyrene", zh: "聚苯乙烯模压" }],
-        [{ en: "Weight", zh: "重量" }, { en: "1.1 kg", zh: "1.1 千克" }], [{ en: "Made", zh: "年份" }, { en: "1961", zh: "1961 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Blue cast resin", zh: "蓝色浇铸树脂" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.4 kg", zh: "2.4 千克" }], [{ en: "Made", zh: "年份" }, { en: "1940", zh: "1940 年" }],
       ],
-      care: [{ en: "Case de-yellowed", zh: "机身已去黄" }, { en: "Slider freed up", zh: "滑钮已清洁" }, { en: "Tuning realigned", zh: "调谐已校准" }],
+      care: [{ en: "Resin polished by hand", zh: "树脂手工抛光" }, { en: "Pointer straightened", zh: "指针已校直" }, { en: "Valves tested", zh: "电子管已测试" }],
     },
     {
-      name: { en: "Dot Seven", zh: "小点七号" }, type: { en: "Pocket set", zh: "袖珍式" }, year: 1967, price: 160,
-      text: { en: "Seven transistors in a cherry red case the size of a paperback. Made for beaches, bus stops and listening under the covers.", zh: "七只晶体管装进樱桃红的小机身，只有一本平装书大。适合海边、车站，还有躲在被窝里听。" },
-      chips: [{ en: "Pocket size", zh: "口袋大小" }, { en: "Medium wave", zh: "中波" }, { en: "Wrist strap", zh: "带腕绳" }],
-      size: "11 × 17 × 4 cm",
+      name: { en: "Ladybird", zh: "瓢虫" }, type: { en: "Carry-about", zh: "提手式" }, year: 1939, price: 860,
+      text: { en: "Bright red front, black shell and big numbers you can read from bed. The handle on top is as red as the pointer.", zh: "鲜红的面板，黑色外壳，数字大得躺在床上也能看清。顶上的提手和指针一样红。" },
+      chips: [{ en: "Red and black", zh: "红黑配色" }, { en: "Medium wave", zh: "中波" }, { en: "Big numbers", zh: "大号数字" }],
+      size: { en: "24 × 16 × 13 cm", zh: "24 × 16 × 13 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "6 cm paper cone", zh: "6 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "One 9 V battery", zh: "一节 9 V 电池" }], [{ en: "Case", zh: "机身" }, { en: "Red polystyrene", zh: "红色聚苯乙烯" }],
-        [{ en: "Weight", zh: "重量" }, { en: "310 g", zh: "310 克" }], [{ en: "Made", zh: "年份" }, { en: "1967", zh: "1967 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Medium wave", zh: "中波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "10 cm paper cone", zh: "10 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Red and black resin", zh: "红黑两色树脂" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.7 kg", zh: "2.7 千克" }], [{ en: "Made", zh: "年份" }, { en: "1939", zh: "1939 年" }],
       ],
-      care: [{ en: "Battery clip replaced", zh: "电池扣已换" }, { en: "Grille re-plated", zh: "格栅重新电镀" }, { en: "New strap", zh: "腕绳换新" }],
+      care: [{ en: "Dial cover replaced", zh: "刻度罩已换" }, { en: "Hum filtered out", zh: "交流声已消除" }, { en: "Knobs matched", zh: "旋钮已配齐" }],
     },
     {
-      name: { en: "Boulevard", zh: "林荫大道" }, type: { en: "Table set", zh: "台式" }, year: 1957, price: 960,
-      text: { en: "High gloss walnut, gold cloth and ten ivory keys. Twelve cities are printed on the glass, and on a clear night a few of them answer.", zh: "高光胡桃木，金色网布，十个象牙色按键。玻璃上印着十二座城市，天气好的夜里，有几座会回应你。" },
-      chips: [{ en: "Walnut", zh: "胡桃木" }, { en: "Ten keys", zh: "十个按键" }, { en: "Lit glass scale", zh: "发光玻璃刻度" }],
-      size: "62 × 38 × 27 cm",
+      name: { en: "Picnic", zh: "野餐" }, type: { en: "Transistor set", zh: "晶体管便携式" }, year: 1960, price: 240,
+      text: { en: "Mustard leather with white stitching, a strap and four ivory keys. The third band picks up coastal radio, for the days you take it to the harbour.", zh: "芥末黄皮套，白色缝线，一根提带，四个象牙色按键。第三个波段能收海岸电台，适合带去港口。" },
+      chips: [{ en: "Leather case", zh: "皮套" }, { en: "Three bands", zh: "三个波段" }, { en: "Runs on batteries", zh: "电池供电" }],
+      size: { en: "27 × 21 × 9 cm", zh: "27 × 21 × 9 厘米" },
       specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM, medium, long, short", zh: "调频、中波、长波、短波" }], [{ en: "Speaker", zh: "扬声器" }, { en: "Two, 18 cm and 8 cm", zh: "两只，18 和 8 厘米" }],
-        [{ en: "Power", zh: "供电" }, { en: "Mains, 230 V", zh: "市电 230 V" }], [{ en: "Case", zh: "机身" }, { en: "Walnut veneer, lacquer", zh: "胡桃木皮、清漆" }],
-        [{ en: "Weight", zh: "重量" }, { en: "11.2 kg", zh: "11.2 千克" }], [{ en: "Made", zh: "年份" }, { en: "1957", zh: "1957 年" }],
+        [{ en: "Bands", zh: "波段" }, { en: "Long, medium, coastal", zh: "长波、中波、海岸波段" }], [{ en: "Speaker", zh: "扬声器" }, { en: "13 cm paper cone", zh: "13 厘米纸盆" }],
+        [{ en: "Power", zh: "供电" }, { en: "Two flat batteries", zh: "两节扁电池" }], [{ en: "Case", zh: "机身" }, { en: "Mustard leather", zh: "芥末黄皮革" }],
+        [{ en: "Weight", zh: "重量" }, { en: "2.2 kg", zh: "2.2 千克" }], [{ en: "Made", zh: "年份" }, { en: "1960", zh: "1960 年" }],
       ],
-      care: [{ en: "Lacquer refinished", zh: "清漆重新做过" }, { en: "Keys unstuck", zh: "按键不再卡滞" }, { en: "Scale lamps new", zh: "刻度灯换新" }],
-    },
-    {
-      name: { en: "Comet 9", zh: "彗星 9" }, type: { en: "Space age", zh: "太空风" }, year: 1971, price: 290,
-      text: { en: "An orange ball with a speaker for a face. Stand it on the chrome foot or hang it by the ring. It plays the same either way up.", zh: "一只橙色的球，脸就是扬声器。可以立在镀铬底座上，也可以用拉环挂起来，怎么放都一样响。" },
-      chips: [{ en: "Round case", zh: "球形机身" }, { en: "FM", zh: "调频" }, { en: "Hangs or stands", zh: "可挂可立" }],
-      size: "17 × 21 × 17 cm",
-      specs: [
-        [{ en: "Bands", zh: "波段" }, { en: "FM", zh: "调频" }], [{ en: "Speaker", zh: "扬声器" }, { en: "8 cm paper cone", zh: "8 厘米纸盆" }],
-        [{ en: "Power", zh: "供电" }, { en: "Four AA cells", zh: "四节五号电池" }], [{ en: "Case", zh: "机身" }, { en: "Orange ABS, chrome", zh: "橙色 ABS、镀铬" }],
-        [{ en: "Weight", zh: "重量" }, { en: "980 g", zh: "980 克" }], [{ en: "Made", zh: "年份" }, { en: "1971", zh: "1971 年" }],
-      ],
-      care: [{ en: "Foot re-chromed", zh: "底座重新镀铬" }, { en: "Hairline crack filled", zh: "细裂纹已修补" }, { en: "Knobs matched", zh: "旋钮已配齐" }],
+      care: [{ en: "Leather washed and waxed", zh: "皮革已清洗上蜡" }, { en: "Strap restitched", zh: "提带重新缝过" }, { en: "Contacts brushed", zh: "触点已刷净" }],
     },
   ],
   workshop: {
@@ -498,13 +506,12 @@ const CONTENT = {
   shelf: {
     label: { en: "The shelf", zh: "货架" },
     title: [{ en: "Working", zh: "修好了" }, { en: "and waiting", zh: "等你来听" }],
-    groups: [{ en: "Portable", zh: "便携" }, { en: "Table sets", zh: "台式" }, { en: "Pocket and round", zh: "袖珍和球形" }],
+    groups: [{ en: "1930s", zh: "三十年代" }, { en: "1940s", zh: "四十年代" }, { en: "1950s and later", zh: "五十年代以后" }],
     ready: { en: "In stock", zh: "有货" },
     gone: [
-      { name: { en: "Marlin Oxblood", zh: "马林 酒红版" }, type: { en: "Portable", zh: "便携式" }, year: 1965, price: 360, state: { en: "Reserved", zh: "已预订" } },
-      { name: { en: "Norrby Moss", zh: "诺比 苔绿版" }, type: { en: "Portable", zh: "便携式" }, year: 1962, price: 440, state: { en: "Sold", zh: "已售出" } },
-      { name: { en: "Osten Ivory", zh: "奥斯滕 象牙版" }, type: { en: "Table set", zh: "台式" }, year: 1939, price: 890, state: { en: "Reserved", zh: "已预订" } },
-      { name: { en: "Comet White", zh: "彗星 白色版" }, type: { en: "Space age", zh: "太空风" }, year: 1972, price: 310, state: { en: "On the bench", zh: "修复中" } },
+      { name: { en: "Honey Ladybird", zh: "蜜色瓢虫" }, type: { en: "Carry-about", zh: "提手式" }, year: 1941, price: 890, state: { en: "Reserved", zh: "已预订" } },
+      { name: { en: "Night Ribbon", zh: "夜色丝带" }, type: { en: "Table set", zh: "台式" }, year: 1941, price: 1240, state: { en: "Sold", zh: "已售出" } },
+      { name: { en: "Night Train", zh: "夜行列车" }, type: { en: "Table set", zh: "台式" }, year: 1938, price: 1320, state: { en: "On the bench", zh: "修复中" } },
     ],
   },
   visit: {
@@ -571,7 +578,7 @@ const CONTENT = {
 
 ## Responsive
 - 1366 and 1280: same layout; sizes follow the vw values above; the text column stays 36vw wide.
-- 861 to 1180: header gaps shrink to 18px and the header's booking button is hidden; shelf thumbnails become 56px.
+- 861 to 1180: header gaps shrink to 18px and the header's booking button is hidden; shelf thumbnails become 64px.
 - 768: phone layout with the dial's top edge at 55% of the height, sections in one column with 20px side padding.
 - 390×844: header 70px with logo, language switch, bag and a 42px menu button that opens a full-width panel with three links; radio name 15vw; chips and the hint are hidden; dots move to the bottom centre; section padding 100px 20px; the drawer covers the window.
 
@@ -579,16 +586,17 @@ const CONTENT = {
 - With `prefers-reduced-motion: reduce` all CSS animations and transitions take 0ms, revealed sections are visible at once, dots and keys jump without gliding, radios do not blur, and parts do not sway.
 
 ## Design constraints
-- Use only near-black surfaces, greys, one blue family (`#2f6ae8`, `#3d7bff`, `#7aa4ff`) and amber for radios that are gone. Other colours come only from the radios.
-- No second display typeface, no serif, no light section.
+- Use only near-black surfaces, greys, one blue family (`#2f6ae8`, `#3d7bff`, `#7aa4ff`) and amber for reserved radios. Other colours come only from the radios.
+- The script appears once, in the footer. No other display typeface, no serif, no light section.
 - No borders thicker than 1px except the four corner marks (2px).
 - No invented customer counts, ratings or reviews.
 - Do not add sections, badges or copy that are not listed above.
 
 ## Acceptance check (1440×900 and 390×844)
-- 1440: the dial's top edge crosses the screen at 261px, the first radio is centred at 60% of the width, and its number 88 sits under the marker.
-- Turning to radio 4 shows `100.0 MHz` (`100.0 兆赫` in Chinese) and `04 — 06`.
+- 1440: the dial's top edge crosses the screen at 261px, the first radio is centred at 60% of the width, and its number 550 sits under the marker.
+- Turning to radio 4 shows `1150 kHz` (`1150 千赫` in Chinese) and `04 — 06`.
 - The radio name stays on one line at both sizes, in both languages.
 - Opening a radio, choosing the larger set and the second warranty year updates the total on the button.
 - 390: text, marker and radio do not overlap; all three menu links scroll to their section.
-- No real brands, logos or domains.
+- Chinese shows sizes in 厘米 and weights in 千克.
+- No real brands, logos or domains, also not on the radios in the photographs.

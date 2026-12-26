@@ -7,6 +7,7 @@
       "display": { "original": "Barlow Condensed", "replacement": "Barlow Condensed", "reason": "the source uses this open font" },
       "label": { "original": "Barlow Semi Condensed", "replacement": "Barlow Semi Condensed" },
       "body": { "original": "Inter", "replacement": "Inter" },
+      "footer": { "original": "Barlow Condensed", "replacement": "Yesteryear", "reason": "reads like a 1940s chrome name badge; footer only" },
       "zh": { "display": "Noto Sans SC 700", "body": "Noto Sans SC", "reason": "stays readable from 20px names to 100px headings" }
     },
     "type": {
@@ -16,14 +17,14 @@
       "small": { "size": "10.5px", "weight": "500", "letterSpacing": "0.22em" },
       "button": { "size": "13.5px", "weight": "600", "letterSpacing": "0.14em" }
     },
-    "layout": { "containerMaxWidth": "none", "paddingX": "6vw", "sectionPaddingY": "150px / 140px" },
+    "layout": { "containerMaxWidth": "none", "paddingX": "6vw", "sectionPaddingY": "100px / 100px" },
     "radius": { "button": "99px", "card": "22px", "field": "12px" }
   },
   "patterns": [
     { "rule": "Dividers and outlines are 1px white at 10 to 22 percent", "evidence": ["header", "shelf", "visit", "drawer"] },
     { "rule": "Labels are 12 to 13px semi-condensed capitals with .16em tracking", "evidence": ["header", "hero", "workshop", "shelf", "visit"] },
     { "rule": "Buttons, chips and counters are full pills", "evidence": ["header", "hero", "drawer"] },
-    { "rule": "Blue marks what can be used or what is current; amber marks what is gone", "evidence": ["hero", "shelf", "drawer"] },
+    { "rule": "Blue marks what can be used or what is current; amber marks what is reserved", "evidence": ["hero", "shelf", "drawer"] },
     { "rule": "Every section starts with a label and a condensed heading at 6.6vw", "evidence": ["workshop", "shelf", "visit"] }
   ],
   "principles": [
@@ -37,17 +38,17 @@
     "hover": { "primaryButton": "translateY(-2px), lighter blue, blue shadow", "row": "8px indent, thumbnail 1.18 and -8deg", "eye": "shadow closes" }
   },
   "sections": [
-    { "role": "hero", "name": "Tuning dial", "layout": "sticky stage in a 330svh track" },
+    { "role": "hero", "name": "Tuning dial", "layout": "sticky stage and size comparison, track 345px taller" },
     { "role": "content", "name": "Workshop", "layout": "two columns 1.05fr 1fr" },
     { "role": "grid", "name": "Shelf", "layout": "three columns of rows" },
     { "role": "content", "name": "Visit", "layout": "two columns, form card on the right" },
-    { "role": "footer", "name": "Wordmark", "layout": "one line at 19.6vw" }
+    { "role": "footer", "name": "Wordmark", "layout": "one line at 19.6vw in Yesteryear" }
   ],
   "assets": [
-    { "slot": "radios and parts", "source": "rendered for this template with our own path tracer, no photographs", "url": "./assets/*.webp" }
+    { "slot": "radios and parts", "source": "CC0 and public domain photographs from Wikimedia Commons, cut out and with maker names removed; list in README", "url": "./assets/*.webp" }
   ],
   "substitutions": [
-    { "what": "products", "original": "photographs", "replacement": "own 3D renders of invented radios" },
+    { "what": "products", "original": "photographs", "replacement": "CC0 and public domain photographs of old radios" },
     { "what": "aperture graphic", "replacement": "tuning eye" },
     { "what": "sample photos in the drawer", "replacement": "a listening button" }
   ]
