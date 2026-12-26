@@ -15,7 +15,7 @@
 
 ## 结构
 
-- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero、「开始进入」和两句说明:怎么解锁、发布要什么,后一句链到 `/explore#go-live`;手机上要一屏放得下,改文案由 `home-copy.test.ts` 限制长度)、`/explore` 内容区首页(顶部解锁规则 + 免费样板入口,已全部解锁的人不显示;三张入口卡片 + 最新 30 套行业整站模板)、`/sections` 功能区、`/sites` 行业、`/inner` 内页(共用 `scope-page.tsx`)、`/t/[id]` 模板详情(草稿对访客 404,没解锁不下发提示词和源码)、`/login` 登录/注册/验证码登录(`?next=` 只允许站内地址;站长登录后自动进 `/admin`)、`/account` 我的账号(邀请链接、进度、免费次数、设置密码、邮件开关、退出、删除账号)、`/privacy` 隐私说明;布局 `layout.tsx` 读取当前用户传给 `SiteShell`
+- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero、「开始进入」和两句说明:怎么解锁、发布要什么,后一句链到 `/explore#go-live`;手机上要一屏放得下,改文案由 `home-copy.test.ts` 限制长度)、`/explore` 内容区首页(顶部解锁规则 + 免费样板入口,已全部解锁的人不显示;三张入口卡片 + 最新 30 套行业整站模板)、`/sections` 功能区、`/sites` 行业、`/inner` 内页(共用 `scope-page.tsx`)、`/sites/<slug>`、`/sections/<slug>`、`/inner/<slug>` 每个分类自己的页面(共用 `category-page.tsx`,见「SEO / GEO」)、`/t/[id]` 模板详情(草稿对访客 404,没解锁不下发提示词和源码)、`/login` 登录/注册/验证码登录(`?next=` 只允许站内地址;站长登录后自动进 `/admin`)、`/account` 我的账号(邀请链接、进度、免费次数、设置密码、邮件开关、退出、删除账号)、`/privacy` 隐私说明;布局 `layout.tsx` 读取当前用户传给 `SiteShell`
 - 后台路由(`src/app/(admin)/admin/`):**前台不暴露后台**:`src/proxy.ts` 在进路由前判断,不是站长访问 `/admin…` 一律改写成不存在的地址,404 和乱输的地址一模一样;每个后台页面和 `generateMetadata` 第一行 `requireAdmin()` 作第二道防线(只在 layout 判断不够,page 会同时渲染);不跳登录页、没有 `/admin/login`、robots.txt 不列 `/admin`;`/admin/users` 用户与邀请(统计、用户表、导出同意接收邮件的 CSV);`/admin` 概览(统计卡片、待完善、最近上传、浏览最多)、`/admin/upload` 上传向导、`/admin/templates` 模板表格(搜索、筛选、批量操作,`?status=draft` 预设筛选)、`/admin/templates/[id]` 编辑页(元数据 + 替换预览/封面 + 实时预览 + 删除)
 - `SiteShell` 两种模式:落地页 `/` 背景清晰、无页脚、一屏高;其余页面为内容区,视频上叠 `backdrop-blur` 遮罩(淡入淡出)并显示页脚
 - 前台组件:`backdrop.tsx`(视频背景 + 可选虚化遮罩,前后台共用;先显示渐变/首帧图,空闲后才加载视频(约 2.6MB,手机也播放),省流量模式和「减少动态效果」时不加载)、`site-shell.tsx`(顶栏、页脚;站长按钮 Admin → `/admin`)、`viewer.tsx`(布局查一次当前访客后传下来:`useAdmin()` 取站长状态,`useCanAccess(id)` 决定卡片上的锁,不要逐张查库)、`gallery.tsx`(排序 + 分类胶囊 + 16:10 等大卡片网格,排序和分类写在地址 `?sort=`、`?cat=`,规则在 `lib/gallery-sort.ts`,每次 24 张,滚到底部附近再加载下一批)、`template-detail.tsx`(标题 + `template-preview.tsx` 预览面板 + 提示词/源码/HTML 标签页;站长只有「设为精选」「在后台编辑」)、`ai-handoff.tsx`(交给 AI)
@@ -47,6 +47,7 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 - 公共工具在 `src/lib/seo.ts`:`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
 - 语言:人打开带 `?lang=zh|en` 的地址时以地址为准,`src/proxy.ts` 同时写 `x-lang` 请求头(当次页面,`getLocale()` 先读它)和 cookie `lang`(之后的站内跳转、刷新、接口报错、验证码邮件);Next 的后台请求和浏览器预取不会改掉已有的选择。没有 `?lang` 时依次看 cookie、浏览器语言、英文;`x-lang` 只放地址里的 `?lang`(canonical 靠它判断),不要把按浏览器语言判断的结果写进去;手机 App 的接口请求自己带 `x-lang`,优先于系统的 Accept-Language。随语言变的响应都不能进公共缓存(动态页面和 `apiError()` 都是 `private, no-store`),可以公开缓存的 llms、sitemap、og.png 固定英文。规则和 cookie 属性只在 `src/lib/request-locale.ts` 定义,切换按钮也用它,测试 `request-locale.test.ts`;中文版的 canonical 是 `?lang=zh`,英文是默认版本
 - `/robots.txt`(`app/robots.ts`)、`/sitemap.xml`(`app/sitemap.ts`)、`/llms.txt` 和 `/llms-full.txt`(`lib/llms.ts`)、默认分享图 `/og.png` 都从数据库现生成,新模板发布后自动出现
+- 分类页:网址表在 `src/lib/category-slugs.ts`(上线后的 slug 不要改;新增分类漏写会报类型错),说明文字在 `src/lib/category-guide.ts`(只写适合谁、怎么选,不写模板名和数量;数量、共同标签由 `categoryFacts()` 现算)。不到 3 个模板的分类 noindex,也不进 sitemap 和 llms,够了自动放开(`isIndexed()`)。列表页的分类胶囊是指向分类页的真链接,普通点击仍在本页筛选。测试 `category-page.test.ts`
 - 新增前台页面时:用 `pageMeta()`,列表页加 `collectionLd()`;FAQ 文案在 `i18n.ts` 的 `faq`,详情页概要在 `about`
 
 ## 存储

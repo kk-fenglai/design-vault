@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/i18n";
 import { DEFAULT_SORT, parseSort, SORTERS, SORTS, withParam } from "@/lib/gallery-sort";
-import type { ItemSummary } from "@/lib/types";
+import { categoryPagePath } from "@/lib/category-slugs";
+import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPE_PATH } from "@/lib/types";
 import { ItemCard } from "./item-card";
 import { useT } from "./locale";
 
@@ -20,23 +21,30 @@ const pill = (active: boolean) =>
     active ? "bg-white/15 text-white" : "text-white/60 hover:text-white"
   }`;
 
-/** 模板墙:排序 + 分类胶囊 + 等大卡片网格;categories 为空时不显示分类栏。分类和排序存在地址 ?cat=、?sort= 里,后退、刷新、分享都能保留 */
+/**
+ * 模板墙:排序 + 分类胶囊 + 等大卡片网格;没传 scope 时不显示分类栏。分类和排序存在地址 ?cat=、?sort= 里,后退、刷新、分享都能保留。
+ * 分类胶囊是指向分类页的真链接:普通点击在本页筛选,搜索引擎和新标签页打开的是分类页
+ */
 export function Gallery({
   items,
-  categories,
+  scope,
   emptyHint,
   sortable = true,
+  showAll = false,
 }: {
   items: ItemSummary[];
-  categories?: readonly string[];
+  scope?: Scope;
   emptyHint?: string;
   /** false:不显示排序按钮,固定按发布时间从新到旧 */
   sortable?: boolean;
+  /** true:一次渲染全部卡片,初始 HTML 里就有每个模板的链接 */
+  showAll?: boolean;
 }) {
   const { locale, t } = useT();
   const params = useSearchParams();
   const sort = sortable ? parseSort(params.get("sort")) : "recent";
   const cat = params.get("cat");
+  const categories = scope && SCOPE_CATEGORIES[scope];
   const category = cat && categories?.includes(cat) ? cat : ALL;
   const scroller = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -45,7 +53,8 @@ export function Gallery({
   const visible = items
     .filter((i) => category === ALL || i.category === category)
     .sort(SORTERS[sort]);
-  const hasMore = shown < visible.length;
+  const limit = showAll ? visible.length : shown;
+  const hasMore = limit < visible.length;
 
   function setParam(name: "cat" | "sort", value: string | null) {
     // replaceState:切换不新增历史记录,但打开详情再后退时仍回到这个分类和排序。
@@ -84,21 +93,26 @@ export function Gallery({
           </div>
         )}
 
-        {categories && (
+        {scope && categories && (
           <div className="liquid-glass flex min-w-0 basis-full items-center rounded-full p-1 md:basis-auto md:flex-1">
             <div ref={scroller} className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto scroll-smooth pr-10">
               {[ALL, ...categories].map((c) => {
                 const count = c === ALL ? items.length : (counts.get(c) ?? 0);
                 return (
-                  <button
+                  <a
                     key={c}
-                    type="button"
-                    onClick={() => setParam("cat", c === ALL ? null : c)}
+                    href={c === ALL ? SCOPE_PATH[scope] : categoryPagePath({ scope, category: c })}
+                    aria-current={category === c ? "true" : undefined}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      setParam("cat", c === ALL ? null : c);
+                    }}
                     className={`${pill(category === c)} ${count === 0 && category !== c ? "opacity-50" : ""}`}
                   >
                     {c === ALL ? t.gallery.all : categoryLabel(c, locale)}
                     <span className="ml-1.5 text-[11px] text-white/40">{count}</span>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -117,7 +131,7 @@ export function Gallery({
       {visible.length > 0 ? (
         <>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visible.slice(0, shown).map((item, index) => (
+            {visible.slice(0, limit).map((item, index) => (
               <ItemCard key={item.id} item={item} index={index % PAGE} />
             ))}
           </div>

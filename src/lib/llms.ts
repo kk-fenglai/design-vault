@@ -1,5 +1,7 @@
 // /llms.txt 与 /llms-full.txt 的内容(https://llmstxt.org):给 AI 读的 Markdown 站点说明。
 // 固定用英文写,每个模板附中文标题,方便中文问答引擎也能匹配。
+import { categoryGuide } from "./category-guide";
+import { categoryPagePath, isIndexed } from "./category-slugs";
 import { categoryLabel, itemText, messages } from "./i18n";
 import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
@@ -75,6 +77,7 @@ function grouped(items: ItemSummary[], render: (item: ItemSummary) => string[]) 
       const inCat = inScope.filter((i) => i.category === category);
       if (!inCat.length) continue;
       out.push(`### ${categoryLabel(category, "en")}`, "");
+      if (isIndexed(inCat.length)) out.push(`${categoryGuide({ scope, category }, "en").lead} Category page: ${absoluteUrl(categoryPagePath({ scope, category }))}`, "");
       for (const item of inCat) out.push(...render(item));
       out.push("");
     }
