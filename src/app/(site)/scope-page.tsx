@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getLocale, getMessages } from "@/lib/locale";
 import { collectionLd, pageMeta } from "@/lib/seo";
 import { listItems } from "@/lib/store";
-import { type Scope, SCOPE_CATEGORIES, SCOPE_PATH, summarize } from "@/lib/types";
+import { type Scope, SCOPE_PATH, summarize } from "@/lib/types";
 
 export async function scopeMetadata(scope: Scope): Promise<Metadata> {
   const [t, locale] = await Promise.all([getMessages(), getLocale()]);
@@ -15,7 +15,6 @@ export async function scopeMetadata(scope: Scope): Promise<Metadata> {
 export async function ScopePage({ scope }: { scope: Scope }) {
   const [t, locale] = await Promise.all([getMessages(), getLocale()]);
   const items = (await listItems({ scope })).map(summarize);
-  const categories = SCOPE_CATEGORIES[scope];
 
   return (
     <>
@@ -33,7 +32,7 @@ export async function ScopePage({ scope }: { scope: Scope }) {
           {t.scopePage.blurb[scope]}
         </p>
       </header>
-      <Gallery items={items} categories={categories} />
+      <Gallery items={items} scope={scope} />
     </>
   );
 }

@@ -57,6 +57,18 @@ const zh = {
       inner: "用户登录、点进产品之后看到的界面:AI 对话窗口、仪表盘、数据表格、设置页……每个模板一屏,预览不用后端也能操作。",
     } as Record<Scope, string>,
   },
+  categoryPage: {
+    aboutTitle: "怎么挑这一类模板",
+    fitTitle: "适合谁",
+    chooseTitle: "怎么选",
+    factsTitle: "这一类现在有什么",
+    facts: (count: number, prompt: number, source: number, newest: string) =>
+      `共 ${count} 个模板,其中 ${prompt} 个附设计提示词,${source} 个附参考源码。最近一个收录于 ${newest}。`,
+    traits: "不止一个模板用到的特点(括号里是模板数):",
+    trait: (label: string, count: number) => `${label}(${count})`,
+    listTitle: "逐个看简介",
+    siblings: { site: "其他行业", section: "其他功能区", inner: "其他内页类型" } as Record<Scope, string>,
+  },
   gallery: {
     featured: "精选",
     popular: "热门",
@@ -783,6 +795,18 @@ const en: Messages = {
       inner:
         "The screens people see once they sign in: AI chat windows, dashboards, data tables, settings… one screen per template, with a preview that works without a backend.",
     },
+  },
+  categoryPage: {
+    aboutTitle: "How to pick one of these templates",
+    fitTitle: "Who they suit",
+    chooseTitle: "How to choose",
+    factsTitle: "What is here now",
+    facts: (count: number, prompt: number, source: number, newest: string) =>
+      `${count} ${count === 1 ? "template" : "templates"} in total. ${prompt} with a design prompt, ${source} with reference source code. The latest was added on ${newest}.`,
+    traits: "Traits used by more than one template, with the number of templates:",
+    trait: (label: string, count: number) => `${label} (${count})`,
+    listTitle: "Read what each one looks like",
+    siblings: { site: "Other industries", section: "Other sections", inner: "Other inner pages" },
   },
   gallery: {
     featured: "Featured",

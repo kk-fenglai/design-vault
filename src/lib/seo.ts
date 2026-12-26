@@ -1,6 +1,7 @@
 // SEO / GEO 公共工具:站点绝对地址、多语言地址、JSON-LD 片段。没有 "use client",只在服务端用。
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { categoryPagePath } from "./category-slugs";
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
 import { addedAt } from "./publish";
 import { isFreeItem, siteConfig } from "./site-config";
@@ -103,6 +104,14 @@ export function collectionLd(opts: { name: string; description: string; path: st
   };
 }
 
+export function breadcrumbLd(steps: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: steps.map(({ name, path }, i) => ({ "@type": "ListItem", position: i + 1, name, item: absoluteUrl(path) })),
+  };
+}
+
 /** 模板详情:SoftwareSourceCode(提示词 + 源码)+ 面包屑 */
 export function templateLd(item: VaultItem, locale: Locale) {
   const t = messages[locale];
@@ -135,15 +144,12 @@ export function templateLd(item: VaultItem, locale: Locale) {
         userInteractionCount: item.views,
       },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Design Vault", item: absoluteUrl("/") },
-        { "@type": "ListItem", position: 2, name: scopeName, item: absoluteUrl(SCOPE_PATH[item.scope]) },
-        { "@type": "ListItem", position: 3, name: text.title, item: url },
-      ],
-    },
+    breadcrumbLd([
+      { name: "Design Vault", path: "/" },
+      { name: scopeName, path: SCOPE_PATH[item.scope] },
+      { name: category, path: categoryPagePath(item) },
+      { name: text.title, path: `/t/${item.id}` },
+    ]),
   ];
 }
 

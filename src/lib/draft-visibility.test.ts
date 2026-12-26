@@ -49,7 +49,7 @@ const STUBS: Record<string, string> = {
     export const headers = async () => new Headers();
     export const cookies = async () => ({ get: () => (w.cookie ? { value: w.cookie } : undefined) });`,
   "next/link": `import { createElement } from "react"; export default ({ href, children }) => createElement("a", { href }, children);`,
-  "next/navigation": `export const notFound = () => { throw new Error("notFound"); };`,
+  "next/navigation": `export const useRouter = () => ({}); export const useSearchParams = () => new URLSearchParams(); export const notFound = () => { throw new Error("notFound"); };`,
   db: `export const sql = globalThis.__world.sql;`,
   blob: `const MB = 1024 * 1024;
     const size = (key) => (key.includes("missing") ? null : key.includes("big") ? 5 * MB : 10);
@@ -202,6 +202,7 @@ test("a draft leaves every public list and comes back when published", async () 
     "/api/search": async () => text(await (await load("app/api/search/route.ts")).GET(new Request("http://x/api/search?q=title"))),
     "/sitemap.xml": async () => JSON.stringify(await (await load("app/sitemap.ts")).default()),
     "/llms.txt": async () => text(await (await load("app/llms.txt/route.ts")).GET()),
+    "/sites/portfolio": async () => JSON.stringify(await (await load("app/(site)/category-page.tsx")).CategoryPage({ scope: "site", params: Promise.resolve({ category: "portfolio" }) })),
     "/llms-full.txt": async () => text(await (await load("app/llms-full.txt/route.ts")).GET()),
   };
   for (const [path, read] of Object.entries(publicLists)) {
