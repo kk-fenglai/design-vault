@@ -122,7 +122,7 @@ const STUBS: Record<string, string> = {
     export const { jsxs, Fragment } = real;`,
   store: `export class StoreError extends Error {}
     export const getItem = async (id) => (/^tpl/.test(id) ? { id, title: id, status: "published", scope: "section", category: "FAQ", createdAt: "2026-11-01T00:00:00.000Z", prompt: "PROMPT" } : null);
-    export const updateItem = async () => null; export const deleteItems = updateItem;`,
+    export const updateItem = async () => null; export const publishedIds = 0, deleteItems = updateItem;`,
 };
 const SRC = new URL("../", import.meta.url);
 registerHooks({
