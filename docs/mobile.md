@@ -58,8 +58,9 @@ web 版和 iPhone 的差别:令牌在 iPhone 上存钥匙串(`expo-secure-store`
 | 变量 | 默认值 | 作用 |
 | --- | --- | --- |
 | `EXPO_PUBLIC_API_BASE` | `https://design-vault-chi.vercel.app` | 接口和文件的根地址。构建时写进包里,不是密钥 |
+| `EXPO_PUBLIC_SITE_URL` | `https://design-vault-chi.vercel.app` | 分享链接、邀请链接和打开网站页面用的地址。网站换域名后,构建新版 App 时填新域名;旧版 App 里的链接会自动跳过去 |
 
-分享链接固定指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。App 里打开网站页面(关于、隐私说明、使用条款)一律用同一文件的 `sitePage()`,它带上 `?lang=`,页面语言跟 App 的设置一致;`SITE_URL` 不导出,页面里不要自己拼地址。
+分享链接指向线上站点(`src/lib/api.ts` 的 `SITE_URL`),不跟着 `EXPO_PUBLIC_API_BASE` 变。App 里打开网站页面(关于、隐私说明、使用条款)一律用同一文件的 `sitePage()`,它带上 `?lang=`,页面语言跟 App 的设置一致;`SITE_URL` 不导出,页面里不要自己拼地址。
 
 ## 代码在哪
 

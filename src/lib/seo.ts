@@ -4,16 +4,8 @@ import { headers } from "next/headers";
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
 import { addedAt } from "./publish";
 import { isFreeItem, siteConfig } from "./site-config";
+import { siteUrl } from "./site-url";
 import { fileUrl, type ItemSummary, SCOPE_PATH, type VaultItem } from "./types";
-
-/** 站点对外地址:优先 SITE_URL,其次 Vercel 生产域名,本地开发退回 localhost */
-export function siteUrl() {
-  const raw =
-    process.env.SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-    "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
-}
 
 export function absoluteUrl(path: string) {
   return new URL(path, `${siteUrl()}/`).toString();

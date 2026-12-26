@@ -170,7 +170,7 @@ node "C:/Users/davin/.claude/skills/site-to-template/scripts/compare.js" <原站
 1. 第 6 步打包完成后:`gate.mjs selftest <目录> --record --track live|prompt`(22 项自动测试)
 2. live 线:用 `gate.mjs compare <目录> -- <compare.js 参数>` 跑最终打分(代替直接调 compare.js),分数记进 `verdict.json`;为了对比度改过的颜色用 `--contrast` 记下
 3. `gate.mjs shots`,再按 `references/review-rubric.md` 起一个**全新的**子代理评审,`gate.mjs review` 记录。taste.md 第 3 节的自评照做,但放行以独立评审为准
-4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户
+4. `gate.mjs status <目录>` 结论是 `pass` 才交接、才上传。最多三轮,第三轮还不过就停下(`paused`),把三轮的分数、卡在哪几项、所在分支报告给用户。用户明确同意再来一轮时才用 `gate.mjs approve`(gate.md「轮次」)
 5. 清理(`cleanup-temp.py`)放在 `status` 结论是 `pass` 之后。第 6 步的最终打分和 live 线每一轮的 `compare` 都要读 `site-capture/{domain}/` 里的原站数据,删早了只能重新采集
 
 ### 第 6 步 · 打包 + 交接

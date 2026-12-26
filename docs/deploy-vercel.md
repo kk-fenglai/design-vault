@@ -4,7 +4,7 @@
 
 | 部分 | 服务 | 说明 |
 |---|---|---|
-| 网站 | Vercel(Hobby 免费版,项目 `design-vault`) | 正式地址 https://design-vault-chi.vercel.app |
+| 网站 | Vercel(Hobby 免费版,项目 `design-vault`) | 正式地址由环境变量 `SITE_URL` 决定,没填时是 https://design-vault-chi.vercel.app(换域名见「换正式域名」) |
 | 数据库 | Neon Postgres(项目 `design-vault`,us-east-1) | 分支 `main` = 正式,`dev` = 开发/预览 |
 | 文件 | Cloudflare R2 | 桶 `design-vault` = 正式,`design-vault-dev` = 开发/预览;都是私有桶 |
 
@@ -20,6 +20,7 @@
 
 | 变量 | 说明 |
 |---|---|
+| `SITE_URL` | 站点正式地址,如 `https://designvault.zolzy.dev`,只填 Production。canonical、hreflang、分享图、JSON-LD、sitemap、robots、llms、Discord 通知里的网址都从它来。没填时用 Vercel 提供的生产域名 |
 | `DATABASE_URL` | Neon 连接串(用 pooled 地址,带 `sslmode=require`) |
 | `S3_ENDPOINT` | `https://<Cloudflare 账号 ID>.r2.cloudflarestorage.com`;换 AWS S3 时留空 |
 | `S3_REGION` | R2 填 `auto` |
@@ -37,6 +38,27 @@
 - 本地开发:`.env.local`(连 `dev` 分支 + 开发桶)
 - 正式环境的值留底在 `.env.production.local`(不提交、不上传);Vercel 上 Production 用正式库和正式桶,Preview 用 `dev` 分支和开发桶
 - 改变量:`vercel env add <名字> production --force`,改完要重新部署才生效(这时可以用 Redeploy,见「日常发布」)
+
+## 换正式域名
+
+域名只写在 `SITE_URL` 一处,代码里读它的是 `src/lib/site-url.ts`。下面以 `designvault.zolzy.dev` 为例,想用别的名字就把每一步里的都换掉。
+
+**按顺序做。** 新域名还打不开就填 `SITE_URL` 并部署,访客会被带到打不开的网址。
+
+1. Vercel → 项目 `design-vault` → Settings → Domains → Add,填 `designvault.zolzy.dev`,连到 Production。**不要**让 Vercel 把 `design-vault-chi.vercel.app` 跳转到新域名:那会连 `/api/` 一起跳,手机 App 带登录信息的请求换了域名可能会丢掉登录。跳转由代码做。
+2. Cloudflare → `zolzy.dev` → DNS → Add record:Type 填 `CNAME`,Name 填 `designvault`,Target 填 Vercel 在上一步显示的那个值(形如 `xxxxxxxxxxxxxxxx.vercel-dns-017.com`,[每个项目不同](https://vercel.com/docs/domains/working-with-domains/add-a-domain)),Proxy status 选 **DNS only**(灰色云),TTL 选 Auto。
+3. 等 Vercel 的 Domains 页显示 Valid Configuration,再打开 `https://designvault.zolzy.dev` 确认能看到网站。
+4. Vercel → Settings → Environment Variables:名字 `SITE_URL`,值 `https://designvault.zolzy.dev`,环境只勾 Production。
+5. 重新部署,见「日常发布」。变量只对之后的部署生效。
+6. 核对:`curl -sI https://design-vault-chi.vercel.app/explore` 应该是 308,`location` 是新域名;`curl -s https://designvault.zolzy.dev/robots.txt` 最后一行是新域名的 sitemap。
+7. 在 Google Search Console 和 Bing Webmaster Tools 里加上新域名,提交 `https://designvault.zolzy.dev/sitemap.xml`。
+
+部署之后:
+
+- 从旧域名打开页面会 308 跳到新域名的同一路径,`?lang=`、`?ref=` 都保留。`/api/`、`/files/`、robots、sitemap、llms 和图片不跳,预览部署也不跳。所以旧版手机 App 和上传流程照常能用。旧域名不要从 Vercel 里删掉。
+- 登录记录在 cookie 里,cookie 不跨域名,所以所有人(包括站长)要在新域名重新登录一次。账号、解锁和邀请关系不变。
+- 没有第三方登录,也没有别人回调本站的 Webhook,第三方后台没有回调地址要改。Discord Webhook 和 Expo 推送是本站往外发,地址不变。R2 的 CORS 允许任意来源,也不用改。
+- 又要改名时重做上面几步。浏览器只把跳转记 1 小时。新名字生效后,上一个 `zolzy.dev` 子域名不会自动跳转,可以在 Vercel 的 Domains 里设成 308 跳到新名字。
 
 ## 用 GitHub Actions 上传模板
 
