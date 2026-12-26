@@ -30,6 +30,7 @@
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | 唯一的站长账号:邮箱 + 密码,在登录页底部「站长登录」使用;站长邮箱不能用验证码登录。密码由站长自己在 Vercel 里设置 |
 | `SMTP_USER` / `SMTP_PASS` | 发验证码的 Gmail 地址和它的「应用专用密码」(https://myaccount.google.com/apppasswords,需先开两步验证);正式环境必填,否则普通用户收不到验证码 |
 | `DISCORD_WEBHOOK_URL` | 可选,Discord `#new-templates` 频道的 Webhook 地址;模板发布时自动发通知,不配就不发(见 `docs/discord-setup.md`)。这个地址等于密码 |
+| `INDEXNOW_KEY` | 可选,只填 Production。模板变化时通知 Bing 等搜索引擎,不填就不通知(见「通知搜索引擎:IndexNow」)。协议规定它是公开的,不是密码 |
 | `MAIL_FROM` | 可选,发件人显示,默认 `Design Vault <SMTP_USER>`;`SMTP_HOST` / `SMTP_PORT` 可选,默认 Gmail 的 `smtp.gmail.com:465` |
 
 - 本地开发没配 `SMTP_*` 时,验证码打印在开发服务器的日志里(`[mail] 验证码 …`)
@@ -79,6 +80,20 @@
 - 不需要新的环境变量。`EXPO_PUSH_URL` 只给本地测试用(指向记录请求的假服务器),线上不要设置。
 - 以后在 expo.dev 打开 Enhanced Security for Push Notifications 时,要给请求加 `Authorization: Bearer <EXPO_ACCESS_TOKEN>`,现在没有开。
 - App 登记令牌:`POST /api/push { token, locale }`(公开,同一 IP 每小时最多 20 个新令牌,已登记的令牌重复提交不算;带登录令牌时记下 `user_id`),关闭通知:`DELETE /api/push { token }`。
+
+## 通知搜索引擎:IndexNow
+
+模板发布、内容更新、下架、删除后,`src/lib/indexnow.ts` 在响应之后把这个模板的中英文两个网址发给 IndexNow,由它转给 Bing 等参加的搜索引擎(Google 不参加)。草稿的改动、只改精选都不通知。只有 `VERCEL_ENV` 是 production、`SITE_URL` 是 https 网址并且填了 `INDEXNOW_KEY` 才发;失败只记日志,不影响发布。返回 200 只表示收到了,不保证收录。
+
+**开通(站长做一次):**
+
+1. 在电脑终端运行 `openssl rand -hex 16`,得到一串 32 位字符。
+2. Vercel → 项目 → Settings → Environment Variables:名字 `INDEXNOW_KEY`,值填刚才那一串,环境只勾 Production。
+3. 重新部署。
+4. 打开 `<正式域名>/indexnow-key.txt`,能看到那一串就好了。搜索引擎靠它确认通知是本站发的。
+5. GitHub 仓库 → Settings → Secrets and variables → Actions → Variables:新建 `SITE_URL`,值和 Vercel 上的一样。「Upload template」直接发布和「Unpublish template」不经过网站,靠它通知;不填时这两种情况不通知,别的不受影响。
+
+**一次提交全部现有网址:** Actions →「IndexNow submit all」→ 分支选 `main` → 先不勾 `send` 运行,看列出的网址数对不对,再勾上 `send` 运行。网址取自线上的 sitemap,含中文版。平时不用跑:IndexNow 不建议反复提交没变的网址。返回 403 是 key 文件读不到,422 是网址和域名对不上,429 是太频繁,过一会儿再试。
 
 ## 从零搭一遍
 

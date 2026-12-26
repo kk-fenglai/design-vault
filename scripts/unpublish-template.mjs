@@ -3,6 +3,7 @@
 // 正式库用 GitHub Actions 的「Unpublish template」手动运行;开发库:
 //   TEMPLATE_ID=<编号> node --env-file=.env.local scripts/unpublish-template.mjs
 import { isDeepStrictEqual } from "node:util";
+import { notifyFromScript } from "../src/lib/indexnow.ts";
 import { setStatus } from "../src/lib/publish.ts";
 import { escapeForLog } from "./scan-bucket-names.mjs";
 
@@ -22,7 +23,9 @@ function describeError(err) {
   return `数据库出错(${code})。不确定有没有改成,可以再运行一次查看`;
 }
 
+/** 返回是不是真的下架了;已经是草稿时为 false */
 async function unpublish(sql, id, log) {
+  let wasPublic = false;
   await sql.begin(async (tx) => {
     const [row] = await tx`select meta from items where id = ${id} for update`;
     if (!row) throw new UnpublishError("找不到这个编号的模板,什么都没改");
@@ -33,6 +36,7 @@ async function unpublish(sql, id, log) {
       throw new UnpublishError("这一行没有可识别的 status,不算已发布,没有改。它不在公开列表里,文件也打不开,但知道地址的人仍能打开详情页;请在后台把它存为草稿");
     }
     log("改前 published");
+    wasPublic = true;
     const next = { ...row.meta };
     setStatus(next, "draft");
     const changes = { status: next.status, ...(next.publishedAt && { publishedAt: next.publishedAt }) };
@@ -44,17 +48,18 @@ async function unpublish(sql, id, log) {
   const [after] = await sql`select meta->>'status' as status from items where id = ${id}`;
   if (after?.status !== "draft") throw new UnpublishError("改完重新读取,状态不是 draft");
   log("改后 draft(已重新读取确认)");
+  return wasPublic;
 }
 
 /** @param connect (env) => Promise<postgres.Sql>;返回退出码 */
-export async function run({ env, connect, log }) {
+export async function run({ env, connect, log, notify = notifyFromScript }) {
   let sql;
   try {
     const id = env.TEMPLATE_ID ?? "";
     if (!ID_RE.test(id)) throw new UnpublishError("编号格式不对,应该是 12 位小写字母 a-f 和数字,前后不能有空格。没有连接数据库");
     if (!env.DATABASE_URL) throw new UnpublishError("缺少环境变量 DATABASE_URL");
     sql = await connect(env);
-    await unpublish(sql, id, log);
+    if (await unpublish(sql, id, log)) await notify([id]);
     return 0;
   } catch (err) {
     log(`${env.GITHUB_ACTIONS ? "::error::" : ""}没有完成。原因:${describeError(err)}`);

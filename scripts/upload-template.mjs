@@ -164,6 +164,8 @@ try {
     if (publish) {
       const { notifyPublished } = await import("../src/lib/push.ts");
       await notifyPublished([row], sql);
+      const { notifyFromScript } = await import("../src/lib/indexnow.ts");
+      await notifyFromScript([id]);
     }
   }
 } finally {

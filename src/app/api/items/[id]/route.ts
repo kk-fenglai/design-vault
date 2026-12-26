@@ -2,10 +2,11 @@ import { after, NextResponse } from "next/server";
 import { canAccess, currentUser, isAdmin } from "@/lib/auth";
 import { announcePublished } from "@/lib/discord";
 import { isVisible, itemForViewer } from "@/lib/item-access";
+import { notifyIndexNow, pageChanged } from "@/lib/indexnow";
 import { addedAt, setStatus } from "@/lib/publish";
 import { notifyPublished } from "@/lib/push";
 import { apiError } from "@/lib/locale";
-import { deleteItems, getItem, updateItem } from "@/lib/store";
+import { deleteItems, getItem, publishedIds, updateItem } from "@/lib/store";
 import { parseLang } from "@/lib/form";
 import { hasBilingualText, normalizeCategory, parseScope } from "@/lib/types";
 
@@ -43,7 +44,9 @@ export async function PATCH(req: Request, { params }: Ctx) {
   }
 
   let firstPublish = false;
+  let changed = false;
   const item = await updateItem(id, (it) => {
+    const before = { ...it };
     if (typeof body.featured === "boolean") it.featured = body.featured;
     if (body.status === "published" || body.status === "draft") firstPublish = setStatus(it, body.status);
     if (typeof body.title === "string" && body.title.trim()) it.title = body.title.trim();
@@ -75,18 +78,23 @@ export async function PATCH(req: Request, { params }: Ctx) {
         it.source = undefined;
       }
     }
+    changed = pageChanged(before, it);
   });
 
   if (!item) return apiError("notFound", 404);
   // 只在第一次发布时通知 Discord 和 App
   if (firstPublish) after(() => Promise.all([announcePublished([item]), notifyPublished([item])]));
+  if (changed) after(() => notifyIndexNow([id]));
   return NextResponse.json(item);
 }
 
 export async function DELETE(_req: Request, { params }: Ctx) {
   if (!(await isAdmin())) return apiError("loginRequired", 401);
   const { id } = await params;
+  const wasPublic = (await publishedIds([id])).has(id);
   const { removed, failed } = await deleteItems([id]);
+  // 没删完的也已转成草稿,访客同样打不开了
+  if (wasPublic) after(() => notifyIndexNow([id]));
   if (failed.length) return apiError("deleteIncomplete", 500, "1");
   if (!removed.length) return apiError("notFound", 404);
   return new NextResponse(null, { status: 204 });

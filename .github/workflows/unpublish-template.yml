@@ -48,5 +48,8 @@ jobs:
         env:
           TEMPLATE_ID: ${{ inputs.id }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # 通知 IndexNow 用,和网站用同一个判断;仓库变量 SITE_URL 没填就不通知
+          VERCEL_ENV: production
+          SITE_URL: ${{ vars.SITE_URL }}
           NODE_NO_WARNINGS: "1"
         run: node scripts/unpublish-template.mjs
