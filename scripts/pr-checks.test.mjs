@@ -1,4 +1,4 @@
-// 「Template checks」「Mobile checks」「Login page shots」三个工作流。不需要密钥、网络和浏览器。
+// 「Template checks」「Mobile checks」「Login page shots」三个工作流,以及「Unit tests」什么时候跑。不需要密钥、网络和浏览器。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
@@ -332,6 +332,11 @@ test("三个工作流:没有密钥,只读仓库,不留凭据,PR 里的名字不�
     assert.equal(text.match(/persist-credentials: false/g).length, text.match(/actions\/checkout/g).length, name);
     for (const [, command] of text.matchAll(/run: (\|\n(?: {10,}.*\n)+|.*)/g)) assert.doesNotMatch(command, /\$\{\{/, name);
   }
+});
+
+test("Unit tests 只由 PR 和手动运行触发:合并进 main 不跑,上线前手动跑一次", async () => {
+  const on = (await workflow("unit-tests.yml")).match(/^on:\n((?:[ #].*\n|\n)+)/m)?.[1] ?? "";
+  assert.deepEqual([...on.matchAll(/^ {2}["']?(\w+)["']?:/gm)].map((m) => m[1]).sort(), ["pull_request", "workflow_dispatch"]);
 });
 
 test("登录页截图的触发条件里,每个文件都还在", async () => {

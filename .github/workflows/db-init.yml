@@ -1,6 +1,6 @@
 name: DB init
 
-# 手动运行:把 db/schema.sql 应用到生产库(只建缺少的表和列,可重复执行)。新增表(如 push_tokens)上线后跑一次
+# 手动运行:把 db/schema.sql 应用到生产库(只建缺少的表和列,可重复执行)。改了 schema.sql 的,上线前在 main 上跑一次,跑之前先问主人,见 docs/deploy-vercel.md「数据库什么时候生效」
 on:
   workflow_dispatch:
 
