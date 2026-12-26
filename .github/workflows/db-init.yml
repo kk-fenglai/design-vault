@@ -3,6 +3,11 @@ name: DB init
 # 手动运行:把 db/schema.sql 应用到生产库(只建缺少的表和列,可重复执行)。改了 schema.sql 的,上线前在 main 上跑一次,跑之前先问主人,见 docs/deploy-vercel.md「数据库什么时候生效」
 on:
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "检查过、主人同意过的完整提交号(40 位)。main 已经不是这个提交时会失败,什么都不改"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +23,21 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      # 触发时拿到的是 main 当时最新的提交,可能比检查过的新。要排在装依赖和读密钥之前
+      - name: Check commit
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          redo="什么都没改,从 docs/deploy-vercel.md「上线」第 2 步重来"
+          if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::commit 要填完整提交号(40 位小写)。$redo"
+            exit 1
+          fi
+          actual=$(git rev-parse HEAD)
+          if [ "$actual" != "$COMMIT" ]; then
+            echo "::error::拉下来的是 $actual,不是检查过的 $COMMIT。$redo"
+            exit 1
+          fi
       - uses: pnpm/action-setup@v4
         with:
           version: 10

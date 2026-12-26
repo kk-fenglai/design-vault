@@ -71,7 +71,7 @@
 
 ## 用 GitHub Actions 给生产库建表
 
-`.github/workflows/db-init.yml` 手动触发(Actions → DB init → Run workflow),在 Environment `Vercel Production` 里用 secret `DATABASE_URL` 运行 `scripts/db-init.mjs`,把 `db/schema.sql` 应用到生产库。只建缺少的表、列和索引,可重复执行。改了 `db/schema.sql` 的,在上线之前跑一次,跑之前先再问主人一次,顺序和原因见「数据库什么时候生效」。例如 iOS App 推送用的 `push_tokens`:没建表之前网站照常发布,只是不推送(日志里记一次「push_tokens 表不存在」),`POST /api/push` 会报 500。
+`.github/workflows/db-init.yml` 手动触发,要填检查过、主人同意过的完整提交号(`commit`),和拉下来的代码不是同一个提交就失败、什么都不改。它在 Environment `Vercel Production` 里用 secret `DATABASE_URL` 运行 `scripts/db-init.mjs`,把 `db/schema.sql` 应用到生产库。只建缺少的表、列和索引,可重复执行。改了 `db/schema.sql` 的,在上线之前跑一次,跑之前先再问主人一次,顺序和原因见「数据库什么时候生效」。例如 iOS App 推送用的 `push_tokens`:没建表之前网站照常发布,只是不推送(日志里记一次「push_tokens 表不存在」),`POST /api/push` 会报 500。
 
 ## iOS App 推送
 
@@ -125,10 +125,10 @@
 1. GitHub 上有 `production` 分支:`git ls-remote origin refs/heads/production` 有输出。
 2. Vercel → 项目 `design-vault` → **Settings** → **Environments** → **Production** → **Branch Tracking** 里写的是 `production`。看不到后台就问主人。
 
-**就绪之前**,照旧由主人手动部署 `main`:
+**就绪之前**,照旧由主人手动部署 `main`。Cloud-CEO 正在做下一节的一次性设置时先不要部署,等它说做完:
 
 1. 在 `main` 最新提交上手动跑一次「Unit tests」,绿了才继续(做法见「上线」第 2、3 步)。合并后不再自动跑,`main` 旁边没有勾是正常的。
-2. 改了 `db/schema.sql` 的,先看「数据库什么时候生效」。
+2. 改了 `db/schema.sql` 的,部署之前先跑「DB init」,填第 1 步检查过的那个提交号,见「数据库什么时候生效」。
 3. 打开 https://vercel.com/dashboard ,点项目 `design-vault`,点左侧的 **Deployments**,再点 **Create Deployment**。
 4. 填刚才检查过的完整提交号。弹出分支选择时选 `main`,选别的分支会用预览的数据库和文件桶。
 5. 再点 **Create Deployment**,等状态变成 **Ready**,按「确认上线的是哪个提交」核对。
@@ -139,16 +139,23 @@
 
 ### 一次性设置(Cloud-CEO 做,只做一次)
 
-等带着这份 `vercel.json` 的 PR 合并进 `main` 后再做。从第 1 步到第 5 步之间不要上线。
+等带着这份 `vercel.json` 的 PR 合并进 `main` 后再做。开始设置之前,主人照过渡期的办法手动部署过几次 `main` 都没关系。
+
+开始前先告诉主人和两个 bot:从第 1 步到第 5 步之间不要上线,也不要手动部署 `main`。中间要是部署了,线上提交就变了,从第 1 步重来;`production` 已经建好的,第 3 步的命令会把它快进过去。
 
 1. 在 Vercel 的 **Deployments** 里找标着 **Current** 的那一条,记下它的完整提交号,下面叫「线上提交」。
-2. 核对线上提交,两样都对才继续,不对就停下来告诉主人:
+2. 核对线上提交:
 
    ```bash
    git fetch origin
    git merge-base --is-ancestor <线上提交> origin/main && echo 在 main 上
-   git show <线上提交>:vercel.json      # deploymentEnabled 应该是 false
+   git show <线上提交>:vercel.json
    ```
+
+   要在 `main` 上,而且 `deploymentEnabled` 是下面两种之一。别的情况都停下来告诉主人。
+
+   - **旧的**:`false`。线上还是这份文件合并之前的代码。
+   - **新的**:`{ "**": false, "production": true }`。主人在过渡期手动部署过带新文件的 `main`。
 
 3. 从线上提交建分支,不要从 `main` 最新提交建:
 
@@ -157,11 +164,18 @@
    git ls-remote origin refs/heads/production      # 应该就是线上提交
    ```
 
-   这样 `production` 一开始就等于线上的版本,第一次上线的清单不会漏。线上提交自己的 `vercel.json` 关着全部自动部署,所以这一步应该不会产生部署。这是推断,没有试过;万一出现一条 Preview 部署,正式站不受影响,记下来就行。
+   这样 `production` 一开始就等于线上的版本,第一次上线的清单不会漏。
+
+   推完看一眼 **Deployments**。下面是照文档推断的,没有试过:
+
+   - 旧的 `vercel.json` 关着全部自动部署,应该不会多出部署。
+   - 新的 `vercel.json` 让 `production` 自动部署,可能多出一条。这时正式分支还是 `main`,所以它应该是 **Preview**。
+
+   不管是哪种,标着 **Current** 的还是原来那一条,就继续。多出来的那条要是 **Production**,看它的提交号:就是线上提交的话,代码和线上一样,没有问题,等它 **Ready** 再继续;不是的话,停下来告诉主人。
 4. Vercel → **Settings** → **Environments** → **Production** → **Branch Tracking**:把 `main` 改成 `production`,点 **Save**([官方说明](https://vercel.com/docs/git#customizing-the-production-branch))。同一处的 **Auto-assign Custom Production Domains** 要开着,关着的话新部署不会自动对外。
-5. 刷新设置页,确认写的是 `production`。再看 **Deployments**,标着 **Current** 的还是线上提交。改这个设置会不会自己触发一次部署,官方文档没写到,没有确认。
+5. 刷新设置页,确认写的是 `production`。再看 **Deployments**,标着 **Current** 的那一条,提交号还是线上提交。改这个设置会不会自己触发一次部署,官方文档没写到,没有确认。
 6. 告诉主人、两个 bot 和 Design Vault 主会话:已经就绪,以后不能再手动部署 `main` 来上线。
-7. 第一次「正式上线」时留意自动部署有没有出现(见「上线」第 7 步)。成功以后开一个小 PR,删掉「过渡期」和「一次性设置」两节,并改掉 `CLAUDE.md` 开头说的过渡做法。
+7. 第一次「正式上线」时留意自动部署有没有出现。没有出现,或者要上线的提交和 `production` 已经一样,都照「上线」第 7 步处理。自动部署成功过一次以后,开一个小 PR,删掉「过渡期」和「一次性设置」两节,并改掉 `CLAUDE.md` 开头说的过渡做法。
 
 ### 上线
 
@@ -191,7 +205,7 @@
    ```
 
    涉及数据库、登录、解锁和付费、价格、条款、删除数据的,再问主人一次,得到同意才继续。把清单发给另一个 bot,它确认自己那条线没有问题才继续;它没回,就不上线。
-5. **改了 `db/schema.sql` 的,现在跑「DB init」。** 见「数据库什么时候生效」。没改就跳过。
+5. **改了 `db/schema.sql` 的,现在跑「DB init」,填第 2 步记下的完整提交号。** 见「数据库什么时候生效」。没改就跳过。
 6. **把 `production` 快进到检查过的提交。** 写完整的提交号,不写 `main`,免得把刚合并、没检查过的代码带上去:
 
    ```bash
@@ -201,11 +215,13 @@
    GitHub 拒绝这次推送,就是不能快进:停下来告诉主人,绝不 force push。
 7. **到 Vercel 核对。** 在 **Deployments** 里点开这次部署,四样都要对:环境是 **Production**,提交号和推上去的一样,状态是 **Ready**,标着 **Current**。是 **Staged** 就还没对外,见「退回之后再上线」。看不到后台就请主人看。
 
+   第 6 步显示 `Everything up-to-date`,就是 `production` 本来就在这个提交上,没有新的推送,也就不会自动部署。标着 **Current** 的已经是这个提交,说明它早就在线上,不用再部署;不是的话,照下面手动部署。
+
    一直没有出现部署时,先查 Branch Tracking 是不是 `production`、推上去的提交里 `vercel.json` 对不对。查清后再手动部署:**Create Deployment** 填 `production`,弹出分支选择也选 `production`,环境仍然要是 **Production**。
 8. **产品体验官到正式站走一遍这次改过的地方**,把结果告诉上线的 bot,由它告诉主人。
 9. **告诉另一个 bot,上线结束了。** 中途停下不再继续的,也要告诉它。
 
-**检查跑完以后 `main` 又变了:** 照样只推检查过的那个提交,新合并的留到下次。想把新合并的一起上线,就从第 2 步重来。这次要跑「DB init」的例外,见下一节。
+**检查跑完以后 `main` 又变了:** 照样只推检查过的那个提交,新合并的留到下次。想把新合并的一起上线,就从第 2 步重来。只有一个例外:这次要跑「DB init」而还没跑成的,它会因为提交对不上而失败,只能从第 2 步重来。已经跑成的不受影响。
 
 检查是红的、不能快进、环境不是 Production、部署失败,都停下来告诉主人。部署失败时,正式站还是旧版。
 
@@ -221,21 +237,21 @@
 
 **合并和部署都不会改数据库。** 构建只跑 `next build`,不连数据库。`db/schema.sql` 的改动,只有手动运行「DB init」工作流才写进正式库:它用 `scripts/db-init.mjs` 把整个文件执行一遍。
 
-**它用的是运行时所选分支上的文件。** 分支要选 `main`,不要选 `production`:快进之前,`production` 上还是旧文件。
+**它只认检查过的提交。** 工作流用的是运行那一刻所选分支上最新的文件,所以要填检查过的完整提交号,它在装依赖和读密钥之前先核对,不是同一个就失败,数据库不变。分支要选 `main`,不要选 `production`:快进之前,`production` 上还是旧文件。
 
 **在快进 `production` 之前跑。** 新代码一上线就会用到新的表和列。先部署再跑,中间这段时间用到它们的功能会报错,例如没有 `push_tokens` 表时 `POST /api/push` 报 500。先跑则没有这段空档,因为文件只加不删,线上的旧代码照常能用。跑失败了就停下,不要快进,网站还是旧版。
 
 步骤:
 
-1. 先再问主人一次,得到同意才跑。把改了什么一起告诉主人。
-2. 确认 `main` 上的文件还是检查过的那一份,没有输出才对。有输出就从「上线」第 2 步重来:
+1. 先再问主人一次,得到同意才跑。把完整提交号和数据库改了什么一起告诉主人。**同意只对这个提交有效**,换了提交要重新问。
+2. 运行工作流,填的就是主人同意的那个提交号:
 
    ```bash
-   git fetch origin
-   git diff <提交号> origin/main -- db/schema.sql scripts/db-init.mjs
+   gh workflow run db-init.yml --ref main -f commit=<完整提交号>
    ```
 
-3. Actions →「DB init」→ **Run workflow**,分支选 `main`。或者 `gh workflow run db-init.yml --ref main`。
+   也可以在 Actions →「DB init」→ **Run workflow** 里点,分支选 `main`,`commit` 填同一个提交号。
+3. `Check commit` 那一步红了,是提交号没填对,或者 `main` 又有了新的合并,哪怕没动数据库文件也算。这时数据库没有变。从「上线」第 2 步重来:在新的提交上重新检查,重新列清单,再问主人一次。
 4. 绿了,并且 `Apply schema` 那一步的日志里有 `schema ok`,才回去做「上线」第 6 步。
 
 要知道的:
