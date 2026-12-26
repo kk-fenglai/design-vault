@@ -130,3 +130,33 @@ test("shots refuse to write inside the package", async () => {
   const dir = await copyFixture();
   assert.equal((await gate("shots", dir, "--out", path.join(dir, "shots"))).code, 2);
 });
+
+test("approve adds one round to a paused verdict; the upload check wants that approval", async () => {
+  const dir = await passedPackage();
+  const file = path.join(dir, "verdict.json");
+  const read = async () => JSON.parse(await readFile(file, "utf8"));
+  const passed = (await read()).rounds[0];
+  const failed = [1, 2, 3].map((round) => ({ round, digest: `old-${round}`, files: {}, selfTest: { pass: false, checks: [] } }));
+  await writeFile(file, JSON.stringify({ version: 1, track: "prompt", result: "paused", rounds: failed }));
+
+  const bare = await gate("approve", dir, "--by", "站长");
+  assert.equal(bare.code, 2);
+  assert.match(bare.out, /--reason/);
+  assert.equal((await gate("approve", dir, "--by", "--reason", "换照片后再评")).code, 2, "a forgotten name is not a name");
+  assert.equal((await gate("approve", dir, "--by", "站长", "--reason", "换照片后再评")).code, 0);
+  assert.equal((await gate("approve", dir, "--by", "站长", "--reason", "再加一轮")).code, 2, "one approval at a time");
+  const v = await read();
+  assert.deepEqual(v.rounds, failed);
+  assert.equal(v.approvals.length, 1);
+
+  const fourth = { ...v, result: "pass", rounds: [...failed, { ...passed, round: 4 }] };
+  await writeFile(file, JSON.stringify(fourth));
+  const report = path.join(await tmp(), "report.json");
+  const ok = await gate("verify", dir, "--track", "prompt", "--report", report);
+  assert.equal(ok.code, 0, ok.out);
+  assert.equal(JSON.parse(await readFile(report, "utf8")).approvals[0].reason, "换照片后再评");
+  await writeFile(file, JSON.stringify({ ...fourth, approvals: undefined }));
+  const refused = await gate("verify", dir, "--track", "prompt");
+  assert.equal(refused.code, 1);
+  assert.match(refused.out, /逐轮批准/);
+});

@@ -5,10 +5,11 @@
 //   node gate.mjs compare  <dir> [--contrast adjustments.json] -- <compare.js args>
 //   node gate.mjs shots    <dir> --out <screenshot dir outside the package>
 //   node gate.mjs review   <dir> <review.json>
+//   node gate.mjs approve  <dir> --by "<who>" --reason "<why>"   one more round after "paused", only when the user said so
 //   node gate.mjs status   <dir>
 //   node gate.mjs verify   <dir> --track live|prompt [--exception "<reason>"] [--report out.json] [--retries 2]
 //
-// Exit codes: 0 pass, 1 checks failed, 2 usage or refused (e.g. a fourth round).
+// Exit codes: 0 pass, 1 checks failed, 2 usage or refused (e.g. a fourth round nobody approved).
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFile, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
@@ -23,7 +24,7 @@ import { finishChecks } from "./gate/finish-checks.mjs";
 import { fingerprint } from "./gate/fingerprint.mjs";
 import { sourceDomain, sourceUrl, staticChecks } from "./gate/static-checks.mjs";
 import { usabilityChecks } from "./gate/usability-checks.mjs";
-import { currentRound, emptyVerdict, finalize, GateError, readVerdict, REVIEW_ITEMS, REVIEW_MIN_ITEM, REVIEW_MIN_TOTAL, reviewErrors, roundStatus, skippedChecks, skippedNote, verifyVerdict, writeVerdict } from "./gate/verdict.mjs";
+import { approveRound, currentRound, emptyVerdict, finalize, GateError, readVerdict, REVIEW_ITEMS, REVIEW_MIN_ITEM, REVIEW_MIN_TOTAL, reviewErrors, roundStatus, skippedChecks, skippedNote, verifyVerdict, writeVerdict } from "./gate/verdict.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const run = promisify(execFile);
@@ -34,7 +35,7 @@ const argv = process.argv.slice(2);
 const dashdash = argv.indexOf("--");
 const own = dashdash < 0 ? argv : argv.slice(0, dashdash);
 const passthrough = dashdash < 0 ? [] : argv.slice(dashdash + 1);
-const VALUE_OPTIONS = new Set(["--track", "--retries", "--contrast", "--out", "--exception", "--report", "--json"]);
+const VALUE_OPTIONS = new Set(["--track", "--retries", "--contrast", "--out", "--exception", "--report", "--json", "--by", "--reason"]);
 const [command, dirArg, extraArg] = own.filter((a, i) => !a.startsWith("--") && !VALUE_OPTIONS.has(own[i - 1]));
 const flag = (name) => own.includes(`--${name}`);
 const option = (name) => { const i = own.indexOf(`--${name}`); return i < 0 ? undefined : own[i + 1]; };
@@ -146,6 +147,7 @@ function summary(r) {
     ...r.selfTest.checks.filter((c) => c.skip && c.warn).flatMap((c) => [`> **${c.id} ${c.name}** ${cell(c.details.join("; "))}`, ""]),
     `- 来源线:${r.track}`,
     `- 破例:${r.exception ?? "无"}`,
+    `- 加的轮次:${r.approvals.map((a) => `第 ${a.round} 轮,${cell(a.by)} 批准:${cell(a.reason)}`).join("; ") || "无"}`,
     `- 中英文 --allow 名单:${(r.selfTest.checks.find((c) => c.name === "i18n")?.metrics?.allow ?? []).join(", ") || "空"}`,
     "",
     "| 项 | 结果 |",
@@ -211,9 +213,19 @@ async function main() {
     return pass ? 0 : 1;
   }
 
+  if (command === "approve") {
+    const v = await readVerdict(dir);
+    if (!v) throw new GateError("还没有 verdict.json,没有可以加的轮次");
+    const given = (name) => (option(name)?.startsWith("--") ? undefined : option(name));
+    const a = approveRound(v, { by: given("by"), reason: given("reason") });
+    await writeVerdict(dir, v);
+    console.log(`已加第 ${a.round} 轮(只这一轮),${a.by} 批准:${a.reason}`);
+    return 0;
+  }
+
   if (command === "status") {
     const v = await readVerdict(dir);
-    console.log(JSON.stringify(v ? { track: v.track, result: v.result, rounds: v.rounds.map((r) => ({ round: r.round, ...roundStatus(r, v.track), skipped: skippedChecks(r.selfTest) })) } : null, null, 2));
+    console.log(JSON.stringify(v ? { track: v.track, result: v.result, approvals: v.approvals, rounds: v.rounds.map((r) => ({ round: r.round, ...roundStatus(r, v.track), skipped: skippedChecks(r.selfTest) })) } : null, null, 2));
     return v?.result === "pass" ? 0 : 1;
   }
 
@@ -222,12 +234,13 @@ async function main() {
     const fp = await fingerprint(dir);
     const result = await selfTest(dir, { ci: true, retries: Number(option("retries") ?? 2), track });
     printChecks(result);
-    const errors = verifyVerdict({ v: await readVerdict(dir), fp, track, exception });
+    const v = await readVerdict(dir);
+    const errors = verifyVerdict({ v, fp, track, exception });
     if (!result.pass) errors.unshift("自动测试没通过(上面的 FAIL 项)");
     if (exception && !(await readFile(path.join(dir, "README.md"), "utf8").catch(() => "")).includes(exception)) {
       errors.push("破例原因要原样写进模板的 README.md(「严格分 N,用户同意例外」那一行),README 里没找到");
     }
-    const report = { dir: path.basename(dir), digest: fp.digest, files: fp.files, track, exception: exception ?? null, selfTest: result, errors, pass: errors.length === 0 };
+    const report = { dir: path.basename(dir), digest: fp.digest, files: fp.files, track, exception: exception ?? null, approvals: v?.approvals ?? [], selfTest: result, errors, pass: errors.length === 0 };
     if (option("report")) await writeFile(option("report"), JSON.stringify(report, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary(report));
     for (const e of errors) console.log(`✗ ${e}`);
