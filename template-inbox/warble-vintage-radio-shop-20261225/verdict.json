@@ -929,6 +929,313 @@
         "min": 3,
         "pass": false
       }
+    },
+    {
+      "round": 4,
+      "digest": "7bf7d2c1e7afe346f7ba9a8e07ee68a6627161c3e21399a5b0fa84e7fe7e4a18",
+      "files": {
+        "preview.html": "1ff0b6672cc6af68d7f4eb1f235f6190a7a7d06936d11289a3e298d68e568f2b",
+        "preview.zip": "75628a99dc32ab3a291a64a3cf13001a9278e575f2dd7b63e2a4c48ab0a84131",
+        "App.tsx": "e9869a6e3034b8370de41ee8e066a8a4b1745769bd45b86abcf16a28420734dc",
+        "prompt.md": "b53b6ae7d85f53cebaa967e374e2c0d3555c0f9b0b18997aa52a10809715bd52",
+        "cover.webp": "eb20c9265a882d6366fde03d7111d9dbfb489a9195a968c3053492ff5450e065",
+        "meta.json": "d0553258cdb1767c9685484b912bfb54cb77ba699eb170c690d7d5202f3be38e"
+      },
+      "startedAt": "2026-12-26T14:16:39.697Z",
+      "selfTest": {
+        "at": "2026-12-26T14:16:39.678Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "motionsites.ai"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 303732,
+              "preview.zip": 545779,
+              "cover.webp": 37742
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 812,
+              "pageWeightBytes": 1302794
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Warble & Co"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 5,
+              "sourceImages": 4
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1196069
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-26T14:16:51.742Z",
+        "score": 98.46153846153847,
+        "pass": true,
+        "mode": "index",
+        "reasons": [],
+        "warns": [
+          "手机/导航折叠"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "h3 字号(原站没读到)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-26T14:17:10.763Z",
+        "files": {
+          "first-1440.png": "c931139e57873ddabbd953102e6fbed9b7e5dcba3a4d138d8526fc99e377f927",
+          "full-1440.png": "3d182a388dd6f3334416b70c8ad276f92f6f965a35061c74e40e1b0301468f58",
+          "dense-1440.png": "f347cf66180375ee9b46d464bb35dd9e5a8c5de24e822b723a237f9ccfeccad7",
+          "zh-full-1440.png": "ace86d57d4f5616e0bdbca19c49bbb952a858a9ee329d90a043eaae8a6973795",
+          "first-390.png": "5c2d38c634d4338b063ec2440eb82932b57bf0a24087f2c479dccf1b2f90732b",
+          "full-390.png": "11316c92da069295cbe41f25d3008add44ce7b002d97e1b767cfbae1bcb02105",
+          "dense-390.png": "454e5d2447a953c676036dc8b88c69b315ab18d514df23ea9021772aa185b91f",
+          "zh-full-390.png": "48933a8764b4bc0433aa569ee63b3005e715c546130e0ed7ce7634275c047813"
+        }
+      },
+      "review": {
+        "at": "2026-12-26T14:19:46.486Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "第二个区块标题「WILL IT FIT YOUR SHELF?」(约 y=1020)",
+                "why": "字号只有后面三个区块标题(DUST OUT / WORKING AND WAITING / OLD SET?)的一半左右,同级标题看起来低了一级,层级不清"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "尺寸区最后一台 Picnic 的说明(约 y=2995)到「WORKSHOP」小标题(约 y=3465)",
+                "why": "空了约 470px,其他区块之间约 210px;加上右列在 Ladybird 之后就没有内容,右半边连续约 750px 全黑,像少了一块"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "Picnic 说明(约 y=1780)到「WORKSHOP」小标题(约 y=2120)",
+                "why": "空了约 340px,其他区块之间约 205px,手机上接近半屏纯黑"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "尺寸区右上的 Bowtie 收音机(约 y=1000–1320),首屏主图是同一张",
+                "why": "抠图边缘粗糙:机身下缘和左右下角有锯齿状缺口和发白的残边,左侧旋钮后面露出一块灰蓝色,在深色底上很显眼"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "页脚的大号手写体「Warble & Co」",
+                "why": "和顶栏的窄体大写字标是两种完全不同的品牌字,手写体在页面其他地方没有出现过,品牌形象前后不统一"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "预约表单的「日期」输入框(约 y=5368)",
+                "why": "中文版仍显示美式日期 12/30/2026,并用浏览器自带的日历图标,和旁边自定义箭头的下拉框不是一套"
+              }
+            ]
+          }
+        },
+        "total": 19,
+        "min": 3,
+        "pass": false
+      }
+    }
+  ],
+  "approvals": [
+    {
+      "round": 4,
+      "by": "站长",
+      "reason": "看过换成真实照片和新页脚字体的页面，同意合并后上线，再评一轮",
+      "at": "2026-12-26T14:14:54.677Z"
     }
   ]
 }
