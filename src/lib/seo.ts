@@ -5,6 +5,7 @@ import { categoryPagePath } from "./category-slugs";
 import { categoryLabel, itemText, type Locale, messages } from "./i18n";
 import { addedAt } from "./publish";
 import { isFreeItem, siteConfig } from "./site-config";
+import { traitSummary } from "./template-traits";
 import { siteUrl } from "./site-url";
 import { fileUrl, type ItemSummary, SCOPE_PATH, type VaultItem } from "./types";
 
@@ -125,6 +126,7 @@ export function templateLd(item: VaultItem, locale: Locale) {
       "@type": "SoftwareSourceCode",
       name: text.title,
       description: text.description || t.detail.metaFallback(scopeName, category),
+      abstract: traitSummary(item, locale) || undefined,
       url,
       image: coverImage(item),
       genre: `${scopeName} · ${category}`,
