@@ -24,6 +24,9 @@ const AI_BOTS = [
 // 不列出 /admin:robots.txt 是公开的,写上等于告诉别人后台在哪;后台对非站长一律 404,本来也抓不到
 const DISALLOW = ["/api/"];
 
+// 每次请求现算:构建时(Docker、GitHub Actions)没有 SITE_URL,写死进去会变成 localhost
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
