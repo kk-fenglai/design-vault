@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fingerprint } from "../gate/fingerprint.mjs";
-import { currentRound, emptyVerdict, finalize, roundStatus, verifyVerdict, GateError } from "../gate/verdict.mjs";
+import { approveRound, currentRound, emptyVerdict, finalize, roundStatus, verifyVerdict, GateError } from "../gate/verdict.mjs";
 import { copyFixture } from "./helpers.mjs";
 
 const okSelfTest = { pass: true, checks: [] };
@@ -112,4 +112,94 @@ test("exception lets a non-pass verdict and a missing verdict through", async ()
   v.result = "paused";
   assert.deepEqual(verifyVerdict({ v, fp, track: "prompt", exception: "user ok 2026-12-20" }), []);
   assert.deepEqual(verifyVerdict({ v: null, fp, track: "prompt", exception: "user ok" }), []);
+});
+
+const failedThree = () => {
+  const v = emptyVerdict("prompt");
+  for (const x of ["a", "b", "c"]) currentRound(v, d(x)).selfTest = badSelfTest;
+  return finalize(v);
+};
+const approval = { by: "站长", reason: "换成真实照片后再评一次" };
+
+test("an approval records who and why, keeps rounds 1 to 3 and opens round 4", () => {
+  const v = failedThree();
+  const before = JSON.stringify(v.rounds);
+  approveRound(v, approval);
+  const { at, ...rest } = v.approvals[0];
+  assert.deepEqual(rest, { round: 4, ...approval });
+  assert.ok(!Number.isNaN(Date.parse(at)));
+  assert.equal(finalize(v).result, "pending");
+  assert.equal(currentRound(v, d("d")).round, 4);
+  assert.equal(JSON.stringify(v.rounds.slice(0, 3)), before);
+});
+
+test("an approval needs a name and a reason, and a paused verdict", () => {
+  const v = failedThree();
+  const before = JSON.stringify(v);
+  for (const a of [{}, { by: "站长" }, { reason: "x" }, { by: " ", reason: "x" }, { by: "站长", reason: " " }]) assert.throws(() => approveRound(v, a), GateError);
+  assert.equal(JSON.stringify(v), before);
+  assert.throws(() => approveRound(emptyVerdict("prompt"), approval), /paused/);
+});
+
+test("one approval is one round: it cannot be stacked or used twice", () => {
+  const v = failedThree();
+  approveRound(v, approval);
+  assert.throws(() => approveRound(v, approval), /paused/, "a second approval before the round is used");
+  currentRound(v, d("d")).selfTest = badSelfTest;
+  assert.equal(finalize(v).result, "paused");
+  assert.throws(() => currentRound(v, d("e")), GateError);
+  v.result = "pending";
+  assert.throws(() => currentRound(v, d("e")), GateError, "also when the result was edited by hand");
+  v.result = "paused";
+  approveRound(v, approval);
+  assert.equal(currentRound(v, d("e")).round, 5);
+});
+
+test("an approved round on unchanged files is a new round, not a rewrite of round 3", () => {
+  const v = failedThree();
+  approveRound(v, approval);
+  const r = currentRound(v, d("c"));
+  assert.equal(r.round, 4);
+  assert.equal(r.selfTest, undefined);
+  assert.equal(v.rounds[2].selfTest.pass, false);
+  assert.equal(currentRound(v, d("c")), r, "the rest of round 4 lands on round 4");
+});
+
+test("an approved round that has not failed is restarted when files change", () => {
+  const v = failedThree();
+  approveRound(v, approval);
+  currentRound(v, d("d")).selfTest = okSelfTest;
+  assert.equal(currentRound(v, d("e")).round, 4);
+  assert.equal(v.rounds.length, 4);
+});
+
+test("verify accepts an approved fourth round and keeps every pass mark", async () => {
+  const fp = await fingerprint(await copyFixture());
+  const fourth = (review) => {
+    const v = failedThree();
+    approveRound(v, approval);
+    Object.assign(currentRound(v, fp), { selfTest: okSelfTest, review });
+    return finalize(v);
+  };
+  assert.deepEqual(verifyVerdict({ v: fourth(okReview), fp, track: "prompt" }), []);
+  assert.ok(verifyVerdict({ v: fourth({ pass: true, total: 19, scores: {} }), fp, track: "prompt" }).some((e) => e.includes("19 < 20")));
+  assert.ok(verifyVerdict({ v: fourth({ pass: false, total: 19, scores: {} }), fp, track: "prompt" }).some((e) => e.includes("paused")));
+});
+
+test("verify rejects a fourth round without a valid approval", async () => {
+  const fp = await fingerprint(await copyFixture());
+  const make = (change) => {
+    const v = failedThree();
+    approveRound(v, approval);
+    Object.assign(currentRound(v, fp), { selfTest: okSelfTest, review: okReview });
+    finalize(v);
+    change(v);
+    return verifyVerdict({ v, fp, track: "prompt" });
+  };
+  assert.ok(make((v) => { delete v.approvals; }).some((e) => e.includes("批准")));
+  assert.ok(make((v) => { v.approvals[0].reason = ""; }).some((e) => e.includes("原因")));
+  assert.ok(make((v) => { v.approvals[0].by = ""; }).some((e) => e.includes("批准人")));
+  assert.ok(make((v) => { v.approvals[0].round = 5; }).some((e) => e.includes("第 4 轮")));
+  assert.ok(make((v) => { v.rounds.splice(0, 1); }).some((e) => e.includes("不连续")));
+  assert.ok(make((v) => { v.rounds.push({ ...v.rounds[3], round: 5 }); }).some((e) => e.includes("5 轮")), "one approval, two extra rounds");
 });
