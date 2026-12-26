@@ -1,0 +1,186 @@
+{
+ "source": {
+  "url": "see README",
+  "capturedAt": "2026-12-26",
+  "scope": "site",
+  "track": "prompt"
+ },
+ "meta": {
+  "title": "Thistlegram · Type That Grows Wildflowers, Print Shop",
+  "scope": "site",
+  "category": "电商",
+  "tags": [
+   "Big type",
+   "Dark",
+   "Interactive",
+   "Real photographs",
+   "Canvas",
+   "Bilingual EN/ZH"
+  ],
+  "description": "One-screen print shop for names: type a word and a real wildflower photograph grows out of every letter, on ten palettes. A second view turns it into a square print with sizes, prices and an email order.",
+  "language": "en"
+ },
+ "tokens": {
+  "colors": {
+   "background": "#1c1c1b",
+   "text": "#f4efe6",
+   "stem": "#a8a08a",
+   "accent": "#d9603a",
+   "border": "rgba(255,255,255,.22)",
+   "panel": "#161615",
+   "printBackground": "#111110"
+  },
+  "palettes": [
+   {
+    "name": "Ember",
+    "bg": "#1c1c1b",
+    "type": "#f4efe6",
+    "stem": "#a8a08a",
+    "bud": "#d9603a"
+   },
+   {
+    "name": "Butter",
+    "bg": "#f6e7b8",
+    "type": "#241d14",
+    "stem": "#4f6b3a",
+    "bud": "#d8432c"
+   }
+  ],
+  "fonts": {
+   "display": {
+    "original": "Playfair Display 600",
+    "replacement": "Elsie 900",
+    "reason": "球形笔端和卷须呼应;Playfair 太常见"
+   },
+   "mono": {
+    "original": "DM Mono",
+    "replacement": "Courier Prime 400/700",
+    "reason": "打字机字体,和「打字」的主题一致"
+   },
+   "zh": {
+    "display": "Noto Serif SC 900",
+    "body": "LXGW WenKai",
+    "reason": "衬线大字配粗宋体,界面字配有手写感的文楷"
+   }
+  },
+  "type": {
+   "display": {
+    "size": "min(28vh, 80vw / 字宽)",
+    "weight": "900"
+   },
+   "now": {
+    "size": "26px"
+   },
+   "body": {
+    "size": "15px",
+    "lineHeight": "1.3"
+   }
+  },
+  "layout": {
+   "margins": "26px",
+   "mobile": "16px"
+  },
+  "radius": {
+   "pill": "999px",
+   "card": "10px"
+  }
+ },
+ "patterns": [
+  {
+   "rule": "所有控件都是 1px 描边的胶囊,选中的填满文字色",
+   "evidence": [
+    "view switch",
+    "language",
+    "swatches",
+    "buttons"
+   ]
+  },
+  {
+   "rule": "底色是一整块平色,没有卡片和渐变",
+   "evidence": [
+    "type view"
+   ]
+  },
+  {
+   "rule": "花是照片,线是画的",
+   "evidence": [
+    "type view",
+    "print view"
+   ]
+  },
+  {
+   "rule": "界面字只有一种打字机字体",
+   "evidence": [
+    "all"
+   ]
+  },
+  {
+   "rule": "花茎都在字母后面,多数花头在字母前面",
+   "evidence": [
+    "type view",
+    "print view"
+   ]
+  }
+ ],
+ "principles": [
+  {
+   "trigger": "花要像真的",
+   "decision": "用公有领域的棚拍照片抠图,不用代码画花",
+   "reason": "站长认为代码画的实物太假",
+   "evidence": "assets/",
+   "restraint": true
+  },
+  {
+   "trigger": "首屏要让大字当主角",
+   "decision": "没有导航栏、卡片和背景图",
+   "reason": "参考设计也只有字、花和一排小控件",
+   "evidence": "type view",
+   "restraint": true
+  },
+  {
+   "trigger": "换配色",
+   "decision": "只改底色、字、茎和球,照片不变",
+   "reason": "照片的颜色是真实的",
+   "evidence": "palettes",
+   "restraint": false
+  }
+ ],
+ "motion": {
+  "enter": "逐字 45ms;茎 ease-out cubic;花 1 − e^(−7t)·cos(12t)",
+  "hover": {
+   "swatch": "scale 1.15, 150ms",
+   "button": "border-color → type colour, 150ms"
+  },
+  "pointer": "茎向指针倾斜,lerp .07",
+  "scrollReveal": "none"
+ },
+ "sections": [
+  {
+   "role": "hero",
+   "name": "Type view",
+   "layout": "整屏画布,顶部一句话,底部一行控件"
+  },
+  {
+   "role": "pricing",
+   "name": "Print view",
+   "layout": "左 360px 面板,右侧方形画布"
+  }
+ ],
+ "responsive": {
+  "widths": "1440/1366/1280 同一布局;1024 说明移到控件下方;768 和 390 底部控件竖排、印画单列"
+ },
+ "substitutions": [
+  {
+   "what": "代码画的罂粟、种荚、叶子",
+   "replacement": "26 种野花的真实照片"
+  },
+  {
+   "what": "白蝴蝶",
+   "replacement": "真实的蛾子照片"
+  },
+  {
+   "what": "海报模式的七种动效和视频导出",
+   "replacement": "印画模式:尺寸、价格、花名清单、邮件订购"
+  }
+ ]
+}

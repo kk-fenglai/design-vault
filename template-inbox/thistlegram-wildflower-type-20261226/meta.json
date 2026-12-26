@@ -1,0 +1,29 @@
+{
+  "title": "Thistlegram · Type That Grows Wildflowers, Print Shop",
+  "titleZh": "Thistlegram · 打字长出野花的印画小店",
+  "scope": "site",
+  "category": "电商",
+  "tags": [
+    "Big type",
+    "Dark",
+    "Interactive",
+    "Real photographs",
+    "Canvas",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "大字排版",
+    "暗色",
+    "可以打字",
+    "真实照片",
+    "画布动画",
+    "中英双语"
+  ],
+  "description": "One-screen print shop for names: type a word and a real wildflower photograph grows out of every letter, on ten palettes. A second view turns it into a square print with sizes, prices and an email order.",
+  "descriptionZh": "一屏的印画小店：打一个名字，每个字母都长出一朵真实拍摄的野花，有十种配色。切到印画，就变成一张方形的画，可以选尺寸、看价格、发邮件订购。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Thistlegram"
+  ]
+}
