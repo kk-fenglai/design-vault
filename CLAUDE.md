@@ -1,14 +1,66 @@
 # Design Vault 前端模板库
 
-公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(**推送和合并都不会自动部署**,`vercel.json` 已关掉,由站长在 Vercel 后台手动上线,步骤见 `docs/deploy-vercel.md`「日常发布」;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(**合并进 `main` 不会上线**,`vercel.json` 只让 `production` 分支自动部署;它建好之前仍由站长手动部署 `main`,步骤见 `docs/deploy-vercel.md`「日常发布」;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+
+## 分工和流程(主人 2026-12-27 定)
+
+主人就是站长。两条线,每个 PR 只归一条,PR 说明第一行写「归：体验线」或「归：需求线」:
+
+- **体验线**,归产品体验官:它自己体验和检查时发现的问题。先给主人问题表,主人点头才派
+- **需求线**,归 design-valut-cloud(名字就是这样拼):主人提的新需求,以及主人自己提出的问题和 bug。聊清楚、主人点头后派
+
+谁做什么:
+
+- 两个 bot 问主人、派人复审、合并自己这条线的 PR,不写代码
+- 两条线都只派给 Design Vault 主会话。它拆任务、派 worker,自己不改代码、不合并
+- 写代码的 worker 只改自己的分支,不复审、不合并。同时只开 1 个 worker
+- 提问、看图、待合并表都由这条线的 bot 给主人,主会话和 worker 不直接问主人
+
+从代码到合并,前一步没过就不做下一步:
+
+1. 写代码和测试,开草稿 PR
+2. GitHub 检查全绿
+3. 这条线的 bot 派全新的 worker 复审,只审不改。复审后代码又变了,检查和复审都重来;退回 2 次还没过,请主人定
+4. bot 给主人待合并表:编号、改了什么、检查、复审结论、没测到什么、风险
+5. 主人点头,由这条线的 bot 合并,一次一个。合并前先看 `main` 有没有动:有冲突、动过同样的文件,或者 PR 改了上传关卡,就先并入最新 `main` 重跑检查
+
+复审按顺序做 6 步:
+
+1. GitHub 检查全绿,而且跑的是最后一次提交。不是就先不审
+2. 对需求:原来的问题或需求是什么,这个 PR 解决了没有
+3. 读改动:是不是从根上改的,有没有多改,会不会影响别处
+4. 看测试:在旧代码上会红、在新代码上会绿,没有证据就退回
+5. 重走原来的步骤:只走改过的页面,默认在 GitHub 上自动走并截图;涉及登录和付费的,再到测试环境手工走一遍。不动正式站的数据。只改文字说明或文档的跳过
+6. 写结论:通过或退回、为什么、没测到什么、有什么风险
+
+主人的话各代表什么:
+
+- 「合并」:代码只进 `main`,什么都不上线
+- 「正式上线」:在 `main` 最新提交上跑一次检查,绿了才把 `production` 分支快进过去,Vercel 自动部署。主人对哪个 bot 说,就由哪个 bot 做,步骤和过渡期的做法见 `docs/deploy-vercel.md`「日常发布」
+- 涉及数据库、登录、解锁和付费、价格、条款、删除数据的,点头只算合并,上线前再问主人一次
+- 绝不 force push
+
+两个 bot 只在 3 个时刻联系:
+
+1. 合并前撞车:两条线的 PR 改了同样的文件,或者都改了 `db/schema.sql`,商量谁先合
+2. 大功能,或涉及登录和付费的:合并前请产品体验官派一个全新的测试员试用,只告诉它给谁用、在哪打开
+3. 上线前后:上线前把清单发给对方,对方确认自己那条线没问题才开始;上线后产品体验官到正式站走一遍,把结果告诉上线的 bot
+
+一条消息只说一件事:哪个 PR 或提交、哪个时刻、要对方做什么、证据链接。对方答「可以」或「有问题：」加原因和证据,一问一答就结束。对方没回,就不合并、不上线。意见不同,列表写明两边的看法,请主人定。不能转述主人的同意。
+
+PR 说明最后写四行:测试结果、走查结果、复审结论、没测到什么。
+
+不走上面复审的:每日模板任务只发草稿、不公开,按模板自己的质量关卡走。改到网站代码、上传关卡或 skill 的,照样走上面的流程。
+
+服务器 CPU:构建、成批测试、浏览器走查放 GitHub;本机的重命令套 `CPUQuota=40%`;`vmstat` 的 `st` 持续超过 10 就先停。
 
 ## 运行
 
 - 开发:`pnpm dev`;本机 Turbopack 编译 CSS 时报 `0xc0000142`(PostCSS 子进程起不来)就改用 `npx next dev --webpack`(sharp 构建已在 `pnpm-workspace.yaml` 里用 `allowBuilds: sharp: false` 关掉,本项目不用 next/image)
 - 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAIL` + `ADMIN_PASSWORD`(唯一的站长账号,用密码登录)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
-- 改完代码用 `npx tsc --noEmit` 快速检查;完整构建(`pnpm build`)由 `.github/workflows/unit-tests.yml` 的 `build` 任务在每个目标为 main 的 PR 和推到 main 时自动跑,上线前看它是绿的,本机不用再构建。构建期不能依赖环境变量或数据库
-- 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);每个目标为 main 的 PR 和推到 main 时由 `.github/workflows/unit-tests.yml` 自动跑,不带任何密钥和环境变量,新测试也要能这样跑通
+- 改完代码用 `npx tsc --noEmit` 快速检查;完整构建(`pnpm build`)由 `.github/workflows/unit-tests.yml` 的 `build` 任务在每个目标为 main 的 PR 上自动跑,本机不用再构建;合并后不自动跑,上线前在 `main` 上手动跑一次,绿了才上线。构建期不能依赖环境变量或数据库
+- 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);由同一个工作流一起跑,不带任何密钥和环境变量,新测试也要能这样跑通
 - 仓库是公开的:文档、代码、模板里不写真实邮箱和账号编号,写变量名或「站长邮箱」这类说法;占位邮箱用 `名字@品牌名.example`。`scripts/repo-emails.test.mjs` 检查邮箱,放行名单也在里面
 - 没有站长密码时下架一个模板:Actions →「Unpublish template」→ 分支选 `main`、填 12 位编号(`scripts/unpublish-template.mjs`,走 `setStatus()`,只把 `meta.status` 从 published 改成 draft,旧模板没有 `publishedAt` 的顺便补上,不能反过来);重新发布在后台操作
 - 用 Docker 运行:`docker compose up -d --build`(读 `.env.local`,端口只绑本机 3000),说明见 `docs/deploy-docker.md`
@@ -98,7 +150,7 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,过质量关卡后用「Upload template」工作流上传(见「上传规则」)。只借视觉语言,不复制对方代码、文案、素材。
 
-做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,协调方通知负责主目录的会话,在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
+做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,合并的 bot 通知 Design Vault 主会话,由它在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
 
 ## 进行中的工作
 

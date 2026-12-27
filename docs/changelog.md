@@ -1,5 +1,14 @@
 # 更改记录
 
+## 2026-12-27 · 合并只进 main,上线改由 production 分支
+
+- 主人说「合并」,代码只进 `main`;说「正式上线」,在 `main` 上检查一次,绿了才更新 `production` 分支,由 Vercel 自动部署。`vercel.json` 只让 `production` 自动部署,有测试看着
+- `production` 分支还没有建,Vercel 设置也还没改,在那之前仍由主人手动部署 `main`。怎么看出已经就绪、一次性设置的步骤,都在 `docs/deploy-vercel.md`「日常发布」。设置之前手动部署过新的 `main` 也能照着做完
+- 「Unit tests」合并进 `main` 后不再自动跑,只在 PR 上跑,上线前手动跑一次。所以两个各自绿的 PR 合在一起出的问题,要到上线前才看得到
+- 改了 `db/schema.sql` 的,「DB init」从部署后跑改成上线前跑,跑之前再问主人一次。合并和部署本来就不碰数据库
+- 运行「DB init」要填检查过、主人同意过的完整提交号。`main` 又有了新的合并就会失败,数据库不变,要重新检查、重新问
+- 分工写进 `CLAUDE.md`:体验线归产品体验官,需求线归 design-valut-cloud,都派给 Design Vault 主会话;合并前由全新的 worker 按 6 步复审
+
 ## 2026-12-26 · 每个分类有自己的网址
 
 - 每个行业、功能区、内页类型都有单独的页面,例如 `/sites/real-estate`、`/sections/pricing`、`/inner/dashboard`,中文版加 `?lang=zh`。页面上有这一类的全部模板、适合谁、怎么选、现在有几个、有哪些共同特点,以及每个模板的一句简介

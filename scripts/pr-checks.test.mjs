@@ -1,6 +1,6 @@
-// 「Template checks」「Mobile checks」「Login page shots」三个工作流。不需要密钥、网络和浏览器。
+// 「Template checks」「Mobile checks」「Login page shots」三个工作流,以及「Unit tests」什么时候跑、「DB init」只认检查过的提交。不需要密钥、网络和浏览器。
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -331,6 +331,42 @@ test("三个工作流:没有密钥,只读仓库,不留凭据,PR 里的名字不�
     assert.match(text, /^permissions:\n {2}contents: read$/m);
     assert.equal(text.match(/persist-credentials: false/g).length, text.match(/actions\/checkout/g).length, name);
     for (const [, command] of text.matchAll(/run: (\|\n(?: {10,}.*\n)+|.*)/g)) assert.doesNotMatch(command, /\$\{\{/, name);
+  }
+});
+
+test("Unit tests 只由 PR 和手动运行触发:合并进 main 不跑,上线前手动跑一次", async () => {
+  const on = (await workflow("unit-tests.yml")).match(/^on:\n((?:[ #].*\n|\n)+)/m)?.[1] ?? "";
+  assert.deepEqual([...on.matchAll(/^ {2}["']?(\w+)["']?:/gm)].map((m) => m[1]).sort(), ["pull_request", "workflow_dispatch"]);
+});
+
+test("DB init:commit 必填,先核对提交,再装依赖和读密钥", async () => {
+  const text = await workflow("db-init.yml");
+  assert.match(text, /^ {4}inputs:\n {6}commit:\n(?: {8}.*\n)*? {8}required: true$/m);
+  assert.doesNotMatch(text, /^[ -]*(if|continue-on-error):/m, "核对没过,后面的步骤都不能跑");
+  const [head, ...steps] = text.split(/^ {6}- /m);
+  const at = (pattern) => steps.findIndex((s) => pattern.test(s));
+  const checked = at(/git rev-parse HEAD/);
+  assert.ok(checked > at(/actions\/checkout/), "先拉代码再核对");
+  assert.ok(checked < at(/pnpm install/), "核对在装依赖之前");
+  assert.ok(checked < at(/secrets\b/), "核对在读密钥之前");
+  assert.doesNotMatch(head, /secrets\b/);
+
+  const [settings, script] = steps[checked].split(/^ {8}run: \|\n/m);
+  assert.match(settings, /^ {10}COMMIT: \$\{\{ inputs\.commit \}\}$/m);
+  assert.doesNotMatch(script, /\$\{\{/, "输入不能直接拼进命令");
+  const dir = await newDir();
+  const git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", ...args], { cwd: dir, encoding: "utf8", stdio: "pipe" }).trim();
+  git("init", "-q");
+  git("commit", "-q", "--allow-empty", "-m", "checked");
+  const old = git("rev-parse", "HEAD");
+  git("commit", "-q", "--allow-empty", "-m", "main moves on");
+  const head40 = git("rev-parse", "HEAD");
+  const run = (COMMIT) => spawnSync("bash", ["-e", "-c", script], { cwd: dir, encoding: "utf8", env: { ...process.env, COMMIT } });
+  assert.equal(run(head40).status, 0);
+  for (const bad of [old, head40.slice(0, 7), "", "main", "HEAD", `${head40}\n`]) {
+    const { status, stdout } = run(bad);
+    assert.equal(status, 1, JSON.stringify(bad));
+    assert.match(stdout, /^::error::.*什么都没改,从 .*「上线」第 2 步重来$/m);
   }
 });
 
