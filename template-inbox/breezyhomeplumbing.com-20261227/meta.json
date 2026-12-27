@@ -1,0 +1,30 @@
+{
+  "title": "Tillerby · Local Plumber & Home Repair Website",
+  "titleZh": "Tillerby · 本地水管维修公司官网",
+  "scope": "site",
+  "category": "其他",
+  "tags": [
+    "Local business",
+    "Quote form",
+    "Price list",
+    "Navy and orange",
+    "Wave dividers",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "本地服务",
+    "报价表单",
+    "价格表",
+    "藏蓝配橙",
+    "波浪分隔",
+    "中英双语"
+  ],
+  "description": "A complete website for a local plumber or home repair company: tap-to-call number and free quote form on the first screen, then services, how quoting works, prices, finished jobs, reviews, questions, service area with hours and footer. Name, phone, colors, photos and prices are changed in one place.",
+  "descriptionZh": "给本地水管工或家庭维修公司用的完整官网：首屏就有可点拨的电话和免费报价表单，往下是服务项目、报价流程、价格表、完工案例、客户评价、常见问题、服务范围与营业时间、页脚。店名、电话、颜色、照片和价格都在一处修改。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Tillerby Plumbing",
+    "Tillerby"
+  ]
+}

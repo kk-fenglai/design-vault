@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  How to make this page yours
+  1. Everything is in CONTENT below: business name, phone, colours, photos, services, prices, towns and opening hours.
+     English (en) and Chinese (zh) sit side by side. phoneLink is what a phone dials, so change it together with phone.
+  2. Photos: put your own picture address (or ./my-photo.jpg) in CONTENT.photos. Any landscape photo fits.
+  3. The reviews, names, prices and address are samples. Replace them before you go live.
+  4. The quote form checks its fields but sends nothing yet. Search for "Send new FormData" and connect your inbox there.
+  5. If your trade needs a licence number, add it to CONTENT.footer.text.
+-->
+<title>Tillerby Plumbing | Plumbers in Alder Bay and nearby towns</title>
+<script>
+window.addEventListener("error", (e) => { window.contentErrorLine ??= e.lineno; });
+const CONTENT = {
+  brand: "Tillerby Plumbing",
+  phone: "(503) 555-0142",
+  phoneLink: "tel:+15035550142",
+  colors: { navy: "#0e396b", ink: "#292a5f", blue: "#1f69ae", sky: "#c4ebff", accent: "#ec8922", accentHover: "#ffae5a", onAccent: "#1b1c4a", pale: "#e9f7fe", page: "#f6fafd" },
+  photos: {
+    hero: "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop",
+    heroPhone: "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=800&h=1200&fit=crop",
+    about: "https://images.pexels.com/photos/32497162/pexels-photo-32497162.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1200&fit=crop",
+    work1: "https://images.pexels.com/photos/31913354/pexels-photo-31913354.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+    work2: "https://images.pexels.com/photos/36777589/pexels-photo-36777589.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+    work3: "https://images.pexels.com/photos/5502226/pexels-photo-5502226.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+    work4: "https://images.pexels.com/photos/3946665/pexels-photo-3946665.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+    work5: "https://images.pexels.com/photos/7616654/pexels-photo-7616654.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+    work6: "https://images.pexels.com/photos/38483624/pexels-photo-38483624.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+  },
+  pageTitle: { en: "{brand} | Plumbers in Alder Bay and nearby towns", zh: "{brand}｜奥德湾及周边水管维修" },
+  defaultLang: "en",
+  nav: {
+    label: { en: "Main", zh: "主导航" },
+    services: { en: "Services", zh: "服务项目" },
+    prices: { en: "Prices", zh: "价格" },
+    work: { en: "Our work", zh: "完工案例" },
+    reviews: { en: "Reviews", zh: "客户评价" },
+    questions: { en: "Questions", zh: "常见问题" },
+    area: { en: "Service area", zh: "服务范围" },
+    quote: { en: "Free quote", zh: "免费报价" },
+    menu: { en: "Menu", zh: "菜单" },
+    language: { en: "Language", zh: "语言" },
+  },
+  hero: {
+    place: { en: "Plumbers in Alder Bay and nearby towns", zh: "奥德湾及周边城镇的水管师傅" },
+    title: { en: "The local plumber who turns up ", zh: "附近的师傅，" },
+    titleMark: { en: "on time", zh: "说到就到" },
+    lede: { en: "Repairs, drains and water heaters for homes in Alder Bay, Foxley and Millgate.", zh: "为奥德湾、福克斯利和米尔盖特的住户修水管、通下水、装热水器。" },
+    checks: [
+      { en: "Leaks and burst pipes", zh: "漏水、爆管" },
+      { en: "Blocked drains", zh: "下水道疏通" },
+      { en: "Water heaters", zh: "热水器安装维修" },
+      { en: "Faucets, toilets, showers", zh: "龙头、马桶、花洒" },
+    ],
+    quote: { en: "Get a free quote", zh: "免费获取报价" },
+    call: { en: "Call", zh: "致电" },
+  },
+  form: {
+    title: { en: "Get a free quote", zh: "免费获取报价" },
+    lede: { en: "Tell us what is wrong. We reply the same working day.", zh: "说说问题，当个工作日回复。" },
+    name: { en: "Your name", zh: "您的称呼" },
+    phone: { en: "Phone", zh: "电话" },
+    email: { en: "Email (optional)", zh: "邮箱（选填）" },
+    message: { en: "What needs fixing?", zh: "需要修什么？" },
+    messageHint: { en: "The kitchen faucet drips all night", zh: "例如：厨房龙头一直滴水" },
+    send: { en: "Send my request", zh: "提交需求" },
+    nameError: { en: "Please enter your name.", zh: "请填写称呼。" },
+    phoneError: { en: "Please enter your number.", zh: "请填写电话号码。" },
+    emailError: { en: "This email address looks incomplete.", zh: "邮箱地址好像不完整。" },
+    messageError: { en: "Please tell us what needs fixing.", zh: "请简单说明要修什么。" },
+    doneTitle: { en: "Your request looks good", zh: "内容填好了" },
+    doneText: { en: "This is a sample form, so nothing was sent yet. Connect it to your own inbox before you go live. To reach us now, please call.", zh: "这是示例表单，内容还没有发出。上线前请接到自己的收件箱。急事请打电话。" },
+    again: { en: "Edit my request", zh: "返回修改" },
+  },
+  services: {
+    kicker: { en: "What we do", zh: "我们能做什么" },
+    title: { en: "Plumbing help for the whole house", zh: "家里用水的事，都能找我们" },
+    lede: { en: "From a dripping faucet to a new water heater. If it carries water, we can look at it, tell you what is wrong and give you a price.", zh: "从龙头滴水到更换热水器，只要和水有关，我们都能上门检查，讲清问题，给出价格。" },
+    items: [
+      { name: { en: "Leaks and pipes", zh: "漏水与管道" }, text: { en: "We find the leak, stop it and replace the damaged pipe, with as little mess as we can.", zh: "找到漏点，修好管道，尽量不弄乱您的家。" } },
+      { name: { en: "Drains and toilets", zh: "下水道与马桶" }, text: { en: "Slow sinks, blocked toilets and smelly drains cleared, then checked with a camera if needed.", zh: "处理水槽、马桶堵塞和返味，必要时用内窥镜检查。" } },
+      { name: { en: "Water heaters", zh: "热水器" }, text: { en: "Repairs for tank and tankless heaters, or a new one installed and the old one taken away.", zh: "储水式、即热式都能修，也能装新机，顺便带走旧机。" } },
+      { name: { en: "Kitchens and baths", zh: "厨房与卫浴" }, text: { en: "Faucets, sinks, showers and tubs installed, whether it is one swap or a full new room.", zh: "安装龙头、水槽、花洒和浴缸，换一件或整间翻新都可以。" } },
+    ],
+  },
+  about: {
+    kicker: { en: "About {brand}", zh: "关于 {brand}" },
+    title: { en: "One plumber, from the first call to ", zh: "从接电话到擦干地面，" },
+    titleMark: { en: "the final wipe-down", zh: "同一位师傅负责" },
+    text: { en: "We are a small team that lives where we work. The person who looks at your problem is the person who fixes it, so nothing gets lost between visits. We explain what we found in plain words and show you the old part.", zh: "我们是住在本地的小团队，谁来检查，就由谁动手修。换下来的旧零件，也会给您看。" },
+    why: { en: "Why neighbors call us", zh: "街坊为什么找我们" },
+    points: [
+      { en: "You approve the price before we start", zh: "价格您先点头，我们再动工" },
+      { en: "A two-hour arrival window, and a text on the way", zh: "先约两小时的时段，出发前发短信" },
+      { en: "Shoe covers on, floor wiped, old parts taken away", zh: "进门穿鞋套，修完擦地，带走旧件" },
+      { en: "Common parts on the van, so most jobs take one visit", zh: "常用零件随车带，多数一次修好" },
+    ],
+    link: { en: "See how quotes work", zh: "看看怎么报价" },
+    photoAlt: { en: "A plumber kneels on a bathroom floor and checks around the base of a toilet", zh: "师傅蹲在浴室地面，检查马桶底部是否漏水" },
+  },
+  how: {
+    kicker: { en: "How it works", zh: "上门流程" },
+    title: { en: "Three steps, no surprises", zh: "三步完成，不加价" },
+    steps: [
+      { name: { en: "Tell us the problem", zh: "说说问题" }, text: { en: "Call or send the form. A photo of the leak helps.", zh: "打电话或填表，拍张漏水照片更好。" } },
+      { name: { en: "Get a fixed price", zh: "确定价格" }, text: { en: "Small jobs by phone. Bigger jobs after a free visit.", zh: "小活电话里报价，大活先免费上门看。" } },
+      { name: { en: "We fix it", zh: "上门维修" }, text: { en: "We test it with you, then you pay by card or bank transfer.", zh: "修好后当面试水，再刷卡或转账付款。" } },
+    ],
+  },
+  prices: {
+    title: { en: "Common jobs and prices", zh: "常见项目价格" },
+    text: { en: "Sample prices, parts not included. Yours is agreed in writing first.", zh: "示例价格，不含零件；动工前书面确认。" },
+    rows: [
+      { name: { en: "Fix a dripping faucet", zh: "修理滴水龙头" }, price: { en: "from $95", zh: "$95 起" } },
+      { name: { en: "Clear a blocked sink", zh: "疏通水槽" }, price: { en: "from $120", zh: "$120 起" } },
+      { name: { en: "Unblock or repair a toilet", zh: "马桶疏通或维修" }, price: { en: "from $135", zh: "$135 起" } },
+      { name: { en: "Find and stop a leak", zh: "查漏止漏" }, price: { en: "from $160", zh: "$160 起" } },
+      { name: { en: "Install a shower or faucet", zh: "安装花洒或龙头" }, price: { en: "from $180", zh: "$180 起" } },
+      { name: { en: "Replace a water heater", zh: "更换热水器" }, price: { en: "from $890", zh: "$890 起" } },
+    ],
+    cta: { en: "Get my price", zh: "获取我的报价" },
+    call: { en: "Ask by phone", zh: "电话咨询" },
+  },
+  work: {
+    kicker: { en: "Our work", zh: "完工案例" },
+    title: { en: "Recent jobs around Alder Bay", zh: "近期完成的活" },
+    note: { en: "Sample jobs and photos. Replace them with your own.", zh: "以下为示例案例和照片，请换成您自己的。" },
+    items: [
+      { name: { en: "New kitchen sink and faucet", zh: "厨房新水槽与龙头" }, place: { en: "Foxley, 3 days", zh: "福克斯利，3 天" }, alt: { en: "White kitchen with a gray farmhouse sink under a window", zh: "白色厨房，窗下是灰色水槽" } },
+      { name: { en: "Walk-in shower with two valves", zh: "双阀门步入式淋浴间" }, place: { en: "Alder Bay, 5 days", zh: "奥德湾，5 天" }, alt: { en: "Gray stone walk-in shower with a glass screen", zh: "灰色石纹淋浴间，带玻璃隔断" } },
+      { name: { en: "Freestanding tub and faucet", zh: "独立浴缸与龙头" }, place: { en: "Harrow Lake, 2 days", zh: "哈罗湖，2 天" }, alt: { en: "White oval tub in a corner between two windows", zh: "两扇窗之间的白色椭圆浴缸" } },
+      { name: { en: "Double vanity, new supply lines", zh: "双盆浴室柜与新水管" }, place: { en: "Millgate, 2 days", zh: "米尔盖特，2 天" }, alt: { en: "Long dark vanity with two basins and a wide mirror", zh: "深色双盆浴室柜和宽幅镜子" } },
+      { name: { en: "Pull-out faucet and drain", zh: "抽拉龙头与水槽下水" }, place: { en: "Old Ferry, 3 hours", zh: "老渡口，3 小时" }, alt: { en: "Chrome pull-out faucet over a black double sink", zh: "黑色双槽水槽上的镀铬抽拉龙头" } },
+      { name: { en: "Small bathroom remodel", zh: "小浴室整间翻新" }, place: { en: "Pine Hollow, 8 days", zh: "松谷，8 天" }, alt: { en: "Small white tiled bathroom with a tub and a toilet", zh: "白砖小浴室，有浴缸和马桶" } },
+    ],
+  },
+  reviews: {
+    kicker: { en: "Reviews", zh: "客户评价" },
+    title: { en: "What our customers say", zh: "客户怎么说" },
+    note: { en: "Sample reviews with invented names. Replace them with words from your own customers.", zh: "以下为示例评价，姓名均为虚构。请换成您自己客户的评价。" },
+    stars: { en: "5 out of 5 stars", zh: "5 星（满分 5 星）" },
+    previous: { en: "Previous reviews", zh: "上一组评价" },
+    next: { en: "Next reviews", zh: "下一组评价" },
+    items: [
+      { name: { en: "Marta L.", zh: "玛塔" }, job: { en: "Kitchen leak, Foxley", zh: "厨房漏水，福克斯利" }, text: { en: "He found the leak behind the dishwasher in ten minutes and showed me the cracked fitting.", zh: "十分钟就找到洗碗机后的漏点，还把裂开的接头给我看。" } },
+      { name: { en: "Owen P.", zh: "欧文" }, job: { en: "Water heater, Alder Bay", zh: "热水器，奥德湾" }, text: { en: "Cold shower at seven, new heater by dinner. The price was the one on the quote.", zh: "早上没热水，晚饭前就装好新机。价格和报价单一样。" } },
+      { name: { en: "Priya S.", zh: "普丽娅" }, job: { en: "Blocked drain, Millgate", zh: "下水道堵塞，米尔盖特" }, text: { en: "Two companies told me to dig up the yard. They cleared it with a camera and a hose.", zh: "两家都说要挖院子，他们用内窥镜和水管就通了。" } },
+      { name: { en: "Glen and Ruth", zh: "格伦夫妇" }, job: { en: "New shower, Harrow Lake", zh: "新淋浴间，哈罗湖" }, text: { en: "They kept the hall covered all week and swept up every single day before leaving.", zh: "整整一周过道都铺着保护布，每天收拾好才走。" } },
+      { name: { en: "Tomas R.", zh: "托马斯" }, job: { en: "Burst pipe, Old Ferry", zh: "爆管，老渡口" }, text: { en: "She talked me through shutting off the water by phone, then came and fixed the pipe.", zh: "先在电话里教我关总阀，随后就上门修好了水管。" } },
+      { name: { en: "Hannah K.", zh: "汉娜" }, job: { en: "Toilet repair, Foxley", zh: "马桶维修，福克斯利" }, text: { en: "I expected to buy a new toilet. It needed one small valve, and that is all I paid for.", zh: "以为要换整个马桶，结果只收了一个小阀门的钱。" } },
+      { name: { en: "Devon M.", zh: "德文" }, job: { en: "New faucet, Pine Hollow", zh: "换龙头，松谷" }, text: { en: "I got a text when he set off, and he arrived when it said he would. Tidy work.", zh: "出发前发了短信，说几点到就几点到。" } },
+      { name: { en: "Ines C.", zh: "伊内丝" }, job: { en: "Bathroom remodel, Alder Bay", zh: "浴室翻新，奥德湾" }, text: { en: "One person looked after the whole job, so I never had to explain anything twice.", zh: "从头到尾都是同一位师傅，不用重复说第二遍。" } },
+      { name: { en: "Walt B.", zh: "沃尔特" }, job: { en: "Outdoor faucet, Millgate", zh: "室外龙头，米尔盖特" }, text: { en: "A small job, but they treated it like a big one. The faucet has been dry all winter.", zh: "活不大，但做得很认真。整个冬天都没再漏过。" } },
+    ],
+  },
+  faq: {
+    kicker: { en: "Common questions", zh: "常见问题" },
+    title: { en: "Good to know before you call", zh: "打电话前，先看这里" },
+    items: [
+      { q: { en: "Is the quote really free?", zh: "报价真的免费吗？" }, a: { en: "Yes. We quote small jobs by phone and visit for bigger ones. You only pay if you ask us to do the work.", zh: "是的。小活电话里报价，大活免费上门看。您决定要做，才需要付钱。" } },
+      { q: { en: "How soon can you come?", zh: "最快什么时候能来？" }, a: { en: "Most repairs are booked within two working days. If water is running and you cannot stop it, call us and we will move things around.", zh: "多数维修两个工作日内能排上。水止不住时请打电话，我们优先安排。" } },
+      { q: { en: "What should I do if a pipe bursts?", zh: "水管爆了怎么办？" }, a: { en: "Turn off the main valve, usually near the water meter. Open a faucet to drain the pipe, keep away from wet sockets, and call us.", zh: "先关总阀，一般在水表旁边。再打开龙头放水，远离沾水的插座，然后打电话给我们。" } },
+      { q: { en: "Do you charge for travel?", zh: "收上门费吗？" }, a: { en: "Not in the towns listed on this page. Further away we agree a travel fee before we set off.", zh: "本页列出的城镇不收。更远的地方，会先和您说好路费。" } },
+      { q: { en: "Can I buy my own faucet or shower?", zh: "可以自己买龙头或花洒吗？" }, a: { en: "Of course. Send us the model first so we can check that it fits your pipes.", zh: "当然可以。先把型号发来，我们确认能不能装。" } },
+      { q: { en: "Do you guarantee the work?", zh: "维修有保修吗？" }, a: { en: "If a repair we made fails within twelve months, we come back and put it right at no charge.", zh: "我们修过的地方十二个月内再出问题，免费上门返修。" } },
+      { q: { en: "Do you work on weekends?", zh: "周末上班吗？" }, a: { en: "We work Saturdays from 8 am to 2 pm. On Sundays we only come out for burst pipes and leaks that will not stop.", zh: "周六 8:00–14:00 上班。周日只接急修。" } },
+      { q: { en: "How do I pay?", zh: "怎么付款？" }, a: { en: "By card or bank transfer once the job is done. For work over a week, we split the bill into stages.", zh: "完工后刷卡或转账。超过一周的大活，分阶段付款。" } },
+    ],
+  },
+  area: {
+    kicker: { en: "Service area and hours", zh: "服务范围与营业时间" },
+    title: { en: "Close enough to come today", zh: "离得近，当天就能到" },
+    text: { en: "We cover Alder Bay and every town within 25 miles. Not on the list? Call and ask.", zh: "奥德湾及 40 公里内的城镇都能去。名单上没有？打电话问问。" },
+    towns: [
+      { en: "Alder Bay", zh: "奥德湾" }, { en: "Foxley", zh: "福克斯利" }, { en: "Millgate", zh: "米尔盖特" }, { en: "Harrow Lake", zh: "哈罗湖" },
+      { en: "Old Ferry", zh: "老渡口" }, { en: "Pine Hollow", zh: "松谷" }, { en: "Kestrel Point", zh: "红隼角" }, { en: "Upper Marsh", zh: "上马什" },
+    ],
+    hoursTitle: { en: "Opening hours", zh: "营业时间" },
+    hours: [
+      { day: { en: "Monday to Friday", zh: "周一至周五" }, time: { en: "7 am to 6 pm", zh: "7:00–18:00" } },
+      { day: { en: "Saturday", zh: "周六" }, time: { en: "8 am to 2 pm", zh: "8:00–14:00" } },
+      { day: { en: "Sunday", zh: "周日" }, time: { en: "Closed", zh: "休息" } },
+      { day: { en: "Burst pipes", zh: "爆管急修" }, time: { en: "Any time", zh: "随时可打" } },
+    ],
+    address: { en: "Workshop: 18 Quay Lane, Alder Bay", zh: "门店：奥德湾码头巷 18 号" },
+  },
+  cta: {
+    kicker: { en: "Need a plumber?", zh: "需要水管师傅？" },
+    title: { en: "Tell us what is leaking", zh: "哪里漏水，告诉我们" },
+    text: { en: "Send a few words or call. You get a clear price before any work starts.", zh: "写几句话，或打个电话，先给您报价。" },
+    quote: { en: "Get a free quote", zh: "免费获取报价" },
+    call: { en: "Call", zh: "致电" },
+  },
+  footer: {
+    text: { en: "Plumbing repairs and installations for homes in and around Alder Bay.", zh: "为奥德湾及周边住户提供水管维修和安装。" },
+    points: [
+      { en: "Free quotes", zh: "免费报价" },
+      { en: "Twelve-month repair guarantee", zh: "维修保修十二个月" },
+      { en: "Emergency calls answered any time", zh: "急修电话随时接听" },
+    ],
+    links: { en: "Quick links", zh: "快速链接" },
+    services: { en: "Our services", zh: "服务项目" },
+    contact: { en: "Get in touch", zh: "联系我们" },
+    call: { en: "Call or text", zh: "电话或短信" },
+    area: { en: "Service area", zh: "服务范围" },
+    areaText: { en: "Within 25 miles of Alder Bay", zh: "奥德湾及周边 40 公里" },
+    rights: { en: "© 2026 {brand}. All rights reserved.", zh: "© 2026 {brand} 保留所有权利" },
+  },
+};
+</script>
+<script>
+function colorVars() {
+  return Object.fromEntries(Object.entries(CONTENT.colors).map(([name, value]) => ["--" + name.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()), value]));
+}
+function checkQuote(form) {
+  const value = (name) => String(new FormData(form).get(name) ?? "").trim();
+  const bad = [];
+  if (!value("name")) bad.push("name");
+  if (value("phone").replace(/\D/g, "").length < 7) bad.push("phone");
+  if (value("email") && !/^\S+@\S+\.\S+$/.test(value("email"))) bad.push("email");
+  if (!value("message")) bad.push("message");
+  return bad;
+}
+function scrollRow(row, by) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  row.scrollBy({ left: by * (row.clientWidth + 16), behavior: still ? "auto" : "smooth" });
+}
+for (const [name, value] of Object.entries(colorVars())) document.documentElement.style.setProperty(name, value);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;800&display=swap">
+<style>
+.tp, .tp * { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: #ffffff; }
+.tp { --round: 50px; background: var(--page); color: var(--ink); font: 400 17px/1.6 "Hanken Grotesk", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+.tp a { color: inherit; text-decoration: none; }
+.tp ul, .tp ol { list-style: none; }
+.tp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tp button, .tp input, .tp textarea { font: inherit; color: inherit; }
+.tp button { border: 0; background: none; cursor: pointer; }
+.tp svg { flex: none; }
+.tp [hidden] { display: none !important; }
+.tp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.tp section[id], .tp [id="quote"], .tp [id="prices"] { scroll-margin-top: 24px; }
+.wrap { width: calc(100% - 48px); max-width: 1280px; margin: 0 auto; }
+.tp h1, .tp h2, .tp h3, .logo { font-family: "Gabarito", "Noto Sans SC", sans-serif; text-wrap: balance; }
+.tp h2 { font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.tp h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.kicker { font: 600 20px/1.2 "Gabarito", "Noto Sans SC", sans-serif; color: var(--blue); }
+.head { max-width: 820px; margin: 0 auto 48px; text-align: center; }
+.head h2 { margin-top: 12px; }
+.head p:last-child { text-wrap: balance; margin: 16px auto 0; max-width: 700px; font-size: 18px; }
+
+.tp .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: var(--round); font-size: 16px; font-weight: 600; line-height: 1.1; white-space: nowrap; transition: background-color .3s, color .3s, transform .3s; }
+.tp .btn:hover, .arrows button:hover, .card:hover { transform: translateY(-2px); }
+.tp .btn-main { background: var(--accent); color: var(--on-accent); }
+.tp .btn-main:hover { background: var(--accent-hover); }
+.tp .btn-line { background-color: rgb(236 137 34 / 0); border: 2px solid currentColor; }
+.tp .btn-line:hover { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tp .btn-blue { background: var(--blue); color: #ffffff; }
+.tp .btn-blue:hover { background: var(--navy); }
+
+
+.hero { position: relative; display: flex; flex-direction: column; background: var(--navy); color: #ffffff; padding: 20px 0 150px; min-height: max(848px, 100svh); }
+.hero-photo { position: absolute; inset: 0 0 0 28%; }
+.hero-photo img { object-position: 0 40%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy) 0%, color-mix(in srgb, var(--navy) 74%, transparent) 24%, color-mix(in srgb, var(--navy) 22%, transparent) 56%, transparent 80%); }
+.bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 84px; padding: 12px 26px 12px 32px; border-radius: var(--round); background: #ffffff; color: var(--ink); }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; white-space: nowrap; }
+.bar nav { display: flex; align-items: center; gap: 20px; height: 20px; font-size: 16px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.bar nav a { padding: 12px 0; transition: color .3s; }
+.bar nav a:hover, .foot a:hover { color: var(--blue); }
+.tools { display: flex; align-items: center; gap: 16px; }
+.tel { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.tel svg { color: var(--blue); }
+.lang { display: flex; padding: 3px; border-radius: var(--round); background: var(--pale); }
+.lang button { min-width: 38px; height: 34px; padding: 0 9px; border-radius: var(--round); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.lang button[aria-pressed="true"] { background: #ffffff; box-shadow: 0 0 6px -1px rgb(31 105 174 / .35); font-weight: 600; }
+.menu { display: none; }
+.menu .lucide-x, .bar.open .menu .lucide-menu, .tp .nav-call { display: none; }
+.bar.open .menu .lucide-x { display: block; }
+.tp .hero-in { margin: auto; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 444px; gap: 56px; align-items: center; padding: 56px 0 0; }
+.tp h1 { font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--sky); }
+.tp .hero h2 { margin-top: 16px; font-size: 60px; line-height: 1.12; max-width: 640px; }
+.mark { position: relative; display: inline-block; color: var(--sky); white-space: nowrap; }
+.mark::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -.16em; height: .16em; background: var(--accent); -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat; --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M1 10C48 4 128 1 199 4 130 5 62 8 8 13Z'/%3E%3C/svg%3E"); }
+.lede { text-wrap: balance; margin-top: 28px; max-width: 600px; font-size: 24px; line-height: 1.45; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; max-width: 600px; }
+.checks li { display: flex; align-items: center; gap: 10px; width: 258px; font-size: 19px; }
+.checks svg { fill: var(--accent); color: var(--navy); }
+.acts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 84px; }
+
+.quote { padding: 30px 26px; border-radius: 25px; background: rgb(255 255 255 / .95); color: var(--ink); box-shadow: 2px 4px 10px rgb(0 0 0 / .22); }
+.quote h2, .tp .hero .quote h2 { margin: 0; font-size: 34px; line-height: 1.15; }
+.done p { text-wrap: balance; }
+.quote form > p, .done p { margin-top: 8px; font-size: 18px; line-height: 1.45; }
+.fields { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+.field { width: 100%; }
+.half { width: calc(50% - 7px); }
+.field label { display: block; margin: 0 0 5px 4px; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.field input, .field textarea { display: block; width: 100%; border: 1px solid #77799a; border-radius: var(--round); background: #ffffff; padding: 0 18px; height: 44px; font-size: 16px; line-height: 1.4; }
+.field textarea { height: 88px; padding: 11px 18px; border-radius: 25px; resize: none; }
+.field ::placeholder { color: #66688a; opacity: 1; }
+.field [aria-invalid="true"] { border: 2px solid #b3261e; }
+.error { margin: 9px 0 0 4px; font-size: 14px; font-weight: 600; line-height: 1.35; color: #b3261e; }
+.tp .fields .btn { width: 100%; min-height: 48px; }
+.done { text-align: center; padding: 14px 8px 4px; }
+.tp .done p { margin-top: 14px; }
+.done > svg { color: var(--blue); margin: 0 auto 14px; display: block; }
+.tp .done .btn { margin-top: 22px; }
+.tp .done button { display: block; margin: 12px auto 0; padding: 10px; font-size: 16px; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+
+.services { padding: 72px 0 56px; }
+.cards { display: flex; gap: 20px; }
+.card { flex: 1; min-width: 0; padding: 36px 24px 34px; border: 2px solid #e4ecf3; border-radius: 20px; background: #ffffff; text-align: center; transition: transform .3s; }
+.card svg { display: block; margin: 0 auto 26px; color: var(--blue); }
+.card p { margin-top: 8px; text-wrap: balance; font-size: 16px; line-height: 1.55; }
+
+.about { padding: 48px 0 88px; }
+.about .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px; align-items: center; }
+.about-photo { height: 680px; border-radius: var(--round); overflow: hidden; }
+.about-photo img { object-position: 52% 50%; }
+.tp .about h2 { margin-top: 14px; font-size: 44px; line-height: 1.14; }
+.about h2 .tint { color: #b35c00; }
+.about p { margin-top: 20px; }
+.about .kicker { margin-top: 0; }
+.about h3 { margin-top: 26px; color: var(--blue); font-size: 20px; }
+.points { display: grid; gap: 14px; margin: 18px 0 28px; }
+.points li { display: flex; align-items: center; gap: 16px; font-weight: 500; line-height: 1.4; }
+.points svg { color: var(--accent); }
+
+.how { padding: 84px 0; background: #ffffff; }
+.how .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 72px; align-items: center; }
+.tp .how h2 { margin-top: 12px; font-size: 44px; }
+.steps { margin-top: 34px; }
+.steps li { position: relative; display: flex; gap: 20px; padding-bottom: 30px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 52px; bottom: 4px; width: 2px; background: var(--sky); }
+.dot { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: var(--round); background: var(--sky); color: var(--navy); }
+.steps p { margin-top: 4px; }
+.prices { padding: 36px 36px 34px; border-radius: 25px; background: var(--pale); }
+.tp .prices h3 { font-size: 28px; }
+.prices > p { margin-top: 8px; font-size: 16px; }
+.prices dl { margin: 18px 0 26px; }
+.prices dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #b9d9ec; }
+.prices dd { font-weight: 600; white-space: nowrap; }
+.prices .acts { margin-top: 0; }
+
+.work { padding: 84px 0 72px; }
+.work .head, .reviews .head, .faq .head { margin-bottom: 36px; }
+.jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.job-photo { aspect-ratio: 3 / 2; border-radius: 20px; overflow: hidden; }
+.jobs h3 { margin-top: 14px; font-size: 20px; font-weight: 600; }
+.jobs p { font-size: 16px; }
+
+.reviews { position: relative; padding: 104px 0 92px; background: var(--pale); }
+.edge { position: absolute; left: 0; width: 100%; height: 44px; fill: var(--page); }
+.edge-top { top: -1px; }
+.edge-bottom { bottom: -1px; transform: rotate(180deg); }
+.row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.review { flex: none; width: calc((100% - 48px) / 4); padding: 22px; border: 1px solid rgb(45 124 199 / .2); border-radius: 16px; background: #ffffff; scroll-snap-align: start; }
+.review b { display: block; font-size: 17px; line-height: 1.3; color: #101014; }
+.review small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: #5f5f66; }
+.stars { display: flex; gap: 2px; margin: 12px 0; color: var(--accent); }
+.review p { font-size: 16px; line-height: 1.5; color: #101014; }
+.arrows { display: flex; justify-content: center; gap: 12px; width: max-content; margin: 26px auto 0; }
+.arrows button { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--round); background: #ffffff; color: var(--blue); box-shadow: 0 0 10px rgb(28 127 244 / .19); transition: background-color .3s, color .3s, transform .3s; }
+.arrows button:hover { background: var(--blue); color: #ffffff; }
+
+.faq { padding: 72px 0 60px; }
+.faq details { width: 100%; max-width: 764px; margin: 0 auto 12px; border: 2px solid #c9e3f3; border-radius: 16px; background: #ffffff; color: #101014; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 10px 16px; font-size: 18px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { color: var(--blue); transition: transform .3s; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { padding: 0 52px 18px 16px; }
+
+.area { padding: 60px 0 76px; }
+.area .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 72px; align-items: center; }
+.tp .area h2 { margin-top: 12px; font-size: 44px; }
+.area .wrap > div > p { margin-top: 16px; max-width: 520px; font-size: 18px; }
+.area .wrap > div > .kicker { margin-top: 0; font-size: 20px; }
+.towns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; max-width: 520px; margin-top: 24px; font-weight: 500; }
+.towns li { display: flex; align-items: center; gap: 10px; }
+.towns svg { color: var(--blue); }
+.hours { padding: 34px 36px; border: 2px solid #e4ecf3; border-radius: 25px; background: #ffffff; }
+.tp .hours h3 { font-size: 28px; }
+.hours dl { margin: 14px 0 18px; }
+.hours dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #e4ecf3; }
+.hours dd { font-weight: 600; white-space: nowrap; }
+.hours .tel { margin-top: 12px; font-size: 19px; }
+
+.cta { padding: 0 0 72px; }
+.panel { position: relative; overflow: hidden; border-radius: 25px; padding: 84px 32px 88px; background: linear-gradient(316deg, var(--navy) 0%, var(--blue) 69%); color: #ffffff; text-align: center; }
+.panel > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ffffff; opacity: .07; }
+.panel > div { position: relative; }
+.panel .kicker { color: #ffffff; }
+.panel h2 { margin-top: 12px; }
+.panel p:not(.kicker) { margin: 16px auto 0; max-width: 560px; font-size: 22px; line-height: 1.45; }
+.panel .acts { width: 620px; max-width: 100%; margin: 30px auto 0; justify-content: center; }
+.tp .panel .acts .btn { min-width: 196px; }
+
+.foot { position: relative; padding: 96px 0 36px; background: var(--pale); font-size: 16px; }
+.cols { display: flex; justify-content: space-between; gap: 40px; }
+.cols > :first-child { width: 360px; }
+.cols > :last-child { width: 300px; }
+.cols > :first-child > p { margin-top: 18px; }
+.drops { display: grid; gap: 10px; margin-top: 20px; }
+.drops li { display: flex; align-items: center; gap: 12px; }
+.drops svg { color: var(--blue); fill: currentColor; }
+.tp .foot h3 { font-size: 20px; font-weight: 600; padding-bottom: 10px; margin-bottom: 12px; background: linear-gradient(var(--blue), var(--blue)) 0 100% / 44px 2px no-repeat; }
+.foot li a { display: inline-block; padding: 5px 0; }
+.reach { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; line-height: 1.4; }
+.reach b { display: block; font-weight: 600; }
+.reach .dot { width: 44px; height: 44px; }
+.legal { margin-top: 44px; padding-top: 20px; border-top: 1px solid #b9d9ec; font-size: 15px; }
+
+@media (max-width: 1239px) {
+  .menu { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--pale) !important; }
+  .bar { flex-wrap: wrap; padding: 12px 22px; }
+  .bar .tools { margin-left: auto; }
+  .bar nav { display: none; }
+  .bar.open { border-radius: 30px; }
+  .bar.open nav { display: grid; order: 3; width: 100%; height: auto; gap: 0; padding: 4px 6px 8px; font-size: 18px; }
+  .bar.open nav a { padding: 14px 0; border-top: 1px solid #e4ecf3; }
+  .tp .hero-in { grid-template-columns: minmax(0, 1fr) 400px; gap: 36px; padding: 48px 0 0; }
+  .tp .hero h2 { font-size: 50px; }
+  .checks li { width: auto; }
+  .about .wrap, .how .wrap, .area .wrap { gap: 44px; }
+  .area .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); }
+  .review { width: calc((100% - 32px) / 3); }
+  .cols > :first-child { width: 290px; }
+  .cols > :last-child { width: 230px; }
+}
+@media (max-width: 1023px) {
+  .bar { padding: 12px 18px; gap: 10px; }
+  .logo { font-size: 20px; }
+  .tools { gap: 10px; }
+  .tp .hero-in { grid-template-columns: minmax(0, 1fr); }
+  .hero-photo { inset: 0; }
+  .hero-photo::after { background: linear-gradient(var(--navy) 6%, color-mix(in srgb, var(--navy) 70%, transparent) 36%, color-mix(in srgb, var(--navy) 40%, transparent)); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols > :first-child { order: -2; }
+  .cols > :last-child { order: -1; }
+  .cards { flex-wrap: wrap; }
+  .card { flex: 1 1 calc(50% - 10px); }
+  .about .wrap, .how .wrap, .area .wrap { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { height: 520px; }
+  .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review { width: calc((100% - 16px) / 2); }
+}
+@media (max-width: 699px) {
+  .wrap { width: calc(100% - 32px); }
+  .tp { font-size: 17px; }
+  .tp h2, .tp .how h2, .tp .about h2, .tp .area h2 { font-size: 36px; line-height: 1.12; }
+  .head { margin-bottom: 30px; }
+  .hero { padding: 12px 0 110px; }
+  .bar { min-height: 68px; padding: 10px 12px 10px 18px; gap: 8px; }
+  .logo { font-size: 18px; gap: 8px; white-space: normal; max-width: 130px; }
+  .tools { gap: 8px; }
+  .tp .bar .tools .tel, .tp .bar .tools .btn { display: none; }
+  .tp .bar.open .nav-call { display: flex; margin: 10px 0 6px; padding: 12px; border: 0; }
+  .tp .bar .nav-call:hover { color: var(--on-accent); }
+  .tp .hero-in { padding-top: 32px; }
+  .tp h1 { font-size: 18px; }
+  .tp .hero h2 { margin-top: 12px; font-size: 44px; line-height: 1.08; }
+  .lede { margin-top: 22px; font-size: 21px; }
+  .checks { flex-direction: column; gap: 8px; margin-top: 18px; }
+  .checks li { font-size: 18px; }
+  .acts { margin-top: 24px; gap: 12px; }
+  .tp .acts .btn { width: 100%; min-height: 48px; }
+  .tp .hero-in { gap: 36px; }
+  .quote { padding: 26px 20px; }
+  .half { width: 100%; }
+  .wave { height: 46px; }
+  .services { padding: 56px 0 32px; }
+  .cards { flex-direction: column; gap: 14px; }
+  .card { flex: none; padding: 28px 22px; }
+  .card svg { margin-bottom: 16px; }
+  .about { padding: 32px 0 60px; }
+  .about .wrap { gap: 32px; }
+  .about-photo { height: 400px; border-radius: 40px; }
+  .how, .work { padding: 60px 0; }
+  .prices, .hours { padding: 28px 20px; }
+  .jobs { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .reviews { padding: 84px 0 76px; }
+  .review { width: 100%; }
+  .edge { height: 26px; }
+  .faq { padding: 52px 0 36px; }
+  .faq details p { padding-right: 16px; }
+  .area { padding: 32px 0 60px; }
+  .towns { gap: 10px 20px; }
+  .cta { padding-bottom: 56px; }
+  .panel { padding: 48px 20px; }
+  .panel p:not(.kicker) { font-size: 19px; }
+  .foot { padding-top: 72px; }
+  .cols { gap: 34px 20px; }
+  .cols > :first-child, .cols > :last-child { grid-column: 1 / -1; width: auto; }
+  .cols > :last-child { order: 1; }
+}
+html[lang="zh-CN"] .tp { word-break: keep-all; overflow-wrap: break-word; }
+html[lang="zh-CN"] .card p, html[lang="zh-CN"] .review p { text-wrap: balance; }
+html[lang="zh-CN"] .tp .logo { word-break: normal; overflow-wrap: normal; }
+html[lang="zh-CN"] .about h2 span, html[lang="zh-CN"] .hero h2 span { display: inline-block; }
+html[lang="zh-CN"] .tp h1, html[lang="zh-CN"] .tp h2, html[lang="zh-CN"] .tp h3, html[lang="zh-CN"] .kicker { letter-spacing: 0; line-height: 1.3; }
+html[lang="zh-CN"] .tp h2, html[lang="zh-CN"] .tp h3 { font-weight: 800; }
+html[lang="zh-CN"] .mark::after { bottom: -.1em; }
+@media (prefers-reduced-motion: reduce) {
+  .tp *, .tp *::before, .tp *::after { animation: none !important; transition: none !important; }
+  .tp .btn:hover, .arrows button:hover, .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="tp"><main><section class="hero" id="top"><picture class="hero-photo"><source media="(max-width: 1023px)" srcSet="https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;h=1200&amp;fit=crop" data-photo="heroPhone"/><img src="https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600&amp;h=1000&amp;fit=crop" data-photo="hero" alt="" fetchPriority="high"/></picture><div class="bar wrap" data-bar="true"><a class="logo" href="#top"><svg width="38" height="44" viewBox="0 0 38 44" aria-hidden="true"><path d="M19 1C19 1 3 17.5 3 27.4A16 16 0 0 0 35 27.4C35 17.5 19 1 19 1Z" fill="var(--blue)"></path><path d="M10 22h18v6h-5.7v9h-6.6v-9H10z" fill="#ffffff"></path></svg><span data-t="brand">Tillerby Plumbing</span></a><nav id="site-nav" data-t-aria-label="nav.label" aria-label="Main"><a href="#services" data-t="nav.services">Services</a><a href="#prices" data-t="nav.prices">Prices</a><a href="#work" data-t="nav.work">Our work</a><a href="#reviews" data-t="nav.reviews">Reviews</a><a href="#questions" data-t="nav.questions">Questions</a><a href="#area" data-t="nav.area">Service area</a><a class="btn btn-main nav-call" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="phone">(503) 555-0142</span></a></nav>
+<div class="tools"><a class="tel" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="phone">(503) 555-0142</span></a><div class="lang" role="group" data-t-aria-label="nav.language" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="zh" aria-pressed="false">中文</button></div>
+<a class="btn btn-main" href="#quote" data-t="nav.quote">Free quote</a><button type="button" class="menu" data-menu="true" data-t-aria-label="nav.menu" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+</div>
+<div class="hero-in wrap"><div><h1 data-t="hero.place">Plumbers in Alder Bay and nearby towns</h1>
+<h2><span data-t="hero.title">The local plumber who turns up </span><span class="mark" data-t="hero.titleMark">on time</span></h2>
+<p class="lede" data-t="hero.lede">Repairs, drains and water heaters for homes in Alder Bay, Foxley and Millgate.</p>
+<ul class="checks"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span data-t="hero.checks.0">Leaks and burst pipes</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span data-t="hero.checks.1">Blocked drains</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span data-t="hero.checks.2">Water heaters</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span data-t="hero.checks.3">Faucets, toilets, showers</span></li>
+</ul>
+<div class="acts"><a class="btn btn-main" href="#quote" data-t="hero.quote">Get a free quote</a><a class="btn btn-line" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="hero.call">Call</span><span data-t="phone">(503) 555-0142</span></a></div>
+</div>
+<div class="quote" id="quote"><form noValidate="" data-form="true"><h2 data-t="form.title">Get a free quote</h2>
+<p data-t="form.lede">Tell us what is wrong. We reply the same working day.</p>
+<div class="fields"><div class="field half"><label for="quote-name" data-t="form.name">Your name</label><input id="quote-name" aria-invalid="false" aria-describedby="quote-name-error" autoComplete="name" required="" name="name"/><p class="error" id="quote-name-error" hidden="" data-t="form.nameError">Please enter your name.</p>
+</div>
+<div class="field half"><label for="quote-phone" data-t="form.phone">Phone</label><input id="quote-phone" aria-invalid="false" aria-describedby="quote-phone-error" type="tel" autoComplete="tel" required="" name="phone"/><p class="error" id="quote-phone-error" hidden="" data-t="form.phoneError">Please enter your number.</p>
+</div>
+<div class="field"><label for="quote-email" data-t="form.email">Email (optional)</label><input id="quote-email" aria-invalid="false" aria-describedby="quote-email-error" type="email" autoComplete="email" name="email"/><p class="error" id="quote-email-error" hidden="" data-t="form.emailError">This email address looks incomplete.</p>
+</div>
+<div class="field"><label for="quote-message" data-t="form.message">What needs fixing?</label><textarea id="quote-message" name="message" aria-invalid="false" aria-describedby="quote-message-error" data-t-placeholder="form.messageHint" placeholder="The kitchen faucet drips all night" required=""></textarea><p class="error" id="quote-message-error" hidden="" data-t="form.messageError">Please tell us what needs fixing.</p>
+</div>
+<button type="submit" class="btn btn-blue" data-t="form.send">Send my request</button></div>
+</form><div class="done" role="status" hidden="" data-done="true"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><h2 data-t="form.doneTitle">Your request looks good</h2>
+<p data-t="form.doneText">This is a sample form, so nothing was sent yet. Connect it to your own inbox before you go live. To reach us now, please call.</p>
+<a class="btn btn-main" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="phone">(503) 555-0142</span></a><button type="button" data-again="true" data-t="form.again">Edit my request</button></div>
+</div>
+</div>
+<svg class="wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C180 -8 330 14 520 44S930 -10 1130 14 1370 40 1440 22V84H0Z" fill="var(--page)" opacity=".35"></path><path d="M0 52C240 34 370 80 640 66S1030 20 1220 40 1390 58 1440 50V84H0Z" fill="var(--page)"></path></svg></section>
+<section class="services" id="services"><div class="wrap"><div class="head"><p class="kicker" data-t="services.kicker">What we do</p>
+<h2 data-t="services.title">Plumbing help for the whole house</h2>
+<p data-t="services.lede">From a dripping faucet to a new water heater. If it carries water, we can look at it, tell you what is wrong and give you a price.</p>
+</div>
+<ul class="cards"><li class="card"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path></svg><h3 data-t="services.items.0.name">Leaks and pipes</h3>
+<p data-t="services.items.0.text">We find the leak, stop it and replace the damaged pipe, with as little mess as we can.</p>
+</li>
+<li class="card"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-toilet" aria-hidden="true"><path d="M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18"></path><path d="M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8"></path></svg><h3 data-t="services.items.1.name">Drains and toilets</h3>
+<p data-t="services.items.1.text">Slow sinks, blocked toilets and smelly drains cleared, then checked with a camera if needed.</p>
+</li>
+<li class="card"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><h3 data-t="services.items.2.name">Water heaters</h3>
+<p data-t="services.items.2.text">Repairs for tank and tankless heaters, or a new one installed and the old one taken away.</p>
+</li>
+<li class="card"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shower-head" aria-hidden="true"><path d="m4 4 2.5 2.5"></path><path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"></path><path d="M15 5 5 15"></path><path d="M14 17v.01"></path><path d="M10 16v.01"></path><path d="M13 13v.01"></path><path d="M16 10v.01"></path><path d="M11 20v.01"></path><path d="M17 14v.01"></path><path d="M20 11v.01"></path></svg><h3 data-t="services.items.3.name">Kitchens and baths</h3>
+<p data-t="services.items.3.text">Faucets, sinks, showers and tubs installed, whether it is one swap or a full new room.</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="about" id="about"><div class="wrap"><div class="about-photo"><img src="https://images.pexels.com/photos/32497162/pexels-photo-32497162.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000&amp;h=1200&amp;fit=crop" data-photo="about" data-t-alt="about.photoAlt" alt="A plumber kneels on a bathroom floor and checks around the base of a toilet" loading="lazy"/></div>
+<div><p class="kicker" data-t="about.kicker">About Tillerby Plumbing</p>
+<h2><span data-t="about.title">One plumber, from the first call to </span><span class="tint" data-t="about.titleMark">the final wipe-down</span></h2>
+<p data-t="about.text">We are a small team that lives where we work. The person who looks at your problem is the person who fixes it, so nothing gets lost between visits. We explain what we found in plain words and show you the old part.</p>
+<h3 data-t="about.why">Why neighbors call us</h3>
+<ul class="points"><li><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg><span data-t="about.points.0">You approve the price before we start</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span data-t="about.points.1">A two-hour arrival window, and a text on the way</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-footprints" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg><span data-t="about.points.2">Shoe covers on, floor wiped, old parts taken away</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg><span data-t="about.points.3">Common parts on the van, so most jobs take one visit</span></li>
+</ul>
+<a class="btn btn-blue" href="#prices" data-t="about.link">See how quotes work</a></div>
+</div>
+</section>
+<section class="how" id="how"><div class="wrap"><div><p class="kicker" data-t="how.kicker">How it works</p>
+<h2 data-t="how.title">Three steps, no surprises</h2>
+<ol class="steps"><li><span class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-text" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M13 8H7"></path><path d="M17 12H7"></path></svg></span><div><h3 data-t="how.steps.0.name">Tell us the problem</h3>
+<p data-t="how.steps.0.text">Call or send the form. A photo of the leak helps.</p>
+</div>
+</li>
+<li><span class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg></span><div><h3 data-t="how.steps.1.name">Get a fixed price</h3>
+<p data-t="how.steps.1.text">Small jobs by phone. Bigger jobs after a free visit.</p>
+</div>
+</li>
+<li><span class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span><div><h3 data-t="how.steps.2.name">We fix it</h3>
+<p data-t="how.steps.2.text">We test it with you, then you pay by card or bank transfer.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="prices" id="prices"><h3 data-t="prices.title">Common jobs and prices</h3>
+<p data-t="prices.text">Sample prices, parts not included. Yours is agreed in writing first.</p>
+<dl><div><dt data-t="prices.rows.0.name">Fix a dripping faucet</dt><dd data-t="prices.rows.0.price">from $95</dd></div>
+<div><dt data-t="prices.rows.1.name">Clear a blocked sink</dt><dd data-t="prices.rows.1.price">from $120</dd></div>
+<div><dt data-t="prices.rows.2.name">Unblock or repair a toilet</dt><dd data-t="prices.rows.2.price">from $135</dd></div>
+<div><dt data-t="prices.rows.3.name">Find and stop a leak</dt><dd data-t="prices.rows.3.price">from $160</dd></div>
+<div><dt data-t="prices.rows.4.name">Install a shower or faucet</dt><dd data-t="prices.rows.4.price">from $180</dd></div>
+<div><dt data-t="prices.rows.5.name">Replace a water heater</dt><dd data-t="prices.rows.5.price">from $890</dd></div>
+</dl><div class="acts"><a class="btn btn-main" href="#quote" data-t="prices.cta">Get my price</a><a class="btn btn-line" href="tel:+15035550142" data-t="prices.call">Ask by phone</a></div>
+</div>
+</div>
+</section>
+<section class="work" id="work"><div class="wrap"><div class="head"><p class="kicker" data-t="work.kicker">Our work</p>
+<h2 data-t="work.title">Recent jobs around Alder Bay</h2>
+<p data-t="work.note">Sample jobs and photos. Replace them with your own.</p>
+</div>
+<ul class="jobs"><li><div class="job-photo"><img src="https://images.pexels.com/photos/31913354/pexels-photo-31913354.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work1" data-t-alt="work.items.0.alt" alt="White kitchen with a gray farmhouse sink under a window" loading="lazy"/></div>
+<h3 data-t="work.items.0.name">New kitchen sink and faucet</h3>
+<p data-t="work.items.0.place">Foxley, 3 days</p>
+</li>
+<li><div class="job-photo"><img src="https://images.pexels.com/photos/36777589/pexels-photo-36777589.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work2" data-t-alt="work.items.1.alt" alt="Gray stone walk-in shower with a glass screen" loading="lazy"/></div>
+<h3 data-t="work.items.1.name">Walk-in shower with two valves</h3>
+<p data-t="work.items.1.place">Alder Bay, 5 days</p>
+</li>
+<li><div class="job-photo"><img src="https://images.pexels.com/photos/5502226/pexels-photo-5502226.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work3" data-t-alt="work.items.2.alt" alt="White oval tub in a corner between two windows" loading="lazy"/></div>
+<h3 data-t="work.items.2.name">Freestanding tub and faucet</h3>
+<p data-t="work.items.2.place">Harrow Lake, 2 days</p>
+</li>
+<li><div class="job-photo"><img src="https://images.pexels.com/photos/3946665/pexels-photo-3946665.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work4" data-t-alt="work.items.3.alt" alt="Long dark vanity with two basins and a wide mirror" loading="lazy"/></div>
+<h3 data-t="work.items.3.name">Double vanity, new supply lines</h3>
+<p data-t="work.items.3.place">Millgate, 2 days</p>
+</li>
+<li><div class="job-photo"><img src="https://images.pexels.com/photos/7616654/pexels-photo-7616654.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work5" data-t-alt="work.items.4.alt" alt="Chrome pull-out faucet over a black double sink" loading="lazy"/></div>
+<h3 data-t="work.items.4.name">Pull-out faucet and drain</h3>
+<p data-t="work.items.4.place">Old Ferry, 3 hours</p>
+</li>
+<li><div class="job-photo"><img src="https://images.pexels.com/photos/38483624/pexels-photo-38483624.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=840&amp;h=560&amp;fit=crop" data-photo="work6" data-t-alt="work.items.5.alt" alt="Small white tiled bathroom with a tub and a toilet" loading="lazy"/></div>
+<h3 data-t="work.items.5.name">Small bathroom remodel</h3>
+<p data-t="work.items.5.place">Pine Hollow, 8 days</p>
+</li>
+</ul>
+</div>
+</section>
+<section class="reviews" id="reviews"><svg class="edge edge-top" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V20C1290 44 1130 40 930 22S560 -4 330 20 90 40 0 26Z"></path></svg><div class="wrap"><div class="head"><p class="kicker" data-t="reviews.kicker">Reviews</p>
+<h2 data-t="reviews.title">What our customers say</h2>
+<p data-t="reviews.note">Sample reviews with invented names. Replace them with words from your own customers.</p>
+</div>
+<ul class="row" tabindex="0" data-t-aria-label="reviews.title" aria-label="What our customers say" data-row="true"><li class="review"><b data-t="reviews.items.0.name">Marta L.</b><small data-t="reviews.items.0.job">Kitchen leak, Foxley</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.0.text">He found the leak behind the dishwasher in ten minutes and showed me the cracked fitting.</p>
+</li>
+<li class="review"><b data-t="reviews.items.1.name">Owen P.</b><small data-t="reviews.items.1.job">Water heater, Alder Bay</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.1.text">Cold shower at seven, new heater by dinner. The price was the one on the quote.</p>
+</li>
+<li class="review"><b data-t="reviews.items.2.name">Priya S.</b><small data-t="reviews.items.2.job">Blocked drain, Millgate</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.2.text">Two companies told me to dig up the yard. They cleared it with a camera and a hose.</p>
+</li>
+<li class="review"><b data-t="reviews.items.3.name">Glen and Ruth</b><small data-t="reviews.items.3.job">New shower, Harrow Lake</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.3.text">They kept the hall covered all week and swept up every single day before leaving.</p>
+</li>
+<li class="review"><b data-t="reviews.items.4.name">Tomas R.</b><small data-t="reviews.items.4.job">Burst pipe, Old Ferry</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.4.text">She talked me through shutting off the water by phone, then came and fixed the pipe.</p>
+</li>
+<li class="review"><b data-t="reviews.items.5.name">Hannah K.</b><small data-t="reviews.items.5.job">Toilet repair, Foxley</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.5.text">I expected to buy a new toilet. It needed one small valve, and that is all I paid for.</p>
+</li>
+<li class="review"><b data-t="reviews.items.6.name">Devon M.</b><small data-t="reviews.items.6.job">New faucet, Pine Hollow</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.6.text">I got a text when he set off, and he arrived when it said he would. Tidy work.</p>
+</li>
+<li class="review"><b data-t="reviews.items.7.name">Ines C.</b><small data-t="reviews.items.7.job">Bathroom remodel, Alder Bay</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.7.text">One person looked after the whole job, so I never had to explain anything twice.</p>
+</li>
+<li class="review"><b data-t="reviews.items.8.name">Walt B.</b><small data-t="reviews.items.8.job">Outdoor faucet, Millgate</small><div class="stars" role="img" data-t-aria-label="reviews.stars" aria-label="5 out of 5 stars"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></div>
+<p data-t="reviews.items.8.text">A small job, but they treated it like a big one. The faucet has been dry all winter.</p>
+</li>
+</ul>
+<div class="arrows"><button type="button" data-t-aria-label="reviews.previous" aria-label="Previous reviews" data-move="-1"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" data-t-aria-label="reviews.next" aria-label="Next reviews" data-move="1"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div>
+</div>
+<svg class="edge edge-bottom" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V20C1290 44 1130 40 930 22S560 -4 330 20 90 40 0 26Z"></path></svg></section>
+<section class="faq" id="questions"><div class="wrap"><div class="head"><p class="kicker" data-t="faq.kicker">Common questions</p>
+<h2 data-t="faq.title">Good to know before you call</h2>
+</div>
+<div><details><summary><span data-t="faq.items.0.q">Is the quote really free?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.0.a">Yes. We quote small jobs by phone and visit for bigger ones. You only pay if you ask us to do the work.</p>
+</details>
+<details><summary><span data-t="faq.items.1.q">How soon can you come?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.1.a">Most repairs are booked within two working days. If water is running and you cannot stop it, call us and we will move things around.</p>
+</details>
+<details><summary><span data-t="faq.items.2.q">What should I do if a pipe bursts?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.2.a">Turn off the main valve, usually near the water meter. Open a faucet to drain the pipe, keep away from wet sockets, and call us.</p>
+</details>
+<details><summary><span data-t="faq.items.3.q">Do you charge for travel?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.3.a">Not in the towns listed on this page. Further away we agree a travel fee before we set off.</p>
+</details>
+<details><summary><span data-t="faq.items.4.q">Can I buy my own faucet or shower?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.4.a">Of course. Send us the model first so we can check that it fits your pipes.</p>
+</details>
+<details><summary><span data-t="faq.items.5.q">Do you guarantee the work?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.5.a">If a repair we made fails within twelve months, we come back and put it right at no charge.</p>
+</details>
+<details><summary><span data-t="faq.items.6.q">Do you work on weekends?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.6.a">We work Saturdays from 8 am to 2 pm. On Sundays we only come out for burst pipes and leaks that will not stop.</p>
+</details>
+<details><summary><span data-t="faq.items.7.q">How do I pay?</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></summary><p data-t="faq.items.7.a">By card or bank transfer once the job is done. For work over a week, we split the bill into stages.</p>
+</details>
+</div>
+</div>
+</section>
+<section class="area" id="area"><div class="wrap"><div><p class="kicker" data-t="area.kicker">Service area and hours</p>
+<h2 data-t="area.title">Close enough to come today</h2>
+<p data-t="area.text">We cover Alder Bay and every town within 25 miles. Not on the list? Call and ask.</p>
+<ul class="towns"><li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.0">Alder Bay</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.1">Foxley</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.2">Millgate</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.3">Harrow Lake</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.4">Old Ferry</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.5">Pine Hollow</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.6">Kestrel Point</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-t="area.towns.7">Upper Marsh</span></li>
+</ul>
+</div>
+<div class="hours"><h3 data-t="area.hoursTitle">Opening hours</h3>
+<dl><div><dt data-t="area.hours.0.day">Monday to Friday</dt><dd data-t="area.hours.0.time">7 am to 6 pm</dd></div>
+<div><dt data-t="area.hours.1.day">Saturday</dt><dd data-t="area.hours.1.time">8 am to 2 pm</dd></div>
+<div><dt data-t="area.hours.2.day">Sunday</dt><dd data-t="area.hours.2.time">Closed</dd></div>
+<div><dt data-t="area.hours.3.day">Burst pipes</dt><dd data-t="area.hours.3.time">Any time</dd></div>
+</dl><p data-t="area.address">Workshop: 18 Quay Lane, Alder Bay</p>
+<a class="tel" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="phone">(503) 555-0142</span></a></div>
+</div>
+</section>
+<section class="cta"><div class="wrap"><div class="panel"><svg viewBox="0 0 1280 450" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210C220 150 330 330 560 380S980 330 1280 450H0Z"></path><path d="M1280 0V260C1120 250 1060 130 900 110S620 60 560 0Z"></path></svg><div><p class="kicker" data-t="cta.kicker">Need a plumber?</p>
+<h2 data-t="cta.title">Tell us what is leaking</h2>
+<p data-t="cta.text">Send a few words or call. You get a clear price before any work starts.</p>
+<div class="acts"><a class="btn btn-main" href="#quote" data-t="cta.quote">Get a free quote</a><a class="btn btn-line" href="tel:+15035550142"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span data-t="cta.call">Call</span><span data-t="phone">(503) 555-0142</span></a></div>
+</div>
+</div>
+</div>
+</section>
+</main><footer class="foot"><svg class="edge edge-top" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V20C1290 44 1130 40 930 22S560 -4 330 20 90 40 0 26Z"></path></svg><div class="wrap"><div class="cols"><div><a class="logo" href="#top"><svg width="38" height="44" viewBox="0 0 38 44" aria-hidden="true"><path d="M19 1C19 1 3 17.5 3 27.4A16 16 0 0 0 35 27.4C35 17.5 19 1 19 1Z" fill="var(--blue)"></path><path d="M10 22h18v6h-5.7v9h-6.6v-9H10z" fill="#ffffff"></path></svg><span data-t="brand">Tillerby Plumbing</span></a><p data-t="footer.text">Plumbing repairs and installations for homes in and around Alder Bay.</p>
+<ul class="drops"><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg><span data-t="footer.points.0">Free quotes</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg><span data-t="footer.points.1">Twelve-month repair guarantee</span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg><span data-t="footer.points.2">Emergency calls answered any time</span></li>
+</ul>
+</div>
+<div><h3 data-t="footer.links">Quick links</h3>
+<ul><li><a href="#prices" data-t="nav.prices">Prices</a></li>
+<li><a href="#work" data-t="nav.work">Our work</a></li>
+<li><a href="#reviews" data-t="nav.reviews">Reviews</a></li>
+<li><a href="#questions" data-t="nav.questions">Questions</a></li>
+</ul>
+</div>
+<div><h3 data-t="footer.services">Our services</h3>
+<ul><li><a href="#services" data-t="services.items.0.name">Leaks and pipes</a></li>
+<li><a href="#services" data-t="services.items.1.name">Drains and toilets</a></li>
+<li><a href="#services" data-t="services.items.2.name">Water heaters</a></li>
+<li><a href="#services" data-t="services.items.3.name">Kitchens and baths</a></li>
+</ul>
+</div>
+<div><h3 data-t="footer.contact">Get in touch</h3>
+<a class="reach" href="tel:+15035550142"><span class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span><span><b data-t="footer.call">Call or text</b><span data-t="phone">(503) 555-0142</span></span></a><a class="reach" href="#area"><span class="dot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span><b data-t="footer.area">Service area</b><span data-t="footer.areaText">Within 25 miles of Alder Bay</span></span></a><a class="btn btn-main" href="#quote" data-t="nav.quote">Free quote</a></div>
+</div>
+<p class="legal" data-t="footer.rights">© 2026 Tillerby Plumbing. All rights reserved.</p>
+</div>
+</footer></div>
+<script>
+function phrase(text) {
+  if (text.length <= 18 || text.length > 40) return markWords(text);
+  return text.split(/(?<=[，。；？！])/).map((clause) => clause.length > 14 ? markWords(clause) : clause).join("");
+}
+function markWords(text) {
+  if (!("Segmenter" in Intl)) return text;
+  const han = /^[\u4e00-\u9fff]/, tiny = /^[的了着过们里上下在就都也还才又被把和与是到得地个台天条片圈下声单]$/;
+  let out = "", before = "";
+  for (const { segment } of new Intl.Segmenter("zh", { granularity: "word" }).segment(text)) {
+    if (han.test(segment) && han.test(before) && !tiny.test(segment) && segment.length + before.length > 2) out += "\u200B";
+    out += segment;
+    before = segment;
+  }
+  return out;
+}
+window.addEventListener("langchange", () => {
+  if (document.documentElement.lang === "zh-CN") document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = phrase(el.textContent); });
+});
+</script>
+<script>
+// Text and EN / 中文 switch for preview.html, driven by one `const CONTENT = {…}` block near the top of <head>.
+// Inline this file in a <script> after the page markup. Every text is `{ en: "…", zh: "…" }`, or a plain string
+// when both languages share it, so editing one language never touches the other.
+// - data-t="story.text1" fills an element; data-t-alt / -aria-label / -placeholder / -title fill an attribute.
+//   Lists use the index: data-t="drinks.0.name". An element whose text is "" is hidden.
+// - {brand} inside a text becomes CONTENT.brand. CONTENT.pageTitle is the browser tab, CONTENT.defaultLang the first language.
+// - Language order: ?lang= in the address, the visitor's last choice, CONTENT.defaultLang.
+// - Page scripts can call siteText("nav.open") and listen for the window event "langchange".
+// - A missing translation shows the other language and is listed in a bar on the owner's own computer only.
+//   A CONTENT block that does not parse always shows a bar, because the page would be empty otherwise.
+(function () {
+  function bar(message) {
+    const el = document.querySelector("[data-content-problem]") || document.body.appendChild(document.createElement("div"));
+    el.setAttribute("data-content-problem", "");
+    el.setAttribute("role", "alert");
+    el.style.cssText = "position:fixed;inset:auto 0 0 0;z-index:9999;padding:14px 20px;background:#7a1010;color:#fff;font:600 15px/1.5 system-ui,sans-serif";
+    el.textContent = message;
+  }
+
+  let content;
+  try { content = CONTENT; } catch (e) {}
+  if (!content) {
+    const line = window.contentErrorLine ? ` ${window.contentErrorLine}` : "";
+    bar(`内容区有写错的地方，页面显示不出来。请检查第${line || "?"} 行附近的引号和逗号。 / The CONTENT block has a typo near line${line || " ?"}. Check its quotes and commas.`);
+    return;
+  }
+
+  const ATTRS = ["alt", "aria-label", "placeholder", "title"];
+  const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const known = (l) => (l === "en" || l === "zh" ? l : null);
+  const missing = new Set();
+  let lang = "en";
+
+  const at = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), content);
+  function raw(path) {
+    const value = at(path);
+    if (typeof value === "string") return value;
+    const own = value && value[lang];
+    if (typeof own === "string" && (own || !(value.en || value.zh))) return own;
+    missing.add(`${path} (${lang})`);
+    return value ? value.en || value.zh : undefined;
+  }
+  window.siteText = (path) => raw(path)?.replaceAll("{brand}", () => raw("brand") ?? "");
+
+  function apply(next) {
+    lang = next;
+    missing.clear();
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-t]").forEach((el) => {
+      const text = siteText(el.dataset.t);
+      if (text === undefined) return;
+      el.textContent = text;
+      el.style.display = text ? "" : "none";
+    });
+    for (const attr of ATTRS) {
+      document.querySelectorAll(`[data-t-${attr}]`).forEach((el) => {
+        const text = siteText(el.getAttribute(`data-t-${attr}`));
+        if (text !== undefined) el.setAttribute(attr, text);
+      });
+    }
+    document.title = siteText("pageTitle") ?? "";
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    if (missing.size && local) bar(`内容区缺这些文字 / Missing in CONTENT: ${[...missing].join(", ")}`);
+    else document.querySelector("[data-content-problem]")?.remove();
+    window.dispatchEvent(new Event("langchange"));
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+    apply(b.dataset.lang);
+  }));
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  apply(known(new URLSearchParams(location.search).get("lang")) ?? known(saved) ?? known(content.defaultLang) ?? "en");
+})();
+</script>
+<script>
+document.querySelectorAll("[data-photo]").forEach((el) => {
+  const url = CONTENT.photos[el.dataset.photo], attr = el.tagName === "SOURCE" ? "srcset" : "src";
+  if (el.getAttribute(attr) !== url) el.setAttribute(attr, url);
+});
+document.querySelectorAll('a[href^="tel:"]').forEach((a) => { a.href = CONTENT.phoneLink; });
+
+const bar = document.querySelector("[data-bar]"), menu = document.querySelector("[data-menu]");
+const openMenu = (on) => { bar.classList.toggle("open", on); menu.setAttribute("aria-expanded", String(on)); };
+menu.addEventListener("click", () => openMenu(!bar.classList.contains("open")));
+document.getElementById("site-nav").addEventListener("click", () => openMenu(false));
+addEventListener("keydown", (e) => { if (e.key === "Escape") openMenu(false); });
+
+const row = document.querySelector("[data-row]");
+document.querySelectorAll("[data-move]").forEach((b) => b.addEventListener("click", () => scrollRow(row, Number(b.dataset.move))));
+
+const form = document.querySelector("[data-form]"), done = document.querySelector("[data-done]");
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const bad = checkQuote(form);
+  for (const name of ["name", "phone", "email", "message"]) {
+    form.elements[name].setAttribute("aria-invalid", String(bad.includes(name)));
+    document.getElementById(`quote-${name}-error`).hidden = !bad.includes(name);
+  }
+  if (bad.length) return form.elements[bad[0]].focus();
+  // Send new FormData(form) to your inbox or form service here, then show the message below.
+  form.hidden = true;
+  done.hidden = false;
+  document.getElementById("quote").scrollIntoView({ block: "start" });
+});
+document.querySelector("[data-again]").addEventListener("click", () => { form.hidden = false; done.hidden = true; });
+</script>
+</body>
+</html>

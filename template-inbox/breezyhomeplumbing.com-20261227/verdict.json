@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "106675f9a95f133732366e2a33e70d236c6f54246a1b1823a43a77c18283a12e",
+      "files": {
+        "preview.html": "a97db86460c79985f4f02fe8b23a38f44810885dce5df96d5a0f26100476984f",
+        "App.tsx": "265ac12bcdfe391780200c0f256345f3ede209d2a695b96473eb6cd9d0a06a6d",
+        "prompt.md": "e1b601db373d60dcc15c1684b74e25c91485e35354489950bb8d07e90b7a8188",
+        "cover.webp": "b0b263227316013aa1c731bae718cec3471dfff790590083c5b95cad781adc88",
+        "meta.json": "12cd4396015173ab5738afa4e142ca3f299f9bb2ddb09f767290559fa89975ee"
+      },
+      "startedAt": "2026-12-27T15:03:42.800Z",
+      "selfTest": {
+        "at": "2026-12-27T15:03:42.795Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "breezyhomeplumbing.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 116091,
+              "preview.zip": null,
+              "cover.webp": 54668
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 305,
+              "pageWeightBytes": 906834
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Tillerby Plumbing",
+                "Tillerby"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 73,
+              "sourceImages": 67
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 782614
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-27T15:04:00.652Z",
+        "score": 98.4375,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "区块/#4→6 高度"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-27T15:04:18.688Z",
+        "files": {
+          "first-1440.png": "fedf5819df27bb6342d2c24d11c9d7e1e0594d03c9e1c2ead51db71b936e1ea0",
+          "full-1440.png": "7d81789374ef75c1c7b22b69e3d2affb5f936a21aac6f6bcc91ed030ece3e99d",
+          "dense-1440.png": "2f4bc8b449a79814080ce553d9cfabbf77339ae219547c733a0f365f88722fd0",
+          "zh-full-1440.png": "7eb96db74d1f91f08db5da5598f4dfd0d3f2910975bee3718ec6ec340d080470",
+          "first-390.png": "adf4eb43f71e9cf62a15e67d5b14ee2ceec688dff080cc89107e279b2f7971fa",
+          "full-390.png": "202ab75f6e03ea3a741d33ee8b587014d946a02ab61084316946f0de9152a765",
+          "dense-390.png": "4c2f61d2360ef77ad9eb0c6b3b85786522f24a3df235d7b387ff9cc296f78ca8",
+          "zh-full-390.png": "40d1ca84de00749c66e48314275f86788d155a952ad06760febd0e08d6251b01"
+        }
+      },
+      "review": {
+        "at": "2026-12-27T15:06:09.951Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-390.png",
+                "where": "「从接电话到擦干地面」标题下的正文，约 y=3270",
+                "why": "第二行在「我们」后提前断开，右侧留出约两个字的缺口，「我们 / 会用」被拆到两行，段落右边参差"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 2,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "客户评价和营业时间卡片之间，约 y=4670–5540",
+                "why": "近 870px 高的整屏空白，没有任何标题或内容"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "价格卡片下方到评价区块，约 y=5190–7400",
+                "why": "连续约 2200px 空白，手机上要滑过两屏半什么都没有"
+              },
+              {
+                "shot": "full-390.png",
+                "where": "评价区块和营业时间卡片之间，约 y=8100–9325",
+                "why": "又一段约 1200px 的空白，下半页节奏完全断掉"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 3,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "价格卡片和评价区块之间，约 y=5190–7400",
+                "why": "桌面版在这个位置的六张完工案例照片，手机版一张都没有显示"
+              },
+              {
+                "shot": "zh-full-390.png",
+                "where": "价格卡片和评价区块之间，约 y=4800–7000",
+                "why": "中文手机版同样缺少全部六张案例照片，整页只剩首屏背景和一张师傅照片"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "四张评价卡片的姓名和正文",
+                "why": "文字是纯黑和中性灰，而全页其他标题、正文和卡片都是深蓝紫色，这一块像另一套样式"
+              }
+            ]
+          },
+          "finish": {
+            "score": 1,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "营业时间下方的蓝色横幅，约 y=6020–6440",
+                "why": "只有渐变和波浪底，没有标题、文字或按钮，是一个空盒子"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "页脚，约 y=6540–6880",
+                "why": "版权行以上全空，没有 logo、链接或联系方式"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "营业时间卡片左侧，约 y=5540–5950",
+                "why": "左栏完全空白，卡片孤零零靠在右边；导航里的「Questions」和「Service area」在整页里也找不到对应内容"
+              },
+              {
+                "shot": "dense-390.png",
+                "where": "评价区块上半部，约 y=30–335",
+                "why": "桌面版有的「Reviews」小标题、大标题和说明都没有显示，卡片上方空出约 300px"
+              }
+            ]
+          }
+        },
+        "total": 14,
+        "min": 1,
+        "pass": false
+      }
+    },
+    {
+      "round": 2,
+      "digest": "a472a5288ca375fe1492fb94d6ecf9ca5ed897f9074086c60b628fb2f6ed188b",
+      "files": {
+        "preview.html": "412847c0869d2d5e4a4e0df21a21630b1de6ab2826b1b25368e2d60325e95539",
+        "App.tsx": "1a9a6f76859efbeb7910b3e0e3cf6fb6e37aa87a7c840bbeed0f060040aeeba3",
+        "prompt.md": "b2f06fe8efc00b7a3db284ba1b46f6a2f09050ad37a58e5fbfc2924245352f9d",
+        "cover.webp": "f180def6b0abd7799f7ff30c313031a323f39a15fff8b1900d94a68410adbf59",
+        "meta.json": "12cd4396015173ab5738afa4e142ca3f299f9bb2ddb09f767290559fa89975ee"
+      },
+      "startedAt": "2026-12-27T15:11:28.977Z",
+      "selfTest": {
+        "at": "2026-12-27T15:11:28.772Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "breezyhomeplumbing.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 116462,
+              "preview.zip": null,
+              "cover.webp": 54666
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 333,
+              "pageWeightBytes": 907207
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Tillerby Plumbing",
+                "Tillerby"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 73,
+              "sourceImages": 67
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 783000
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-27T15:11:45.882Z",
+        "score": 87.5,
+        "pass": false,
+        "mode": "map",
+        "reasons": [
+          "得分 87.5 < 98",
+          "关键项 WARN:色板/文字色 2"
+        ],
+        "warns": [
+          "色板/文字色 2",
+          "区块/#0→0 动效",
+          "区块/#1→1 动效",
+          "区块/#2→2 动效",
+          "区块/#3→5 动效",
+          "区块/#4→6 高度",
+          "区块/#5→8 动效",
+          "区块/#6→9 动效"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-27T15:12:05.381Z",
+        "files": {
+          "first-1440.png": "995cce7e73849e2a1a5cc1680a9dab1a1d1884aa01a3b5453d8b3d2b115f1c22",
+          "full-1440.png": "da82d0e712f8526a64843545f61075c2d71658ef3b1625430512108710ae0095",
+          "dense-1440.png": "24a763effe73ebdb166ba203e16d98d830db9ad53db86e080a04b2bd14899167",
+          "zh-full-1440.png": "d90a5e0e8438bc80aa30fe047de8ef4ef5d312c347d0514d4faa687ae55736eb",
+          "first-390.png": "9b815e998fc457d55f365998a2464dd6c6a931adb6b662503cdaa69033e78c9b",
+          "full-390.png": "318325786dbedd9530be64992a2cb66665dc5162ede1a3a425bc4bf2a7fb096c",
+          "dense-390.png": "f4278f0ba1e4412a932d2c56e22bf210428271783e2378c13f30e9c98907424b",
+          "zh-full-390.png": "4e6299ef7edbe10dc436f7ddcb0e15ada756a25d385cde6a438c425586825780"
+        }
+      },
+      "review": {
+        "at": "2026-12-27T15:14:19.327Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-390.png",
+                "where": "「关于 Tillerby Plumbing」区块的正文段落",
+                "why": "中文断行不好看：「走 / 之前」被拆到两行，「就由谁 / 动手修」也从语义中间断开；1440 宽同一段也把「讲 / 明白」拆开"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「Service area and hours」区块左栏，地名列表右侧到营业时间卡片之间",
+                "why": "两列地名只占到约 390px 处，右边到卡片（840px）空出约 450px，左轻右重，比其他双栏区块松散"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "首屏背景",
+                "why": "手机上照片几乎被深蓝遮罩盖没，只剩模糊的管件纹理，看不出在修水管，首屏失去了桌面版的真实照片感"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "常见问题列表，对比上方评价卡片和下方营业时间卡片",
+                "why": "问答条是约 8px 的小圆角加较深的浅蓝描边，其他卡片是约 20px 以上的大圆角加浅灰描边，关于区块的照片圆角又大到约 50px，圆角不成一套"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "页脚「Get in touch」一栏",
+                "why": "标题短线到第一个图标只有约 14px，明显比旁边两栏链接到短线的距离紧；图标、地址和橙色按钮也挤在一起，不如其他栏从容"
+              },
+              {
+                "shot": "first-1440.png",
+                "where": "首屏文字左边和报价卡片右边",
+                "why": "首屏内容从 96px 开始、到 1344px 结束，导航栏和下面所有区块是 80px 到 1360px，左右边线各差 16px，没有对齐"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    },
+    {
+      "round": 3,
+      "digest": "6ec693b5261e4cdeed13b16bf1ee43bcac302490f648b6d0348aac1f0c50be8f",
+      "files": {
+        "preview.html": "4650add9daeacae3fe7c24e8cfed41561886e339246111051938677b6f071bea",
+        "App.tsx": "46d2cdac2a15eeb066c35a7632948038ca5c679ed68fba5c6741f732ff43d000",
+        "prompt.md": "5358e00ab71145efdf27877e911731fbf754d77616ae7ad5c69410e2490149bc",
+        "cover.webp": "fb3223ce757102f74e8d6f67347310cd36f07aeb8c8a163610761f285f1f578b",
+        "meta.json": "12cd4396015173ab5738afa4e142ca3f299f9bb2ddb09f767290559fa89975ee"
+      },
+      "startedAt": "2026-12-27T15:21:44.783Z",
+      "selfTest": {
+        "at": "2026-12-27T15:21:44.776Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "breezyhomeplumbing.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 116928,
+              "preview.zip": null,
+              "cover.webp": 55038
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 422,
+              "pageWeightBytes": 907670
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Tillerby Plumbing",
+                "Tillerby"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 73,
+              "sourceImages": 67
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 783459
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-27T15:22:02.999Z",
+        "score": 98.4375,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "区块/#4→6 高度"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-27T15:22:23.105Z",
+        "files": {
+          "first-1440.png": "056ee459fcfc76ceae670d42d47c4b91771cf0769c9c39790918566d5d0e5b1f",
+          "full-1440.png": "7beb84f34b39140661a9bede77afd0862c3b1b4f4e411cab1abd03d0e0cde3e1",
+          "dense-1440.png": "0ae45d3d152cb04c81bf37bde6fb6c21f278870d7a738b2e6331c20d74460bc7",
+          "zh-full-1440.png": "88c5a91394390d3244910182162da7427ebabb3277c31da9c38169039af7a010",
+          "first-390.png": "453c6acb284a1609aecd5cbb878a077741111d2354865f944d33857349c49224",
+          "full-390.png": "abe1c3f0e530dedc3b6c3657a3182e27d11b64ed57d1a3f7382d1ab6b628d47e",
+          "dense-390.png": "5d49195efa163550cb9e66026cd38dc1a572f696f5fe01a542bce774deff996b",
+          "zh-full-390.png": "60431a52e8a244382bd95b30f0dc5c92dd1e06a46b0ebc5b9833d45fb451ffea"
+        }
+      },
+      "review": {
+        "at": "2026-12-27T15:25:01.656Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 5,
+            "deductions": []
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "服务卡片到关于照片之间,对比常见问题最后一条到营业时间卡片之间",
+                "why": "同样是浅色底上相邻两个区块,前者间距约 104px,后者约 132px,节奏不一致"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "first-390.png",
+                "where": "首屏背景照片",
+                "why": "手机裁切后上半屏只剩压暗的模糊工装布料,手和管件被按钮和表单挡住,看不出是在修水管,照片几乎没起作用"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "客户评价卡片和常见问题条目,对比服务卡片",
+                "why": "评价和问题的文字是纯黑,其他区块都是深蓝紫;描边也不统一:评价卡细浅线,服务卡较粗浅灰线,问题条目较粗浅蓝线"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "评价卡片下方的左右箭头",
+                "why": "四张卡已完整排满一行,没有露出下一张,也没有页码;两个箭头样式相同,看不出还有没有内容、是否到头"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "页脚「Get in touch」一栏",
+                "why": "圆形图标紧贴标题下划线,约 13px,比旁边两栏链接到下划线的距离挤"
+              }
+            ]
+          }
+        },
+        "total": 21,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}

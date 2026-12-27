@@ -1,0 +1,302 @@
+{
+  "source": {
+    "capturedAt": "2026-12-27",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "来源网址只写在 README"
+  },
+  "meta": {
+    "title": "Tillerby · Local Plumber & Home Repair Website",
+    "scope": "site",
+    "category": "其他",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "navy": "#0e396b",
+      "ink": "#292a5f",
+      "blue": "#1f69ae",
+      "sky": "#c4ebff",
+      "accent": "#ec8922",
+      "accentHover": "#ffae5a",
+      "onAccent": "#1b1c4a",
+      "pale": "#e9f7fe",
+      "page": "#f6fafd",
+      "surface": "#ffffff",
+      "strong": "#101014",
+      "muted": "#5f5f66"
+    },
+    "fonts": {
+      "heading": {
+        "original": "Poppins",
+        "replacement": "Gabarito",
+        "reason": "圆润、有招牌感，避开常见模板字"
+      },
+      "body": {
+        "original": "Poppins / DM Sans",
+        "replacement": "Hanken Grotesk"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 800",
+        "body": "Noto Sans SC 400/500",
+        "reason": "配粗圆的英文标题，中文加粗到 800 才压得住"
+      }
+    },
+    "type": {
+      "h1": "20/600",
+      "hero h2": "60/600 lh1.12 -0.02em (390: 44)",
+      "h2": "48/600 (390: 36)",
+      "h3": "22/700",
+      "lede": "24/400",
+      "body": "17/400",
+      "button": "16/600"
+    },
+    "layout": {
+      "containerMaxWidth": "1280px",
+      "gutter": "24px (<700: 16px)"
+    },
+    "radius": {
+      "pill": "50px",
+      "card": "20px",
+      "panel": "25px",
+      "review": "16px",
+      "faq": "16px"
+    },
+    "shadow": {
+      "quote": "2px 4px 10px rgba(0,0,0,.22)"
+    },
+    "buttons": {
+      "primary": "44px, 50px radius, #1b1c4a on #ec8922, hover #ffae5a",
+      "secondary": "44px, 2px outline, hover #ec8922"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "按钮、输入框、图标圆底都是 50px 圆角",
+      "evidence": [
+        "hero",
+        "prices",
+        "footer"
+      ]
+    },
+    {
+      "rule": "每段标题上方一行蓝色小标题",
+      "evidence": [
+        "services",
+        "reviews",
+        "faq"
+      ]
+    },
+    {
+      "rule": "白卡片配 2px 浅边，没有阴影",
+      "evidence": [
+        "services",
+        "faq",
+        "area"
+      ]
+    },
+    {
+      "rule": "浅蓝区块上下用波浪过渡",
+      "evidence": [
+        "hero",
+        "reviews",
+        "footer"
+      ]
+    },
+    {
+      "rule": "橙色只给主按钮、勾选、星星和小图标",
+      "evidence": [
+        "全站"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "访客急着找人修",
+      "decision": "电话和报价按钮放首屏并多处重复",
+      "reason": "不用找",
+      "evidence": "导航、首屏、价格、行动区、页脚",
+      "restraint": false
+    },
+    {
+      "trigger": "卡片要分层",
+      "decision": "浅边线，不加阴影",
+      "reason": "浅底上更清楚",
+      "evidence": "服务卡、问题",
+      "restraint": true
+    },
+    {
+      "trigger": "页面要好改",
+      "decision": "普通滚动，不做入场动画",
+      "reason": "换内容后不会坏",
+      "evidence": "原站没有滚动入场",
+      "restraint": true
+    },
+    {
+      "trigger": "可信",
+      "decision": "不写证书、奖项、客户数",
+      "reason": "编的会误导",
+      "evidence": "页面没有这些内容",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "lift": "buttons, arrows, service cards rise 2px, 300ms",
+      "primaryButton": "background → #ffae5a, 300ms",
+      "secondaryButton": "background → #ec8922, 300ms"
+    },
+    "sticky": [],
+    "pointer": []
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "layout": "文字 + 444px 报价卡，波浪底边",
+      "heightAt1440": 900,
+      "origin": "原站有"
+    },
+    {
+      "role": "services",
+      "layout": "居中标题 + 4 张卡片",
+      "heightAt1440": 599,
+      "origin": "原站有"
+    },
+    {
+      "role": "about",
+      "layout": "左图右文两栏",
+      "heightAt1440": 816,
+      "origin": "原站有"
+    },
+    {
+      "role": "steps + prices",
+      "layout": "左三步，右价格卡",
+      "heightAt1440": 706,
+      "origin": "新增"
+    },
+    {
+      "role": "work",
+      "layout": "3×2 照片网格",
+      "heightAt1440": 1028,
+      "origin": "新增"
+    },
+    {
+      "role": "reviews",
+      "layout": "横向一排 9 张，露 4 张",
+      "heightAt1440": 671,
+      "origin": "原站有"
+    },
+    {
+      "role": "faq",
+      "layout": "8 条折叠问题，764px 宽",
+      "heightAt1440": 801,
+      "origin": "原站有"
+    },
+    {
+      "role": "area + hours",
+      "layout": "左城镇清单，右营业时间卡",
+      "heightAt1440": 546,
+      "origin": "新增"
+    },
+    {
+      "role": "cta",
+      "layout": "1280px 渐变面板",
+      "heightAt1440": 487,
+      "origin": "原站有"
+    },
+    {
+      "role": "footer",
+      "layout": "四栏",
+      "heightAt1440": 451,
+      "origin": "原站有"
+    }
+  ],
+  "responsive": {
+    "nav": "1240px 以下收成菜单按钮",
+    "grids": "4 → 2 → 1；3 → 2 → 1",
+    "h": "60 → 50 → 44"
+  },
+  "assets": [
+    {
+      "slot": "hero / heroPhone",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop",
+      "credit": "Photo by Sergei Starostin on Pexels, https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "about",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/32497162/pexels-photo-32497162.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1200&fit=crop",
+      "credit": "Photo by Kathleen Austin Kuhn on Pexels, https://www.pexels.com/photo/senior-man-conducting-bathroom-inspection-with-device-32497162/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/31913354/pexels-photo-31913354.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Smart Renovations on Pexels, https://www.pexels.com/photo/modern-white-kitchen-with-large-island-and-sink-31913354/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/36777589/pexels-photo-36777589.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Curtis Adams on Pexels, https://www.pexels.com/photo/elegant-modern-bathroom-interior-with-shower-36777589/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/5502226/pexels-photo-5502226.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Curtis Adams on Pexels, https://www.pexels.com/photo/white-ceramic-bathtub-near-wooden-windows-with-shutters-5502226/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work4",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/3946665/pexels-photo-3946665.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Barion McQueen on Pexels, https://www.pexels.com/photo/white-ceramic-sink-with-stainless-steel-faucet-3946665/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work5",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7616654/pexels-photo-7616654.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Erik Mclean on Pexels, https://www.pexels.com/photo/stainless-steel-faucet-near-white-window-blinds-7616654/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work6",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/38483624/pexels-photo-38483624.jpeg?auto=compress&cs=tinysrgb&w=840&h=560&fit=crop",
+      "credit": "Photo by Peter Vang on Pexels, https://www.pexels.com/photo/modern-white-tiled-bathroom-interior-design-38483624/",
+      "license": "Pexels License"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "字体",
+      "original": "Poppins",
+      "replacement": "Gabarito + Hanken Grotesk"
+    },
+    {
+      "what": "吉祥物 logo 与车身照片",
+      "replacement": "自画水滴标志 + 图库照片"
+    },
+    {
+      "what": "评价人头像与 Google 标志",
+      "replacement": "去掉"
+    }
+  ]
+}
