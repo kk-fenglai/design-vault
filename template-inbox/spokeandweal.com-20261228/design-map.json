@@ -1,0 +1,388 @@
+{
+  "source": {
+    "capturedAt": "2026-12-28",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "来源网址只写在 README"
+  },
+  "meta": {
+    "title": "Tansy Row · Local Hair & Beauty Salon Website",
+    "scope": "site",
+    "category": "其他",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "ink": "#0a0a0a",
+      "cream": "#faf7f2",
+      "sand": "#f2ede3",
+      "accent": "#8f452b",
+      "accentLight": "#dfa184"
+    },
+    "fonts": {
+      "heading": {
+        "original": "Instrument Serif",
+        "replacement": "Belleza",
+        "reason": "粗细对比像美发杂志标题，避开常见的 AI 模板衬线"
+      },
+      "body": {
+        "original": "Inter",
+        "replacement": "Figtree"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 500",
+        "body": "Noto Sans SC 400/500/600",
+        "reason": "宋体标题配细笔画英文，正文用黑体好读"
+      }
+    },
+    "type": {
+      "h1": "64/400 lh1.04 (390: 41)",
+      "h2": "56/400 (390: 38)",
+      "h3": "28/400",
+      "body": "16.5/400",
+      "button": "16/600"
+    },
+    "layout": {
+      "containerMaxWidth": "1360px",
+      "gutter": "64px (<1200: 40px, <700: 20px)"
+    },
+    "radius": {
+      "pill": "999px",
+      "sheet": "4px",
+      "field": "4px"
+    },
+    "shadow": {
+      "sheet": "0 24px 60px -28px rgb(10 10 10 / .45)"
+    },
+    "buttons": {
+      "primary": "50px pill, #0a0a0a on #faf7f2, hover #dfa184",
+      "secondary": "50px pill, 1px outline 45%, hover full"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "按钮全圆角，照片和表单直角或 4px",
+      "evidence": [
+        "hero",
+        "services",
+        "booking"
+      ]
+    },
+    {
+      "rule": "黑、奶油、沙色三种底交替",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "标题左、说明右，两栏对齐",
+      "evidence": [
+        "prices",
+        "work"
+      ]
+    },
+    {
+      "rule": "分组只用 1px 细线，不用卡片框",
+      "evidence": [
+        "about",
+        "prices",
+        "reviews",
+        "faq"
+      ]
+    },
+    {
+      "rule": "铜色只给价格、星星、图标和小标题",
+      "evidence": [
+        "about",
+        "prices",
+        "reviews"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "访客想约时间",
+      "decision": "预约按钮固定在导航并多处重复",
+      "reason": "滚到哪都能约",
+      "evidence": "导航、首屏、价格、咨询、页脚",
+      "restraint": false
+    },
+    {
+      "trigger": "访客看中某项服务或某位发型师",
+      "decision": "链接直接带着选择跳到表单",
+      "reason": "少填一步",
+      "evidence": "服务卡、发型师",
+      "restraint": false
+    },
+    {
+      "trigger": "页面要好改",
+      "decision": "普通滚动，不做入场动画",
+      "reason": "换内容后不会坏",
+      "evidence": "内容从不隐藏",
+      "restraint": true
+    },
+    {
+      "trigger": "可信",
+      "decision": "不写证书、奖项、客户数",
+      "reason": "编的会误导",
+      "evidence": "页面没有这些内容",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "button": "rise 2px, 300ms",
+      "photo": "scale 1.03, 600ms",
+      "arrow": "4px right, 300ms"
+    },
+    "sticky": [
+      "nav"
+    ],
+    "pointer": []
+  },
+  "sections": [
+    {
+      "role": "hero",
+      "layout": "左文字，右照片铺到边，一屏高",
+      "heightAt1440": 900,
+      "origin": "原站有"
+    },
+    {
+      "role": "strip",
+      "layout": "一行：营业日 + 地址",
+      "heightAt1440": 98,
+      "origin": "原站有"
+    },
+    {
+      "role": "about",
+      "layout": "12 栏，标题 + 两段 + 三项",
+      "heightAt1440": 613,
+      "origin": "原站有"
+    },
+    {
+      "role": "services",
+      "layout": "4 张照片卡",
+      "heightAt1440": 816,
+      "origin": "原站有"
+    },
+    {
+      "role": "team",
+      "layout": "左文字，右 2×2 圆形照片",
+      "heightAt1440": 869,
+      "origin": "原站有"
+    },
+    {
+      "role": "room photo",
+      "layout": "全宽照片",
+      "heightAt1440": 720,
+      "origin": "原站有"
+    },
+    {
+      "role": "prices",
+      "layout": "四组价格，两栏",
+      "heightAt1440": 833,
+      "origin": "原站有"
+    },
+    {
+      "role": "work",
+      "layout": "6 张照片，两张加高",
+      "heightAt1440": 931,
+      "origin": "新增"
+    },
+    {
+      "role": "reviews",
+      "layout": "左标题，右 2×2",
+      "heightAt1440": 696,
+      "origin": "原站是媒体报道，改成评价"
+    },
+    {
+      "role": "free talk",
+      "layout": "全宽照片压字",
+      "heightAt1440": 700,
+      "origin": "原站有"
+    },
+    {
+      "role": "faq",
+      "layout": "左标题，右 6 条折叠",
+      "heightAt1440": 716,
+      "origin": "新增"
+    },
+    {
+      "role": "booking + address",
+      "layout": "左表单，右地址和营业时间",
+      "heightAt1440": 777,
+      "origin": "原站有"
+    },
+    {
+      "role": "footer",
+      "layout": "两栏 + 两组链接",
+      "heightAt1440": 385,
+      "origin": "原站有"
+    }
+  ],
+  "responsive": {
+    "nav": "全宽度都用菜单按钮",
+    "grids": "4 → 2 → 1；作品 4 → 2",
+    "h": "64 → 52 → 41"
+  },
+  "assets": [
+    {
+      "slot": "hero / heroPhone",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7755534/pexels-photo-7755534.jpeg?auto=compress&cs=tinysrgb&w=1400&h=1260&fit=crop&crop=right",
+      "credit": "Photo by RDNE Stock project on Pexels, https://www.pexels.com/photo/7755534/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "service1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7755222/pexels-photo-7755222.jpeg?auto=compress&cs=tinysrgb&w=640&h=720&fit=crop",
+      "credit": "Photo by RDNE Stock project on Pexels, https://www.pexels.com/photo/7755222/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "service2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/2799605/pexels-photo-2799605.jpeg?auto=compress&cs=tinysrgb&w=640&h=720&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/2799605/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "service3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7755542/pexels-photo-7755542.jpeg?auto=compress&cs=tinysrgb&w=640&h=720&fit=crop",
+      "credit": "Photo by RDNE Stock project on Pexels, https://www.pexels.com/photo/7755542/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "service4",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7755520/pexels-photo-7755520.jpeg?auto=compress&cs=tinysrgb&w=640&h=720&fit=crop",
+      "credit": "Photo by RDNE Stock project on Pexels, https://www.pexels.com/photo/7755520/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/3993464/pexels-photo-3993464.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop",
+      "credit": "Photo by cottonbro studio（文件署名 Anna Avilova） on Pexels, https://www.pexels.com/photo/3993464/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/20302331/pexels-photo-20302331.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop&crop=top",
+      "credit": "Photo by Ben Khatry on Pexels, https://www.pexels.com/photo/20302331/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7755526/pexels-photo-7755526.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop",
+      "credit": "Photo by RDNE Stock project on Pexels, https://www.pexels.com/photo/7755526/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team4",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/8468140/pexels-photo-8468140.jpeg?auto=compress&cs=tinysrgb&w=480&h=480&fit=crop&crop=top",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/8468140/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "salon",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7750098/pexels-photo-7750098.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      "credit": "Photo by Max Vakhtbovych on Pexels, https://www.pexels.com/photo/7750098/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/5301009/pexels-photo-5301009.jpeg?auto=compress&cs=tinysrgb&w=640&h=1240&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/5301009/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/13543276/pexels-photo-13543276.jpeg?auto=compress&cs=tinysrgb&w=640&h=640&fit=crop&crop=top",
+      "credit": "Photo by Mathilde Langevin on Pexels, https://www.pexels.com/photo/13543276/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/7440129/pexels-photo-7440129.jpeg?auto=compress&cs=tinysrgb&w=640&h=560&fit=crop&crop=left",
+      "credit": "Photo by 文件署名 Nadezhda Diskant on Pexels, https://www.pexels.com/photo/7440129/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work4",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/3993465/pexels-photo-3993465.jpeg?auto=compress&cs=tinysrgb&w=640&h=1240&fit=crop",
+      "credit": "Photo by cottonbro studio（文件署名 Anna Avilova） on Pexels, https://www.pexels.com/photo/3993465/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work5",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/3356151/pexels-photo-3356151.jpeg?auto=compress&cs=tinysrgb&w=640&h=560&fit=crop",
+      "credit": "Photo by Engin Akyurt on Pexels, https://www.pexels.com/photo/3356151/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "work6",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/20765765/pexels-photo-20765765.jpeg?auto=compress&cs=tinysrgb&w=640&h=640&fit=crop",
+      "credit": "Photo by Mehrab Zahedbeigi on Pexels, https://www.pexels.com/photo/20765765/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "consult",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/3992863/pexels-photo-3992863.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Photo by cottonbro studio（文件署名 Anna Avilova） on Pexels, https://www.pexels.com/photo/3992863/",
+      "license": "Pexels License"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "字体",
+      "original": "Instrument Serif + Inter",
+      "replacement": "Belleza + Figtree"
+    },
+    {
+      "what": "强调色",
+      "original": "青铜 #83643a",
+      "replacement": "铜红 #8f452b"
+    },
+    {
+      "what": "视频区",
+      "replacement": "店内照片"
+    },
+    {
+      "what": "媒体报道",
+      "replacement": "示例评价"
+    }
+  ]
+}

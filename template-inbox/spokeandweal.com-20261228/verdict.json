@@ -1,0 +1,587 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "576f7f96ff1087fd9907f467186d920bdaf86b537347b30b26e71f725130ba2d",
+      "files": {
+        "preview.html": "b37ff994f4a5695419321d3f851b78c2fc983c25a23c657a29def64b242f3371",
+        "App.tsx": "5c6bfc52bd3f89a1e7181dea5a97cc1f3db6f461e44cbbe0e40577005d51c8e8",
+        "prompt.md": "a9104a8e122f8d3d3717e1ed0ae796ec1426fec542aaf38b11a6fb9aebd5ce2b",
+        "cover.webp": "16819a4d9928f5186b16ff43f17e8bccf059682b287ecab49a0b610296eda93e",
+        "meta.json": "6ec94f45e59bd79df1479da7239266042a0e0ac5675a4f1b0eeb45677b4b0446"
+      },
+      "startedAt": "2026-12-28T18:29:50.617Z",
+      "selfTest": {
+        "at": "2026-12-28T18:29:50.610Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "spokeandweal.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 97389,
+              "preview.zip": null,
+              "cover.webp": 42070
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 339,
+              "pageWeightBytes": 1273956
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Tansy Row"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 31,
+              "sourceImages": 13
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1149834
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-28T18:30:05.113Z",
+        "score": 100,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-28T18:30:26.630Z",
+        "files": {
+          "first-1440.png": "0e70f3f94c417426aefd589536407bd6414e3af62781211f280b66796c00ce27",
+          "full-1440.png": "5a5642fc3ad517a4fa65acbbc3bc684ec70fd6810cbebcbe2b5c0964fdabb664",
+          "dense-1440.png": "e8bf3e028920dc148e0d0447b71043520edcef32bab8e0600faf4dcf0a0603e2",
+          "zh-full-1440.png": "0bff1792c5fc8c6b2b99cc8b67067e9c4fd766be7228ed569cc5cc8a129efb76",
+          "first-390.png": "6d5c823846017c06cd8ede0fd43b991dfc9f56a3246c078310f07ead132d9dc7",
+          "full-390.png": "f0c5264e459676dea784b728e92bc58a505ebf149817db751f87d0df67008520",
+          "dense-390.png": "4731673c625a85dd06234689864588d41d12409daf8a2f710ac40affa24dde26",
+          "zh-full-390.png": "25dca1bb9f6e6bcc944656e72becd610863846df2f65b5d0d53f88ab9c7dccbc"
+        }
+      },
+      "review": {
+        "at": "2026-12-28T18:32:45.657Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 5,
+            "deductions": []
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-390.png",
+                "where": "Book your visit 的白色表单卡片左右两边",
+                "why": "卡片离屏幕边 16px,上方标题和下方 Find us、营业时间、按钮都是 20px,卡片左右各多出 4px,边距不一致,看起来像没对齐"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Thinking about a big change? 横幅照片右侧,顾客头后的镜子旁(约 y=6780)",
+                "why": "背景里有发光的字母招牌,虽然虚化但仍能看出是文字,属于照片里的可读文字"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "Recent work 六张作品照片(约 y=5100–5700)",
+                "why": "米白逆光、大红门框、大红毛巾、深黑店内、冷灰、粉蓝背景挤在一组,色温和明暗差别大,两处大红和全页的米色、黑色、赭色配色抢眼打架"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "dense-1440.png",
+                "where": "左侧标题 Book your visit 和右侧 Find us 的顶部",
+                "why": "右栏从约 y=108 开始,左侧大标题从约 y=142 才开始,两栏顶部错开约 35px,左上角空出一块,像没对齐"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "预约到店表单的「日期」输入框",
+                "why": "中文版里仍显示英文占位 mm/dd/yyyy,和旁边的「请选择时间」不一致"
+              }
+            ]
+          }
+        },
+        "total": 21,
+        "min": 4,
+        "pass": true
+      }
+    },
+    {
+      "round": 2,
+      "digest": "b66f50572c9cfe415b763cd2e4e6c1596875060f4262a8e6afeb4746e96d4254",
+      "files": {
+        "preview.html": "92b02db3feb62112bfce89e4208487b8a64f3e0781feb3024734d4a79d09714d",
+        "App.tsx": "d6681130c2d304b2dd99b9d0347ee619ceec433c9d622c98f13d9e24856a36d8",
+        "prompt.md": "89983c2dcf479d79265c36c0e4a44d0ccc094929b4d0548340c7b3479f1848b8",
+        "cover.webp": "729fcf585dd168b0554dfd7330a25c936c4fc3ea79a1bcd9df8bf67312b33b6c",
+        "meta.json": "6ec94f45e59bd79df1479da7239266042a0e0ac5675a4f1b0eeb45677b4b0446"
+      },
+      "startedAt": "2026-12-28T18:38:21.103Z",
+      "selfTest": {
+        "at": "2026-12-28T18:38:21.095Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "spokeandweal.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 98630,
+              "preview.zip": null,
+              "cover.webp": 40080
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 600,
+              "pageWeightBytes": 1319605
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Tansy Row"
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 31,
+              "sourceImages": 13
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1195488
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-28T18:38:37.780Z",
+        "score": 100,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-28T18:39:00.645Z",
+        "files": {
+          "first-1440.png": "d7c7ff0617cd8c5c7191ed2c67609e976bb192c6afbb6641b19a50e95afc0430",
+          "full-1440.png": "150ab1726e51eab660379f32cd472863520774cdf2b42ce4fa3e6ac967dbf287",
+          "dense-1440.png": "31e95b4856ab7d25cd60aac7475be4e77e7c161765db4faab30a879576650ba6",
+          "zh-full-1440.png": "f7749fb12a6b57d693d04a32352af128577025bd655be817c7c4b132e4b6ac00",
+          "first-390.png": "c2c7c0514c625b9bdf96f52478eb9e9afaaf29becefbbdc270bdff0e5efd6e9a",
+          "full-390.png": "40bcb2f4e1acdaf84990812dce54223a0d36dc7e8450e990a3ad1c1b45785f85",
+          "dense-390.png": "cf34995bea88a8848a977fc1430115b6ebf034b8d8db368df12b2bfa566d67ed",
+          "zh-full-390.png": "57bb95b396df71def2d21cfb7d60e48438830a8e5a299e115686fb0ccd4b2651"
+        }
+      },
+      "review": {
+        "at": "2026-12-28T18:41:16.121Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 5,
+            "deductions": []
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「What clients tell us」和「Good to know before you come」两个区块的左栏,按钮以下",
+                "why": "左栏内容只占上半截,按钮下面各空出约 250–350px,右栏还在继续,两个相近区块都左轻右重"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「Recent work」第一张 Copper bob 的背景,人物头顶后方的灰色长条",
+                "why": "背景牌子上有一块明显的涂抹痕迹,色块糊成一团,在大图里看得出修过"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "「Meet the four of us」左上 Odile Marsh 圆形头像",
+                "why": "头顶被圆框切掉,旁边 Ruben 和下排两人头顶都留有空间,四张头像取景不一致"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「Recent work」右下角 Shaped brow, full lashes 眼部特写",
+                "why": "高饱和粉紫色调,和旁边灰暗的金发、黑围布照片以及全页米色加赤陶色的配色不协调,在作品墙里很跳"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「预约到店」表单的「日期」输入框",
+                "why": "中文版仍显示英文占位 mm/dd/yyyy,和旁边「请选择服务」「请选择时间」不一致;zh-full-390.png 同样如此"
+              }
+            ]
+          }
+        },
+        "total": 21,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
