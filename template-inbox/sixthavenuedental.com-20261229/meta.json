@@ -1,0 +1,31 @@
+{
+  "title": "Pennycress Dental · Local Dental Clinic Website",
+  "titleZh": "Pennycress Dental · 本地牙科诊所官网",
+  "scope": "site",
+  "category": "医疗健康",
+  "tags": [
+    "Local business",
+    "Dentist",
+    "Dental clinic",
+    "Booking form",
+    "Price list",
+    "Green and gold",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "本地服务",
+    "牙科诊所",
+    "牙医",
+    "预约表单",
+    "价目表",
+    "绿色配金色",
+    "中英双语"
+  ],
+  "description": "A complete website for a local general dental clinic: Book button and tap-to-call number on the first screen, then a first-visit guide, services with prices, team, reviews, insurance and payment, common questions, opening hours with a request form, urgent visits and footer. Name, phone, colors, photos and prices are changed in one place.",
+  "descriptionZh": "给本地全科牙科诊所用的完整官网：首屏就有预约按钮和可点拨的电话，往下是初次就诊说明、带价格的诊疗项目、团队、患者评价、保险与付款、常见问题、营业时间和预约表单、急诊、页脚。诊所名、电话、颜色、照片和价格都在一处修改。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Pennycress Dental"
+  ]
+}

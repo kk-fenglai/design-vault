@@ -1,0 +1,295 @@
+{
+  "source": {
+    "capturedAt": "2026-12-29",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "来源网址只写在 README"
+  },
+  "meta": {
+    "title": "Pennycress Dental · Local Dental Clinic Website",
+    "scope": "site",
+    "category": "医疗健康",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "green": "#16423b",
+      "deep": "#10302c",
+      "paper": "#f5f8f5",
+      "mint": "#dfe9e3",
+      "gold": "#cfa03e",
+      "ink": "#101a16",
+      "soft": "#52605a"
+    },
+    "fonts": {
+      "heading": {
+        "original": "Instrument Serif",
+        "replacement": "Gupter",
+        "reason": "同样偏窄，笔画更硬朗，避开常见的 AI 模板衬线"
+      },
+      "body": {
+        "original": "Archivo",
+        "replacement": "Onest"
+      },
+      "zh": {
+        "heading": "Noto Serif SC 500",
+        "body": "Noto Sans SC 400/500/600",
+        "reason": "宋体标题配英文衬线，正文用黑体好读"
+      }
+    },
+    "type": {
+      "h1": "66/400 lh1.04 (390: 43)",
+      "h2": "56/400 (390: 38)",
+      "h3": "26/400",
+      "body": "18/400",
+      "button": "16/500"
+    },
+    "layout": {
+      "containerMaxWidth": "1280px",
+      "gutter": "40px (<700: 20px)"
+    },
+    "radius": {
+      "photo": "6px",
+      "heroPhoto": "20px",
+      "pill": "999px",
+      "button": "0px"
+    },
+    "shadow": {},
+    "buttons": {
+      "primary": "52px square, #101a16 on #cfa03e",
+      "secondary": "52px square, #101a16 on #f5f8f5",
+      "outline": "52px square, 1px line"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "按钮直角，照片 6px，只有首屏照片 20px",
+      "evidence": [
+        "hero",
+        "services",
+        "contact"
+      ]
+    },
+    {
+      "rule": "深绿、浅绿、近白交替",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "左标题、右内容，4 比 8",
+      "evidence": [
+        "services",
+        "reviews",
+        "faq"
+      ]
+    },
+    {
+      "rule": "分组只用 1px 细线",
+      "evidence": [
+        "visit",
+        "services",
+        "reviews",
+        "insurance"
+      ]
+    },
+    {
+      "rule": "金色只给主按钮和深绿底上的小标题",
+      "evidence": [
+        "hero",
+        "reviews",
+        "footer"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "访客想约时间",
+      "decision": "预约按钮固定在导航并多处重复",
+      "reason": "滚到哪都能约",
+      "evidence": "导航、首屏、团队、评价、急诊",
+      "restraint": false
+    },
+    {
+      "trigger": "访客看中某个项目",
+      "decision": "整行可点，带着选择跳到表单",
+      "reason": "少填一步",
+      "evidence": "诊疗项目、急诊",
+      "restraint": false
+    },
+    {
+      "trigger": "页面要好改",
+      "decision": "普通滚动，不做入场动画",
+      "reason": "换内容后不会坏",
+      "evidence": "内容从不隐藏",
+      "restraint": true
+    },
+    {
+      "trigger": "可信",
+      "decision": "不写执照、奖项、患者数",
+      "reason": "编的会误导",
+      "evidence": "页面没有这些内容",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "button": "rise 2px, 200ms",
+      "photo": "scale 1.02 or rise 3px",
+      "arrow": "4px right, 200ms"
+    },
+    "sticky": [
+      "nav"
+    ],
+    "pointer": []
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "名称、六个链接、语言、电话、预约",
+      "heightAt1440": 80,
+      "origin": "原站有"
+    },
+    {
+      "role": "hero",
+      "layout": "左文字，右照片，三项说明",
+      "heightAt1440": 820,
+      "origin": "原站有"
+    },
+    {
+      "role": "first visit",
+      "layout": "左照片，右四步和要带的东西",
+      "heightAt1440": 748,
+      "origin": "原站是诊所介绍，改成初次就诊说明"
+    },
+    {
+      "role": "services",
+      "layout": "左标题和照片，右三组九项带价格",
+      "heightAt1440": 1281,
+      "origin": "原站有，价格是新加的"
+    },
+    {
+      "role": "team",
+      "layout": "一大两小",
+      "heightAt1440": 1168,
+      "origin": "原站是两段图文，改成团队"
+    },
+    {
+      "role": "reviews",
+      "layout": "一条长评价加三条短评价",
+      "heightAt1440": 697,
+      "origin": "原站有"
+    },
+    {
+      "role": "insurance",
+      "layout": "三格",
+      "heightAt1440": 612,
+      "origin": "原站有，往前移"
+    },
+    {
+      "role": "faq",
+      "layout": "左标题，右 6 条折叠",
+      "heightAt1440": 659,
+      "origin": "原站有"
+    },
+    {
+      "role": "contact + form",
+      "layout": "左地址和营业时间，右表单",
+      "heightAt1440": 811,
+      "origin": "原站有，表单是新加的"
+    },
+    {
+      "role": "urgent",
+      "layout": "照片压字",
+      "heightAt1440": 429,
+      "origin": "原站是预约横幅，改成急诊"
+    },
+    {
+      "role": "footer",
+      "layout": "四栏",
+      "heightAt1440": 487,
+      "origin": "原站有"
+    }
+  ],
+  "responsive": {
+    "nav": "1200 以下用菜单按钮",
+    "grids": "12 栏 → 900 以下单栏",
+    "h": "66 → 54 → 43"
+  },
+  "assets": [
+    {
+      "slot": "hero",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812577/pexels-photo-6812577.jpeg?auto=compress&cs=tinysrgb&w=1080&h=1160&fit=crop&crop=top",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/6812577/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "visit",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812510/pexels-photo-6812510.jpeg?auto=compress&cs=tinysrgb&w=1080&h=1240&fit=crop&crop=left",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/6812510/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "services",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "credit": "Photo by Pavel Danilyuk on Pexels, https://www.pexels.com/photo/6812570/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812458/pexels-photo-6812458.jpeg?auto=compress&cs=tinysrgb&w=1100",
+      "credit": "Photo by Pavel Danilyuk on Pexels, https://www.pexels.com/photo/6812458/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812571/pexels-photo-6812571.jpeg?auto=compress&cs=tinysrgb&w=1300",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/6812571/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "team3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812426/pexels-photo-6812426.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop&crop=right",
+      "credit": "Photo by Pavel Danilyuk on Pexels, https://www.pexels.com/photo/6812426/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "urgent",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6812560/pexels-photo-6812560.jpeg?auto=compress&cs=tinysrgb&w=1300",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/6812560/",
+      "license": "Pexels License"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "字体",
+      "original": "Instrument Serif + Archivo",
+      "replacement": "Gupter + Onest"
+    },
+    {
+      "what": "底色",
+      "original": "米色 #f6f5f0 / #e6e2d6",
+      "replacement": "浅绿 #f5f8f5 / #dfe9e3"
+    },
+    {
+      "what": "滚动入场",
+      "replacement": "不做，只有悬停"
+    }
+  ]
+}
