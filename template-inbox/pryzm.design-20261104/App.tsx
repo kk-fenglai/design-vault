@@ -276,14 +276,14 @@ const rise = (delay: number) => ({
   transition: { duration: 0.8, ease: [0, 0, 0.2, 1] as [number, number, number, number], delay },
 });
 
-function Logo() {
+function Logo({ size = "text-[28px] max-md:text-[24px]" }: { size?: string }) {
   return (
     <a href="#" className="flex items-center gap-2 text-white">
       <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
         <rect x="3" y="3" width="26" height="26" rx="8" stroke="#e6fcff" strokeWidth="2" />
         <path d="M9 12c4-3 10-3 14 0M9 17c4-3 10-3 14 0M9 22c4-3 10-3 14 0" stroke="#e6fcff" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="font-serif text-[28px] leading-none max-md:text-[24px]">Veilcast</span>
+      <span className={`font-serif leading-none ${size}`}>Veilcast</span>
     </a>
   );
 }
@@ -474,9 +474,9 @@ function Workbench() {
             ))}
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex h-10 shrink-0 items-center border-b border-line px-4 text-[11px] text-muted opacity-40">
+            <div className="flex h-10 shrink-0 items-center whitespace-nowrap border-b border-line px-4 text-[11px] text-muted opacity-40">
               <div className="flex flex-1 items-center gap-4"><span>{t("Snapshot")}</span><span>{t("Reset")}</span><span>{t("Shuffle")}</span></div>
-              <div className="flex flex-1 items-center justify-center gap-4"><span>{t("Fit")}</span><span>100%</span><span>{t("Loop")}</span></div>
+              <div className="flex flex-1 items-center justify-center gap-4 max-md:hidden"><span>{t("Fit")}</span><span>100%</span><span>{t("Loop")}</span></div>
               <div className="flex flex-1 items-center justify-end gap-4"><span>{t("Share")}</span><span>{t("Export")}</span></div>
             </div>
             <div className="flex min-h-0 flex-1 items-center justify-center p-6 max-md:p-4">
@@ -681,7 +681,7 @@ function Features({ items, t }: { items: string[]; t: T }) {
 function Pricing() {
   const t = useT();
   const [yearly, setYearly] = useState(false);
-  const tab = "flex h-8 w-[168px] items-center justify-center rounded-full text-[14px] font-medium transition-colors duration-150";
+  const tab = "flex h-8 w-[168px] max-[389px]:w-[calc(50vw-31px)] items-center justify-center rounded-full text-[14px] font-medium transition-colors duration-150";
   return (
     <div id="pricing" className="px-6 py-28 text-center">
       <motion.div {...reveal} className="mx-auto max-w-3xl">
@@ -764,11 +764,11 @@ function Newsletter() {
   const t = useT();
   return (
     <div className="mx-auto mt-28 max-w-6xl px-6 py-28 max-md:py-16">
-      <motion.div {...reveal} className="relative flex h-[830px] items-end justify-center overflow-hidden rounded-[14px] border border-line max-md:h-[300px]">
+      <motion.div {...reveal} className="relative flex h-[830px] items-end justify-center overflow-hidden rounded-[14px] border border-line max-md:h-[300px] max-[389px]:h-auto max-[389px]:min-h-[300px] max-[389px]:pt-10">
         <img src="https://picsum.photos/id/28/1600/1200" alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-[18px] brightness-[.55] saturate-[.8]" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.4) 100%)" }} />
         <span className="grain" />
-        <div className="relative mb-[90px] max-w-[460px] px-6 text-center max-md:mb-10">
+        <div className="relative mb-[90px] max-w-[460px] px-6 text-center max-md:mb-10 max-[389px]:min-w-0">
           <h2 className="display font-display text-[36px] font-semibold leading-[40px] tracking-[-0.02em] text-white">{t("Get the drop")}</h2>
           <p className="mt-4 text-[18px] leading-[28px] text-muted">{t("One short email when a new effect lands or a look is worth borrowing.")}</p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 flex h-11 items-center gap-2 rounded-[12px] border border-line bg-black/80 p-1.5 pl-4">
@@ -814,7 +814,7 @@ function Footer() {
       <div className="relative mx-auto flex max-w-6xl flex-col px-6 pb-6 pt-[130px] max-md:pt-16">
         <div className="flex gap-2 max-lg:flex-col max-lg:gap-12">
           <div className="flex-1">
-            <Logo />
+            <Logo size="text-[28px]" />
             <p className="mt-4 max-w-[320px] text-[14px] leading-5 text-muted">{t("Original textures and seamless loops, made right in your browser.")}</p>
             <p className="mt-6 text-[12px] font-medium text-muted">{t("Product news and new looks")}</p>
             <form onSubmit={(e) => e.preventDefault()} className="mt-3 flex max-w-[320px] gap-2">
