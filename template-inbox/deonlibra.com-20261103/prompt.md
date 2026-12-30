@@ -17,7 +17,7 @@ Load this exact Google Fonts stylesheet and set `Inter` as the root Tailwind `--
 }
 html, body { overflow-x: clip; }
 html { background: #fff8e7; color: #000000; -webkit-font-smoothing: antialiased; }
-.font-display { text-transform: uppercase; letter-spacing: -0.04em; }
+@layer components { .font-display { text-transform: uppercase; letter-spacing: -0.04em; } }
 html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .font-display { letter-spacing: 0; }
 html[lang="zh-CN"] .font-display { line-height: 1.3; font-weight: 900; }
 html[lang="zh-CN"] .font-display.hero-title { line-height: 1.25; }
@@ -30,7 +30,7 @@ The "marquee" CSS (the three scrolling bars: each track is duplicated and slides
 ```css
 @keyframes scrolling-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .marquee { display: flex; overflow: hidden; white-space: nowrap; }
-.marquee > * { flex: 0 0 auto; display: flex; align-items: center; animation: scrolling-left var(--marquee-dur, 20s) linear infinite; }
+@layer components { .marquee > * { flex: 0 0 auto; display: flex; align-items: center; animation: scrolling-left var(--marquee-dur, 20s) linear infinite; } }
 ```
 
 The "reveal" CSS (scroll reveal applied to the elements named in sections 10–20, never to the two red bands or the spacer; the IntersectionObserver uses `rootMargin: "-80px"` and adds `.in` once; the `motion/react` equivalent is `initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, ease: [0.3, 1, 0.3, 1] }}`):

@@ -11,14 +11,14 @@
 }
 html, body { overflow-x: clip; }
 html { background: #fff8e7; color: #000000; -webkit-font-smoothing: antialiased; }
-.font-display { text-transform: uppercase; letter-spacing: -0.04em; }
+@layer components { .font-display { text-transform: uppercase; letter-spacing: -0.04em; } }
 html[lang="zh-CN"] [class*="tracking-"], html[lang="zh-CN"] .font-display { letter-spacing: 0; }
 html[lang="zh-CN"] .font-display { line-height: 1.3; font-weight: 900; }
 html[lang="zh-CN"] .font-display.hero-title { line-height: 1.25; }
 
 @keyframes scrolling-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .marquee { display: flex; overflow: hidden; white-space: nowrap; }
-.marquee > * { flex: 0 0 auto; display: flex; align-items: center; animation: scrolling-left var(--marquee-dur, 20s) linear infinite; }
+@layer components { .marquee > * { flex: 0 0 auto; display: flex; align-items: center; animation: scrolling-left var(--marquee-dur, 20s) linear infinite; } }
 .stripes-h { background: repeating-linear-gradient(180deg, #fff8e7 0 26px, #000000 26px 52px); }
 .stripes-d { background: repeating-linear-gradient(45deg, #fff8e7 0 22px, #000000 22px 44px); }
 .stripes-v { position: relative; overflow: hidden; background: repeating-linear-gradient(90deg, #fff8e7 0 60px, #000000 60px 120px); }
