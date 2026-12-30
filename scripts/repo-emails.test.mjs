@@ -20,13 +20,6 @@ const ALWAYS = [
 const ONLY_IN = [
   { dir: "", email: /^test@gmail\.com$/ }, // 本机测试账号
   { dir: "mobile/src/", email: /@(b\.co|studio\.com)$/i }, // App 测试数据和输入框提示
-  // 以下模板的占位邮箱还没换成 .example,修平板排版时一起换,第四组模板做完后这几行应该全部删掉
-  { dir: "template-inbox/dirtyvine.com-20261103/", email: /@email\.com$/ },
-  { dir: "template-inbox/extraset.ch-20261104/", email: /@studio\.com$/ },
-  { dir: "template-inbox/huehaus.design-20261104/", email: /@popkern\.studio$/ },
-  { dir: "template-inbox/onseis.com-20261101/", email: /@fieldnote\.studio$/ },
-  { dir: "template-inbox/pryzm.design-20261104/", email: /@studio\.com$/ },
-  { dir: "template-inbox/waxyweb.agency-20261104/", email: /@bloomtack\.studio$/ },
 ];
 
 const isPublic = (email) => email === siteConfig.terms.contactEmail || ALWAYS.some((rule) => rule.test(email));
@@ -61,6 +54,8 @@ test("真实样子的邮箱会被拦,放行只在写明的目录里有效", () =
   assert.equal(at("docs/a.md", "someone", "example.com.cn"), false);
   assert.equal(at("docs/a.md", "hello", "popkern.studio"), false);
   assert.equal(at("template-inbox/huehaus.design-20261104/App.tsx", "someone", "gmail.com"), false);
-  assert.equal(at("template-inbox/huehaus.design-20261104/App.tsx", "hello", "popkern.studio"), true);
+  assert.equal(at("template-inbox/huehaus.design-20261104/App.tsx", "hello", "popkern.studio"), false);
+  assert.equal(at("mobile/src/a.ts", "a", "b.co"), true);
+  assert.equal(at("docs/a.md", "a", "b.co"), false);
   assert.equal(at("docs/a.md", "studio", "orsa.example"), true);
 });

@@ -1,5 +1,6 @@
 /* index.css
 
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&family=Lekton:wght@400;700&family=Pinyon+Script&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400&display=swap");
 @import "tailwindcss";
 @theme inline {
   --font-heading: "Plus Jakarta Sans", "Noto Serif SC", ui-sans-serif, system-ui, sans-serif;
@@ -29,13 +30,11 @@ html[lang="zh-CN"] .justify-copy { text-align: left; }
 
 .rule { border-bottom: 1px solid #212121; padding-bottom: 6px; margin-bottom: 6px; }
 .justify-copy { text-align: justify; text-align-last: left; }
-
-Fonts: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&family=Lekton:wght@400;700&family=Pinyon+Script&family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400&display=swap
 */
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, type PanInfo } from "motion/react";
-import { ChevronDown, Globe, Menu, VolumeX } from "lucide-react";
+import { ChevronDown, Globe, Menu, VolumeX, X } from "lucide-react";
 import Lenis from "lenis";
 
 // ---------- language ----------
@@ -45,6 +44,7 @@ type T = (s: string) => string;
 
 const ZH: Record<string, string> = {
   "NOW BOOKING · 2 OPEN SLOTS THIS SEASON": "本季档期开放预约 · 仅剩 2 个名额",
+  Menu: "菜单",
   Home: "首页",
   Work: "作品",
   Studio: "工作室",
@@ -209,8 +209,8 @@ const DOODLES = [
 
 // ---------- shared pieces ----------
 
-const CONTAINER = "mx-auto w-full max-w-[1296px] px-[72px] max-md:px-6";
-const H2 = "font-heading text-[17.28px] font-medium uppercase leading-none max-md:text-[19.5px]";
+const CONTAINER = "mx-auto w-full max-w-[1296px] px-[72px] max-lg:px-6";
+const H2 = "font-heading text-[17.28px] font-medium uppercase leading-none max-lg:text-[19.5px]";
 const H3 = "font-heading text-[15.84px] font-medium uppercase leading-none";
 
 function ScriptLink({ children, size = 20, color }: { children: ReactNode; size?: 18 | 20; color?: string }) {
@@ -250,6 +250,18 @@ function Stamp({ kind }: { kind: "leaf" | "sun" }) {
 
 function Nav() {
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   const ticker = t("NOW BOOKING · 2 OPEN SLOTS THIS SEASON");
   return (
     <>
@@ -262,13 +274,13 @@ function Nav() {
           ))}
         </div>
       </div>
-      <header className="fixed inset-x-0 top-8 z-40 h-[75px] bg-transparent">
-        <div className="flex h-full items-center justify-between px-[72px] max-md:px-6">
+      <header className={`fixed inset-x-0 top-8 z-40 h-[75px] ${open ? "bg-background" : "bg-transparent"}`}>
+        <div className="flex h-full items-center justify-between px-[72px] max-lg:px-6">
           <a href="#" className="font-mono text-[20px] font-bold lowercase text-text">
             fieldnote
           </a>
           <div className="flex items-center">
-            <nav className="hidden items-center gap-[30px] text-[14px] text-ink md:flex">
+            <nav className="hidden items-center gap-[30px] text-[14px] text-ink lg:flex">
               {NAV_LINKS.map((l) => (
                 <span key={l} className="inline-flex items-center gap-1">
                   <a href="#">{t(l)}</a>
@@ -280,10 +292,10 @@ function Nav() {
                 </span>
               ))}
             </nav>
-            <button type="button" aria-label="Menu" className="text-ink md:hidden">
-              <Menu size={20} />
+            <button ref={button} type="button" aria-label={t("Menu")} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(!open)} className="flex size-11 items-center justify-center text-ink lg:hidden">
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
-            <span className="ml-[30px] whitespace-nowrap max-md:hidden">
+            <span className="ml-[30px] whitespace-nowrap max-lg:hidden">
               <ScriptLink size={18}>{t("start a project")}</ScriptLink>
             </span>
             <span className="ml-4">
@@ -291,6 +303,18 @@ function Nav() {
             </span>
           </div>
         </div>
+        {open && (
+          <nav id="site-menu" aria-label={t("Menu")} className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%-2rem)] overflow-y-auto border-b border-ink bg-background px-6 pb-8 text-ink lg:hidden">
+            {NAV_LINKS.map((l) => (
+              <a key={l} href="#" onClick={() => setOpen(false)} className="block border-b border-ink/20 py-4 text-[20px]">
+                {t(l)}
+              </a>
+            ))}
+            <div className="pt-6" onClick={() => setOpen(false)}>
+              <ScriptLink>{t("start a project")}</ScriptLink>
+            </div>
+          </nav>
+        )}
       </header>
     </>
   );
@@ -346,7 +370,7 @@ function Reel() {
       last = now;
       const half = el.scrollWidth / 2;
       if (!reduce) drift += 72 * dt;
-      const desktop = window.innerWidth >= 768;
+      const desktop = window.innerWidth >= 1024;
       const target = desktop ? (pointerX - window.innerWidth / 2) * -0.15 : 0;
       parallax += (target - parallax) * 0.08;
       el.style.transform = `translateX(${-(drift % half) + parallax}px)`;
@@ -360,7 +384,7 @@ function Reel() {
   }, []);
   const items = [...WORKS, ...WORKS];
   return (
-    <div className="absolute left-0 top-[526px] h-[347px] w-full overflow-hidden max-md:relative max-md:top-0 max-md:mt-12">
+    <div className="absolute left-0 top-[526px] h-[347px] w-full overflow-hidden max-lg:relative max-lg:top-0 max-lg:mt-12">
       <div ref={track} className="flex h-full w-max items-center gap-[15px] will-change-transform">
         {items.map((w, i) => (
           <div key={i} className="w-[220px] shrink-0" style={{ height: w.reelH }}>
@@ -375,11 +399,11 @@ function Reel() {
 function Hero() {
   const t = useT();
   return (
-    <section className="relative h-[900px] pt-[211px] max-md:h-auto max-md:pb-16">
-      <div className={`${CONTAINER} grid grid-cols-[160px_228px_1fr] justify-between gap-x-[135px] max-md:grid-cols-1 max-md:gap-6 max-md:text-center`}>
-        <h1 className="font-heading text-right text-[17.28px] font-medium uppercase leading-none max-md:text-center max-md:text-[19.5px]">{t("Every piece your brand needs")}</h1>
+    <section className="relative h-[900px] pt-[211px] max-lg:h-auto max-lg:pb-16">
+      <div className={`${CONTAINER} grid grid-cols-[160px_228px_1fr] justify-between gap-x-[135px] max-lg:grid-cols-1 max-lg:gap-6 max-lg:text-center`}>
+        <h1 className="font-heading text-right text-[17.28px] font-medium uppercase leading-none max-lg:text-center max-lg:text-[19.5px]">{t("Every piece your brand needs")}</h1>
         <p className="justify-copy text-[16px] leading-none">{t("Fieldnote is a small studio shaping brands from the first sketch and growing them through identity, web and content.")}</p>
-        <h1 className="font-heading text-left text-[17.28px] font-medium uppercase leading-none max-md:text-center max-md:text-[19.5px]">{t("made properly.")}</h1>
+        <h1 className="font-heading text-left text-[17.28px] font-medium uppercase leading-none max-lg:text-center max-lg:text-[19.5px]">{t("made properly.")}</h1>
       </div>
       <div className="mt-[46px] flex justify-center">
         <MagneticCta>
@@ -396,9 +420,9 @@ function Hero() {
 function Intro() {
   const t = useT();
   return (
-    <Reveal className={`${CONTAINER} mt-[108px] flex items-start justify-between max-md:flex-col max-md:gap-6`}>
+    <Reveal className={`${CONTAINER} mt-[108px] flex items-start justify-between max-lg:flex-col max-lg:gap-6`}>
       <h2 className={H2}>{t("We tell brands in pictures")}</h2>
-      <p className="justify-copy w-[252px] text-[14px] leading-[1.15] max-md:w-full">{t("Every brand carries its own story, audience, character and ambition. Our job is to find what makes it distinct, then build everything else from there.")}</p>
+      <p className="justify-copy w-[252px] text-[14px] leading-[1.15] max-lg:w-full">{t("Every brand carries its own story, audience, character and ambition. Our job is to find what makes it distinct, then build everything else from there.")}</p>
     </Reveal>
   );
 }
@@ -427,7 +451,7 @@ function CursorMedia({ src }: { src: string | null }) {
     };
   }, []);
   return (
-    <div ref={ref} className={`pointer-events-none fixed left-0 top-0 z-30 size-[400px] overflow-hidden transition-opacity duration-200 max-md:hidden ${src ? "opacity-100" : "opacity-0"}`}>
+    <div ref={ref} className={`pointer-events-none fixed left-0 top-0 z-30 size-[400px] overflow-hidden transition-opacity duration-200 max-lg:hidden ${src ? "opacity-100" : "opacity-0"}`}>
       {src && <img src={src} alt="" className="block h-full w-full object-cover" />}
     </div>
   );
@@ -466,12 +490,12 @@ function WorkGrid() {
 function Services() {
   const t = useT();
   return (
-    <Reveal className={`${CONTAINER} grid grid-cols-[281px_216px_1fr] items-center gap-x-[72px] py-[108px] max-md:grid-cols-1 max-md:gap-y-12 max-md:py-20`}>
+    <Reveal className={`${CONTAINER} grid grid-cols-[281px_216px_1fr] items-center gap-x-[72px] py-[108px] max-lg:grid-cols-1 max-lg:gap-y-12 max-lg:py-20`}>
       <div className="self-start">
         <h2 className={H2}>{t("From the first idea to everything after it.")}</h2>
         <p className="mt-4 text-[14px] leading-[1.15]">{t("We work across brand, digital and content, pulling everything together under one creative direction.")}</p>
       </div>
-      <div className="aspect-[4/5] w-[216px] max-md:mx-auto">
+      <div className="aspect-[4/5] w-[216px] max-lg:mx-auto">
         <img src="https://picsum.photos/id/209/640/800?grayscale" alt="" loading="lazy" className="block h-full w-full object-cover" />
       </div>
       <div className="flex flex-col gap-y-[72px]">
@@ -490,13 +514,13 @@ function StudioSection() {
   const t = useT();
   const col = "flex flex-col items-center gap-[60px] text-center text-[14px] leading-[1.15]";
   return (
-    <Reveal className={`${CONTAINER} flex items-center justify-between py-[144px] max-md:flex-col max-md:gap-y-12 max-md:py-20`}>
-      <div className={`${col} w-[260px] max-md:w-full`}>
+    <Reveal className={`${CONTAINER} flex items-center justify-between py-[144px] max-lg:flex-col max-lg:gap-y-12 max-lg:py-20`}>
+      <div className={`${col} w-[260px] max-lg:w-full`}>
         <p>{t("We're an independent studio bringing bold ideas to life for brands around the world.")}</p>
         <Stamp kind="leaf" />
         <p>{t("We explore. We question. We make things, take them apart, and bring them to life.")}</p>
       </div>
-      <div className="w-[583px] max-md:w-full">
+      <div className="w-[583px] max-lg:w-full">
         <h2 className={`${H2} mb-3`}>{t("The studio")}</h2>
         <div className="relative aspect-[16/9] w-full bg-black">
           <img src="https://picsum.photos/id/202/1200/675" alt="" loading="lazy" className="block h-full w-full object-cover" />
@@ -505,7 +529,7 @@ function StudioSection() {
           </button>
         </div>
       </div>
-      <div className={`${col} w-[260px] max-md:w-full`}>
+      <div className={`${col} w-[260px] max-lg:w-full`}>
         <p>{t("We keep the team close to the work because the best ideas happen when strategy, design, technology and content aren't kept in separate rooms.")}</p>
         <Stamp kind="sun" />
       </div>
@@ -529,9 +553,9 @@ function Testimonials() {
     if (Math.abs(info.offset.x) > 120) setOrder((o) => [...o.slice(1), o[0]]);
   };
   return (
-    <Reveal className={`${CONTAINER} flex flex-col items-center py-[108px] max-md:py-20`}>
+    <Reveal className={`${CONTAINER} flex flex-col items-center py-[108px] max-lg:py-20`}>
       <h2 className={`${H2} text-center`}>{t("Good work. Good people.")}</h2>
-      <p className="justify-copy mt-3 w-[360px] text-[14px] leading-[1.15] max-md:w-full">{t("Every brand here started with a conversation. This is what the people behind them say about working with us.")}</p>
+      <p className="justify-copy mt-3 w-[360px] text-[14px] leading-[1.15] max-lg:w-full">{t("Every brand here started with a conversation. This is what the people behind them say about working with us.")}</p>
       <div className="relative mt-[90px] h-[338px] w-[671px] max-w-full">
         {order
           .map((cardIndex, pos) => ({ card: CARDS[cardIndex], pos }))
@@ -539,7 +563,7 @@ function Testimonials() {
           .map(({ card, pos }) => (
             <motion.div
               key={card.name}
-              className="absolute inset-0 cursor-grab p-[72px] max-md:p-8"
+              className="absolute inset-0 cursor-grab p-[72px] max-lg:p-8"
               style={{ backgroundColor: card.bg, color: card.fg, zIndex: 10 - pos }}
               animate={BEHIND[pos]}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
@@ -566,13 +590,13 @@ function Testimonials() {
 function CaseStudy() {
   const t = useT();
   return (
-    <Reveal className={`${CONTAINER} grid grid-cols-[1fr_648px] gap-x-[72px] py-[108px] max-md:grid-cols-1 max-md:gap-y-8 max-md:py-20`}>
+    <Reveal className={`${CONTAINER} grid grid-cols-[minmax(325px,1fr)_minmax(0,648px)] gap-x-[72px] py-[108px] max-lg:grid-cols-1 max-lg:gap-y-8 max-lg:py-20`}>
       <div className="flex flex-col justify-between">
         <div>
           <p className="text-[14px]">{t("Case studies")}</p>
           <h2 className={`${H2} mt-3`}>{t("More than making things look good.")}</h2>
         </div>
-        <p className="justify-copy w-[325px] text-[14px] leading-[1.15] max-md:mt-8 max-md:w-full">{t("We help brands decide what to say, how to look, and how all of it should come together in the real world.")}</p>
+        <p className="justify-copy w-[325px] text-[14px] leading-[1.15] max-lg:mt-8 max-lg:w-full">{t("We help brands decide what to say, how to look, and how all of it should come together in the real world.")}</p>
       </div>
       <div>
         <div className="flex items-start justify-between gap-6">
@@ -594,10 +618,10 @@ function ContactCta() {
   const t = useT();
   const doodles = [...DOODLES, ...DOODLES];
   return (
-    <section className="relative overflow-hidden pt-[108px] max-md:pt-20">
+    <section className="relative overflow-hidden pt-[108px] max-lg:pt-20">
       <Reveal className={`${CONTAINER} flex flex-col items-center text-center`}>
         <h2 className={H2}>{t("Have something good in mind?")}</h2>
-        <p className="justify-copy mt-3 w-[330px] text-[14px] leading-[1.15] max-md:w-full">{t("Whether you're starting from scratch, changing direction, or ready to make something better, we'd love to hear about it.")}</p>
+        <p className="justify-copy mt-3 w-[330px] text-[14px] leading-[1.15] max-lg:w-full">{t("Whether you're starting from scratch, changing direction, or ready to make something better, we'd love to hear about it.")}</p>
         <div className="mt-6">
           <ScriptLink>{t("start a project")}</ScriptLink>
         </div>
@@ -629,7 +653,7 @@ function Footer() {
         <img src="https://picsum.photos/id/72/1920/480?grayscale" alt="" loading="lazy" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/[0.82]" />
       </div>
-      <div className={`${CONTAINER} grid grid-cols-3 gap-x-12 py-[99px] max-md:gap-x-4`}>
+      <div className={`${CONTAINER} grid grid-cols-3 gap-x-12 py-[99px] max-md:grid-cols-1 max-md:gap-y-14`}>
         <div className="text-center">
           <h2 className={H2}>{t("We tell brands in pictures")}</h2>
           <div className="mt-6 flex items-center justify-center gap-7">
@@ -667,7 +691,7 @@ function Footer() {
         </div>
         <div className="text-center">
           <h2 className={H2}>{t("Get in touch")}</h2>
-          <p className="mt-5 text-[14px]">hello@fieldnote.studio</p>
+          <p className="mt-5 text-[14px]">hello@fieldnote.example</p>
         </div>
       </div>
     </footer>

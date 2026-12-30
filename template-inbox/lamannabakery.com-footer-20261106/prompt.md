@@ -33,10 +33,11 @@ html[lang="zh-CN"] .display { font-weight: 900; }
 ```css
 .extrude { color: #ffc700; -webkit-text-stroke: 0.015em #ff4100; text-shadow: 0.01em 0.01em 0 #ff4100, 0.02em 0.02em 0 #ff4100, 0.03em 0.03em 0 #ff4100, 0.04em 0.04em 0 #ff4100, 0.05em 0.05em 0 #ff4100, 0.06em 0.06em 0 #ff4100, 0.07em 0.07em 0 #ff4100, 0.08em 0.08em 0 #ff4100, 0.09em 0.09em 0 #ff4100, 0.1em 0.1em 0 #ff4100, 0.11em 0.11em 0 #ff4100, 0.12em 0.12em 0 #ff4100, 0.13em 0.13em 0 #ff4100, 0.14em 0.14em 0 #ff4100, 0.15em 0.15em 0 #ff4100, 0.16em 0.16em 0 #ff4100, 0.17em 0.17em 0 #ff4100, 0.18em 0.18em 0 #ff4100, 0.19em 0.19em 0 #ff4100, 0.2em 0.2em 0 #ff4100, 0.21em 0.21em 0 #ff4100, 0.22em 0.22em 0 #ff4100, 0.23em 0.23em 0 #ff4100, 0.24em 0.24em 0 #ff4100, 0.25em 0.25em 0 #ff4100, 0.26em 0.26em 0 #ff4100, 0.27em 0.27em 0 #ff4100, 0.28em 0.28em 0 #ff4100, 0.29em 0.29em 0 #ff4100, 0.3em 0.3em 0 #ff4100, 0.31em 0.31em 0 #ff4100, 0.32em 0.32em 0 #ff4100, 0.33em 0.33em 0 #ff4100, 0.34em 0.34em 0 #ff4100, 0.35em 0.35em 0 #ff4100, 0.36em 0.36em 0 #ff4100, 0.37em 0.37em 0 #ff4100, 0.38em 0.38em 0 #ff4100, 0.39em 0.39em 0 #ff4100, 0.4em 0.4em 0 #ff4100, 0.41em 0.41em 0 #ff4100, 0.42em 0.42em 0 #ff4100, 0.43em 0.43em 0 #ff4100, 0.44em 0.44em 0 #ff4100, 0.45em 0.45em 0 #ff4100; }
 ```
-2c. The small extrusion used for the strip labels (desktop 6px deep, mobile 2px):
+2c. The small extrusion used for the strip labels (six steps, 6px deep at 30px; the steps are in `em`, so the depth follows the text size), and the sizes of the strip (`--need` is the width of the three texts and icons in `em`):
 ```css
-.extrude-sm { color: #ffc700; text-shadow: 1px 1px 0 #ff4100, 2px 2px 0 #ff4100; }
-@media (min-width: 768px) { .extrude-sm { text-shadow: 1px 1px 0 #ff4100, 2px 2px 0 #ff4100, 3px 3px 0 #ff4100, 4px 4px 0 #ff4100, 5px 5px 0 #ff4100, 6px 6px 0 #ff4100; } }
+@layer components { .extrude-sm { color: #ffc700; text-shadow: calc(1em / 30) calc(1em / 30) 0 #ff4100, calc(2em / 30) calc(2em / 30) 0 #ff4100, calc(3em / 30) calc(3em / 30) 0 #ff4100, calc(4em / 30) calc(4em / 30) 0 #ff4100, calc(5em / 30) calc(5em / 30) 0 #ff4100, calc(6em / 30) calc(6em / 30) 0 #ff4100; } }
+.strip-fit { --need: 29.4; --label: min(30px, calc((100vw - 24px) / var(--need))); --side: clamp(12px, calc((100vw - 30px * var(--need)) / 2), 43px); --strip: max(34px, calc(var(--label) * 5 / 3)); }
+html[lang="zh-CN"] .strip-fit { --need: 19; }
 ```
 2d. The two cream corner arcs (desktop only; plain circles, no gradient):
 ```css
@@ -54,20 +55,20 @@ html[lang="zh-CN"] .display { font-weight: 900; }
 
 4. Footer (`<footer id="footer" className="relative overflow-hidden bg-blush pb-[90px] text-flame md:pb-[130px]">`). Children in this order:
 
-4.1 Yellow strip: `<div className="relative z-[2] flex h-[34px] items-center border-y border-flame bg-sun md:h-[50px]">` with three equal links (each `flex-1 basis-0`), all `display extrude-sm uppercase whitespace-nowrap text-[11px] tracking-[-0.02em] md:text-[30px] transition-colors duration-200 ease-linear hover:text-ink`:
-- Left: `<a href="#shop" className="… flex items-center justify-start gap-[6px] pl-[12px] md:gap-[12px] md:pl-[43px]">` text "Shop merch" followed by the sunglasses face SVG (`className="h-[14px] w-[14px] md:h-[28px] md:w-[28px]"`):
+4.1 Yellow strip: `<div className="relative z-[2] flex h-[var(--strip)] items-center border-y border-flame bg-sun text-[length:var(--label)]">` with three equal links (each `flex-1 basis-0`), all `display extrude-sm uppercase whitespace-nowrap tracking-[-0.02em] transition-colors duration-200 ease-linear hover:text-ink`:
+- Left: `<a href="#shop" className="… flex items-center justify-start gap-[0.4em] pl-[var(--side)]">` text "Shop merch" followed by the sunglasses face SVG (`className="h-[calc(28em/30)] w-[calc(28em/30)]"`):
 ```html
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc700" stroke="#ff4100" stroke-width="2"/><path d="M5 9h14v2.5a2.5 2.5 0 0 1-2.5 2.5h-1A2.5 2.5 0 0 1 13 11.5V11h-2v.5A2.5 2.5 0 0 1 8.5 14h-1A2.5 2.5 0 0 1 5 11.5z" fill="#ff4100"/><path d="M8.5 16.5c2 1.6 5 1.6 7 0" fill="none" stroke="#ff4100" stroke-width="2" stroke-linecap="round"/></svg>
 ```
 - Center: `<a href="#footer" className="… flex items-center justify-center">` text "Panetto's".
-- Right: `<a href="#order" className="… flex items-center justify-end gap-[6px] pr-[12px] md:gap-[12px] md:pr-[43px]">` the pizza slice SVG (same size classes as the face) then the text "Order online":
+- Right: `<a href="#order" className="… flex items-center justify-end gap-[0.4em] pr-[var(--side)]">` the pizza slice SVG (same size classes as the face) then the text "Order online":
 ```html
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c6-2 12-2 18 0L12 22z" fill="#ffc700" stroke="#ff4100" stroke-width="2" stroke-linejoin="round"/><path d="M3 4c6-2 12-2 18 0" fill="none" stroke="#ff4100" stroke-width="3"/><circle cx="9" cy="8" r="1.6" fill="#ff4100"/><circle cx="14.5" cy="9.5" r="1.6" fill="#ff4100"/><circle cx="11.5" cy="14" r="1.4" fill="#ff4100"/></svg>
 ```
 
 4.2 Corner arcs: `<span aria-hidden="true" data-s2t-ignore className="arc arc-tl hidden md:block" />` and `<span aria-hidden="true" data-s2t-ignore className="arc arc-br hidden md:block" />`.
 
-4.3 Language switch (top-right corner of the block, under the strip, also on mobile): `<div role="group" aria-label="Language" className="display absolute right-[12px] top-[46px] z-[3] flex gap-[2px] rounded-full border-2 border-flame bg-blush p-[2px] md:right-[43px] md:top-[74px]">` with `<button type="button" data-lang="en" className="lang-btn">EN</button>` and `<button type="button" data-lang="zh" className="lang-btn">中文</button>`; `aria-pressed` follows the active language.
+4.3 Language switch (top-right corner of the block, under the strip, also on mobile): `<div role="group" aria-label="Language" className="display absolute right-[var(--side)] top-[calc(var(--strip)*1.75-13.5px)] z-[3] flex gap-[2px] rounded-full border-2 border-flame bg-blush p-[2px]">` with `<button type="button" data-lang="en" className="lang-btn">EN</button>` and `<button type="button" data-lang="zh" className="lang-btn">中文</button>`; `aria-pressed` follows the active language.
 
 4.4 Content column: `<div className="relative z-[1] mx-auto flex max-w-[1230px] mt-[60px] flex-col items-center px-[20px] text-center md:mt-[80px]">`:
 - Logo: `<a href="#footer" aria-label="Panetto's home" className="block w-[49vw] max-w-[269px]">` containing this SVG (`className="block h-auto w-full"`):
@@ -84,7 +85,7 @@ html[lang="zh-CN"] .display { font-weight: 900; }
   <path d="M128 278.5l22-34 18 22 22-38 22 30 18-24 32 44z" fill="#ff4100"/>
 </svg>
 ```
-- Phone: `<h2 className="display extrude mt-[40px] w-full whitespace-nowrap text-[min(9.17vw,132px)] leading-[0.833] tracking-[-0.003em]">` containing `<a href="tel:+15553104477" aria-label="Call Panetto's" className="inline-block">555·310·4477</a>` (middle dots U+00B7; scales with the viewport at 9.17vw, capped at 132px from 1440px up, about 36px at 390, always one line).
+- Phone: `<h2 className="display extrude mt-[40px] w-full whitespace-nowrap text-[min(9.17vw,132px)] leading-[0.833] tracking-[-0.003em]">` containing `<a href="tel:+13105550144" aria-label="Call Panetto's" className="inline-block">310·555·0144</a>` (middle dots U+00B7; scales with the viewport at 9.17vw, capped at 132px from 1440px up, about 36px at 390, always one line).
 - Address: `<h3 className="display mt-[60px] text-[24px] leading-[1.08] tracking-[-0.01em] text-flame md:mt-[114px] md:text-[clamp(24px,3.75vw,54px)] md:leading-[0.926]">` with three `<span className="block">` lines: "1180 Ovenstone Ave," / "Port Haven, Ontario K0L 2B0" / "Canada".
 - Social row: `<ul aria-label="Social links" className="mt-[56px] flex items-center justify-center gap-[8px] md:mt-[88px] md:gap-[10px]">`, six `<li><a href="#" aria-label="…" className="block p-[10px] md:py-[20px]">` each holding a 24-box SVG (`className="h-[30px] w-[30px] md:h-[24px] md:w-[24px]"`, `fill` / `stroke` `#ff4100`). Labels and SVG bodies, in order:
   - Instagram: `<rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="#ff4100" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#ff4100" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#ff4100"/>`
@@ -102,8 +103,10 @@ html[lang="zh-CN"] .display { font-weight: 900; }
 - Hover: only the three strip links change text color from `#ffc700` to `#292a2c` (`transition: color .2s linear`); the language buttons swap colors with the same timing. The phone, address, logo and social icons have no hover change.
 
 6. Responsive:
-- Below 768px: strip 34px tall with 11px labels and 14px icons; corner arcs hidden; logo 49vw wide; phone `min(9.17vw, 132px)` (about 36px) on one line; address 24px with line-height 1.08, wrapping where needed; social icons 30px with 8px gaps; copyright 14px; back-to-top at 20px / 28px from the corner.
-- 768px and up: strip 50px with 30px labels, 43px side padding and 28px icons; logo 269px wide; address `clamp(24px, 3.75vw, 54px)`; social icons 24px; copyright 21px; footer is about 1158px tall at 1440.
+- Yellow strip: no breakpoint. The labels are 30px from a 906px window in English and from 594px in Chinese, where the side padding tightens first; on narrower windows label, icons, extrusion and strip height shrink together, never below a 34px strip. About 11px / 12px in English and 18px / 19px in Chinese on 360px / 390px phones.
+- Below 768px: corner arcs hidden; logo 49vw wide; phone `min(9.17vw, 132px)` (about 36px) on one line; address 24px with line-height 1.08, wrapping where needed; social icons 30px with 8px gaps; copyright 14px; back-to-top at 20px / 28px from the corner.
+- 1024px and up: strip 50px with 30px labels, 43px side padding and 28px icons, language switch 43px from the right edge and 74px from the top.
+- 768px and up: logo 269px wide; address `clamp(24px, 3.75vw, 54px)`; social icons 24px; copyright 21px; footer is about 1158px tall at 1440.
 
 7. Language (EN / 中文):
 - The switch is the `role="group"` in 4.3. Default `en`. Store the choice in `localStorage.lang` (wrap read and write in try/catch) and set `<html lang>` to `en` or `zh-CN`.

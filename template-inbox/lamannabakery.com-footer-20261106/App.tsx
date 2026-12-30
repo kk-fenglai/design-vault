@@ -20,8 +20,9 @@ html[lang="zh-CN"] .display { font-weight: 900; }
 
 .extrude { color: #ffc700; -webkit-text-stroke: 0.015em #ff4100; text-shadow: 0.01em 0.01em 0 #ff4100, 0.02em 0.02em 0 #ff4100, 0.03em 0.03em 0 #ff4100, 0.04em 0.04em 0 #ff4100, 0.05em 0.05em 0 #ff4100, 0.06em 0.06em 0 #ff4100, 0.07em 0.07em 0 #ff4100, 0.08em 0.08em 0 #ff4100, 0.09em 0.09em 0 #ff4100, 0.1em 0.1em 0 #ff4100, 0.11em 0.11em 0 #ff4100, 0.12em 0.12em 0 #ff4100, 0.13em 0.13em 0 #ff4100, 0.14em 0.14em 0 #ff4100, 0.15em 0.15em 0 #ff4100, 0.16em 0.16em 0 #ff4100, 0.17em 0.17em 0 #ff4100, 0.18em 0.18em 0 #ff4100, 0.19em 0.19em 0 #ff4100, 0.2em 0.2em 0 #ff4100, 0.21em 0.21em 0 #ff4100, 0.22em 0.22em 0 #ff4100, 0.23em 0.23em 0 #ff4100, 0.24em 0.24em 0 #ff4100, 0.25em 0.25em 0 #ff4100, 0.26em 0.26em 0 #ff4100, 0.27em 0.27em 0 #ff4100, 0.28em 0.28em 0 #ff4100, 0.29em 0.29em 0 #ff4100, 0.3em 0.3em 0 #ff4100, 0.31em 0.31em 0 #ff4100, 0.32em 0.32em 0 #ff4100, 0.33em 0.33em 0 #ff4100, 0.34em 0.34em 0 #ff4100, 0.35em 0.35em 0 #ff4100, 0.36em 0.36em 0 #ff4100, 0.37em 0.37em 0 #ff4100, 0.38em 0.38em 0 #ff4100, 0.39em 0.39em 0 #ff4100, 0.4em 0.4em 0 #ff4100, 0.41em 0.41em 0 #ff4100, 0.42em 0.42em 0 #ff4100, 0.43em 0.43em 0 #ff4100, 0.44em 0.44em 0 #ff4100, 0.45em 0.45em 0 #ff4100; }
 
-.extrude-sm { color: #ffc700; text-shadow: 1px 1px 0 #ff4100, 2px 2px 0 #ff4100; }
-@media (min-width: 768px) { .extrude-sm { text-shadow: 1px 1px 0 #ff4100, 2px 2px 0 #ff4100, 3px 3px 0 #ff4100, 4px 4px 0 #ff4100, 5px 5px 0 #ff4100, 6px 6px 0 #ff4100; } }
+@layer components { .extrude-sm { color: #ffc700; text-shadow: calc(1em / 30) calc(1em / 30) 0 #ff4100, calc(2em / 30) calc(2em / 30) 0 #ff4100, calc(3em / 30) calc(3em / 30) 0 #ff4100, calc(4em / 30) calc(4em / 30) 0 #ff4100, calc(5em / 30) calc(5em / 30) 0 #ff4100, calc(6em / 30) calc(6em / 30) 0 #ff4100; } }
+.strip-fit { --need: 29.4; --label: min(30px, calc((100vw - 24px) / var(--need))); --side: clamp(12px, calc((100vw - 30px * var(--need)) / 2), 43px); --strip: max(34px, calc(var(--label) * 5 / 3)); }
+html[lang="zh-CN"] .strip-fit { --need: 19; }
 
 .arc { position: absolute; z-index: 0; border-radius: 50%; background: #ffe3c3; pointer-events: none; }
 .arc-tl { left: -566px; top: -616px; width: 832px; height: 832px; }
@@ -56,7 +57,7 @@ function useT(): T {
   return (s) => (lang === "zh" ? ZH[s] ?? s : s);
 }
 
-const PHONE = { display: "555·310·4477", href: "tel:+15553104477" };
+const PHONE = { display: "310·555·0144", href: "tel:+13105550144" };
 const ADDRESS = ["1180 Ovenstone Ave,", "Port Haven, Ontario K0L 2B0", "Canada"];
 
 const SOCIALS: { label: string; icon: ReactNode }[] = [
@@ -68,8 +69,8 @@ const SOCIALS: { label: string; icon: ReactNode }[] = [
   { label: "Tumblr", icon: <path d="M10 3v4H7.5v3H10v6.5c0 2.5 1.5 4 4.2 4h2.6v-3h-2c-1 0-1.6-.5-1.6-1.6V10h3.4V7h-3.4V3z" fill="#ff4100" /> },
 ];
 
-const stripLink = "display extrude-sm flex-1 basis-0 uppercase whitespace-nowrap text-[11px] tracking-[-0.02em] md:text-[30px] transition-colors duration-200 ease-linear hover:text-ink";
-const stripIcon = "h-[14px] w-[14px] md:h-[28px] md:w-[28px]";
+const stripLink = "display extrude-sm flex-1 basis-0 uppercase whitespace-nowrap tracking-[-0.02em] transition-colors duration-200 ease-linear hover:text-ink";
+const stripIcon = "h-[calc(28em/30)] w-[calc(28em/30)]";
 
 function FaceIcon() {
   return (
@@ -112,13 +113,13 @@ function Logo() {
 function Strip() {
   const t = useT();
   return (
-    <div className="relative z-[2] flex h-[34px] items-center border-y border-flame bg-sun md:h-[50px]">
-      <a href="#shop" className={`${stripLink} flex items-center justify-start gap-[6px] pl-[12px] md:gap-[12px] md:pl-[43px]`}>
+    <div className="relative z-[2] flex h-[var(--strip)] items-center border-y border-flame bg-sun text-[length:var(--label)]">
+      <a href="#shop" className={`${stripLink} flex items-center justify-start gap-[0.4em] pl-[var(--side)]`}>
         {t("Shop merch")}
         <FaceIcon />
       </a>
       <a href="#footer" className={`${stripLink} flex items-center justify-center`}>Panetto's</a>
-      <a href="#order" className={`${stripLink} flex items-center justify-end gap-[6px] pr-[12px] md:gap-[12px] md:pr-[43px]`}>
+      <a href="#order" className={`${stripLink} flex items-center justify-end gap-[0.4em] pr-[var(--side)]`}>
         <SliceIcon />
         {t("Order online")}
       </a>
@@ -130,7 +131,7 @@ function LanguageSwitch() {
   const { lang, setLang } = useContext(LangContext);
   const t = useT();
   return (
-    <div role="group" aria-label={t("Language")} className="display absolute right-[12px] top-[46px] z-[3] flex gap-[2px] rounded-full border-2 border-flame bg-blush p-[2px] md:right-[43px] md:top-[74px]">
+    <div role="group" aria-label={t("Language")} className="display absolute right-[var(--side)] top-[calc(var(--strip)*1.75-13.5px)] z-[3] flex gap-[2px] rounded-full border-2 border-flame bg-blush p-[2px]">
       <button type="button" data-lang="en" aria-pressed={lang === "en"} onClick={() => setLang("en")} className="lang-btn">EN</button>
       <button type="button" data-lang="zh" aria-pressed={lang === "zh"} onClick={() => setLang("zh")} className="lang-btn">中文</button>
     </div>
@@ -140,7 +141,7 @@ function LanguageSwitch() {
 function Footer() {
   const t = useT();
   return (
-    <footer id="footer" className="relative overflow-hidden bg-blush pb-[90px] text-flame md:pb-[130px]">
+    <footer id="footer" className="strip-fit relative overflow-hidden bg-blush pb-[90px] text-flame md:pb-[130px]">
       <Strip />
       <span aria-hidden="true" data-s2t-ignore className="arc arc-tl hidden md:block" />
       <span aria-hidden="true" data-s2t-ignore className="arc arc-br hidden md:block" />

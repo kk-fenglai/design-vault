@@ -44,6 +44,20 @@
 - 只在正式网站上、用正式域名发。要站长先在 Vercel 填 `INDEXNOW_KEY`,不填就什么都不发,步骤在 `docs/deploy-vercel.md`「通知搜索引擎:IndexNow」
 - 想一次提交全部现有网址,可以手动运行 Actions 的「IndexNow submit all」。默认只列出网址,勾选 `send` 才提交。还没有运行过
 
+## 2026-12-25 · 9 个模板在平板和手机上看得全,菜单能打开
+
+- 这 9 个模板的字不再被切、出屏或叠在一起:Popkern、Bloomtack、Fieldnote、Perigee、Halbfett、Panetto's、Veilcast、Fernglass、Noon Ritual。看得见的文案没有改,只换了占位邮箱、电话和输入框提示
+- 多数的源头是同一个:768 宽就进电脑排法,放不下。现在从 1024 开始,Halbfett 的页脚从 1280 开始
+- 另有自己原因的:Popkern 的「Recent / Work」比 1280、1366 的窗口还宽,现在字号跟窗口走;Bloomtack 的评价卡片用固定位置摆又滚不过去,现在可以横向滚动,电脑上这一区高了约 100px,橙色块改成随文字变高;Veilcast 的节点图和工具条在平板上放不下,缩小了图、收起了预设面板,页脚从 1024 开始才左右并排;Perigee 的绿色圆盘位置和标题各定各的,手机中文标题被盖住半个字母,现在圆盘从标题右边开始
+- Fieldnote、Perigee、Noon Ritual 的手机菜单能打开,Escape、点链接、再点按钮都能关
+- 占位邮箱换成 `.example` 或 `example.com`,Panetto's 的电话换成 555-01xx。`scripts/repo-emails.test.mjs` 里给模板开的放行全部删掉
+- 6 个模板给用户复制的样式能直接编译,放行名单 `gate/copied-css-known.mjs` 从 9 个减到 3 个
+- Halbfett 的「Halt」大字主人同意保留,`gate/finish-allow.json` 加一条
+- 12-30 补改,都是格子写死尺寸、放不下字:Perigee 的绿色文字格随文字变高,中文按钮不再被挤出去,「News」大字在 1024 到 1151 宽给「See all」让位;Panetto's 的黄条字号按窗口宽度算,平板和手机上看得清;Veilcast 手机工具条收起「Fit / 100% / Loop」,360 宽的按月 / 按年和订阅卡片不再出格;Fernglass 360 宽的语言按钮和购物车不折行;Popkern 360 宽的「Branding」不出卡片,首屏六颗胶囊重新摆过,字都露在外面
+- 同一次还把给用户复制的源码和预览对齐:Popkern、Noon Ritual 手机上不再多出藏起来的内容,Perigee 平板和手机不再多出两个按钮、电脑不再多出一排云,Bloomtack 的提示条居中,Panetto's 的悬停变色生效,Fernglass 平板和电脑的顶栏高和行高、Veilcast 手机的页脚字标大小一致。原因是预览用 Tailwind v3、源码用 v4,模板自己写的样式没放进 `@layer components` 就会压过工具类
+- 复审后再对齐几处源码:Fernglass 的口味小测和 Veilcast 的订阅卡片在 360 宽和预览一样(原来 `max-md:` 和 `max-[389px]:` 抢同一个属性,v4 里前者赢);Perigee 语言按钮选中时不再白底白字;Fernglass 页脚邮箱在 1024 宽不再低 18px;Halbfett 邮箱框的提示字颜色一致。Fernglass 手机首屏的字上下至少留 20px,360 宽英文不再贴边
+- 线上的模板没有换,还是旧的
+
 ## 2026-12-25 · 质量关卡:两段字叠在一起会提醒
 
 - 第 18 项原来只看按钮和链接有没有压住字,两边都是普通文字就漏了,比如 Fine Signals 的页脚。现在任何两段字叠在一起、并且都看得见就提醒,不拦上传

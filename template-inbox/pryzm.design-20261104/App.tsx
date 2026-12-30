@@ -1,5 +1,5 @@
 /* index.css
-Google Fonts: https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;600;700&display=swap
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 @theme inline {
@@ -276,14 +276,14 @@ const rise = (delay: number) => ({
   transition: { duration: 0.8, ease: [0, 0, 0.2, 1] as [number, number, number, number], delay },
 });
 
-function Logo() {
+function Logo({ size = "text-[28px] max-md:text-[24px]" }: { size?: string }) {
   return (
     <a href="#" className="flex items-center gap-2 text-white">
       <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
         <rect x="3" y="3" width="26" height="26" rx="8" stroke="#e6fcff" strokeWidth="2" />
         <path d="M9 12c4-3 10-3 14 0M9 17c4-3 10-3 14 0M9 22c4-3 10-3 14 0" stroke="#e6fcff" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="font-serif text-[28px] leading-none max-md:text-[24px]">Veilcast</span>
+      <span className={`font-serif leading-none ${size}`}>Veilcast</span>
     </a>
   );
 }
@@ -461,7 +461,7 @@ function Workbench() {
             <Layers size={16} /><MousePointer2 size={16} /><Bookmark size={16} /><FolderOpen size={16} />
             <div className="mb-5 mt-auto flex flex-col items-center gap-5"><BookOpen size={16} /><Mail size={16} /></div>
           </div>
-          <div className="w-[200px] overflow-hidden border-r border-line p-4 max-md:hidden">
+          <div className="w-[200px] overflow-hidden border-r border-line p-4 max-lg:hidden">
             {PRESETS.map(([label, looks], gi) => (
               <div key={label}>
                 <p className={`${gi ? "mt-6 " : ""}text-[12px] font-semibold text-frost`}>{t(label)}</p>
@@ -474,9 +474,9 @@ function Workbench() {
             ))}
           </div>
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex h-10 shrink-0 items-center border-b border-line px-4 text-[11px] text-muted opacity-40">
+            <div className="flex h-10 shrink-0 items-center whitespace-nowrap border-b border-line px-4 text-[11px] text-muted opacity-40">
               <div className="flex flex-1 items-center gap-4"><span>{t("Snapshot")}</span><span>{t("Reset")}</span><span>{t("Shuffle")}</span></div>
-              <div className="flex flex-1 items-center justify-center gap-4"><span>{t("Fit")}</span><span>100%</span><span>{t("Loop")}</span></div>
+              <div className="flex flex-1 items-center justify-center gap-4 max-md:hidden"><span>{t("Fit")}</span><span>100%</span><span>{t("Loop")}</span></div>
               <div className="flex flex-1 items-center justify-end gap-4"><span>{t("Share")}</span><span>{t("Export")}</span></div>
             </div>
             <div className="flex min-h-0 flex-1 items-center justify-center p-6 max-md:p-4">
@@ -543,8 +543,8 @@ function Lab() {
           <a href="#" className={raised}>{t("Open the Lab")} <ArrowUpRight size={14} /></a>
         </div>
       </motion.div>
-      <div className="dots relative mt-10 h-[1000px] overflow-hidden max-md:h-[340px]">
-        <div className="relative mx-auto h-full max-w-6xl max-md:ml-2 max-md:h-[1000px] max-md:w-[1152px] max-md:origin-top-left max-md:scale-[0.33]">
+      <div className="dots relative mt-10 h-[1000px] overflow-hidden max-lg:h-[800px] max-md:h-[340px]">
+        <div className="relative mx-auto h-full max-w-6xl max-xl:left-1/2 max-xl:ml-[-552px] max-xl:w-[1152px] max-xl:origin-[552px_0] max-lg:h-[1000px] max-lg:scale-[0.8] max-md:scale-[0.33]">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1152 1000" fill="none" preserveAspectRatio="none" aria-hidden="true">
             {["M358 250 C 470 250, 520 420, 655 440", "M418 474 C 520 474, 560 440, 655 440", "M478 694 C 600 694, 590 470, 655 440"].map((d) => (
               <path key={d} className="edge" d={d} stroke="rgba(235,255,255,.6)" strokeWidth="2" />
@@ -681,7 +681,7 @@ function Features({ items, t }: { items: string[]; t: T }) {
 function Pricing() {
   const t = useT();
   const [yearly, setYearly] = useState(false);
-  const tab = "flex h-8 w-[168px] items-center justify-center rounded-full text-[14px] font-medium transition-colors duration-150";
+  const tab = "flex h-8 w-[168px] max-[389px]:w-[calc(50vw-31px)] items-center justify-center rounded-full text-[14px] font-medium transition-colors duration-150";
   return (
     <div id="pricing" className="px-6 py-28 text-center">
       <motion.div {...reveal} className="mx-auto max-w-3xl">
@@ -764,15 +764,15 @@ function Newsletter() {
   const t = useT();
   return (
     <div className="mx-auto mt-28 max-w-6xl px-6 py-28 max-md:py-16">
-      <motion.div {...reveal} className="relative flex h-[830px] items-end justify-center overflow-hidden rounded-[14px] border border-line max-md:h-[300px]">
+      <motion.div {...reveal} className="relative flex items-end justify-center overflow-hidden rounded-[14px] border border-line max-[389px]:min-h-[300px] max-[389px]:pt-10 min-[390px]:max-md:h-[300px] md:h-[830px]">
         <img src="https://picsum.photos/id/28/1600/1200" alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-[18px] brightness-[.55] saturate-[.8]" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.4) 100%)" }} />
         <span className="grain" />
-        <div className="relative mb-[90px] max-w-[460px] px-6 text-center max-md:mb-10">
+        <div className="relative mb-[90px] max-w-[460px] px-6 text-center max-md:mb-10 max-[389px]:min-w-0">
           <h2 className="display font-display text-[36px] font-semibold leading-[40px] tracking-[-0.02em] text-white">{t("Get the drop")}</h2>
           <p className="mt-4 text-[18px] leading-[28px] text-muted">{t("One short email when a new effect lands or a look is worth borrowing.")}</p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 flex h-11 items-center gap-2 rounded-[12px] border border-line bg-black/80 p-1.5 pl-4">
-            <input type="email" placeholder="you@studio.com" className="min-w-0 flex-1 bg-transparent text-[14px] text-frost placeholder:text-muted focus:outline-none" />
+            <input type="email" placeholder="you@example.com" className="min-w-0 flex-1 bg-transparent text-[14px] text-frost placeholder:text-muted focus:outline-none" />
             <button className={primary}>{t("Subscribe")} <ArrowRight size={14} /></button>
           </form>
           <p className="mt-4 text-[12px] text-muted">{t("A few emails a year. Leave with one click.")}</p>
@@ -808,21 +808,21 @@ const FOOTER_COLS: [string, string[]][] = [
 function Footer() {
   const t = useT();
   return (
-    <footer className="sticky bottom-0 z-0 overflow-hidden bg-ink max-md:relative">
+    <footer className="sticky bottom-0 z-0 overflow-hidden bg-ink max-lg:relative">
       <img src="https://picsum.photos/id/28/1600/600" alt="" className="absolute left-[-3.5%] top-0 h-full w-[107%] max-w-none object-cover opacity-40 blur-[40px] saturate-[.7]" />
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative mx-auto flex max-w-6xl flex-col px-6 pb-6 pt-[130px] max-md:pt-16">
-        <div className="flex gap-2 max-md:flex-col max-md:gap-12">
+        <div className="flex gap-2 max-lg:flex-col max-lg:gap-12">
           <div className="flex-1">
-            <Logo />
+            <Logo size="text-[28px]" />
             <p className="mt-4 max-w-[320px] text-[14px] leading-5 text-muted">{t("Original textures and seamless loops, made right in your browser.")}</p>
             <p className="mt-6 text-[12px] font-medium text-muted">{t("Product news and new looks")}</p>
             <form onSubmit={(e) => e.preventDefault()} className="mt-3 flex max-w-[320px] gap-2">
-              <input type="email" placeholder="you@studio.com" className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-black/60 px-3 text-[12px] text-frost placeholder:text-muted focus:outline-none" />
+              <input type="email" placeholder="you@example.com" className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-black/60 px-3 text-[12px] text-frost placeholder:text-muted focus:outline-none" />
               <button className="inline-flex h-8 items-center rounded-lg bg-[#e5e5e5] px-2.5 text-[12px] font-medium text-[#14171c] transition-colors duration-150 hover:bg-[#e5e5e5]/80">{t("Subscribe")}</button>
             </form>
           </div>
-          <div className="flex flex-1 justify-end gap-[120px] max-md:grid max-md:grid-cols-2 max-md:justify-start max-md:gap-0 max-md:gap-y-10">
+          <div className="flex flex-1 justify-end gap-[120px] max-lg:justify-start max-md:grid max-md:grid-cols-2 max-md:gap-0 max-md:gap-y-10">
             {FOOTER_COLS.map(([head, links]) => (
               <div key={head}>
                 <p className="text-[12px] font-medium text-muted">{t(head)}</p>

@@ -9,6 +9,7 @@
     {"template": "labs.chaingpt.org-20261107", "check": "edge-gap", "element": "#posts", "at": ["390-zh"], "reason": "手机上可以横滑的卡片，右边露出下一张的半截，提示还能滑", "approved": "主人，2026-12-24"},
     {"template": "wearewoodid.com-20261107", "check": "edge-gap", "element": "[data-carousel][data-step=\"325\"]", "at": ["1280-zh", "390-zh"], "reason": "评价轮播，两边各露出半张卡片，提示还能翻", "approved": "主人，2026-12-24"},
     {"template": "pryzm.design-20261104", "check": "edge-gap", "element": "#wall", "at": ["768-en"], "reason": "首屏可以拖动的图片画布，图片和说明出画是有意的", "approved": "主人，2026-12-24"},
-    {"template": "peppasauce.love-20261104", "check": "text-cut", "element": "main > .frame:has(> h2.zh-title) > .fd-bottom", "text": "辣从何来", "at": ["1280-zh"], "reason": "框边滚动的装饰带，字从圆角后面穿过去是有意的", "approved": "主人，2026-12-24"}
+    {"template": "peppasauce.love-20261104", "check": "text-cut", "element": "main > .frame:has(> h2.zh-title) > .fd-bottom", "text": "辣从何来", "at": ["1280-zh"], "reason": "框边滚动的装饰带，字从圆角后面穿过去是有意的", "approved": "主人，2026-12-24"},
+    {"template": "extraset.ch-20261104", "check": "text-cut", "element": "a.spec:has(> .origin-top)", "text": "Halt", "at": ["1440-en", "1366-en", "1280-en", "1280-zh", "768-en", "390-en", "390-zh"], "reason": "字体样张的超大字，顶部被框平着切掉是有意的", "approved": "主人，2026-12-25"}
   ]
 }
