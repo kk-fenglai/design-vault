@@ -48,7 +48,7 @@
 
 - 这 9 个模板的字不再被切、出屏或叠在一起:Popkern、Bloomtack、Fieldnote、Perigee、Halbfett、Panetto's、Veilcast、Fernglass、Noon Ritual。看得见的文案没有改,只换了占位邮箱、电话和输入框提示
 - 多数的源头是同一个:768 宽就进电脑排法,放不下。现在从 1024 开始,Halbfett 的页脚从 1280 开始
-- 另有自己原因的:Popkern 的「Recent / Work」比 1280、1366 的窗口还宽,现在字号跟窗口走;Bloomtack 的评价卡片用固定位置摆又滚不过去,现在可以横向滚动,电脑上这一区高了约 100px,橙色块改成随文字变高;Veilcast 的节点图和工具条在平板上放不下,缩小了图、收起了预设面板,页脚从 1024 开始才左右并排
+- 另有自己原因的:Popkern 的「Recent / Work」比 1280、1366 的窗口还宽,现在字号跟窗口走;Bloomtack 的评价卡片用固定位置摆又滚不过去,现在可以横向滚动,电脑上这一区高了约 100px,橙色块改成随文字变高;Veilcast 的节点图和工具条在平板上放不下,缩小了图、收起了预设面板,页脚从 1024 开始才左右并排;Perigee 的绿色圆盘位置和标题各定各的,手机中文标题被盖住半个字母,现在圆盘从标题右边开始
 - Fieldnote、Perigee、Noon Ritual 的手机菜单能打开,Escape、点链接、再点按钮都能关
 - 占位邮箱换成 `.example` 或 `example.com`,Panetto's 的电话换成 555-01xx。`scripts/repo-emails.test.mjs` 里给模板开的放行全部删掉
 - 6 个模板给用户复制的样式能直接编译,放行名单 `gate/copied-css-known.mjs` 从 9 个减到 3 个

@@ -52,8 +52,10 @@ html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto San
 @keyframes focus { 0%, 22% { filter: blur(0); } 32%, 100% { filter: blur(6px); } }
 
 .blob { background: #a1fea0; border-radius: 52% 48% 47% 53% / 55% 45% 55% 45%; }
-.burst { position: absolute; top: 10px; right: -96px; width: 230px; height: 230px; border-radius: 50%; background: #a1fea0; }
-@media (min-width: 1024px) { .burst { top: 0; right: -367px; width: 740px; height: 740px; } }
+.burst { position: absolute; top: 10px; left: max(calc(100% - 134px), calc(55vw + 68px)); width: min(230px, 59vw); height: min(230px, 59vw); border-radius: 50%; background: #a1fea0; }
+@media (min-width: 1024px) { .burst { top: 0; left: max(calc(100% - 373px), 700px); width: 740px; height: 740px; } }
+html[lang="zh-CN"] .bow-word { font-size: min(64px, 16.5vw); }
+@media (min-width: 1024px) { html[lang="zh-CN"] .bow-word { font-size: min(64px, 5.4vw); } }
 @media (prefers-reduced-motion: reduce) { .marquee, .play-ring, .focus { animation: none; } .focus { filter: blur(0); } }
 */
 
@@ -487,7 +489,7 @@ function Push() {
   const t = useT();
   return (
     <section className="relative flex items-start lg:block h-[249px] lg:h-[460px] overflow-hidden bg-white px-5 py-10 text-black lg:px-[52px] lg:py-[120px]">
-      <h2 className="h-display text-[48px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
+      <h2 className="h-display text-[min(48px,12.3vw)] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
         {t("Push onchain")}
         <br />
         <span className="serif-thin tracking-[-0.04em]">{t("with")}</span> {t("Perigee")}
@@ -521,7 +523,7 @@ function Stats() {
                 <path d="M70 2C18 38 18 114 70 150" />
                 <path d="M377 2c52 36 52 112 0 148" />
               </svg>
-              <span className="serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">{t(col.word)}</span>
+              <span className="bow-word serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">{t(col.word)}</span>
             </div>
           </div>
           {col.stats.map(([title, copy], i) => (

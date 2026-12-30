@@ -74,8 +74,10 @@ html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto San
 2e. The "blob" and "burst" CSS (build-section ellipse, push-section disc):
 ```css
 .blob { background: #a1fea0; border-radius: 52% 48% 47% 53% / 55% 45% 55% 45%; }
-.burst { position: absolute; top: 10px; right: -96px; width: 230px; height: 230px; border-radius: 50%; background: #a1fea0; }
-@media (min-width: 1024px) { .burst { top: 0; right: -367px; width: 740px; height: 740px; } }
+.burst { position: absolute; top: 10px; left: max(calc(100% - 134px), calc(55vw + 68px)); width: min(230px, 59vw); height: min(230px, 59vw); border-radius: 50%; background: #a1fea0; }
+@media (min-width: 1024px) { .burst { top: 0; left: max(calc(100% - 373px), 700px); width: 740px; height: 740px; } }
+html[lang="zh-CN"] .bow-word { font-size: min(64px, 16.5vw); }
+@media (min-width: 1024px) { html[lang="zh-CN"] .bow-word { font-size: min(64px, 5.4vw); } }
 ```
 
 3. Main App Structure (`App.tsx`):
@@ -133,9 +135,9 @@ The `<main>` holds the sections below in this exact order, each full-bleed (no s
 10. The Push (`<section>`):
 - Container: `relative flex items-start lg:block h-[249px] lg:h-[460px] overflow-hidden bg-white px-5 py-10 text-black lg:px-[52px] lg:py-[120px]`.
 - Animation: none.
-- Layout: text left, decorative disc clipped at the right edge (230px on mobile, 740px from `lg`).
+- Layout: text left, decorative disc clipped at the right edge (230px on mobile, 740px from `lg`). The disc starts to the right of the headline and never touches it: 134px of it shows (373px from `lg`), less on narrow windows; below 390px the headline and the disc shrink with the window.
 - Content:
-  - `<h2 class="h-display text-[48px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Push onchain<br/><span class="serif-thin tracking-[-0.04em]">with</span> Perigee</h2>`
+  - `<h2 class="h-display text-[min(48px,12.3vw)] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">Push onchain<br/><span class="serif-thin tracking-[-0.04em]">with</span> Perigee</h2>`
   - Disc: `<div class="burst">` containing `<svg viewBox="0 0 740 740" class="h-full w-full" stroke="#ffffff" stroke-width="6" stroke-linecap="round"><path d="M250 230 L150 90 M250 230 L330 60 M250 230 L420 170 M250 230 L440 320 M250 230 L300 440 M250 230 L140 400 M250 230 L60 250 M250 230 L420 450"/></svg>`.
 
 11. The Stats (`<section>`):
@@ -143,7 +145,7 @@ The `<main>` holds the sections below in this exact order, each full-bleed (no s
 - Animation: none.
 - Layout: three white columns `flex flex-col bg-white text-black`, each = a word block `flex h-[166px] lg:h-[256px] items-center justify-center px-4 pb-2 pt-6 lg:pb-10 lg:pt-16` + two stat blocks `min-h-[160px] lg:min-h-[200px] px-4 pt-6 lg:pt-12 text-center` and `min-h-[160px] lg:min-h-[200px] px-4 pt-4 lg:pt-10 text-center` (486px per column on mobile, 656px on desktop).
 - Content:
-  - Word block: `<div class="relative flex h-[152px] w-full max-w-[447px] items-center justify-center">` with this exact SVG behind (`absolute inset-0 h-full w-full`): `<svg viewBox="0 0 447 152" fill="none" stroke="#000000" stroke-width="1"><path d="M70 2C18 38 18 114 70 150"/><path d="M377 2c52 36 52 112 0 148"/></svg>` and the word `<span class="serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">`. Words: column 1 "Defi", column 2 "Gaming", column 3 "Consumer".
+  - Word block: `<div class="relative flex h-[152px] w-full max-w-[447px] items-center justify-center">` with this exact SVG behind (`absolute inset-0 h-full w-full`): `<svg viewBox="0 0 447 152" fill="none" stroke="#000000" stroke-width="1"><path d="M70 2C18 38 18 114 70 150"/><path d="M377 2c52 36 52 112 0 148"/></svg>` and the word `<span class="bow-word serif-thin relative text-[64px] italic leading-[1.125] tracking-[-0.06em]">`. In Chinese `.bow-word` shrinks with the window so the word stays clear of both arcs. Words: column 1 "Defi", column 2 "Gaming", column 3 "Consumer".
   - Stat blocks: `<h3 class="text-[32px] lg:text-[48px] font-bold leading-[1.2] tracking-[-0.03em] uppercase">` + `<div class="mt-[15px] font-mono text-[12px] lg:text-[16px] uppercase leading-[25px]">`. Column 1: "$480B+" / "Assets on Meridian"; "$0.0003" / "Est. transaction fee". Column 2: "Onchain frameworks" / "Spin up on-chain games in days"; "Next-gen 2D engines" / "Optimize for game quality and time to market". Column 3: "420K+" / "Active Meridian addresses"; "Existing identity layer" / "Compatible with all ecosystems".
 
 12. The Build (`<section>`):
@@ -195,7 +197,7 @@ The `<main>` holds the sections below in this exact order, each full-bleed (no s
   - Wordmark (`mt-10 lg:mt-12 block h-[64px] w-full lg:h-[144px]`, `aria-label="Perigee"`): the nav SVG from section 5 with `preserveAspectRatio="none"` so it stretches to the full width.
 
 17. Responsive Notes:
-- Below `lg` (1024px, tablets included): nav shows logo, language switch and the menu button; hero headline lines are 72px / 64px / 72px inside a 44.8px `<h1>`, hero buttons stack full-width at 50px; marquee 70px tall with 24px text; bento, stats and build collapse to one column, investors to two (one below `md`); push disc shrinks to 230px; stats columns are 486px; the news rail becomes a vertical stack of three 240px cards plus a mint "See all"; CTA letters 44×40px.
+- Below `lg` (1024px, tablets included): nav shows logo, language switch and the menu button; hero headline lines are 72px / 64px / 72px inside a 44.8px `<h1>`, hero buttons stack full-width at 50px; marquee 70px tall with 24px text; bento, stats and build collapse to one column, investors to two (one below `md`); push disc shrinks to 230px (and with the window below 390px); stats columns are 486px; the news rail becomes a vertical stack of three 240px cards plus a mint "See all"; CTA letters 44×40px.
 - Respect `prefers-reduced-motion`: stop the marquee, the spin and the focus-cycle (`animation: none`) and skip the hero enter animation.
 
 18. Language (EN / 中文):
