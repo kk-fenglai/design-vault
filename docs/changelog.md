@@ -55,6 +55,7 @@
 - Halbfett 的「Halt」大字主人同意保留,`gate/finish-allow.json` 加一条
 - 12-30 补改,都是格子写死尺寸、放不下字:Perigee 的绿色文字格随文字变高,中文按钮不再被挤出去,「News」大字在 1024 到 1151 宽给「See all」让位;Panetto's 的黄条字号按窗口宽度算,平板和手机上看得清;Veilcast 手机工具条收起「Fit / 100% / Loop」,360 宽的按月 / 按年和订阅卡片不再出格;Fernglass 360 宽的语言按钮和购物车不折行;Popkern 360 宽的「Branding」不出卡片,首屏六颗胶囊重新摆过,字都露在外面
 - 同一次还把给用户复制的源码和预览对齐:Popkern、Noon Ritual 手机上不再多出藏起来的内容,Perigee 平板和手机不再多出两个按钮、电脑不再多出一排云,Bloomtack 的提示条居中,Panetto's 的悬停变色生效,Fernglass 平板和电脑的顶栏高和行高、Veilcast 手机的页脚字标大小一致。原因是预览用 Tailwind v3、源码用 v4,模板自己写的样式没放进 `@layer components` 就会压过工具类
+- 复审后再对齐几处源码:Fernglass 的口味小测和 Veilcast 的订阅卡片在 360 宽和预览一样(原来 `max-md:` 和 `max-[389px]:` 抢同一个属性,v4 里前者赢);Perigee 语言按钮选中时不再白底白字;Fernglass 页脚邮箱在 1024 宽不再低 18px;Halbfett 邮箱框的提示字颜色一致。Fernglass 手机首屏的字上下至少留 20px,360 宽英文不再贴边
 - 线上的模板没有换,还是旧的
 
 ## 2026-12-25 · 质量关卡:两段字叠在一起会提醒
