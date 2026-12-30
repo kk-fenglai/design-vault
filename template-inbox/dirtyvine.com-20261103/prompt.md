@@ -62,7 +62,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
   - Cart: "Cart (0)" (`whitespace-nowrap font-mono text-sm font-medium uppercase tracking-[0.02em]`).
 
 6. The Hero (`<section>`):
-- Container: `relative -mt-[60px] grid min-h-[480px] place-items-center overflow-hidden text-background max-md:mx-[14px] max-md:mt-0 max-md:rounded-[20px] md:-mt-20 md:min-h-screen`: on mobile the video block is inset by the gutter like a 20px-radius card and sits below the header; on desktop it bleeds edge to edge under the transparent header.
+- Container: `relative -mt-[60px] grid min-h-[480px] place-items-center overflow-hidden text-background max-md:mx-[14px] max-md:mt-0 max-md:rounded-[20px] max-md:py-5 md:-mt-20 md:min-h-screen`: on mobile the video block is inset by the gutter like a 20px-radius card and sits below the header; on desktop it bleeds edge to edge under the transparent header.
 - Animation: the video fades in once loaded (`initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: "easeInOut" }}`); no text animation. Buttons: `transition-[background-color,color,border-color] duration-300 ease-in-out`.
 - Layout: the video fills the section (`absolute inset-0 size-full object-cover`), the tint layer `<div class="hero-tint">` sits above it, and a `relative z-10 mx-auto flex max-w-[900px] flex-col items-center px-4 text-center md:px-6` column holds the text.
 - Content:
@@ -90,7 +90,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 - Container: `px-[14px] pb-14`.
 - Animation: none; the arrow `<span>` is `grid size-10 shrink-0 place-items-center text-foreground transition-colors duration-300 ease-in-out group-hover:text-accent`.
 - Layout: an `<a href="#">` with classes `group flex min-h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6`.
-- Content: a `<span>` (not a heading) "Not sure where to begin? Take the taste quiz" (`block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px] max-[389px]:text-[20px]`) and the arrow span holding the same 40px circle-arrow SVG as the "Next" button of section 7.
+- Content: a `<span>` (not a heading) "Not sure where to begin? Take the taste quiz" (`block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[clamp(20px,calc(100vw-368px),22px)]`) and the arrow span holding the same 40px circle-arrow SVG as the "Next" button of section 7.
 
 9. The Wine club panel (`<section>`):
 - Container: `px-[14px] pb-14`; inner panel `rounded-[20px] bg-sand px-6 py-16 text-center md:py-[100px]`.
@@ -151,7 +151,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 - Animation: the logo mark fades in when scrolled into view (`initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, ease: "easeInOut" }}`); the submit circle `transition-colors duration-300 ease-in-out hover:bg-foreground`; links `transition-colors duration-300 ease-in-out`.
 - Layout: the logo mark (the section 5 SVG with `size-20 text-foreground`) centred in a `flex justify-center`; below it `mt-12 grid gap-10 lg:grid-cols-12`: column A `lg:col-span-3`, column B `lg:col-span-4 lg:col-start-5`, column C `lg:col-span-3 lg:col-start-10`; then a bottom bar `mt-12 flex flex-col gap-3 border-t border-foreground pt-4 font-mono text-xs font-medium uppercase tracking-[0.02em] md:flex-row md:items-center md:justify-between`.
 - Content:
-  - Column A: "hello@fernglass.example" (`font-mono text-sm font-medium uppercase tracking-[0.02em]`) and below it an `Instagram size={18}` icon link (`mt-4 inline-block`, `aria-label="Instagram"`).
+  - Column A: "hello@fernglass.example" (`font-mono text-sm font-medium uppercase tracking-[0.02em]`) and, after a normal space, an `Instagram size={18}` icon link (`mt-4 inline-block`, `aria-label="Instagram"`) that sits beside the address and wraps under it when the column is too narrow.
   - Column B: two lists (`grid gap-8 text-center md:grid-cols-2 font-mono text-sm font-medium uppercase tracking-[0.02em]`, each list `flex flex-col gap-3`): first "The journal", "About", "FAQ"; second "Bottle shop", "People".
   - Column C: a `<label>` "Subscribe to our newsletter" (`font-mono text-sm font-medium uppercase tracking-[0.02em]`), then a `mt-4 flex items-center gap-3` row with `<input type="email" placeholder="you@example.com">` (`h-12 w-full rounded-lg border border-foreground bg-transparent px-4 font-mono text-xs uppercase tracking-[0.02em] placeholder:text-foreground/70 focus:outline-none`) and a submit button (`aria-label="Submit email"`, `grid size-10 shrink-0 place-items-center rounded-full bg-accent text-background transition-colors duration-300 ease-in-out hover:bg-foreground`) with `ArrowRight size={18}`.
   - Bottom bar: "© 2026 Fernglass. All rights reserved." on the left and the links "Privacy policy", "Terms of service", "Shipping policy", "Manage subscription" in a `flex flex-wrap gap-6` on the right.
@@ -276,7 +276,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 
 16. Responsive Notes:
 - Below `lg` (1024px, tablets included): the header shows Menu / logo / language switch + Cart, and the footer columns stack (its two link lists stay side by side from `md`).
-- Below `md`: the header is 60px and always cream; the hero is inset by the 14px gutter with 20px corners and `min-h-[480px]`; the 64px headlines drop to 44px; the 24px paragraph drops to 16px; the favourites and collections rows keep scrolling horizontally with 80vw cards and their arrow buttons are hidden; the standards section stacks to one column and hides its image below `lg`; the footer stacks to one column; the favourites heading row uses `mt-16`.
+- Below `md`: the header is 60px and always cream; the hero is inset by the 14px gutter with 20px corners, `min-h-[480px]` and 20px of padding above and below the copy; the 64px headlines drop to 44px; the 24px paragraph drops to 16px; the favourites and collections rows keep scrolling horizontally with 80vw cards and their arrow buttons are hidden; the standards section stacks to one column and hides its image below `lg`; the footer stacks to one column; the favourites heading row uses `mt-16`.
 - Below 390px: the language buttons and the gaps of the header's right group tighten so "中文" and "购物车（0）" stay on one line; the quiz banner text is 20px on two lines and the banner grows with it.
 - Respect `prefers-reduced-motion`: the CSS in section 2 disables transitions and the image fades render fully opaque.
 

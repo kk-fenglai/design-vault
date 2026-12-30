@@ -390,7 +390,7 @@ function Hero() {
   const pill =
     "inline-flex h-20 items-center justify-center rounded-[100%] border px-6 font-mono text-sm font-medium uppercase tracking-[0.02em] transition-[background-color,color,border-color] duration-300 ease-in-out md:px-11";
   return (
-    <section className="relative -mt-[60px] grid min-h-[480px] place-items-center overflow-hidden text-background max-md:mx-[14px] max-md:mt-0 max-md:rounded-[20px] md:-mt-20 md:min-h-screen">
+    <section className="relative -mt-[60px] grid min-h-[480px] place-items-center overflow-hidden text-background max-md:mx-[14px] max-md:mt-0 max-md:rounded-[20px] max-md:py-5 md:-mt-20 md:min-h-screen">
       <motion.video
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -464,7 +464,7 @@ function QuizBanner() {
   return (
     <section className="px-[14px] pb-14">
       <a href="#" className="group flex min-h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6">
-        <span className="block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px] max-[389px]:text-[20px]">{t("Not sure where to begin? Take the taste quiz")}</span>
+        <span className="block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[clamp(20px,calc(100vw-368px),22px)]">{t("Not sure where to begin? Take the taste quiz")}</span>
         <span className="grid size-10 shrink-0 place-items-center text-foreground transition-colors duration-300 ease-in-out group-hover:text-accent">
           <CircleArrow dir="right" />
         </span>
@@ -635,7 +635,7 @@ function Footer() {
         <div className="lg:col-span-3">
           <a href="#" className={`${link} transition-colors duration-300 ease-in-out`}>
             hello@fernglass.example
-          </a>
+          </a>{" "}
           <a href="#" aria-label={t("Instagram")} className="mt-4 inline-block transition-colors duration-300 ease-in-out">
             <Instagram size={18} />
           </a>
