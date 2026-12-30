@@ -202,11 +202,11 @@ function LangProvider({ children }: { children: ReactNode }) {
 function LanguageSwitch() {
   const { lang, setLang } = useContext(LangContext);
   const t = useT();
-  const base = "h-full rounded-[100px] px-3 font-display text-[12px] font-medium uppercase tracking-[0.13em] text-white transition-colors duration-300";
+  const base = "h-full rounded-[100px] px-3 font-display text-[12px] font-medium uppercase tracking-[0.13em] transition-colors duration-300";
   return (
     <div role="group" aria-label={t("Language")} className="flex h-8 items-center rounded-[100px] border border-white p-[2px]">
       {(["en", "zh"] as const).map((l) => (
-        <button key={l} type="button" data-lang={l} aria-pressed={lang === l} onClick={() => setLang(l)} className={`${base} ${lang === l ? "bg-white text-black" : ""}`}>
+        <button key={l} type="button" data-lang={l} aria-pressed={lang === l} onClick={() => setLang(l)} className={`${base} ${lang === l ? "bg-white text-black" : "text-white"}`}>
           {l === "en" ? "EN" : "中文"}
         </button>
       ))}
