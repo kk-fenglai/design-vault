@@ -182,7 +182,7 @@ Every swatch is drawn with CSS gradients and an SVG fractal-noise grain; three l
   7. "How is Pro billed?" — "Monthly, or yearly with two months free. Pro follows your account to every device, and if you cancel you keep it until the paid period ends."
 
 13. Newsletter (`mx-auto mt-28 max-w-6xl px-6 py-28 max-md:py-16`):
-- Reveal box `relative flex h-[830px] items-end justify-center overflow-hidden rounded-[14px] border border-line max-md:h-[300px] max-[389px]:h-auto max-[389px]:min-h-[300px] max-[389px]:pt-10`:
+- Reveal box `relative flex items-end justify-center overflow-hidden rounded-[14px] border border-line max-[389px]:min-h-[300px] max-[389px]:pt-10 min-[390px]:max-md:h-[300px] md:h-[830px]`:
   - Photo `https://picsum.photos/id/28/1600/1200` (must be exactly this URL, `alt=""`): `absolute inset-0 h-full w-full scale-110 object-cover blur-[18px] brightness-[.55] saturate-[.8]`.
   - Overlay `absolute inset-0` with `linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.4) 100%)`, then a `grain` layer.
   - Copy `relative mb-[90px] max-w-[460px] px-6 text-center max-md:mb-10 max-[389px]:min-w-0`: h2 "Get the drop" (`text-[36px] leading-[40px] text-white`); paragraph "One short email when a new effect lands or a look is worth borrowing." (`mt-4 text-[18px] leading-[28px] text-muted`); form `mt-8 flex h-11 items-center gap-2 rounded-[12px] border border-line bg-black/80 p-1.5 pl-4` with an email input (placeholder "you@example.com", `min-w-0 flex-1 bg-transparent text-[14px] text-frost placeholder:text-muted focus:outline-none`) and "Subscribe" (`primary` + ArrowRight); note "A few emails a year. Leave with one click." (`mt-4 text-[12px] text-muted`).

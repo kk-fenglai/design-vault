@@ -764,7 +764,7 @@ function Newsletter() {
   const t = useT();
   return (
     <div className="mx-auto mt-28 max-w-6xl px-6 py-28 max-md:py-16">
-      <motion.div {...reveal} className="relative flex h-[830px] items-end justify-center overflow-hidden rounded-[14px] border border-line max-md:h-[300px] max-[389px]:h-auto max-[389px]:min-h-[300px] max-[389px]:pt-10">
+      <motion.div {...reveal} className="relative flex items-end justify-center overflow-hidden rounded-[14px] border border-line max-[389px]:min-h-[300px] max-[389px]:pt-10 min-[390px]:max-md:h-[300px] md:h-[830px]">
         <img src="https://picsum.photos/id/28/1600/1200" alt="" className="absolute inset-0 h-full w-full scale-110 object-cover blur-[18px] brightness-[.55] saturate-[.8]" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.4) 100%)" }} />
         <span className="grain" />
