@@ -36,7 +36,7 @@ html[lang="zh-CN"] .font-mono { font-family: "Noto Sans SC", sans-serif; }
 .corona { position: absolute; left: 50%; top: 64px; width: 350px; height: 290px; margin-left: -175px; border-radius: 50%; background: #000000;
   box-shadow: 14px -12px 34px 4px rgba(161,254,160,.9), 6px -5px 8px 1px #d9ffd8, -4px 6px 30px 0 rgba(161,254,160,.25); }
 @media (min-width: 1024px) { .corona { top: -26px; width: 1134px; height: 1134px; margin-left: -567px; } }
-.cloud-row { position: absolute; left: -20px; right: -20px; bottom: 16px; display: flex; align-items: flex-end; }
+@layer components { .cloud-row { position: absolute; left: -20px; right: -20px; bottom: 16px; display: flex; align-items: flex-end; } }
 .cloud-row > span { flex: 1 0 0; margin: 0 -12px; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
 .cloud { position: absolute; border-radius: 50%; background: #a1fea0; border: 3px solid #000000; }
 .play-ring { position: absolute; inset: -12px; border-radius: 50%; border: 2px dashed #ffffff; animation: spin 10s linear infinite; }
@@ -46,6 +46,7 @@ html[lang="zh-CN"] .font-mono { font-family: "Noto Sans SC", sans-serif; }
   background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,.75) 45%, rgba(255,255,255,0) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html[lang="zh-CN"] .giant-news { font-family: "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif; font-style: normal; font-weight: 400; font-size: 432px; line-height: 1; }
 @media (max-width: 1023px) { .giant-news { font-size: 150px; } html[lang="zh-CN"] .giant-news { font-size: 116px; } }
+@media (min-width: 1024px) and (max-width: 1151px) { .giant-news { font-size: calc(75vw - 304px); line-height: 431px; } }
 
 .focus { filter: blur(6px); animation: focus 9s linear infinite; }
 .focus:hover { animation-play-state: paused; filter: blur(0); }
@@ -239,7 +240,7 @@ function Wordmark({ className, stretch, label }: { className?: string; stretch?:
   );
 }
 
-const pill = "inline-flex h-[41px] items-center justify-center rounded-[100px] px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] transition-colors duration-300";
+const pill = "h-[41px] items-center justify-center rounded-[100px] px-[18px] text-[12px] font-medium uppercase tracking-[0.13em] transition-colors duration-300";
 const fade = "hover:opacity-70 transition-opacity duration-200";
 
 function Socials({ size, className }: { size: number; className: string }) {
@@ -308,7 +309,7 @@ function Nav() {
           {["About", "Builders", "Careers", "Ecosystem"].map((l) => (
             <a key={l} href="#" onClick={() => setOpen(false)} className="block border-b border-white/20 py-5 text-[32px] font-bold uppercase leading-none tracking-[-0.03em]">{t(l)}</a>
           ))}
-          <a href="#" onClick={() => setOpen(false)} className={`mt-6 ${pill} bg-white text-black hover:bg-accent`}>{t("Start building")}</a>
+          <a href="#" onClick={() => setOpen(false)} className={`mt-6 inline-flex ${pill} bg-white text-black hover:bg-accent`}>{t("Start building")}</a>
         </div>
       )}
     </nav>
@@ -439,18 +440,18 @@ function Film() {
 function TextCell({ eyebrow, word, serif, copy, className = "" }: { eyebrow: string; word: string; serif: string; copy: string; className?: string }) {
   const t = useT();
   return (
-    <div className={`flex flex-col bg-accent px-5 py-10 text-black lg:h-[720px] lg:px-[52px] lg:pr-[140px] lg:py-[60px] ${className}`}>
+    <div className={`flex flex-col bg-accent px-5 py-10 text-black lg:min-h-[720px] lg:px-[52px] lg:pr-[140px] lg:py-[60px] ${className}`}>
       <div className="text-[12px] lg:text-[16px] font-medium uppercase tracking-[0.2em]">{t(eyebrow)}</div>
       <h2 className="h-display mt-6 lg:mt-[92px] text-[48px] lg:text-[120px] font-bold leading-[0.9] tracking-[-0.03em] uppercase">
         {t(word)} <span className="serif-thin block leading-[0.8] tracking-[-0.04em]">{t(serif)}</span>
       </h2>
       <div className="mt-8 lg:mt-[108px] font-mono text-[12px] lg:text-[16px] uppercase leading-[18.75px] lg:leading-[25px]">{t(copy)}</div>
-      <a href="#" className={`mt-6 lg:mt-10 w-fit ${pill} bg-black text-white hover:bg-white hover:text-black`}>{t("Learn more")}</a>
+      <a href="#" className={`mt-6 lg:mt-10 inline-flex w-fit ${pill} bg-black text-white hover:bg-white hover:text-black`}>{t("Learn more")}</a>
     </div>
   );
 }
 
-const logoCell = "block h-[273px] w-full bg-white p-[36px] lg:h-[720px] lg:p-[185px]";
+const logoCell = "block h-[273px] w-full bg-white p-[36px] lg:h-0 lg:min-h-full lg:p-[185px]";
 
 function Bento() {
   const t = useT();
@@ -619,7 +620,7 @@ function News() {
           ))}
         </div>
         <div className="mt-5 flex justify-center lg:hidden">
-          <a href="#" className={`${pill} bg-accent text-black hover:bg-white`}>{t("See all")}</a>
+          <a href="#" className={`inline-flex ${pill} bg-accent text-black hover:bg-white`}>{t("See all")}</a>
         </div>
       </div>
     </section>
