@@ -792,7 +792,7 @@ function Footer() {
               id="nl-email"
               type="email"
               placeholder="you@example.com"
-              className="h-[34px] w-[260px] border border-black bg-transparent px-[8px] text-[14px] outline-none"
+              className="h-[34px] w-[260px] border border-black bg-transparent px-[8px] text-[14px] outline-none placeholder:text-[#9ca3af]"
             />
             <button type="submit" className="h-[34px] bg-black px-[8px] text-[14px] text-white">
               {t("Sign up")}
