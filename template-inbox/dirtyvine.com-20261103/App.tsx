@@ -333,10 +333,10 @@ function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const linkCls = "font-mono text-sm font-medium uppercase tracking-[0.02em]";
-  const langBtn = "h-7 rounded-[100%] border border-current px-3 transition-colors duration-300 ease-in-out";
+  const langBtn = "h-7 whitespace-nowrap rounded-[100%] border border-current px-3 transition-colors duration-300 ease-in-out max-[389px]:px-2";
   return (
     <>
-      <header className={`site-header sticky top-0 z-40 h-[60px] px-[14px] md:h-20${scrolled ? " is-scrolled" : ""}`}>
+      <header className={`site-header sticky top-0 z-40 h-[60px] px-[14px] md:h-20 ${scrolled ? "is-scrolled" : ""}`}>
         <div className="flex h-full items-center justify-between">
           <button type="button" aria-label={t("Open menu")} className="lg:hidden" onClick={() => setMenuOpen(true)}>
             <Menu size={24} />
@@ -352,7 +352,7 @@ function Header() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-4 md:gap-6">
+          <div className="flex items-center gap-4 max-[389px]:gap-2 md:gap-6">
             <div role="group" aria-label={t("Language")} className={`lang-switch flex items-center gap-1 ${linkCls}`}>
               <button type="button" data-lang="en" aria-pressed={lang === "en"} className={langBtn} onClick={() => setLang("en")}>
                 <span>EN</span>
@@ -361,7 +361,7 @@ function Header() {
                 <span>中文</span>
               </button>
             </div>
-            <a href="#" className={linkCls}>
+            <a href="#" className={`whitespace-nowrap ${linkCls}`}>
               {t("Cart (0)")}
             </a>
           </div>
@@ -463,8 +463,8 @@ function QuizBanner() {
   const t = useT();
   return (
     <section className="px-[14px] pb-14">
-      <a href="#" className="group flex h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6">
-        <span className="block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px]">{t("Not sure where to begin? Take the taste quiz")}</span>
+      <a href="#" className="group flex min-h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6">
+        <span className="block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px] max-[389px]:text-[20px]">{t("Not sure where to begin? Take the taste quiz")}</span>
         <span className="grid size-10 shrink-0 place-items-center text-foreground transition-colors duration-300 ease-in-out group-hover:text-accent">
           <CircleArrow dir="right" />
         </span>
@@ -497,7 +497,7 @@ function WineClub() {
               <path d="M8 62c40-30 92-24 134 10-18 10-40 14-62 10 12 18 26 36 44 50-30 2-62-8-84-30 4 18 12 36 24 52C34 142 10 112 4 76c-2-6 0-10 4-14Z" />
             </svg>
           </motion.div>
-          <p className="font-serif mt-10 text-base font-medium leading-[1.14] tracking-[-0.02em] md:text-2xl">
+          <p className="font-serif mt-10 text-base font-medium leading-[1.14] tracking-[-0.02em] md:text-2xl md:leading-8">
             {t("Every month we pick three bottles from growers we have visited ourselves, pack them with tasting notes, a recipe and one idea for a slow evening.")}
           </p>
           <a
@@ -564,11 +564,11 @@ function Standards() {
                   className="flex w-full items-center justify-between border-b border-foreground py-5 text-left"
                 >
                   <span className="font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[24px]">{t(s.title)}</span>
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-full border border-foreground transition-transform duration-300${open === i ? " rotate-45" : ""}`}>
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-full border border-foreground transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}>
                     <Plus size={16} />
                   </span>
                 </button>
-                <div className={`acc-panel${open === i ? " open" : ""}`}>
+                <div className={`acc-panel ${open === i ? "open" : ""}`}>
                   <div>
                     <p className="font-serif pb-5 text-base font-medium leading-[1.3] tracking-[-0.02em]">{t(s.body)}</p>
                   </div>

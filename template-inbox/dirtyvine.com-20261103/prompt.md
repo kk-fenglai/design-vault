@@ -58,8 +58,8 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
     `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><g><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(0 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(30 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(90 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(120 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(150 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(180 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(210 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(240 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(270 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(300 16 16)"/><ellipse cx="16" cy="8" rx="2.6" ry="8" transform="rotate(330 16 16)"/></g></svg>`
     followed by the wordmark "Fernglass" as the page `<h1>` (`font-display text-[18px] font-medium italic leading-none tracking-[-0.02em] md:text-[26px]`). The page has no other `<h1>`; every section headline is an `<h2>`.
   - Links (desktop only): "Wine clubs", "Bottle shop", "About", "Journal" in a `hidden lg:flex items-center gap-[60px] xl:gap-[120px] font-mono text-sm font-medium uppercase tracking-[0.02em]`, each link `transition-colors duration-300 ease-in-out`.
-  - Language switch: a `<div role="group" aria-label="Language">` with classes `lang-switch flex items-center gap-1 font-mono text-sm font-medium uppercase tracking-[0.02em]` holding two buttons `<button data-lang="en"><span>EN</span></button>` and `<button data-lang="zh"><span>中文</span></button>`, each `h-7 rounded-[100%] border border-current px-3 transition-colors duration-300 ease-in-out` with `aria-pressed="true"` on the active one; the `.lang-switch [aria-pressed="true"]` CSS in section 2 fills the active pill with `currentColor` and draws its label in the header's opposite colour. The right-hand group is `flex items-center gap-4 md:gap-6` (switch + cart). On mobile this group stays visible next to the cart.
-  - Cart: "Cart (0)" (`font-mono text-sm font-medium uppercase tracking-[0.02em]`).
+  - Language switch: a `<div role="group" aria-label="Language">` with classes `lang-switch flex items-center gap-1 font-mono text-sm font-medium uppercase tracking-[0.02em]` holding two buttons `<button data-lang="en"><span>EN</span></button>` and `<button data-lang="zh"><span>中文</span></button>`, each `h-7 whitespace-nowrap rounded-[100%] border border-current px-3 transition-colors duration-300 ease-in-out max-[389px]:px-2` with `aria-pressed="true"` on the active one; the `.lang-switch [aria-pressed="true"]` CSS in section 2 fills the active pill with `currentColor` and draws its label in the header's opposite colour. The right-hand group is `flex items-center gap-4 md:gap-6` (switch + cart). On mobile this group stays visible next to the cart.
+  - Cart: "Cart (0)" (`whitespace-nowrap font-mono text-sm font-medium uppercase tracking-[0.02em]`).
 
 6. The Hero (`<section>`):
 - Container: `relative -mt-[60px] grid min-h-[480px] place-items-center overflow-hidden text-background max-md:mx-[14px] max-md:mt-0 max-md:rounded-[20px] md:-mt-20 md:min-h-screen`: on mobile the video block is inset by the gutter like a 20px-radius card and sits below the header; on desktop it bleeds edge to edge under the transparent header.
@@ -89,8 +89,8 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 8. The Quiz banner (`<section>`):
 - Container: `px-[14px] pb-14`.
 - Animation: none; the arrow `<span>` is `grid size-10 shrink-0 place-items-center text-foreground transition-colors duration-300 ease-in-out group-hover:text-accent`.
-- Layout: an `<a href="#">` with classes `group flex h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6`.
-- Content: a `<span>` (not a heading) "Not sure where to begin? Take the taste quiz" (`block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px]`) and the arrow span holding the same 40px circle-arrow SVG as the "Next" button of section 7.
+- Layout: an `<a href="#">` with classes `group flex min-h-[60px] items-center justify-between rounded-[20px] border border-foreground px-6`.
+- Content: a `<span>` (not a heading) "Not sure where to begin? Take the taste quiz" (`block font-display text-[32px] font-medium leading-[0.9] tracking-[-0.02em] max-md:text-[22px] max-[389px]:text-[20px]`) and the arrow span holding the same 40px circle-arrow SVG as the "Next" button of section 7.
 
 9. The Wine club panel (`<section>`):
 - Container: `px-[14px] pb-14`; inner panel `rounded-[20px] bg-sand px-6 py-16 text-center md:py-[100px]`.
@@ -103,7 +103,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
     sprout `<svg viewBox="0 0 110 180"><path d="M52 180h8V72h-8Z"/><path d="M56 70c-30-4-46-26-40-52 26 2 44 20 40 52Z"/><path d="M58 112c4-26 24-40 48-36-4 24-22 38-48 36Z"/><path d="M50 150c-6-24-24-36-46-34 4 22 20 34 46 34Z"/></svg>`,
     bottle `<svg viewBox="0 0 60 180"><path d="M22 0h16v34c0 6 4 10 8 16 6 8 10 18 10 30v86c0 8-6 14-14 14H18c-8 0-14-6-14-14V80c0-12 4-22 10-30 4-6 8-10 8-16Z"/></svg>`,
     bird-leaf `<svg viewBox="0 0 150 180"><path d="M8 62c40-30 92-24 134 10-18 10-40 14-62 10 12 18 26 36 44 50-30 2-62-8-84-30 4 18 12 36 24 52C34 142 10 112 4 76c-2-6 0-10 4-14Z"/></svg>`.
-  - Paragraph: "Every month we pick three bottles from growers we have visited ourselves, pack them with tasting notes, a recipe and one idea for a slow evening." (`font-serif mt-10 text-base font-medium leading-[1.14] tracking-[-0.02em] md:text-2xl`).
+  - Paragraph: "Every month we pick three bottles from growers we have visited ourselves, pack them with tasting notes, a recipe and one idea for a slow evening." (`font-serif mt-10 text-base font-medium leading-[1.14] tracking-[-0.02em] md:text-2xl md:leading-8`).
   - Button "Join the club" (`mt-10 inline-flex h-20 items-center justify-center rounded-[100%] border border-accent bg-accent px-11 font-mono text-sm font-medium uppercase tracking-[0.02em] text-background transition-[background-color,color,border-color] duration-300 ease-in-out hover:border-foreground hover:bg-background hover:text-foreground`).
 
 10. The Collections (heading `<div>` + `<section>`):
@@ -277,6 +277,7 @@ Directly inside `<main>` (no max-width container; the page runs edge to edge wit
 16. Responsive Notes:
 - Below `lg` (1024px, tablets included): the header shows Menu / logo / language switch + Cart, and the footer columns stack (its two link lists stay side by side from `md`).
 - Below `md`: the header is 60px and always cream; the hero is inset by the 14px gutter with 20px corners and `min-h-[480px]`; the 64px headlines drop to 44px; the 24px paragraph drops to 16px; the favourites and collections rows keep scrolling horizontally with 80vw cards and their arrow buttons are hidden; the standards section stacks to one column and hides its image below `lg`; the footer stacks to one column; the favourites heading row uses `mt-16`.
+- Below 390px: the language buttons and the gaps of the header's right group tighten so "中文" and "购物车（0）" stay on one line; the quiz banner text is 20px on two lines and the banner grows with it.
 - Respect `prefers-reduced-motion`: the CSS in section 2 disables transitions and the image fades render fully opaque.
 
 17. Design Constraints (do not deviate):
