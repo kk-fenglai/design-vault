@@ -30,7 +30,7 @@ html[lang="zh-CN"] .font-pixel { font-family: "ZCOOL QingKe HuangYou", serif; li
 html[lang="zh-CN"] .zh-tight { line-height: 1.3; }
 ```
 Type scale used everywhere (classes are repeated in each section below):
-- Pixel headline: `font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px]`, below `xl` (1280px) it follows the window: `max-xl:text-[min(240px,20.8vw)] max-xl:leading-[0.8] max-xl:tracking-[-0.05em]`, below `md`: `max-md:text-[84px] max-md:leading-[84px] max-md:tracking-[-6px]`
+- Pixel headline: `font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px]`, below `xl` (1280px) it follows the window: `max-xl:text-[min(240px,20.8vw)] max-xl:leading-[0.8] max-xl:tracking-[-0.05em]`, below `md`: `max-md:text-[min(84px,calc(36.7vw-59px))] max-md:leading-none max-md:tracking-[-0.0714em]`
 - Big sans headline: `text-[100px] font-medium leading-[100px] tracking-[-3px]`, below `md`: `max-md:text-[38px] max-md:leading-[38px] max-md:tracking-[-1.14px]`
 - Strip headline: `font-grotesk text-[130px] font-medium leading-[143px] tracking-[-3.9px]`, below `md`: `max-md:text-[56px] max-md:leading-[61.6px] max-md:tracking-[-1.68px]`
 - Card title: `text-[56px] font-medium leading-[61.6px] tracking-[-1.12px]`
@@ -59,8 +59,10 @@ The "hero stage" CSS (box and labels sit right above the wordmark, whose letters
 ```css
 @media (min-width: 768px) { .hero-box { bottom: calc((100vw - 148px) / 7 + 69px); } .hero-labels { bottom: calc((100vw - 148px) / 7 + 35px); } }
 .dot-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3C/svg%3E"); }
+@layer components {
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; height: 176px; border-radius: 88px; padding: 0 64px; font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 500; font-size: 72px; letter-spacing: -2.2px; white-space: nowrap; rotate: var(--r); animation: pill-drop 1.1s cubic-bezier(.3,1.4,.5,1) both, pill-bob 6s ease-in-out 1.2s infinite alternate; }
 @media (max-width: 1279px) { .pill { height: 13.75vw; border-radius: 6.875vw; padding: 0 5vw; font-size: 5.625vw; letter-spacing: -.03em; } }
+}
 @keyframes pill-drop { from { opacity: 0; translate: 0 -420px; rotate: calc(var(--r) - 25deg); } to { opacity: 1; translate: 0 0; rotate: var(--r); } }
 @keyframes pill-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 ```
@@ -123,7 +125,7 @@ Pixel squares helper: every decorative square is `<span aria-hidden style={{ pos
 - Stage A (hero):
   - Stage box: `dot-grid hero-box absolute left-[14px] right-[14px] top-[14px] overflow-hidden bg-stone max-md:bottom-[150px]`.
   - Bars: 15 absolutely positioned bars standing on the box bottom, from `[left%, width%, height%, green?]`: `[0,7,58,1] [7,6,28,0] [13,8,66,1] [21,6,38,0] [27,7,52,1] [34,6,30,0] [40,8,47,1] [48,6,26,0] [54,7,40,1] [61,6,56,0] [67,8,34,1] [75,6,50,0] [81,7,64,1] [88,6,27,0] [94,6,55,1]`; colour `#13a37f` when the flag is 1, `#000000` when 0; slanted top `clip-path: polygon(0 A%, 100% B%, 100% 100%, 0 100%)` with A = 18, B = 0 for even indexes and A = 0, B = 18 for odd indexes.
-  - Pills (`pill … max-md:hidden`, style `--r`, `left`, `top`, `animationDelay` for drop and bob): "Get Popkern" `bg-sun text-ink` (−14deg, 3%, 6%, .1s/1.3s); "Make Noise" `bg-[#f19be8] text-ink` (9deg, 46%, 22%, .25s/1.5s); "Sharper" `bg-[#ff6a3d] text-ink` (−6deg, 14%, 56%, .4s/1.7s); "Be Seen" `bg-[#b8dcd9] text-ink` (16deg, 62%, 58%, .55s/1.9s); "Go Brighter" `border-[3px] border-cream bg-ink text-cream` (−22deg, 64%, −4%, .7s/2.1s); "Loud & Clear" `bg-blue text-cream` (4deg, 34%, 78%, .85s/2.3s).
+  - Pills (`pill … max-md:hidden`, style `--r`, `left`, `top`, `animationDelay` for drop and bob): "Get Popkern" `bg-sun text-ink` (−12deg, 5%, 4%, .1s/1.3s); "Make Noise" `bg-[#f19be8] text-ink` (7deg, 34%, 28%, .25s/1.5s); "Sharper" `bg-[#ff6a3d] text-ink` (−6deg, 10%, 47%, .4s/1.7s); "Be Seen" `bg-[#b8dcd9] text-ink` (10deg, 67%, 59%, .55s/1.9s); "Go Brighter" `border-[3px] border-cream bg-ink text-cream` (16deg, 58%, 8%, .7s/2.1s); "Loud & Clear" `bg-blue text-cream` (3deg, 30%, 73%, .85s/2.3s).
   - Two parallax squares: `absolute left-[30%] top-[30%] block h-[37px] w-[37px] bg-cream` and `absolute left-[82%] top-[44%] block h-[37px] w-[37px] bg-blue` (pointer factor 0.04, section 3).
   - Cut corner: `corner-cut absolute right-0 top-0 h-[112px] w-[170px] bg-cream max-md:h-[56px] max-md:w-[84px]`.
   - Labels row: `hero-labels absolute left-[14px] right-[14px] flex justify-between font-mono text-[14px] uppercase leading-[18.2px] tracking-[-0.28px] text-blue max-md:bottom-[66px] max-md:flex-wrap max-md:gap-x-4 max-md:text-[11px]` with four `<p>`: "Independent brand & web studio", "Kestrelmouth, Northland", "Port Orla" (`max-md:hidden`), "Booking spring 2027".
@@ -272,7 +274,7 @@ Pixel squares helper: every decorative square is `<span aria-hidden style={{ pos
 
 14. Responsive Notes:
 - No nav bar at any width; the language switch and the Menu tab stay fixed top-right.
-- Below `md`: pills are hidden, labels wrap, h1 84px, big headlines 38px, strip headlines 56px, service cells stack in one column (200px tall), work cards 520px, strips 640px, footer stacks with a 2-column link grid. Track heights below `md`: intro 2200px, work panel 2648px, strips 2560px, contact 200vh.
+- Below `md`: pills are hidden, labels wrap, h1 84px (smaller below 390px, so "Branding" stays inside its card), big headlines 38px, strip headlines 56px, service cells stack in one column (200px tall), work cards 520px, strips 640px, footer stacks with a 2-column link grid. Track heights below `md`: intro 2200px, work panel 2648px, strips 2560px, contact 200vh.
 - Respect `prefers-reduced-motion`: animations and transitions off, no Lenis.
 
 15. Design Constraints (do not deviate):

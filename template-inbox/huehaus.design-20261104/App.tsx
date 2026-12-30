@@ -31,8 +31,10 @@ html[lang="zh-CN"] .zh-tight { line-height: 1.3; }
 .stage-b.on .spark-box { transform: none; opacity: 1; }
 @media (min-width: 768px) { .hero-box { bottom: calc((100vw - 148px) / 7 + 69px); } .hero-labels { bottom: calc((100vw - 148px) / 7 + 35px); } }
 .dot-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='11' y='11' width='2' height='2' fill='%23000' fill-opacity='.12'/%3E%3C/svg%3E"); }
+@layer components {
 .pill { position: absolute; display: flex; align-items: center; justify-content: center; height: 176px; border-radius: 88px; padding: 0 64px; font-family: "Inter", "Noto Sans SC", sans-serif; font-weight: 500; font-size: 72px; letter-spacing: -2.2px; white-space: nowrap; rotate: var(--r); animation: pill-drop 1.1s cubic-bezier(.3,1.4,.5,1) both, pill-bob 6s ease-in-out 1.2s infinite alternate; }
 @media (max-width: 1279px) { .pill { height: 13.75vw; border-radius: 6.875vw; padding: 0 5vw; font-size: 5.625vw; letter-spacing: -.03em; } }
+}
 @keyframes pill-drop { from { opacity: 0; translate: 0 -420px; rotate: calc(var(--r) - 25deg); } to { opacity: 1; translate: 0 0; rotate: var(--r); } }
 @keyframes pill-bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
 .twinkle { animation: twinkle 2.4s steps(3, end) infinite alternate; }
@@ -162,12 +164,12 @@ const STAIR_UP = [[3, 19], [0, 1, 4, 5, 8, 9, 10, 11, 13, 14, 15, 17, 18, 19, 23
 const STAIR_FOOT = [ALL24, [0, 3, 5, 9, 11, 13, 15, 18, 20, 23, 2, 21], [9, 10, 12, 13, 19]];
 const BARS: [number, number, number, number][] = [[0, 7, 58, 1], [7, 6, 28, 0], [13, 8, 66, 1], [21, 6, 38, 0], [27, 7, 52, 1], [34, 6, 30, 0], [40, 8, 47, 1], [48, 6, 26, 0], [54, 7, 40, 1], [61, 6, 56, 0], [67, 8, 34, 1], [75, 6, 50, 0], [81, 7, 64, 1], [88, 6, 27, 0], [94, 6, 55, 1]];
 const PILLS = [
-  { text: "Get Popkern", cls: "bg-sun text-ink", r: -14, left: 3, top: 6, d: [0.1, 1.3] },
-  { text: "Make Noise", cls: "bg-[#f19be8] text-ink", r: 9, left: 46, top: 22, d: [0.25, 1.5] },
-  { text: "Sharper", cls: "bg-[#ff6a3d] text-ink", r: -6, left: 14, top: 56, d: [0.4, 1.7] },
-  { text: "Be Seen", cls: "bg-[#b8dcd9] text-ink", r: 16, left: 62, top: 58, d: [0.55, 1.9] },
-  { text: "Go Brighter", cls: "border-[3px] border-cream bg-ink text-cream", r: -22, left: 64, top: -4, d: [0.7, 2.1] },
-  { text: "Loud & Clear", cls: "bg-blue text-cream", r: 4, left: 34, top: 78, d: [0.85, 2.3] },
+  { text: "Get Popkern", cls: "bg-sun text-ink", r: -12, left: 5, top: 4, d: [0.1, 1.3] },
+  { text: "Make Noise", cls: "bg-[#f19be8] text-ink", r: 7, left: 34, top: 28, d: [0.25, 1.5] },
+  { text: "Sharper", cls: "bg-[#ff6a3d] text-ink", r: -6, left: 10, top: 47, d: [0.4, 1.7] },
+  { text: "Be Seen", cls: "bg-[#b8dcd9] text-ink", r: 10, left: 67, top: 59, d: [0.55, 1.9] },
+  { text: "Go Brighter", cls: "border-[3px] border-cream bg-ink text-cream", r: 16, left: 58, top: 8, d: [0.7, 2.1] },
+  { text: "Loud & Clear", cls: "bg-blue text-cream", r: 3, left: 30, top: 73, d: [0.85, 2.3] },
 ];
 const ICONS: Record<string, string[]> = {
   arrow: ["...#....", "...##...", "#######.", "########", "#######.", "...##...", "...#....", "........"],
@@ -202,7 +204,7 @@ const LABEL = "font-mono text-[14px] uppercase leading-[18.2px] tracking-[-0.28p
 const BODY = "text-[24px] font-medium leading-[31.2px] tracking-[-0.24px]";
 const LEAD = "text-[32px] font-medium leading-[38.4px] tracking-[-0.64px]";
 const BIG = "text-[100px] font-medium leading-[100px] tracking-[-3px] max-md:text-[38px] max-md:leading-[38px] max-md:tracking-[-1.14px]";
-const PIXEL = "font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px] max-xl:text-[min(240px,20.8vw)] max-xl:leading-[0.8] max-xl:tracking-[-0.05em] max-md:text-[84px] max-md:leading-[84px] max-md:tracking-[-6px]";
+const PIXEL = "font-pixel text-[240px] font-normal leading-[192px] tracking-[-12px] max-xl:text-[min(240px,20.8vw)] max-xl:leading-[0.8] max-xl:tracking-[-0.05em] max-md:text-[min(84px,calc(36.7vw-59px))] max-md:leading-none max-md:tracking-[-0.0714em]";
 
 function seeded(seed: number) {
   let s = seed;
