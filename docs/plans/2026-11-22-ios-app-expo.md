@@ -52,7 +52,7 @@ Tests alone are not sufficient verification. A PR is verified only when its unit
 
 - [ ] code-ready 时跑一次完整 swarm,按 `pstack/skills/swarm/SKILL.md`:一个 gates lane(类型检查和单元测试)、本 PR 的十个 live lane、一个 perf lane、两个以上审读 lane(各看一个重点,只信证据不信 PR 描述)。本机内存有限,lane 串行执行。rebase 或小修只派一个验证员,纯文字改动不验证。
 - [ ] 按 autopilot-stack 的阻塞规则判每条发现。标了 `Regression lane against trunk.` 的 lane 若在 trunk 上就失败,记在 trunk 名下,不阻塞本 PR。新 head 要新结论,除非 `playbooks/shipping.md` 的 patch-id 规则认定结果仍有效。
-- [ ] 结论干净后停在 merge-ready,把 PR 链接、证据和截图交给用户,由用户合并。合并后 Vercel 自动部署,owner 回到线上复查一次。
+- [ ] 结论干净后停在 merge-ready,把 PR 链接、证据和截图交给用户,由用户合并。合并不会上线(2026-12-27 起),上线按 `docs/deploy-vercel.md`「日常发布」做,上线后 owner 回到线上复查一次。
 
 ### Boot recipe, for every live lane
 

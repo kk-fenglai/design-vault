@@ -16,3 +16,4 @@ storage
 
 .vercel
 .env*
+!.env.example

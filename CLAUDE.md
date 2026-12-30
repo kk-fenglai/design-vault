@@ -1,21 +1,73 @@
 # Design Vault 前端模板库
 
-公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(**推送和合并都不会自动部署**,`vercel.json` 已关掉,由站长在 Vercel 后台手动上线,步骤见 `docs/deploy-vercel.md`「日常发布」;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+公开的前端模板展示站:模板分「功能区模板」(导航、Hero、价格表……)、「行业整站模板」(电商、AI、SaaS……)和「内页模板」(落地页之后的产品界面:AI 对话、仪表盘……,设计见 `docs/specs/2026-12-05-inner-pages-design.md`),每个模板附设计提示词 + React 源码 + 实时预览,可一键交给 Claude / Grok Build（原 Cursor） / ChatGPT / DeepSeek。站长登录后上传,访客只读。Next.js 16 + Tailwind v4 + motion,数据存 Neon Postgres、文件存 Cloudflare R2(S3 接口),部署在 Vercel(**合并进 `main` 不会上线**,`vercel.json` 只让 `production` 分支自动部署;它建好之前仍由站长手动部署 `main`,步骤见 `docs/deploy-vercel.md`「日常发布」;以后切 AWS 的步骤也在里面,`docs/deploy-aws.md` 是旧的后续方案)。
+
+## 分工和流程(主人 2026-12-27 定)
+
+主人就是站长。两条线,每个 PR 只归一条,PR 说明第一行写「归：体验线」或「归：需求线」:
+
+- **体验线**,归产品体验官:它自己体验和检查时发现的问题。先给主人问题表,主人点头才派
+- **需求线**,归 design-valut-cloud(名字就是这样拼):主人提的新需求,以及主人自己提出的问题和 bug。聊清楚、主人点头后派
+
+谁做什么:
+
+- 两个 bot 问主人、派人复审、合并自己这条线的 PR,不写代码
+- 两条线都只派给 Design Vault 主会话。它拆任务、派 worker,自己不改代码、不合并
+- 写代码的 worker 只改自己的分支,不复审、不合并。同时只开 1 个 worker
+- 提问、看图、待合并表都由这条线的 bot 给主人,主会话和 worker 不直接问主人
+
+从代码到合并,前一步没过就不做下一步:
+
+1. 写代码和测试,开草稿 PR
+2. GitHub 检查全绿
+3. 这条线的 bot 派全新的 worker 复审,只审不改。复审后代码又变了,检查和复审都重来;退回 2 次还没过,请主人定
+4. bot 给主人待合并表:编号、改了什么、检查、复审结论、没测到什么、风险
+5. 主人点头,由这条线的 bot 合并,一次一个。合并前先看 `main` 有没有动:有冲突、动过同样的文件,或者 PR 改了上传关卡,就先并入最新 `main` 重跑检查
+
+复审按顺序做 6 步:
+
+1. GitHub 检查全绿,而且跑的是最后一次提交。不是就先不审
+2. 对需求:原来的问题或需求是什么,这个 PR 解决了没有
+3. 读改动:是不是从根上改的,有没有多改,会不会影响别处
+4. 看测试:在旧代码上会红、在新代码上会绿,没有证据就退回
+5. 重走原来的步骤:只走改过的页面,默认在 GitHub 上自动走并截图;涉及登录和付费的,再到测试环境手工走一遍。不动正式站的数据。只改文字说明或文档的跳过
+6. 写结论:通过或退回、为什么、没测到什么、有什么风险
+
+主人的话各代表什么:
+
+- 「合并」:代码只进 `main`,什么都不上线
+- 「正式上线」:在 `main` 最新提交上跑一次检查,绿了才把 `production` 分支快进过去,Vercel 自动部署。主人对哪个 bot 说,就由哪个 bot 做,步骤和过渡期的做法见 `docs/deploy-vercel.md`「日常发布」
+- 涉及数据库、登录、解锁和付费、价格、条款、删除数据的,点头只算合并,上线前再问主人一次
+- 绝不 force push
+
+两个 bot 只在 3 个时刻联系:
+
+1. 合并前撞车:两条线的 PR 改了同样的文件,或者都改了 `db/schema.sql`,商量谁先合
+2. 大功能,或涉及登录和付费的:合并前请产品体验官派一个全新的测试员试用,只告诉它给谁用、在哪打开
+3. 上线前后:上线前把清单发给对方,对方确认自己那条线没问题才开始;上线后产品体验官到正式站走一遍,把结果告诉上线的 bot
+
+一条消息只说一件事:哪个 PR 或提交、哪个时刻、要对方做什么、证据链接。对方答「可以」或「有问题：」加原因和证据,一问一答就结束。对方没回,就不合并、不上线。意见不同,列表写明两边的看法,请主人定。不能转述主人的同意。
+
+PR 说明最后写四行:测试结果、走查结果、复审结论、没测到什么。
+
+不走上面复审的:每日模板任务只发草稿、不公开,按模板自己的质量关卡走。改到网站代码、上传关卡或 skill 的,照样走上面的流程。
+
+服务器 CPU:构建、成批测试、浏览器走查放 GitHub;本机的重命令套 `CPUQuota=40%`;`vmstat` 的 `st` 持续超过 10 就先停。
 
 ## 运行
 
 - 开发:`pnpm dev`;本机 Turbopack 编译 CSS 时报 `0xc0000142`(PostCSS 子进程起不来)就改用 `npx next dev --webpack`(sharp 构建已在 `pnpm-workspace.yaml` 里用 `allowBuilds: sharp: false` 关掉,本项目不用 next/image)
 - 本地环境变量在 `.env.local`:`SESSION_SECRET`、`ADMIN_EMAIL` + `ADMIN_PASSWORD`(唯一的站长账号,用密码登录)、`SMTP_USER`/`SMTP_PASS`(本地可不配,验证码打印在日志里),以及 `DATABASE_URL`(Neon `dev` 分支)和 `S3_*`(R2 开发桶 `design-vault-dev`);变量说明见 `docs/deploy-vercel.md`
 - 建表 `node --env-file=.env.local scripts/db-init.mjs`;把本地旧 `storage/` 搬上云 `scripts/migrate-to-cloud.mjs`(都可重复执行)
-- 改完代码用 `npx tsc --noEmit` 快速检查;完整构建(`pnpm build`)由 `.github/workflows/unit-tests.yml` 的 `build` 任务在每个目标为 main 的 PR 和推到 main 时自动跑,上线前看它是绿的,本机不用再构建。构建期不能依赖环境变量或数据库
-- 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);每个目标为 main 的 PR 和推到 main 时由 `.github/workflows/unit-tests.yml` 自动跑,不带任何密钥和环境变量,新测试也要能这样跑通
+- 改完代码用 `npx tsc --noEmit` 快速检查;完整构建(`pnpm build`)由 `.github/workflows/unit-tests.yml` 的 `build` 任务在每个目标为 main 的 PR 上自动跑,本机不用再构建;合并后不自动跑,上线前在 `main` 上手动跑一次,绿了才上线。构建期不能依赖环境变量或数据库
+- 单元测试 `node --test src/lib/*.test.ts scripts/*.test.mjs`(要先装依赖);由同一个工作流一起跑,不带任何密钥和环境变量,新测试也要能这样跑通
 - 仓库是公开的:文档、代码、模板里不写真实邮箱和账号编号,写变量名或「站长邮箱」这类说法;占位邮箱用 `名字@品牌名.example`。`scripts/repo-emails.test.mjs` 检查邮箱,放行名单也在里面
 - 没有站长密码时下架一个模板:Actions →「Unpublish template」→ 分支选 `main`、填 12 位编号(`scripts/unpublish-template.mjs`,走 `setStatus()`,只把 `meta.status` 从 published 改成 draft,旧模板没有 `publishedAt` 的顺便补上,不能反过来);重新发布在后台操作
 - 用 Docker 运行:`docker compose up -d --build`(读 `.env.local`,端口只绑本机 3000),说明见 `docs/deploy-docker.md`
 
 ## 结构
 
-- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero、「开始进入」和两句说明:怎么解锁、发布要什么,后一句链到 `/explore#go-live`;手机上要一屏放得下,改文案由 `home-copy.test.ts` 限制长度)、`/explore` 内容区首页(顶部解锁规则 + 免费样板入口,已全部解锁的人不显示;三张入口卡片 + 最新 30 套行业整站模板)、`/sections` 功能区、`/sites` 行业、`/inner` 内页(共用 `scope-page.tsx`)、`/t/[id]` 模板详情(草稿对访客 404,没解锁不下发提示词和源码)、`/login` 登录/注册/验证码登录(`?next=` 只允许站内地址;站长登录后自动进 `/admin`)、`/account` 我的账号(邀请链接、进度、免费次数、设置密码、邮件开关、退出、删除账号)、`/privacy` 隐私说明;布局 `layout.tsx` 读取当前用户传给 `SiteShell`
+- 前台路由(`src/app/(site)/`):`/` 纯落地页(只有 Hero、「开始进入」和两句说明:怎么解锁、发布要什么,后一句链到 `/explore#go-live`;手机上要一屏放得下,改文案由 `home-copy.test.ts` 限制长度)、`/explore` 内容区首页(顶部解锁规则 + 免费样板入口,已全部解锁的人不显示;三张入口卡片 + 最新 30 套行业整站模板)、`/sections` 功能区、`/sites` 行业、`/inner` 内页(共用 `scope-page.tsx`)、`/sites/<slug>`、`/sections/<slug>`、`/inner/<slug>` 每个分类自己的页面(共用 `category-page.tsx`,见「SEO / GEO」)、`/t/[id]` 模板详情(草稿对访客 404,没解锁不下发提示词和源码)、`/login` 登录/注册/验证码登录(`?next=` 只允许站内地址;站长登录后自动进 `/admin`)、`/account` 我的账号(邀请链接、进度、免费次数、设置密码、邮件开关、退出、删除账号)、`/privacy` 隐私说明;布局 `layout.tsx` 读取当前用户传给 `SiteShell`
 - 后台路由(`src/app/(admin)/admin/`):**前台不暴露后台**:`src/proxy.ts` 在进路由前判断,不是站长访问 `/admin…` 一律改写成不存在的地址,404 和乱输的地址一模一样;每个后台页面和 `generateMetadata` 第一行 `requireAdmin()` 作第二道防线(只在 layout 判断不够,page 会同时渲染);不跳登录页、没有 `/admin/login`、robots.txt 不列 `/admin`;`/admin/users` 用户与邀请(统计、用户表、导出同意接收邮件的 CSV);`/admin` 概览(统计卡片、待完善、最近上传、浏览最多)、`/admin/upload` 上传向导、`/admin/templates` 模板表格(搜索、筛选、批量操作,`?status=draft` 预设筛选)、`/admin/templates/[id]` 编辑页(元数据 + 替换预览/封面 + 实时预览 + 删除)
 - `SiteShell` 两种模式:落地页 `/` 背景清晰、无页脚、一屏高;其余页面为内容区,视频上叠 `backdrop-blur` 遮罩(淡入淡出)并显示页脚
 - 前台组件:`backdrop.tsx`(视频背景 + 可选虚化遮罩,前后台共用;先显示渐变/首帧图,空闲后才加载视频(约 2.6MB,手机也播放),省流量模式和「减少动态效果」时不加载)、`site-shell.tsx`(顶栏、页脚;站长按钮 Admin → `/admin`)、`viewer.tsx`(布局查一次当前访客后传下来:`useAdmin()` 取站长状态,`useCanAccess(id)` 决定卡片上的锁,不要逐张查库)、`gallery.tsx`(排序 + 分类胶囊 + 16:10 等大卡片网格,排序和分类写在地址 `?sort=`、`?cat=`,规则在 `lib/gallery-sort.ts`,每次 24 张,滚到底部附近再加载下一批)、`template-detail.tsx`(标题 + `template-preview.tsx` 预览面板 + 提示词/源码/HTML 标签页;站长只有「设为精选」「在后台编辑」)、`ai-handoff.tsx`(交给 AI)
@@ -29,6 +81,7 @@
 - 品牌与页脚:`src/lib/site-config.ts`(文案是 `{ zh, en }` 两份)
 - 许可例外(只有已发布的才在 `/terms` 和 llms 列出;`31a668735cd9` 站长 2026-12-22 决定下架,条目保留,重新发布后限制和署名自动恢复):个别模板不适用通用许可(如 `31a668735cd9` 仅限个人学习使用,3D 模型是原作者形象)时,在 `site-config.ts` 的 `licenseExceptions` 加一条;详情页提示(`components/license-notice.tsx`)、`/terms#license-exceptions`、构建包 / 复制的提示词和源码、llms 输出都从它生成(文字在 `lib/license.ts`),`/files` 下载 ≤4MB 的 `source*.zip` 时用 `lib/zip-license.ts` 现场加入 LICENSE / NOTICE(R2 原文件不改)
 - Discord 社区:邀请链接写在 `site-config.ts` 的 `discordInvite`,留空时入口全部隐藏;入口在页脚社交图标、电脑版顶栏(`site-shell.tsx`)、`/explore` 底部和「我的账号」(共用 `components/community-card.tsx`),图标 `components/discord-icon.tsx`。模板第一次发布时(新建直接发布、编辑页、批量发布)用 `after()` 调 `lib/discord.ts` 的 `announcePublished()` 往 `DISCORD_WEBHOOK_URL` 发通知,每个模板一次,失败不影响发布。搭建步骤见 `docs/discord-setup.md`
+- IndexNow:模板发布、更新、下架、删除时在 `after()` 里调 `lib/indexnow.ts` 的 `notifyIndexNow()`(中英文两个网址),要不要发由 `pageChanged()` 判断,草稿和只改精选不发。只有 `VERCEL_ENV=production`、https 的 `SITE_URL`、`INDEXNOW_KEY` 三样齐全才发,失败只记日志;key 从 `/indexnow-key.txt` 公开。直接改生产库的脚本用 `notifyFromScript()`。新增会改变模板页的接口时也要调它,测试 `indexnow.test.ts`。一次提交全部网址是手动工作流 `indexnow-submit.yml`。说明见 `docs/deploy-vercel.md`「通知搜索引擎:IndexNow」
 - iOS App 推送:同一个 `after()` 里还调 `lib/push.ts` 的 `notifyPublished()`,给 `push_tokens` 里的每台设备按语言发 Expo 推送(`data.id` 打开详情),回执 `DeviceNotRegistered` 的令牌删掉,失败只记日志。App 用 `POST/DELETE /api/push` 登记 / 注销令牌。`push.ts` 只用带 `.ts` 的相对导入,因为上传脚本 `--publish` 也直接调用它(推送照发,Discord 仍不发)。三种类型的模板都推送。生产库建表用手动工作流 `.github/workflows/db-init.yml`。说明见 `docs/deploy-vercel.md`「iOS App 推送」
 - 中英双语(前台和后台,**默认英文,中文浏览器第一次来显示中文**):文案字典 `src/lib/i18n.ts`(`messages.zh/en`,`en` 的类型跟 `zh` 绑定,漏键会报错;后台文案都在 `admin` 键下);分类按中文存储,显示时用 `categoryLabel()` 翻译(下拉框的 `value` 仍是中文)。访客选过的语言存在 cookie `lang`;没选过就看浏览器语言(Accept-Language 里中文排在英文前面才算中文),再没有就是英文。判断只有 `request-locale.ts` 的 `pickLocale()` 一处,按浏览器语言判断的结果不写 cookie;服务端用 `src/lib/locale.ts` 的 `getLocale()/getMessages()`,客户端用 `components/locale.tsx` 的 `useT()`(前台和后台的 layout 都包了 `LocaleProvider`),`LanguageSwitch` 在顶栏和后台侧边栏各一个,由 `request-locale.ts` 的 `switchLocale()` 写 cookie、去掉地址里的 `?lang` 再 `router.refresh()`(只用 `router.replace()` 不会更新外层布局,顶栏会停在旧语言)。`ui.tsx` 的 `requestJson` 和 `direct-upload.ts` 不是组件,兜底错误文案用 `clientMessages()`(读 `<html lang>`,不要读 cookie:没选过语言时没有 cookie);服务端 API 的错误信息也按语言返回(`i18n.ts` 的 `errors` 块,接口里用 `locale.ts` 的 `apiError()` / `uploadError()`,返回 `{ error, code }`:`error` 是给人看的文字,`code` 是错误名,App 靠它认出是哪种错误,改名会影响已发布的 App;它们带 `private, no-store`,`store.ts` 抛 `StoreError(key, param)`)。模板的标题、简介、标签存两套:`title` / `description` / `tags` 是英文,`titleZh` / `descriptionZh` / `tagsZh` 是中文(可选),显示时一律用 `i18n.ts` 的 `itemText(item, locale)` 取,中文界面没填中文就退回英文;上传向导和编辑页两套输入框:**标题中英文都必填;简介、标签可以不填,但填了一种语言就必须把另一种也填上**(`types.ts` 的 `hasBilingualText()`,接口里也校验:新建、保存文字、发布都检查;只有「批量导入」可以先建草稿,发布前必须在编辑页补齐)。提示词、源码不翻译。新增文案时两种语言都要加
 - 新模板邮件目前没有自动发送,也没有退订链接:勾选项只说「同意以后接收」,隐私说明只写在「我的账号」关闭(测试 `src/lib/consent-copy.test.ts`)。改同意文字要站长看过
@@ -43,9 +96,12 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 ## SEO / GEO
 
-- 公共工具在 `src/lib/seo.ts`:`siteUrl()`(`SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` → localhost)、`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
+- 正式域名只由环境变量 `SITE_URL` 决定,`src/lib/site-url.ts` 的 `siteUrl()` 是唯一读它的地方(没填时 `VERCEL_PROJECT_PRODUCTION_URL` → localhost),代码里不要写死域名。`src/proxy.ts` 用同一文件的 `legacyRedirect()` 把旧域名 `design-vault-chi.vercel.app` 上的页面 308 到 `SITE_URL`;`/api/`、`/files/`、爬虫文件和预览部署不跳,旧版手机 App 靠这个继续能用。换域名步骤见 `docs/deploy-vercel.md`「换正式域名」,测试 `site-url.test.ts`
+- 公共工具在 `src/lib/seo.ts`:`pageMeta()`(新页面一律用它给 title/description/canonical/hreflang/OG/Twitter,子页面的 openGraph、alternates 会整块覆盖根布局)、JSON-LD 生成函数;`components/json-ld.tsx` 输出 `<script type="application/ld+json">`
+- 模板页的「设计特点」和「相关模板」由 `src/lib/template-traits.ts` 从公开的标题、简介、标签按词表认出来,新模板自动就有;认错或漏认时改词表并在 `template-traits.test.ts` 加一条。不要从提示词或源码里取:要解锁的内容不能进公开页面、JSON-LD、llms 和接口,由 `locked-content.test.ts` 检查,新增公开出口时在它的 `OUTPUTS` 加一条
 - 语言:人打开带 `?lang=zh|en` 的地址时以地址为准,`src/proxy.ts` 同时写 `x-lang` 请求头(当次页面,`getLocale()` 先读它)和 cookie `lang`(之后的站内跳转、刷新、接口报错、验证码邮件);Next 的后台请求和浏览器预取不会改掉已有的选择。没有 `?lang` 时依次看 cookie、浏览器语言、英文;`x-lang` 只放地址里的 `?lang`(canonical 靠它判断),不要把按浏览器语言判断的结果写进去;手机 App 的接口请求自己带 `x-lang`,优先于系统的 Accept-Language。随语言变的响应都不能进公共缓存(动态页面和 `apiError()` 都是 `private, no-store`),可以公开缓存的 llms、sitemap、og.png 固定英文。规则和 cookie 属性只在 `src/lib/request-locale.ts` 定义,切换按钮也用它,测试 `request-locale.test.ts`;中文版的 canonical 是 `?lang=zh`,英文是默认版本
 - `/robots.txt`(`app/robots.ts`)、`/sitemap.xml`(`app/sitemap.ts`)、`/llms.txt` 和 `/llms-full.txt`(`lib/llms.ts`)、默认分享图 `/og.png` 都从数据库现生成,新模板发布后自动出现
+- 分类页:网址表在 `src/lib/category-slugs.ts`(上线后的 slug 不要改;新增分类漏写会报类型错),说明文字在 `src/lib/category-guide.ts`(只写适合谁、怎么选,不写模板名和数量;数量、共同标签由 `categoryFacts()` 现算)。不到 3 个模板的分类 noindex,也不进 sitemap 和 llms,够了自动放开(`isIndexed()`)。列表页的分类胶囊是指向分类页的真链接,普通点击仍在本页筛选。测试 `category-page.test.ts`
 - 新增前台页面时:用 `pageMeta()`,列表页加 `collectionLd()`;FAQ 文案在 `i18n.ts` 的 `faq`,详情页概要在 `about`
 
 ## 存储
@@ -94,7 +150,7 @@ Vercel Analytics 只通过 `components/site-analytics.tsx` 挂载:它用 `lib/an
 
 从网址抽模板用 `/site-to-template`(随仓库提交在 `.claude/skills/site-to-template/`,上游是 `kk-fenglai/site-to-template`,更新后把文件拷过来同步;skill 文档里的 `C:/Users/davin/...` 是作者本机路径,在别的环境按仓库路径理解):Playwright 采集视觉语言 → 按规范写提示词 → 重建原创 `App.tsx` + `preview.html`,产物放 `front_end/template-inbox/<domain>-<日期>/`,过质量关卡后用「Upload template」工作流上传(见「上传规则」)。只借视觉语言,不复制对方代码、文案、素材。
 
-做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,协调方通知负责主目录的会话,在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
+做模板前先跑 `scripts/check-latest.mjs`(SKILL.md 第一步):站长个人目录里的这个 skill 是链接,指向主目录 `~/workspaces/design-vault`,主目录没更新就会读到旧规则。固定做法:每次合并进 main 后,合并的 bot 通知 Design Vault 主会话,由它在主目录执行 `git fetch origin` 和 `git merge --ff-only origin/main`;不能快进就停下说明,不用 reset;`.claude/skills/site-to-template/scripts/package-lock.json` 变了就在那个目录重跑 `npm ci`。
 
 ## 进行中的工作
 

@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
+import { notifyIndexNow, pageChanged } from "@/lib/indexnow";
 import { apiError, uploadError } from "@/lib/locale";
 import { applyUploads, discardUploads, getItem, removeStale, updateItem, updateItemBytes } from "@/lib/store";
 import type { UploadPlan } from "@/lib/upload-plan";
@@ -29,7 +30,9 @@ export async function PUT(req: Request, { params }: Ctx) {
     discardUploads(id, [...(Array.isArray(plan?.files) ? plan.files.map((f) => f?.path) : []), draft.file]).catch((err) => console.error("discardUploads", id, err));
   try {
     const stale = await applyUploads(draft, plan, { htmlCode, clearCover, clearModel });
+    let changed = false;
     const item = await updateItem(id, (it) => {
+      const before = { ...it };
       it.kind = draft.kind;
       it.entry = draft.entry;
       it.file = draft.file;
@@ -37,11 +40,13 @@ export async function PUT(req: Request, { params }: Ctx) {
       it.coverType = draft.coverType;
       it.model = draft.model;
       it.modelName = draft.modelName;
+      changed = pageChanged(before, it);
     });
     if (!item) {
       await discard();
       return apiError("notFound", 404);
     }
+    if (changed) after(() => notifyIndexNow([id]));
     await removeStale(id, stale);
     await updateItemBytes(id).catch((err) => console.error("updateItemBytes", id, err));
     return NextResponse.json(item);

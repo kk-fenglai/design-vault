@@ -151,7 +151,7 @@ export function previewPageUrl(fileAddress: string, locale: "zh" | "en", version
 export type ItemSummary = Omit<VaultItem, "prompt" | "source"> & {
   hasPrompt: boolean;
   hasSource: boolean;
-  /** 卡片文本预览:提示词或源码的开头,只给既没封面也没 HTML 预览的模板 */
+  /** 卡片文本预览:提示词或源码的开头,只给既没封面也没 HTML 预览的模板,而且只在后台有(listItems 的 includeDrafts) */
   excerpt?: string;
 };
 

@@ -4,8 +4,8 @@ name: Unit tests
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  # 合并进 main 不自动跑。上线前在 main 上手动跑一次,步骤见 docs/deploy-vercel.md「日常发布」
+  workflow_dispatch:
 
 permissions:
   contents: read

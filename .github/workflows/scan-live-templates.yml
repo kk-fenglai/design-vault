@@ -101,7 +101,9 @@ jobs:
           sudo install -d -o livescan /srv/live-scan/out /srv/live-scan/home
           chmod o-rwx "$HOME"
           sudo iptables -I OUTPUT -m owner --uid-owner livescan -d 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,168.63.129.16/32 -j REJECT
-          echo "0.0.0.0 design-vault-chi.vercel.app" | sudo tee -a /etc/hosts > /dev/null
+          # 旧域名会跳到正式域名(Vercel 的 SITE_URL),跟着跳一次就知道现在是哪个,两个都挡住
+          site=$(curl -sSfL --max-time 60 -o /dev/null -w '%{url_effective}' https://design-vault-chi.vercel.app/)
+          echo "0.0.0.0 design-vault-chi.vercel.app $(cut -d/ -f3 <<< "$site")" | sudo tee -a /etc/hosts > /dev/null
       # 换成没有 sudo 的系统用户、清空环境变量再开浏览器
       - name: Scan
         run: |

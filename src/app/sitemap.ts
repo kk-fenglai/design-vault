@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { categoryPagePath, indexedCategories } from "@/lib/category-slugs";
 import { addedAt } from "@/lib/publish";
 import { absoluteUrl, coverImage, zhPath } from "@/lib/seo";
 import { listItems } from "@/lib/store";
@@ -23,6 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/", { changeFrequency: "weekly", priority: 1, lastModified }),
     entry("/explore", { changeFrequency: "daily", priority: 0.9, lastModified }),
     ...SCOPES.map((s) => entry(SCOPE_PATH[s], { changeFrequency: "daily", priority: 0.8, lastModified })),
+    // 分类里最新的一个就是第一个:listItems() 按发布时间从新到旧
+    ...indexedCategories(items).map((c) => entry(categoryPagePath(c), { changeFrequency: "weekly", priority: 0.8, lastModified: new Date(addedAt(c.items[0])) })),
     entry("/terms", { changeFrequency: "yearly", priority: 0.3 }),
     ...items.map((item) => {
       const image = coverImage(item);

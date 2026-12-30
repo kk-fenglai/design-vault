@@ -8,10 +8,12 @@ import type { Locale } from './i18n';
 import { isItem, isItemList } from './items-data.ts';
 import type { Session } from './session';
 
-export const API_BASE = (process.env.EXPO_PUBLIC_API_BASE || 'https://design-vault-chi.vercel.app').replace(/\/+$/, '');
+const LIVE_SITE = 'https://design-vault-chi.vercel.app';
+
+export const API_BASE = (process.env.EXPO_PUBLIC_API_BASE || LIVE_SITE).replace(/\/+$/, '');
 
 /** Public website address, used for links even when the API points at a local proxy. Not exported: screens open its pages through sitePage(). */
-const SITE_URL = 'https://design-vault-chi.vercel.app';
+const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL || LIVE_SITE).replace(/\/+$/, '');
 
 /** A phone on a network that cannot reach the API would otherwise wait on iOS's 60 s default before showing anything. */
 const TIMEOUT_MS = 15_000;

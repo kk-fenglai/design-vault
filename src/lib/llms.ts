@@ -1,10 +1,13 @@
 // /llms.txt 与 /llms-full.txt 的内容(https://llmstxt.org):给 AI 读的 Markdown 站点说明。
 // 固定用英文写,每个模板附中文标题,方便中文问答引擎也能匹配。
+import { categoryGuide } from "./category-guide";
+import { categoryPagePath, isIndexed } from "./category-slugs";
 import { categoryLabel, itemText, messages } from "./i18n";
 import { bilingualRestriction, creditLine, licenseException } from "./license";
 import { absoluteUrl, langName } from "./seo";
 import { isFreeItem, siteConfig } from "./site-config";
 import { getItem, listItems } from "./store";
+import { traitSummary } from "./template-traits";
 import { toolList } from "./tool-names";
 import { type ItemSummary, type Scope, SCOPE_CATEGORIES, SCOPE_PATH, SCOPES } from "./types";
 
@@ -75,6 +78,7 @@ function grouped(items: ItemSummary[], render: (item: ItemSummary) => string[]) 
       const inCat = inScope.filter((i) => i.category === category);
       if (!inCat.length) continue;
       out.push(`### ${categoryLabel(category, "en")}`, "");
+      if (isIndexed(inCat.length)) out.push(`${categoryGuide({ scope, category }, "en").lead} Category page: ${absoluteUrl(categoryPagePath({ scope, category }))}`, "");
       for (const item of inCat) out.push(...render(item));
       out.push("");
     }
@@ -98,6 +102,8 @@ export async function llmsFullTxt() {
     if (s.titleZh) out.push(`中文标题:${s.titleZh}`);
     if (text.description) out.push(`Summary: ${text.description}`);
     if (text.tags.length) out.push(`Tags: ${text.tags.join(", ")}`);
+    const design = traitSummary(s, "en");
+    if (design) out.push(`Design: ${design}`);
     const free = isFreeItem(s.id);
     if (item?.prompt) {
       out.push(free ? "Design prompt: on the template page, no sign-up required (free sample)" : "Design prompt: available on the template page after a free sign-up");

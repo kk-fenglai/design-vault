@@ -63,10 +63,13 @@ async function readSummaries(): Promise<ItemSummary[]> {
 
 // ---------- 对外接口 ----------
 
-/** 列表用的摘要;默认只返回已发布的模板,最新发布的在前;后台传 includeDrafts 拿全部,按上传时间排 */
+/**
+ * 列表用的摘要;默认只返回已发布的模板,最新发布的在前;后台传 includeDrafts 拿全部,按上传时间排。
+ * excerpt 是提示词或源码的开头,只给后台:公开页面和接口都用默认这一种
+ */
 export async function listItems({ scope, includeDrafts = false }: { scope?: Scope; includeDrafts?: boolean } = {}) {
   const items = (await readSummaries()).filter((i) => (!scope || i.scope === scope) && (includeDrafts || i.status === "published"));
-  return includeDrafts ? items : items.sort(byNewest);
+  return includeDrafts ? items : items.map(({ excerpt: _, ...item }): ItemSummary => item).sort(byNewest);
 }
 
 /** 完整模板(含提示词和源码) */

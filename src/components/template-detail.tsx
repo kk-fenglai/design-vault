@@ -2,12 +2,13 @@
 
 import { Check, ChevronRight, Download, Pencil, RefreshCw, Star } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { type FetchedText, fetchText } from "@/lib/fetch-text";
 import { categoryLabel, itemText } from "@/lib/i18n";
 import { codeWithLicense, licenseException, promptWithLicense } from "@/lib/license";
 import { addedAt } from "@/lib/publish";
+import { categoryPagePath } from "@/lib/category-slugs";
 import { fileUrl, hasPreview, htmlFilename, SCOPE_PATH, type VaultItem } from "@/lib/types";
 import { AiHandoff } from "./ai-handoff";
 import { CopyButton, CopyFailed, selectText, useCopy } from "./copy";
@@ -26,6 +27,7 @@ export function TemplateDetail({
   freeUnlocked,
   freeSample = false,
   initialDevice,
+  design,
 }: {
   item: VaultItem;
   lock?: Lock;
@@ -33,6 +35,8 @@ export function TemplateDetail({
   /** 免注册样板:显示徽章,不提示「已用免费次数」 */
   freeSample?: boolean;
   initialDevice?: DeviceKey;
+  /** 「设计特点」,由页面在服务端渲染好传进来 */
+  design?: ReactNode;
 }) {
   const { isAdmin } = useAdmin();
   const { locale, t } = useT();
@@ -79,7 +83,9 @@ export function TemplateDetail({
           {t.scope[item.scope]}
         </Link>
         <ChevronRight className="size-3" />
-        <span>{categoryLabel(item.category, locale)}</span>
+        <Link href={categoryPagePath(item)} className="hover:text-white">
+          {categoryLabel(item.category, locale)}
+        </Link>
         {item.status === "draft" && (
           <span className="ml-2 rounded-full bg-amber-400/20 px-2 py-0.5 text-amber-300">{t.detail.draft}</span>
         )}
@@ -180,6 +186,8 @@ export function TemplateDetail({
           {tab === "html" && <HtmlSource item={item} />}
         </section>
       )}
+
+      {design}
 
       <AboutTemplate item={item} lock={lock} freeSample={freeSample} />
 
