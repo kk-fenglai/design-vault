@@ -1,0 +1,31 @@
+{
+  "title": "Kettleby Kitchen · Neighborhood Restaurant Website",
+  "titleZh": "Kettleby Kitchen · 街坊餐厅官网",
+  "scope": "site",
+  "category": "餐饮",
+  "tags": [
+    "Local business",
+    "Restaurant",
+    "Menu with prices",
+    "Table booking",
+    "Private dining",
+    "Black and white",
+    "Bilingual EN/ZH"
+  ],
+  "tagsZh": [
+    "本地服务",
+    "餐厅",
+    "带价格菜单",
+    "预订座位",
+    "包间聚餐",
+    "黑白配色",
+    "中英双语"
+  ],
+  "description": "A complete website for a local neighborhood restaurant: Book a table button and tap-to-call number on the first screen, then the kitchen and chef, a menu with prices and dietary notes, twelve photos, groups and private dining, reviews, common questions, address with parking and hours, a booking form and footer. Name, phone, colors, photos, dishes and prices are changed in one place.",
+  "descriptionZh": "给本地街坊餐厅用的完整官网：首屏就有预订按钮和可点拨的电话，往下是厨房与主厨、带价格和忌口标注的菜单、十二张照片、聚餐与包场、客人评价、常见问题、地址停车与营业时间、预订表单、页脚。店名、电话、颜色、照片、菜品和价格都在一处修改。",
+  "sourceLang": "tsx",
+  "status": "draft",
+  "i18nAllow": [
+    "Kettleby Kitchen"
+  ]
+}

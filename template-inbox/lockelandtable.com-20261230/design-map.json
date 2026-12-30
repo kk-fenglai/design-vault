@@ -1,0 +1,372 @@
+{
+  "source": {
+    "capturedAt": "2026-12-30",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "来源网址只写在 README"
+  },
+  "meta": {
+    "title": "Kettleby Kitchen · Neighborhood Restaurant Website",
+    "scope": "site",
+    "category": "餐饮",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "ink": "#171717",
+      "dark": "#222222",
+      "paper": "#f7f7f7",
+      "white": "#ffffff",
+      "gold": "#e0b04c",
+      "rust": "#9a4a16"
+    },
+    "fonts": {
+      "all": {
+        "original": "Futura PT + Futura PT Bold",
+        "replacement": "Jost",
+        "reason": "Google Fonts 里最接近 Futura 的一款，像老招牌字"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 700",
+        "body": "Noto Sans SC 400/500",
+        "reason": "粗体几何无衬线配黑体"
+      }
+    },
+    "type": {
+      "h1": "60/700 caps (390: 36)",
+      "h2": "32/700 caps (390: 28)",
+      "h3": "22/700",
+      "body": "18/400",
+      "button": "15/500 caps"
+    },
+    "layout": {
+      "containerMaxWidth": "960px",
+      "gutter": "40px (<700: 20px)"
+    },
+    "radius": {
+      "button": "3px",
+      "field": "3px",
+      "photo": "0"
+    },
+    "shadow": {},
+    "buttons": {
+      "primary": "56px, #171717 on #ffffff, radius 3px",
+      "secondary": "56px, #ffffff on #222222, radius 3px",
+      "outline": "56px, 1px line"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "标题粗体大写，几何无衬线",
+      "evidence": [
+        "hero",
+        "kitchen",
+        "menu"
+      ]
+    },
+    {
+      "rule": "近黑与浅灰整段交替，中间插通栏照片",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "文字栏窄，照片满宽",
+      "evidence": [
+        "room",
+        "photos"
+      ]
+    },
+    {
+      "rule": "按钮和输入框 3px 圆角，照片直角",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "深色底用白按钮，浅色底用黑按钮",
+      "evidence": [
+        "hero",
+        "groups",
+        "footer"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "访客想订位",
+      "decision": "预订按钮固定在顶栏",
+      "reason": "滚到哪都能订",
+      "evidence": "顶栏、首屏、菜单、评价、页脚",
+      "restraint": false
+    },
+    {
+      "trigger": "忌口的人看菜单",
+      "decision": "直接写素食、无麸质，不用缩写",
+      "reason": "不用找图例",
+      "evidence": "菜单",
+      "restraint": false
+    },
+    {
+      "trigger": "卡片需要层次",
+      "decision": "不用阴影，只用 1px 线和底色",
+      "reason": "照片已经够重",
+      "evidence": "全站没有阴影",
+      "restraint": true
+    },
+    {
+      "trigger": "页面要好改",
+      "decision": "普通滚动，不做入场动画",
+      "reason": "换内容后不会坏",
+      "evidence": "内容从不隐藏",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "button": "rise 2px, 200ms",
+      "photo": "scale 1.02, 500ms"
+    },
+    "sticky": [
+      "nav"
+    ],
+    "pointer": []
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "三行三列链接、中间标志、右侧电话地址预订",
+      "heightAt1440": 124,
+      "origin": "原站有"
+    },
+    {
+      "role": "hero",
+      "layout": "左文字，右侧照片渐隐进深色底",
+      "heightAt1440": 776,
+      "origin": "原站有，原站是文字压在照片上"
+    },
+    {
+      "role": "kitchen",
+      "layout": "左文字，右两张叠放照片",
+      "heightAt1440": 784,
+      "origin": "原站是餐厅介绍"
+    },
+    {
+      "role": "room",
+      "layout": "通栏照片",
+      "heightAt1440": 640,
+      "origin": "原站有"
+    },
+    {
+      "role": "menu",
+      "layout": "深色底，两栏四组带价格",
+      "heightAt1440": 1443,
+      "origin": "原站有招牌菜，价格和忌口是新加的"
+    },
+    {
+      "role": "photos",
+      "layout": "四列十二张带说明",
+      "heightAt1440": 1628,
+      "origin": "原站有，22 张不带说明"
+    },
+    {
+      "role": "groups",
+      "layout": "左照片，右三档",
+      "heightAt1440": 612,
+      "origin": "原站是社区时段"
+    },
+    {
+      "role": "reviews",
+      "layout": "左三条评价，右照片渐隐",
+      "heightAt1440": 963,
+      "origin": "原站有"
+    },
+    {
+      "role": "faq",
+      "layout": "左标题，右 6 条折叠",
+      "heightAt1440": 583,
+      "origin": "原站没有，新加"
+    },
+    {
+      "role": "find us + form",
+      "layout": "左地址停车时间，右表单",
+      "heightAt1440": 990,
+      "origin": "原站有地址，右边是地图；表单是新加的"
+    },
+    {
+      "role": "footer",
+      "layout": "四栏",
+      "heightAt1440": 392,
+      "origin": "原站有"
+    }
+  ],
+  "responsive": {
+    "nav": "1100 以下用菜单按钮",
+    "grids": "照片 4 → 3 → 2 列，其余 700 以下单栏",
+    "h1": "60 → 48 → 36"
+  },
+  "assets": [
+    {
+      "slot": "hero",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/16444386/pexels-photo-16444386.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/16444386/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "chef",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/5737836/pexels-photo-5737836.jpeg?auto=compress&cs=tinysrgb&w=900&h=1080&fit=crop&crop=top",
+      "credit": "Photo by Ana Karotkaya Photography on Pexels, https://www.pexels.com/photo/5737836/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "cook",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/21715780/pexels-photo-21715780.jpeg?auto=compress&cs=tinysrgb&w=700&h=760&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/21715780/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "room",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/41695288/pexels-photo-41695288.jpeg?auto=compress&cs=tinysrgb&w=1800",
+      "credit": "Photo by Aman Bakshi on Pexels, https://www.pexels.com/photo/41695288/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "events",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/4992827/pexels-photo-4992827.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1120&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/4992827/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "reviews",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/10075346/pexels-photo-10075346.jpeg?auto=compress&cs=tinysrgb&w=1300",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/10075346/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39022517/pexels-photo-39022517.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop&crop=bottom",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/39022517/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/38431253/pexels-photo-38431253.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/38431253/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/29978697/pexels-photo-29978697.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/29978697/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid4",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/5779781/pexels-photo-5779781.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photo by Ana Karotkaya Photography on Pexels, https://www.pexels.com/photo/5779781/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid5",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/12318013/pexels-photo-12318013.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photo by Jordan Rushton on Pexels, https://www.pexels.com/photo/12318013/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid6",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/5012819/pexels-photo-5012819.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop&crop=bottom",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/5012819/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid7",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/28247014/pexels-photo-28247014.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/28247014/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid8",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/38773978/pexels-photo-38773978.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/38773978/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid9",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/29843069/pexels-photo-29843069.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop&crop=bottom",
+      "credit": "Photo by Valeria Boltneva on Pexels, https://www.pexels.com/photo/29843069/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid10",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/34575930/pexels-photo-34575930.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/34575930/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid11",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/38431252/pexels-photo-38431252.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/38431252/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "grid12",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/29978686/pexels-photo-29978686.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/29978686/",
+      "license": "Pexels License"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "字体",
+      "original": "Futura PT",
+      "replacement": "Jost"
+    },
+    {
+      "what": "首屏",
+      "original": "文字压在菜品照片上",
+      "replacement": "照片向左渐隐，文字放在深色底上，换任何照片都看得清"
+    },
+    {
+      "what": "地图",
+      "replacement": "查看路线按钮加预订表单"
+    }
+  ]
+}
