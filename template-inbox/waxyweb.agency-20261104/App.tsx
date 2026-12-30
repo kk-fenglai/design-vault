@@ -25,8 +25,8 @@ body { font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-seri
 .font-serif-d { font-family: "Instrument Serif", "Noto Serif SC", serif; font-weight: 400; }
 .panel { background: #fff; border-radius: 32px; overflow: hidden; }
 .review-strip { scrollbar-width: thin; scrollbar-color: #000 transparent; }
-.toast { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
-.toast.show { opacity: 1; transform: none; }
+.toast { opacity: 0; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .lang-btn[aria-pressed="true"] { background: #000; color: #fff; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
 html[lang="zh-CN"] .wordmark { letter-spacing: -.07em !important; }
@@ -406,7 +406,7 @@ function Reviews() {
       <div role="region" aria-label={t("Kind Words")} tabIndex={0} className="review-strip relative mt-[120px] lg:mt-[132px] lg:overflow-x-auto lg:overflow-y-hidden">
         <div className="lg:relative lg:h-[648px] lg:w-[2642px]">
         {REVIEWS.map((r, i) => (
-          <figure key={r.name} className={`scallop relative mx-auto flex h-[400px] w-[340px] flex-col p-8 pb-12${i ? " -mt-6" : ""} ${r.mobile} lg:absolute lg:mx-0 lg:mt-0 lg:h-[480px] lg:w-[480px] lg:pb-8 ${r.desktop}`} style={{ "--c": r.color } as CSSProperties}>
+          <figure key={r.name} className={`scallop relative mx-auto flex h-[400px] w-[340px] flex-col p-8 pb-12 ${i ? "-mt-6" : ""} ${r.mobile} lg:absolute lg:mx-0 lg:mt-0 lg:h-[480px] lg:w-[480px] lg:pb-8 ${r.desktop}`} style={{ "--c": r.color } as CSSProperties}>
             <blockquote className="text-[18px] font-medium leading-[1.1] tracking-[-0.02em] lg:text-[24px] lg:leading-[24px]">{t(`“${r.quote}”`)}</blockquote>
             <img src={PIC(r.avatar, 200, 200)} alt="" className="mx-auto mt-10 size-[72px] rounded-full object-cover lg:mt-16 lg:size-[88px]" />
             <figcaption className="mt-auto">
@@ -500,7 +500,7 @@ function LinksContact() {
         <h2 className={`mt-10 lg:mt-[80px] ${big}`}>{t("Phone")}</h2>
         <button type="button" onClick={() => copy("+1 (415) 555-0142")} className={copyBtn}><ArrowRight size={40} /><span>+1 (415) 555-0142</span></button>
         <img src={"data:image/svg+xml," + encodeURIComponent(ILLUSTRATION)} alt="" className="mx-auto mt-10 w-full max-w-[600px] lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[min(600px,calc(100vw-680px))]" />
-        <p role="status" className={`toast fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-white px-4 py-2 text-[14px] font-medium shadow-[0_4px_15px_rgba(0,0,0,0.64)]${toast ? " show" : ""}`}>{t("Copied to clipboard")}</p>
+        <p role="status" className={`toast fixed bottom-6 left-1/2 z-50 rounded-xl bg-white px-4 py-2 text-[14px] font-medium shadow-[0_4px_15px_rgba(0,0,0,0.64)] ${toast ? "show" : ""}`}>{t("Copied to clipboard")}</p>
       </div>
     </section>
   );

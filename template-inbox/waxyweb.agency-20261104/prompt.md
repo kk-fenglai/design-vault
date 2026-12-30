@@ -31,8 +31,8 @@ body { font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-seri
 .font-serif-d { font-family: "Instrument Serif", "Noto Serif SC", serif; font-weight: 400; }
 .panel { background: #fff; border-radius: 32px; overflow: hidden; }
 .review-strip { scrollbar-width: thin; scrollbar-color: #000 transparent; }
-.toast { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
-.toast.show { opacity: 1; transform: none; }
+.toast { opacity: 0; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .lang-btn[aria-pressed="true"] { background: #000; color: #fff; }
 html[lang="zh-CN"] [class*="tracking-"] { letter-spacing: 0 !important; }
 html[lang="zh-CN"] .wordmark { letter-spacing: -.07em !important; }
@@ -148,7 +148,7 @@ There is no centred max-width container: every panel spans the full viewport wid
     ```
     <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 640' fill='none' stroke='#000' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'><path d='M190 640C200 540 250 470 330 440C380 425 440 420 500 430C560 445 600 500 600 560V640Z' fill='#000'/><path d='M330 445C280 420 230 360 200 300L150 320C175 400 230 480 300 520Z' fill='#000'/><path d='M150 322C128 300 112 262 116 236C118 222 132 220 140 232L150 252L142 196C140 182 156 176 162 190L176 240L174 180C174 166 192 164 194 180L198 238L206 192C208 178 226 180 224 196L218 262C226 248 242 248 240 266C236 292 222 312 200 302' fill='#fff'/><path d='M410 300L404 432M466 300L470 428' /><path d='M430 110C496 104 530 150 528 220C526 286 488 326 440 326C392 326 360 284 362 218C364 156 384 114 430 110Z' fill='#fff'/><path d='M372 160C380 104 430 78 486 92C522 102 538 130 534 158C480 140 420 142 372 160Z' fill='#fff'/><path d='M380 150C340 140 300 140 286 150C300 166 340 168 384 162' fill='#fff'/><path d='M526 214C546 206 560 222 552 240C546 252 534 256 524 252' fill='#fff'/><path d='M418 214V222M470 210V218M410 196C416 190 426 190 430 194M462 192C468 186 478 186 482 192' /><path d='M444 222C440 244 436 256 448 258' /><path d='M424 280C440 292 462 292 478 278' /><path d='M420 520C440 500 476 500 492 512V600C476 614 438 614 420 600Z' fill='#fff'/><path d='M492 530C518 528 522 574 492 580' /><path d='M446 486C436 470 458 460 448 444M470 486C460 470 482 460 472 444' stroke-width='6'/><path d='M500 600C530 590 560 560 580 540' stroke='#fff' stroke-width='6'/></svg>
     ```
-  - Toast `<p role="status" class="toast fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-white px-4 py-2 text-[14px] font-medium shadow-[0_4px_15px_rgba(0,0,0,0.64)]">Copied to clipboard</p>` (add `show` while visible). This is the only shadow on the page.
+  - Toast `<p role="status" class="toast fixed bottom-6 left-1/2 z-50 rounded-xl bg-white px-4 py-2 text-[14px] font-medium shadow-[0_4px_15px_rgba(0,0,0,0.64)]">Copied to clipboard</p>` (add `show` while visible). This is the only shadow on the page.
 
 14. The Footer (`<footer class="flex flex-col gap-[3px]">`):
 - Ticker panel `panel flex h-[64px] items-center overflow-hidden lg:h-[88px]` → marquee row (`text-[18px] font-medium tracking-[-0.05em] lg:text-[24px]`, `--dur: 30s`) whose group repeats this item 4 times: `flex shrink-0 items-center gap-10 pr-10` with "© 2026 Bloomtack Studio. All rights reserved." and a logo mark `size-7`.
