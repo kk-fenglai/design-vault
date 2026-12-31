@@ -1,0 +1,355 @@
+{
+  "source": {
+    "capturedAt": "2026-12-31",
+    "scope": "site",
+    "sectionIndex": null,
+    "note": "来源网址只写在 README"
+  },
+  "meta": {
+    "title": "Millrace Gym · Local Gym and Fitness Studio Website",
+    "scope": "site",
+    "category": "医疗健康",
+    "language": "en"
+  },
+  "tokens": {
+    "colors": {
+      "ink": "#000000",
+      "white": "#ffffff",
+      "pale": "#efefef",
+      "accent": "#d8281d",
+      "accentDark": "#a81a11"
+    },
+    "fonts": {
+      "all": {
+        "original": "Montserrat + Source Sans Pro",
+        "replacement": "Archivo（标题用 116% 宽度）",
+        "reason": "宽体粗字像器材上的铭牌，一套字体管标题和正文"
+      },
+      "zh": {
+        "heading": "Noto Sans SC 900",
+        "body": "Noto Sans SC 400/500",
+        "reason": "配得上英文的宽粗标题"
+      }
+    },
+    "type": {
+      "h1": "24/700 (390: 19)",
+      "h2": "48/700 caps (390: 34)",
+      "h3": "22/700",
+      "body": "18/400",
+      "button": "16/500"
+    },
+    "layout": {
+      "containerMaxWidth": "1200px",
+      "gutter": "40px (<700: 20px)"
+    },
+    "radius": {
+      "button": "50px",
+      "field": "0",
+      "photo": "0",
+      "card": "0"
+    },
+    "shadow": {},
+    "buttons": {
+      "primary": "52px, #ffffff on #d8281d, radius 50px",
+      "outline": "52px, 1px line, radius 50px"
+    }
+  },
+  "patterns": [
+    {
+      "rule": "标题大写宽粗体居中，下面跟一行红字",
+      "evidence": [
+        "training",
+        "timetable",
+        "prices"
+      ]
+    },
+    {
+      "rule": "白、浅灰、压暗照片整段交替",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "按钮是药丸形，其余全是直角",
+      "evidence": [
+        "全站"
+      ]
+    },
+    {
+      "rule": "只有一种红，用在按钮和短句上",
+      "evidence": [
+        "全站"
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "trigger": "访客想来试一次",
+      "decision": "免费体验按钮固定在顶栏",
+      "reason": "滚到哪都能约",
+      "evidence": "顶栏、首屏和大多数区块",
+      "restraint": false
+    },
+    {
+      "trigger": "怕被推销",
+      "decision": "价格直接写清楚，散客价也列出来",
+      "reason": "不用打电话问价",
+      "evidence": "价格区",
+      "restraint": false
+    },
+    {
+      "trigger": "手机看课程表",
+      "decision": "每天变成一段竖排列表",
+      "reason": "不用左右拖",
+      "evidence": "课程表",
+      "restraint": false
+    },
+    {
+      "trigger": "页面要好改",
+      "decision": "普通滚动，不做入场动画",
+      "reason": "换内容后不会坏",
+      "evidence": "内容从不隐藏",
+      "restraint": true
+    }
+  ],
+  "motion": {
+    "enter": "none",
+    "scrollReveal": "none",
+    "hover": {
+      "button": "rise 2px, 200ms",
+      "photo": "scale 1.02, 500ms"
+    },
+    "sticky": [
+      "nav"
+    ],
+    "pointer": []
+  },
+  "sections": [
+    {
+      "role": "nav",
+      "layout": "标志在左，八个链接，右侧红按钮",
+      "heightAt1440": 140,
+      "origin": "原站有，原站不固定"
+    },
+    {
+      "role": "hero",
+      "layout": "通栏照片，底部渐黑，文字居中",
+      "heightAt1440": 760,
+      "origin": "原站有"
+    },
+    {
+      "role": "training",
+      "layout": "三张卡片，上图下文",
+      "heightAt1440": 769,
+      "origin": "原站是三条好处"
+    },
+    {
+      "role": "first visit",
+      "layout": "暗照片上三步",
+      "heightAt1440": 575,
+      "origin": "原站有"
+    },
+    {
+      "role": "classes",
+      "layout": "左文字右照片，各占半窗",
+      "heightAt1440": 654,
+      "origin": "原站有"
+    },
+    {
+      "role": "newcomers",
+      "layout": "两块照片，底部黑条",
+      "heightAt1440": 593,
+      "origin": "原站有"
+    },
+    {
+      "role": "timetable",
+      "layout": "七天的表格",
+      "heightAt1440": 1160,
+      "origin": "原站有"
+    },
+    {
+      "role": "prices",
+      "layout": "三张价格卡加散客价目",
+      "heightAt1440": 935,
+      "origin": "原站没有价格，新加"
+    },
+    {
+      "role": "gym floor",
+      "layout": "左三张照片右文字",
+      "heightAt1440": 728,
+      "origin": "原站是社交媒体图文"
+    },
+    {
+      "role": "coaches",
+      "layout": "三列人像",
+      "heightAt1440": 867,
+      "origin": "原站没有，新加"
+    },
+    {
+      "role": "reviews",
+      "layout": "暗照片上四张白卡",
+      "heightAt1440": 580,
+      "origin": "原站有"
+    },
+    {
+      "role": "faq",
+      "layout": "6 条折叠",
+      "heightAt1440": 776,
+      "origin": "原站没有，新加"
+    },
+    {
+      "role": "form + find us",
+      "layout": "左表单右地址",
+      "heightAt1440": 830,
+      "origin": "原站有"
+    },
+    {
+      "role": "footer",
+      "layout": "四栏",
+      "heightAt1440": 330,
+      "origin": "原站有"
+    }
+  ],
+  "responsive": {
+    "nav": "1160 以下用菜单按钮，700 以下加一行快捷链接",
+    "grids": "三列保持到 700，以下单栏",
+    "h2": "48 → 40 → 34"
+  },
+  "assets": [
+    {
+      "slot": "hero",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219657/pexels-photo-39219657.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219657/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "open",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219668/pexels-photo-39219668.jpeg?auto=compress&cs=tinysrgb&w=800&h=480&fit=crop",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219668/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "group",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6740300/pexels-photo-6740300.jpeg?auto=compress&cs=tinysrgb&w=800&h=480&fit=crop",
+      "credit": "Photo by Pavel Danilyuk on Pexels, https://www.pexels.com/photo/6740300/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "personal",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219676/pexels-photo-39219676.jpeg?auto=compress&cs=tinysrgb&w=800&h=480&fit=crop&crop=top",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219676/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "steps",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/4162451/pexels-photo-4162451.jpeg?auto=compress&cs=tinysrgb&w=1500",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/4162451/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "classes",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/6740305/pexels-photo-6740305.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1140&fit=crop&crop=left",
+      "credit": "Photo by Pavel Danilyuk on Pexels, https://www.pexels.com/photo/6740305/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "start",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219658/pexels-photo-39219658.jpeg?auto=compress&cs=tinysrgb&w=1100&h=640&fit=crop&crop=top",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219658/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "day",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219692/pexels-photo-39219692.jpeg?auto=compress&cs=tinysrgb&w=1100&h=560&fit=crop&crop=top",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219692/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "gym1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219682/pexels-photo-39219682.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219682/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "gym2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/16513601/pexels-photo-16513601.jpeg?auto=compress&cs=tinysrgb&w=700&h=520&fit=crop",
+      "credit": "Photographer name not confirmed, Pexels, https://www.pexels.com/photo/16513601/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "gym3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219654/pexels-photo-39219654.jpeg?auto=compress&cs=tinysrgb&w=700&h=520&fit=crop&crop=bottom",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219654/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "coach1",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219661/pexels-photo-39219661.jpeg?auto=compress&cs=tinysrgb&w=600&h=1000&fit=crop&crop=top",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219661/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "coach2",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219662/pexels-photo-39219662.jpeg?auto=compress&cs=tinysrgb&w=600&h=1000&fit=crop&crop=top",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219662/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "coach3",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219677/pexels-photo-39219677.jpeg?auto=compress&cs=tinysrgb&w=600&h=1500&fit=crop&crop=right",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219677/",
+      "license": "Pexels License"
+    },
+    {
+      "slot": "reviews",
+      "kind": "image",
+      "source": "pexels",
+      "url": "https://images.pexels.com/photos/39219698/pexels-photo-39219698.jpeg?auto=compress&cs=tinysrgb&w=1500",
+      "credit": "Photo by Vitaly Gariev on Pexels, https://www.pexels.com/photo/39219698/",
+      "license": "Pexels License"
+    }
+  ],
+  "substitutions": [
+    {
+      "what": "字体",
+      "original": "Montserrat + Source Sans Pro",
+      "replacement": "Archivo"
+    },
+    {
+      "what": "社交媒体图文",
+      "replacement": "场地和器材照片"
+    },
+    {
+      "what": "表单前的号召横幅",
+      "replacement": "去掉，按钮已在各区块"
+    }
+  ]
+}

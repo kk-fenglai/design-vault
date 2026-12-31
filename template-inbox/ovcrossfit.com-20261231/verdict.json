@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "track": "live",
+  "result": "pass",
+  "rounds": [
+    {
+      "round": 1,
+      "digest": "c36d1c8baa29114582a1cf1a52e22e37189a96f37da29cbeca0f8f167a8a5abb",
+      "files": {
+        "preview.html": "865577a35d0f5cf06b1b4f31a5e592a255da6edc74f271609aec3f23a55fe12e",
+        "App.tsx": "f6bd65b4f4b7b96f823d50b20bbee6a88015ff23dfc16226c6ef9ab9c3987149",
+        "prompt.md": "262a06e774c596666fd3e552100835eca3d667b2a986c17ceac403dba557df1a",
+        "cover.webp": "78b604234af758b966a6c76a5487e5fd1da176e9c1880817984d8b88e21147fb",
+        "meta.json": "a0dc6533e7e66fd4df2302374168955461274a04c0e0ca81a48cad0f65f0d734"
+      },
+      "startedAt": "2026-12-31T22:38:37.813Z",
+      "selfTest": {
+        "at": "2026-12-31T22:38:37.794Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "ovcrossfit.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 93634,
+              "preview.zip": null,
+              "cover.webp": 54286
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 926,
+              "pageWeightBytes": 1348728
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Millrace Gym",
+                "Tom Ashdown",
+                "Nora Field",
+                "Beth Marlow",
+                "Tom",
+                "Nora",
+                "Beth",
+                "Priya S.",
+                "Marcus D.",
+                "Helen W.",
+                "Owen R."
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 46,
+              "sourceImages": 5
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1224687
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-31T22:38:57.876Z",
+        "score": 98.50746268656717,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "导航/链接数"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-31T22:39:35.572Z",
+        "files": {
+          "first-1440.png": "2d10ae2acb87595ce718903fb3df07da255d27a770e498445ac23cf8b499a206",
+          "full-1440.png": "9fb1de838c0ac3fb35048022e7284c58c648f88acb480b88c39348dafa177882",
+          "dense-1440.png": "c316ac59158c9a3debf47d2d3fa813c42e8e9aa72037fe533a70952fe1b67cad",
+          "zh-full-1440.png": "a995131874571d536ab53926bb820207919c2586578167e4d9aaa9fb56b1d3e6",
+          "first-390.png": "5200e1ba2161e06e4d5d991f513346d59e0951f81b7ae18510b666050ec5b359",
+          "full-390.png": "ebcd64d53eda173fed7703828f420ff63bedc101f21e6b99e0a2abcc3089a1ea",
+          "dense-390.png": "866654988551bed2e4f00bea47755dbc24612bbd5cbda1d393bf399b0ab4cb18",
+          "zh-full-390.png": "0309a9c961401fe5be947de842dbce0d73af1c2ca2e02dc04e29e19f12a601d5"
+        }
+      },
+      "review": {
+        "at": "2026-12-31T22:42:41.708Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「THREE WAYS TO TRAIN」三张卡片的标题 Open gym / Group classes / Personal training",
+                "why": "用的是常规宽度、字距很紧的粗体,而其他卡片标题(Starter course、Open Gym 价格卡、教练姓名)都是加宽字体,同级标题像两套字体"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「会员怎么说」第一张评价卡",
+                "why": "「我从没碰过杠铃，Tom / 让我从空杆练起，」把主语 Tom 留在行尾,断行别扭;「三种训练方式」的小班课卡片也断成长短不一的三行"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「GROUP CLASSES」左侧文字栏的上下内边距",
+                "why": "标题离区块顶约 70px,其他浅色区块约 90px,又紧贴上方深色的 YOUR FIRST WEEK,这里比全页节奏更挤"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「MEET THE COACHES」Tom Ashdown 照片的胸口",
+                "why": "衣服上的标志被一块浅灰方块盖住,大图里很显眼,像修图痕迹;Personal training 和 Starter course 的照片里也有同样的方块"
+              },
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「小班课」右侧大图的白板",
+                "why": "白板上的英文手写字(Pull-ups、EXER… 等)仍能认出来"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「MEET THE COACHES」第三张 Beth Marlow",
+                "why": "前两张是正面半身近照,这张是远景、侧脸看别处,还有一条虚化的绳子横过画面,三张人像的景别和姿态不成一组"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「预约免费体验」表单的日期框",
+                "why": "中文版仍显示英文占位 mm/dd/yyyy,旁边的时间段已是中文「请选择」"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "价格区「Without a membership」一栏",
+                "why": "左侧标题首行比右侧价目首行高约 10px,没有对齐,标题下方留出空角"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    },
+    {
+      "round": 2,
+      "digest": "0591d6590e1f61b3fe189df8f11e9f103b3bda9d44aee6115e400d9ff4b1a324",
+      "files": {
+        "preview.html": "3c577f31ec0b58e4cc01d93dac692fa0193de0cd179d985f434e01c5a0809a50",
+        "App.tsx": "e02199e9eb64ec2e416d056f2916db77c99ec5840dba7d68fc44132baa24be78",
+        "prompt.md": "d0d35c6ffb40ad4dfc9137c3fbb5e9749eb6c009ed6ab9d36e28b1108c8edfe4",
+        "cover.webp": "78b604234af758b966a6c76a5487e5fd1da176e9c1880817984d8b88e21147fb",
+        "meta.json": "a0dc6533e7e66fd4df2302374168955461274a04c0e0ca81a48cad0f65f0d734"
+      },
+      "startedAt": "2026-12-31T22:48:33.107Z",
+      "selfTest": {
+        "at": "2026-12-31T22:48:33.089Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "ovcrossfit.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 94331,
+              "preview.zip": null,
+              "cover.webp": 54286
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 1304,
+              "pageWeightBytes": 1363630
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Millrace Gym",
+                "Tom Ashdown",
+                "Nora Field",
+                "Beth Marlow",
+                "Tom",
+                "Nora",
+                "Beth",
+                "Priya S.",
+                "Marcus D.",
+                "Helen W.",
+                "Owen R."
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 46,
+              "sourceImages": 5
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1239593
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-31T22:48:54.009Z",
+        "score": 98.50746268656717,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "导航/链接数"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-31T22:49:30.505Z",
+        "files": {
+          "first-1440.png": "2d10ae2acb87595ce718903fb3df07da255d27a770e498445ac23cf8b499a206",
+          "full-1440.png": "577fbbb6db85cf051d9237efc9b371cc3e1d55d94c9541e9e2ca7d4fecd2a79c",
+          "dense-1440.png": "e840d8d7ffb1d48b553bb957beeb74025d071e08e6c3259366dd317b58b5147d",
+          "zh-full-1440.png": "5771e91a206babeac07881b26966143729642be698849977ce03ef07fc10c4e6",
+          "first-390.png": "5200e1ba2161e06e4d5d991f513346d59e0951f81b7ae18510b666050ec5b359",
+          "full-390.png": "074510600460f291b14234c3f8a0559971232fab4e7c0cd434d0c051ce5c0b83",
+          "dense-390.png": "4e6c7a93e1acb29706075d718d813400bc008b1c40d1d47fc1cdef4983b7b126",
+          "zh-full-390.png": "3067c399bf71107c2d9f2749e6d685aafd64ae511272e28213a9f06d26eba0f7"
+        }
+      },
+      "review": {
+        "at": "2026-12-31T22:52:35.087Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "zh-full-1440.png",
+                "where": "「三种训练方式」第一张卡片「自由训练」的说明文字,以及「会员怎么说」四张评价卡",
+                "why": "中文按逗号提前换行,「哑铃和训练区都能用,」「早上六点的课,」右边空出近半行,行长参差,像断错行"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-390.png",
+                "where": "「MEET THE COACHES」里 Nora Field 与 Beth Marlow 两条之间",
+                "why": "Nora 的说明折成三行、比照片还高,文字底部离下一位教练只剩约 20px,三位教练挤在一起,和其他区块的宽松间距不一致"
+              }
+            ]
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「GROUP CLASSES」右侧大图的白板",
+                "why": "白板上的手写字清楚可读(Pull 5x5、EXER、Press=30 等),属于图里的可读文字,抢注意力"
+              },
+              {
+                "shot": "full-1440.png",
+                "where": "「Personal training」卡片两人胸前,以及教练 Beth Marlow 照片左胸",
+                "why": "衣服上的标志被抹成灰白方块和圆斑,近看能看出修图痕迹"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「MEET THE COACHES」三张教练照",
+                "why": "前两张是正对镜头的面部特写,第三张是侧看的半身动作照,前面还有绳子横过,人脸大小差一倍以上,不像同一组"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "「BOOK A FREE TRIAL」表单的两个下拉框和留言框",
+                "why": "下拉箭头很小、边缘有锯齿,留言框露出浏览器默认的拖拽角,和页面其他线条图标不是一套,表单不如首屏精致"
+              }
+            ]
+          }
+        },
+        "total": 20,
+        "min": 4,
+        "pass": true
+      }
+    },
+    {
+      "round": 3,
+      "digest": "3c81a742edfd91d7ae3daad4c8e98d7bf5c967490ed0349faf0637f3318930e9",
+      "files": {
+        "preview.html": "c760f322cb1b8b51efd2eb784294ad948e5902b43cf11e4cdc6a42ed094dc6a1",
+        "App.tsx": "ba9ad324a7c03050b2604e790b1b3312c5125fef02bdb4c4593683bd9cd9c8dc",
+        "prompt.md": "8bba4dc5f27192cca91ef686508e9fd1770a63ecc62f09a0a40e0f91672590af",
+        "cover.webp": "78b604234af758b966a6c76a5487e5fd1da176e9c1880817984d8b88e21147fb",
+        "meta.json": "0e24d10f99efe09f67dd6f23130029ae3d9cc355134d93ed9624b90184a2c6dc"
+      },
+      "startedAt": "2026-12-31T23:07:34.703Z",
+      "selfTest": {
+        "at": "2026-12-31T23:07:34.686Z",
+        "ci": false,
+        "pass": true,
+        "checks": [
+          {
+            "id": 1,
+            "name": "console",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 2,
+            "name": "source-domain-files",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceDomain": "ovcrossfit.com"
+            }
+          },
+          {
+            "id": 2,
+            "name": "source-domain-requests",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 3,
+            "name": "images",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 4,
+            "name": "overflow",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 5,
+            "name": "axe",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 6,
+            "name": "size",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "preview.html": 94369,
+              "preview.zip": null,
+              "cover.webp": 54286
+            }
+          },
+          {
+            "id": 6,
+            "name": "speed",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "loadMs": 1470,
+              "pageWeightBytes": 1346548
+            }
+          },
+          {
+            "id": 7,
+            "name": "reduced-motion",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 8,
+            "name": "i18n",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "allow": [
+                "Millrace Gym",
+                "hello@millracegym.example",
+                "Tom Ashdown",
+                "Nora Field",
+                "Beth Marlow",
+                "Tom",
+                "Nora",
+                "Beth",
+                "Priya S.",
+                "Marcus D.",
+                "Helen W.",
+                "Owen R."
+              ]
+            }
+          },
+          {
+            "id": 9,
+            "name": "app-source",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 10,
+            "name": "prompt",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 11,
+            "name": "package",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "media-hosts",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 12,
+            "name": "originality",
+            "pass": true,
+            "details": [],
+            "metrics": {
+              "sourceTexts": 46,
+              "sourceImages": 5
+            }
+          },
+          {
+            "id": 13,
+            "name": "dead-links",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 14,
+            "name": "menu-button",
+            "pass": true,
+            "details": []
+          },
+          {
+            "id": 15,
+            "name": "bilingual-edit",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 16,
+            "name": "text-cut",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 17,
+            "name": "edge-gap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 18,
+            "name": "control-overlap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 19,
+            "name": "label-wrap",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 20,
+            "name": "placeholder",
+            "pass": true,
+            "warn": false,
+            "details": []
+          },
+          {
+            "id": 21,
+            "name": "page-weight",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "bytes": 1222500
+            }
+          },
+          {
+            "id": 22,
+            "name": "copied-css",
+            "pass": true,
+            "warn": false,
+            "details": [],
+            "metrics": {
+              "from": [
+                "<style>"
+              ]
+            }
+          }
+        ]
+      },
+      "compare": {
+        "at": "2026-12-31T23:07:56.579Z",
+        "score": 98.50746268656717,
+        "pass": true,
+        "mode": "map",
+        "reasons": [],
+        "warns": [
+          "导航/链接数"
+        ],
+        "excused": [],
+        "contrastAdjustments": [],
+        "notCompared": [
+          "small 字号(原站没读到)",
+          "区块角色(用了 --map)"
+        ]
+      },
+      "shots": {
+        "at": "2026-12-31T23:08:36.844Z",
+        "files": {
+          "first-1440.png": "2d10ae2acb87595ce718903fb3df07da255d27a770e498445ac23cf8b499a206",
+          "full-1440.png": "69d483c5ae39a0850eec854d35148b7cf8beec77c6775c21c19a559cd5d66bba",
+          "dense-1440.png": "e840d8d7ffb1d48b553bb957beeb74025d071e08e6c3259366dd317b58b5147d",
+          "zh-full-1440.png": "232124e3c634f37ff24304bfc813d9e8ac4d2c4ac55437ebbab7ffb91b49d56f",
+          "first-390.png": "5200e1ba2161e06e4d5d991f513346d59e0951f81b7ae18510b666050ec5b359",
+          "full-390.png": "63107cd102d0dc7eef5f26d9e87379980da231c294e465d9bfd929bf7017cc76",
+          "dense-390.png": "ddbce0e66bec9bdf07f9905749e2f62f348621fdfaa4b13a870f360a01120405",
+          "zh-full-390.png": "ad508fa3047e76e323e465ab8b229e0419a5356e487feda2993c53d69180a705"
+        }
+      },
+      "review": {
+        "at": "2026-12-31T23:11:03.140Z",
+        "reviewer": "fresh subagent, screenshots only",
+        "scores": {
+          "typography": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "YOUR FIRST VISIT 第一张步骤卡，以及 BOOK A FREE TRIAL 标题下的说明",
+                "why": "居中段落末行只剩「a time.」，表单说明末行只剩「the time.」，孤字断行；390 宽的第一张步骤卡同样剩「a time.」"
+              }
+            ]
+          },
+          "rhythm": {
+            "score": 5,
+            "deductions": []
+          },
+          "imagery": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "MEET THE COACHES 第三张 Beth Marlow",
+                "why": "前两张是正面看镜头的大头像，这张是侧脸、低头的训练抓拍，人物偏右下且明显更小，上方和左侧空着，不像同一组教练照"
+              }
+            ]
+          },
+          "consistency": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "THREE WAYS TO TRAIN 中间的 Group classes 图，以及 GROUP CLASSES 右侧大图",
+                "why": "橙黄墙面和米灰水泥墙的暖色场地，与其余照片的蓝灰墙、黄绿柱子的冷色场地明显不是同一间，和文案「ONE BIG ROOM」对不上，三张并排时中间一张跳出来"
+              }
+            ]
+          },
+          "finish": {
+            "score": 4,
+            "deductions": [
+              {
+                "shot": "full-1440.png",
+                "where": "WHAT MEMBERS SAY 标题和副标题",
+                "why": "标题「WHAT」压在背景女子的脸上，「SAY」压在男子头顶，副标题又横穿两人身体，下方白卡再把人物躯干挡住，背景照片和文字互相干扰"
+              }
+            ]
+          }
+        },
+        "total": 21,
+        "min": 4,
+        "pass": true
+      }
+    }
+  ]
+}
